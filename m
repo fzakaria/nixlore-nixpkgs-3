@@ -1,81 +1,107 @@
 From: "Ente" <ducksource@duckpond.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 17:45:20 +0000
-Message-ID: <75522.patch.7b1b72c85321@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] hopper: refactor derivation
+Date: Wed, 11 Dec 2019 17:45:21 +0000
+Message-ID: <75522.patch.2f7f00bb84c2@nixpkgs.nixlore.dev>
 In-Reply-To: <75522@nixpkgs.nixlore.dev>
 References: <75522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522/commits/7b1b72c853215b37ba32507d86b798c9c9cb72ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522/commits/2f7f00bb84c2a69269aeda5eb6054b50da4e3255
 X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* port to qt5.callPackage / mkDerivation
-* format derivation
+* use wrapQtAppsHook in favour for the custom qt builder
+* use autoPatchelfHook
+* cleanup build dependencies
+* add maintainer Enteee
 ---
- .../tools/analysis/hopper/default.nix         | 29 ++++++++++++++-----
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 23 insertions(+), 8 deletions(-)
+ .../tools/analysis/hopper/default.nix         | 54 +++++++++----------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
 
 diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-index c9214ae7e35d..3df60c0b99c8 100644
+index 3df60c0b99c8..8f0b6c5b2df2 100644
 --- a/pkgs/development/tools/analysis/hopper/default.nix
 +++ b/pkgs/development/tools/analysis/hopper/default.nix
-@@ -1,6 +1,21 @@
--{ stdenv, fetchurl, pkgs, lib }:
-+{ mkDerivation, stdenv, fetchurl, pkgs, lib, qtbase }:
+@@ -1,21 +1,17 @@
+-{ mkDerivation, stdenv, fetchurl, pkgs, lib, qtbase }:
+-let
++{
++  stdenv, fetchurl, lib,
+ 
+-  ldLibraryPath = with pkgs; stdenv.lib.makeLibraryPath  [
+-    libbsd.out
+-    libffi.out
+-    gmpxx.out
+-    python27Full.out
+-    python27Packages.libxml2.out
+-    qt5.qtbase
+-    zlib
+-    xlibs.libX11.out
+-    xorg_sys_opengl.out
+-    xlibs.libXrender.out
+-    gcc-unwrapped.lib
+-  ];
++  autoPatchelfHook,
++
++  wrapQtAppsHook,
++
++  libbsd,
++  python27,
++  gmpxx,
++}:
 +let
  
--stdenv.mkDerivation rec {
-+  ldLibraryPath = with pkgs; stdenv.lib.makeLibraryPath  [
-+    libbsd.out
-+    libffi.out
-+    gmpxx.out
-+    python27Full.out
-+    python27Packages.libxml2.out
-+    qt5.qtbase
-+    zlib
-+    xlibs.libX11.out
-+    xorg_sys_opengl.out
-+    xlibs.libXrender.out
-+    gcc-unwrapped.lib
-+  ];
-+
-+in mkDerivation rec {
+-in mkDerivation rec {
++in stdenv.mkDerivation rec {
    pname    = "hopper";
    version = "4.5.7";
    rev = "v${lib.versions.major version}";
-@@ -12,13 +27,13 @@ stdenv.mkDerivation rec {
+@@ -27,31 +23,35 @@ in mkDerivation rec {
  
    sourceRoot = ".";
  
--  ldLibraryPath = with pkgs; stdenv.lib.makeLibraryPath  [
--libbsd.out libffi.out gmpxx.out python27Full.out python27Packages.libxml2 qt5.qtbase zlib  xlibs.libX11.out xorg_sys_opengl.out xlibs.libXrender.out gcc-unwrapped.lib
-+  buildInputs = [
-+    qtbase
+-  buildInputs = [
+-    qtbase
++  nativeBuildInputs = [
++    wrapQtAppsHook
++    autoPatchelfHook
    ];
  
--  nativeBuildInputs = [ pkgs.qt5.wrapQtAppsHook ];
--
--  qtWrapperArgs = [ ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}'' ];
-+  qtWrapperArgs = [
-+    ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}''
-+  ];
+-  qtWrapperArgs = [
+-    ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}''
++  buildInputs = [
++    libbsd
++    python27
++    gmpxx
+   ];
  
    installPhase = ''
      mkdir -p $out/bin
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b0483568cbf..9e97b8b8124c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1831,7 +1831,7 @@ in
+     mkdir -p $out/lib
+     mkdir -p $out/share
++
+     cp $sourceRoot/opt/hopper-${rev}/bin/Hopper $out/bin/hopper
+     cp -r $sourceRoot/opt/hopper-${rev}/lib $out
+     cp -r $sourceRoot/usr/share $out/share
+-    patchelf \
+-      --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 \
+-      $out/bin/hopper
+   '';
  
-   hostsblock = callPackage ../tools/misc/hostsblock { };
- 
--  hopper = callPackage ../development/tools/analysis/hopper {};
-+  hopper = qt5.callPackage ../development/tools/analysis/hopper {};
- 
-   hr = callPackage ../applications/misc/hr { };
- 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = "https://www.hopperapp.com/index.html";
+     description = "A macOS and Linux Disassembler";
+-    license = stdenv.lib.licenses.unfree;
+-    maintainers = [ stdenv.lib.maintainers.luis ];
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.unfree;
++    maintainers = [
++      maintainers.luis
++      maintainers.Enteee
++    ];
++    platforms = platforms.linux;
+   };
+ }
