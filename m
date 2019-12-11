@@ -1,31 +1,21 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 13:48:31 +0000
-Message-ID: <75494.rc356607260@nixpkgs.nixlore.dev>
-In-Reply-To: <75494.patch.79850f5df836@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev> <75494.patch.79850f5df836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/spacecookie: init
+Date: Wed, 11 Dec 2019 13:48:36 +0000
+Message-ID: <75103.c564549077@nixpkgs.nixlore.dev>
+In-Reply-To: <75103@nixpkgs.nixlore.dev>
+References: <75103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356607260
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#issuecomment-564549077
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
-> +  '';
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "System76 Pop GTK+ Theme";
-> +    homepage    = https://github.com/pop-os/gtk-theme;
+`SocketMode` only applies to file-based sockets, see `systemd.socket`:
 
-```suggestion
-    homepage    = "https://github.com/pop-os/gtk-theme";
-```
+>       SocketMode=
+>           If listening on a file system socket or FIFO, this option specifies the file system access mode used when creating the file node. Takes an access mode in octal
+>           notation. Defaults to 0666.
 
-We had a [recent decision](https://github.com/NixOS/rfcs/pull/45) to favor quoting URLs. It's not yet generalized in nixpkgs but since this is an init of a new pkg, let's do it right from the start. :)
+I assume you want to bind to a port, so this shouldn't matter. You might need `CAP_NET_BIND_SERVICE` [to bind on a lower port](https://serverfault.com/questions/916807/net-bind-capability-with-systemd), though.
