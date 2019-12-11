@@ -1,31 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.icalendar: 4.0.3 -> 4.0.4
-Date: Wed, 11 Dec 2019 02:48:22 +0000
-Message-ID: <75345.r330271101@nixpkgs.nixlore.dev>
-In-Reply-To: <75345@nixpkgs.nixlore.dev>
-References: <75345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argo: 2.4.1 -> 2.4.3
+Date: Wed, 11 Dec 2019 03:09:44 +0000
+Message-ID: <75475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75345#pullrequestreview-330271101
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75475
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-failure broken on master
-```
-[12 built (1 failed), 27 copied (1088.1 MiB), 276.3 MiB DL]
-error: build of '/nix/store/hycr83fw607l7h52wqjxksk9rpc4wqnn-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/75345
-1 package failed to build:
-topydo
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-6 package were built:
-khal python27Packages.icalendar python37Packages.icalendar python38Packages.icalendar todoman yokadi
-```
+###### Notify maintainers
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+cc @groodt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75475
+base-commit: 8ecb7203f947c7964edd0014b74e2d355bceaea5
