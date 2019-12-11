@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: virtualbox: fix build under Linux 5.4
-Date: Wed, 11 Dec 2019 20:25:25 +0000
-Message-ID: <75463.closed.1576095925@nixpkgs.nixlore.dev>
-In-Reply-To: <75463@nixpkgs.nixlore.dev>
-References: <75463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/gitea: test basic git workflow
+Date: Wed, 11 Dec 2019 20:35:31 +0000
+Message-ID: <75492.rc356820486@nixpkgs.nixlore.dev>
+In-Reply-To: <75492.patch.efd1d1a2115d@nixpkgs.nixlore.dev>
+References: <75492@nixpkgs.nixlore.dev> <75492.patch.efd1d1a2115d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75463
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75492#discussion_r356820486
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+> @@ -6,64 +6,99 @@
+> [...]
+> +    meta.maintainers = with maintainers; [ aanderse kolaente ma27 ];
+>  
+> -    machine =
+> -      { config, pkgs, ... }:
+> -      { services.gitea.enable = true;
+> -        services.gitea.database.type = "mysql";
+> +    nodes = {
+> +      gitea_server = { config, pkgs, ... }: {
+
+Maybe just `server`? The `gitea` part seems redundant. Just opinion, take your pick.
