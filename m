@@ -1,38 +1,26 @@
-From: "Greg Roodt" <greg@canva.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo: 2.4.1 -> 2.4.3
-Date: Wed, 11 Dec 2019 03:09:45 +0000
-Message-ID: <75475.patch.5abe6b3a7426@nixpkgs.nixlore.dev>
-In-Reply-To: <75475@nixpkgs.nixlore.dev>
-References: <75475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hprotoc: fix broken build
+Date: Wed, 11 Dec 2019 03:24:25 +0000
+Message-ID: <75473.rc356387583@nixpkgs.nixlore.dev>
+In-Reply-To: <75473.patch.f43fd567b875@nixpkgs.nixlore.dev>
+References: <75473@nixpkgs.nixlore.dev> <75473.patch.f43fd567b875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75475/commits/5abe6b3a7426d0a360c296c2b90f05ae3fb148cf
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75473#discussion_r356387583
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -940,6 +940,7 @@ default-package-overrides:
+>    - hp2pretty ==0.9
+>    - hpack ==0.31.2
+>    - hpack-dhall ==0.5.2
+> +  - hprotoc ==2.4.13
 
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index 2c0d039721fa..9295e90794d2 100644
---- a/pkgs/applications/networking/cluster/argo/default.nix
-+++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "argo";
--  version = "2.4.1";
-+  version = "2.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "v${version}";
--    sha256 = "1f9l9d4r0qfhpr2fn17faczcwmwmdz8f56f27cmmnhxz4r7qcm48";
-+    sha256 = "15726n5rrbzszq5dpmrxbw9cn7ahihn28jqk274270140gz5aak1";
-   };
- 
-   goDeps = ./deps.nix;
+See https://github.com/NixOS/nixpkgs/pull/75449#discussion_r356361205.
+
+You'll have to create overrides for `hprotoc` versions in `configuration-common.nix` (and `protocol-buffers-descriptor_2_4_13`).
+
+Also, please don't edit the `hackage-packages.nix` file.  This is generated automatically by peti.
