@@ -1,19 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.24.0 -> 2.24.1
-Date: Wed, 11 Dec 2019 00:27:27 +0000
-Message-ID: <75466.r330233959@nixpkgs.nixlore.dev>
-In-Reply-To: <75466@nixpkgs.nixlore.dev>
-References: <75466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.23.0 -> 2.23.1
+Date: Wed, 11 Dec 2019 00:28:09 +0000
+Message-ID: <75469.c564322109@nixpkgs.nixlore.dev>
+In-Reply-To: <75469@nixpkgs.nixlore.dev>
+References: <75469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75466#pullrequestreview-330233959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75469#issuecomment-564322109
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, darwin check is queued though.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+cc @NixOS/security-notifications (I think this is right)
