@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: 12.5.3 -> 12.5.4
-Date: Wed, 11 Dec 2019 14:17:58 +0000
-Message-ID: <75508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: 12.5.3 -> 12.5.4
+Date: Wed, 11 Dec 2019 14:17:59 +0000
+Message-ID: <75508.patch.5bf07d665f0b@nixpkgs.nixlore.dev>
+In-Reply-To: <75508@nixpkgs.nixlore.dev>
+References: <75508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75508/commits/5bf07d665f0b1f14c6ab8f8fba069dfb1bf1c3d1
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,23 +23,24 @@ The Git dependency has been upgraded to 2.22.2 in order to apply security fixes 
 CVE-2019-19604 was identified by the GitLab Security Research team. For more information on that issue, please visit the GitLab Security Research Advisory
 
 closes #75506.
-
-Should be backported to 19.09, too.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75508
-base-commit: 697b44b631d70176182787c04a0067d4036b9416
+ pkgs/applications/version-management/gitlab/data.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index ceea2f44a8b6..ed8debb404d3 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,9 +1,9 @@
+ {
+-  "version": "12.5.3",
+-  "repo_hash": "1q76yhg4ygs9w5hb8hbv1908d5pfqzr8idmjp06pa4dw5qqqkv97",
++  "version": "12.5.4",
++  "repo_hash": "08jngv83pvxjyw3iaqzv484v4mwgwnzg9am3iqfidl9ihbm7i4h2",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v12.5.3-ee",
++  "rev": "v12.5.4-ee",
+   "passthru": {
+     "GITALY_SERVER_VERSION": "1.72.1",
+     "GITLAB_PAGES_VERSION": "1.12.0",
