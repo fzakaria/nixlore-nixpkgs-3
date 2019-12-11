@@ -1,20 +1,15 @@
-From: "jitwit" <jitwit@users.noreply.github.com>
+From: "reset" <reset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chez-matchable: init at 1.0
-Date: Wed, 11 Dec 2019 19:19:47 +0000
-Message-ID: <73419.c564692509@nixpkgs.nixlore.dev>
-In-Reply-To: <73419@nixpkgs.nixlore.dev>
-References: <73419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet-sdk: Allow multiple packages
+Date: Wed, 11 Dec 2019 20:00:22 +0000
+Message-ID: <73262.c564708387@nixpkgs.nixlore.dev>
+In-Reply-To: <73262@nixpkgs.nixlore.dev>
+References: <73262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73419#issuecomment-564692509
-X-GitHub-Login: jitwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#issuecomment-564708387
+X-GitHub-Login: reset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> builds with nix-review, LGTM
-> 
-> EDIT: wait, the version is not 1.0 anymore, can you change the commit message?
-> EDIT EDIT: ah nvm, I can change it when squasing
-
-Ach, sorry for missing that. Thanks!
+I've been using this work in a project of mine with no issues on Ubuntu, Windows WSL2, and a modified version of it for macOS. Excellent work and IMO exactly what I think the dotnet package should look like. @baracoder thank you!
