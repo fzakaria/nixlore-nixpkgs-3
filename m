@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: do not force the session
-Date: Wed, 11 Dec 2019 12:31:52 +0000
-Message-ID: <75489.c564519461@nixpkgs.nixlore.dev>
-In-Reply-To: <75489@nixpkgs.nixlore.dev>
-References: <75489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.1.489 -> 1.10.1.492
+Date: Wed, 11 Dec 2019 12:33:22 +0000
+Message-ID: <75351.c564519979@nixpkgs.nixlore.dev>
+In-Reply-To: <75351@nixpkgs.nixlore.dev>
+References: <75351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75489#issuecomment-564519461
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75351#issuecomment-564519979
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We agreed on this on irc https://logs.nix.samueldr.com/nixos-dev/2019-12-11#2873682;
+Merging this into a single output LGTM. I think the original change might have been spurious. `nix-review` shows `lumo` failing, but thats also the case for master ...
 
-@hedning Could you just comment it for now? When the display-manager module is changed to actually make sense I'll switch this around a bit.
+Thanks!
