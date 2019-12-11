@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: xserver.displayManager: use slim for automatic logins
-Date: Mon, 09 Dec 2019 04:43:55 +0000
-Message-ID: <46396.c563060397@nixpkgs.nixlore.dev>
-In-Reply-To: <46396@nixpkgs.nixlore.dev>
-References: <46396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shorewall: init at 5.2.3.3
+Date: Wed, 11 Dec 2019 14:39:14 +0000
+Message-ID: <46131.c564573960@nixpkgs.nixlore.dev>
+In-Reply-To: <46131@nixpkgs.nixlore.dev>
+References: <46131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46396#issuecomment-563060397
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46131#issuecomment-564573960
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the correct way now is to revert #73251 and then merge this. The OP issue still persists.
+Hi, nice work here! I would like to use this, what is keeping it back?
