@@ -1,44 +1,65 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] keybase,keybase-gui: 5.0.0 -> 5.1.1
-Date: Wed, 11 Dec 2019 21:56:29 +0000
-Message-ID: <75531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] keybase,keybase-gui: 5.0.0 -> 5.1.0
+Date: Wed, 11 Dec 2019 21:56:30 +0000
+Message-ID: <75531.patch.4ad60f48918a@nixpkgs.nixlore.dev>
+In-Reply-To: <75531@nixpkgs.nixlore.dev>
+References: <75531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531/commits/4ad60f48918a99d054f214dd745775e4a422593c
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/keybase/client/releases/tag/v5.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-```
-[3 built, 2 copied (4.2 MiB), 1.2 MiB DL]
-3 package were built:
-kbfs keybase keybase-gui
-```
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @carlsverre @np @rvolosatovs @puffnfresh
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75531)
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ pkgs/tools/security/keybase/gui.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/75531
-base-commit: 8af07181d05e9aff10558847f92bdb9aea18d322
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 1edf86675c31..fe9d702cbaff 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGoPackage rec {
+   pname = "keybase";
+-  version = "5.0.0";
++  version = "5.1.0";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/kbnm" "go/keybase" ];
+@@ -17,7 +17,7 @@ buildGoPackage rec {
+     owner = "keybase";
+     repo = "client";
+     rev = "v${version}";
+-    sha256 = "0cxxqmgp82qi2b1fljyfa38is94y8ghb2pd31nbyh8y4wnmi0x1s";
++    sha256 = "1phf90q30la50bdqhm9cqcw039wh4dwrxwa5l3zvsr5j72aak5ij";
+   };
+ 
+   patches = [
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 2ec97f882367..4a50a7493229 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -4,16 +4,16 @@
+ , runtimeShell, gsettings-desktop-schemas }:
+ 
+ let
+-  versionSuffix = "20191114203213.f73f97dac6";
++  versionSuffix = "20191211211104.cd9333f9fc";
+ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "5.0.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "5.1.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "e175e52a6355d8359d66ef4b445981b572c513754329d5c7f75ad7bb14ec348f";
++    sha256 = "0wqcb56wg6f4d49ln88krj7fhgy3zyb3f62yd5c17nym05anchwy";
+   };
+ 
+   nativeBuildInputs = [
