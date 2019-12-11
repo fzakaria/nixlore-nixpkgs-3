@@ -1,37 +1,27 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 18:36:42 +0000
-Message-ID: <75522.rc356765545@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc356759787@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc356759787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Wed, 11 Dec 2019 18:38:36 +0000
+Message-ID: <75494.rc356766416@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356765545
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356766416
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -1,6 +1,21 @@
+> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +    zlib
-> +    xlibs.libX11.out
-> +    xorg_sys_opengl.out
-> +    xlibs.libXrender.out
-> +    gcc-unwrapped.lib
-> +  ];
+> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
 > +
-> +in mkDerivation rec {
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
 
-[Afaik, and according to the docs: yes](https://nixos.org/nixpkgs/manual/#sec-language-qt)
-
-> Use mkDerivation instead of stdenv.mkDerivation. mkDerivation is a wrapper around stdenv.mkDerivation which applies some Qt-specific settings. This deriver accepts the same arguments as stdenv.mkDerivation; refer to Chapter 6, The Standard Environment for details.
->
-> To use another deriver instead of stdenv.mkDerivation, use mkDerivationWith:
-> 
->```
->mkDerivationWith myDeriver {
->  # ...
->}
->```
+Done, I have been able to remove some dependencies in the meantime. Was not sure how to name the commit since I'm not init at a given version.
