@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
-Date: Wed, 11 Dec 2019 07:04:39 +0000
-Message-ID: <75328.c564408880@nixpkgs.nixlore.dev>
-In-Reply-To: <75328@nixpkgs.nixlore.dev>
-References: <75328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-history: 2019-10-07 -> 2019-12-10
+Date: Wed, 11 Dec 2019 07:04:54 +0000
+Message-ID: <75434.c564408946@nixpkgs.nixlore.dev>
+In-Reply-To: <75434@nixpkgs.nixlore.dev>
+References: <75434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#issuecomment-564408880
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75434#issuecomment-564408946
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace on it :)
+@worldofpeace thanks for reviewing
