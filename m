@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 19:04:44 +0000
-Message-ID: <75522.rc356778981@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc356759787@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc356759787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/gitea: test basic git workflow
+Date: Wed, 11 Dec 2019 19:14:57 +0000
+Message-ID: <75492.rc356783881@nixpkgs.nixlore.dev>
+In-Reply-To: <75492.rc356750557@nixpkgs.nixlore.dev>
+References: <75492@nixpkgs.nixlore.dev> <75492.rc356750557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356778981
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75492#discussion_r356783881
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -1,6 +1,21 @@
+> diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+> @@ -6,64 +6,99 @@
 > [...]
-> +    zlib
-> +    xlibs.libX11.out
-> +    xorg_sys_opengl.out
-> +    xlibs.libXrender.out
-> +    gcc-unwrapped.lib
-> +  ];
-> +
-> +in mkDerivation rec {
+> -    '';
+> -  };
+> +      gitea_server.succeed(
+> +          "curl --fail -X POST http://localhost:3000/api/v1/user/repos "
+> +          + "-H 'Accept: application/json' -H 'Content-Type: application/json' "
+> +          + f"-H 'Authorization: token {api_token}'"
+> +          + ' -d \'{"auto_init":false, "description":"string", "license":"mit", "name":"repo", "private":false}\'''
+> +      )
 
-Hmm, https://github.com/NixOS/nixpkgs/pull/71089 is still not merged. I would suggest following it anyway so that we do not have to change it back soon  after.
+It should be, yes. Just an idea.
