@@ -1,52 +1,15 @@
-From: "Matt Huszagh" <huszaghmatt@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sympy: add antlr4 dep
-Date: Thu, 12 Dec 2019 04:01:48 +0000
-Message-ID: <75547.patch.a851551d3a50@nixpkgs.nixlore.dev>
-In-Reply-To: <75547@nixpkgs.nixlore.dev>
-References: <75547@nixpkgs.nixlore.dev>
+Subject: Re: Pytorch doesn't detect cuda 10-supported card
+Date: Thu, 12 Dec 2019 04:05:18 +0000
+Message-ID: <75079.c564840611@nixpkgs.nixlore.dev>
+In-Reply-To: <75079@nixpkgs.nixlore.dev>
+References: <75079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75547/commits/a851551d3a5091661c231b44d674f82a6cbd8056
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-564840611
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-antlr is necessary for sympy to be able to parse latex input.
----
- pkgs/development/python-modules/sympy/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
-index c09267662c17..1d30b527b2ab 100644
---- a/pkgs/development/python-modules/sympy/default.nix
-+++ b/pkgs/development/python-modules/sympy/default.nix
-@@ -1,9 +1,13 @@
- { lib
- , buildPythonPackage
-+, isPy3k
-+, isPy27
- , fetchPypi
- , fetchpatch
- , glibcLocales
- , mpmath
-+, antlr4-python3-runtime
-+, antlr4-python2-runtime
- }:
- 
- buildPythonPackage rec {
-@@ -17,7 +21,13 @@ buildPythonPackage rec {
- 
-   checkInputs = [ glibcLocales ];
- 
--  propagatedBuildInputs = [ mpmath ];
-+  propagatedBuildInputs = [
-+    mpmath
-+  ] ++ lib.optionals isPy3k [
-+    antlr4-python3-runtime
-+  ] ++ lib.optionals isPy27 [
-+    antlr4-python2-runtime
-+  ];
- 
-   # tests take ~1h
-   doCheck = false;
+My understanding is that PyTorch with CUDA doesn’t literally use OpenGL, but it uses the same symlink mechanism configured by the `hardware.opengl.enable` option to expose `libcuda`. Perhaps the option could be given a more accurate name or an alias or better documentation.
