@@ -1,47 +1,45 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Thu, 12 Dec 2019 23:38:11 +0000
-Message-ID: <75584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib/strings: Add floatToString
+Date: Thu, 12 Dec 2019 23:38:12 +0000
+Message-ID: <75584.patch.5ae3fb2c3804@nixpkgs.nixlore.dev>
+In-Reply-To: <75584@nixpkgs.nixlore.dev>
+References: <75584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584/commits/5ae3fb2c3804a74251c359d603e00bd947aaea15
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a main part of the implementation of NixOS/rfcs#42 (see https://github.com/Infinisil/rfcs/blob/config-option/rfcs/0042-config-option.md#part-1-1).
-
-Since that part of the RFC is fairly uncontroversial, I think we can merge this before the RFC is eventually accepted. This allows people to use such types in their NixOS options already.
-
-Ping @Profpatsch @rycee @aanderse @kampka
-
-###### Things done
-
-- [x] Tested that these types and generator combinations indeed can be used in modules.
-- [x] Write some tests
-- [x] Wrote documentation on how to use them..
-
-Here's a simple example module though:
-```nix
-{ lib, config, pkgs, ... }:
-let
-  format = pkgs.formats.json {};
-in {
-  options.settings = lib.mkOption {
-    type = format.type;
-    default = {};
-  };
-
-  config = {
-    settings.foo = 10;
-    settings.bar.baz = "Hello";
-    environment.etc.test.source = format.generate "config.json" config.settings;
-  };
-}
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75584
-base-commit: d807152c69bf2854631ff9b8706478c10b84401b
+ lib/strings.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 74e3eaa0722d..0baa942355c0 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -612,6 +612,22 @@ rec {
+   */
+   fixedWidthNumber = width: n: fixedWidthString width "0" (toString n);
+ 
++  /* Convert a float to a string, but emit a warning when precision is lost
++     during the conversion
++
++     Example:
++       floatToString 0.000001
++       => "0.000001"
++       floatToString 0.0000001
++       => trace: warning: Imprecise conversion from float to string 0.000000
++          "0.000000"
++  */
++  floatToString = float: let
++    result = toString float;
++    precise = float == builtins.fromJSON result;
++  in if precise then result
++    else lib.warn "Imprecise conversion from float to string ${result}" result;
++
+   /* Check whether a value can be coerced to a string */
+   isCoercibleToString = x:
+     builtins.elem (builtins.typeOf x) [ "path" "string" "null" "int" "float" "bool" ] ||
