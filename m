@@ -1,25 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
-Date: Thu, 12 Dec 2019 09:17:33 +0000
-Message-ID: <75449.rc357033128@nixpkgs.nixlore.dev>
-In-Reply-To: <75449.rc356361205@nixpkgs.nixlore.dev>
-References: <75449@nixpkgs.nixlore.dev> <75449.rc356361205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.12.17 -> 0.12.18
+Date: Thu, 12 Dec 2019 09:32:34 +0000
+Message-ID: <75544.r331094551@nixpkgs.nixlore.dev>
+In-Reply-To: <75544@nixpkgs.nixlore.dev>
+References: <75544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#discussion_r357033128
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75544#pullrequestreview-331094551
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-> @@ -865,8 +865,8 @@ default-package-overrides:
->    - haskell-gi-base ==0.23.0
->    - haskell-gi-overloading ==1.0
->    - haskell-lexer ==1.0.2
-> -  - haskell-lsp ==0.15.0.0
-> -  - haskell-lsp-types ==0.15.0.0
-> +  - haskell-lsp ==0.17.0.0
-> +  - haskell-lsp-types ==0.17.0.0
+Approved.
 
-I see. I'm working towards 1. then first :)
+works for me
+
+Reviewed-by: babariviere <babariviere@users.noreply.github.com>
