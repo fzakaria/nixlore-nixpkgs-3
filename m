@@ -1,34 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 0.12.17 -> 0.12.18
-Date: Thu, 12 Dec 2019 01:37:02 +0000
-Message-ID: <75544.patch.2ff2f5106303@nixpkgs.nixlore.dev>
-In-Reply-To: <75544@nixpkgs.nixlore.dev>
-References: <75544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] crystal: 0.31.1 -> 0.32.1
+Date: Thu, 12 Dec 2019 01:57:16 +0000
+Message-ID: <75545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75544/commits/2ff2f5106303fbd0be68161f7792cde8589173d6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75545
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hashicorp/terraform/releases/tag/v0.12.18
----
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 1bffafac882a..e7551c17ff90 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -112,8 +112,8 @@ in rec {
-   terraform_0_11-full = terraform_0_11.full;
- 
-   terraform_0_12 = pluggable (generic {
--    version = "0.12.17";
--    sha256 = "1pmvjbmzws5qjzz34dw0fcb6p36vafqs0h8i87g7lmhckb9bqihv";
-+    version = "0.12.18";
-+    sha256 = "1p2rvs9dw2rzzggf3q2lifwbd82b7xb3jpb4yz5nmggn5g22qlc1";
-     patches = [ ./provider-path.patch ];
-     passthru = { inherit plugins; };
-   });
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @manveru @david50407 @peterhoeg 
+
+Note: it may be worth switching building inputs across to use `llvm_8` so that it's matched to the official builds.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75545
+base-commit: 01dfd41455ca5665b05a4fb25472bd4f1d1a7bf8
