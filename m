@@ -1,17 +1,20 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snippetpixie: init at 1.2.2
-Date: Thu, 12 Dec 2019 23:07:15 +0000
-Message-ID: <75472.c565227061@nixpkgs.nixlore.dev>
-In-Reply-To: <75472@nixpkgs.nixlore.dev>
-References: <75472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdeApplications: kcalcore dependencies fix
+Date: Thu, 12 Dec 2019 23:25:41 +0000
+Message-ID: <75533.c565232214@nixpkgs.nixlore.dev>
+In-Reply-To: <75533@nixpkgs.nixlore.dev>
+References: <75533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472#issuecomment-565227061
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75533#issuecomment-565232214
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ianmjones Could you rewrite your history to [#75472 (comment)](https://github.com/NixOS/nixpkgs/pull/75472#discussion_r356797914)?
+@nyanloutre we updated poppler and it broke it, see https://github.com/KDE/kitinerary/commit/5e001bf0cc7651c4cbc2c43f4fc14e41bbfc71d6.
+That patch doesn't apply though, but the conflict is just an include.
+But even after this it doesn't build because other fixes need to be applied related to poppler.
 
-@worldofpeace Had a go, first time I've ever done that, so hopefully it's ok? I applied the maintainer list change first in the pick list, but it's date puts it second, hopefully that's not an issue.
+
+Perhaps we can just override `src` to the latest released version.
