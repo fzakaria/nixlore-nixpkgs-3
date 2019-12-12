@@ -1,43 +1,36 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Teensyduino package contains broken teensy-loader
-Date: Wed, 11 Dec 2019 23:46:50 +0000
-Message-ID: <75537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.send2trash: fix hash
+Date: Thu, 12 Dec 2019 00:18:08 +0000
+Message-ID: <75538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75537
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75538
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/75514
 
-The Teensyduino package contains a broken "teensy" binary (i.e. the Teensy Loader.)
+###### Things done
 
-It looks like there are libs missing from the resulting binary meaning code cannot be uploaded to the Teensy device.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-$ ./teensy
-./teensy: error while loading shared libraries: libcairo.so.2: cannot open shared object file: No such file or directory
-```
+###### Notify maintainers
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install Teensyduino
-2. Navigate to package directory
-3. Try to launch ./share/arduino/hardware/tools/teensy
-
-**Expected behavior**
-The binary should launch properly and without errors.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.1, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre204199.3140fa89c51, nixos-small-20.03pre202450.96c374f3bd1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75537
+GitHub: https://github.com/NixOS/nixpkgs/pull/75538
+base-commit: 98e57f8999cc88e3d4b2250adef51747ade5105e
