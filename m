@@ -1,28 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
-Date: Thu, 12 Dec 2019 21:37:55 +0000
-Message-ID: <75138.rc357383754@nixpkgs.nixlore.dev>
-In-Reply-To: <75138.patch.580a6f492abd@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev> <75138.patch.580a6f492abd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules-shrunk: preserve module priorities from build
+Date: Thu, 12 Dec 2019 21:53:09 +0000
+Message-ID: <75181.c565203796@nixpkgs.nixlore.dev>
+In-Reply-To: <75181@nixpkgs.nixlore.dev>
+References: <75181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#discussion_r357383754
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75181#issuecomment-565203796
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xapp/default.nix b/pkgs/development/python-modules/xapp/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    psutil
-> +    pygobject3
-> +    gtk3
-> +    gobject-introspection
-> +    cinnamon.xapps
-> +    polkit
-
-all of these should be from the `pkgs` attribute.
-so like `pkgs.polkit`.
+Thank you for double checking that. It is about ~200K on my system right now so that should be fine.
