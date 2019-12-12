@@ -1,82 +1,34 @@
 From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] Factor out a `toGNUCommandLine` utility
-Date: Thu, 12 Dec 2019 00:32:26 +0000
-Message-ID: <75539.patch.6d584c26143f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] Export toGNUCommandLine
+Date: Thu, 12 Dec 2019 00:32:27 +0000
+Message-ID: <75539.patch.a46679facd38@nixpkgs.nixlore.dev>
 In-Reply-To: <75539@nixpkgs.nixlore.dev>
 References: <75539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75539/commits/6d584c26143f68bf6963bc7fc5661e05d90f7ab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75539/commits/a46679facd38ef7031ea3a79def60b98e384f155
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ... as suggested by @roberth
----
- lib/cli.nix        | 18 +++++++++++-------
- lib/tests/misc.nix |  2 +-
- 2 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/lib/cli.nix b/lib/cli.nix
-index b6703b2ca825..f47625d2f537 100644
---- a/lib/cli.nix
-+++ b/lib/cli.nix
-@@ -1,6 +1,7 @@
- { lib }:
- 
--{ /* Automatically convert an attribute set to command-line options.
-+rec {
-+  /* Automatically convert an attribute set to command-line options.
- 
-      This helps protect against malformed command lines and also to reduce
-      boilerplate related to command-line construction for simple use cases.
-@@ -22,21 +23,24 @@
- 
-            verbose = true;
-          };
--       => " -X 'PUT' --data '{\"id\":0}' --retry '3' --url 'https://example.com/foo' --url 'https://example.com/bar' --verbose"
-+       => "'-X' 'PUT' '--data' '{\"id\":0}' '--retry' '3' '--url' 'https://example.com/foo' '--url' 'https://example.com/bar' '--verbose'"
-   */
-   encodeGNUCommandLine =
-+    options: attrs: lib.escapeShellArgs (toGNUCommandLine options attrs);
-+
-+  toGNUCommandLine =
-     { renderKey ?
-         key: if builtins.stringLength key == 1 then "-${key}" else "--${key}"
- 
-     , renderOption ?
-         key: value:
-           if value == null
--          then ""
--          else " ${renderKey key} ${lib.escapeShellArg value}"
-+          then []
-+          else [ (renderKey key) (builtins.toString value) ]
- 
--    , renderBool ? key: value: if value then " ${renderKey key}" else ""
-+    , renderBool ? key: value: lib.optional value (renderKey key)
- 
--    , renderList ? key: value: lib.concatMapStrings (renderOption key) value
-+    , renderList ? key: value: lib.concatMap (renderOption key) value
-     }:
-     options:
-       let
-@@ -48,5 +52,5 @@
-             else renderOption key value;
- 
-       in
--        lib.concatStrings (lib.mapAttrsToList render options);
-+        builtins.concatLists (lib.mapAttrsToList render options);
- }
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 29c5fad91f92..e47b48b5017d 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -460,6 +460,6 @@ runTests {
-            verbose = true;
-          };
- 
--    expected = " -X 'PUT' --data '{\"id\":0}' --retry '3' --url 'https://example.com/foo' --url 'https://example.com/bar' --verbose";
-+    expected = "'-X' 'PUT' '--data' '{\"id\":0}' '--retry' '3' '--url' 'https://example.com/foo' '--url' 'https://example.com/bar' '--verbose'";
-   };
- }
+Co-Authored-By: Robert Hensing <roberth@users.noreply.github.com>
+---
+ lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index a7b00f01e0df..be7d118969e1 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -121,7 +121,7 @@ let
+       isOptionType mkOptionType;
+     inherit (asserts)
+       assertMsg assertOneOf;
+-    inherit (cli) encodeGNUCommandLine;
++    inherit (cli) encodeGNUCommandLine toGNUCommandLine;
+     inherit (debug) addErrorContextToAttrs traceIf traceVal traceValFn
+       traceXMLVal traceXMLValMarked traceSeq traceSeqN traceValSeq
+       traceValSeqFn traceValSeqN traceValSeqNFn traceShowVal
