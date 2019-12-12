@@ -1,17 +1,17 @@
-From: "waiting-for-dev" <waiting-for-dev@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rails: init at 6.0.1
-Date: Thu, 12 Dec 2019 06:59:48 +0000
-Message-ID: <74925.c564877534@nixpkgs.nixlore.dev>
-In-Reply-To: <74925@nixpkgs.nixlore.dev>
-References: <74925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.numpy: consistent mklSupport attribute
+Date: Thu, 12 Dec 2019 07:10:38 +0000
+Message-ID: <74894.c564880345@nixpkgs.nixlore.dev>
+In-Reply-To: <74894@nixpkgs.nixlore.dev>
+References: <74894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74925#issuecomment-564877534
-X-GitHub-Login: waiting-for-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74894#issuecomment-564880345
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I use bundlerEnv to work with rails at work, and tbh I'm not sure if would be useful to add rails as regular expression to nixpkgs.
+> If another blas implementation were to pop up, I'd probably prefer renaming this field everywhere to blasProvider and switching on it. 
 
-The only but not minor benefit would be to be able to execute `rails new` when you start a fresh new project. Once the project is created, you don't need it anymore. Right now you have to workaround this creating a `Gemfile` with only rails, then `bundix` + `nix-shell` + `rails new` and `bundix` + `nix-shell` again for the new `Gemfile`, which is a bit of a PAIN :)
+Right. And should the value be a package, or a string? If its a package, how do we know which blas it is? Right now we know because of the `passthru` attribute that sets it. Therefore, there's no need for a special attribute.
