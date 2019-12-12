@@ -1,37 +1,52 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.sympy: add antlr4 dep
-Date: Thu, 12 Dec 2019 05:03:20 +0000
-Message-ID: <75549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sympy: add antlr4 dep
+Date: Thu, 12 Dec 2019 05:03:21 +0000
+Message-ID: <75549.patch.a851551d3a50@nixpkgs.nixlore.dev>
+In-Reply-To: <75549@nixpkgs.nixlore.dev>
+References: <75549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75549/commits/a851551d3a5091661c231b44d674f82a6cbd8056
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-antlr is necessary for sympy to be able to parse latex input (see the bottom of [this page](https://docs.sympy.org/latest/modules/parsing.html?highlight=latex)).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+antlr is necessary for sympy to be able to parse latex input.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75549
-base-commit: 481a00f3b1194c11d348cdf3a948f57a8002fa12
+ pkgs/development/python-modules/sympy/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
+index c09267662c17..1d30b527b2ab 100644
+--- a/pkgs/development/python-modules/sympy/default.nix
++++ b/pkgs/development/python-modules/sympy/default.nix
+@@ -1,9 +1,13 @@
+ { lib
+ , buildPythonPackage
++, isPy3k
++, isPy27
+ , fetchPypi
+ , fetchpatch
+ , glibcLocales
+ , mpmath
++, antlr4-python3-runtime
++, antlr4-python2-runtime
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,7 +21,13 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ glibcLocales ];
+ 
+-  propagatedBuildInputs = [ mpmath ];
++  propagatedBuildInputs = [
++    mpmath
++  ] ++ lib.optionals isPy3k [
++    antlr4-python3-runtime
++  ] ++ lib.optionals isPy27 [
++    antlr4-python2-runtime
++  ];
+ 
+   # tests take ~1h
+   doCheck = false;
