@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sympy: add antlr4 dep
-Date: Thu, 12 Dec 2019 09:02:31 +0000
-Message-ID: <75549.c564914166@nixpkgs.nixlore.dev>
-In-Reply-To: <75549@nixpkgs.nixlore.dev>
-References: <75549@nixpkgs.nixlore.dev>
+Subject: Re: Pytorch doesn't detect cuda 10-supported card
+Date: Thu, 12 Dec 2019 09:13:11 +0000
+Message-ID: <75079.c564917914@nixpkgs.nixlore.dev>
+In-Reply-To: <75079@nixpkgs.nixlore.dev>
+References: <75079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75549#issuecomment-564914166
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-564917914
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it a mandatory dependency (that is, it is in `install_requires`), or an optional dependency?
+It looks like `tensorflow` pulls in `nvidia_x11` as a build input instead of locating it through the runtime symlink, which means you need to rebuild `tensorflow` for every kernel update and every new Nvidia driver release. Seems like a worse tradeoff to me.
