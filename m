@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: init at 1.2.00.32451
-Date: Thu, 12 Dec 2019 13:17:36 +0000
-Message-ID: <75505.rc357138807@nixpkgs.nixlore.dev>
-In-Reply-To: <75505.patch.8dbf931593a3@nixpkgs.nixlore.dev>
-References: <75505@nixpkgs.nixlore.dev> <75505.patch.8dbf931593a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: v2.0.4 -> v2.0.6
+Date: Thu, 12 Dec 2019 13:19:15 +0000
+Message-ID: <75483.merged.1576156755@nixpkgs.nixlore.dev>
+In-Reply-To: <75483@nixpkgs.nixlore.dev>
+References: <75483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75505#discussion_r357138807
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75483
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +
-> +let
-> +
-> +  version = "1.2.00.32451";
-> +
-> +in
-> +
-> +stdenv.mkDerivation {
-
-```suggestion
-stdenv.mkDerivation rec {
-```
-
-this allows self-referencing in the set, so you can move `version` into it and not inherit it.
+Merged into master as 10fbebcfc6f66c4d41a49ff3610919c0f5f04ecc.
