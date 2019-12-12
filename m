@@ -1,156 +1,51 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] buildRustCrate: move the color loggign & remove some runtime checks
-Date: Thu, 12 Dec 2019 14:21:08 +0000
-Message-ID: <75563.patch.50b2ef28f72a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] buildRustCrate: use tr instead of sed (it reads a bit nicer)
+Date: Thu, 12 Dec 2019 14:21:09 +0000
+Message-ID: <75563.patch.db55d1f89d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <75563@nixpkgs.nixlore.dev>
 References: <75563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75563/commits/50b2ef28f72a824efc0dde96094133fc07a36433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75563/commits/db55d1f89d3ee2aa0019aceb40c233d509eb2811
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The expression is already long and confusing enough without the color
-stuff sprinkled in. Moving it to a dedicated file makes sense.
-
-I switched a bit of the color support code to pure Nix since there
-wasn't much point in doing that in bash while we can just do it in Nix.
+I already have a few changes in here that will trigger rebuilds so I
+might as well do that substitution now.
 ---
- .../rust/build-rust-crate/build-crate.nix     | 10 ----
- .../rust/build-rust-crate/default.nix         | 52 ++++++-------------
- .../rust/build-rust-crate/log.nix             | 33 ++++++++++++
- 3 files changed, 48 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/build-support/rust/build-rust-crate/log.nix
+ pkgs/build-support/rust/build-rust-crate/build-crate.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-index 2cac9df91663..c3880a1fc877 100644
+index c3880a1fc877..be678ce927bd 100644
 --- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
 +++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-@@ -15,16 +15,6 @@
-     rustcMeta = "-C metadata=${metadata} -C extra-filename=-${metadata}";
-   in ''
-     runHook preBuild
--    norm=""
--    bold=""
--    green=""
--    boldgreen=""
--    if [[ "${colors}" == "always" ]]; then
--      norm="$(printf '\033[0m')" #returns to "normal"
--      bold="$(printf '\033[0;1m')" #set bold
--      green="$(printf '\033[0;32m')" #set green
--      boldgreen="$(printf '\033[0;1;32m')" #set bold, and set green.
--    fi
-     ${echo_build_heading colors}
-     ${noisily colors verbose}
+@@ -36,7 +36,7 @@
  
-diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-index 7a3cd12afe0e..67e2106ef981 100644
---- a/pkgs/build-support/rust/build-rust-crate/default.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/default.nix
-@@ -14,7 +14,7 @@ let
-       else stdenv.hostPlatform.parsed.kernel.name;
+     build_bin() {
+       crate_name=$1
+-      crate_name_=$(echo $crate_name | sed -e "s/-/_/g")
++      crate_name_=$(echo $crate_name | tr '-' '_')
+       main_file=""
+       if [[ ! -z $2 ]]; then
+         main_file=$2
+@@ -54,7 +54,7 @@
  
-     makeDeps = dependencies: crateRenames:
--      (lib.concatMapStringsSep " " (dep:
-+      lib.concatMapStringsSep " " (dep:
-         let
-           extern = lib.replaceStrings ["-"] ["_"] dep.libName;
-           name = if lib.hasAttr dep.crateName crateRenames then
-@@ -25,42 +25,20 @@ let
-            " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}.rlib"
-          else
-            " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}${stdenv.hostPlatform.extensions.sharedLibrary}")
--      ) dependencies);
--
--    echo_build_heading = colors: ''
--      echo_build_heading() {
--       start=""
--       end=""
--       if [[ "${colors}" == "always" ]]; then
--         start="$(printf '\033[0;1;32m')" #set bold, and set green.
--         end="$(printf '\033[0m')" #returns to "normal"
--       fi
--       if (( $# == 1 )); then
--         echo "$start""Building $1""$end"
--       else
--         echo "$start""Building $1 ($2)""$end"
--       fi
--      }
--    '';
--    noisily = colors: verbose: ''
--      noisily() {
--        start=""
--        end=""
--        if [[ "${colors}" == "always" ]]; then
--          start="$(printf '\033[0;1;32m')" #set bold, and set green.
--          end="$(printf '\033[0m')" #returns to "normal"
--        fi
--	${lib.optionalString verbose ''
--            echo -n "$start"Running "$end"
--            echo $@
--	''}
--	$@
--      }
--    '';
--
--    configureCrate = import ./configure-crate.nix { inherit lib stdenv echo_build_heading noisily makeDeps; };
--    buildCrate = import ./build-crate.nix { inherit lib stdenv echo_build_heading noisily makeDeps rust; };
--    installCrate = import ./install-crate.nix;
-+      ) dependencies;
-+
-+
-+   inherit (import ./log.nix { inherit lib; }) noisily echo_build_heading;
-+
-+   configureCrate = import ./configure-crate.nix {
-+     inherit lib stdenv echo_build_heading noisily makeDeps;
-+   };
-+
-+   buildCrate = import ./build-crate.nix {
-+     inherit lib stdenv echo_build_heading noisily makeDeps rust;
-+   };
-+
-+   installCrate = import ./install-crate.nix;
- in
  
- crate_: lib.makeOverridable ({ rust, release, verbose, features, buildInputs, crateOverrides,
-diff --git a/pkgs/build-support/rust/build-rust-crate/log.nix b/pkgs/build-support/rust/build-rust-crate/log.nix
-new file mode 100644
-index 000000000000..25181c787e2c
---- /dev/null
-+++ b/pkgs/build-support/rust/build-rust-crate/log.nix
-@@ -0,0 +1,33 @@
-+{ lib }:
-+{
-+  echo_build_heading = colors: ''
-+    echo_build_heading() {
-+     start=""
-+     end=""
-+     ${lib.optionalString (colors == "always") ''
-+       start="$(printf '\033[0;1;32m')" #set bold, and set green.
-+       end="$(printf '\033[0m')" #returns to "normal"
-+     ''}
-+     if (( $# == 1 )); then
-+       echo "$start""Building $1""$end"
-+     else
-+       echo "$start""Building $1 ($2)""$end"
-+     fi
-+    }
-+  '';
-+  noisily = colors: verbose: ''
-+    noisily() {
-+      start=""
-+      end=""
-+      ${lib.optionalString (colors == "always") ''
-+        start="$(printf '\033[0;1;32m')" #set bold, and set green.
-+        end="$(printf '\033[0m')" #returns to "normal"
-+      ''}
-+  	  ${lib.optionalString verbose ''
-+        echo -n "$start"Running "$end"
-+        echo $@
-+  	  ''}
-+  	  $@
-+    }
-+  '';
-+}
+     EXTRA_LIB=""
+-    CRATE_NAME=$(echo ${libName} | sed -e "s/-/_/g")
++    CRATE_NAME=$(echo ${libName} | tr '-' '_')
+ 
+     if [[ -e target/link_ ]]; then
+       EXTRA_BUILD="$(cat target/link_) $EXTRA_BUILD"
+@@ -108,7 +108,7 @@
+         # https://github.com/rust-lang/cargo/blob/90fc9f620190d5fa3c80b0c8c65a1e1361e6b8ae/src/cargo/util/toml/targets.rs#L308-L325
+ 
+         # the first two cases are the "new" default IIRC
+-        BIN_NAME_=$(echo $BIN_NAME | sed -e 's/-/_/g')
++        BIN_NAME_=$(echo $BIN_NAME | tr '-' '_')
+         FILES=( "src/bin/$BIN_NAME.rs" "src/bin/$BIN_NAME/main.rs" "src/bin/$BIN_NAME_.rs" "src/bin/$BIN_NAME_/main.rs" "src/bin/main.rs" "src/main.rs" )
+ 
+         if ! [ -e "${libPath}" -o -e src/lib.rs -o -e "src/${libName}.rs" ]; then
