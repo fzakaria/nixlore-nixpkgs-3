@@ -1,16 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edbrowse: 3.7.4 -> 3.7.6
-Date: Thu, 12 Dec 2019 18:41:49 +0000
-Message-ID: <75087.c565132114@nixpkgs.nixlore.dev>
-In-Reply-To: <75087@nixpkgs.nixlore.dev>
-References: <75087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdftk: reinit at 3.0.8
+Date: Thu, 12 Dec 2019 18:42:02 +0000
+Message-ID: <75534.c565132187@nixpkgs.nixlore.dev>
+In-Reply-To: <75534@nixpkgs.nixlore.dev>
+References: <75534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75087#issuecomment-565132114
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75534#issuecomment-565132187
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@equirosa just added a commit to update the hash of the source archive.
-Without it, we were still building the v3.7.4 with the sources available from the cache and matching the give SHA256 hash.
+> Diff looks fine. I wonder if it is a good idea to have both for some time (so that there is an easy way to the old one in case something rare is found).
+>
+
+I've added a copy as pdftk-legacy, maybe after the next release that can be removed. 
+
+> The succesful build that prints a ton of Java compilation errors looks scary…
+
+It worked because those wrongly encoded chars were only in comments, I've fixed the gradle call so it's not as scary now.
