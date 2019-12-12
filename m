@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.send2trash: fix hash
-Date: Thu, 12 Dec 2019 00:31:28 +0000
-Message-ID: <75538.r330931233@nixpkgs.nixlore.dev>
-In-Reply-To: <75538@nixpkgs.nixlore.dev>
-References: <75538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.28.0 -> 0.29.0
+Date: Thu, 12 Dec 2019 00:31:48 +0000
+Message-ID: <75530.merged.1576110708@nixpkgs.nixlore.dev>
+In-Reply-To: <75530@nixpkgs.nixlore.dev>
+References: <75530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75538#pullrequestreview-330931233
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75530
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-of borg was able to build ilt
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as a8d70a07dfb90c4462f5d64af660189c70787eb7.
