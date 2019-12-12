@@ -1,27 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
-Date: Thu, 12 Dec 2019 21:18:45 +0000
-Message-ID: <75138.rc357375857@nixpkgs.nixlore.dev>
-In-Reply-To: <75138.rc357369665@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev> <75138.rc357369665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snippetpixie: init at 1.2.2
+Date: Thu, 12 Dec 2019 21:23:28 +0000
+Message-ID: <75472.c565192852@nixpkgs.nixlore.dev>
+In-Reply-To: <75472@nixpkgs.nixlore.dev>
+References: <75472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#discussion_r357375857
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472#issuecomment-565192852
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    chmod +x schemas/meson_install_schemas.py # patchShebangs requires executable file
-> +
-> +    # seems to be broken in PR, please fix @worldofpeace
-> +    mv ./files/usr/bin/pastebin ./scripts/pastebin
-> +    mv ./files/usr/bin/upload-system-info ./scripts/upload-system-info
-> +    mv ./files/usr/bin/xfce4-set-wallpaper ./scripts/xfce4-set-wallpaper
+@worldofpeace Thanks for the steps to reproduce the error, I can reproduce, but I also have no idea why it doesn't find the default desktop file that's right there in `./result/share/applications/com.github.bytepixie.snippetpixie.desktop` when running `./result/bin/com.github.bytepixie.snippetpixie`.
 
-Added note
+When running the installed version all seems to be fine, I get a properly generated `~/.config/autostart/com.github.bytepixie.snippetpixie.desktop` file based on the original. ¯\\_(ツ)_/¯
+
+For example, I got that shrug above with my ``shrug` `` abbreviation while writing this in Quilter, running in SwayWM, on NixOS 19.09!
