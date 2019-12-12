@@ -1,24 +1,31 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dotnet-sdk: Allow multiple packages
-Date: Thu, 12 Dec 2019 14:24:51 +0000
-Message-ID: <73262.c565027587@nixpkgs.nixlore.dev>
-In-Reply-To: <73262@nixpkgs.nixlore.dev>
-References: <73262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vym: 2.6.11 -> 2.7.0
+Date: Thu, 12 Dec 2019 22:07:47 +0000
+Message-ID: <73483.r331557294@nixpkgs.nixlore.dev>
+In-Reply-To: <73483@nixpkgs.nixlore.dev>
+References: <73483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#issuecomment-565027587
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73483#pullrequestreview-331557294
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only tried it with v3.1 (stable) of the SDK yet but that has been working without any issues for quite a few project.
+Approved.
 
-Since 3.1 is stable by now it should also be added to the list.
-To save you some time this is what I've used:
+Result of `nix-review pr 73483` [1](https://github.com/Mic92/nix-review)
+
+  1 package were build:
+- vym
+
+---
+```console
+$ ./results/vym/bin/vym --version
+VYM - View Your Mind (c) 2004-2019 Uwe Drechsel 
+   Version: 2.7.0
+Build date: 2019-04-14
+  Codename: Production release
 ```
-sdk_3_1 = buildNetCoreSdk {
-  version = "3.1.100";
-  sha512 = "0hvshwsgbm6v5hc1plzdzx8bwsdna2167fnfhxpysqs5mz7crsa4f13m4cxhrbn64lasqz2007nhdrlpgaqvgll6q8736h884aaw5sj";
-};
-```
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
