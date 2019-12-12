@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: Allow specification of dependencies
-Date: Tue, 03 Dec 2019 22:20:54 +0000
-Message-ID: <56840.c561383758@nixpkgs.nixlore.dev>
-In-Reply-To: <56840@nixpkgs.nixlore.dev>
-References: <56840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pypandoc: 1.4 -> 2019-03-01
+Date: Thu, 12 Dec 2019 16:00:17 +0000
+Message-ID: <56592.c565068920@nixpkgs.nixlore.dev>
+In-Reply-To: <56592@nixpkgs.nixlore.dev>
+References: <56592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56840#issuecomment-561383758
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56592#issuecomment-565068920
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Judging by a recent response [1] (read the last paragraph), the upstream is not looking to provide full coverage for dependencies.
-
-[1] https://tug.org/pipermail/tex-live/2019-December/044520.html
+Would be great to get this merged soon as I am currently trying to a package that depends on `pypandoc`.
