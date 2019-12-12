@@ -1,25 +1,28 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxc launch fails: Too many open files (regression from 19.09)
-Date: Thu, 12 Dec 2019 18:44:51 +0000
-Message-ID: <75467.c565133205@nixpkgs.nixlore.dev>
-In-Reply-To: <75467@nixpkgs.nixlore.dev>
-References: <75467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edbrowse: 3.7.4 -> 3.7.6
+Date: Thu, 12 Dec 2019 19:01:24 +0000
+Message-ID: <75087.r331454293@nixpkgs.nixlore.dev>
+In-Reply-To: <75087@nixpkgs.nixlore.dev>
+References: <75087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75467#issuecomment-565133205
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75087#pullrequestreview-331454293
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also had this issue and fixed it by adding `LimitNOFILE = 65536;` to the systemd unit for LXD. E.g. something like this (maybe someone has time to make a PR, I'm not using the official module, but it shouldn't make a difference):
-```nix
-      serviceConfig = {
-        ExecStart = "@${pkgs.lxd.bin}/bin/lxd lxd --group lxd";
-        Type = "simple";
-        KillMode = "process"; # when stopping, leave the containers alone
-        LimitNOFILE = 65536;
-      };
+Approved.
+
+Result of `nix-review pr 75087`
+
+  1 package were build:
+- edbrowse
+
+---
+```console
+$ ./results/edbrowse/bin/edbrowse -v
+3.7.6
 ```
 
-The upstream recommendation is even higher (1048576): https://github.com/lxc/lxd/blob/master/doc/production-setup.md
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
