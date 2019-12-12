@@ -1,15 +1,25 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pytorch doesn't detect cuda 10-supported card
-Date: Thu, 12 Dec 2019 09:13:11 +0000
-Message-ID: <75079.c564917914@nixpkgs.nixlore.dev>
-In-Reply-To: <75079@nixpkgs.nixlore.dev>
-References: <75079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
+Date: Thu, 12 Dec 2019 09:17:33 +0000
+Message-ID: <75449.rc357033128@nixpkgs.nixlore.dev>
+In-Reply-To: <75449.rc356361205@nixpkgs.nixlore.dev>
+References: <75449@nixpkgs.nixlore.dev> <75449.rc356361205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-564917914
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#discussion_r357033128
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `tensorflow` pulls in `nvidia_x11` as a build input instead of locating it through the runtime symlink, which means you need to rebuild `tensorflow` for every kernel update and every new Nvidia driver release. Seems like a worse tradeoff to me.
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -865,8 +865,8 @@ default-package-overrides:
+>    - haskell-gi-base ==0.23.0
+>    - haskell-gi-overloading ==1.0
+>    - haskell-lexer ==1.0.2
+> -  - haskell-lsp ==0.15.0.0
+> -  - haskell-lsp-types ==0.15.0.0
+> +  - haskell-lsp ==0.17.0.0
+> +  - haskell-lsp-types ==0.17.0.0
+
+I see. I'm working towards 1. then first :)
