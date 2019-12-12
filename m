@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazzy: 0.12.0 -> 0.13.0
-Date: Thu, 12 Dec 2019 13:39:44 +0000
-Message-ID: <75419.c565010680@nixpkgs.nixlore.dev>
-In-Reply-To: <75419@nixpkgs.nixlore.dev>
-References: <75419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add GNU threading and Fortran libraries to MKL package
+Date: Thu, 12 Dec 2019 13:45:29 +0000
+Message-ID: <75526.r331238300@nixpkgs.nixlore.dev>
+In-Reply-To: <75526@nixpkgs.nixlore.dev>
+References: <75526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75419#issuecomment-565010680
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75526#pullrequestreview-331238300
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+The commit message should mention `mkl`
