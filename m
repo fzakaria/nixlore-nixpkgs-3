@@ -1,15 +1,27 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3packages.stytra: init at 0.8.26
-Date: Thu, 12 Dec 2019 20:40:57 +0000
-Message-ID: <72353.c565177624@nixpkgs.nixlore.dev>
-In-Reply-To: <72353@nixpkgs.nixlore.dev>
-References: <72353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: install desktop file and pixmaps
+Date: Thu, 12 Dec 2019 20:47:49 +0000
+Message-ID: <72418.rc357363231@nixpkgs.nixlore.dev>
+In-Reply-To: <72418.rc347146378@nixpkgs.nixlore.dev>
+References: <72418@nixpkgs.nixlore.dev> <72418.rc347146378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72353#issuecomment-565177624
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72418#discussion_r357363231
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jonringer. This is ready for final review
+> diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
+> @@ -14,6 +18,16 @@ stdenv.mkDerivation rec{
+> [...]
+>  
+> +  desktop = optional withGui (fetchurl {
+> +    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/${majorVersion}/debian/bitcoin-qt.desktop";
+> +    sha256 = "0cpna0nxcd1dw3nnzli36nf9zj28d2g9jf5y0zl9j18lvanvniha";
+> +  });
+> +
+> +  pixmap = optional withGui (fetchurl {
+> +    url = "https://raw.githubusercontent.com/bitcoin/bitcoin/v${version}/src/qt/res/src/bitcoin.svg";
+
+Ok, i fixed url
