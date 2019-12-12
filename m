@@ -1,41 +1,93 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] buildRustCrate: document and cleanup the symbol seeding
-Date: Thu, 12 Dec 2019 14:21:10 +0000
-Message-ID: <75563.patch.f4aeabd04a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] buildRustCrate: rename `makeDeps` function to `mkRustcDepArgs`
+Date: Thu, 12 Dec 2019 14:21:11 +0000
+Message-ID: <75563.patch.d37f0011648a@nixpkgs.nixlore.dev>
 In-Reply-To: <75563@nixpkgs.nixlore.dev>
 References: <75563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75563/commits/f4aeabd04a6f5c0daffebce808e0ea0301266af0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75563/commits/d37f0011648a97b9dce94572a52c48cfd77933a6
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That code had been in the derivation for a while but no explanation was
-given why that is needed. It might be helpful to our future selfs to
-document why things are done the way they are.
+This should carry the function better then `makeDeps` as it isn't
+producing deps but the rustc arguments required to link against those.
 ---
- pkgs/build-support/rust/build-rust-crate/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/build-support/rust/build-rust-crate/build-crate.nix | 4 ++--
+ .../rust/build-rust-crate/configure-crate.nix            | 4 ++--
+ pkgs/build-support/rust/build-rust-crate/default.nix     | 9 +++++----
+ 3 files changed, 9 insertions(+), 8 deletions(-)
 
+diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+index be678ce927bd..067a044eee53 100644
+--- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, echo_build_heading, noisily, makeDeps, rust }:
++{ lib, stdenv, echo_build_heading, noisily, mkRustcDepArgs, rust }:
+ { crateName,
+   dependencies,
+   crateFeatures, crateRenames, libName, release, libPath,
+@@ -7,7 +7,7 @@
+ 
+   let
+ 
+-    deps = makeDeps dependencies crateRenames;
++    deps = mkRustcDepArgs dependencies crateRenames;
+     rustcOpts =
+       lib.foldl' (opts: opt: opts + " " + opt)
+         (if release then "-C opt-level=3" else "-C debuginfo=2")
+diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+index fe0cc7d54e41..efc538f0fd61 100644
+--- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, echo_build_heading, noisily, makeDeps }:
++{ lib, stdenv, echo_build_heading, noisily, mkRustcDepArgs }:
+ { build
+ , buildDependencies
+ , colors
+@@ -25,7 +25,7 @@ let version_ = lib.splitString "-" crateVersion;
+     rustcOpts = lib.foldl' (opts: opt: opts + " " + opt)
+         (if release then "-C opt-level=3" else "-C debuginfo=2")
+         (["-C codegen-units=$NIX_BUILD_CORES"] ++ extraRustcOpts);
+-    buildDeps = makeDeps buildDependencies crateRenames;
++    buildDeps = mkRustcDepArgs buildDependencies crateRenames;
+     authors = lib.concatStringsSep ":" crateAuthors;
+     optLevel = if release then 3 else 0;
+     completeDepsDir = lib.concatStringsSep " " completeDeps;
 diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-index 67e2106ef981..7cd99324dbca 100644
+index 7cd99324dbca..fc43d78650aa 100644
 --- a/pkgs/build-support/rust/build-rust-crate/default.nix
 +++ b/pkgs/build-support/rust/build-rust-crate/default.nix
-@@ -93,8 +93,13 @@ stdenv.mkDerivation (rec {
-     libName = if crate ? libName then crate.libName else crate.crateName;
-     libPath = if crate ? libPath then crate.libPath else "";
+@@ -13,7 +13,9 @@ let
+       then "macos"
+       else stdenv.hostPlatform.parsed.kernel.name;
  
--    depsMetadata = lib.foldl' (str: dep: str + dep.metadata) "" (dependencies ++ buildDependencies);
--    metadata = lib.substring 0 10 (builtins.hashString "sha256" (crateName + "-" + crateVersion + "___" + toString crateFeatures + "___" + depsMetadata ));
-+    # Seed the symbol hashes with something unique every time.
-+    # https://doc.rust-lang.org/1.0.0/rustc/metadata/loader/index.html#frobbing-symbols
-+    metadata = let
-+      depsMetadata = lib.foldl' (str: dep: str + dep.metadata) "" (dependencies ++ buildDependencies);
-+      hashedMetadata = builtins.hashString "sha256"
-+        (crateName + "-" + crateVersion + "___" + toString crateFeatures + "___" + depsMetadata);
-+      in lib.substring 0 10 hashedMetadata;
+-    makeDeps = dependencies: crateRenames:
++    # Create rustc arguments to link against the given list of dependencies and
++    # renames
++    mkRustcDepArgs = dependencies: crateRenames:
+       lib.concatMapStringsSep " " (dep:
+         let
+           extern = lib.replaceStrings ["-"] ["_"] dep.libName;
+@@ -27,15 +29,14 @@ let
+            " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}${stdenv.hostPlatform.extensions.sharedLibrary}")
+       ) dependencies;
  
-     crateBin = if crate ? crateBin then
-        lib.foldl' (bins: bin: let
+-
+    inherit (import ./log.nix { inherit lib; }) noisily echo_build_heading;
+ 
+    configureCrate = import ./configure-crate.nix {
+-     inherit lib stdenv echo_build_heading noisily makeDeps;
++     inherit lib stdenv echo_build_heading noisily mkRustcDepArgs;
+    };
+ 
+    buildCrate = import ./build-crate.nix {
+-     inherit lib stdenv echo_build_heading noisily makeDeps rust;
++     inherit lib stdenv echo_build_heading noisily mkRustcDepArgs rust;
+    };
+ 
+    installCrate = import ./install-crate.nix;
