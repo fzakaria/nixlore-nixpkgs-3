@@ -1,44 +1,37 @@
-From: "Christopher A. Williamson" <home@chrisaw.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add missing dependencies for teensy-loader
-Date: Thu, 12 Dec 2019 13:21:18 +0000
-Message-ID: <75560.patch.7da2fd1b278e@nixpkgs.nixlore.dev>
-In-Reply-To: <75560@nixpkgs.nixlore.dev>
-References: <75560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] quartus: init at 19.1.0.670
+Date: Thu, 12 Dec 2019 13:34:17 +0000
+Message-ID: <75561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75560/commits/7da2fd1b278e97a9953a6ea9bfb03a2fab1c235e
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/arduino/arduino-core/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/arduino/arduino-core/default.nix b/pkgs/development/arduino/arduino-core/default.nix
-index 840fbff60ebd..da94210f7485 100644
---- a/pkgs/development/arduino/arduino-core/default.nix
-+++ b/pkgs/development/arduino/arduino-core/default.nix
-@@ -32,6 +32,7 @@ let
- 
-   teensy_libpath = stdenv.lib.makeLibraryPath [
-     atk
-+    cairo
-     expat
-     fontconfig
-     freetype
-@@ -42,11 +43,13 @@ let
-     libpng12
-     libusb
-     pango
-+    udev
-     xorg.libSM
-     xorg.libX11
-     xorg.libXext
-     xorg.libXft
-     xorg.libXinerama
-+    xorg.libXxf86vm
-     zlib
-   ];
-   teensy_architecture =
+Add Quartus Prime software for programming Intel FPGAs. There are unfortunately no open-source alternatives.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+This is a new package - should i add myself as a maintainer, even though I don't have commit access to nixpkgs?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75561
+base-commit: acadaa800b566f6237d12428044662e9ec942097
