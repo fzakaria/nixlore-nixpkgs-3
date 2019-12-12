@@ -1,39 +1,37 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: munin-node cannot start
-Date: Thu, 12 Dec 2019 11:31:54 +0000
-Message-ID: <70930.c564969479@nixpkgs.nixlore.dev>
-In-Reply-To: <70930@nixpkgs.nixlore.dev>
-References: <70930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.xserver.imwheel: add module
+Date: Thu, 12 Dec 2019 22:52:23 +0000
+Message-ID: <71052.rc357412073@nixpkgs.nixlore.dev>
+In-Reply-To: <71052.rc346078979@nixpkgs.nixlore.dev>
+References: <71052@nixpkgs.nixlore.dev> <71052.rc346078979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70930#issuecomment-564969479
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r357412073
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This configuration has no perl error but claims that there are no nodes:
-```
-        services.munin-cron = {
-          enable = true;
-          hosts = ''
-            [${config.networking.hostName}]
-            address localhost
-          '';
-        };
-        services.munin-node = {
-          enable = true;
-          extraAutoPlugins = map (plugin: (/. + "${builtins.unsafeDiscardStringContext pkgs.munin.out}/lib/plugins/${plugin}")) [
-            "swap" "threads" "load" "acpi" "proc" "processes" "df"
-          ];
-        };
+> diff --git a/nixos/modules/services/x11/imwheel.nix b/nixos/modules/services/x11/imwheel.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  {
+> +    options = {
+> +      services.xserver.imwheel = {
+> +        enable = mkEnableOption "IMWheel service";
+> +
+> +        options = mkOption {
+> +          type = types.listOf types.str;
+> +          default = ["--detach" "--buttons 45" "--kill"];
+
+Hm okay I can see the `buttons` default being reasonable, but `--detach` and maybe `--kill` too can imo be added like
+```nix
+{
+  ExecStart = "${pkgs.imwheel}/bin/imwheel" + escapeShellArgs ([
+    "--detach"
+    "--kill"
+  ] ++ cfg.extraOptions);
+}
 ```
 
-```
-munin-cron.service: Main process exited, code=exited, status=1/FAILURE
-munin-cron.service: Failed with result 'exit-code'.
-Failed to start batch Munin master programs.
-munin-cron.service: Consumed 637ms CPU time, received 100B IP traffic, sent 140B IP traffic.
-```
-
-The directory `/etc/munin/plugins/` is empty.
+This means even when the user doesn't specify them in `extraOptions`, they still get added, and the expectation is that users won't add `--detach` in `extraOptions`. It should feel like "Extra options in addition to the ones NixOS adds on its own because they always make sense to use"
