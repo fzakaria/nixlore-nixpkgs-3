@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_3: init at 3.0.100
-Date: Wed, 11 Dec 2019 22:24:09 +0000
-Message-ID: <69392.c564760786@nixpkgs.nixlore.dev>
-In-Reply-To: <69392@nixpkgs.nixlore.dev>
-References: <69392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel/modules-closure.sh v2: fix the modules closure
+Date: Thu, 12 Dec 2019 09:09:55 +0000
+Message-ID: <69511.rc357029520@nixpkgs.nixlore.dev>
+In-Reply-To: <69511.rc356664529@nixpkgs.nixlore.dev>
+References: <69511@nixpkgs.nixlore.dev> <69511.rc356664529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69392#issuecomment-564760786
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69511#discussion_r357029520
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm probably going to close this in favor of #73262, solves the issue of the default installation not being able to install different sdks. I think there was supposed to be a fix in 3.1 to use a local directory, but haven't verified if this is has been fixed
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -22,10 +22,13 @@ echo "kernel version is $version"
+> [...]
+> -    deps=$(modprobe --config no-config -d $kernel --set-version "$version" --show-depends "$module" \
+> -        | sed 's/^insmod //') \
+> -        || if test -z "$allowMissing"; then exit 1; fi
+> +    # Obtain the module dependencies with modprobe.
+> +    rawdeps=$(modprobe --config no-config -d "$kernel" --set-version "$version" --show-depends "$module") \
+> +     || if test -z "$allowMissing"; then exit 1; fi
+> +
+>      if [[ "$deps" != builtin* ]]; then
+
+Indeed, should be `rawdeps` now.
