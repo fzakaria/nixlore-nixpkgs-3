@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: init at 1.2.00.32451
-Date: Thu, 12 Dec 2019 10:35:22 +0000
-Message-ID: <75505.c564949584@nixpkgs.nixlore.dev>
-In-Reply-To: <75505@nixpkgs.nixlore.dev>
-References: <75505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] nftables: build documentation
+Date: Thu, 12 Dec 2019 10:46:50 +0000
+Message-ID: <75374.merged.1576147610@nixpkgs.nixlore.dev>
+In-Reply-To: <75374@nixpkgs.nixlore.dev>
+References: <75374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75505#issuecomment-564949584
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75374
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're largely similar, but https://github.com/NixOS/nixpkgs/pull/75525/files uses autoPatchelfHook and wrapGAppsHook which i would've suggested here as well. Though the other is a draft.
+Merged into release-19.09 as a365ce3eb33de026b3c62fc55a862c4625069d2b.
