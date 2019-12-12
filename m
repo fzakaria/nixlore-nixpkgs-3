@@ -1,22 +1,25 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdftk: reinit at 3.0.8
-Date: Thu, 12 Dec 2019 18:42:02 +0000
-Message-ID: <75534.c565132187@nixpkgs.nixlore.dev>
-In-Reply-To: <75534@nixpkgs.nixlore.dev>
-References: <75534@nixpkgs.nixlore.dev>
+Subject: Re: lxc launch fails: Too many open files (regression from 19.09)
+Date: Thu, 12 Dec 2019 18:44:51 +0000
+Message-ID: <75467.c565133205@nixpkgs.nixlore.dev>
+In-Reply-To: <75467@nixpkgs.nixlore.dev>
+References: <75467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75534#issuecomment-565132187
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75467#issuecomment-565133205
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff looks fine. I wonder if it is a good idea to have both for some time (so that there is an easy way to the old one in case something rare is found).
->
+I also had this issue and fixed it by adding `LimitNOFILE = 65536;` to the systemd unit for LXD. E.g. something like this (maybe someone has time to make a PR, I'm not using the official module, but it shouldn't make a difference):
+```nix
+      serviceConfig = {
+        ExecStart = "@${pkgs.lxd.bin}/bin/lxd lxd --group lxd";
+        Type = "simple";
+        KillMode = "process"; # when stopping, leave the containers alone
+        LimitNOFILE = 65536;
+      };
+```
 
-I've added a copy as pdftk-legacy, maybe after the next release that can be removed. 
-
-> The succesful build that prints a ton of Java compilation errors looks scary…
-
-It worked because those wrongly encoded chars were only in comments, I've fixed the gradle call so it's not as scary now.
+The upstream recommendation is even higher (1048576): https://github.com/lxc/lxd/blob/master/doc/production-setup.md
