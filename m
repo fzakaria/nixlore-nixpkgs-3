@@ -1,34 +1,32 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] btor2tools: correct meta information
-Date: Thu, 12 Dec 2019 22:16:28 +0000
-Message-ID: <75577.patch.78ac8fcb660b@nixpkgs.nixlore.dev>
-In-Reply-To: <75577@nixpkgs.nixlore.dev>
-References: <75577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/oxidized: specify PID file in service
+Date: Thu, 12 Dec 2019 22:18:40 +0000
+Message-ID: <75578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75577/commits/78ac8fcb660bdf619d2ce668e1587af29494d16d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75578
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6760630472b50d71acce3157834171dc4ff0bc0)
----
- pkgs/applications/science/logic/btor2tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+From time to time, the existence of an old PID file causes oxidized to not start.
 
-diff --git a/pkgs/applications/science/logic/btor2tools/default.nix b/pkgs/applications/science/logic/btor2tools/default.nix
-index 2d00e9f30464..2aedfb1d07ec 100644
---- a/pkgs/applications/science/logic/btor2tools/default.nix
-+++ b/pkgs/applications/science/logic/btor2tools/default.nix
-@@ -24,8 +24,8 @@ stdenv.mkDerivation {
-   outputs = [ "out" "dev" "lib" ];
- 
-   meta = with stdenv.lib; {
--    description = "Fast SAT solver";
--    homepage    = http://fmv.jku.at/lingeling/;
-+    description = "A generic parser and tool package for the BTOR2 format";
-+    homepage    = "https://github.com/Boolector/btor2tools";
-     license     = licenses.mit;
-     platforms   = platforms.linux;
-     maintainers = with maintainers; [ thoughtpolice ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75578
+base-commit: 9fb0c2ea8238a1f780ee322ae985fd5bcf308083
