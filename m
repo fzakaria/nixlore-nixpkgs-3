@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawpile: 2.1.14 -> 2.1.15
-Date: Thu, 12 Dec 2019 22:56:08 +0000
-Message-ID: <75553.merged.1576191368@nixpkgs.nixlore.dev>
-In-Reply-To: <75553@nixpkgs.nixlore.dev>
-References: <75553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snippetpixie: init at 1.2.2
+Date: Thu, 12 Dec 2019 23:07:15 +0000
+Message-ID: <75472.c565227061@nixpkgs.nixlore.dev>
+In-Reply-To: <75472@nixpkgs.nixlore.dev>
+References: <75472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75553
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472#issuecomment-565227061
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb775244c899f0b404b0a42ab1d8d7664fc9499.
+> @ianmjones Could you rewrite your history to [#75472 (comment)](https://github.com/NixOS/nixpkgs/pull/75472#discussion_r356797914)?
+
+@worldofpeace Had a go, first time I've ever done that, so hopefully it's ok? I applied the maintainer list change first in the pick list, but it's date puts it second, hopefully that's not an issue.
