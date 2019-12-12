@@ -1,44 +1,39 @@
-From: "Shahrukh Khan" <shahrukh@Shahrukhs-MacBook-Pro.local>
+From: "vladdy" <vladdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-okta: fix build on darwin
-Date: Thu, 12 Dec 2019 20:36:43 +0000
-Message-ID: <75572.patch.a0d608f2597e@nixpkgs.nixlore.dev>
-In-Reply-To: <75572@nixpkgs.nixlore.dev>
-References: <75572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_botocore,boto3,awscli:_1.13.2->1.13.37,1.10.1->1.10?= =?utf-8?q?.37,1.16.266->1.16=E2=80=A6?=
+Date: Thu, 12 Dec 2019 20:37:53 +0000
+Message-ID: <75573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75572/commits/a0d608f2597e628278d9dd0f952177881cdd2d54
-X-GitHub-Login: shahrukh330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75573
+X-GitHub-Login: vladdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/aws-okta/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+….301
 
-diff --git a/pkgs/tools/security/aws-okta/default.nix b/pkgs/tools/security/aws-okta/default.nix
-index 9067e6a4dbf8..f960245e2b33 100644
---- a/pkgs/tools/security/aws-okta/default.nix
-+++ b/pkgs/tools/security/aws-okta/default.nix
-@@ -1,4 +1,4 @@
--{ buildGoPackage, fetchFromGitHub, libusb1, pkgconfig, stdenv }:
-+{ buildGoPackage, fetchFromGitHub, libusb1, pkgconfig, stdenv, libiconv }:
- 
- buildGoPackage rec {
-   pname = "aws-okta";
-@@ -18,14 +18,13 @@ buildGoPackage rec {
-   buildFlags = "--tags release";
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libusb1 ];
-+  buildInputs = [ libusb1  libiconv ];
- 
-   meta = with stdenv.lib; {
-     inherit version;
-     description = "aws-vault like tool for Okta authentication";
-     license = licenses.mit;
-     maintainers = [maintainers.imalsogreg];
--    broken = stdenv.isDarwin;  # test with CoreFoundation 10.11
-     platforms = platforms.all;
-     homepage = https://github.com/segmentio/aws-okta;
-     downloadPage = "https://github.com/segmentio/aws-okta";
+###### Motivation for this change
+
+Keep the tool up to date.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75573
+base-commit: c2ae05d5973cc4f8842755f2807ac10e31bb2aa8
