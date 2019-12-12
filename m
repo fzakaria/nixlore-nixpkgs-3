@@ -1,37 +1,35 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] quartus: init at 19.1.0.670
-Date: Thu, 12 Dec 2019 13:34:17 +0000
-Message-ID: <75561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add kwohlfahrt
+Date: Thu, 12 Dec 2019 13:34:18 +0000
+Message-ID: <75561.patch.b0dac58dc1b1@nixpkgs.nixlore.dev>
+In-Reply-To: <75561@nixpkgs.nixlore.dev>
+References: <75561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561/commits/b0dac58dc1b14b4d433f2e95cb48828290a3971e
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Quartus Prime software for programming Intel FPGAs. There are unfortunately no open-source alternatives.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-This is a new package - should i add myself as a maintainer, even though I don't have commit access to nixpkgs?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75561
-base-commit: acadaa800b566f6237d12428044662e9ec942097
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bdeed800890f..2b29cef78d1f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3844,6 +3844,12 @@
+     githubId = 449813;
+     name = "Roman Kuznetsov";
+   };
++  kwohlfahrt = {
++    email = "kai.wohlfahrt@gmail.com";
++    github = "kwohlfahrt";
++    githubId = 2422454;
++    name = "Kai Wohlfahrt";
++  };
+   kylesferrazza = {
+     name = "Kyle Sferrazza";
+     email = "kyle.sferrazza@gmail.com";
