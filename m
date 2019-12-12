@@ -1,33 +1,32 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Http egg cve fix
-Date: Thu, 12 Dec 2019 14:12:04 +0000
-Message-ID: <75562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] chicken: fix chicken-4 evaluation
+Date: Thu, 12 Dec 2019 14:12:05 +0000
+Message-ID: <75562.patch.6850842719d8@nixpkgs.nixlore.dev>
+In-Reply-To: <75562@nixpkgs.nixlore.dev>
+References: <75562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75562/commits/6850842719d8bbe750a7a0263d241474edd24ea0
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix evaluation of all chicken-scheme packages, and fix #73650.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+broken by: 9b090ccbca3f7dd26d91db06e96e8bf8282c37ca
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75562
-base-commit: c49ca3e5056052d43edda1d668fb45ac05676001
+ pkgs/development/compilers/chicken/4/eggDerivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/chicken/4/eggDerivation.nix b/pkgs/development/compilers/chicken/4/eggDerivation.nix
+index 16f9c413d4c5..cd340c221743 100644
+--- a/pkgs/development/compilers/chicken/4/eggDerivation.nix
++++ b/pkgs/development/compilers/chicken/4/eggDerivation.nix
+@@ -8,7 +8,7 @@
+ let
+   libPath = "${chicken}/var/lib/chicken/${toString chicken.binaryVersion}/";
+   overrides = import ./overrides.nix;
+-  baseName = lib.getName name;
++  baseName = stdenv.lib.getName name;
+   override = if builtins.hasAttr baseName overrides
+    then
+      builtins.getAttr baseName overrides
