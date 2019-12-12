@@ -1,65 +1,36 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "shahrukh330" <shahrukh330@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arp-scan: 1.9.5 -> 1.9.7
-Date: Thu, 12 Dec 2019 20:19:46 +0000
-Message-ID: <75571.patch.31267c1e588d@nixpkgs.nixlore.dev>
-In-Reply-To: <75571@nixpkgs.nixlore.dev>
-References: <75571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-okta: fix build on darwin
+Date: Thu, 12 Dec 2019 20:36:42 +0000
+Message-ID: <75572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75571/commits/31267c1e588de338c27f25e6665a61881384aaa6
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75572
+X-GitHub-Login: shahrukh330
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- 1.9.5 -> 1.9.7
-- Fixes perl shebang and PERL5LIB for get-{oui,iab} scripts
-- Quoted meta.homepage
----
- pkgs/tools/misc/arp-scan/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+aws-okta build on darwin was broken. This PR fixes it on Darwin.
 
-diff --git a/pkgs/tools/misc/arp-scan/default.nix b/pkgs/tools/misc/arp-scan/default.nix
-index 4f50e0f556b6..9a3164db5d7c 100644
---- a/pkgs/tools/misc/arp-scan/default.nix
-+++ b/pkgs/tools/misc/arp-scan/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "arp-scan";
--  version = "1.9.5";
-+  version = "1.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "royhills";
-     repo = "arp-scan";
--    rev = "4de863c2627a05177eda7159692a588f9f520cd1";
--    sha256 = "15zpfdybk2kh98shqs8qqd0f9nyi2ch2wcyv729rfj7yp0hif5mb";
-+    rev = version;
-+    sha256 = "1mf7a4f9vzvnkiavc87aqyciswggsb4fpy7j05jxnvjyyxv3l7gp";
-   };
- 
-   perlModules = with perlPackages; [
-@@ -19,11 +19,11 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ libpcap makeWrapper ];
-+  buildInputs = [ perlPackages.perl libpcap makeWrapper ];
- 
-   postInstall = ''
-     for name in get-{oui,iab}; do
--      wrapProgram "$out/bin/$name" --set PERL5LIB "${perlPackages.makePerlPath perlModules }"
-+      wrapProgram "$out/bin/$name" --set PERL5LIB "${perlPackages.makeFullPerlPath perlModules}"
-     done;
-   '';
- 
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-       Arp-scan is a command-line tool that uses the ARP protocol to discover
-       and fingerprint IP hosts on the local network.
-     '';
--    homepage = http://www.nta-monitor.com/wiki/index.php/Arp-scan_Documentation;
-+    homepage = "http://www.nta-monitor.com/wiki/index.php/Arp-scan_Documentation";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ bjornfor mikoim ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kalbasit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75572
+base-commit: c2ae05d5973cc4f8842755f2807ac10e31bb2aa8
