@@ -1,68 +1,41 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-slim: init at 1.26.1
-Date: Thu, 12 Dec 2019 14:28:07 +0000
-Message-ID: <75564.patch.e2ea94f9200e@nixpkgs.nixlore.dev>
-In-Reply-To: <75564@nixpkgs.nixlore.dev>
-References: <75564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard-tools: 0.0.20191127 -> 0.0.20191212
+Date: Thu, 12 Dec 2019 15:06:27 +0000
+Message-ID: <75565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75564/commits/e2ea94f9200ef9686d52e83e4427534a92dd4255
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75565
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/docker-slim/default.nix | 29 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/misc/docker-slim/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/docker-slim/default.nix b/pkgs/tools/misc/docker-slim/default.nix
-new file mode 100644
-index 000000000000..c5aef1038bab
---- /dev/null
-+++ b/pkgs/tools/misc/docker-slim/default.nix
-@@ -0,0 +1,29 @@
-+{ buildGoModule, fetchFromGitHub, stdenv, docker }:
-+
-+buildGoModule rec {
-+  pname = "docker-slim";
-+  version = "1.26.1";
-+
-+  goPackagePath = "github.com/docker-slim/docker-slim";
-+  src = fetchFromGitHub {
-+    owner = "docker-slim";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "01bjb14z7yblm7qdqrx1j2pw5x5da7a6np4rkzay931gly739gbh";
-+  };
-+
-+  subPackages = [ "cmd/docker-slim" "cmd/docker-slim-sensor" ];
-+
-+  modSha256 = "05sayqbr65x98bx61ma6xnkvcsbr9g1lsviazc4szzqdizfck8yr";
-+
-+  meta = with stdenv.lib; {
-+    description = "Minify and secure Docker containers";
-+    homepage = "https://github.com/docker-slim/docker-slim";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ filalex77 ];
-+    platforms = docker.meta.platforms;
-+    # internal/app/sensor/monitors/ptrace/monitor.go:151:16: undefined: system.CallNumber
-+    # internal/app/sensor/monitors/ptrace/monitor.go:161:15: undefined: system.CallReturnValue
-+    badPlatforms = [ "aarch64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1e5c1760f78..ce5a713e1b7f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -201,6 +201,8 @@ in
- 
-   docker-ls = callPackage ../tools/misc/docker-ls { };
- 
-+  docker-slim = callPackage ../tools/misc/docker-slim { };
-+
-   docker-sync = callPackage ../tools/misc/docker-sync { };
- 
-   docui = callPackage ../tools/misc/docui { };
+new snapshot: https://lists.zx2c4.com/pipermail/wireguard/2019-December/004764.html
+
+This snapshot includes support for (and prefers) nftables as part of `wg-quck`'s [CVE-2019-14899](https://seclists.org/oss-sec/2019/q4/122) mitigations. I stuck with the existing `iptables` integration for the nix package because that's what we use in `nixos`, but I'm wondering how that interacts with `nix` installed on other distributions (e.g Fedora defaults to nftables now)?
+
+`nix-review wip` passes for all kernels exept `linux-libre-latest`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @elseym @ericsagnes @mic92 @zx2c4 @globin @ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75565
+base-commit: e8bb94fca93517d5f124380c5f30fcbaf851bae3
