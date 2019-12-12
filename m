@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: v2.0.4 -> v2.0.6
-Date: Thu, 12 Dec 2019 13:19:20 +0000
-Message-ID: <75483.c565003511@nixpkgs.nixlore.dev>
-In-Reply-To: <75483@nixpkgs.nixlore.dev>
-References: <75483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: init at 1.2.00.32451
+Date: Thu, 12 Dec 2019 13:20:13 +0000
+Message-ID: <75505.c565003809@nixpkgs.nixlore.dev>
+In-Reply-To: <75505@nixpkgs.nixlore.dev>
+References: <75505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75483#issuecomment-565003511
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75505#issuecomment-565003809
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This expression looks pretty ready @liff :+1:
