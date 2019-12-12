@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: 0.11.0 -> 0.12.0
-Date: Thu, 12 Dec 2019 11:24:57 +0000
-Message-ID: <75479.c564967231@nixpkgs.nixlore.dev>
-In-Reply-To: <75479@nixpkgs.nixlore.dev>
-References: <75479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Thu, 12 Dec 2019 11:26:11 +0000
+Message-ID: <75494.rc357093725@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc357068205@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc357068205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75479#issuecomment-564967231
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r357093725
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hold on. After reboot, bcc broke!
+> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  propagatedUserEnvPkgs = [
+> +    gtk-engine-murrine
+> +  ];
+> +
+> +  postPatch = ''
+> +    for file in $(find -name render-\*.sh); do
+> +      patchShebangs $file
+
+Indeed, fixed it
