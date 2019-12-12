@@ -1,62 +1,37 @@
-From: "aarowill" <aarowill@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-cryptsetup-generator no longer working
-Date: Thu, 12 Dec 2019 01:06:48 +0000
-Message-ID: <75540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.lab: 0.16.0 -> 0.17.0
+Date: Thu, 12 Dec 2019 01:26:18 +0000
+Message-ID: <75541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75540
-X-GitHub-Login: aarowill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75541
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Since the update (19.09) that moved generators from `systemd.generator-packages` to `systemd.packages`, the `systemd-cryptsetup-generator` no longer properly decrypts drives as specified in `/etc/crypttab` upon boot. Specifically, when running a ZFS setup with encrypted drives (only data drives, root/boot drive is not encrypted) the boot freezes when trying to mount my data drive ZFS pool due to the drives being unavailable. I've confirmed by checking the boot logs that prior to this update, there are `systemd-cryptsetup` logs durning boot but after the update there are no such logs before the system fails to boot.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Have a drive (LUKS encrypted) specified in `/etc/crypttab`, for example:
-   ```
-   dev-mapper-name	/dev/disk/by-id/drive-id-123	/path/to/key
-   ```
-2. Configure NixOS to use `systemd-cryptsetup-generator` as per the new `systemd.packages` option:
-   ```
-   systemd.packages = [ pkgs.systemd-cryptsetup-generator ];
-   ```
-3. Reconfigure the system with `nixos-rebuild switch`
-4. Reboot and observe that the drives do not get decrypted or mounted to `/dev/mapper/dev-mapper-name`
+###### Motivation for this change
+Changelog: https://github.com/zaquestion/lab/releases/tag/v0.17.0
 
-**Expected behavior**
-When using `systemd.packages = [ pkgs.systemd-cryptsetup-generator ];`, crypttab should be read and the specified drives should be decrypted and available on `/dev/mapper`.
+###### Things done
 
-**Additional context**
-Example successful boot log excerpt from before update (missing in 19.09):
-```
-Dec 11 17:20:46 hostname systemd[1]: Starting Cryptography Setup for drive-1...
-Dec 11 17:20:46 hostname systemd-cryptsetup[1261]: Key file /path/to/key is world-readable. This is not a good idea!
-Dec 11 17:20:46 hostname systemd-cryptsetup[1261]: Set cipher aes, mode xts-plain64, key size 256 bits for device /dev/disk/by-id/drive-id-123.
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In my failed 19.09 boots, there _is_ mention of `dm_crypt` in the kernel boot logs but no mention of `cryptsetup` whatsoever. It may also be worth mentioning I am generating my `crypttab` file using `environment.etc.crypttab.text`, I am using the `dm_crypt` kernel module, and this setup worked fine in 19.03.
+###### Notify maintainers
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.75, NixOS, 19.09.1549.45ea6092203 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1549.45ea6092203"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: systemd-cryptsetup-generator, systemd, cryptsetup
-# a list of nixos modules affected by the problem
-module: systemd
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75540
+GitHub: https://github.com/NixOS/nixpkgs/pull/75541
+base-commit: aa3fcec6deea9939784a46b555a487e95374193c
