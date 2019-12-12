@@ -1,63 +1,43 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell.packages.ghc881 gtk related packages: multiple definition of C symbols
-Date: Thu, 12 Dec 2019 19:18:59 +0000
-Message-ID: <75570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arp-scan: 1.9.5 -> 1.9.7
+Date: Thu, 12 Dec 2019 20:19:45 +0000
+Message-ID: <75571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75570
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75571
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+- 1.9.5 -> 1.9.7
+- Fixes perl shebang and PERL5LIB for get-{oui,iab} scripts
+- Quoted meta.homepage
 
-A lot of the `gtk` related haskell libraries fails to build with `haskell.packages.ghc881` (GHC `8.8.1`) because of multiple definition of some glibc symbols.
+###### Motivation for this change
 
-**To Reproduce**
-```
-$ nix build -f channel:nixpkgs-unstable haskell.packages.ghc881.gio 
-builder for '/nix/store/5xdd5x4vyw3hf0kf67jkvw9kdpwn1zw8-gio-0.13.6.1.drv' failed with exit code 1; last 10 log lines:
-  /nix/store/a9ms1pkj00sgssxqr2cvryv3h5fki4an-binutils-2.31.1/bin/ld: dist/build/System/GIO/File/File.dyn_o: in function `putchar_unlocked':
-  (.text+0x2059a): multiple definition of `putchar_unlocked'; dist/build/System/GIO/Async/AsyncResult.dyn_o:(.text+0x9ca): first defined here
-  /nix/store/a9ms1pkj00sgssxqr2cvryv3h5fki4an-binutils-2.31.1/bin/ld: dist/build/System/GIO/File/File.dyn_o: in function `wcstoumax':
-  (.text+0x2030b): multiple definition of `wcstoumax'; dist/build/System/GIO/Async/AsyncResult.dyn_o:(.text+0x73b): first defined here
-  /nix/store/a9ms1pkj00sgssxqr2cvryv3h5fki4an-binutils-2.31.1/bin/ld: dist/build/System/GIO/File/File.dyn_o: in function `strtoumax':
-  (.text+0x202e5): multiple definition of `strtoumax'; dist/build/System/GIO/Async/AsyncResult.dyn_o:(.text+0x715): first defined here
-  /nix/store/a9ms1pkj00sgssxqr2cvryv3h5fki4an-binutils-2.31.1/bin/ld: dist/build/System/GIO/File/File.dyn_o: in function `getchar':
-  (.text+0x20490): multiple definition of `getchar'; dist/build/System/GIO/Async/AsyncResult.dyn_o:(.text+0x8c0): first defined here
-  collect2: error: ld returned 1 exit status
-  `cc' failed in phase `Linker'. (Exit code: 1)
-[0 built (1 failed)]
-error: build of '/nix/store/5xdd5x4vyw3hf0kf67jkvw9kdpwn1zw8-gio-0.13.6.1.drv' failed
-```
-Works fine with `ghc865`:
-```
-$ nix build -f channel:nixpkgs-unstable haskell.packages.ghc865.gio
-[7 copied (34.7 MiB), 2.2 MiB DL]
-```
-This can be fixed with:
-```
-$ nix build -f channel:nixpkgs-unstable '(with import <nixpkgs> {}; haskell.packages.ghc881.gio.overrideAttrs(_: {NIX_LDFLAGS="--allow-multiple-definition";})'
-```
-It may be an GHC issue however.
+1.9.5 did not seem to work, it didn't give any host list when scanning a local network. upgrading to 1.9.7 fixed the issue for me.
 
-**Expected behavior**
+Also fixed PERL5LIB and shebang for helper scripts `get-oui` and `get-iab`.
 
-It should build without the custom override.
+###### Things done
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.1, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
- - channels(guillaume): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bjornfor @mikoim
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75570
+GitHub: https://github.com/NixOS/nixpkgs/pull/75571
+base-commit: c2ae05d5973cc4f8842755f2807ac10e31bb2aa8
