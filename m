@@ -1,15 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Add support for setting test flags
-Date: Thu, 12 Dec 2019 14:50:24 +0000
-Message-ID: <75061.r331283563@nixpkgs.nixlore.dev>
-In-Reply-To: <75061@nixpkgs.nixlore.dev>
-References: <75061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unit: enable sanboxing
+Date: Thu, 12 Dec 2019 14:59:42 +0000
+Message-ID: <75384.rc357191839@nixpkgs.nixlore.dev>
+In-Reply-To: <75384.rc357179274@nixpkgs.nixlore.dev>
+References: <75384@nixpkgs.nixlore.dev> <75384.rc357179274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75061#pullrequestreview-331283563
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75384#discussion_r357191839
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks fine generally but I'd just like to cleanup that little bit of duplicate code I commented on.
+> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
+> @@ -94,22 +94,39 @@ in {
+>        path = with pkgs; [ curl ];
+>        preStart = ''
+>          test -f '/run/unit/control.unit.sock' || rm -f '/run/unit/control.unit.sock'
+
+Removed
