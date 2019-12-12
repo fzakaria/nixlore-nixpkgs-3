@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.numpy: consistent mklSupport attribute
-Date: Thu, 12 Dec 2019 07:10:38 +0000
-Message-ID: <74894.c564880345@nixpkgs.nixlore.dev>
-In-Reply-To: <74894@nixpkgs.nixlore.dev>
-References: <74894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mint: 0.5.0 -> 0.7.1
+Date: Thu, 12 Dec 2019 18:17:56 +0000
+Message-ID: <74921.r331428619@nixpkgs.nixlore.dev>
+In-Reply-To: <74921@nixpkgs.nixlore.dev>
+References: <74921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74894#issuecomment-564880345
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74921#pullrequestreview-331428619
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If another blas implementation were to pop up, I'd probably prefer renaming this field everywhere to blasProvider and switching on it. 
+Approved.
 
-Right. And should the value be a package, or a string? If its a package, how do we know which blas it is? Right now we know because of the `passthru` attribute that sets it. Therefore, there's no need for a special attribute.
+Reviewed-by: manveru <manveru@users.noreply.github.com>
