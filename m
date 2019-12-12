@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.tensorflow-build.x86_64-darwin is failing on the Hydra
-Date: Thu, 12 Dec 2019 05:04:28 +0000
-Message-ID: <75550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keybase,keybase-gui: 5.0.0 -> 5.1.1
+Date: Thu, 12 Dec 2019 05:15:27 +0000
+Message-ID: <75531.c564853136@nixpkgs.nixlore.dev>
+In-Reply-To: <75531@nixpkgs.nixlore.dev>
+References: <75531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75550
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531#issuecomment-564853136
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tensorflow` used to be broken on darwin because it was using `tensorflow-bin` that is currently stuck on incompatible v1.14.0 (#73703). In #74334 I fixed `tensorflow-build` and switched `tensorflow` to use it. That builds just fine on my machine, however, it failed on the Hydra:
-https://hydra.nixos.org/job/nixpkgs/trunk/python37Packages.tensorflow.x86_64-darwin
-I suspected an impurity and tried to play with sandboxing, but still could not reproduce the issue.
-Any ideas what might be going on?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/75550
+@charles-dyfis-net Just noticed that, thanks! ~~Will do~~ Done.
