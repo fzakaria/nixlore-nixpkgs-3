@@ -1,165 +1,195 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pkgs-lib: Implement settings formats for JSON, INI, YAML and TOML
-Date: Thu, 12 Dec 2019 23:38:15 +0000
-Message-ID: <75584.patch.b6c540a87cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pkgs-lib: Add tests for formats
+Date: Thu, 12 Dec 2019 23:38:16 +0000
+Message-ID: <75584.patch.9c1565a042ec@nixpkgs.nixlore.dev>
 In-Reply-To: <75584@nixpkgs.nixlore.dev>
 References: <75584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584/commits/b6c540a87cf4cdf5c37cc7975f1afb0c07f8106c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584/commits/9c1565a042ecd2f03b800f14f3cdc5ba0d464b5d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/pkgs-lib/default.nix       |   6 +-
- pkgs/pkgs-lib/formats.nix       | 109 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |   2 +-
- 3 files changed, 115 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/pkgs-lib/formats.nix
+ pkgs/pkgs-lib/tests/default.nix |   2 +
+ pkgs/pkgs-lib/tests/formats.nix | 157 ++++++++++++++++++++++++++++++++
+ 2 files changed, 159 insertions(+)
+ create mode 100644 pkgs/pkgs-lib/tests/formats.nix
 
-diff --git a/pkgs/pkgs-lib/default.nix b/pkgs/pkgs-lib/default.nix
-index 1f74747d3113..113dcebf8c68 100644
---- a/pkgs/pkgs-lib/default.nix
-+++ b/pkgs/pkgs-lib/default.nix
-@@ -2,6 +2,10 @@
- # they depend on some packages. This notably is *not* for supporting package
- # building, instead pkgs/build-support is the place for that.
- { lib, pkgs }: {
--
-+  # setting format types and generators. These do not fit in lib/types.nix,
-+  # because they depend on pkgs for rendering some formats
-+  formats = import ./formats.nix {
-+    inherit lib pkgs;
-+  };
- }
- 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+diff --git a/pkgs/pkgs-lib/tests/default.nix b/pkgs/pkgs-lib/tests/default.nix
+index ee71596a1456..f3549ea9b0f2 100644
+--- a/pkgs/pkgs-lib/tests/default.nix
++++ b/pkgs/pkgs-lib/tests/default.nix
+@@ -1,5 +1,7 @@
+ # Call nix-build on this file to run all tests in this directory
+ { pkgs ? import ../../.. {} }:
+ let
++  formats = import ./formats.nix { inherit pkgs; };
+ in pkgs.linkFarm "nixpkgs-pkgs-lib-tests" [
++  { name = "formats"; path = import ./formats.nix { inherit pkgs; }; }
+ ]
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
 new file mode 100644
-index 000000000000..14589f8ecdc3
+index 000000000000..bf6be8595e1b
 --- /dev/null
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -0,0 +1,109 @@
-+{ lib, pkgs }:
-+rec {
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -0,0 +1,157 @@
++{ pkgs }:
++let
++  inherit (pkgs) lib formats;
++in
++with lib;
++let
 +
-+  /*
++  evalFormat = format: args: def:
++    let
++      formatSet = format args;
++      config = formatSet.type.merge [] (imap1 (n: def: {
++        value = def;
++        file = "def${toString n}";
++      }) [ def ]);
++    in formatSet.generate "test-format-file" config;
 +
-+  Every following entry represents a format for program configuration files
-+  used for `settings`-style options (see https://github.com/NixOS/rfcs/pull/42).
-+  Each entry should look as follows:
++  runBuildTest = name: { drv, expected }: pkgs.runCommandNoCC name {} ''
++    if diff ${drv} ${builtins.toFile "expected" expected}; then
++      touch $out
++    else
++      echo "Got: $(cat ${drv})"
++      echo "Should be: ${expected}"
++      exit 1
++    fi
++  '';
 +
-+    <format> = <parameters>: {
-+      #        ^^ Parameters for controlling the format
++  runBuildTests = tests: pkgs.linkFarm "nixpkgs-pkgs-lib-format-tests" (mapAttrsToList (name: value: { inherit name; path = runBuildTest name value; }) (filterAttrs (name: value: value != null) tests));
 +
-+      # The module system type most suitable for representing such a format
-+      # The description needs to be overwritten for recursive types
-+      type = ...;
++in runBuildTests {
 +
-+      # generate :: Name -> Value -> Path
-+      # A function for generating a file with a value of such a type
-+      generate = ...;
-+
-+    });
-+  */
-+
-+
-+  json = {}: {
-+
-+    type = with lib.types; let
-+      valueType = nullOr (oneOf [
-+        bool
-+        int
-+        float
-+        str
-+        (attrsOf valueType)
-+        (listOf valueType)
-+      ]) // {
-+        description = "JSON value";
-+      };
-+    in valueType;
-+
-+    generate = name: value: pkgs.runCommandNoCC name {
-+      nativeBuildInputs = [ pkgs.jq ];
-+      value = builtins.toJSON value;
-+      passAsFile = [ "value" ];
-+    } ''
-+      jq . "$valuePath"> $out
++  testJsonAtoms = {
++    drv = evalFormat formats.json {} {
++      null = null;
++      false = false;
++      true = true;
++      int = 10;
++      float = 3.141;
++      str = "foo";
++      attrs.foo = null;
++      list = [ null null ];
++    };
++    expected = ''
++      {
++        "attrs": {
++          "foo": null
++        },
++        "false": false,
++        "float": 3.141,
++        "int": 10,
++        "list": [
++          null,
++          null
++        ],
++        "null": null,
++        "str": "foo",
++        "true": true
++      }
 +    '';
-+
 +  };
 +
-+  # YAML has been a strict superset of JSON since 1.2
-+  yaml = {}:
-+    let jsonSet = json {};
-+    in jsonSet // {
-+      type = jsonSet.type // {
-+        description = "YAML value";
++  testYamlAtoms = {
++    drv = evalFormat formats.yaml {} {
++      null = null;
++      false = false;
++      true = true;
++      float = 3.141;
++      str = "foo";
++      attrs.foo = null;
++      list = [ null null ];
++    };
++    expected = ''
++      {
++        "attrs": {
++          "foo": null
++        },
++        "false": false,
++        "float": 3.141,
++        "list": [
++          null,
++          null
++        ],
++        "null": null,
++        "str": "foo",
++        "true": true
++      }
++    '';
++  };
++
++  testIniAtoms = {
++    drv = evalFormat formats.ini {} {
++      foo = {
++        bool = true;
++        int = 10;
++        float = 3.141;
++        str = "string";
 +      };
 +    };
-+
-+  ini = { listsAsDuplicateKeys ? false, ... }@args: {
-+
-+    type = with lib.types; let
-+
-+      singleIniAtom = nullOr (oneOf [
-+        bool
-+        int
-+        float
-+        str
-+      ]) // {
-+        description = "INI atom (null, bool, int, float or string)";
-+      };
-+
-+      iniAtom =
-+        if listsAsDuplicateKeys then
-+          coercedTo singleIniAtom lib.singleton (listOf singleIniAtom) // {
-+            description = singleIniAtom.description + " or a list of them for duplicate keys";
-+          }
-+        else
-+          singleIniAtom;
-+
-+    in attrsOf (attrsOf iniAtom);
-+
-+    generate = name: value: pkgs.writeText name (lib.generators.toINI args value);
-+
++    expected = ''
++      [foo]
++      bool=true
++      float=3.141000
++      int=10
++      str=string
++    '';
 +  };
 +
-+  toml = {}: json {} // {
-+    type = with lib.types; let
-+      valueType = oneOf [
-+        bool
-+        int
-+        float
-+        str
-+        (attrsOf valueType)
-+        (listOf valueType)
-+      ] // {
-+        description = "TOML value";
++  testIniDuplicateKeys = {
++    drv = evalFormat formats.ini { listsAsDuplicateKeys = true; } {
++      foo = {
++        bar = [ null true "test" 1.2 10 ];
++        baz = false;
++        qux = "qux";
 +      };
-+    in valueType;
-+
-+    generate = name: value: pkgs.runCommandNoCC name {
-+      nativeBuildInputs = [ pkgs.remarshal ];
-+      value = builtins.toJSON value;
-+      passAsFile = [ "value" ];
-+    } ''
-+      json2toml "$valuePath" "$out"
++    };
++    expected = ''
++      [foo]
++      bar=null
++      bar=true
++      bar=test
++      bar=1.200000
++      bar=10
++      baz=false
++      qux=qux
 +    '';
++  };
 +
++  testTomlAtoms = {
++    drv = evalFormat formats.toml {} {
++      false = false;
++      true = true;
++      int = 10;
++      float = 3.141;
++      str = "foo";
++      attrs.foo = "foo";
++      list = [ 1 2 ];
++      level1.level2.level3.level4 = "deep";
++    };
++    expected = ''
++      false = false
++      float = 3.141
++      int = 10
++      list = [1, 2]
++      str = "foo"
++      true = true
++
++      [attrs]
++      foo = "foo"
++
++      [level1]
++
++      [level1.level2]
++
++      [level1.level2.level3]
++      level4 = "deep"
++    '';
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4fca1254bcd6..07e5fca16850 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -524,7 +524,7 @@ in
-   writers = callPackage ../build-support/writers {};
- 
-   # lib functions depending on pkgs
--  inherit (import ../pkgs-lib { inherit lib pkgs; });
-+  inherit (import ../pkgs-lib { inherit lib pkgs; }) formats;
- 
-   ### TOOLS
- 
