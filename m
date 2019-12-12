@@ -1,30 +1,19 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/oxidized: specify PID file in service
-Date: Thu, 12 Dec 2019 22:18:41 +0000
-Message-ID: <75578.patch.727f2e9a3e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <75578@nixpkgs.nixlore.dev>
-References: <75578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-okta: fix build on darwin
+Date: Thu, 12 Dec 2019 22:18:51 +0000
+Message-ID: <75572.r331562497@nixpkgs.nixlore.dev>
+In-Reply-To: <75572@nixpkgs.nixlore.dev>
+References: <75572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75578/commits/727f2e9a3e1da1e6f63aaabd607c66d9adf82ce3
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75572#pullrequestreview-331562497
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/admin/oxidized.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
-index da81be3f23e8..885eaed1de6f 100644
---- a/nixos/modules/services/admin/oxidized.nix
-+++ b/nixos/modules/services/admin/oxidized.nix
-@@ -111,6 +111,7 @@ in
-         Restart  = "always";
-         WorkingDirectory = cfg.dataDir;
-         KillSignal = "SIGKILL";
-+        PIDFile = "${cfg.dataDir}.config/oxidized/pid";
-       };
-     };
-   };
+Thanks!
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
