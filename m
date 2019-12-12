@@ -1,21 +1,25 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unit: enable sanboxing
-Date: Thu, 12 Dec 2019 14:59:42 +0000
-Message-ID: <75384.rc357191839@nixpkgs.nixlore.dev>
-In-Reply-To: <75384.rc357179274@nixpkgs.nixlore.dev>
-References: <75384@nixpkgs.nixlore.dev> <75384.rc357179274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add `pkgs.lib.encodeGNUCommandLine`
+Date: Thu, 12 Dec 2019 15:12:19 +0000
+Message-ID: <75539.c565047664@nixpkgs.nixlore.dev>
+In-Reply-To: <75539@nixpkgs.nixlore.dev>
+References: <75539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75384#discussion_r357191839
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75539#issuecomment-565047664
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-> @@ -94,22 +94,39 @@ in {
->        path = with pkgs; [ curl ];
->        preStart = ''
->          test -f '/run/unit/control.unit.sock' || rm -f '/run/unit/control.unit.sock'
+@edolstra: I would be open to naming this in such a way that it does not imply that it is *the* only way to render command-line options and/or making the utility's behavior customizable (e.g. customizing how it handles lists or boolean-valued fields).  For example, conceptually this utility could take an additional record argument specifying how to handle each behavior (with default values so that the user can supply `{ }` for the common case):
 
-Removed
+```nix
+encodeGNUCommandLine =
+    { renderBool ? key: value: if value then " ${hyphenate key}" else ""
+    , renderList ? key: values: ...
+    , renderOption ? key: value: ...
+    , ...
+    }
+    options: ...
+```
