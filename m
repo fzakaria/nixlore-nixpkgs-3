@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdeApplications: kcalcore dependencies fix
-Date: Fri, 13 Dec 2019 15:20:51 +0000
-Message-ID: <75533.c565480059@nixpkgs.nixlore.dev>
-In-Reply-To: <75533@nixpkgs.nixlore.dev>
-References: <75533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
+Date: Fri, 13 Dec 2019 15:24:57 +0000
+Message-ID: <75210.r331930293@nixpkgs.nixlore.dev>
+In-Reply-To: <75210@nixpkgs.nixlore.dev>
+References: <75210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75533#issuecomment-565480059
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#pullrequestreview-331930293
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can also update the KDE apps directly to 19.12: https://kde.org/announcements/releases/19.12/
+This adds a lot of patches and files like `CMakeLists.inj`. Can those be fetched from somewhere (e.g. the AUR)? AFAIK fetching patches is the preferred solution (keeps Nixpkgs cleaner, is easier to review, the source is obvious, etc.).
 
-Sounds good, this fix isn't blocking staging next is it though?
+The rest seems ok from a quick look. Thanks for your contribution :)
