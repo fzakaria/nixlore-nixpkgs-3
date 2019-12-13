@@ -1,15 +1,15 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sympy: add antlr4 dep
-Date: Fri, 13 Dec 2019 04:52:04 +0000
-Message-ID: <75549.c565299625@nixpkgs.nixlore.dev>
-In-Reply-To: <75549@nixpkgs.nixlore.dev>
-References: <75549@nixpkgs.nixlore.dev>
+Subject: Re: lxc launch fails: Too many open files (regression from 19.09)
+Date: Fri, 13 Dec 2019 07:42:14 +0000
+Message-ID: <75467.c565336969@nixpkgs.nixlore.dev>
+In-Reply-To: <75467@nixpkgs.nixlore.dev>
+References: <75467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75549#issuecomment-565299625
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75467#issuecomment-565336969
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair point, only necessary if you need latex parsing (not sure if it's used anywhere else). Shall I change it to an option defaulting to false?
+This would be fixed by using the option in #71978
