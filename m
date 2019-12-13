@@ -1,39 +1,38 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/86] buildah: 1.11.6 -> 1.12.0
-Date: Fri, 13 Dec 2019 22:39:16 +0000
-Message-ID: <75624.patch.462a3e373f45@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/86] fluent-bit: 1.3.2 -> 1.3.4
+Date: Fri, 13 Dec 2019 22:39:17 +0000
+Message-ID: <75624.patch.34f2655593f8@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/462a3e373f45e167f28552a945943b3f5b9de620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/34f2655593f814a36acb5847788a9af234df1457
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/containers/buildah/releases/tag/v1.12.0
 ---
- pkgs/development/tools/buildah/default.nix | 4 ++--
+ pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index 6810a053a808..db01a068c00c 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+index fe68613b5427..f37283617204 100644
+--- a/pkgs/tools/misc/fluent-bit/default.nix
++++ b/pkgs/tools/misc/fluent-bit/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoPackage rec {
-   pname = "buildah";
--  version = "1.11.6";
-+  version = "1.12.0";
+ stdenv.mkDerivation rec {
+   pname = "fluent-bit";
+-  version = "1.3.2";
++  version = "1.3.4";
  
    src = fetchFromGitHub {
-     owner  = "containers";
-     repo   = "buildah";
-     rev    = "v${version}";
--    sha256 = "0slhq11nmqsp2rjfwldvcwlpj823ckfpipggkaxhcb66dv8ymm7n";
-+    sha256 = "0lsjsfp6ls38vlgibbnsyd1m7jvmjwdmpyrd0qigp4aa2abwi4dg";
+     owner = "fluent";
+     repo = "fluent-bit";
+     rev = "v${version}";
+-    sha256 = "155szha6mx7cvq0bzqb528zg4q1m9gip7f0m1zv9yrz1sr9p1nzv";
++    sha256 = "01iy8xgsyc1clhpik4nmkxw6xnblzswvn35qz4h4p5sw97c4iwq8";
    };
  
-   outputs = [ "bin" "man" "out" ];
+   nativeBuildInputs = [ cmake flex bison ];
