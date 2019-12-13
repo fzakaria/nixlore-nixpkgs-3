@@ -1,42 +1,37 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/86] wtf: 0.24.0 -> 0.25.0
-Date: Fri, 13 Dec 2019 22:39:42 +0000
-Message-ID: <75624.patch.823f82421e74@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/86] nixos/sway: Enable the display manager integration
+Date: Fri, 13 Dec 2019 22:39:43 +0000
+Message-ID: <75624.patch.ed52fe00993d@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/823f82421e7430ecfd7430a29ee44d0502327ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/ed52fe00993da6989f2af14a05f4fc86824580c8
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wtf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+If no display manager is enabled this will not make any difference, but
+if a Wayland compatible display manager like SDDM is enabled, a session
+for Sway will be available. Therefore it does make sense to enable this
+by default.
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index f20c4aff1697..3dee9844c0c9 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -7,16 +7,16 @@
+This adds the display manager integration mentioned in #57602.
+---
+ nixos/modules/programs/sway.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+index f92d09a7ef44..9a15c7734632 100644
+--- a/nixos/modules/programs/sway.nix
++++ b/nixos/modules/programs/sway.nix
+@@ -87,6 +87,8 @@ in {
+     hardware.opengl.enable = mkDefault true;
+     fonts.enableDefaultFonts = mkDefault true;
+     programs.dconf.enable = mkDefault true;
++    # To make a Sway session available if a display manager like SDDM is enabled:
++    services.xserver.displayManager.extraSessionFilePackages = [ swayJoined ];
+   };
  
- buildGoModule rec {
-   pname = "wtf";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0jz7hjcm0hfxcih2zplp47wx6lyvhhzj9ka4ljqrx0i4l7cm9ahs";
-+    sha256 = "1g76hzlyi8s8dayd36cs4bhnwgrrr731ybflw3xk5pgkgcbs14sd";
-    };
- 
--  modSha256 = "04d8hvd90f7v853p23xcx38qz3ryv7kz7zjk9b131cjnd4mcv0sm";
-+  modSha256 = "186m7s20r59dyh5lpby4sd4vw3rvnkfzslylwin0c3r6150yrx8h";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+   meta.maintainers = with lib.maintainers; [ gnidorah primeos colemickens ];
