@@ -1,15 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecs-cli: add darwin
-Date: Fri, 13 Dec 2019 22:47:22 +0000
-Message-ID: <75588.r332155373@nixpkgs.nixlore.dev>
-In-Reply-To: <75588@nixpkgs.nixlore.dev>
-References: <75588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-history: Add tests
+Date: Fri, 13 Dec 2019 22:48:56 +0000
+Message-ID: <75625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75588#pullrequestreview-332155373
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75625
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+
+Adds tests for the zsh-history program and zsh plugin.
+See #75622 for reference.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75625
+base-commit: 4c142b085441b8e0228c528cde11aa9618b771c8
