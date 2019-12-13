@@ -1,27 +1,29 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: refactor with a wrapper
-Date: Fri, 13 Dec 2019 15:06:41 +0000
-Message-ID: <75247.rc357688114@nixpkgs.nixlore.dev>
-In-Reply-To: <75247.rc357633671@nixpkgs.nixlore.dev>
-References: <75247@nixpkgs.nixlore.dev> <75247.rc357633671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
+Date: Fri, 13 Dec 2019 15:13:04 +0000
+Message-ID: <75210.rc357691157@nixpkgs.nixlore.dev>
+In-Reply-To: <75210.patch.b00cb91c9886@nixpkgs.nixlore.dev>
+References: <75210@nixpkgs.nixlore.dev> <75210.patch.b00cb91c9886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75247#discussion_r357688114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r357691157
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+> @@ -0,0 +1,155 @@
 > [...]
-> +  name = "sway";
-> +
-> +  paths = [swayJoined];
-> +
-> +  version = sway-unwrapped.version;
-> +
-> +  buildInputs = []
-> +    ++ (optional withGTKWrapper [wrapGAppsHook])
+> +  meta = {
+> +    description = "Kotatogram – experimental Telegram Desktop fork";
+> +    longDescription = ''
+> +      Unofficial desktop client for the Telegram messenger, based on Telegram Desktop.
+> +    '';
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux;
+> +    homepage = https://github.com/kotatogram/kotatogram-desktop;
 
-Haven't looked into it but that assumption sounds reasonable.
+Probably makes sense to use the following website: https://kotatogram.github.io/
+
+I wasn't aware of Kotatogram and what the differences are. Unfortunately the GitHub repo seems so miss a link to the homepage which makes it difficult to find...
