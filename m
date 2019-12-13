@@ -1,27 +1,29 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: compress make-ext4-fs with zstd
-Date: Fri, 13 Dec 2019 22:11:12 +0000
-Message-ID: <75592.rc357852970@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2019 22:12:59 +0000
+Message-ID: <75592.rc357853458@nixpkgs.nixlore.dev>
 In-Reply-To: <75592.patch.70c5a7806256@nixpkgs.nixlore.dev>
 References: <75592@nixpkgs.nixlore.dev> <75592.patch.70c5a7806256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75592#discussion_r357852970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75592#discussion_r357853458
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
-> @@ -21,17 +22,22 @@ let
+> @@ -42,38 +48,39 @@ pkgs.stdenv.mkDerivation {
 > [...]
-> +  nativeBuildInputs = [ bzip2 e2fsprogs.bin libfaketime perl lkl ];
 >  
->    buildCommand =
->      ''
-> +      # foo.img.bz2
-> +      local name="${name}"
-> +      # foo.img
-> +      local img="''${name%.*}"
+>        (
+>        echo "copying files to image..."
+> -      cd ./files
+> -      cptofs -t ext4 -i $out ./* /
+> +      pushd ./files
+> +      cptofs -t ext4 -i ../$img ./* /
+> +      popd
 
-The name of the temp image is not important at all. We could just as well call it `tmp.img` outright during the full build. There is no need to make it generic from the name of the derivation. `$out` is already doing all of the actually important naming for us :).
+Revert to `cd ./files`; the subshell is safer than `pushd/popd` here. The subshell (marked by the parentheses) does not change the PWD outside of the parentheses.
+
+This change is basically a no-op adding a line to the code :).
