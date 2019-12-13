@@ -1,40 +1,62 @@
-From: "Jason Samsa" <jason.samsa@wisc.edu>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/86] emacsMacport: add version attribute
-Date: Fri, 13 Dec 2019 22:40:04 +0000
-Message-ID: <75624.patch.e42f583e446e@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/86] pythonPackages.pymavlink: init at 2.4.1
+Date: Fri, 13 Dec 2019 22:40:05 +0000
+Message-ID: <75624.patch.ecd7978de1f0@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/e42f583e446e6e820457a596f0e9bdedf59a0927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/ecd7978de1f0ce451039af47539e6bde481cdcc7
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes in https://github.com/NixOS/nixpkgs/pull/74936 depend on emacs
-derivations to have a version attribute.
 ---
- pkgs/applications/editors/emacs/macport.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/pymavlink/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymavlink/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
-index 649997171e9f..e9307c7e80b9 100644
---- a/pkgs/applications/editors/emacs/macport.nix
-+++ b/pkgs/applications/editors/emacs/macport.nix
-@@ -4,10 +4,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  emacsVersion = "26.3";
--  emacsName = "emacs-${emacsVersion}";
-+  pname = "emacs";
-+  version = "26.3";
+diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
+new file mode 100644
+index 000000000000..2d137ec01aa0
+--- /dev/null
++++ b/pkgs/development/python-modules/pymavlink/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi, future, lxml }:
 +
-+  emacsName = "emacs-${version}";
-   macportVersion = "7.7";
--  name = "emacs-mac-${emacsVersion}-${macportVersion}";
-+  name = "emacs-mac-${version}-${macportVersion}";
++buildPythonPackage rec {
++  pname = "pymavlink";
++  version = "2.4.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0y9rz3piddzdjpp7d5w9xi6lc9v9b4p4375a5hrfiphrmhds85i3";
++  };
++
++  propagatedBuildInputs = [ future lxml ];
++
++  # No tests included in PyPI tarball
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Python MAVLink interface and utilities";
++    homepage = "https://github.com/ArduPilot/pymavlink";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ lopsided98 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f49fb7df4590..8a28f48e015b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1070,6 +1070,8 @@ in {
  
-   src = fetchurl {
-     url = "mirror://gnu/emacs/${emacsName}.tar.xz";
+   pymatgen-lammps = callPackage ../development/python-modules/pymatgen-lammps { };
+ 
++  pymavlink = callPackage ../development/python-modules/pymavlink { };
++
+   pymsgbox = callPackage ../development/python-modules/pymsgbox { };
+ 
+   pynisher = callPackage ../development/python-modules/pynisher { };
