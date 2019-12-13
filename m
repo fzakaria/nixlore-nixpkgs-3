@@ -1,70 +1,75 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Ersin Akinci" <me@ersinakinci.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.docker: fix darwin tests
-Date: Fri, 13 Dec 2019 19:40:38 +0000
-Message-ID: <75614.patch.a87c803cf980@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pythonPackages.mapbox: init at 0.18.0
+Date: Fri, 13 Dec 2019 19:40:39 +0000
+Message-ID: <75614.patch.ca6bbbb740f4@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/a87c803cf980272314fb4877047af6006f039bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/ca6bbbb740f432a9348a3bcba341a39de51cf7af
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/docker/default.nix         | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ .../python-modules/mapbox/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mapbox/default.nix
 
-diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
-index 2e0dd468325e..3d4a73bc969e 100644
---- a/pkgs/development/python-modules/docker/default.nix
-+++ b/pkgs/development/python-modules/docker/default.nix
-@@ -1,8 +1,9 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPy27
-+{ lib, stdenv, buildPythonPackage, fetchPypi, isPy27
- , backports_ssl_match_hostname
- , mock
- , paramiko
- , pytest
+diff --git a/pkgs/development/python-modules/mapbox/default.nix b/pkgs/development/python-modules/mapbox/default.nix
+new file mode 100644
+index 000000000000..1eec58919d5c
+--- /dev/null
++++ b/pkgs/development/python-modules/mapbox/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, boto3
++, cachecontrol
++, fetchFromGitHub
++, iso3166
++, python-dateutil
++, requests
++, responses
++, polyline
 +, pytestCheckHook
- , requests
- , six
- , websocket_client
-@@ -17,25 +18,25 @@ buildPythonPackage rec {
-     sha256 = "1hdgics03fz2fbhalzys7a7kjj54jnl5a37h6lzdgym41gkwa1kf";
-   };
- 
-+  nativeBuildInputs = [
-+    pytestCheckHook
-+  ] ++ lib.optional isPy27 mock;
++, uritemplate
++}:
 +
-   propagatedBuildInputs = [
-     paramiko
-     requests
-     six
-     websocket_client
--  ] ++ stdenv.lib.optional isPy27 backports_ssl_match_hostname;
--
--  checkInputs = [
--    mock
--    pytest
--  ];
-+  ] ++ lib.optional isPy27 backports_ssl_match_hostname;
- 
--  # Other tests touch network
-+  pytestFlagsArray = [ "tests/unit" ];
-   # Deselect socket tests on Darwin because it hits the path length limit for a Unix domain socket
--  checkPhase = ''
--    ${pytest}/bin/pytest tests/unit/ ${stdenv.lib.optionalString stdenv.isDarwin "--deselect=tests/unit/api_test.py::TCPSocketStreamTest"}
--  '';
-+  disabledTests = lib.optionals stdenv.isDarwin [ "stream_response" "socket_file" ];
++buildPythonPackage rec {
++  pname = "mapbox";
++  version = "0.18.0";
 +
-+  # skip setuptoolsCheckPhase
-+  doCheck = false;
- 
--  meta = with stdenv.lib; {
++  src = fetchFromGitHub {
++    owner = "mapbox";
++    repo = "mapbox-sdk-py";
++    rev = "0.18.0";
++    sha256 = "123wsa4j11ps5pkjgylbmw4gnzh2vi22swgmvy50w26glkszh075";
++  };
++
++  propagatedBuildInputs = [ boto3 cachecontrol iso3166 python-dateutil requests polyline uritemplate ];
++  checkInputs = [ pytestCheckHook responses ];
++
 +  meta = with lib; {
-     description = "An API client for docker written in Python";
-     homepage = "https://github.com/docker/docker-py";
-     license = licenses.asl20;
++    homepage = https://github.com/mapbox/mapbox-sdk-py;
++    license = licenses.mit;
++    description = "Mapbox SDK for Python";
++    longDescription = "Low-level client API for Mapbox web services.";
++    maintainers = with maintainers; [ ersin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 71cdc25aa71c..afe689167ac5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -793,6 +793,8 @@ in {
+ 
+   manhole = callPackage ../development/python-modules/manhole { };
+ 
++  mapbox = callPackage ../development/python-modules/mapbox { };
++
+   markerlib = callPackage ../development/python-modules/markerlib { };
+ 
+   matchpy = callPackage ../development/python-modules/matchpy { };
