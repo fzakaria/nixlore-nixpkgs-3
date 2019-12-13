@@ -1,27 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueberzug: init at 18.1.5
-Date: Fri, 13 Dec 2019 03:23:54 +0000
-Message-ID: <75442.rc357471445@nixpkgs.nixlore.dev>
-In-Reply-To: <75442.patch.b769e338328b@nixpkgs.nixlore.dev>
-References: <75442@nixpkgs.nixlore.dev> <75442.patch.b769e338328b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgpod: drop pygobject2
+Date: Fri, 13 Dec 2019 03:41:29 +0000
+Message-ID: <75555.rc357474326@nixpkgs.nixlore.dev>
+In-Reply-To: <75555.rc357469997@nixpkgs.nixlore.dev>
+References: <75555@nixpkgs.nixlore.dev> <75555.rc357469997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75442#discussion_r357471445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75555#discussion_r357474326
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5328,6 +5328,8 @@ in {
+> diff --git a/pkgs/development/libraries/libgpod/default.nix b/pkgs/development/libraries/libgpod/default.nix
+> @@ -23,7 +25,7 @@ in stdenv.mkDerivation rec {
+>    dontStrip = true;
 >  
->    uarray = callPackage ../development/python-modules/uarray { };
->  
-> +  ueberzug = callPackage ../development/python-modules/ueberzug { };
+>    propagatedBuildInputs = [ glib libxml2 sqlite zlib sg3_utils
+> -    gdk-pixbuf taglib libimobiledevice python pygobject2 mutagen ];
+> +    gdk-pixbuf taglib libimobiledevice  mutagen ];
 
-to avoid a python package of the same name colliding with your package
-```suggestion
-  ueberzug = callPackage ../development/python-modules/ueberzug {
-    inherit (pkgs.xorg) libX11 libXext;
-  };
+only 4 of them are
+```
+Requires: glib-2.0 >= 2.8.0 gobject-2.0 gdk-pixbuf-2.0 libimobiledevice-1.0
 ```
