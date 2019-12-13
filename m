@@ -1,36 +1,42 @@
-From: "gabibbo97" <gabibbo97@users.noreply.github.com>
+From: "Giacomo Longo" <gabibbo97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: Add shell completion
-Date: Fri, 13 Dec 2019 21:38:51 +0000
-Message-ID: <75621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: Add shell completion
+Date: Fri, 13 Dec 2019 21:38:52 +0000
+Message-ID: <75621.patch.1e89cf04c6aa@nixpkgs.nixlore.dev>
+In-Reply-To: <75621@nixpkgs.nixlore.dev>
+References: <75621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75621/commits/1e89cf04c6aa9a3abd70f77631ac020a1ce6546e
 X-GitHub-Login: gabibbo97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enables shell completion
-
-###### Things done
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rlupton20 @edude03 @saschagrunert
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75621
-base-commit: 6498f468afc29293cc602e29fe5448cfd046d657
+ pkgs/applications/networking/cluster/helm/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index afb1e3857c8c..45b6e9dcf334 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "helm";
+@@ -16,6 +16,13 @@ buildGoModule rec {
+   subPackages = [ "cmd/helm" ];
+   buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.gitCommit=v${version}" ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = ''
++    $out/bin/helm completion bash > helm.bash
++    $out/bin/helm completion zsh > helm.zsh
++    installShellCompletion helm.{bash,zsh}
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/kubernetes/helm;
+     description = "A package manager for kubernetes";
