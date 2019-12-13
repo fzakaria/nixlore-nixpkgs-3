@@ -1,31 +1,37 @@
-From: "cap" <cap@libre.community>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/86] tor-browser-bundle-bin: add cap to maintainers
-Date: Fri, 13 Dec 2019 22:38:59 +0000
-Message-ID: <75624.patch.ba6e1c0634cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/86] cue: 0.0.14 -> 0.0.15
+Date: Fri, 13 Dec 2019 22:39:00 +0000
+Message-ID: <75624.patch.7eed5e791e28@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/ba6e1c0634cc47dc0ee52d5ce69ac7121b2800ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/7eed5e791e28d8e0b524e1623f45de85027d5a95
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/cue/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 28de1c901153..ff87e6b703da 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -397,7 +397,7 @@ stdenv.mkDerivation rec {
-     longDescription = tor-browser-bundle.meta.longDescription;
-     homepage = "https://www.torproject.org/";
-     platforms = attrNames srcs;
--    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm hax404 ];
-+    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm hax404 cap ];
-     hydraPlatforms = [];
-     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
-     # the compound is "libre" in a strict sense (some components place certain
+diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
+index 2046ea90fd1a..98bf5249b626 100644
+--- a/pkgs/development/tools/cue/default.nix
++++ b/pkgs/development/tools/cue/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildGoModule rec {
+   pname = "cue";
+-  version = "0.0.14";
++  version = "0.0.15";
+ 
+   src = fetchgit {
+     url = "https://cue.googlesource.com/cue";
+     rev = "v${version}";
+-    sha256 = "1gbw377wm41bhn9pw0l5l7v6g5s9jw1p2jammflac7hgwdrxkb64";
++    sha256 = "0mipzci2zjp6yh4lxg9jrdxn03ska188zg3jl6g1zr8rn0ry274h";
+   };
+ 
+   modSha256 = "04dapx75zwi8cv1pj3c6266znrhwihv3df4izm3gjk34r2i07q6s";
