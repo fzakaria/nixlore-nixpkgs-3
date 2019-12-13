@@ -1,34 +1,39 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/86] mumble: build with pulseaudio support on linux
-Date: Fri, 13 Dec 2019 22:39:57 +0000
-Message-ID: <75624.patch.7a2b016914d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/86] crun: 0.8 -> 0.10.6 (security) (#75304)
+Date: Fri, 13 Dec 2019 22:39:58 +0000
+Message-ID: <75624.patch.db42743c6e19@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/7a2b016914d9ff54eece148df51f0a769f51e039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/db42743c6e19efa7cebc55385731d99cea039888
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most users on Linux will want to have pulseaudio support in their mumble
-installations, and this way they don't have to recompile mumble with
-pulseaudio support.
+addressing CVE-2019-18837
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/virtualization/crun/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 466d2a97b209..dcc75bce942a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20163,7 +20163,7 @@ in
-       avahi = avahi-compat;
-       jackSupport = config.mumble.jackSupport or false;
-       speechdSupport = config.mumble.speechdSupport or false;
--      pulseSupport = config.pulseaudio or false;
-+      pulseSupport = config.pulseaudio or stdenv.isLinux;
-     }).mumble;
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index 7dddc3b533b4..9376adf8d6a8 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -3,13 +3,13 @@
  
-   mumble_overlay = callPackage ../applications/networking/mumble/overlay.nix {
+ stdenv.mkDerivation rec {
+   pname = "crun";
+-  version = "0.8";
++  version = "0.10.6";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = version;
+-    sha256 = "1anvlgw373031w0pp0b28l10yrnyhbj192n60bbbjahw487dk2fi";
++    sha256 = "0v1hrlpnln0c976fb0k2ig4jv11qbyzf95z0wy92fd8r8in16rc1";
+     fetchSubmodules = true;
+   };
+ 
