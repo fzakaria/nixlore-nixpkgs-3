@@ -1,39 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/86] documize-community: 3.5.2 -> 3.6.0
-Date: Fri, 13 Dec 2019 22:39:39 +0000
-Message-ID: <75624.patch.912af40f99d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/86] nextcloud-client: disable shibboleth
+Date: Fri, 13 Dec 2019 22:39:40 +0000
+Message-ID: <75624.patch.d6870baaee81@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/912af40f99d638624b43949781c27c101139136a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/d6870baaee81bace33d8c4fbcfe98d09c727d8ef
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/documize/community/releases/tag/v3.6.0
+Allows to remove qtwebkit dependency
 ---
- pkgs/servers/documize-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/nextcloud-client/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
-index 40dc4162161c..078936b237f2 100644
---- a/pkgs/servers/documize-community/default.nix
-+++ b/pkgs/servers/documize-community/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 974d1e5a0778..71fce57504c0 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -12,7 +12,6 @@
+ , qtkeychain
+ , qttools
+ , qtwebengine
+-, qtwebkit
+ , sqlite
+ }:
  
- buildGoModule rec {
-   pname = "documize-community";
--  version = "3.5.2";
-+  version = "3.6.0";
+@@ -45,7 +44,6 @@ mkDerivation rec {
+     qtkeychain
+     qttools
+     qtwebengine
+-    qtwebkit
+     sqlite
+   ];
  
-   src = fetchFromGitHub {
-     owner = "documize";
-     repo = "community";
-     rev = "v${version}";
--    sha256 = "0wi85ag5n49zqs68gznifza8qv8zkg9l8z1q6ckkvbkl2f3zpdl5";
-+    sha256 = "0wic4j7spw9ya1m6yz0mkpqi1px6jd2vk60w8ldx0m0k606wy6ir";
-   };
+@@ -55,6 +53,7 @@ mkDerivation rec {
  
-   modSha256 = "1z0v7n8klaxcqv7mvzf3jzgrp78zb4yiibx899ppk6i5qnj4xiv0";
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_LIBDIR=lib" # expected to be prefix-relative by build code setting RPATH
++    "-DNO_SHIBBOLETH=1" # allows to compile without qtwebkit
+   ];
+ 
+   meta = with lib; {
