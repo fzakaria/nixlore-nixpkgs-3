@@ -1,39 +1,47 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/86] conmon: v2.0.6 -> v2.0.7
-Date: Fri, 13 Dec 2019 22:39:13 +0000
-Message-ID: <75624.patch.1d7aaaf8e546@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/86] starship: 0.29.0 -> 0.30.1
+Date: Fri, 13 Dec 2019 22:39:14 +0000
+Message-ID: <75624.patch.9927aab89bed@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/1d7aaaf8e5466f6922635775f329a3b9c46abc6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/9927aab89bed8849b94ec5224e376d321942ec15
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
- pkgs/applications/virtualization/conmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/starship/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
-index fdeb913c564c..a2afd938d667 100644
---- a/pkgs/applications/virtualization/conmon/default.nix
-+++ b/pkgs/applications/virtualization/conmon/default.nix
-@@ -9,13 +9,13 @@
- stdenv.mkDerivation rec {
-   project = "conmon";
-   name = "${project}-${version}";
--  version = "2.0.6";
-+  version = "2.0.7";
+diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+index 820c6c5d17c1..4fdc2bbda2a6 100644
+--- a/pkgs/tools/misc/starship/default.nix
++++ b/pkgs/tools/misc/starship/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "starship";
+-  version = "0.29.0";
++  version = "0.30.1";
  
    src = fetchFromGitHub {
-     owner = "containers";
-     repo = project;
+     owner = "starship";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "0h0cfpay296pbz0912aifhbq6g6imarpa22rkm8fdipwkqhhdidz";
-+    sha256 = "1sfh94a1if907kky0wlqz188v6kfdl6v1i34pikpxjllngxzyfr9";
+-    sha256 = "07haspmx0wid472jc8p92xqqf34rchc0jzx09089p9jcxi6qdv4y";
++    sha256 = "19h6ahbqfrq5jfdjqxd7phzh1lanqqvkb1phr4fx6qnn5icj9hlm";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+       --replace "/bin/echo" "echo"
+   '';
+ 
+-  cargoSha256 = "19j7z0223f1yqhdgxgmzrl3ypx6d79lgccdacsmgnd8wgwxx05zg";
++  cargoSha256 = "0391l44rqshjz62658mfl58c2npv7k11l4lb4kk9gb3ywdhbjv26";
+   checkPhase = "cargo test -- --skip directory::home_directory --skip directory::directory_in_root";
+ 
+   meta = with stdenv.lib; {
