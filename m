@@ -1,67 +1,79 @@
-From: "Marco A L Barbosa" <malbarbo@gmail.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] curl: add option to use wolfssl backend
-Date: Fri, 13 Dec 2019 19:40:29 +0000
-Message-ID: <75614.patch.b2b2330c3559@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.dask-ml: 1.0.0 -> 1.1.1
+Date: Fri, 13 Dec 2019 19:40:30 +0000
+Message-ID: <75614.patch.430dc3b590b1@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/b2b2330c355945755b0288ce9b788035ed9bf2eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/430dc3b590b1952a22835468c24f1fa1c949a3fd
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fix dependency issues
 ---
- pkgs/tools/networking/curl/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../python-modules/dask-ml/default.nix        | 33 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 24c3145c7db4..051271e97884 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -5,6 +5,7 @@
- , zlibSupport ? true, zlib ? null
- , sslSupport ? zlibSupport, openssl ? null
- , gnutlsSupport ? false, gnutls ? null
-+, wolfsslSupport ? false, wolfssl ? null
- , scpSupport ? zlibSupport && !stdenv.isSunOS && !stdenv.isCygwin, libssh2 ? null
- , gssSupport ? !stdenv.hostPlatform.isWindows, libkrb5 ? null
- , c-aresSupport ? false, c-ares ? null
-@@ -17,7 +18,10 @@ assert ldapSupport -> openldap != null;
- assert zlibSupport -> zlib != null;
- assert sslSupport -> openssl != null;
- assert !(gnutlsSupport && sslSupport);
-+assert !(gnutlsSupport && wolfsslSupport);
-+assert !(sslSupport && wolfsslSupport);
- assert gnutlsSupport -> gnutls != null;
-+assert wolfsslSupport -> wolfssl != null;
- assert scpSupport -> libssh2 != null;
- assert c-aresSupport -> c-ares != null;
- assert brotliSupport -> brotli != null;
-@@ -53,6 +57,7 @@ stdenv.mkDerivation rec {
-     optional c-aresSupport c-ares ++
-     optional sslSupport openssl ++
-     optional gnutlsSupport gnutls ++
-+    optional wolfsslSupport wolfssl ++
-     optional scpSupport libssh2 ++
-     optional brotliSupport brotli;
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+index e7e40f7777b5..06c5f1753d47 100644
+--- a/pkgs/development/python-modules/dask-ml/default.nix
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , dask
+ , numpy, toolz # dask[array]
+ , numba
+@@ -19,21 +20,41 @@
+ }:
  
-@@ -67,7 +72,8 @@ stdenv.mkDerivation rec {
-       # to nss-cacert from the default profile.
-       "--without-ca-bundle"
-       "--without-ca-path"
--      "--with-ca-fallback"
-+      # The build fails when using wolfssl with --with-ca-fallback
-+      ( if wolfsslSupport then "--without-ca-fallback" else "--with-ca-fallback")
-       "--disable-manual"
-       ( if sslSupport then "--with-ssl=${openssl.dev}" else "--without-ssl" )
-       ( if gnutlsSupport then "--with-gnutls=${gnutls.dev}" else "--without-gnutls" )
-@@ -77,6 +83,7 @@ stdenv.mkDerivation rec {
-       ( if idnSupport then "--with-libidn=${libidn.dev}" else "--without-libidn" )
-       ( if brotliSupport then "--with-brotli" else "--without-brotli" )
-     ]
-+    ++ stdenv.lib.optional wolfsslSupport "--with-wolfssl=${wolfssl.dev}"
-     ++ stdenv.lib.optional c-aresSupport "--enable-ares=${c-ares}"
-     ++ stdenv.lib.optional gssSupport "--with-gssapi=${libkrb5.dev}"
-        # For the 'urandom', maybe it should be a cross-system option
+ buildPythonPackage rec {
+-  version = "1.0.0";
++  version = "1.1.1";
+   pname = "dask-ml";
++  disabled = pythonOlder "3.6"; # >= 3.6
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "dde926478653bd03a3fbc501d3873a1534836608217b94d04320d1e1c07e59dc";
++    sha256 = "1yad9b9hd02rbdf6m1gfj74cjgcbyp7lxdj22d5h5rhv7xa3127x";
+   };
+ 
+-  checkInputs = [ pytest xgboost tensorflow joblib distributed ];
+-  propagatedBuildInputs = [ dask numpy toolz numba pandas scikitlearn scipy dask-glm six multipledispatch packaging ];
++  propagatedBuildInputs = [
++    dask
++    dask-glm
++    distributed
++    multipledispatch
++    numba
++    numpy
++    packaging
++    pandas
++    scikitlearn
++    scipy
++    six
++    toolz
++  ];
+ 
+-  # dask-ml has some heavy test requirements
+-  # and requires some very new packages
++  # has non-standard build from source, and pypi doesn't include tests
+   doCheck = false;
+ 
++  # in lieu of proper tests
++  pythonImportsCheck = [
++    "dask_ml"
++    "dask_ml.naive_bayes"
++    "dask_ml.wrappers"
++    "dask_ml.utils"
++  ];
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/dask/dask-ml;
+     description = "Scalable Machine Learn with Dask";
