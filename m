@@ -1,134 +1,73 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] aegisub: slight clean up
-Date: Fri, 13 Dec 2019 20:50:30 +0000
-Message-ID: <75620.patch.6842813bb1e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] chromium: remove enableNaCl option
+Date: Fri, 13 Dec 2019 20:50:31 +0000
+Message-ID: <75620.patch.950230bc84a0@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/6842813bb1e7aa7f464ea1ce7aab3b78b19f9653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/950230bc84a09363edb2e3a1e5eb70bd2d1a3c4e
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/aegisub/default.nix | 86 ++++++++++++++++-----
- 1 file changed, 65 insertions(+), 21 deletions(-)
+This hasn't worked since 2016 (https://github.com/NixOS/nixpkgs/issues/13983)
+and is being removed very soon, per "Q4 2019" in
+https://developer.chrome.com/native-client/migration
 
-diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
-index c9e30c862a83..83f7ebc29d19 100644
---- a/pkgs/applications/video/aegisub/default.nix
-+++ b/pkgs/applications/video/aegisub/default.nix
-@@ -1,16 +1,42 @@
--{ config, stdenv, fetchurl, fetchpatch
--, libX11, wxGTK
--, libiconv, fontconfig, freetype
--, libGLU, libGL
--, libass, fftw, ffms
--, ffmpeg, pkgconfig, zlib # Undocumented (?) dependencies
--, icu, boost, intltool # New dependencies
--, spellcheckSupport ? true, hunspell ? null
--, automationSupport ? true, lua ? null
--, openalSupport ? false, openal ? null
--, alsaSupport ? stdenv.isLinux, alsaLib ? null
--, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
--, portaudioSupport ? false, portaudio ? null }:
-+{ config
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, libX11
-+, wxGTK
-+, libiconv
-+, fontconfig
-+, freetype
-+, libGLU
-+, libGL
-+, libass
-+, fftw
-+, ffms
-+, ffmpeg
-+, pkg-config
-+, zlib
-+, icu
-+, boost
-+, intltool
-+
-+, spellcheckSupport ? true
-+, hunspell ? null
-+
-+, automationSupport ? true
-+, lua ? null
-+
-+, openalSupport ? false
-+, openal ? null
-+
-+, alsaSupport ? stdenv.isLinux
-+, alsaLib ? null
-+
-+, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
-+, libpulseaudio ? null
-+
-+, portaudioSupport ? false
-+, portaudio ? null
-+}:
+(It's staying around for "Chrome Apps", but those only run on ChromeOS now.)
+
+earth.google.com users can use https://earth.google.com/web/?beta=1 to get
+the wasm version instead of the PNaCl version.
+---
+ pkgs/applications/networking/browsers/chromium/common.nix  | 5 +++--
+ pkgs/applications/networking/browsers/chromium/default.nix | 5 +----
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index edb0b4ce02c6..378e2a8224c3 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -23,7 +23,6 @@
+ , libva ? null # useVaapi
  
- assert spellcheckSupport -> (hunspell != null);
- assert automationSupport -> (lua != null);
-@@ -20,7 +46,8 @@ assert pulseaudioSupport -> (libpulseaudio != null);
- assert portaudioSupport -> (portaudio != null);
+ # package customization
+-, enableNaCl ? false
+ , useVaapi ? false
+ , gnomeSupport ? false, gnome ? null
+ , gnomeKeyringSupport ? false, libgnome-keyring3 ? null
+@@ -228,7 +227,9 @@ let
+       use_sysroot = false;
+       use_gnome_keyring = gnomeKeyringSupport;
+       use_gio = gnomeSupport;
+-      enable_nacl = enableNaCl;
++      # ninja: error: '../../native_client/toolchain/linux_x86/pnacl_newlib/bin/x86_64-nacl-objcopy',
++      # needed by 'nacl_irt_x86_64.nexe', missing and no known rule to make it
++      enable_nacl = false;
+       enable_widevine = true;
+       use_cups = cupsSupport;
  
- with stdenv.lib;
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation
-+ rec {
-   pname = "aegisub";
-   version = "3.2.2";
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 7ef2bd205390..5f7dc485f3e9 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -7,7 +7,6 @@
  
-@@ -43,9 +70,26 @@ stdenv.mkDerivation rec {
-     })
-   ];
+ # package customization
+ , channel ? "stable"
+-, enableNaCl ? false
+ , gnomeSupport ? false, gnome ? null
+ , gnomeKeyringSupport ? false
+ , proprietaryCodecs ? true
+@@ -31,9 +30,7 @@ let
+     upstream-info = (callPackage ./update.nix {}).getChannel channel;
  
--  buildInputs = with stdenv.lib;
--  [ pkgconfig intltool libX11 wxGTK fontconfig freetype libGLU libGL
--    libass fftw ffms ffmpeg zlib icu boost boost.out libiconv
-+  nativeBuildInputs = [
-+    pkg-config
-+    intltool
-+  ];
-+
-+  buildInputs = with stdenv.lib; [
-+    libX11
-+    wxGTK
-+    fontconfig
-+    freetype
-+    libGLU
-+    libGL
-+    libass
-+    fftw
-+    ffms
-+    ffmpeg
-+    zlib
-+    icu
-+    boost
-+    libiconv
-   ]
-     ++ optional spellcheckSupport hunspell
-     ++ optional automationSupport lua
-@@ -78,11 +122,11 @@ stdenv.mkDerivation rec {
-       audio, and features many powerful tools for styling them, including a
-       built-in real-time video preview.
-     '';
--    homepage = http://www.aegisub.org/;
-+    homepage = "http://www.aegisub.org/";
-+    # The Aegisub sources are itself BSD/ISC,
-+    # but they are linked against GPL'd softwares
-+    # - so the resulting program will be GPL
-     license = licenses.bsd3;
--              # The Aegisub sources are itself BSD/ISC,
--              # but they are linked against GPL'd softwares
--              # - so the resulting program will be GPL
-     maintainers = [ maintainers.AndersonTorres ];
-     platforms = [ "i686-linux" "x86_64-linux" ];
-   };
+     mkChromiumDerivation = callPackage ./common.nix {
+-      inherit enableNaCl gnomeSupport gnome
+-              gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport
+-              useVaapi;
++      inherit gnome gnomeSupport gnomeKeyringSupport proprietaryCodecs cupsSupport pulseSupport useVaapi;
+     };
+ 
+     browser = callPackage ./browser.nix { inherit channel enableWideVine; };
