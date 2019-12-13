@@ -1,17 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mojave-gtk-theme: 2019-09-09 -> 2019-12-12
-Date: Fri, 13 Dec 2019 18:46:32 +0000
-Message-ID: <75601.r332049353@nixpkgs.nixlore.dev>
-In-Reply-To: <75601@nixpkgs.nixlore.dev>
-References: <75601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add rubyMinimal
+Date: Fri, 13 Dec 2019 18:51:29 +0000
+Message-ID: <75566.rc357783296@nixpkgs.nixlore.dev>
+In-Reply-To: <75566.patch.c3babde5739e@nixpkgs.nixlore.dev>
+References: <75566@nixpkgs.nixlore.dev> <75566.patch.c3babde5739e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75601#pullrequestreview-332049353
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75566#discussion_r357783296
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9312,6 +9312,20 @@ in
+>      ruby_2_5
+>      ruby_2_6;
+>  
+> +  rubyMinimal = ruby.override {
+> +    useRailsExpress = false;
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Why would you strip this one? It's just a small patchset.
