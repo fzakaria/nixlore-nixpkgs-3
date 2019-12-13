@@ -1,15 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: downgrade mkl to 2019.4 due to confirmed bug
-Date: Fri, 13 Dec 2019 23:49:45 +0000
-Message-ID: <75611.c565652504@nixpkgs.nixlore.dev>
-In-Reply-To: <75611@nixpkgs.nixlore.dev>
-References: <75611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] herwig: 7.1.5 -> 7.1.6
+Date: Fri, 13 Dec 2019 23:54:36 +0000
+Message-ID: <75631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75611#issuecomment-565652504
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75631
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should only be a problem on the unstable channel. On release-19.09 we have mkl-2019.3, which should not have that problem? On the intel home page there is mkl 2020 mentioned (https://software.intel.com/en-us/articles/intel-math-kernel-library-release-notes-and-new-features). I think we should try with upgrading first.
+
+###### Motivation for this change
+
+Update to a bugfix release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75631
+base-commit: a7685f3dc6c84f12a9cab28954bfac5c384ff090
