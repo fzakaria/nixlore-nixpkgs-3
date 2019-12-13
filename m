@@ -1,35 +1,27 @@
-From: "Salar Rahmanian" <code@softinio.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Added softinio to maintainers list
-Date: Fri, 13 Dec 2019 16:37:12 +0000
-Message-ID: <75608.patch.ed0562c308e5@nixpkgs.nixlore.dev>
-In-Reply-To: <75608@nixpkgs.nixlore.dev>
-References: <75608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add rubyMinimal
+Date: Fri, 13 Dec 2019 17:23:42 +0000
+Message-ID: <75566.rc357750026@nixpkgs.nixlore.dev>
+In-Reply-To: <75566.patch.c3babde5739e@nixpkgs.nixlore.dev>
+References: <75566@nixpkgs.nixlore.dev> <75566.patch.c3babde5739e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75608/commits/ed0562c308e5d12abcc3bc58dbe66ddb80fe7f14
-X-GitHub-Login: softinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75566#discussion_r357750026
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -145,6 +150,13 @@ let
+> [...]
+>            sed -i '/NROFF/d' $out/lib/ruby/*/*/rbconfig.rb
+>  
+> +          ${lib.optionalString removeReferenceToCC ''
+> +              # Get rid of the CC runtime dependency
+> +              ${removeReferencesTo}/bin/remove-references-to \
+> +                -t ${stdenv.cc} \
+> +                $out/lib/libruby.so.*
+> +          ''}
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6e3e1b5dbfed..aa0423560c2a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6391,6 +6391,12 @@
-     githubId = 1437166;
-     name = "Xia Bin";
-   };
-+  softinio = {
-+    email = "code@softinio.com";
-+    github = "softinio";
-+    githubId = 3371635;
-+    name = "Salar Rahmanian";
-+  };
-   solson = {
-     email = "scott@solson.me";
-     github = "solson";
+could this be done every time? sounds interesting to remove it if we can
