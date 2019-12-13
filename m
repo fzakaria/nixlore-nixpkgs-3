@@ -1,40 +1,47 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starship: 0.29.0 -> 0.30.1
-Date: Fri, 13 Dec 2019 23:09:58 +0000
-Message-ID: <75629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: 0.29.0 -> 0.30.1
+Date: Fri, 13 Dec 2019 23:09:59 +0000
+Message-ID: <75629.patch.0ee049be99f5@nixpkgs.nixlore.dev>
+In-Reply-To: <75629@nixpkgs.nixlore.dev>
+References: <75629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75629/commits/0ee049be99f598035a4318c3309801cdd9230c56
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/starship/starship/releases/tag/v0.30.0
-https://github.com/starship/starship/releases/tag/v0.30.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @bbigras @davidtwco
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75629)
+ pkgs/tools/misc/starship/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/75629
-base-commit: 6f66fad9bea2649bd5df2dc486febfcc98a9cf27
+diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+index 820c6c5d17c1..4fdc2bbda2a6 100644
+--- a/pkgs/tools/misc/starship/default.nix
++++ b/pkgs/tools/misc/starship/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "starship";
+-  version = "0.29.0";
++  version = "0.30.1";
+ 
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07haspmx0wid472jc8p92xqqf34rchc0jzx09089p9jcxi6qdv4y";
++    sha256 = "19h6ahbqfrq5jfdjqxd7phzh1lanqqvkb1phr4fx6qnn5icj9hlm";
+   };
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+       --replace "/bin/echo" "echo"
+   '';
+ 
+-  cargoSha256 = "19j7z0223f1yqhdgxgmzrl3ypx6d79lgccdacsmgnd8wgwxx05zg";
++  cargoSha256 = "0391l44rqshjz62658mfl58c2npv7k11l4lb4kk9gb3ywdhbjv26";
+   checkPhase = "cargo test -- --skip directory::home_directory --skip directory::directory_in_root";
+ 
+   meta = with stdenv.lib; {
