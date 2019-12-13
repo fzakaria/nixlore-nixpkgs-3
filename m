@@ -1,30 +1,35 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] tio: expand platforms to "unix" to include darwin
-Date: Fri, 13 Dec 2019 20:50:48 +0000
-Message-ID: <75620.patch.6e71ffbabf69@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] chromium: add thefloweringash (myself) as maintainer
+Date: Fri, 13 Dec 2019 20:50:49 +0000
+Message-ID: <75620.patch.b29e3582acc1@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/6e71ffbabf6943e8a410dbc4f360d5d1a595395a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/b29e3582acc18e37b892c5e511538c75f8fc7f9e
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I have an interest in making Chromium available on Aarch64. I'm adding
+myself here on a recommendation from @ivan [1].
+
+[1] https://github.com/NixOS/nixpkgs/pull/74015#issuecomment-565780595
 ---
- pkgs/tools/misc/tio/default.nix | 2 +-
+ pkgs/applications/networking/browsers/chromium/browser.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/tio/default.nix b/pkgs/tools/misc/tio/default.nix
-index 3a8388280d65..9ee9b977ab29 100644
---- a/pkgs/tools/misc/tio/default.nix
-+++ b/pkgs/tools/misc/tio/default.nix
-@@ -16,6 +16,6 @@ stdenv.mkDerivation rec {
-     homepage = https://tio.github.io/;
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ yegortimoshenko ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index ad7fa78527cd..bbfce71a115c 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -61,7 +61,7 @@ mkChromiumDerivation (base: rec {
+   meta = {
+     description = "An open source web browser from Google";
+     homepage = http://www.chromium.org/;
+-    maintainers = with maintainers; [ bendlas ivan ];
++    maintainers = with maintainers; [ bendlas ivan thefloweringash ];
+     license = if enableWideVine then licenses.unfree else licenses.bsd3;
+     platforms = platforms.linux;
+     hydraPlatforms = if channel == "stable" then ["aarch64-linux" "x86_64-linux"] else [];
