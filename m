@@ -1,37 +1,47 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/86] pythonPackages.root_numpy: add setuptools dependency
-Date: Fri, 13 Dec 2019 22:39:26 +0000
-Message-ID: <75624.patch.bfece8e5ac94@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/86] flow: 0.113.0 -> 0.114.0
+Date: Fri, 13 Dec 2019 22:39:27 +0000
+Message-ID: <75624.patch.5e9a7ee51879@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/bfece8e5ac94209b02f48c3d81acb5ad757f6ac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/5e9a7ee5187984da9e61e1426d429eb10c9ea359
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/facebook/flow/releases/tag/v0.114.0
 ---
- pkgs/development/python-modules/root_numpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/flow/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/root_numpy/default.nix b/pkgs/development/python-modules/root_numpy/default.nix
-index dc2c5f790b59..910a37ddd576 100644
---- a/pkgs/development/python-modules/root_numpy/default.nix
-+++ b/pkgs/development/python-modules/root_numpy/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchPypi, isPy3k, buildPythonPackage, numpy, root, nose }:
-+{ lib, fetchPypi, isPy3k, buildPythonPackage, numpy, root, nose, setuptools }:
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 2150ca004c27..ecd8f3a17ec9 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "root_numpy";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     nosetests -s -v root_numpy
-   '';
+ stdenv.mkDerivation rec {
+   pname = "flow";
+-  version = "0.113.0";
++  version = "0.114.0";
  
--  propagatedBuildInputs = [ numpy root ];
-+  propagatedBuildInputs = [ numpy root setuptools ];
+   src = fetchFromGitHub {
+     owner  = "facebook";
+     repo   = "flow";
+     rev    = "refs/tags/v${version}";
+-    sha256 = "1z7zy2ma1rmx2jjrsrnlrv2j5ff4zlzzlqvlmv7fc7dds3wlz6ia";
++    sha256 = "1dkp3v898b5vd0a9fl5xknwbbqv23v0icqml8ypyhzrv6wz5qiy3";
+   };
  
-   meta = with lib; {
-     homepage = http://scikit-hep.org/root_numpy;
+   installPhase = ''
+@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "A static type checker for JavaScript";
+     homepage = https://flow.org/;
++    changelog = "https://github.com/facebook/flow/releases/tag/v${version}";
+     license = licenses.mit;
+     platforms = ocamlPackages.ocaml.meta.platforms;
+     maintainers = with maintainers; [ marsam puffnfresh ];
