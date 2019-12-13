@@ -1,57 +1,27 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome3.mutter: 3.34.1 -> 3.34.2
-Date: Fri, 13 Dec 2019 06:44:21 +0000
-Message-ID: <75589.patch.39634ac2b852@nixpkgs.nixlore.dev>
-In-Reply-To: <75589@nixpkgs.nixlore.dev>
-References: <75589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-slim: init at 1.26.1
+Date: Fri, 13 Dec 2019 06:44:59 +0000
+Message-ID: <75564.rc357504752@nixpkgs.nixlore.dev>
+In-Reply-To: <75564.rc357434033@nixpkgs.nixlore.dev>
+References: <75564@nixpkgs.nixlore.dev> <75564.rc357434033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75589/commits/39634ac2b852764946532e7511c58d6b70d87960
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75564#discussion_r357504752
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/blob/3.34.2/NEWS
----
- pkgs/desktops/gnome-3/core/mutter/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/tools/misc/docker-slim/default.nix b/pkgs/tools/misc/docker-slim/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  modSha256 = "05sayqbr65x98bx61ma6xnkvcsbr9g1lsviazc4szzqdizfck8yr";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Minify and secure Docker containers";
+> +    homepage = "https://github.com/docker-slim/docker-slim";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ filalex77 ];
+> +    platforms = docker.meta.platforms;
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 63136d95f812..61024788f157 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "3.34.1";
-+  version = "3.34.2";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "13kmmgg2zizr0522clwc2zn3bkwbir503b1wjiiixf5xi37jc65s";
-+    sha256 = "0b8bz5kvs7rlwvqsg87cf6jhrrj95vgd1l235mjx8rip35ipfvrd";
-   };
- 
-   mesonFlags = [
-@@ -105,17 +105,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   patches = [
--    # Fixes from gnome-3-34 branch 2019-11-29.
--    (fetchpatch {
--      name = "gnome-3-34-2019-11-29.patch";
--      url = "https://github.com/GNOME/mutter/compare/3.34.1...c0e76186da5b7baf7c8804c0ffa80232a5a6bf98.patch";
--      excludes = [
--        ".gitlab-ci.yml"
--        ".gitlab-ci/checkout-gnome-shell.sh"
--      ];
--      sha256 = "1qmxic83bd3dvg6isipqy8jaaksd7p5s3cb7h44zinq738n8d0fb";
--    })
--
-     # Fix build with libglvnd provided headers
-     (fetchpatch {
-       url = "https://gitlab.gnome.org/GNOME/mutter/commit/a444a4c5f58ea516ad3cd9d6ddc0056c3ca9bc90.patch";
+It takes images by name, so I assume it asks Docker for them.
