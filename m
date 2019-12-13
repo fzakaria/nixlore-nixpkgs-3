@@ -1,38 +1,44 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/86] fluent-bit: 1.3.2 -> 1.3.4
-Date: Fri, 13 Dec 2019 22:39:17 +0000
-Message-ID: <75624.patch.34f2655593f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/86] bingrep: 0.7.0 -> 0.8.1
+Date: Fri, 13 Dec 2019 22:39:18 +0000
+Message-ID: <75624.patch.736aeb1f6139@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/34f2655593f814a36acb5847788a9af234df1457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/736aeb1f61395c0e93711fd5b38e1131ae3c2f94
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/bingrep/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-index fe68613b5427..f37283617204 100644
---- a/pkgs/tools/misc/fluent-bit/default.nix
-+++ b/pkgs/tools/misc/fluent-bit/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/analysis/bingrep/default.nix b/pkgs/development/tools/analysis/bingrep/default.nix
+index 5fd6b402e0b0..2367e197f849 100644
+--- a/pkgs/development/tools/analysis/bingrep/default.nix
++++ b/pkgs/development/tools/analysis/bingrep/default.nix
+@@ -2,17 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "fluent-bit";
--  version = "1.3.2";
-+  version = "1.3.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "bingrep";
+-  version = "0.7.0";
++  version = "0.8.1";
  
    src = fetchFromGitHub {
-     owner = "fluent";
-     repo = "fluent-bit";
-     rev = "v${version}";
--    sha256 = "155szha6mx7cvq0bzqb528zg4q1m9gip7f0m1zv9yrz1sr9p1nzv";
-+    sha256 = "01iy8xgsyc1clhpik4nmkxw6xnblzswvn35qz4h4p5sw97c4iwq8";
+     owner = "m4b";
+     repo = pname;
+-    # Currently doesn't tag versions so we're using the raw revision
+-    rev = "33d56a4b020c4a3c111294fe41c613d5e8e9c7af";
+-    sha256 = "0lg92wqknr584b44i5v4f97js56j89z7n8p2zpm8j1pfhjmgcigs";
++    rev = "v${version}";
++    sha256 = "1xig3lrw0jdaxibzirqnm50l8nj4si9pa9w0jypmyhf1lr6yzd0g";
    };
  
-   nativeBuildInputs = [ cmake flex bison ];
+-  cargoSha256 = "1yxm7waldhilx7wh1ag79rkp8kypb9k1px4ynmzq11r72yl2p4m7";
++  cargoSha256 = "1fsp1ycfswrzldwnjw5cdwi809fd37pwshvrpf7sp0wmzx2bqhgm";
+ 
+   meta = with stdenv.lib; {
+     description = "Greps through binaries from various OSs and architectures, and colors them";
