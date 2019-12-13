@@ -1,47 +1,44 @@
-From: "mrkgnao" <mrkgnao@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use cm-super with TeXLive
-Date: Fri, 13 Dec 2019 19:30:45 +0000
-Message-ID: <75612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] brial: 1.2.5 -> 1.2.6, pybrial: use brial src
+Date: Fri, 13 Dec 2019 19:34:11 +0000
+Message-ID: <75613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75612
-X-GitHub-Login: mrkgnao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75613
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Using the following TeXLive package in my `home-manager` configuration
+Motivation for the update is mostly BRiAl/BRiAl#37, which is a
+pre-requiste for getting the sage tests to pass with python3.
 
-```nix
-  (pkgs.texlive.combine { 
-    inherit (pkgs.texlive) 
-    scheme-full
-    cm-super;
-  })
-```
+The pybrial package is a bit awkward. It doesn't have its own top-level
+attribute, since it has a cyclic dependency with sage. That's one of the
+reasons why it rarely gets updated. Its distributed along with brial, so
+its best to keep the versions synchronized. The easiest way to do this
+is to just re-use the source of brial.
 
-causes `cm-super` to not be available during compilation despite the TeXLive package being built/patched/wrapped locally (indicating that a cached package is not being used):
+###### Things done
 
-```
-$ kpsewhich cm-super.sty
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+###### Notify maintainers
 
-**Metadata**
-```
-$ nix run nixpkgs.nix-info -c nix-info -m
-[1 copied, 0.0 MiB DL]
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.87, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
- - channels(qq): `"home-manager, nixpkgs-20.03pre197053.d08a7431561"`
- - nixpkgs: `/home/qq/.nix-defexpr/channels/nixpkgs`
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75612
+GitHub: https://github.com/NixOS/nixpkgs/pull/75613
+base-commit: 89eccbf98572fb4a35869f1afc4a8213b91a740c
