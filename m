@@ -1,79 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.jupyter-repo2docker: fix build
-Date: Fri, 13 Dec 2019 19:40:09 +0000
-Message-ID: <75614.patch.c985dd737e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] aws-sam-cli: fix dependencies
+Date: Fri, 13 Dec 2019 19:40:10 +0000
+Message-ID: <75614.patch.92b775e19c80@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/c985dd737e2c6ff916357e28edf8fa40747b79f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/92b775e19c809a96859240008fa75467dad3e0f2
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jupyter-repo2docker/default.nix           | 38 ++++++++++++-------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+ pkgs/development/tools/aws-sam-cli/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-index 0ee4ea17bc78..44c0a3514f57 100644
---- a/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-+++ b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-@@ -1,18 +1,14 @@
--{ stdenv
--, buildPythonPackage
--, fetchPypi
--, pkgs-docker
-+{ stdenv, buildPythonPackage, fetchPypi, pythonAtLeast
- , docker
--, traitlets
--, python-json-logger
- , escapism
- , jinja2
--, ruamel_yaml
-+, pkgs-docker
-+, python-json-logger
- , pyyaml
--, pytest
--, wheel
--, pytestcov
--, pythonAtLeast
-+, ruamel_yaml
-+, semver
-+, toml
-+, traitlets
- }:
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index 12cce3e8d468..43cb26a30d86 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -62,10 +62,12 @@ buildPythonApplication rec {
  
- buildPythonPackage rec {
-@@ -25,12 +21,28 @@ buildPythonPackage rec {
-     sha256 = "7965262913be6be60e64c8016f5f3d4bf93701f2787209215859d73b2adbc05a";
-   };
+   # fix over-restrictive version bounds
+   postPatch = ''
+-    substituteInPlace requirements/base.txt --replace "requests==2.20.1" "requests==2.22.0"
+-    substituteInPlace requirements/base.txt --replace "serverlessrepo==0.1.9" "serverlessrepo~=0.1.9"
+-    substituteInPlace requirements/base.txt --replace "six~=1.11.0" "six~=1.12.0"
+-    substituteInPlace requirements/base.txt --replace "PyYAML~=3.12" "PyYAML~=5.1"
++    substituteInPlace requirements/base.txt \
++      --replace "requests==2.20.1" "requests==2.22.0" \
++      --replace "serverlessrepo==0.1.9" "serverlessrepo~=0.1.9" \
++      --replace "six~=1.11.0" "six~=1.12.0" \
++      --replace "python-dateutil~=2.6, <2.8.1" "python-dateutil~=2.6" \
++      --replace "PyYAML~=3.12" "PyYAML~=5.1"
+   '';
  
--  checkInputs = [ pytest pyyaml wheel pytestcov ];
--  propagatedBuildInputs = [ pkgs-docker docker traitlets python-json-logger escapism jinja2 ruamel_yaml ];
-+  propagatedBuildInputs = [
-+    docker
-+    escapism
-+    jinja2
-+    pkgs-docker
-+    python-json-logger
-+    ruamel_yaml
-+    semver
-+    toml
-+    traitlets
-+  ];
- 
-   # tests not packaged with pypi release
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "repo2docker"
-+    "repo2docker.app"
-+    "repo2docker.utils"
-+    "repo2docker.contentproviders.base"
-+  ];
-+
-   meta = with stdenv.lib; {
-     homepage = https://repo2docker.readthedocs.io/en/latest/;
-     description = "Repo2docker: Turn code repositories into Jupyter enabled Docker Images";
+   meta = with lib; {
