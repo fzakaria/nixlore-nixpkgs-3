@@ -1,94 +1,78 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python.pkgs.nidaqmx: init at 0.5.7
-Date: Fri, 13 Dec 2019 19:40:18 +0000
-Message-ID: <75614.patch.f4bedb49b767@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] zsh-history: 2019-10-07 -> 2019-12-10
+Date: Fri, 13 Dec 2019 19:40:19 +0000
+Message-ID: <75614.patch.1d2e21ad1f57@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/f4bedb49b767995f6dd961b41e0b0a830628620c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/1d2e21ad1f57ad359d88032f8ef187ddc6a3272a
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nidaqmx/default.nix        | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/nidaqmx/default.nix
+ ...path-marshalling-when-saveing-config.patch | 25 -------------------
+ pkgs/shells/zsh/zsh-history/default.nix       | 10 +++-----
+ 2 files changed, 3 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/shells/zsh/zsh-history/0001-Fix-path-marshalling-when-saveing-config.patch
 
-diff --git a/pkgs/development/python-modules/nidaqmx/default.nix b/pkgs/development/python-modules/nidaqmx/default.nix
-new file mode 100644
-index 000000000000..937e6c1c91bd
---- /dev/null
-+++ b/pkgs/development/python-modules/nidaqmx/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, six
-+, numpy
-+, pytestCheckHook
-+, pykka
-+, enum34
-+, pythonOlder
-+}:
-+
-+# Note we currently do not patch the path to the drivers
-+# because those are not available in Nixpkgs.
-+# https://github.com/NixOS/nixpkgs/pull/74980
-+
-+buildPythonPackage rec {
-+  pname = "nidaqmx";
-+  version = src.rev;
-+
-+  src = fetchFromGitHub {
-+    owner = "ni";
-+    repo = "nidaqmx-python";
-+    rev = "0.5.7";
-+    sha256 = "19m9p99qvdmvvqbwmqrqm6b50x7czgrj07gdsxbbgw04shf5bhrs";
-+  };
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    six
-+  ] ++ lib.optionals (pythonOlder "3.4") [
-+    enum34
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    pykka
-+  ];
-+
-+  dontUseSetuptoolsCheck = true;
-+
-+  # Older pytest is needed
-+  # https://github.com/ni/nidaqmx-python/issues/80
-+  # Fixture "x_series_device" called directly. Fixtures are not meant to be called directly
-+  doCheck = false;
-+
-+  pythonCheckImports = [
-+    "nidaqmx.task"
-+  ];
-+
-+  meta = {
-+    description = "API for interacting with the NI-DAQmx driver";
-+    license = [ lib.licenses.mit ];
-+    maintainers = [ lib.maintainers.fridh ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00badc184dc2..71cdc25aa71c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4149,6 +4149,8 @@ in {
+diff --git a/pkgs/shells/zsh/zsh-history/0001-Fix-path-marshalling-when-saveing-config.patch b/pkgs/shells/zsh/zsh-history/0001-Fix-path-marshalling-when-saveing-config.patch
+deleted file mode 100644
+index 0c4fd22c54f5..000000000000
+--- a/pkgs/shells/zsh/zsh-history/0001-Fix-path-marshalling-when-saveing-config.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From efc16fbe7e41784f218d9c6cb4239b209cd77214 Mon Sep 17 00:00:00 2001
+-From: Christian Kampka <christian@kampka.net>
+-Date: Sat, 12 Oct 2019 21:47:47 +0200
+-Subject: [PATCH 1/2] Fix path marshalling when saveing config
+-
+----
+- config/config.go | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/config/config.go b/config/config.go
+-index 69a10c5..b5c61fe 100644
+---- a/config/config.go
+-+++ b/config/config.go
+-@@ -26,7 +26,7 @@ func (p *Path) UnmarshalText(text []byte) error {
+- 	return nil
+- }
+- 
+--func (p *Path) MarshalText() (text []byte, err error) {
+-+func (p Path) MarshalText() (text []byte, err error) {
+- 	return []byte(p.path), nil
+- }
+- 
+--- 
+-2.19.2
+-
+diff --git a/pkgs/shells/zsh/zsh-history/default.nix b/pkgs/shells/zsh/zsh-history/default.nix
+index 6bbcdac2c171..98e97d78465a 100644
+--- a/pkgs/shells/zsh/zsh-history/default.nix
++++ b/pkgs/shells/zsh/zsh-history/default.nix
+@@ -2,19 +2,15 @@
  
-   nibabel = callPackage ../development/python-modules/nibabel {};
+ buildGoModule rec {
+   pname = "zsh-history";
+-  version = "2019-10-07";
++  version = "2019-12-10";
  
-+  nidaqmx = callPackage ../development/python-modules/nidaqmx { };
-+
-   nilearn = callPackage ../development/python-modules/nilearn {};
+   src = fetchFromGitHub {
+     owner = "b4b4r07";
+     repo = "history";
+-    rev = "a08ad2dcffc852903ae54b0c5704b8a085009ef7";
+-    sha256 = "0r3p04my40dagsq1dssnk583qrlcps9f7ajp43z7mq73q3hrya5s";
++    rev = "8da016bd91b0c2eb53c9980f00eee6abdbb097e2";
++    sha256 = "13n643ik1zjvpk8h9458yd9ffahhbdnigmbrbmpn7b7g23wqqsi3";
+   };
  
-   nimfa = callPackage ../development/python-modules/nimfa {};
+-  patches = [
+-    ./0001-Fix-path-marshalling-when-saveing-config.patch
+-  ];
+-
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   modSha256 = "0f10b86gyn7m7lw43c8y1m30mdg0i092a319v3cb2qj05jb9vn42";
