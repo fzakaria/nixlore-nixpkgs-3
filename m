@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] franz: 5.3.3 -> 5.4.1
-Date: Sun, 08 Dec 2019 14:12:33 +0000
-Message-ID: <71862.merged.1575814353@nixpkgs.nixlore.dev>
-In-Reply-To: <71862@nixpkgs.nixlore.dev>
-References: <71862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lxd: add productionSetup option
+Date: Fri, 13 Dec 2019 07:43:54 +0000
+Message-ID: <71978.c565337400@nixpkgs.nixlore.dev>
+In-Reply-To: <71978@nixpkgs.nixlore.dev>
+References: <71978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71862
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71978#issuecomment-565337400
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e64a0a35407736c20777c8fa79b41a39b732dbd.
+@mt-caret I am not sure who we should be ping to review and merge this ?
