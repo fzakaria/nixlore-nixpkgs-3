@@ -1,47 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.113.0 -> 0.114.0
-Date: Fri, 13 Dec 2019 23:03:09 +0000
-Message-ID: <75628.patch.4b9cc28e6c48@nixpkgs.nixlore.dev>
-In-Reply-To: <75628@nixpkgs.nixlore.dev>
-References: <75628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.quick-scope: init at 2019-04-22
+Date: Fri, 13 Dec 2019 23:03:56 +0000
+Message-ID: <75595.r332160204@nixpkgs.nixlore.dev>
+In-Reply-To: <75595@nixpkgs.nixlore.dev>
+References: <75595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75628/commits/4b9cc28e6c48bcda7670675a36abe8ab4eaac9a2
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75595#pullrequestreview-332160204
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/facebook/flow/releases/tag/v0.114.0
----
- pkgs/development/tools/analysis/flow/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 2150ca004c27..ecd8f3a17ec9 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.113.0";
-+  version = "0.114.0";
- 
-   src = fetchFromGitHub {
-     owner  = "facebook";
-     repo   = "flow";
-     rev    = "refs/tags/v${version}";
--    sha256 = "1z7zy2ma1rmx2jjrsrnlrv2j5ff4zlzzlqvlmv7fc7dds3wlz6ia";
-+    sha256 = "1dkp3v898b5vd0a9fl5xknwbbqv23v0icqml8ypyhzrv6wz5qiy3";
-   };
- 
-   installPhase = ''
-@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A static type checker for JavaScript";
-     homepage = https://flow.org/;
-+    changelog = "https://github.com/facebook/flow/releases/tag/v${version}";
-     license = licenses.mit;
-     platforms = ocamlPackages.ocaml.meta.platforms;
-     maintainers = with maintainers; [ marsam puffnfresh ];
+commits LGTM
+diff LGTM
+
+```
+[109 built, 28 copied (413.6 MiB), 91.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/75595
+55 package were built:
+vimPlugins.agda-vim vimPlugins.calendar-vim vimPlugins.coc-lists vimPlugins.coc-nvim vimPlugins.coc-pairs vimPlugins.coc-rls vimPlugins.coc-snippets vimPlugins.coc-tabnine vimPlugins.coc-tsserver vimPlugins.coc-yank vimPlugins.csv-vim vimPlugins.denite-nvim vimPlugins.deoplete-fish vimPlugins.deoplete-jedi vimPlugins.deoplete-lsp vimPlugins.deoplete-nvim vimPlugins.dhall-vim vimPlugins.echodoc-vim vimPlugins.editorconfig-vim vimPlugins.falcon vimPlugins.gentoo-syntax vimPlugins.gv-vim vimPlugins.jedi-vim vimPlugins.lightline-vim vimPlugins.ncm2-ultisnips vimPlugins.neosnippet-vim vimPlugins.neoterm vimPlugins.neoyank-vim vimPlugins.quick-scope vimPlugins.quickfix-reflector-vim vimPlugins.seoul256-vim vimPlugins.targets-vim vimPlugins.ultisnips vimPlugins.vim-airline vimPlugins.vim-airline-themes vimPlugins.vim-flagship vimPlugins.vim-fugitive vimPlugins.vim-go vimPlugins.vim-grepper vimPlugins.vim-jsx-pretty vimPlugins.vim-mucomplete vimPlugins.vim-orgmode vimPlugins.vim-peekaboo vimPlugins.vim-pencil vimPlugins.vim-plug vimPlugins.vim-polyglot vimPlugins.vim-ruby vimPlugins.vim-slime vimPlugins.vim-snippets vimPlugins.vim-table-mode vimPlugins.vim-tmux-focus-events vimPlugins.vim-tmux-navigator vimPlugins.vim-trailing-whitespace vimPlugins.vimtex vimPlugins.zig-vim
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
