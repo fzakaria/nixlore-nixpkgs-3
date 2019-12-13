@@ -1,24 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "gabibbo97" <gabibbo97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsMacport: Rename emacsVersion attribute to version
-Date: Fri, 13 Dec 2019 21:30:18 +0000
-Message-ID: <75618.rc357840514@nixpkgs.nixlore.dev>
-In-Reply-To: <75618.rc357824064@nixpkgs.nixlore.dev>
-References: <75618@nixpkgs.nixlore.dev> <75618.rc357824064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: Add shell completion
+Date: Fri, 13 Dec 2019 21:38:51 +0000
+Message-ID: <75621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75618#discussion_r357840514
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75621
+X-GitHub-Login: gabibbo97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
-> @@ -4,10 +4,10 @@
->  }:
->  
->  stdenv.mkDerivation rec {
-> -  emacsVersion = "26.3";
-> -  emacsName = "emacs-${emacsVersion}";
-> +  version = "26.3";
+###### Motivation for this change
 
-This, however, defeats the purpose of the PR. We can't realistically expect everyone to use `emacs.emacsVersion or emacs.version`...
+Enables shell completion
+
+###### Things done
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @rlupton20 @edude03 @saschagrunert
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75621
+base-commit: 6498f468afc29293cc602e29fe5448cfd046d657
