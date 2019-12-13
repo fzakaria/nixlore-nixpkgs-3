@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libgpod: drop pygobject2
-Date: Fri, 13 Dec 2019 03:14:44 +0000
-Message-ID: <75555.rc357469997@nixpkgs.nixlore.dev>
-In-Reply-To: <75555.patch.b3fd4fc029d6@nixpkgs.nixlore.dev>
-References: <75555@nixpkgs.nixlore.dev> <75555.patch.b3fd4fc029d6@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2019 03:17:47 +0000
+Message-ID: <75555.rc357470484@nixpkgs.nixlore.dev>
+In-Reply-To: <75555.rc357469997@nixpkgs.nixlore.dev>
+References: <75555@nixpkgs.nixlore.dev> <75555.rc357469997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75555#discussion_r357469997
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75555#discussion_r357470484
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,11 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -    gdk-pixbuf taglib libimobiledevice python pygobject2 mutagen ];
 > +    gdk-pixbuf taglib libimobiledevice  mutagen ];
 
-I feel like a lot of these shouldn't be propagated at all. Along with `dontStrip = true;` it inflates the closure size by a lot:
-
-```
-$ nix path-info -Sh ./result
-/nix/store/1g3ipk8jqc7brx7bivhi52fqylw9v1fd-libgpod-0.8.3        417.6M
-$ nix path-info -Sh ./result
-/nix/store/5ha9yd4g7wik1qq0bawb57cb772k4ynp-libgpod-0.8.3         78.0M
-```
+A lot of which are in `Requires`, so they have to be propagated for pkg-config to work correct.
+But indeed it's overlinking, and there's a patch for it https://src.fedoraproject.org/rpms/libgpod/blob/master/f/libgpod-0.8.2-pkgconfig_overlinking.patch. But given I don't maintain this package, it doesn't get this kind of improvement in the scope of the PR :smile:
