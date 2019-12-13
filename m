@@ -1,38 +1,63 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixosTests.pdns-recursor: Port tests not python
-Date: Fri, 13 Dec 2019 20:51:14 +0000
-Message-ID: <75620.patch.d76ab647e67a@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] nixosTests.paperless: Port tests to python
+Date: Fri, 13 Dec 2019 20:51:15 +0000
+Message-ID: <75620.patch.229a0afb28b9@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/d76ab647e67a39d9caa681b1724ea4d6318082cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/229a0afb28b9648e5ad30a3d3dfaca485b20c4ec
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/pdns-recursor.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/paperless.nix | 29 ++++++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/tests/pdns-recursor.nix b/nixos/tests/pdns-recursor.nix
-index bf6e6093d69c..de1b60e0b1c7 100644
---- a/nixos/tests/pdns-recursor.nix
-+++ b/nixos/tests/pdns-recursor.nix
+diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+index 860ad0a6218f..355e7041d3fe 100644
+--- a/nixos/tests/paperless.nix
++++ b/nixos/tests/paperless.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "powerdns";
- 
-   nodes.server = { ... }: {
-@@ -6,7 +6,7 @@ import ./make-test.nix ({ pkgs, ... }: {
+-import ./make-test.nix ({ lib, ... } : {
++import ./make-test-python.nix ({ lib, ... } : {
+   name = "paperless";
+   meta = with lib.maintainers; {
+     maintainers = [ earvstedt ];
+@@ -13,17 +13,24 @@ import ./make-test.nix ({ lib, ... } : {
    };
  
    testScript = ''
--    $server->waitForUnit("pdns-recursor");
--    $server->waitForOpenPort("53");
-+    server.wait_for_unit("pdns-recursor")
-+    server.wait_for_open_port("53")
+-    $machine->waitForUnit("paperless-consumer.service");
++    machine.wait_for_unit("paperless-consumer.service")
++
+     # Create test doc
+-    $machine->succeed('convert -size 400x40 xc:white -font "DejaVu-Sans" -pointsize 20 -fill black \
+-      -annotate +5+20 "hello world 16-10-2005" /var/lib/paperless/consume/doc.png');
++    machine.succeed(
++        "convert -size 400x40 xc:white -font 'DejaVu-Sans' -pointsize 20 -fill black -annotate +5+20 'hello world 16-10-2005' /var/lib/paperless/consume/doc.png"
++    )
++
++    with subtest("Service gets ready"):
++        machine.wait_for_unit("paperless-server.service")
++        # Wait until server accepts connections
++        machine.wait_until_succeeds("curl -s localhost:28981")
+ 
+-    $machine->waitForUnit("paperless-server.service");
+-    # Wait until server accepts connections
+-    $machine->waitUntilSucceeds("curl -s localhost:28981");
+-    # Wait until document is consumed
+-    $machine->waitUntilSucceeds('(($(curl -s localhost:28981/api/documents/ | jq .count) == 1))');
+-    $machine->succeed("curl -s localhost:28981/api/documents/ | jq '.results | .[0] | .created'")
+-      =~ /2005-10-16/ or die;
++    with subtest("Test document is consumed"):
++        machine.wait_until_succeeds(
++            "(($(curl -s localhost:28981/api/documents/ | jq .count) == 1))"
++        )
++        assert "2005-10-16" in machine.succeed(
++            "curl -s localhost:28981/api/documents/ | jq '.results | .[0] | .created'"
++        )
    '';
  })
