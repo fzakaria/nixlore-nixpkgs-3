@@ -1,31 +1,31 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/86] chicken: fix chicken-4 set -u regression
-Date: Fri, 13 Dec 2019 22:38:51 +0000
-Message-ID: <75624.patch.d25770106cef@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/86] chicken: remove parseDrvName from chicken-5
+Date: Fri, 13 Dec 2019 22:38:52 +0000
+Message-ID: <75624.patch.88449cff92be@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/d25770106cef8b55aa7b123c56162c216f36bf14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/88449cff92be57407ed94301e437c6e112aa7b23
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/chicken/4/setup-hook.sh | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/compilers/chicken/5/eggDerivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/chicken/4/setup-hook.sh b/pkgs/development/compilers/chicken/4/setup-hook.sh
-index b0d9b53b5378..661dc08c090c 100644
---- a/pkgs/development/compilers/chicken/4/setup-hook.sh
-+++ b/pkgs/development/compilers/chicken/4/setup-hook.sh
-@@ -1,7 +1,6 @@
- addChickenRepositoryPath() {
-     addToSearchPathWithCustomDelimiter : CHICKEN_REPOSITORY_EXTRA "$1/lib/chicken/8/"
--    # addToSearchPathWithCustomDelimiter \; CHICKEN_INCLUDE_PATH "$1/share/"
--    export CHICKEN_INCLUDE_PATH="$1/share;$CHICKEN_INCLUDE_PATH"
-+    export CHICKEN_INCLUDE_PATH="$1/share${CHICKEN_INCLUDE_PATH:+;$CHICKEN_INCLUDE_PATH}"
- }
+diff --git a/pkgs/development/compilers/chicken/5/eggDerivation.nix b/pkgs/development/compilers/chicken/5/eggDerivation.nix
+index 3dc1c4afce98..8d4a62776d0e 100644
+--- a/pkgs/development/compilers/chicken/5/eggDerivation.nix
++++ b/pkgs/development/compilers/chicken/5/eggDerivation.nix
+@@ -7,7 +7,7 @@
  
- addEnvHooks "$targetOffset" addChickenRepositoryPath
+ let
+   overrides = import ./overrides.nix;
+-  baseName = (builtins.parseDrvName name).name;
++  baseName = stdenv.lib.getName name;
+   override = if builtins.hasAttr baseName overrides
+    then
+      builtins.getAttr baseName overrides
