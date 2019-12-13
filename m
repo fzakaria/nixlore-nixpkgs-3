@@ -1,21 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wordpress: no option to add languages
-Date: Fri, 13 Dec 2019 11:32:34 +0000
-Message-ID: <75598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.quick-scope: init at 2019-04-22
+Date: Fri, 13 Dec 2019 11:41:26 +0000
+Message-ID: <75595.c565411575@nixpkgs.nixlore.dev>
+In-Reply-To: <75595@nixpkgs.nixlore.dev>
+References: <75595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75598
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75595#issuecomment-565411575
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-services.wordpress has no option to add different languages.
-
-A simple option like services.wordpress.<name>.languages similiar to plugins or themes would suffice.
-${concatMapStringsSep "\n" (language: "cp -r ${language} $out/share/wordpress/wp-content/languages/${language.name}") cfg.languages}
-in line 37 of the service definition would solve this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/75598
+looks like your first commit is kind of messed up. please do the update first, then add each individual plugin as a separate commit :)
