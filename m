@@ -1,55 +1,40 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Dirk-Willem van Gulik" <dirkx@webweaving.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.ipython: 7.8.0 -> 7.10.1
-Date: Fri, 13 Dec 2019 20:50:43 +0000
-Message-ID: <75620.patch.1f7ee3e040e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Fixing whitespace of (just the) redwax packages.
+Date: Fri, 13 Dec 2019 20:50:44 +0000
+Message-ID: <75620.patch.221dc9f3d7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/1f7ee3e040e1efd2e9803356b1c71f03c688afda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/221dc9f3d7cebf9e02752c63be56f8909ade1445
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/ipython/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index d0ea0b6ac929..f67c5ea941a2 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -22,12 +22,12 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5ed91180808..20715dabce9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14871,7 +14871,7 @@ in
+     mod_csr = callPackage ../servers/http/apache-modules/mod_csr { };
+     mod_ocsp = callPackage ../servers/http/apache-modules/mod_ocsp{ };
+     mod_scep = callPackage ../servers/http/apache-modules/mod_scep { };
+-    mod_pkcs12= callPackage ../servers/http/apache-modules/mod_pkcs12 { };
++    mod_pkcs12 = callPackage ../servers/http/apache-modules/mod_pkcs12 { };
+     mod_spkac= callPackage ../servers/http/apache-modules/mod_spkac { };
+     mod_timestamp = callPackage ../servers/http/apache-modules/mod_timestamp { };
  
- buildPythonPackage rec {
-   pname = "ipython";
--  version = "7.8.0";
-+  version = "7.10.1";
-   disabled = pythonOlder "3.5";
+@@ -15144,7 +15144,7 @@ in
+   mod_scep = pkgs.apacheHttpdPackages.mod_scep;
+   mod_spkac = pkgs.apacheHttpdPackages.mod_spkac;
+   mod_pkcs12 = pkgs.apacheHttpdPackages.mod_pkcs12;
+-  mod_timestamp= pkgs.apacheHttpdPackages.mod_timestamp;
++  mod_timestamp = pkgs.apacheHttpdPackages.mod_timestamp;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "dd76831f065f17bddd7eaa5c781f5ea32de5ef217592cf019e34043b56895aa1";
-+    sha256 = "03h3m64k8jq0cc48i34g8xq0r68cx3w7wz721mfhr7k06qdv11pi";
-   };
- 
-   prePatch = lib.optionalString stdenv.isDarwin ''
-@@ -57,10 +57,14 @@ buildPythonPackage rec {
-     nosetests
-   '';
- 
--  meta = {
-+  pythonImportsCheck = [
-+    "IPython"
-+  ];
-+
-+  meta = with lib; {
-     description = "IPython: Productive Interactive Computing";
-     homepage = http://ipython.org/;
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ bjornfor fridh ];
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ bjornfor fridh ];
-   };
- }
+   inherit (callPackages ../servers/mpd { })
+     mpd mpd-small mpdWithFeatures;
