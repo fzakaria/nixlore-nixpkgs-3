@@ -1,38 +1,25 @@
-From: "michas2" <michas2@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Maven does not respect $JAVA_HOME
-Date: Fri, 13 Dec 2019 23:16:05 +0000
-Message-ID: <75630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-history: Add tests
+Date: Fri, 13 Dec 2019 23:16:13 +0000
+Message-ID: <75625.rc357867747@nixpkgs.nixlore.dev>
+In-Reply-To: <75625.patch.c98d54a3e9ff@nixpkgs.nixlore.dev>
+References: <75625@nixpkgs.nixlore.dev> <75625.patch.c98d54a3e9ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75630
-X-GitHub-Login: michas2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75625#discussion_r357867747
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/shells/zsh/zsh-history/default.nix b/pkgs/shells/zsh/zsh-history/default.nix
+> @@ -29,4 +29,8 @@ buildGoModule rec {
+>      platforms = platforms.unix;
+>      maintainers = with maintainers; [ kampka ];
+>    };
+> +
+> +  passthru.tests = {
+> +    installed-tests = nixosTests.zsh-history;
 
-Maven has a hard dependency to the `jdk` package, which refers to openjdk8.
-
-The [builder](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/apache-maven/builder.sh#L8) then uses `--set JAVA_HOME "$jdk"` to hardcode that java-Version to the `mvn` command.
-
-It is therefore not even possible to choose a different jdk using something like `JAVA_HOME=... mvn`.
-
-Therefore it seems not possible to build some maven projects that depend on newer features like the `-release` flag of newer jdk versions.
-
-**Expected behavior**
-
-There should be some easy way to specify which jdk to use.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.63, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
- - channels(michas): `"nixos-20.03pre204199.3140fa89c51"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/75630
+the installed-tests attribute is used for gnome installed tests (though it's used for freedesktop too).
+Could you name it to what the actual test case is/does?
