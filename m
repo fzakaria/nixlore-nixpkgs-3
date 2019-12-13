@@ -1,36 +1,35 @@
-From: "softinio" <softinio@users.noreply.github.com>
+From: "Salar Rahmanian" <code@softinio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added softinio to maintainers list
-Date: Fri, 13 Dec 2019 16:37:11 +0000
-Message-ID: <75608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Added softinio to maintainers list
+Date: Fri, 13 Dec 2019 16:37:12 +0000
+Message-ID: <75608.patch.ed0562c308e5@nixpkgs.nixlore.dev>
+In-Reply-To: <75608@nixpkgs.nixlore.dev>
+References: <75608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75608/commits/ed0562c308e5d12abcc3bc58dbe66ddb80fe7f14
 X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In preparation for contributing to Nixpkgs adding myself to the maintainers list
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75608
-base-commit: f4ad230f90ef312695adc26f256036203e9c70af
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6e3e1b5dbfed..aa0423560c2a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6391,6 +6391,12 @@
+     githubId = 1437166;
+     name = "Xia Bin";
+   };
++  softinio = {
++    email = "code@softinio.com";
++    github = "softinio";
++    githubId = 3371635;
++    name = "Salar Rahmanian";
++  };
+   solson = {
+     email = "scott@solson.me";
+     github = "solson";
