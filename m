@@ -1,37 +1,40 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pikepdf: 1.8.0 -> 1.8.1
-Date: Fri, 13 Dec 2019 20:52:07 +0000
-Message-ID: <75620.patch.674608740150@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] tqdm: 4.36.1 -> 4.40.2
+Date: Fri, 13 Dec 2019 20:52:08 +0000
+Message-ID: <75620.patch.1581bc696a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/674608740150ff71b7f59d113f2f2f0e2ac20a63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/1581bc696a1a0b31e701a889550bfa8841cd94cb
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tqdm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index c3bbcdc92ba8..8712a8de4318 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -22,12 +22,12 @@
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index e2f34343763b..d906b6d51d58 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "1.8.0";
-+  version = "1.8.1";
-   disabled = ! isPy3k;
+   pname = "tqdm";
+-  version = "4.36.1";
++  version = "4.40.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0pxcx3xc6c0plgxa4w9sjdf4rs1sxpx152b1vqvad2i3392n77ga";
-+    sha256 = "a57a295296820087e66a3c62569d288958f29d1a354701ace6639a7692cc3022";
+-    sha256 = "abc25d0ce2397d070ef07d8c7e706aede7920da163c64997585d42d3537ece3d";
++    sha256 = "f0ab01cf3ae5673d18f918700c0165e5fad0f26b5ebe4b34f62ead92686b5340";
    };
  
-   buildInputs = [
+-  buildInputs = [ nose coverage glibcLocales flake8 ];
++  checkInputs = [ nose coverage glibcLocales flake8 ];
+ 
+   postPatch = ''
+     # Remove performance testing.
