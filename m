@@ -1,65 +1,67 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Marco A L Barbosa" <malbarbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] ifm: init at 2015-11-08
-Date: Fri, 13 Dec 2019 19:40:28 +0000
-Message-ID: <75614.patch.2ac6f1e3524b@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] curl: add option to use wolfssl backend
+Date: Fri, 13 Dec 2019 19:40:29 +0000
+Message-ID: <75614.patch.b2b2330c3559@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/2ac6f1e3524b310bf94eba6ace6f9a75c9835dec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/b2b2330c355945755b0288ce9b788035ed9bf2eb
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Listed on http://www.ifarchive.org/indexes/if-archiveXmapping-tools.html
 ---
- pkgs/tools/graphics/ifm/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/graphics/ifm/default.nix
+ pkgs/tools/networking/curl/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/graphics/ifm/default.nix b/pkgs/tools/graphics/ifm/default.nix
-new file mode 100644
-index 000000000000..c6e8df31dd08
---- /dev/null
-+++ b/pkgs/tools/graphics/ifm/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchzip, autoreconfHook, bison, flex, help2man, perl, tk }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ifm";
-+  version = "2015-11-08";
-+
-+  src = fetchzip {
-+    url = "https://bitbucket.org/zondo/ifm/get/dca0774e4d3a.zip";
-+    sha256 = "14af21qjd5jvsscm6vxpsdrnipdr33g6niagzmykrhyfhwcbjahi";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook bison flex help2man ];
-+
-+  buildInputs = [ perl tk ]; # perl and wish are not run but written as shebangs.
-+
-+  enableParallelBuilding = false; # ifm-scan.l:16:10: fatal error: ifm-parse.h: No such file or directory
-+
-+  meta = with lib; {
-+    homepage = https://bitbucket.org/zondo/ifm;
-+    description = "Interactive fiction mapper";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ orivej ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d36a207ccd68..2a60c2dd8e1a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1841,6 +1841,8 @@ in
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 24c3145c7db4..051271e97884 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -5,6 +5,7 @@
+ , zlibSupport ? true, zlib ? null
+ , sslSupport ? zlibSupport, openssl ? null
+ , gnutlsSupport ? false, gnutls ? null
++, wolfsslSupport ? false, wolfssl ? null
+ , scpSupport ? zlibSupport && !stdenv.isSunOS && !stdenv.isCygwin, libssh2 ? null
+ , gssSupport ? !stdenv.hostPlatform.isWindows, libkrb5 ? null
+ , c-aresSupport ? false, c-ares ? null
+@@ -17,7 +18,10 @@ assert ldapSupport -> openldap != null;
+ assert zlibSupport -> zlib != null;
+ assert sslSupport -> openssl != null;
+ assert !(gnutlsSupport && sslSupport);
++assert !(gnutlsSupport && wolfsslSupport);
++assert !(sslSupport && wolfsslSupport);
+ assert gnutlsSupport -> gnutls != null;
++assert wolfsslSupport -> wolfssl != null;
+ assert scpSupport -> libssh2 != null;
+ assert c-aresSupport -> c-ares != null;
+ assert brotliSupport -> brotli != null;
+@@ -53,6 +57,7 @@ stdenv.mkDerivation rec {
+     optional c-aresSupport c-ares ++
+     optional sslSupport openssl ++
+     optional gnutlsSupport gnutls ++
++    optional wolfsslSupport wolfssl ++
+     optional scpSupport libssh2 ++
+     optional brotliSupport brotli;
  
-   icdiff = callPackage ../tools/text/icdiff {};
- 
-+  ifm = callPackage ../tools/graphics/ifm {};
-+
-   interlock = callPackage ../servers/interlock {};
- 
-   jellyfin = callPackage ../servers/jellyfin { ffmpeg = ffmpeg_4; };
+@@ -67,7 +72,8 @@ stdenv.mkDerivation rec {
+       # to nss-cacert from the default profile.
+       "--without-ca-bundle"
+       "--without-ca-path"
+-      "--with-ca-fallback"
++      # The build fails when using wolfssl with --with-ca-fallback
++      ( if wolfsslSupport then "--without-ca-fallback" else "--with-ca-fallback")
+       "--disable-manual"
+       ( if sslSupport then "--with-ssl=${openssl.dev}" else "--without-ssl" )
+       ( if gnutlsSupport then "--with-gnutls=${gnutls.dev}" else "--without-gnutls" )
+@@ -77,6 +83,7 @@ stdenv.mkDerivation rec {
+       ( if idnSupport then "--with-libidn=${libidn.dev}" else "--without-libidn" )
+       ( if brotliSupport then "--with-brotli" else "--without-brotli" )
+     ]
++    ++ stdenv.lib.optional wolfsslSupport "--with-wolfssl=${wolfssl.dev}"
+     ++ stdenv.lib.optional c-aresSupport "--enable-ares=${c-ares}"
+     ++ stdenv.lib.optional gssSupport "--with-gssapi=${libkrb5.dev}"
+        # For the 'urandom', maybe it should be a cross-system option
