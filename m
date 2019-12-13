@@ -1,38 +1,42 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/86] range-v3: 0.9.1 -> 0.10.0
-Date: Fri, 13 Dec 2019 22:39:41 +0000
-Message-ID: <75624.patch.e2a81b6b3958@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/86] wtf: 0.24.0 -> 0.25.0
+Date: Fri, 13 Dec 2019 22:39:42 +0000
+Message-ID: <75624.patch.823f82421e74@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/e2a81b6b39586f453418a6fbb22aa9e0fc285569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/823f82421e7430ecfd7430a29ee44d0502327ed2
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/range-v3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/wtf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/range-v3/default.nix b/pkgs/development/libraries/range-v3/default.nix
-index f02093001e4f..56c5754831ef 100644
---- a/pkgs/development/libraries/range-v3/default.nix
-+++ b/pkgs/development/libraries/range-v3/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
+index f20c4aff1697..3dee9844c0c9 100644
+--- a/pkgs/applications/misc/wtf/default.nix
++++ b/pkgs/applications/misc/wtf/default.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "range-v3";
--  version = "0.9.1";
-+  version = "0.10.0";
+ buildGoModule rec {
+   pname = "wtf";
+-  version = "0.24.0";
++  version = "0.25.0";
  
    src = fetchFromGitHub {
-     owner = "ericniebler";
-     repo = "range-v3";
-     rev = version;
--    sha256 = "0qga2fnfrlrzrvnnk1z1plpmvcr8b4c75g5xz0jv0sav0kmq5zwn";
-+    sha256 = "1h9h5j7pdi0afpip9ncq76h1xjhvb8bnm585q17afz2l4fydy8qj";
-   };
+     owner = "wtfutil";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0jz7hjcm0hfxcih2zplp47wx6lyvhhzj9ka4ljqrx0i4l7cm9ahs";
++    sha256 = "1g76hzlyi8s8dayd36cs4bhnwgrrr731ybflw3xk5pgkgcbs14sd";
+    };
  
-   nativeBuildInputs = [ cmake ];
+-  modSha256 = "04d8hvd90f7v853p23xcx38qz3ryv7kz7zjk9b131cjnd4mcv0sm";
++  modSha256 = "186m7s20r59dyh5lpby4sd4vw3rvnkfzslylwin0c3r6150yrx8h";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
+ 
