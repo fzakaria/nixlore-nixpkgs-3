@@ -1,66 +1,78 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Henrik Jonsson" <me@hkjn.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_73/86]_coq=5F8=5F11:_init_at_8.11+=CE=B21?=
-Date: Fri, 13 Dec 2019 22:40:01 +0000
-Message-ID: <75624.patch.fac7815c19e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/86] python3Packages.ckcc-protocol: init at 0.8.0
+Date: Fri, 13 Dec 2019 22:40:02 +0000
+Message-ID: <75624.patch.92ad156e5256@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/fac7815c19e3acb00d494e545766daea0cf41a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/92ad156e52564822c4a62d59e242665b0566d7d5
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The ckcc-protocol package installs
+https://github.com/Coldcard/ckcc-protocol, which
+allows communication with the https://coldcardwallet.com/
+hardware wallet.
 ---
- pkgs/applications/science/logic/coq/default.nix | 1 +
- pkgs/top-level/all-packages.nix                 | 1 +
- pkgs/top-level/coq-packages.nix                 | 4 ++++
- 3 files changed, 6 insertions(+)
+ .../python-modules/ckcc-protocol/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ckcc-protocol/default.nix
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index e5958f46cbf1..2378cb9408ef 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -32,6 +32,7 @@ let
-    "8.10.0" = "138jw94wp4mg5dgjc2asn8ng09ayz1mxdznq342n0m469j803gzg";
-    "8.10.1" = "072v2zkjzf7gj48137wpr3c9j0hg9pdhlr5l8jrgrwynld8fp7i4";
-    "8.10.2" = "0znxmpy71bfw0p6x47i82jf5k7v41zbz9bdpn901ysn3ir8l3wrz";
-+   "8.11+beta1" = "06dlxj6v7gd51dh6ir121z7lgqdagkq717xxxrc8bdqhz7d2z7qj";
-   }.${version};
-   coq-version = stdenv.lib.versions.majorMinor version;
-   versionAtLeast = stdenv.lib.versionAtLeast coq-version;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dcc75bce942a..b2508dc7214c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23885,6 +23885,7 @@ in
-     coqPackages_8_8  coq_8_8
-     coqPackages_8_9  coq_8_9
-     coqPackages_8_10 coq_8_10
-+    coqPackages_8_11 coq_8_11
-     coqPackages      coq
-   ;
- 
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 2cc1750c4641..3fa3d30aa94a 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -130,6 +130,9 @@ in rec {
-   coq_8_10 = callPackage ../applications/science/logic/coq {
-     version = "8.10.2";
-   };
-+  coq_8_11 = callPackage ../applications/science/logic/coq {
-+    version = "8.11+beta1";
+diff --git a/pkgs/development/python-modules/ckcc-protocol/default.nix b/pkgs/development/python-modules/ckcc-protocol/default.nix
+new file mode 100644
+index 000000000000..599f91f2d070
+--- /dev/null
++++ b/pkgs/development/python-modules/ckcc-protocol/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv
++, buildPythonPackage
++, click
++, ecdsa
++, hidapi
++, lib
++, fetchPypi
++, pytest
++, pyaes
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "ckcc-protocol";
++  version = "0.8.0";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1mbs9l8qycy50j5lq6az7l5d8i40nb0vmlyhcyax298qp6c1r1gh";
 +  };
++
++  checkInputs = [
++    pytest
++  ];
++
++  propagatedBuildInputs = [ click ecdsa hidapi pyaes ];
++
++  meta = with stdenv.lib; {
++    description = "Communicate with your Coldcard using Python";
++    homepage = https://github.com/Coldcard/ckcc-protocol;
++    license = licenses.gpl3;
++    maintainers = [ maintainers.hkjn ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 159b4842f1fa..f49fb7df4590 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6134,6 +6134,8 @@ in {
+     inherit (pkgs) udev libusb1;
+   };
  
-   coqPackages_8_5 = mkCoqPackages coq_8_5;
-   coqPackages_8_6 = mkCoqPackages coq_8_6;
-@@ -137,6 +140,7 @@ in rec {
-   coqPackages_8_8 = mkCoqPackages coq_8_8;
-   coqPackages_8_9 = mkCoqPackages coq_8_9;
-   coqPackages_8_10 = mkCoqPackages coq_8_10;
-+  coqPackages_8_11 = mkCoqPackages coq_8_11;
-   coqPackages = recurseIntoAttrs (lib.mapDerivationAttrset lib.dontDistribute
-     coqPackages_8_9
-   );
++  ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
++
+   mnemonic = callPackage ../development/python-modules/mnemonic { };
+ 
+   keepkey = callPackage ../development/python-modules/keepkey { };
