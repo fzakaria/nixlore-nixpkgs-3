@@ -1,37 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: 0.113.0 -> 0.114.0
-Date: Fri, 13 Dec 2019 23:03:08 +0000
-Message-ID: <75628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.quick-scope: init at 2019-04-22
+Date: Fri, 13 Dec 2019 23:03:09 +0000
+Message-ID: <75595.c565642443@nixpkgs.nixlore.dev>
+In-Reply-To: <75595@nixpkgs.nixlore.dev>
+References: <75595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75628
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75595#issuecomment-565642443
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Changelog: https://github.com/facebook/flow/releases/tag/v0.114.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/75628
-base-commit: af5547fec8ad07cd32ac5403814550f09f41cf2f
+oh, i got hung up on the sort commit. LGTM, ty for fixing that
