@@ -1,41 +1,37 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "scaredmushroom" <scaredmushroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brial: 1.2.5 -> 1.2.6
-Date: Fri, 13 Dec 2019 19:34:13 +0000
-Message-ID: <75613.patch.135081a53821@nixpkgs.nixlore.dev>
-In-Reply-To: <75613@nixpkgs.nixlore.dev>
-References: <75613@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] backport: john: disable native tests for john the ripper
+Date: Fri, 13 Dec 2019 19:39:25 +0000
+Message-ID: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75613/commits/135081a53821ff49f5dc93b24dba585dd867a78a
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614
+X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation is mostly https://github.com/BRiAl/BRiAl/pull/37, which is a
-pre-requiste for getting the sage tests to pass with python3.
----
- pkgs/development/libraries/science/math/brial/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The default.nix of john has a faulty build flag. Through that john is currently not working.
+This problem was fixed in master.
 
-diff --git a/pkgs/development/libraries/science/math/brial/default.nix b/pkgs/development/libraries/science/math/brial/default.nix
-index f08f6425655f..56a78b00cd64 100644
---- a/pkgs/development/libraries/science/math/brial/default.nix
-+++ b/pkgs/development/libraries/science/math/brial/default.nix
-@@ -8,14 +8,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.5";
-+  version = "1.2.6";
-   pname = "brial";
- 
-   src = fetchFromGitHub {
-     owner = "BRiAl";
-     repo = "BRiAl";
-     rev = version;
--    sha256 = "1nv56fp3brpzanxj7vwvxqdafqfsfhdgq5imr3m94psw5gdfqwja";
-+    sha256 = "1mc1zjr3mxcx6bg0js5k9jx65japg7644b0aj1al75m4nwh2ygab";
-   };
- 
-   # FIXME package boost-test and enable checks
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75614
+base-commit: 45ea60922036b7be302b95d107595f6eb5cd0675
