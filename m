@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mate.mate-session-manager: 1.22.2 -> 1.22.3
-Date: Fri, 13 Dec 2019 19:45:47 +0000
-Message-ID: <75616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mate.mate-session-manager: 1.22.2 -> 1.22.3
+Date: Fri, 13 Dec 2019 19:45:48 +0000
+Message-ID: <75616.patch.4c6959c71d76@nixpkgs.nixlore.dev>
+In-Reply-To: <75616@nixpkgs.nixlore.dev>
+References: <75616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75616/commits/4c6959c71d76dbcd3c5a71b02e0aa1a47baa4725
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.22.3](https://github.com/mate-desktop/mate-session-manager/releases/tag/v1.22.3)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75616
-base-commit: d9b1cb289651718ac137b0587c6aef5bdd40c8cf
+ pkgs/desktops/mate/mate-session-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
+index fb9ea7699ac5..5dcb0db70459 100644
+--- a/pkgs/desktops/mate/mate-session-manager/default.nix
++++ b/pkgs/desktops/mate/mate-session-manager/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-session-manager";
+-  version = "1.22.2";
++  version = "1.22.3";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1v0a9jbsmf9axfqm2cnsqp5ihwffw7rl0z77dyw0m4j2pmyb0558";
++    sha256 = "1ys26af75xl1psck8v32gygxipd8ms1xgpvdhwmnj7bqhabhh249";
+   };
+ 
+   nativeBuildInputs = [
