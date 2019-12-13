@@ -1,15 +1,33 @@
-From: "FSMaxB" <FSMaxB@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Add_note_about_installing_NixOS_from_distributi?= =?utf-8?q?ons_with_/usr/sbin_and=E2=80=A6?=
-Date: Fri, 13 Dec 2019 19:44:51 +0000
-Message-ID: <75615.c565582510@nixpkgs.nixlore.dev>
-In-Reply-To: <75615@nixpkgs.nixlore.dev>
-References: <75615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mate.mate-session-manager: 1.22.2 -> 1.22.3
+Date: Fri, 13 Dec 2019 19:45:47 +0000
+Message-ID: <75616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75615#issuecomment-565582510
-X-GitHub-Login: FSMaxB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75616
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if the commit format wasn't correct. Just saw the problem and thought I'd make a PR directly instead of opening an issue. But I only made a quick change using the online GitHub editor.
+###### Motivation for this change
+
+Update to version [1.22.3](https://github.com/mate-desktop/mate-session-manager/releases/tag/v1.22.3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75616
+base-commit: d9b1cb289651718ac137b0587c6aef5bdd40c8cf
