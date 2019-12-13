@@ -1,40 +1,55 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] subfinder: 2.2.2 -> 2.2.4
-Date: Fri, 13 Dec 2019 20:50:42 +0000
-Message-ID: <75620.patch.608c65b67103@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.ipython: 7.8.0 -> 7.10.1
+Date: Fri, 13 Dec 2019 20:50:43 +0000
+Message-ID: <75620.patch.1f7ee3e040e1@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/608c65b671034c38df13ff453538aa80cdfb199f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/1f7ee3e040e1efd2e9803356b1c71f03c688afda
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/subfinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/ipython/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/subfinder/default.nix b/pkgs/tools/networking/subfinder/default.nix
-index 5f51e1beb65b..cd5f2bf18cbd 100644
---- a/pkgs/tools/networking/subfinder/default.nix
-+++ b/pkgs/tools/networking/subfinder/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
+index d0ea0b6ac929..f67c5ea941a2 100644
+--- a/pkgs/development/python-modules/ipython/default.nix
++++ b/pkgs/development/python-modules/ipython/default.nix
+@@ -22,12 +22,12 @@
  
- buildGoPackage rec {
-   pname = "subfinder";
--  version = "2.2.2";
-+  version = "2.2.4";
+ buildPythonPackage rec {
+   pname = "ipython";
+-  version = "7.8.0";
++  version = "7.10.1";
+   disabled = pythonOlder "3.5";
  
-   goPackagePath = "github.com/projectdiscovery/subfinder";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0npi625vpwsn1ipvbi0ii5lgskw5gr6fkqkjbhi3v8i4jrvjr2dj";
-+    sha256 = "00ni835zvgrj8gmmmpjdszrcijyd6apig8rpb4g2z3g016b6gwar";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "dd76831f065f17bddd7eaa5c781f5ea32de5ef217592cf019e34043b56895aa1";
++    sha256 = "03h3m64k8jq0cc48i34g8xq0r68cx3w7wz721mfhr7k06qdv11pi";
    };
  
-   goDeps = ./deps.nix;
+   prePatch = lib.optionalString stdenv.isDarwin ''
+@@ -57,10 +57,14 @@ buildPythonPackage rec {
+     nosetests
+   '';
+ 
+-  meta = {
++  pythonImportsCheck = [
++    "IPython"
++  ];
++
++  meta = with lib; {
+     description = "IPython: Productive Interactive Computing";
+     homepage = http://ipython.org/;
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ bjornfor fridh ];
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ bjornfor fridh ];
+   };
+ }
