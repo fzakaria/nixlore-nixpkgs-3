@@ -1,84 +1,35 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/86] procdump: 1.0.1 -> 1.1 (#75658)
-Date: Fri, 13 Dec 2019 22:40:08 +0000
-Message-ID: <75624.patch.7d9ca70a9d1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/86] androidStudioPackages.{dev,canary}: 4.0.0.5 -> 4.0.0.6
+Date: Fri, 13 Dec 2019 22:40:09 +0000
+Message-ID: <75624.patch.4bafe5f05f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/7d9ca70a9d1cff8616b8eb947d1fc27fcfdee6d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/4bafe5f05f2ed17f1fc4c072a50452fa5e425aae
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/procdump/default.nix | 31 +++++++++++----------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ pkgs/applications/editors/android-studio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/procdump/default.nix b/pkgs/os-specific/linux/procdump/default.nix
-index 0185d3022bc2..d24f665cc7ca 100644
---- a/pkgs/os-specific/linux/procdump/default.nix
-+++ b/pkgs/os-specific/linux/procdump/default.nix
-@@ -1,28 +1,19 @@
--{ stdenv, fetchFromGitHub, fetchpatch, bash, coreutils, gdb, zlib }:
-+{ stdenv, fetchFromGitHub, bash, coreutils, gdb, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "procdump";
--  version = "1.0.1";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "ProcDump-for-Linux";
-     rev = version;
--    sha256 = "1lkm05hq4hl1vadj9ifm18hi7cbf5045xlfxdfbrpsl6kxgfwcc4";
-+    sha256 = "1pcf6cpslpazla0na0q680dih9wb811q5irr7d2zmw0qmxm33jw2";
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index 6d7048cf539e..ee3865590e50 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -18,9 +18,9 @@ let
+     sha256Hash = "0qlrdf7a6f5585mrni1aa2chic4n7b9c8lgrj8br6q929hc2f5d9";
    };
- 
-   nativeBuildInputs = [ zlib ];
-   buildInputs = [ bash coreutils gdb ];
- 
--  patches = [
--    # Fix name conflict when built with musl
--    # TODO: check if fixed upstream https://github.com/Microsoft/ProcDump-for-Linux/pull/50
--    (fetchpatch {
--      url = "https://github.com/Microsoft/ProcDump-for-Linux/commit/1b7b50b910f20b463fb628c8213663c8a8d11d0d.patch";
--      sha256 = "0h0dj3gi6hw1wdpc0ih9s4kkagv0d9jzrg602cr85r2z19lmb7yk";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace src/CoreDumpWriter.c \
-       --replace '"gcore ' '"${gdb}/bin/gcore ' \
-@@ -31,16 +22,26 @@ stdenv.mkDerivation rec {
-   '';
- 
-   makeFlags = [
--    "DESTDIR=$(out)"
-+    "DESTDIR=${placeholder "out"}"
-     "INSTALLDIR=/bin"
-     "MANDIR=/share/man/man1"
-   ];
- 
--  doCheck = false; # needs root
-+  doCheck = false; # needs sudo root
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    set +o pipefail
-+    ($out/bin/procdump -h | grep "ProcDump v${version}") ||
-+      (echo "ERROR: ProcDump is not the expected version or does not run properly" ; exit 1)
-+    set -o pipefail
-+    runHook postInstallCheck
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "A Linux version of the ProcDump Sysinternals tool";
--    homepage = https://github.com/Microsoft/ProcDump-for-Linux;
-+    homepage = "https://github.com/Microsoft/ProcDump-for-Linux";
-     license = licenses.mit;
-     maintainers = with maintainers; [ c0bw3b ];
-     platforms = platforms.linux;
+   latestVersion = { # canary & dev
+-    version = "4.0.0.5"; # "Android Studio 4.0 Canary 5"
+-    build = "193.6039983";
+-    sha256Hash = "19pidwl46z7alc0d7awhvi4aq1r87f99wh5yfi94s1zd2azm9f9z";
++    version = "4.0.0.6"; # "Android Studio 4.0 Canary 6"
++    build = "193.6052267";
++    sha256Hash = "1naxyfnrj7milqha7xbwbcvyi81a7fqb7jsm03hhq5xs2sw55m1c";
+   };
+ in {
+   # Attributes are named by their corresponding release channels
