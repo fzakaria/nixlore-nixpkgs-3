@@ -1,54 +1,27 @@
-From: "gege251" <gege251@gmail.com>
+From: "gabibbo97" <gabibbo97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ecs-cli: enable on darwin
-Date: Fri, 13 Dec 2019 05:18:34 +0000
-Message-ID: <75588.patch.a1c8ec7c3294@nixpkgs.nixlore.dev>
-In-Reply-To: <75588@nixpkgs.nixlore.dev>
-References: <75588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: 0.5.1 -> 0.6.1
+Date: Fri, 13 Dec 2019 05:43:58 +0000
+Message-ID: <75582.rc357493123@nixpkgs.nixlore.dev>
+In-Reply-To: <75582.rc357457533@nixpkgs.nixlore.dev>
+References: <75582@nixpkgs.nixlore.dev> <75582.rc357457533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75588/commits/a1c8ec7c3294f547582760e63525057e2a544573
-X-GitHub-Login: szg251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75582#discussion_r357493123
+X-GitHub-Login: gabibbo97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/amazon-ecs-cli/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
+> @@ -4,19 +4,27 @@ with stdenv.lib;
+> [...]
+>  
+>    goDeps = ./deps.nix;
+>    goPackagePath = "sigs.k8s.io/kind";
+>    subPackages = [ "." ];
+>  
+> +  postInstall = ''
+> +    mkdir -p $bin/share/bash-completion/completions
+> +    $bin/bin/kind completion bash > $bin/share/bash-completion/completions/kind
 
-diff --git a/pkgs/tools/virtualization/amazon-ecs-cli/default.nix b/pkgs/tools/virtualization/amazon-ecs-cli/default.nix
-index 7745a3e7cb56..a27e006053ff 100644
---- a/pkgs/tools/virtualization/amazon-ecs-cli/default.nix
-+++ b/pkgs/tools/virtualization/amazon-ecs-cli/default.nix
-@@ -4,10 +4,18 @@ stdenv.mkDerivation rec {
-   pname = "amazon-ecs-cli";
-   version = "1.18.0";
- 
--  src = fetchurl {
--    url = "https://s3.amazonaws.com/amazon-ecs-cli/ecs-cli-linux-amd64-v${version}";
--    sha256 = "1w4n7rkcxpdzg7450s22a80a27g845n61k2bdfhq4c1md7604nyz";
--  };
-+  src =
-+    if stdenv.hostPlatform.system == "x86_64-linux" then
-+      fetchurl {
-+        url = "https://s3.amazonaws.com/amazon-ecs-cli/ecs-cli-linux-amd64-v${version}";
-+        sha256 = "1w4n7rkcxpdzg7450s22a80a27g845n61k2bdfhq4c1md7604nyz";
-+      }
-+    else if stdenv.hostPlatform.system == "x86_64-darwin" then
-+      fetchurl {
-+        url = "https://s3.amazonaws.com/amazon-ecs-cli/ecs-cli-darwin-amd64-v${version}";
-+        sha256 = "011rw4rv2vz6xa4vqfjsf9j6m3rffclv9xh0dgf5ckd07m3fd3sm";
-+      }
-+    else throw "Architecture not supported";
- 
-   dontUnpack = true;
- 
-@@ -24,7 +32,6 @@ stdenv.mkDerivation rec {
-     longDescription = "The Amazon Elastic Container Service (Amazon ECS) command line interface (CLI) provides high-level commands to simplify creating, updating, and monitoring clusters and tasks from a local development environment.";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ Scriptkiddi ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-   };
- }
--
+Hi, I have implemented that now
