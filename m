@@ -1,24 +1,17 @@
-From: "jsamsa" <jsamsa@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsMacport: Rename emacsVersion attribute to version
-Date: Fri, 13 Dec 2019 20:53:41 +0000
-Message-ID: <75618.rc357828638@nixpkgs.nixlore.dev>
-In-Reply-To: <75618.rc357824064@nixpkgs.nixlore.dev>
-References: <75618@nixpkgs.nixlore.dev> <75618.rc357824064@nixpkgs.nixlore.dev>
+Subject: Re: Unable to download package nerdfonts
+Date: Fri, 13 Dec 2019 21:07:14 +0000
+Message-ID: <75606.c565608759@nixpkgs.nixlore.dev>
+In-Reply-To: <75606@nixpkgs.nixlore.dev>
+References: <75606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75618#discussion_r357828638
-X-GitHub-Login: jsamsa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75606#issuecomment-565608759
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
-> @@ -4,10 +4,10 @@
->  }:
->  
->  stdenv.mkDerivation rec {
-> -  emacsVersion = "26.3";
-> -  emacsName = "emacs-${emacsVersion}";
-> +  version = "26.3";
+It means the connection dropped during download and resuming it failed
 
-emacsName is used for fetching the macport patch, but I think my latest push might be good enough?
+Simply trying again could fix it
