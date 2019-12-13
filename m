@@ -1,37 +1,45 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/86] nixos/sway: Enable the display manager integration
-Date: Fri, 13 Dec 2019 22:39:43 +0000
-Message-ID: <75624.patch.ed52fe00993d@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/86] strace: 5.3 -> 5.4
+Date: Fri, 13 Dec 2019 22:39:44 +0000
+Message-ID: <75624.patch.551ac295c2ea@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/ed52fe00993da6989f2af14a05f4fc86824580c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/551ac295c2ea913f8f3e9ff7ed08546d400b78b5
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If no display manager is enabled this will not make any difference, but
-if a Wayland compatible display manager like SDDM is enabled, a session
-for Sway will be available. Therefore it does make sense to enable this
-by default.
-
-This adds the display manager integration mentioned in #57602.
 ---
- nixos/modules/programs/sway.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/misc/strace/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-index f92d09a7ef44..9a15c7734632 100644
---- a/nixos/modules/programs/sway.nix
-+++ b/nixos/modules/programs/sway.nix
-@@ -87,6 +87,8 @@ in {
-     hardware.opengl.enable = mkDefault true;
-     fonts.enableDefaultFonts = mkDefault true;
-     programs.dconf.enable = mkDefault true;
-+    # To make a Sway session available if a display manager like SDDM is enabled:
-+    services.xserver.displayManager.extraSessionFilePackages = [ swayJoined ];
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index 4f71d5ae4108..2ecabb68670c 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "5.3";
++  version = "5.4";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "0ix06z4vnc49mv76f22kixz8dsh7daqv9mpgwcgl0mlnfjc124vc";
++    sha256 = "0hd7sb7l99y9rcj8jjc1b6m3ryds17krsymdg3dvd40jsla0bl7p";
    };
  
-   meta.maintainers = with lib.maintainers; [ gnidorah primeos colemickens ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://strace.io/;
++    homepage = "https://strace.io/";
+     description = "A system call tracer for Linux";
+     license =  with licenses; [ lgpl21Plus gpl2Plus ]; # gpl2Plus is for the test suite
+     platforms = platforms.linux;
