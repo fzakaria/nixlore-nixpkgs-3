@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "timothee-haudebourg" <timothee-haudebourg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zeronet/merkle, nixos/zeronet master -> release-19.09
-Date: Fri, 13 Dec 2019 18:57:15 +0000
-Message-ID: <70383.c565565104@nixpkgs.nixlore.dev>
-In-Reply-To: <70383@nixpkgs.nixlore.dev>
-References: <70383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Renoise version 3.2.0
+Date: Fri, 13 Dec 2019 19:42:57 +0000
+Message-ID: <70534.c565581832@nixpkgs.nixlore.dev>
+In-Reply-To: <70534@nixpkgs.nixlore.dev>
+References: <70534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70383#issuecomment-565565104
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70534#issuecomment-565581832
+X-GitHub-Login: timothee-haudebourg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think so, but I haven't tested.
+@Lassulus done.
