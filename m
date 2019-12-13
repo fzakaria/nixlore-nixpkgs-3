@@ -1,37 +1,65 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Free Potion" <42352817+freepotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harmonist: 0.2 -> 0.3.0
-Date: Fri, 13 Dec 2019 22:50:34 +0000
-Message-ID: <75626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harmonist: 0.2 -> 0.3.0
+Date: Fri, 13 Dec 2019 22:50:35 +0000
+Message-ID: <75626.patch.34cc9d7fa29a@nixpkgs.nixlore.dev>
+In-Reply-To: <75626@nixpkgs.nixlore.dev>
+References: <75626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75626/commits/34cc9d7fa29af98cf7f3782118b32ba404231c06
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Harmonist package version update :alien:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-@GrahamcOfBorg build harmonist
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75626
-base-commit: dd3ddb3e6d0429004fddf85d6649680786588856
+ pkgs/games/harmonist/default.nix | 4 ++--
+ pkgs/games/harmonist/deps.nix    | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/harmonist/default.nix b/pkgs/games/harmonist/default.nix
+index a391a73069a6..19074a309dda 100644
+--- a/pkgs/games/harmonist/default.nix
++++ b/pkgs/games/harmonist/default.nix
+@@ -3,13 +3,13 @@
+ buildGoPackage rec {
+ 
+   pname = "harmonist";
+-  version = "0.2";
++  version = "0.3.0";
+ 
+   goPackagePath = "git.tuxfamily.org/harmonist/harmonist.git";
+ 
+   src = fetchurl {
+     url = "https://download.tuxfamily.org/harmonist/releases/${pname}-${version}.tar.gz";
+-    sha256 = "1r78v312x2k1v9rkxkxffs5vxn9sc0dcszm66yw10p7qy9lyvicd";
++    sha256 = "16bh4zzq7szwcw19n34bslkf81fz3i0p4zqkd8gdi5ixkbm998lm";
+   };
+ 
+   goDeps = ./deps.nix;
+diff --git a/pkgs/games/harmonist/deps.nix b/pkgs/games/harmonist/deps.nix
+index c65c0e339984..68290823625c 100644
+--- a/pkgs/games/harmonist/deps.nix
++++ b/pkgs/games/harmonist/deps.nix
+@@ -4,8 +4,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/nsf/termbox-go";
+-      rev = "eeb6cd0a176293eeb2c69270d83835972e3567bc";
+-      sha256 = "14695dk07dj41s5f74l3wdf3xjj2flq4fq016i98f5xijh5f64i3";
++      rev = "93860e16131719fa9722e7c448dbf8c0e3210a0d";
++      sha256 = "03hz060cy8qrl4kgr80pbq6xvr38z4c6ghr3y81i8g854rvp6426";
+     };
+   }
+   {
+@@ -13,8 +13,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/mattn/go-runewidth";
+-      rev = "703b5e6b11ae25aeb2af9ebb5d5fdf8fa2575211";
+-      sha256 = "0znpyz71gajx3g0j2zp63nhjj2c07g16885vxv4ykwnrfmzbgk4w";
++      rev = "18c3d09a134a52720932bbaa92c798a0ab111004";
++      sha256 = "1snr8mk63vz2h44knq26dm81p83887v7kb09iywqmx0nqzngih66";
+     };
+   }
+ ]
