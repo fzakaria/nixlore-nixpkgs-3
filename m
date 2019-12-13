@@ -1,53 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Philipp Middendorf" <middendorf@plapadoo.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_011/100]_ocaml-top:_1.1.5_=E2=86=92_1.2.0-rc?=
-Date: Fri, 13 Dec 2019 20:50:39 +0000
-Message-ID: <75620.patch.788148f93c4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] quake3e: 2019-09-09 -> 2019-11-29 (#75511)
+Date: Fri, 13 Dec 2019 20:50:40 +0000
+Message-ID: <75620.patch.2b298a3ef163@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/788148f93c4cdb407575ce0902a6040f1b0819cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/2b298a3ef1633d678e2afad39aa11294b78febf5
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocaml-top/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/games/quake3/quake3e/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-index 7336439240d5..3ceb9b1622c1 100644
---- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
-+++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv, fetchzip, ncurses, ocamlPackages }:
-+{ lib, fetchzip, ncurses, ocamlPackages }:
+diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
+index 2c9367bfe761..1e179f2f9564 100644
+--- a/pkgs/games/quake3/quake3e/default.nix
++++ b/pkgs/games/quake3/quake3e/default.nix
+@@ -2,13 +2,13 @@
  
- with ocamlPackages; buildDunePackage rec {
-   pname = "ocaml-top";
--  version = "1.1.5";
-+  version = "1.2.0-rc";
+ stdenv.mkDerivation rec {
+   pname = "Quake3e";
+-  version = "2019-09-09";
++  version = "2019-11-29";
  
-   src = fetchzip {
-     url = "https://github.com/OCamlPro/ocaml-top/archive/${version}.tar.gz";
--    sha256 = "1d4i6aanrafgrgk4mh154k6lkwk0b6mh66rykz33awlf5pfqd8yv";
-+    sha256 = "1r290m9vvr25lgaanivz05h0kf4fd3h5j61wj4hpp669zffcyyb5";
+   src = fetchFromGitHub {
+     owner = "ec-";
+     repo = pname;
+     rev = version;
+-    sha256 = "0i9flw8h87lagdpbci6vgqkriv05p3bidgqb4pwrxls947zwfcw8";
++    sha256 = "1gpfl72rzwiawhcj3ir38sqdb95y7w7lm7wgj44lbn99z7bvkcn3";
    };
  
--  buildInputs = [ ncurses ocp-build lablgtk ocp-index ];
-+  buildInputs = [ ncurses ocp-build lablgtk3-sourceview3 ocp-index ];
- 
-   configurePhase = ''
-     export TERM=xterm
-@@ -18,8 +18,8 @@ with ocamlPackages; buildDunePackage rec {
- 
-   meta = {
-     homepage = https://www.typerex.org/ocaml-top.html;
--    license = stdenv.lib.licenses.gpl3;
-+    license = lib.licenses.gpl3;
-     description = "A simple cross-platform OCaml code editor built for top-level evaluation";
--    maintainers = with stdenv.lib.maintainers; [ vbgl ];
-+    maintainers = with lib.maintainers; [ vbgl ];
-   };
- }
+   buildInputs = [ curl libGL libX11 libXxf86dga alsaLib libXrandr libXxf86vm libXext ];
