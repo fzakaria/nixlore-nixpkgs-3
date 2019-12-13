@@ -1,39 +1,33 @@
-From: "cap" <cap@libre.community>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] aircrack-ng: fixed missing dependency for airmon-ng
-Date: Fri, 13 Dec 2019 20:51:07 +0000
-Message-ID: <75620.patch.2978ca21804e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] allowInsecureDefaultPredicate: fix to use getName
+Date: Fri, 13 Dec 2019 20:51:08 +0000
+Message-ID: <75620.patch.e1e3df423ae9@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/2978ca21804e5c400e59d7c47bb25f79433601c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/e1e3df423ae9ad52520c681004f9045873ea55f4
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this allows correct operation with packages only having pname and version
+specified, resolving issue #73737
 ---
- pkgs/tools/networking/aircrack-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/aircrack-ng/default.nix b/pkgs/tools/networking/aircrack-ng/default.nix
-index f367d2817cd1..9d948eaf8221 100644
---- a/pkgs/tools/networking/aircrack-ng/default.nix
-+++ b/pkgs/tools/networking/aircrack-ng/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, libpcap, openssl, zlib, wirelesstools
- , iw, ethtool, pciutils, libnl, pkgconfig, makeWrapper
--, autoreconfHook }:
-+, autoreconfHook, usbutils }:
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 6bd6a9bf41ef..21ae809a2225 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -67,7 +67,7 @@ let
+     isUnfree (lib.lists.toList attrs.meta.license) &&
+     !allowUnfreePredicate attrs;
  
- stdenv.mkDerivation rec {
-   name = "aircrack-ng-1.5.2";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+-  allowInsecureDefaultPredicate = x: builtins.elem x.name (config.permittedInsecurePackages or []);
++  allowInsecureDefaultPredicate = x: builtins.elem (getName x) (config.permittedInsecurePackages or []);
+   allowInsecurePredicate = x: (config.allowInsecurePredicate or allowInsecureDefaultPredicate) x;
  
-   postFixup = ''
-     wrapProgram $out/bin/airmon-ng --prefix PATH : ${stdenv.lib.makeBinPath [
--      ethtool iw pciutils
-+      ethtool iw pciutils usbutils
-     ]}
-   '';
- 
+   hasAllowedInsecure = attrs:
