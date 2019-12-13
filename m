@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wordpress: no option to add languages
-Date: Fri, 13 Dec 2019 11:54:52 +0000
-Message-ID: <75598.c565415197@nixpkgs.nixlore.dev>
-In-Reply-To: <75598@nixpkgs.nixlore.dev>
-References: <75598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.quick-scope: init at 2019-04-22
+Date: Fri, 13 Dec 2019 11:55:32 +0000
+Message-ID: <75595.c565415380@nixpkgs.nixlore.dev>
+In-Reply-To: <75595@nixpkgs.nixlore.dev>
+References: <75595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75598#issuecomment-565415197
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75595#issuecomment-565415380
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like `wordpress 4` has the user define this in the web interface: https://wordpress.org/support/article/editing-wp-config-php/#language-and-language-directory
-
-For any version below that `extraConfig` could be used: https://wordpress.org/support/article/editing-wp-config-php/#wordpress-v3-9-6-and-below
+@jonringer it looks fine to me? I noticed the plugin list was out of order and fixed it, making that its own commit. Second commit is version bumps, and lastly the added plugin.
