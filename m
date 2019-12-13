@@ -1,18 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build Android tools from source (adb, SDK, Android Studio, etc.)
-Date: Fri, 13 Dec 2019 21:57:41 +0000
-Message-ID: <75603.c565623470@nixpkgs.nixlore.dev>
-In-Reply-To: <75603@nixpkgs.nixlore.dev>
-References: <75603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: Add shell completion
+Date: Fri, 13 Dec 2019 22:04:24 +0000
+Message-ID: <75621.r332141041@nixpkgs.nixlore.dev>
+In-Reply-To: <75621@nixpkgs.nixlore.dev>
+References: <75621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75603#issuecomment-565623470
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75621#pullrequestreview-332141041
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to:
+Approved.
 
-- https://github.com/NixOS/nixpkgs/issues/75603
-- https://github.com/NixOS/nixpkgs/issues/23910
+Nice, thanks!
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
