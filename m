@@ -1,38 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python38Packages.astropy-healpix: 0.4 -> 0.5
-Date: Fri, 13 Dec 2019 19:40:07 +0000
-Message-ID: <75614.patch.a09dd9baa83f@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python38Packages.nbdime: 1.0.7 -> 1.1.0
+Date: Fri, 13 Dec 2019 19:40:08 +0000
+Message-ID: <75614.patch.c27460fc5b30@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/a09dd9baa83f3bba8dfef7b534f8e89f25aa8296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/c27460fc5b30ef0c9551589cdaa0e79b85fd9282
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astropy-healpix/default.nix | 4 ++--
+ pkgs/development/python-modules/nbdime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astropy-healpix/default.nix b/pkgs/development/python-modules/astropy-healpix/default.nix
-index 2027f694c77d..4300165470cd 100644
---- a/pkgs/development/python-modules/astropy-healpix/default.nix
-+++ b/pkgs/development/python-modules/astropy-healpix/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
+index 5bff17ee895c..f641c017384b 100644
+--- a/pkgs/development/python-modules/nbdime/default.nix
++++ b/pkgs/development/python-modules/nbdime/default.nix
+@@ -24,12 +24,12 @@
  
  buildPythonPackage rec {
-   pname = "astropy-healpix";
--  version = "0.4";
-+  version = "0.5";
- 
-   doCheck = false; # tests require pytest-astropy
+   pname = "nbdime";
+-  version = "1.0.7";
++  version = "1.1.0";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8c9709ac923759c92eca6d2e623e734d0f417eed40ba835b77d99dec09e51aa2";
-+    sha256 = "1bfdq33mj6mwk5fkc6n23f9bc9z8j7kmvql3zchz4h58jskmvqas";
+-    sha256 = "28615cb92d59e0511026bac4c916f16dc15981bcad4ddc3f7fdd6a289ea01242";
++    sha256 = "0qfy7nmlg75vryvrlgd6p0rqrvcclq8n9kd0n4xv5959s9sjy0w0";
    };
  
-   propagatedBuildInputs = [ numpy astropy astropy-helpers ];
+   checkInputs = [
