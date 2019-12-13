@@ -1,12 +1,12 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] ansible_2_8: 2.8.4 -> 2.8.7
-Date: Fri, 13 Dec 2019 20:51:25 +0000
-Message-ID: <75620.patch.71cde971c7da@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] ansible_2_6: 2.6.17 -> 2.6.20
+Date: Fri, 13 Dec 2019 20:51:26 +0000
+Message-ID: <75620.patch.b21b92947e93@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/71cde971c7da86123b897d0e96a2e7bd88010df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/b21b92947e931bd40a5144c686510320fba6c88d
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 This addresses the following security issues:
 
-  * Ansible: Splunk and Sumologic callback plugins leak sensitive data in logs (CVE-2019-14864)
   * CVE-2019-14846 - Several Ansible plugins could disclose aws
     credentials in log files. inventory/aws_ec2.py, inventory/aws_rds.py,
     lookup/aws_account_attribute.py, and lookup/aws_secret.py,
@@ -31,29 +30,32 @@ This addresses the following security issues:
     being incorrectly templated (CVE-2019-14856)
   * properly hide parameters marked with no_log in suboptions when
     invalid parameters are passed to the module (CVE-2019-14858)
+  * resolves CVE-2019-10206, by avoiding templating passwords from
+    prompt as it is probable they have special characters.
+  * Handle improper variable substitution that was happening in
+    safe_eval, it was always meant to just do 'type enforcement' and have
+    Jinja2 deal with all variable interpolation. Also see CVE-2019-10156
 
-Changelog: https://github.com/ansible/ansible/blob/24220a618a6d5cd3b5c99f8c7f7771661ed08d33/changelogs/CHANGELOG-v2.8.rst
+Changelog: https://github.com/ansible/ansible/blob/9bdb89f740a87bcf760424577ce18a8f68d7a741/changelogs/CHANGELOG-v2.6.rst
 ---
- pkgs/development/python-modules/ansible/default.nix | 4 ++--
+ pkgs/tools/admin/ansible/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index 74775cf756ff..96be51e82f0c 100644
---- a/pkgs/development/python-modules/ansible/default.nix
-+++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+index a78345916f22..5b724fb0bf90 100644
+--- a/pkgs/tools/admin/ansible/default.nix
++++ b/pkgs/tools/admin/ansible/default.nix
+@@ -17,11 +17,11 @@
  
- buildPythonPackage rec {
-   pname = "ansible";
--  version = "2.8.4";
-+  version = "2.8.7";
+   ansible_2_6 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
+     pname = "ansible";
+-    version = "2.6.17";
++    version = "2.6.20";
  
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "ansible";
-     rev = "v${version}";
--    sha256 = "1fp7zz8awfv70nn8i6x0ggx4472377hm7787x16qv2kz4nb069ki";
-+    sha256 = "08vqjk85j0g1x0iad03d7ysws433dikii8j2lr3a1mlx6d186vv8";
-   };
- 
-   prePatch = ''
+     src = fetchurl {
+       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
+-      sha256 = "0ixr3g1nb02xblqyk87bzag8sj8phy37m24xflabfl1k2zfh0313";
++      sha256 = "02ra9q2mifyawn0719y78wrbqzik73aymlzwi90fq71jgyfvkkqn";
+     };
+   }));
+ }
