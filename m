@@ -1,48 +1,36 @@
-From: "scalavision" <scalavision@gmail.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] mill: 0.5.2 -> 0.5.3 (#75423)
-Date: Fri, 13 Dec 2019 19:40:21 +0000
-Message-ID: <75614.patch.38c7aa05eff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] riot-web: Run install hooks
+Date: Fri, 13 Dec 2019 19:40:22 +0000
+Message-ID: <75614.patch.9e710b29fd97@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/38c7aa05eff8cb0be5aee75532f35db60aa98584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/9e710b29fd9712feae3b14d9109cab0fbb1ab537
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/mill/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index 71df187eaa54..6a4431be0eb4 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mill";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/mill/releases/download/${version}/${version}";
--    sha256 = "14az9znpbaads5dbcfpzw38yipmncz94i6gcl6bdjgngn0barhga";
-+    sha256 = "1m4p0d15qgayfnknvl99sd1kpgrqfaj1yczvwh7ip0gxcladn1wv";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -19,7 +19,10 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     install -Dm555 "$src" "$out/bin/.mill-wrapped"
-     # can't use wrapProgram because it sets --argv0
--    makeWrapper "$out/bin/.mill-wrapped" "$out/bin/mill" --set JAVA_HOME "${jre}"
-+    makeWrapper "$out/bin/.mill-wrapped" "$out/bin/mill" \
-+      --prefix PATH : "${jre}/bin" \
-+      --set JAVA_HOME "${jre}" \
-+      --set MILL_VERSION "${version}"
-     runHook postInstall
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 93c3d837b050..b2e50ffce64b 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -17,9 +17,13 @@ stdenv.mkDerivation rec {
+       then writeText "riot-config.json" conf
+       else "$out/config.sample.json";
+   in ''
++    runHook preInstall
++
+     mkdir -p $out/
+     cp -R . $out/
+     ln -s ${configFile} $out/config.json
++
++    runHook postInstall
    '';
  
+   meta = {
