@@ -1,15 +1,16 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskellPackages.glpk-hs: fix for ghc-8.6
-Date: Tue, 10 Dec 2019 17:10:56 +0000
-Message-ID: <64895.c564135025@nixpkgs.nixlore.dev>
-In-Reply-To: <64895@nixpkgs.nixlore.dev>
-References: <64895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Support SMTP without pw in the store
+Date: Fri, 13 Dec 2019 21:05:54 +0000
+Message-ID: <64741.c565608382@nixpkgs.nixlore.dev>
+In-Reply-To: <64741@nixpkgs.nixlore.dev>
+References: <64741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64895#issuecomment-564135025
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64741#issuecomment-565608382
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There has been a release to version 0.7 a month ago. Is this still needed?
+@dasJ I'm a bit surprised that it is possible to supply an SMTP password for the mailer, but no other required configs like the actual SMTP server to use or the username.
+Are folks expected to configure this via `services.gitea.extraConfig` or what's the idea here?
