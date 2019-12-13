@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: init at 1.2.00.32451
-Date: Fri, 13 Dec 2019 00:37:10 +0000
-Message-ID: <75505.c565250319@nixpkgs.nixlore.dev>
-In-Reply-To: <75505@nixpkgs.nixlore.dev>
-References: <75505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
+Date: Fri, 13 Dec 2019 00:52:13 +0000
+Message-ID: <75106.r331613901@nixpkgs.nixlore.dev>
+In-Reply-To: <75106@nixpkgs.nixlore.dev>
+References: <75106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75505#issuecomment-565250319
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#pullrequestreview-331613901
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah definitely might be. I'm on `plasma`.
+Approved.
 
-I'll test voice call tomorrow.
+diff LGTM
+commits LGTM
+
+```
+[14 built, 4 copied (8.8 MiB), 1.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/75106
+10 package were built:
+python27Packages.sacremoses python27Packages.sentencepiece python27Packages.transformers python37Packages.sacremoses python37Packages.sentencepiece python37Packages.transformers python38Packages.sacremoses python38Packages.sentencepiece python38Packages.transformers sentencepiece
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
