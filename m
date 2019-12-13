@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "scaredmushroom" <scaredmushroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] xlockmore: 5.59 -> 5.60
-Date: Fri, 13 Dec 2019 19:39:36 +0000
-Message-ID: <75614.patch.4871f2d30ba6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_012/100]_Merge_pull_request_#75362_from_r-ryantm/auto-up?= =?utf-8?q?date/python3.8-phonenu=E2=80=A6?=
+Date: Fri, 13 Dec 2019 19:39:37 +0000
+Message-ID: <75614.patch.cd9ace689274@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/4871f2d30ba60bd3d76ba152de8617859a296154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/cd9ace689274fedd7e95dabdc99041d4c799c3dc
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/xlockmore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/screensavers/xlockmore/default.nix b/pkgs/misc/screensavers/xlockmore/default.nix
-index 771abf79c1dc..5e8fa725080e 100644
---- a/pkgs/misc/screensavers/xlockmore/default.nix
-+++ b/pkgs/misc/screensavers/xlockmore/default.nix
-@@ -2,11 +2,11 @@
- , libXdmcp, libXt }:
- 
- stdenv.mkDerivation rec {
--  name = "xlockmore-5.59";
-+  name = "xlockmore-5.60";
- 
-   src = fetchurl {
-     url = "http://sillycycle.com/xlock/${name}.tar.xz";
--    sha256 = "0lajc5a4lki33b9mzfsi74q4hbivbmhwysp7mib4ivnyxianhaid";
-+    sha256 = "16v7y9g42a4g2dlhj5qfcax9ydg814zfxb8c9yj69c6kl51xdh79";
-     curlOpts = "--user-agent 'Mozilla/5.0'";
-   };
- 
+[nixlore: commit cd9ace689274fedd7e95dabdc99041d4c799c3dc is a merge and has no patch of its own.]
