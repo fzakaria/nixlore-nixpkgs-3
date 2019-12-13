@@ -1,44 +1,39 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "Laurens Duijvesteijn" <laurens@channable.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/86] bingrep: 0.7.0 -> 0.8.1
-Date: Fri, 13 Dec 2019 22:39:18 +0000
-Message-ID: <75624.patch.736aeb1f6139@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/86] hivemind: 1.0.4 -> 1.0.6
+Date: Fri, 13 Dec 2019 22:39:19 +0000
+Message-ID: <75624.patch.1522f2efbf16@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/736aeb1f61395c0e93711fd5b38e1131ae3c2f94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/1522f2efbf162fedf97f9234a531689765a8674d
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/bingrep/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/hivemind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/bingrep/default.nix b/pkgs/development/tools/analysis/bingrep/default.nix
-index 5fd6b402e0b0..2367e197f849 100644
---- a/pkgs/development/tools/analysis/bingrep/default.nix
-+++ b/pkgs/development/tools/analysis/bingrep/default.nix
-@@ -2,17 +2,16 @@
+diff --git a/pkgs/applications/misc/hivemind/default.nix b/pkgs/applications/misc/hivemind/default.nix
+index 84f5bad24d21..e452ec0511e7 100644
+--- a/pkgs/applications/misc/hivemind/default.nix
++++ b/pkgs/applications/misc/hivemind/default.nix
+@@ -2,14 +2,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "bingrep";
--  version = "0.7.0";
-+  version = "0.8.1";
+ buildGoPackage rec {
+   pname = "hivemind";
+-  version = "1.0.4";
++  version = "1.0.6";
+   goPackagePath = "github.com/DarthSim/hivemind";
  
    src = fetchFromGitHub {
-     owner = "m4b";
-     repo = pname;
--    # Currently doesn't tag versions so we're using the raw revision
--    rev = "33d56a4b020c4a3c111294fe41c613d5e8e9c7af";
--    sha256 = "0lg92wqknr584b44i5v4f97js56j89z7n8p2zpm8j1pfhjmgcigs";
-+    rev = "v${version}";
-+    sha256 = "1xig3lrw0jdaxibzirqnm50l8nj4si9pa9w0jypmyhf1lr6yzd0g";
+     owner = "DarthSim";
+     repo = "hivemind";
+     rev = "v${version}";
+-    sha256 = "1z2izvyf0j3gi0cas5v22kkmkls03sg67182k8v3p6kwhzn0jw67";
++    sha256 = "0afcnd03wsdphbbpha65rv5pnv0x6ldnnm6rnv1m6xkkywgnzx95";
    };
  
--  cargoSha256 = "1yxm7waldhilx7wh1ag79rkp8kypb9k1px4ynmzq11r72yl2p4m7";
-+  cargoSha256 = "1fsp1ycfswrzldwnjw5cdwi809fd37pwshvrpf7sp0wmzx2bqhgm";
- 
    meta = with stdenv.lib; {
-     description = "Greps through binaries from various OSs and architectures, and colors them";
