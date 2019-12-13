@@ -1,15 +1,20 @@
-From: "novoxd" <novoxd@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dupeguru: init at 4.0.4
-Date: Fri, 13 Dec 2019 14:28:17 +0000
-Message-ID: <75054.c565460349@nixpkgs.nixlore.dev>
-In-Reply-To: <75054@nixpkgs.nixlore.dev>
-References: <75054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
+Date: Fri, 13 Dec 2019 14:29:44 +0000
+Message-ID: <75031.c565460827@nixpkgs.nixlore.dev>
+In-Reply-To: <75031@nixpkgs.nixlore.dev>
+References: <75031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75054#issuecomment-565460349
-X-GitHub-Login: novoxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031#issuecomment-565460827
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar made all as you said. The problem is still there. Seems that we are missing something. The most interesting thin that in https://github.com/NixOS/nixpkgs/pull/75054/commits/d409fe39cee63f84846c75c3a5761fb5e446fa30 all worked, I guess that the problem is - that using `buildPythonApplication` for some bugs or wrong configuration same actions like in https://github.com/NixOS/nixpkgs/pull/75054/commits/d409fe39cee63f84846c75c3a5761fb5e446fa3 are not reproduced.
+@Infinisil 
+yeah, with documentation disabled (both for system and containers) I get now instantiate time formula `1.2+1.2*n`.
+
+However it is still of same performance as previous approach. It uses same amount of memory. I doubt now if it had previously used O(n²) time to instantiate n machines. From my experiments it seems to be linear, with both approaches.
+
+Though it is much cleaner API (for containers example), which is nice!
