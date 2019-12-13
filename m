@@ -1,65 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.nipype: fix build, add missing dependencies
-Date: Fri, 13 Dec 2019 20:52:02 +0000
-Message-ID: <75620.patch.a5097e915d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] Merge pull request #75737 from nh2/elogind-241.4
+Date: Fri, 13 Dec 2019 20:52:03 +0000
+Message-ID: <75620.patch.739d9f454cca@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/a5097e915d6fce6812e7c67eb7995cc2a358b92c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/739d9f454cca13560eb4fd929039e0934e322779
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nipype/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 4d80a0638c72..13c35999cf94 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -6,6 +6,8 @@
- , click
- , configparser ? null
- , dateutil
-+, etelemetry
-+, filelock
- , funcsigs
- , future
- , futures
-@@ -14,6 +16,7 @@
- , nibabel
- , numpy
- , packaging
-+, pathlib2
- , prov
- , psutil
- , pybids
-@@ -60,6 +63,8 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     click
-     dateutil
-+    etelemetry
-+    filelock
-     funcsigs
-     future
-     networkx
-@@ -77,6 +82,7 @@ buildPythonPackage rec {
-   ] ++ stdenv.lib.optional (!isPy3k) [
-     configparser
-     futures
-+    pathlib2 # darwin doesn't receive this transitively, but it is in install_requires
-   ];
- 
-   checkInputs = [
-@@ -91,6 +97,8 @@ buildPythonPackage rec {
-     which
-   ];
- 
-+  # checks on darwin inspect memory which doesn't work in build environment
-+  doCheck = !stdenv.isDarwin;
-   # ignore tests which incorrect fail to detect xvfb
-   checkPhase = ''
-     LC_ALL="en_US.UTF-8" pytest -v nipype -k 'not display'
+[nixlore: commit 739d9f454cca13560eb4fd929039e0934e322779 is a merge and has no patch of its own.]
