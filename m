@@ -1,15 +1,15 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm8: 19.1.1 -> 19.2.1
-Date: Fri, 13 Dec 2019 18:41:48 +0000
-Message-ID: <72331.c565559281@nixpkgs.nixlore.dev>
-In-Reply-To: <72331@nixpkgs.nixlore.dev>
-References: <72331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: install desktop file and pixmaps
+Date: Fri, 13 Dec 2019 18:44:34 +0000
+Message-ID: <72418.c565560313@nixpkgs.nixlore.dev>
+In-Reply-To: <72418@nixpkgs.nixlore.dev>
+References: <72418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72331#issuecomment-565559281
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72418#issuecomment-565560313
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll start working on 19.3.0, but that shouldn't prevent this PR from being merged? Can't this be merged?
+I see.  I'm good either way, but if you do choose to abstract the `doCheck` then move to a top-level function argument with a default value of `true`.
