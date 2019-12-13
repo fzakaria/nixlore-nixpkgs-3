@@ -1,33 +1,40 @@
-From: "Henrik Jonsson" <me@hkjn.me>
+From: "Jason Samsa" <jason.samsa@wisc.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/86] electrum: Add ckcc-protocol
-Date: Fri, 13 Dec 2019 22:40:03 +0000
-Message-ID: <75624.patch.09efa409f881@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/86] emacsMacport: add version attribute
+Date: Fri, 13 Dec 2019 22:40:04 +0000
+Message-ID: <75624.patch.e42f583e446e@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/09efa409f8819cf3a1640567b2f5aec5f54f15c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/e42f583e446e6e820457a596f0e9bdedf59a0927
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to keepkey, trezor and btchip, ckcc-protocol is a plugin,
-allowing electrum to communicate with the https://coldcardwallet.com/
-hardware wallet.
+Changes in https://github.com/NixOS/nixpkgs/pull/74936 depend on emacs
+derivations to have a version attribute.
 ---
- pkgs/applications/misc/electrum/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/emacs/macport.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 0ebeb1beffa1..df95b26b9c5b 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -74,6 +74,7 @@ python3Packages.buildPythonApplication {
-     tlslite-ng
+diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+index 649997171e9f..e9307c7e80b9 100644
+--- a/pkgs/applications/editors/emacs/macport.nix
++++ b/pkgs/applications/editors/emacs/macport.nix
+@@ -4,10 +4,12 @@
+ }:
  
-     # plugins
-+    ckcc-protocol
-     keepkey
-     trezor
-     btchip
+ stdenv.mkDerivation rec {
+-  emacsVersion = "26.3";
+-  emacsName = "emacs-${emacsVersion}";
++  pname = "emacs";
++  version = "26.3";
++
++  emacsName = "emacs-${version}";
+   macportVersion = "7.7";
+-  name = "emacs-mac-${emacsVersion}-${macportVersion}";
++  name = "emacs-mac-${version}-${macportVersion}";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/emacs/${emacsName}.tar.xz";
