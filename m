@@ -1,39 +1,75 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/86] dlib: 19.18 -> 19.19
-Date: Fri, 13 Dec 2019 22:40:10 +0000
-Message-ID: <75624.patch.90cfe24ff27d@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/86] matrix-synapse: Use postgres service to create database and user
+Date: Fri, 13 Dec 2019 22:40:11 +0000
+Message-ID: <75624.patch.0938f33a3d63@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/90cfe24ff27da39a421d8ae591b2b3af5e87c4ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/0938f33a3d636d9fa549e1631d75646f2955cf2b
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/davisking/dlib/releases/tag/v19.19
 ---
- pkgs/development/libraries/dlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/services/misc/matrix-synapse.nix  | 31 ++++++-------------
+ 1 file changed, 9 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
-index aae8989c2383..6d6bef21f39e 100644
---- a/pkgs/development/libraries/dlib/default.nix
-+++ b/pkgs/development/libraries/dlib/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index 50661b873f64..0bda8980720d 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -671,43 +671,30 @@ in {
+         gid = config.ids.gids.matrix-synapse;
+       } ];
  
- stdenv.mkDerivation rec {
-   pname = "dlib";
--  version = "19.18";
-+  version = "19.19";
+-    services.postgresql.enable = mkIf usePostgresql (mkDefault true);
++    services.postgresql = mkIf (usePostgresql && cfg.create_local_database) {
++      enable = mkDefault true;
++      ensureDatabases = [ cfg.database_name ];
++      ensureUsers = [{
++        name = cfg.database_user;
++        ensurePermissions = { "DATABASE \"${cfg.database_name}\"" = "ALL PRIVILEGES"; };
++      }];
++    };
  
-   src = fetchFromGitHub {
-     owner = "davisking";
-     repo = "dlib";
-     rev ="v${version}";
--    sha256 = "1kbrcf35pn2ymyr8q48ls98n2zb7rrz5207kwpisfh6k22g802ic";
-+    sha256 = "0574p46zf85nx33cam4yqcg20g94kkmrvi5689r1xshprr0szghp";
-   };
- 
-   postPatch = ''
+     systemd.services.matrix-synapse = {
+       description = "Synapse Matrix homeserver";
+-      after = [ "network.target" "postgresql.service" ];
++      after = [ "network.target" ] ++ lib.optional config.services.postgresql.enable "postgresql.service" ;
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+         ${cfg.package}/bin/homeserver \
+           --config-path ${configFile} \
+           --keys-directory ${cfg.dataDir} \
+           --generate-keys
+-      '' + optionalString (usePostgresql && cfg.create_local_database) ''
+-        if ! test -e "${cfg.dataDir}/db-created"; then
+-          ${pkgs.sudo}/bin/sudo -u ${pg.superUser} \
+-            ${pg.package}/bin/createuser \
+-            --login \
+-            --no-createdb \
+-            --no-createrole \
+-            --encrypted \
+-            ${cfg.database_user}
+-          ${pkgs.sudo}/bin/sudo -u ${pg.superUser} \
+-            ${pg.package}/bin/createdb \
+-            --owner=${cfg.database_user} \
+-            --encoding=UTF8 \
+-            --lc-collate=C \
+-            --lc-ctype=C \
+-            --template=template0 \
+-            ${cfg.database_name}
+-          touch "${cfg.dataDir}/db-created"
+-        fi
+       '';
+       serviceConfig = {
+         Type = "notify";
+         User = "matrix-synapse";
+         Group = "matrix-synapse";
+         WorkingDirectory = cfg.dataDir;
+-        PermissionsStartOnly = true;
+         ExecStart = ''
+           ${cfg.package}/bin/homeserver \
+             ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
