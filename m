@@ -1,29 +1,16 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: refactor with a wrapper
-Date: Fri, 13 Dec 2019 12:51:58 +0000
-Message-ID: <75247.rc357630665@nixpkgs.nixlore.dev>
-In-Reply-To: <75247.patch.d467c59825b9@nixpkgs.nixlore.dev>
-References: <75247@nixpkgs.nixlore.dev> <75247.patch.d467c59825b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 0.31.1 -> 0.32.1
+Date: Fri, 13 Dec 2019 12:54:57 +0000
+Message-ID: <75545.c565431517@nixpkgs.nixlore.dev>
+In-Reply-To: <75545@nixpkgs.nixlore.dev>
+References: <75545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75247#discussion_r357630665
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75545#issuecomment-565431517
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-> @@ -1,30 +1,18 @@
-> [...]
-> -  swayJoined = pkgs.symlinkJoin {
-> -    name = "sway-joined";
-> -    paths = [ swayWrapped swayPackage ];
-> -  };
-> +  swayPackage = pkgs.sway.override(
-> +    { extraSessionCommands = cfg.extraSessionCommands; }
-> +    // (optionalAttrs cfg.useBaseWrapper { withBaseWrapper = true; })
-> +    // (optionalAttrs cfg.useGTKWrapper { withGTKWrapper = true; })
-
-Shouldn't we just set these values unconditionally, e.g. `withBaseWrapper = cfg.useBaseWrapper`? That way we could change the defaults for the package options independently of this module.
-
-Also: This shouldn't work as expected due to `withBaseWrapper ? true`.
+@GrahamcOfBorg build crystal
+Just checking if Darwin build passes.
