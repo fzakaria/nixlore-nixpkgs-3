@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.xserver.imwheel: add module
-Date: Fri, 13 Dec 2019 13:31:42 +0000
-Message-ID: <71052.rc357645441@nixpkgs.nixlore.dev>
-In-Reply-To: <71052.patch.7406c0af9820@nixpkgs.nixlore.dev>
-References: <71052@nixpkgs.nixlore.dev> <71052.patch.7406c0af9820@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2019 17:19:54 +0000
+Message-ID: <71052.rc357748524@nixpkgs.nixlore.dev>
+In-Reply-To: <71052.rc357645441@nixpkgs.nixlore.dev>
+References: <71052@nixpkgs.nixlore.dev> <71052.rc357645441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r357645441
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r357748524
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        partOf = [ "graphical-session.target" ];
 > +        serviceConfig = with lib; {
 
-Just a small thing: You already `with lib;`'d above, so this isn't needed again here
+good catch! fixed in last commit.
