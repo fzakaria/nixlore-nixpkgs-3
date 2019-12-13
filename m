@@ -1,27 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.xserver.imwheel: add module
-Date: Fri, 13 Dec 2019 17:19:54 +0000
-Message-ID: <71052.rc357748524@nixpkgs.nixlore.dev>
-In-Reply-To: <71052.rc357645441@nixpkgs.nixlore.dev>
-References: <71052@nixpkgs.nixlore.dev> <71052.rc357645441@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2019 18:37:42 +0000
+Message-ID: <71052.r332044797@nixpkgs.nixlore.dev>
+In-Reply-To: <71052@nixpkgs.nixlore.dev>
+References: <71052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r357748524
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#pullrequestreview-332044797
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/imwheel.nix b/nixos/modules/services/x11/imwheel.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +            (rule: conf: "\"${rule}\"\n${conf}") cfg.rules
-> +          ));
-> +
-> +      systemd.user.services.imwheel = {
-> +        description = "imwheel service";
-> +        wantedBy = [ "graphical-session.target" ];
-> +        partOf = [ "graphical-session.target" ];
-> +        serviceConfig = with lib; {
+Approved.
 
-good catch! fixed in last commit.
+Looking good!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
