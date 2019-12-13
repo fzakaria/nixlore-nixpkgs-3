@@ -1,17 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdeApplications: kcalcore dependencies fix
-Date: Fri, 13 Dec 2019 16:54:17 +0000
-Message-ID: <75533.c565517399@nixpkgs.nixlore.dev>
-In-Reply-To: <75533@nixpkgs.nixlore.dev>
-References: <75533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
+Date: Fri, 13 Dec 2019 17:25:42 +0000
+Message-ID: <75138.c565530184@nixpkgs.nixlore.dev>
+In-Reply-To: <75138@nixpkgs.nixlore.dev>
+References: <75138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75533#issuecomment-565517399
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#issuecomment-565530184
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think this fix should block staging next as the only packages failing to build are kitinerary and kdepim-addons which are not used in any other packages
+@jonringer Unsure why you're getting that error, mine seems fine
 
-Ah ok. I thought there were failures in staging-next that broke the plasma5 test in deps chain.
+```
+maciej@mkg-pc:~/Projekte/nixpkgsv$ cat /nix/store/wmbqv3kq6jsxr6arnwm78zb4ycjfyvi3-xapps-1.6.4/bin/.pastebin-wrapped  | grep python3
+#!/nix/store/h3fn2vr6c5jh0mjf02ir26cxb6vcdxd8-python3-3.7.5-env/bin/python3
+```
