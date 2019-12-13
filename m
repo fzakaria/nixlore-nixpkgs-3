@@ -1,35 +1,39 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 81/86] androidStudioPackages.{dev,canary}: 4.0.0.5 -> 4.0.0.6
-Date: Fri, 13 Dec 2019 22:40:09 +0000
-Message-ID: <75624.patch.4bafe5f05f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 82/86] dlib: 19.18 -> 19.19
+Date: Fri, 13 Dec 2019 22:40:10 +0000
+Message-ID: <75624.patch.90cfe24ff27d@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/4bafe5f05f2ed17f1fc4c072a50452fa5e425aae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/90cfe24ff27da39a421d8ae591b2b3af5e87c4ae
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/davisking/dlib/releases/tag/v19.19
 ---
- pkgs/applications/editors/android-studio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/dlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 6d7048cf539e..ee3865590e50 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -18,9 +18,9 @@ let
-     sha256Hash = "0qlrdf7a6f5585mrni1aa2chic4n7b9c8lgrj8br6q929hc2f5d9";
+diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+index aae8989c2383..6d6bef21f39e 100644
+--- a/pkgs/development/libraries/dlib/default.nix
++++ b/pkgs/development/libraries/dlib/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dlib";
+-  version = "19.18";
++  version = "19.19";
+ 
+   src = fetchFromGitHub {
+     owner = "davisking";
+     repo = "dlib";
+     rev ="v${version}";
+-    sha256 = "1kbrcf35pn2ymyr8q48ls98n2zb7rrz5207kwpisfh6k22g802ic";
++    sha256 = "0574p46zf85nx33cam4yqcg20g94kkmrvi5689r1xshprr0szghp";
    };
-   latestVersion = { # canary & dev
--    version = "4.0.0.5"; # "Android Studio 4.0 Canary 5"
--    build = "193.6039983";
--    sha256Hash = "19pidwl46z7alc0d7awhvi4aq1r87f99wh5yfi94s1zd2azm9f9z";
-+    version = "4.0.0.6"; # "Android Studio 4.0 Canary 6"
-+    build = "193.6052267";
-+    sha256Hash = "1naxyfnrj7milqha7xbwbcvyi81a7fqb7jsm03hhq5xs2sw55m1c";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+ 
+   postPatch = ''
