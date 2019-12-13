@@ -1,15 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-slim: init at 1.26.1
-Date: Fri, 13 Dec 2019 00:16:35 +0000
-Message-ID: <75564.r331604390@nixpkgs.nixlore.dev>
-In-Reply-To: <75564@nixpkgs.nixlore.dev>
-References: <75564@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_botocore,boto3,awscli:_1.13.2->1.13.37,1.10.1->?= =?utf-8?q?1.10.37,1.16.266->1.16=E2=80=A6?=
+Date: Fri, 13 Dec 2019 01:01:30 +0000
+Message-ID: <75573.r331616355@nixpkgs.nixlore.dev>
+In-Reply-To: <75573@nixpkgs.nixlore.dev>
+References: <75573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75564#pullrequestreview-331604390
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75573#pullrequestreview-331616355
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
+
+regression in moto package
+
+```
+[80 built (14 failed), 233 copied (1095.0 MiB), 231.4 MiB DL]
+error: build of '/nix/store/pgxwwwxn6bnwvy0gnxb2rn25ai5ah928-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/75573
+4 package are marked as broken and were skipped:
+python27Packages.paperspace python37Packages.imgaug python37Packages.paperspace python38Packages.paperspace
+
+141 package failed to build:
+apache-airflow aws-adfs aws_shell buildbot buildbot-full buildbot-ui csvs-to-sqlite dvc-with-remotes paperwork poretools python27Packages.Quandl python27Packages.altair python27Packages.awkward python27Packages.aws-adfs python27Packages.bkcharts python27Packages.celery python27Packages.cnvkit python27Packages.cufflinks python27Packages.djmail python27Packages.drms python27Packages.fastparquet python27Packages.flowlogs_reader python27Packages.geopandas python27Packages.histbook python27Packages.holoviews python27Packages.hvplot python27Packages.imbalanced-learn python27Packages.mapsplotlib python27Packages.moto python27Packages.nipype python27Packages.pandas python27Packages.partd python27Packages.pyarrow python27Packages.pybids python27Packages.pymatgen python27Packages.pytrends python27Packages.s3fs python27Packages.scrapy python27Packages.seaborn python27Packages.statsmodels python27Packages.sumo python27Packages.tablib python27Packages.trackpy python27Packages.uproot python27Packages.uproot-methods python27Packages.vega python27Packages.vega_datasets python27Packages.vidstab python37Packages.Quandl python37Packages.acoustics python37Packages.altair python37Packages.aplpy python37Packages.arviz python37Packages.atomman python37Packages.awkward python37Packages.bkcharts python37Packages.blaze python37Packages.caffe python37Packages.celery python37Packages.cnvkit python37Packages.cufflinks python37Packages.dask python37Packages.dask-glm python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-ml python37Packages.dask-mpi python37Packages.dask-xgboost python37Packages.datashader python37Packages.dftfit python37Packages.distributed python37Packages.djmail python37Packages.drms python37Packages.fastparquet python37Packages.geopandas python37Packages.glymur python37Packages.google_cloud_bigquery python37Packages.google_cloud_monitoring python37Packages.histbook python37Packages.holoviews python37Packages.hvplot python37Packages.ibis-framework python37Packages.image-match python37Packages.imbalanced-learn python37Packages.intake python37Packages.lammps-cython python37Packages.mesa python37Packages.moto python37Packages.nipype python37Packages.odo python37Packages.optuna python37Packages.osmnx python37Packages.pandas python37Packages.partd python37Packages.phik python37Packages.pims python37Packages.pvlib python37Packages.pyarrow python37Packages.pybids python37Packages.pyfftw python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.pymc3 python37Packages.pytrends python37Packages.rl-coach python37Packages.rpy2 python37Packages.s3fs python37Packages.scikit-bio python37Packages.scikitimage python37Packages.seaborn python37Packages.sentry-sdk python37Packages.slicedimage python37Packages.starfish python37Packages.statsmodels python37Packages.streamz python37Packages.stumpy python37Packages.sumo python37Packages.sunpy python37Packages.tablib python37Packages.trackpy python37Packages.uproot python37Packages.uproot-methods python37Packages.vega python37Packages.vega_datasets python37Packages.vidstab python37Packages.wrf-python python37Packages.xarray python37Packages.xgboost python38Packages.aws-adfs python38Packages.s3fs sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht streamlit visidata
+
+76 package were built:
+aws-google-auth aws-sam-cli awscli awsebcli awslogs cloud-custodian credstash elasticsearch-curator iceshelf luigi nixops nixopsUnstable nixops_1_6_1 python27Packages.PyLTI python27Packages.aws-sam-translator python27Packages.aws-xray-sdk python27Packages.boto3 python27Packages.botocore python27Packages.cartopy python27Packages.cfn-lint python27Packages.chalice python27Packages.credstash python27Packages.fiona python27Packages.fs-s3fs python27Packages.labelbox python27Packages.mapbox python27Packages.rasterio python27Packages.s3transfer python27Packages.serverlessrepo python27Packages.smart_open python27Packages.tiros python27Packages.warrant python37Packages.aws-sam-translator python37Packages.aws-xray-sdk python37Packages.boto3 python37Packages.botocore python37Packages.cartopy python37Packages.cfn-lint python37Packages.chalice python37Packages.fiona python37Packages.flowlogs_reader python37Packages.fs-s3fs python37Packages.gensim python37Packages.labelbox python37Packages.mapbox python37Packages.pynamodb python37Packages.rasterio python37Packages.s3transfer python37Packages.scrapy python37Packages.serverlessrepo python37Packages.smart_open python37Packages.tiros python37Packages.warrant python38Packages.aws-sam-translator python38Packages.aws-xray-sdk python38Packages.boto3 python38Packages.botocore python38Packages.cartopy python38Packages.cfn-lint python38Packages.chalice python38Packages.credstash python38Packages.fiona python38Packages.flowlogs_reader python38Packages.fs-s3fs python38Packages.gensim python38Packages.labelbox python38Packages.mapbox python38Packages.pynamodb python38Packages.rasterio python38Packages.s3transfer python38Packages.scrapy python38Packages.serverlessrepo python38Packages.smart_open python38Packages.tiros python38Packages.warrant s4cmd
+```
