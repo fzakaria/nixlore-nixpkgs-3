@@ -1,42 +1,73 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] spamassassin: 3.4.2 -> 3.4.3
-Date: Fri, 13 Dec 2019 20:51:20 +0000
-Message-ID: <75620.patch.5d3607b2da4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] gpxlab: init at 0.7.0
+Date: Fri, 13 Dec 2019 20:51:21 +0000
+Message-ID: <75620.patch.38294e305101@nixpkgs.nixlore.dev>
 In-Reply-To: <75620@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/5d3607b2da4ba7bf72420fe92167800f62d0a3be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620/commits/38294e305101933d7d8ab16af32b1bf945f3b43a
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two security issues have been fixed in this release:
-  * CVE-2019-12420 for Multipart Denial of Service Vulnerability
-  * CVE-2018-11805 for nefarious CF files can be configured to
-    run system commands without any output or errors.
-
-https://svn.apache.org/repos/asf/spamassassin/branches/3.4/build/announcements/3.4.3.txt
 ---
- pkgs/servers/mail/spamassassin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/gpxlab/default.nix | 34 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/misc/gpxlab/default.nix
 
-diff --git a/pkgs/servers/mail/spamassassin/default.nix b/pkgs/servers/mail/spamassassin/default.nix
-index 186f4670153f..c00814923fe0 100644
---- a/pkgs/servers/mail/spamassassin/default.nix
-+++ b/pkgs/servers/mail/spamassassin/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/misc/gpxlab/default.nix b/pkgs/applications/misc/gpxlab/default.nix
+new file mode 100644
+index 000000000000..b4778f9f4f8b
+--- /dev/null
++++ b/pkgs/applications/misc/gpxlab/default.nix
+@@ -0,0 +1,34 @@
++{ mkDerivation, lib, fetchFromGitHub, qmake, qttools, qttranslations }:
++
++mkDerivation rec {
++  pname = "gpxlab";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "BourgeoisLab";
++    repo = "GPXLab";
++    rev = "v${version}";
++    sha256 = "080vnwcciqblfrbfyz9gjhl2lqw1hkdpbgr5qfrlyglkd4ynjd84";
++  };
++
++  nativeBuildInputs = [ qmake ];
++  buildInputs = [ qttools qttranslations ];
++
++  preConfigure = ''
++    lrelease GPXLab/locale/*.ts
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/BourgeoisLab/GPXLab";
++    description = "Program to show and manipulate GPS tracks";
++    longDescription = ''
++      GPXLab is an application to display and manage GPS tracks
++      previously recorded with a GPS tracker.
++    '';
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ sikmir ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31bfa97e1f31..e224f9a8bdf9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19188,6 +19188,8 @@ in
  
- perlPackages.buildPerlPackage rec {
-   pname = "SpamAssassin";
--  version = "3.4.2";
-+  version = "3.4.3";
+   gpsprune = callPackage ../applications/misc/gpsprune { };
  
-   src = fetchurl {
-     url = "mirror://apache/spamassassin/source/Mail-${pname}-${version}.tar.bz2";
--    sha256 = "1np8h293bzg33i0xn9gj9krwgr7k6xbyf1yhxr2j2xci95d080yg";
-+    sha256 = "1380cmrgjsyidnznr844c5yr9snz36dw7xchdfryi2s61vjzvf55";
-   };
++  gpxlab = libsForQt5.callPackage ../applications/misc/gpxlab { };
++
+   gpxsee = libsForQt5.callPackage ../applications/misc/gpxsee { };
  
-   # https://bz.apache.org/SpamAssassin/show_bug.cgi?id=7434
+   gspell = callPackage ../development/libraries/gspell { };
