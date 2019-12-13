@@ -1,37 +1,79 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python38Packages.nbdime: 1.0.7 -> 1.1.0
-Date: Fri, 13 Dec 2019 19:40:08 +0000
-Message-ID: <75614.patch.c27460fc5b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.jupyter-repo2docker: fix build
+Date: Fri, 13 Dec 2019 19:40:09 +0000
+Message-ID: <75614.patch.c985dd737e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/c27460fc5b30ef0c9551589cdaa0e79b85fd9282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/c985dd737e2c6ff916357e28edf8fa40747b79f2
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbdime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../jupyter-repo2docker/default.nix           | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
-index 5bff17ee895c..f641c017384b 100644
---- a/pkgs/development/python-modules/nbdime/default.nix
-+++ b/pkgs/development/python-modules/nbdime/default.nix
-@@ -24,12 +24,12 @@
+diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
+index 0ee4ea17bc78..44c0a3514f57 100644
+--- a/pkgs/development/python-modules/jupyter-repo2docker/default.nix
++++ b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
+@@ -1,18 +1,14 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, pkgs-docker
++{ stdenv, buildPythonPackage, fetchPypi, pythonAtLeast
+ , docker
+-, traitlets
+-, python-json-logger
+ , escapism
+ , jinja2
+-, ruamel_yaml
++, pkgs-docker
++, python-json-logger
+ , pyyaml
+-, pytest
+-, wheel
+-, pytestcov
+-, pythonAtLeast
++, ruamel_yaml
++, semver
++, toml
++, traitlets
+ }:
  
  buildPythonPackage rec {
-   pname = "nbdime";
--  version = "1.0.7";
-+  version = "1.1.0";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "28615cb92d59e0511026bac4c916f16dc15981bcad4ddc3f7fdd6a289ea01242";
-+    sha256 = "0qfy7nmlg75vryvrlgd6p0rqrvcclq8n9kd0n4xv5959s9sjy0w0";
+@@ -25,12 +21,28 @@ buildPythonPackage rec {
+     sha256 = "7965262913be6be60e64c8016f5f3d4bf93701f2787209215859d73b2adbc05a";
    };
  
-   checkInputs = [
+-  checkInputs = [ pytest pyyaml wheel pytestcov ];
+-  propagatedBuildInputs = [ pkgs-docker docker traitlets python-json-logger escapism jinja2 ruamel_yaml ];
++  propagatedBuildInputs = [
++    docker
++    escapism
++    jinja2
++    pkgs-docker
++    python-json-logger
++    ruamel_yaml
++    semver
++    toml
++    traitlets
++  ];
+ 
+   # tests not packaged with pypi release
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "repo2docker"
++    "repo2docker.app"
++    "repo2docker.utils"
++    "repo2docker.contentproviders.base"
++  ];
++
+   meta = with stdenv.lib; {
+     homepage = https://repo2docker.readthedocs.io/en/latest/;
+     description = "Repo2docker: Turn code repositories into Jupyter enabled Docker Images";
