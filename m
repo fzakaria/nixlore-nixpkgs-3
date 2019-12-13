@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vym: 2.6.11 -> 2.7.0
-Date: Thu, 12 Dec 2019 22:08:12 +0000
-Message-ID: <73483.merged.1576188492@nixpkgs.nixlore.dev>
-In-Reply-To: <73483@nixpkgs.nixlore.dev>
-References: <73483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet-sdk: Allow multiple packages
+Date: Fri, 13 Dec 2019 12:48:46 +0000
+Message-ID: <73262.c565429802@nixpkgs.nixlore.dev>
+In-Reply-To: <73262@nixpkgs.nixlore.dev>
+References: <73262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73483
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#issuecomment-565429802
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 286ef7108f4f3dff3eb3759284c619199d38fcd6.
+Thank you all for the suggestions. I have updated the branch with the changes and replaced `sdk_3_1_preview` with `sdk_3_1`.
+When using Rider, I had to run dotnet clean and invalidate cache to catch up.
