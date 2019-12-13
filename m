@@ -1,47 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/86] flow: 0.113.0 -> 0.114.0
-Date: Fri, 13 Dec 2019 22:39:27 +0000
-Message-ID: <75624.patch.5e9a7ee51879@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/86] rabbitmq-server: 3.8.1 -> 3.8.2
+Date: Fri, 13 Dec 2019 22:39:28 +0000
+Message-ID: <75624.patch.56abce07db7a@nixpkgs.nixlore.dev>
 In-Reply-To: <75624@nixpkgs.nixlore.dev>
 References: <75624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/5e9a7ee5187984da9e61e1426d429eb10c9ea359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75624/commits/56abce07db7a289190c230d52ed863103d54c119
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/facebook/flow/releases/tag/v0.114.0
 ---
- pkgs/development/tools/analysis/flow/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/amqp/rabbitmq-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 2150ca004c27..ecd8f3a17ec9 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
+diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
+index bc83c5a8ea21..a25bf48f8dde 100644
+--- a/pkgs/servers/amqp/rabbitmq-server/default.nix
++++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
+@@ -6,12 +6,12 @@
  stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.113.0";
-+  version = "0.114.0";
+   pname = "rabbitmq-server";
  
-   src = fetchFromGitHub {
-     owner  = "facebook";
-     repo   = "flow";
-     rev    = "refs/tags/v${version}";
--    sha256 = "1z7zy2ma1rmx2jjrsrnlrv2j5ff4zlzzlqvlmv7fc7dds3wlz6ia";
-+    sha256 = "1dkp3v898b5vd0a9fl5xknwbbqv23v0icqml8ypyhzrv6wz5qiy3";
+-  version = "3.8.1";
++  version = "3.8.2";
+ 
+   # when updating, consider bumping elixir version in all-packages.nix
+   src = fetchurl {
+     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    sha256 = "17ymzjgz3544jgf321f8f788gdxs9l252ah61nlgsglv0x8gggrh";
++    sha256 = "17gixahxass9n4d697my8sq4an51rw3cicb36fqvl8fbhnwjjrwc";
    };
  
-   installPhase = ''
-@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A static type checker for JavaScript";
-     homepage = https://flow.org/;
-+    changelog = "https://github.com/facebook/flow/releases/tag/v${version}";
-     license = licenses.mit;
-     platforms = ocamlPackages.ocaml.meta.platforms;
-     maintainers = with maintainers; [ marsam puffnfresh ];
+   buildInputs =
