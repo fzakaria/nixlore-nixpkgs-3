@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: 0.11.0 -> 0.12.0
-Date: Fri, 13 Dec 2019 10:13:42 +0000
-Message-ID: <75479.merged.1576232022@nixpkgs.nixlore.dev>
-In-Reply-To: <75479@nixpkgs.nixlore.dev>
-References: <75479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
+Date: Fri, 13 Dec 2019 10:22:35 +0000
+Message-ID: <75138.rc357577068@nixpkgs.nixlore.dev>
+In-Reply-To: <75138.patch.580a6f492abd@nixpkgs.nixlore.dev>
+References: <75138@nixpkgs.nixlore.dev> <75138.patch.580a6f492abd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75479
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#discussion_r357577068
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d2139d063db51422cee45090231d423fd72cbdf.
+> diff --git a/pkgs/development/python-modules/xapp/default.nix b/pkgs/development/python-modules/xapp/default.nix
+> @@ -0,0 +1,40 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, buildPythonPackage
+> +, psutil
+> +, pygobject3
+> +, pkgs
+
+dont use namespaces, makes overriding more difficult
