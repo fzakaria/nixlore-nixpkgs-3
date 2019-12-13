@@ -1,31 +1,36 @@
-From: "Mateusz Piotrowski" <0mp@FreeBSD.org>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Fix a typo
-Date: Fri, 13 Dec 2019 19:41:02 +0000
-Message-ID: <75614.patch.b7c217328eda@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] oil: 0.7.pre6 -> 0.7.pre9
+Date: Fri, 13 Dec 2019 19:41:03 +0000
+Message-ID: <75614.patch.8a5cfec1c20d@nixpkgs.nixlore.dev>
 In-Reply-To: <75614@nixpkgs.nixlore.dev>
 References: <75614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/b7c217328edab94c4f28b415b0b83bedab3d1446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75614/commits/8a5cfec1c20d9c9e7a247d626881c620977a1deb
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/installation/installing.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/oil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 5655295871e1..4041b4ad163a 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -478,7 +478,7 @@ Retype new UNIX password: ***</screen>
-      shows what packages are available, and
- <screen>
- <prompt>$ </prompt>nix-env -f '&lt;nixpkgs&gt;' -iA w3m</screen>
--     install the <literal>w3m</literal> browser.
-+     installs the <literal>w3m</literal> browser.
-     </para>
-    </listitem>
-   </orderedlist>
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+index eeb6f9ab6a9c..13b36bf54ad8 100644
+--- a/pkgs/shells/oil/default.nix
++++ b/pkgs/shells/oil/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "oil";
+-  version = "0.7.pre6";
++  version = "0.7.pre9";
+ 
+   src = fetchurl {
+     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
+-    sha256 = "1yhfrxrqd4jbjsf0g2fkxv8zypcndnikv9g15yp9szgp4sh1r9vv";
++    sha256 = "1j17yxpjqv37vbl3qhnwl3gdmb33n9c6g6byxcc8mhbvbw91zi5i";
+   };
+ 
+   postPatch = ''
