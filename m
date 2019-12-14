@@ -1,27 +1,31 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sat, 14 Dec 2019 10:48:50 +0000
-Message-ID: <75620.rc357910725@nixpkgs.nixlore.dev>
-In-Reply-To: <75620.rc357893413@nixpkgs.nixlore.dev>
-References: <75620@nixpkgs.nixlore.dev> <75620.rc357893413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.deoplete-khard: init at 2019-09-02
+Date: Sat, 14 Dec 2019 11:17:27 +0000
+Message-ID: <75645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357910725
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75645
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_csr/default.nix b/pkgs/servers/http/apache-modules/mod_csr/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> + };
-> + 
-> + src = fetchurl {
-> +   url = "${mod_ca.baseurl}${name}-${meta.version}${mod_ca.suffix}";
-> +   sha256 = "01sdvv07kchdd6ssrmd2cbhj50qh2ibp5g5h6jy1jqbzp0b3j9ja";
-> + };
-> + buildInputs = [ mod_ca gnused coreutils pkgconfig apacheHttpd apr aprutil openssl openldap ];
-> + preBuild = "cp ${./openssl_setter_compat.h} openssl_setter_compat.h";
+###### Motivation for this change
 
-That PR is working its way through OpenSSL - basically this is a set of forgotten setters/getters. But introducing them introduced another discussion about 1) if the original API is right. 2) the realisation that a lot more were forgotten and 3) concerns that introducing the setters for all of them will perhaps mean an API breaking change about how X509_ALGO* memory is handled - so this will take more than just a few months to propagate through.   And when it does - we have about 9 releases in the 1.x series that have this forgotten call.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after): **+4.45 MB (+0.2%)**
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75645
+base-commit: 4c142b085441b8e0228c528cde11aa9618b771c8
