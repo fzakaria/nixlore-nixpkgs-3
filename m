@@ -1,27 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pick-colour-picker: init at unstable-2019-10-11
-Date: Sat, 14 Dec 2019 10:34:47 +0000
-Message-ID: <74562.rc357910074@nixpkgs.nixlore.dev>
-In-Reply-To: <74562.rc357862386@nixpkgs.nixlore.dev>
-References: <74562@nixpkgs.nixlore.dev> <74562.rc357862386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest-libre: remove due lack of maintenance
+Date: Sat, 14 Dec 2019 13:39:33 +0000
+Message-ID: <74726.c565718245@nixpkgs.nixlore.dev>
+In-Reply-To: <74726@nixpkgs.nixlore.dev>
+References: <74726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74562#discussion_r357910074
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74726#issuecomment-565718245
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pick-colour-picker/default.nix b/pkgs/development/python-modules/pick-colour-picker/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    glib
-> +    pygobject3
-> +    pycairo
-> +    gtk3
-> +    gobject-introspection
-
-Fixed that with `strictDeps = false`
+The kernel is still broken, since almost a month. I am going to merge this PR tomorrow. The kernel could be re-added, once the script exists.
