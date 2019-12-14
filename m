@@ -1,33 +1,49 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whipper: update to 0.9.0
-Date: Sat, 14 Dec 2019 03:23:24 +0000
-Message-ID: <75635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pycdio: fix for Python 3
+Date: Sat, 14 Dec 2019 03:23:25 +0000
+Message-ID: <75635.patch.1314521936b2@nixpkgs.nixlore.dev>
+In-Reply-To: <75635@nixpkgs.nixlore.dev>
+References: <75635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75635/commits/1314521936b2ad353acbd0a1a5782bce6c1c09c5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release, plus with the fix to `pycdio` this now works on Python 3. Yay!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75635
-base-commit: ca1a918d4c65e34280aa44a57f1c43c00d07632b
+ pkgs/development/python-modules/pycdio/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
+index f7a64b9bde48..5b1d774c1695 100644
+--- a/pkgs/development/python-modules/pycdio/default.nix
++++ b/pkgs/development/python-modules/pycdio/default.nix
+@@ -4,20 +4,23 @@
+ , setuptools
+ , nose
+ , pkgs
+-, isPy27
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pycdio";
+   version = "2.1.0";
+-  disabled = !isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "01b7vqqfry071p60sabydym7r3m3rxszyqpdbs1qi5rk2sfyblnn";
+   };
+ 
+-  prePatch = "sed -i -e '/DRIVER_BSDI/d' pycdio.py";
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace 'library_dirs=library_dirs' 'library_dirs=[dir.decode("utf-8") for dir in library_dirs]' \
++      --replace 'include_dirs=include_dirs' 'include_dirs=[dir.decode("utf-8") for dir in include_dirs]' \
++      --replace 'runtime_library_dirs=runtime_lib_dirs' 'runtime_library_dirs=[dir.decode("utf-8") for dir in runtime_lib_dirs]'
++  '';
+ 
+   preConfigure = ''
+     patchShebangs .
