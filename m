@@ -1,49 +1,78 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pycdio: fix for Python 3
-Date: Sat, 14 Dec 2019 03:23:25 +0000
-Message-ID: <75635.patch.1314521936b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] whipper: 0.7.3 -> 0.9.0
+Date: Sat, 14 Dec 2019 03:23:26 +0000
+Message-ID: <75635.patch.85dce63fa96e@nixpkgs.nixlore.dev>
 In-Reply-To: <75635@nixpkgs.nixlore.dev>
 References: <75635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75635/commits/1314521936b2ad353acbd0a1a5782bce6c1c09c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75635/commits/85dce63fa96e21d0587e8e6a522573900703f322
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycdio/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/whipper/default.nix | 26 +++++++++++++--------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
-index f7a64b9bde48..5b1d774c1695 100644
---- a/pkgs/development/python-modules/pycdio/default.nix
-+++ b/pkgs/development/python-modules/pycdio/default.nix
-@@ -4,20 +4,23 @@
- , setuptools
- , nose
- , pkgs
--, isPy27
- }:
+diff --git a/pkgs/applications/audio/whipper/default.nix b/pkgs/applications/audio/whipper/default.nix
+index 79801f2e99fa..5e133c60cc57 100644
+--- a/pkgs/applications/audio/whipper/default.nix
++++ b/pkgs/applications/audio/whipper/default.nix
+@@ -1,24 +1,26 @@
+-{ stdenv, fetchFromGitHub, python2, cdparanoia, cdrdao, flac
+-, sox, accuraterip-checksum, utillinux, substituteAll }:
++{ stdenv, fetchFromGitHub, python3, cdparanoia, cdrdao, flac
++, sox, accuraterip-checksum, libsndfile, utillinux, substituteAll }:
  
- buildPythonPackage rec {
-   pname = "pycdio";
-   version = "2.1.0";
--  disabled = !isPy27;
+-python2.pkgs.buildPythonApplication rec {
+-  name = "whipper-${version}";
+-  version = "0.7.3";
++python3.pkgs.buildPythonApplication rec {
++  pname = "whipper";
++  version = "0.9.0";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "01b7vqqfry071p60sabydym7r3m3rxszyqpdbs1qi5rk2sfyblnn";
+   src = fetchFromGitHub {
+     owner = "whipper-team";
+     repo = "whipper";
+     rev = "v${version}";
+-    sha256 = "0ypbgc458i7yvbyvg6wg6agz5yzlwm1v6zw7fmyq9h59xsv27mpr";
++    sha256 = "0x1qsp021i0l5sdcm2kcv9zfwp696k4izhw898v6marf8phll7xc";
    };
  
--  prePatch = "sed -i -e '/DRIVER_BSDI/d' pycdio.py";
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'library_dirs=library_dirs' 'library_dirs=[dir.decode("utf-8") for dir in library_dirs]' \
-+      --replace 'include_dirs=include_dirs' 'include_dirs=[dir.decode("utf-8") for dir in include_dirs]' \
-+      --replace 'runtime_library_dirs=runtime_lib_dirs' 'runtime_library_dirs=[dir.decode("utf-8") for dir in runtime_lib_dirs]'
-+  '';
+-  pythonPath = with python2.pkgs; [
++  pythonPath = with python3.pkgs; [
+     pygobject3 musicbrainzngs urllib3 chardet
+-    pycdio setuptools mutagen CDDB
++    pycdio setuptools setuptools_scm mutagen
+     requests
+   ];
  
-   preConfigure = ''
-     patchShebangs .
+-  checkInputs = with python2.pkgs; [
++  buildInputs = [ libsndfile ];
++
++  checkInputs = with python3.pkgs; [
+     twisted
+   ];
+ 
+@@ -33,6 +35,10 @@ python2.pkgs.buildPythonApplication rec {
+     "--prefix" "PATH" ":" (stdenv.lib.makeBinPath [ accuraterip-checksum cdrdao utillinux flac sox ])
+   ];
+ 
++  preBuild = ''
++    export SETUPTOOLS_SCM_PRETEND_VERSION="v${version}"
++  '';
++
+   # some tests require internet access
+   # https://github.com/JoeLametta/whipper/issues/291
+   doCheck = false;
+@@ -44,7 +50,7 @@ python2.pkgs.buildPythonApplication rec {
+   meta = with stdenv.lib; {
+     homepage = https://github.com/whipper-team/whipper;
+     description = "A CD ripper aiming for accuracy over speed";
+-    maintainers = with maintainers; [ rycee ];
++    maintainers = with maintainers; [ rycee emily ];
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+   };
