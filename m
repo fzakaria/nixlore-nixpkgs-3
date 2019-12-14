@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gts: propagate glib
-Date: Tue, 10 Dec 2019 22:13:08 +0000
-Message-ID: <68084.r330181677@nixpkgs.nixlore.dev>
-In-Reply-To: <68084@nixpkgs.nixlore.dev>
-References: <68084@nixpkgs.nixlore.dev>
+Subject: Re: nfs4 idmapd fails to operate without additional configuration (clone of #34638 for nfs4)
+Date: Sat, 14 Dec 2019 11:01:19 +0000
+Message-ID: <68106.c565706983@nixpkgs.nixlore.dev>
+In-Reply-To: <68106@nixpkgs.nixlore.dev>
+References: <68106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68084#pullrequestreview-330181677
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68106#issuecomment-565706983
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Did not verify the preconditions but this is the correct solution for them. Thanks.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I think this can be closed now that #73989 is merged.
