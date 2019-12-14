@@ -1,37 +1,119 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bless: init at 0.6.2
-Date: Sat, 14 Dec 2019 23:44:24 +0000
-Message-ID: <75670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bless: init at 0.6.2
+Date: Sat, 14 Dec 2019 23:44:25 +0000
+Message-ID: <75670.patch.72337bec2269@nixpkgs.nixlore.dev>
+In-Reply-To: <75670@nixpkgs.nixlore.dev>
+References: <75670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670/commits/72337bec2269700c9aff5fc16dbca44b3975c290
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Needed this for myself, might be useful for others, too
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75670
-base-commit: 62af92b848476e9ae92dae11dfea47f8d560e1eb
+ pkgs/applications/editors/bless/default.nix | 80 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/applications/editors/bless/default.nix
+
+diff --git a/pkgs/applications/editors/bless/default.nix b/pkgs/applications/editors/bless/default.nix
+new file mode 100644
+index 000000000000..b3c3caae4e45
+--- /dev/null
++++ b/pkgs/applications/editors/bless/default.nix
+@@ -0,0 +1,80 @@
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkgconfig
++, mono
++, gtk-sharp-2_0
++, gettext
++, makeWrapper
++, glib
++, gtk2-x11
++, gnome2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bless";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "afrantzis";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "04ra2mcx3pkhzbhcz0zwfmbpqj6cwisrypi6xbc2d6pxd4hdafn1";
++  };
++
++  buildInputs = [
++    gtk-sharp-2_0
++    mono
++    # runtime only deps
++    glib
++    gtk2-x11
++    gnome2.libglade
++  ];
++
++  nativeBuildInputs = [
++    pkgconfig
++    autoreconfHook
++    gettext
++    makeWrapper
++  ];
++
++  configureFlags = [
++    # scrollkeeper is a gnome2 package, so it must be old and we shouldn't really support it
++    # NOTE: that sadly doesn't turn off the compilation of the manual with scrollkeeper, so we have to fake the binaries below
++    "--without-scrollkeeper"
++  ];
++
++  autoreconfPhase = ''
++    mkdir _bin
++
++    # this fakes the scrollkeeper commands, to keep the build happy
++    for f in scrollkeeper-preinstall scrollkeeper-update; do
++      echo "true" > ./_bin/$f
++      chmod +x ./_bin/$f
++    done
++
++    export PATH="$PWD/_bin:$PATH"
++
++    # and it also wants to install that file
++    touch ./doc/user/bless-manual.omf
++
++    # patch mono path
++    sed "s|^mono|${mono}/bin/mono|g" -i src/bless-script.in
++
++    ./autogen.sh
++    '';
++
++  preFixup = ''
++    MPATH="${gtk-sharp-2_0}/lib/mono/gtk-sharp-2.0:${glib.out}/lib:${gtk2-x11}/lib:${gnome2.libglade}/lib:${gtk-sharp-2_0}/lib"
++    wrapProgram $out/bin/bless --prefix MONO_PATH : "$MPATH" --prefix LD_LIBRARY_PATH : "$MPATH"
++    '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/afrantzis/bless";
++    description = "Gtk# Hex Editor";
++    maintainers = [ maintainers.mkg20001 ];
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    badPlatforms = [ "aarch64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 84fc5c2ce654..77ae94fd13d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1215,6 +1215,8 @@ in
+ 
+   behdad-fonts = callPackage ../data/fonts/behdad-fonts { };
+ 
++  bless = callPackage ../applications/editors/bless { };
++
+   blink1-tool = callPackage ../tools/misc/blink1-tool { };
+ 
+   bliss = callPackage ../applications/science/math/bliss { };
