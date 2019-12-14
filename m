@@ -1,19 +1,35 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sat, 14 Dec 2019 17:58:15 +0000
-Message-ID: <75620.rc357930218@nixpkgs.nixlore.dev>
-In-Reply-To: <75620.rc357893257@nixpkgs.nixlore.dev>
-References: <75620@nixpkgs.nixlore.dev> <75620.rc357893257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtkwave: build with gtk3
+Date: Sat, 14 Dec 2019 18:05:50 +0000
+Message-ID: <75657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357930218
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75657
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchurl, gnused, coreutils, pkgconfig, apacheHttpd, openssl, openldap }:
+gtkwave ships a gtk3 flavour on sourceforge. let's use that one.
 
-you are quite right - minimized now.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75657
+base-commit: 367676ce82b3b5e63f322b335ed8a2bc3b4216bc
