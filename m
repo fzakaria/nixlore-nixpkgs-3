@@ -1,48 +1,27 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
-Date: Fri, 13 Dec 2019 15:25:19 +0000
-Message-ID: <71328.rc357696931@nixpkgs.nixlore.dev>
-In-Reply-To: <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
-References: <71328@nixpkgs.nixlore.dev> <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
+Date: Sat, 14 Dec 2019 07:57:15 +0000
+Message-ID: <71378.rc357903625@nixpkgs.nixlore.dev>
+In-Reply-To: <71378.rc337204242@nixpkgs.nixlore.dev>
+References: <71378@nixpkgs.nixlore.dev> <71378.rc337204242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#discussion_r357696931
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#discussion_r357903625
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-namespaces.nix b/nixos/modules/tasks/network-namespaces.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-my/default.nix b/pkgs/applications/version-management/git-and-tools/git-my/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +      description = "Network Namespace: ${netns}";
-> +      before = [ "network-pre.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        RemainAfterExit = true;
-> +        ExecStart = "${pkgs.iproute}/bin/ip netns add ${strings.escapeShellArg netns}";
-> +        ExecStop = "${pkgs.iproute}/bin/ip netns del ${strings.escapeShellArg netns}";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "davidosomething";
+> +    repo = "git-my";
+> +    rev = version;
+> +    sha256 = "0jji5zw25jygj7g4f6f3k0p0s9g37r8iad8pa0s67cxbq2v4sc0v";
+> +  };
+> +
 
-According to the `ip-netns` manpage:
-
-```
-             It is possible to lose the physical device when it was moved
-              to netns and then this netns was deleted with a running
-              process:
-
-                 $ ip netns add net0
-                 $ ip link set dev eth0 netns net0
-                 $ ip netns exec net0 SOME_PROCESS_IN_BACKGROUND
-                 $ ip netns del net0
-
-              and eth0 will appear in the default netns only after
-              SOME_PROCESS_IN_BACKGROUND will exit or will be killed. To
-              prevent this the processes running in net0 should be killed
-              before deleting the netns:
-
-                 $ ip netns pids net0 | xargs kill
-                 $ ip netns del net0
-```
-
-Do you think it's necessary to document this in the module?
+that's fair, i guess it doesn't really make sense to use this without git installed. I'll resolve this
