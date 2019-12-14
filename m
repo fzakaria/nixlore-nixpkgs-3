@@ -1,30 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx/gitweb: add some (crucial) options
-Date: Sat, 14 Dec 2019 19:30:28 +0000
-Message-ID: <75602.rc357934121@nixpkgs.nixlore.dev>
-In-Reply-To: <75602.patch.ed52a6567c03@nixpkgs.nixlore.dev>
-References: <75602@nixpkgs.nixlore.dev> <75602.patch.ed52a6567c03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
+Date: Sat, 14 Dec 2019 19:31:44 +0000
+Message-ID: <75620.rc357934181@nixpkgs.nixlore.dev>
+In-Reply-To: <75620@nixpkgs.nixlore.dev>
+References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75602#discussion_r357934121
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357934181
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/gitweb.nix b/nixos/modules/services/web-servers/nginx/gitweb.nix
-> @@ -17,13 +18,45 @@ in
+> diff --git a/pkgs/servers/http/apache-modules/mod_pkcs12/default.nix b/pkgs/servers/http/apache-modules/mod_pkcs12/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +      '';
-> +    };
 > +
-> +    user = mkOption {
-> +      default = "nginx";
-> +      type = types.str;
-> +      description = ''
-> +        User that the CGI process will belong to. (Default almost surely will do.)
+> +  src = fetchurl {
+> +    url = "https://redwax.eu/dist/rs/${pname}-${version}.tar.gz";
+> +    sha256 = "0by4qfjs3a8q0amzwazfq8ii6ydv36v2mjga0jzc9i6xyl4rs6ai";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs =[mod_ca apr aprutil];
 
+Consistent spacing is always nice:
 ```suggestion
-        Existing user that the CGI process will belong to. (Default almost surely will do.)
+  buildInputs = [ mod_ca apr aprutil ];
 ```
-This requires the user to already exist, so better make that clear.
