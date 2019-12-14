@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox-cli: Fix and add Nautilus extension
-Date: Fri, 13 Dec 2019 01:33:33 +0000
-Message-ID: <60752.c565262447@nixpkgs.nixlore.dev>
-In-Reply-To: <60752@nixpkgs.nixlore.dev>
-References: <60752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add mastodon package and module
+Date: Sat, 14 Dec 2019 20:50:05 +0000
+Message-ID: <60788.rc357937753@nixpkgs.nixlore.dev>
+In-Reply-To: <60788.rc355798570@nixpkgs.nixlore.dev>
+References: <60788@nixpkgs.nixlore.dev> <60788.rc355798570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60752#issuecomment-565262447
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r357937753
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1886,6 +1886,8 @@ in
+>  
+>    massren = callPackage ../tools/misc/massren { };
+>  
+> +  mastodon = callPackage ../servers/mastodon { };
 
-https://discourse.nixos.org/t/using-dropbox-on-nixos/387/17
+Thanks, I have moved it to the appropriate section
