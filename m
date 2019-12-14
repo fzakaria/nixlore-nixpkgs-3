@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sat, 14 Dec 2019 03:03:54 +0000
-Message-ID: <75620.rc357893082@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2019 03:05:23 +0000
+Message-ID: <75620.rc357893138@nixpkgs.nixlore.dev>
 In-Reply-To: <75620.r332192469@nixpkgs.nixlore.dev>
 References: <75620@nixpkgs.nixlore.dev> <75620.r332192469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357893082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357893138
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,10 +19,8 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > + baseurl = "https://redwax.eu/dist/rs/";
 > + name = "mod_ca";
+> + suffix = ".tar.gz";
+> +
+> + meta = with stdenv.lib; {
 
-For packages you should use `pname` in combination with `version` so that `name` is properly generated (as `name = pname + '-' + name`). So in this case you want
-```
-pname = "mod_ca";
-version = "0.2.1";
-```
-and then `name` can be omitted.
+Typically we put this at the end of the file. Not a strict requirement or anything... but everyone else is doing it :sunglasses:
