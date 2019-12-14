@@ -1,15 +1,27 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sat, 14 Dec 2019 20:27:41 +0000
-Message-ID: <75620.c565750488@nixpkgs.nixlore.dev>
-In-Reply-To: <75620@nixpkgs.nixlore.dev>
-References: <75620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quartus: init at 19.1.0.670
+Date: Sat, 14 Dec 2019 20:35:29 +0000
+Message-ID: <75561.rc357937093@nixpkgs.nixlore.dev>
+In-Reply-To: <75561.rc357715465@nixpkgs.nixlore.dev>
+References: <75561@nixpkgs.nixlore.dev> <75561.rc357715465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#issuecomment-565750488
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561#discussion_r357937093
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All issues from review addresed.
+> diff --git a/pkgs/os-specific/linux/unstick/default.nix b/pkgs/os-specific/linux/unstick/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  sourceRoot = "source/src";
+> +
+> +  nativeBuildInputs = [ meson ninja pkgconfig ];
+> +  buildInputs = [ libseccomp ];
+> +
+> +  meta = {
+> +    homepage = https://github.com/kwohlfahrt/unstick.git;
+
+Cool, fixed.
