@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpscan: 3.5.3 -> 3.7.5
-Date: Sat, 14 Dec 2019 06:41:45 +0000
-Message-ID: <75580.r332199566@nixpkgs.nixlore.dev>
-In-Reply-To: <75580@nixpkgs.nixlore.dev>
-References: <75580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.113.0 -> 0.114.0
+Date: Sat, 14 Dec 2019 06:42:28 +0000
+Message-ID: <75628.r332199584@nixpkgs.nixlore.dev>
+In-Reply-To: <75628@nixpkgs.nixlore.dev>
+References: <75628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75580#pullrequestreview-332199566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75628#pullrequestreview-332199584
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-ruby packages look crazy, but LGTM
+LGTM
 executable shows usage
 
 ```
-[22 built, 16 copied (13.3 MiB), 4.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/75580
+[3 built, 70 copied (1121.8 MiB), 201.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/75628
 1 package were built:
-wpscan
+flow
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
