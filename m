@@ -1,25 +1,36 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BD+ decoding library does not work
-Date: Sat, 14 Dec 2019 13:01:41 +0000
-Message-ID: <75646.c565715002@nixpkgs.nixlore.dev>
-In-Reply-To: <75646@nixpkgs.nixlore.dev>
-References: <75646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-twitter: init at 3.5
+Date: Sat, 14 Dec 2019 13:14:20 +0000
+Message-ID: <75647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75646#issuecomment-565715002
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75647
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other disc played fine, showing only the following errors in the console:
-```
-$ vlc
-VLC media player 3.0.8 Vetinari (revision 3.0.8-0-gf350b6b5a7)
-[00000000015bc5d0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
-[00000000015bf5b0] main playlist: playlist is empty
-bdj.c:746: BD-J check: Failed to load JVM library
-bdj.c:746: BD-J check: Failed to load JVM library
-```
+###### Motivation for this change
+Add https://github.com/bear/python-twitter
 
-And opening a pop-up window saying that VLC cannot show the menu because of missing Java. But the movie played fine anyway.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75647
+base-commit: 295d8bae7a7b2899484384297cedf117e1b4f05e
