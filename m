@@ -1,33 +1,29 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuse3: 3.8.0 -> 3.9.0
-Date: Sat, 14 Dec 2019 16:47:06 +0000
-Message-ID: <75655.patch.a5291efc2174@nixpkgs.nixlore.dev>
-In-Reply-To: <75655@nixpkgs.nixlore.dev>
-References: <75655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
+Date: Sat, 14 Dec 2019 16:47:57 +0000
+Message-ID: <75620.rc357927202@nixpkgs.nixlore.dev>
+In-Reply-To: <75620.rc357893413@nixpkgs.nixlore.dev>
+References: <75620@nixpkgs.nixlore.dev> <75620.rc357893413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75655/commits/a5291efc21748d125942a7e0d2ae5c01dff2908d
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357927202
+X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/libfuse/libfuse/blob/fuse-3.9.0/ChangeLog.rst
----
- pkgs/os-specific/linux/fuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/http/apache-modules/mod_csr/default.nix b/pkgs/servers/http/apache-modules/mod_csr/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> + };
+> + 
+> + src = fetchurl {
+> +   url = "${mod_ca.baseurl}${name}-${meta.version}${mod_ca.suffix}";
+> +   sha256 = "01sdvv07kchdd6ssrmd2cbhj50qh2ibp5g5h6jy1jqbzp0b3j9ja";
+> + };
+> + buildInputs = [ mod_ca gnused coreutils pkgconfig apacheHttpd apr aprutil openssl openldap ];
+> + preBuild = "cp ${./openssl_setter_compat.h} openssl_setter_compat.h";
 
-diff --git a/pkgs/os-specific/linux/fuse/default.nix b/pkgs/os-specific/linux/fuse/default.nix
-index edee6a52ba2b..6792e05829d1 100644
---- a/pkgs/os-specific/linux/fuse/default.nix
-+++ b/pkgs/os-specific/linux/fuse/default.nix
-@@ -11,7 +11,7 @@ in {
-   };
- 
-   fuse_3 = mkFuse {
--    version = "3.8.0";
--    sha256Hash = "0zbj5l2pffs0q38lqfrnkafsgxf50mw5mqmh4m2jmqab1fxg5mip";
-+    version = "3.9.0";
-+    sha256Hash = "00yppzmv15jqjy3wq5ki9d49jl6bfxrlwr5sfz50ihr40d6dgx9p";
-   };
- }
+I've put the URL of the pull request in; along with the likely version by which this file can be removed and some explanation as comments.
+
+If that is unacceptable - the other option is to wait for version 0.2.2 of RedWax - which will have moved these files into the distribution (until August this was not needed - but as of November  - quite a few distributions have the broken openssl versions as their base).
