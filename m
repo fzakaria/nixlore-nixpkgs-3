@@ -1,20 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Staging next
-Date: Sat, 14 Dec 2019 19:06:53 +0000
-Message-ID: <75452.rc357933047@nixpkgs.nixlore.dev>
-In-Reply-To: <75452.patch.d5d8b3514d64@nixpkgs.nixlore.dev>
-References: <75452@nixpkgs.nixlore.dev> <75452.patch.d5d8b3514d64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: Use postgres service to create database and user
+Date: Sat, 14 Dec 2019 19:12:24 +0000
+Message-ID: <75294.r332227892@nixpkgs.nixlore.dev>
+In-Reply-To: <75294@nixpkgs.nixlore.dev>
+References: <75294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452#discussion_r357933047
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75294#pullrequestreview-332227892
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-> @@ -76,8 +76,8 @@ stdenv.mkDerivation {
->    # later.
->    buildPhase = stdenv.lib.optionalString true ''
+Approved.
 
-why? the predicate is literally true, just have the string
+Looks great, thanks!
+
+Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
