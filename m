@@ -1,30 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sat, 14 Dec 2019 19:29:16 +0000
-Message-ID: <75620.rc357934060@nixpkgs.nixlore.dev>
-In-Reply-To: <75620.rc357893308@nixpkgs.nixlore.dev>
-References: <75620@nixpkgs.nixlore.dev> <75620.rc357893308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx/gitweb: add some (crucial) options
+Date: Sat, 14 Dec 2019 19:29:48 +0000
+Message-ID: <75602.rc357934081@nixpkgs.nixlore.dev>
+In-Reply-To: <75602.patch.ed52a6567c03@nixpkgs.nixlore.dev>
+References: <75602@nixpkgs.nixlore.dev> <75602.patch.ed52a6567c03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357934060
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75602#discussion_r357934081
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/nixos/modules/services/web-servers/nginx/gitweb.nix b/nixos/modules/services/web-servers/nginx/gitweb.nix
+> @@ -17,13 +18,45 @@ in
 > [...]
-> +   sha256 = "1pxapjrzdsk2s25vhgvf56fkakdqcbn9hjncwmqh0asl1pa25iic";
-> + };
+> +      '';
+> +    };
 > +
-> + buildInputs = [ gnused coreutils pkgconfig apacheHttpd openssl openldap ];
-> +
-> + configurePlatforms = [];
-> + configureFlags = [
-> +       "--with-apxs=${apacheHttpd.dev}/bin/apxs"
+> +    group = mkOption {
+> +      default = "nginx";
+> +      type = types.str;
+> +      description = ''
+> +        Group that the CGI process will belong to. (Set to <literal>config.services.gitolite.group</literal> if you are using gitolite.)
 
-```suggestion
-    "--with-apxs=${apacheHttpd.dev}/bin/apxs"
-```
-@dirkx this line should only have 4 spaces as it is only 2 levels of indentation in.
+Why does it need to be set to gitolite if we're using gitolite? repos are not world-redable in the gitolite state directory?
