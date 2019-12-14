@@ -1,12 +1,12 @@
 From: "pashashocky" <pashashocky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Sat, 14 Dec 2019 17:41:58 +0000
-Message-ID: <75106.rc357929513@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2019 17:42:33 +0000
+Message-ID: <75106.rc357929536@nixpkgs.nixlore.dev>
 In-Reply-To: <75106.rc357443180@nixpkgs.nixlore.dev>
 References: <75106@nixpkgs.nixlore.dev> <75106.rc357443180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r357929513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r357929536
 X-GitHub-Login: pashashocky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.asl20;
 > +    platforms = platforms.linux;
 
-done
+erm - think need to do for all parts as well - one sec
