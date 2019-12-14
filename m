@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.7.0 -> 2.7.2
-Date: Sat, 14 Dec 2019 03:22:12 +0000
-Message-ID: <74422.merged.1576293732@nixpkgs.nixlore.dev>
-In-Reply-To: <74422@nixpkgs.nixlore.dev>
-References: <74422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] dune: init at 2.1.0
+Date: Sat, 14 Dec 2019 10:58:29 +0000
+Message-ID: <74261.rc357911152@nixpkgs.nixlore.dev>
+In-Reply-To: <74261.patch.48d7d3afed16@nixpkgs.nixlore.dev>
+References: <74261@nixpkgs.nixlore.dev> <74261.patch.48d7d3afed16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74422
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261#discussion_r357911152
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca1a918d4c65e34280aa44a57f1c43c00d07632b.
+> diff --git a/pkgs/development/ocaml-modules/stdint/default.nix b/pkgs/development/ocaml-modules/stdint/default.nix
+> @@ -13,8 +13,20 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ ocaml findlib dune ];
+>  
+> +  patches = [
+> +    # Fetch dune patch @mor1 fork. TODO(marsam): create a PR in upstream
+
+@marsam: Version 0.6.0 includes a port to Dune.
