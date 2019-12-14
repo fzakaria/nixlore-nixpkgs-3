@@ -1,27 +1,27 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sat, 14 Dec 2019 18:18:55 +0000
-Message-ID: <75620.rc357931101@nixpkgs.nixlore.dev>
-In-Reply-To: <75620.rc357930878@nixpkgs.nixlore.dev>
-References: <75620@nixpkgs.nixlore.dev> <75620.rc357930878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mavproxy: init at 1.8.17
+Date: Sat, 14 Dec 2019 18:21:40 +0000
+Message-ID: <75640.rc357931226@nixpkgs.nixlore.dev>
+In-Reply-To: <75640.rc357900027@nixpkgs.nixlore.dev>
+References: <75640@nixpkgs.nixlore.dev> <75640.rc357900027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357931101
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75640#discussion_r357931226
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +  buildInputs =[pkgconfig apacheHttpd openssl openldap];
+> +    inherit pname version;
+> +    sha256 = "0y9rz3piddzdjpp7d5w9xi6lc9v9b4p4375a5hrfiphrmhds85i3";
+> +  };
 > +
-> +  configureFlags =[
-> +       "--with-apxs=${apacheHttpd.dev}/bin/apxs"
-> +    ];
+> +  propagatedBuildInputs = [ future lxml ];
 > +
-> +  installFlags =[
-> +           "INCLUDEDIR=$(out)/include"
+> +  # No tests included in PyPI tarball
+> +  doCheck = false;
 
-done.
+ah, didn't realize they did some special seeding when distributing, then you can disregard :)
