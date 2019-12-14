@@ -1,30 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mavproxy: init at 1.8.17
-Date: Sat, 14 Dec 2019 06:24:08 +0000
-Message-ID: <75640.rc357900040@nixpkgs.nixlore.dev>
-In-Reply-To: <75640.patch.d7be0a63bd10@nixpkgs.nixlore.dev>
-References: <75640@nixpkgs.nixlore.dev> <75640.patch.d7be0a63bd10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.11.6 -> 1.12.0
+Date: Sat, 14 Dec 2019 06:29:33 +0000
+Message-ID: <75632.r332199203@nixpkgs.nixlore.dev>
+In-Reply-To: <75632@nixpkgs.nixlore.dev>
+References: <75632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75640#discussion_r357900040
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75632#pullrequestreview-332199203
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  version = "2.4.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0y9rz3piddzdjpp7d5w9xi6lc9v9b4p4375a5hrfiphrmhds85i3";
-> +  };
-> +
-> +  propagatedBuildInputs = [ future lxml ];
+Approved.
 
-future is a python2 only library
-```suggestion
-  propagatedBuildInputs = [ lxml ] ++ lib.optionals isPy27 [ future ];
-```
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
