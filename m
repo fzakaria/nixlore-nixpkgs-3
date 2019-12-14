@@ -1,36 +1,43 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] simpl_le: 0.16.0 -> 0.17.0
-Date: Sat, 14 Dec 2019 18:54:51 +0000
-Message-ID: <75663.patch.0aa09d3c7577@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hass-nabucasa: relax version bounds
+Date: Sat, 14 Dec 2019 18:54:52 +0000
+Message-ID: <75663.patch.8456f8211b7c@nixpkgs.nixlore.dev>
 In-Reply-To: <75663@nixpkgs.nixlore.dev>
 References: <75663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75663/commits/0aa09d3c757704b932159ca58b00f1bd5b6c82ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75663/commits/8456f8211b7c2e7ce8d6f3be730f91e7e31d5446
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+upstreamed in https://github.com/NabuCasa/hass-nabucasa/pull/119, but
+doesn't appply cleanly
 ---
- pkgs/tools/admin/simp_le/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
-index 37f627a18f56..eaefba365450 100644
---- a/pkgs/tools/admin/simp_le/default.nix
-+++ b/pkgs/tools/admin/simp_le/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index badbeb493bc2..e14b97d94ceb 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, acme, aiohttp, snitun, attrs, pytest-aiohttp, warrant, pytest }:
++{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, acme, aiohttp, snitun, attrs, pytest-aiohttp, warrant, pytest }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "simp_le-client";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "17azqlb1xsnh9p0m75apb19j7pramgj00cf5k6fwzz2zqz0x0hpp";
-+    sha256 = "0m1jynar4calaffp2zdxr5yy9vnhw2qf2hsfxwzfwf8fqb5h7bjb";
+ buildPythonPackage rec {
+   pname = "hass-nabucasa";
+@@ -11,6 +11,12 @@ buildPythonPackage rec {
+     sha256 = "182nh5i3hlj0kqkbynk69md0ddq83w02l8lz4m03d8xbjixzi1k1";
    };
  
-   postPatch = ''
++  # upstreamed in https://github.com/NabuCasa/hass-nabucasa/pull/119
++  postPatch = ''
++    sed -i 's/"acme.*/"acme>=0.40.0,<2.0"/' setup.py
++    cat setup.py
++  '';
++
+   propagatedBuildInputs = [ acme aiohttp snitun attrs warrant ];
+ 
+   checkInputs = [ pytest pytest-aiohttp ];
