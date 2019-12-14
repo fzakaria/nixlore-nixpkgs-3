@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 44 (master)
-Date: Sun, 27 Oct 2019 11:26:10 +0000
-Message-ID: <42882.closed.1572175570@nixpkgs.nixlore.dev>
-In-Reply-To: <42882@nixpkgs.nixlore.dev>
-References: <42882@nixpkgs.nixlore.dev>
+Subject: Re: GSettings override requires Gnome 3, despite usecases including most/all Gtk DEs
+Date: Sat, 14 Dec 2019 00:19:18 +0000
+Message-ID: <42770.c565658067@nixpkgs.nixlore.dev>
+In-Reply-To: <42770@nixpkgs.nixlore.dev>
+References: <42770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42882
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42770#issuecomment-565658067
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Will try adding gsettings option per-user. File format looks just like TOML, so should be easy.
