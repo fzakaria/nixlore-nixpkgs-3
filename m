@@ -1,19 +1,15 @@
-From: "Th0rgal" <Th0rgal@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to download package nerdfonts
-Date: Sat, 14 Dec 2019 07:26:07 +0000
-Message-ID: <75606.c565691661@nixpkgs.nixlore.dev>
-In-Reply-To: <75606@nixpkgs.nixlore.dev>
-References: <75606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: 0.0.20191127 -> 0.0.20191212
+Date: Sat, 14 Dec 2019 07:26:43 +0000
+Message-ID: <75565.c565691705@nixpkgs.nixlore.dev>
+In-Reply-To: <75565@nixpkgs.nixlore.dev>
+References: <75565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75606#issuecomment-565691661
-X-GitHub-Login: Th0rgal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75565#issuecomment-565691705
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It means the connection dropped during download and resuming it failed
-> 
-> Simply trying again could fix it
-
-Okay but then why does the percentage never changes? Also is there a way to download only one font? I'ld like to download only fura code.
+Regarding nftables: Nix only has fixed dependencies for packages, there is no either/or without moving the PATH wrapper outside of the package itself. However I don't consider that a practical problem for nftables user on NixOS. If they use the nftables module (https://nixos.org/nixos/options.html#networking.nftables.enable) than they will have `nft` in `$PATH`. For non-NixOS nix user the userland tools are not a good option anyway: Since the kernel modules have to be installed from their distribution package manager, they should install wireguard-tools using the same to match the version.
