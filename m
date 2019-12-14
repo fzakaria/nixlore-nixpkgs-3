@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] chromium: 78.0.3904.108 -> 79.0.3945.79
-Date: Sat, 14 Dec 2019 22:30:26 +0000
-Message-ID: <75516.c565758785@nixpkgs.nixlore.dev>
-In-Reply-To: <75516@nixpkgs.nixlore.dev>
-References: <75516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nco: 4.8.1 -> 4.9.0
+Date: Sat, 14 Dec 2019 23:48:57 +0000
+Message-ID: <75287.merged.1576367337@nixpkgs.nixlore.dev>
+In-Reply-To: <75287@nixpkgs.nixlore.dev>
+References: <75287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75516#issuecomment-565758785
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75287
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have figured out that copying `/nix/store/cjvg10incaf6sag8z8v0sganlss4mf8q-libGL-1.2.0/lib/*` into `libexec/chromium/` makes Chromium's GL support work, now I just need to do something useful instead of that.
+Merged into master as 668a5dd07bd60edb5e54ffc7d90f087929e3069b.
