@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx/gitweb: add some (crucial) options
-Date: Sat, 14 Dec 2019 19:29:48 +0000
-Message-ID: <75602.rc357934081@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2019 19:30:28 +0000
+Message-ID: <75602.rc357934121@nixpkgs.nixlore.dev>
 In-Reply-To: <75602.patch.ed52a6567c03@nixpkgs.nixlore.dev>
 References: <75602@nixpkgs.nixlore.dev> <75602.patch.ed52a6567c03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75602#discussion_r357934081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75602#discussion_r357934121
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,10 +18,13 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 > +
-> +    group = mkOption {
+> +    user = mkOption {
 > +      default = "nginx";
 > +      type = types.str;
 > +      description = ''
-> +        Group that the CGI process will belong to. (Set to <literal>config.services.gitolite.group</literal> if you are using gitolite.)
+> +        User that the CGI process will belong to. (Default almost surely will do.)
 
-Why does it need to be set to gitolite if we're using gitolite? repos are not world-redable in the gitolite state directory?
+```suggestion
+        Existing user that the CGI process will belong to. (Default almost surely will do.)
+```
+This requires the user to already exist, so better make that clear.
