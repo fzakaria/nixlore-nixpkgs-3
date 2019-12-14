@@ -1,17 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
-Date: Sat, 14 Dec 2019 10:55:18 +0000
-Message-ID: <75138.c565706631@nixpkgs.nixlore.dev>
-In-Reply-To: <75138@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.1 -> 3.8.2
+Date: Sat, 14 Dec 2019 12:11:36 +0000
+Message-ID: <75387.r332211078@nixpkgs.nixlore.dev>
+In-Reply-To: <75387@nixpkgs.nixlore.dev>
+References: <75387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#issuecomment-565706631
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75387#pullrequestreview-332211078
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed that upload-system-info was referencing pastebin via a non-nix fixed path, fixed that
+Approved.
 
-It also uses inxi from $PATH. How should that be handled? Include it as a buildInput? Or just add it to the system via the cinnamon nixos module?
+Tested using `nixos/tests/rabbitmq.nix`.
+
+All fine.
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
