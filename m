@@ -1,27 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quartus: init at 19.1.0.670
-Date: Sat, 14 Dec 2019 20:35:29 +0000
-Message-ID: <75561.rc357937093@nixpkgs.nixlore.dev>
-In-Reply-To: <75561.rc357715465@nixpkgs.nixlore.dev>
-References: <75561@nixpkgs.nixlore.dev> <75561.rc357715465@nixpkgs.nixlore.dev>
+Subject: Re: Feature: mention 'nixpkgs-fmt' in the Create_and_debug_packages section.
+Date: Sat, 14 Dec 2019 20:42:45 +0000
+Message-ID: <75665.c565751479@nixpkgs.nixlore.dev>
+In-Reply-To: <75665@nixpkgs.nixlore.dev>
+References: <75665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561#discussion_r357937093
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75665#issuecomment-565751479
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/unstick/default.nix b/pkgs/os-specific/linux/unstick/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  sourceRoot = "source/src";
-> +
-> +  nativeBuildInputs = [ meson ninja pkgconfig ];
-> +  buildInputs = [ libseccomp ];
-> +
-> +  meta = {
-> +    homepage = https://github.com/kwohlfahrt/unstick.git;
-
-Cool, fixed.
+Currently there are multiple Nix formatters, none are of them are ready yet, and there is little community consensus.
