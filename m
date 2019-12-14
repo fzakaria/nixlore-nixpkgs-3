@@ -1,27 +1,15 @@
-From: "pashashocky" <pashashocky@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Sat, 14 Dec 2019 17:42:33 +0000
-Message-ID: <75106.rc357929536@nixpkgs.nixlore.dev>
-In-Reply-To: <75106.rc357443180@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev> <75106.rc357443180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add `pkgs.lib.encodeGNUCommandLine`
+Date: Sat, 14 Dec 2019 17:44:09 +0000
+Message-ID: <75539.c565737533@nixpkgs.nixlore.dev>
+In-Reply-To: <75539@nixpkgs.nixlore.dev>
+References: <75539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r357929536
-X-GitHub-Login: pashashocky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75539#issuecomment-565737533
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sentencepiece/default.nix b/pkgs/development/libraries/sentencepiece/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake gperftools ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/google/sentencepiece;
-> +    description = "Unsupervised text tokenizer for Neural Network-based text generation";
-> +    license = licenses.asl20;
-> +    platforms = platforms.linux;
-
-erm - think need to do for all parts as well - one sec
+@edolstra: Alright, I believe this is ready for re-review now.  I incorporated your feedback
