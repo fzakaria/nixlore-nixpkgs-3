@@ -1,29 +1,39 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unable to extract maintainers
-Date: Sat, 14 Dec 2019 18:54:06 +0000
-Message-ID: <75662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] certbot: 0.39.0 -> 1.0.0
+Date: Sat, 14 Dec 2019 18:54:49 +0000
+Message-ID: <75663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75662
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75663
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+This bumps certbot from 0.39.0 to their latest release, 1.0.0.
 
-I am unable to extract the mainainers of any package.
+I also got the unit tests to work again :tada:. We don't need to pass in pebble, or run the certbot-ci tests, as elaborated in https://github.com/certbot/certbot/issues/7450.
 
-E.g `nix-env -q -a coreutils --xml --meta`  gives  `<meta name="maintainers" type="strings"></meta>`.  While  [coreutils.meta.maintainers](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/coreutils/default.nix#L144) contains [ maintainers.eelco ]- which seems [valid](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L2006).
+~~This is still pending on https://github.com/zenhack/simp_le/issues/131, as `simp_le` currently doesn't want to build with `acme-1.0.0`.~~
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -q -a XXX --xml --meta` where XXX is any package name
-2. check XXX.meta.maintainer
+###### Things done
 
-**Expected behavior**
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Both to contain the same values.
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75662
+GitHub: https://github.com/NixOS/nixpkgs/pull/75663
+base-commit: af2eaec41a18ca30c38512dd1e6de8fa8107f7e4
