@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.12.06 -> 6.18.04
-Date: Sat, 14 Dec 2019 18:49:22 +0000
-Message-ID: <75569.c565742367@nixpkgs.nixlore.dev>
-In-Reply-To: <75569@nixpkgs.nixlore.dev>
-References: <75569@nixpkgs.nixlore.dev>
+Subject: unable to extract maintainers
+Date: Sat, 14 Dec 2019 18:54:06 +0000
+Message-ID: <75662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75569#issuecomment-565742367
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75662
+X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it will likely be up to @FRidh as he probably has more insight than I do. My assumption would be to let it ride until a major CVE is announced, then mark it as vulnerable or remove it entirely
+**Describe the bug**
+
+I am unable to extract the mainainers of any package.
+
+E.g `nix-env -q -a coreutils --xml --meta`  gives  `<meta name="maintainers" type="strings"></meta>`.  While  [coreutils.meta.maintainers](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/coreutils/default.nix#L144) contains [ maintainers.eelco ]- which seems [valid](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L2006).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-env -q -a XXX --xml --meta` where XXX is any package name
+2. check XXX.meta.maintainer
+
+**Expected behavior**
+
+Both to contain the same values.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75662
