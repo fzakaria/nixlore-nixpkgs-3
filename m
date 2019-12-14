@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsMacport: Rename emacsVersion attribute to version
-Date: Sat, 14 Dec 2019 18:43:25 +0000
-Message-ID: <75618.merged.1576349005@nixpkgs.nixlore.dev>
-In-Reply-To: <75618@nixpkgs.nixlore.dev>
-References: <75618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipython: 7.8.0 -> 7.10.1
+Date: Sat, 14 Dec 2019 18:46:38 +0000
+Message-ID: <75661.c565742159@nixpkgs.nixlore.dev>
+In-Reply-To: <75661@nixpkgs.nixlore.dev>
+References: <75661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75618
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75661#issuecomment-565742159
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3d8b776f1f00fd6418430c50606bec1ecb53fb8.
+I was able to launch a jupyter notebook session with the changes
