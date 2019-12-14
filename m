@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unit: enable sanboxing
-Date: Sat, 14 Dec 2019 15:16:50 +0000
-Message-ID: <75384.merged.1576336610@nixpkgs.nixlore.dev>
-In-Reply-To: <75384@nixpkgs.nixlore.dev>
-References: <75384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: disable shibboleth
+Date: Sat, 14 Dec 2019 15:30:50 +0000
+Message-ID: <75202.r332218952@nixpkgs.nixlore.dev>
+In-Reply-To: <75202@nixpkgs.nixlore.dev>
+References: <75202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75384
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75202#pullrequestreview-332218952
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a38b91cc4c7a8afdd2644701543363b06b3bc86.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
