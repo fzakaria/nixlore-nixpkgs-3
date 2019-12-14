@@ -1,15 +1,21 @@
-From: "Th0rgal" <Th0rgal@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to download package nerdfonts
-Date: Sat, 14 Dec 2019 08:22:12 +0000
-Message-ID: <75606.c565695221@nixpkgs.nixlore.dev>
-In-Reply-To: <75606@nixpkgs.nixlore.dev>
-References: <75606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WriteHaskell: Strip binaries
+Date: Sat, 14 Dec 2019 08:32:18 +0000
+Message-ID: <75623.r332202904@nixpkgs.nixlore.dev>
+In-Reply-To: <75623@nixpkgs.nixlore.dev>
+References: <75623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75606#issuecomment-565695221
-X-GitHub-Login: Th0rgal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75623#pullrequestreview-332202904
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently downloading the entire tar.gz file using aria2c, how could I tell to nixpkgs to use this file instead of redownloading it?
+Approved.
+
+cool, actually a very good idea.
+tested the xmonad test and the writers tests successfully.
+thank you!
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
