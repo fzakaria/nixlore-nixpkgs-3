@@ -1,22 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Paperwork update
-Date: Sat, 14 Dec 2019 18:54:12 +0000
-Message-ID: <74732.c565742726@nixpkgs.nixlore.dev>
-In-Reply-To: <74732@nixpkgs.nixlore.dev>
-References: <74732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pick-colour-picker: init at unstable-2019-10-11
+Date: Sat, 14 Dec 2019 19:00:24 +0000
+Message-ID: <74562.rc357932774@nixpkgs.nixlore.dev>
+In-Reply-To: <74562.rc357862386@nixpkgs.nixlore.dev>
+References: <74562@nixpkgs.nixlore.dev> <74562.rc357862386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74732#issuecomment-565742726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74562#discussion_r357932774
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git rebase -i` is your friend
-```
-git rebase -i HEAD~12
-# clump related commits together, the old commit is at the top, youngest at the bottom
-# for commits can be "rolled-up" to the previous, edit pick to be squash
-# save buffer
-git push <fork> <branch> --force
-```
+> diff --git a/pkgs/development/python-modules/pick-colour-picker/default.nix b/pkgs/development/python-modules/pick-colour-picker/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    glib
+> +    pygobject3
+> +    pycairo
+> +    gtk3
+> +    gobject-introspection
+
+@FRidh you probably would know this
