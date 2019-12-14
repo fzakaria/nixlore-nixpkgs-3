@@ -1,21 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] dune: init at 2.1.0
-Date: Sat, 14 Dec 2019 11:12:28 +0000
-Message-ID: <74261.r332208431@nixpkgs.nixlore.dev>
-In-Reply-To: <74261@nixpkgs.nixlore.dev>
-References: <74261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] go_1_13, grafana-6.5.1: backport to 19.09
+Date: Sat, 14 Dec 2019 14:44:29 +0000
+Message-ID: <74498.c565723927@nixpkgs.nixlore.dev>
+In-Reply-To: <74498@nixpkgs.nixlore.dev>
+References: <74498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261#pullrequestreview-332208431
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74498#issuecomment-565723927
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not having Dune 2.0.0 yet in nixpkgs is an inconvenience. Can you please explain what are the things that are blocking this PR or what additional work you think is required?
+@andir While I do think that the grafana team would publish important security patch releases for 6.4 if they were necessary, I also think that the bug fixes in the last three releases ([6.5.0 to 6.5.2](https://github.com/grafana/grafana/releases)), which are not available on 6.4, are worth having the [slight backwards incompatibilities](https://grafana.com/docs/grafana/latest/installation/upgrading/#upgrading-to-v6-5) between minor releases, even on stable.
 
-I am not sure I understand the first commit, adding Dune 2.0, but keeping Dune 1.11 without exposing it. Why would we want to keep Dune 1.11 in nixpkgs?
-
-If this is because Dune 2.0 is not compatible with OCaml < 4.06, note that we could go back to the situation preceding #57953 where Dune was out of `ocamlPackages`. This was changed because Dune is both a tool and a library, but we could try to find another solution, e.g. making it available as a library only for `ocamlPackages` sets starting with 4.06 and as a tool independent of `ocamlPackages` for any OCaml version.
-
-I suppose it is not because some OCaml packages have not been migrated yet from jbuilder to Dune, otherwise you wouldn't be updating a bunch of packages in this PR as well. BTW, for packages that still haven't migrated to Dune in their latest version, maybe that says something about them (not) being maintained, and we could simply choose to drop them, or at least mark them as broken and not care much...
+However I wouldn't suggest to backport major version bumps to stable.
