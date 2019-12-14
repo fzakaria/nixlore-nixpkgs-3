@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Fri, 13 Dec 2019 16:05:24 +0000
-Message-ID: <56255.rc357716140@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2019 21:17:15 +0000
+Message-ID: <56255.rc357939059@nixpkgs.nixlore.dev>
 In-Reply-To: <56255.rc357703332@nixpkgs.nixlore.dev>
 References: <56255@nixpkgs.nixlore.dev> <56255.rc357703332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r357716140
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r357939059
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      } // optionalAttrs (cfg.workerRlimitCore != null) {
 > +        LimitCORE = "${cfg.workerRlimitCore}";
 
-This option need to crrect fix this warning:
-`nginx[13580]: 2019/05/30 21:24:22 [alert] 13582#13582: setrlimit(RLIMIT_NOFILE, 102400) failed (1: Operation not permitted)`
-Another method - add options 
-`AmbientCapabilities = [ "CAP_SYS_RESOURCE" ];`
-or
-```
-LimitCORE = "infinity";
-LimitNOFILE = "infinity";
-```
+The error message is coming from nginx failing to call `setrlimit` when creating worker processes - see [ngx_worker_process_init](https://github.com/nginx/nginx/blob/4bf4650f2f10f7bbacfe7a33da744f18951d416d/src/os/unix/ngx_process_cycle.c#L810)
+
+Adding `AmbientCapabilities = [ "CAP_SYS_RESOURCE" ];` would probably the better way to fix this.
