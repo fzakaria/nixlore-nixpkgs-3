@@ -1,15 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: compress make-ext4-fs with zstd
-Date: Sat, 14 Dec 2019 02:42:35 +0000
-Message-ID: <75592.merged.1576291355@nixpkgs.nixlore.dev>
-In-Reply-To: <75592@nixpkgs.nixlore.dev>
-References: <75592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.6.1 -> 1.7.0
+Date: Sat, 14 Dec 2019 02:44:10 +0000
+Message-ID: <75634.r332191599@nixpkgs.nixlore.dev>
+In-Reply-To: <75634@nixpkgs.nixlore.dev>
+References: <75634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75592
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75634#pullrequestreview-332191599
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ab1a9c171a1461314e2f31f6c879d79210371e.
+Approved.
+
+Reviewed-by: pacien <pacien@users.noreply.github.com>
