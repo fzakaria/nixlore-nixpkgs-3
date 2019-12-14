@@ -1,48 +1,81 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/31]_python3.pkgs.anytree:_2.7.2_=E2=86=92_2.7.3?=
-Date: Sat, 14 Dec 2019 22:20:26 +0000
-Message-ID: <75668.patch.03423daf02f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] zenity: clean up
+Date: Sat, 14 Dec 2019 22:20:27 +0000
+Message-ID: <75668.patch.54a75e910942@nixpkgs.nixlore.dev>
 In-Reply-To: <75668@nixpkgs.nixlore.dev>
 References: <75668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75668/commits/03423daf02f6a5bf06bae9b321a190ea5550f82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75668/commits/54a75e9109420d4cb89f1fe56c28aca5920a09d8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* format with nixpkgs-fmt
+* drop unneeded dependencies
+    * gnome-doc-utils → yelp-tools since 3.6.0
+    * intltool → gettext since 3.16.2
+* move build-time deps to nativeBuildInputs
+* add metadata
 ---
- pkgs/development/python-modules/anytree/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/desktops/gnome-3/core/zenity/default.nix | 34 ++++++++++++++-----
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anytree/default.nix b/pkgs/development/python-modules/anytree/default.nix
-index 638b2c2baa39..8fccf590a96c 100644
---- a/pkgs/development/python-modules/anytree/default.nix
-+++ b/pkgs/development/python-modules/anytree/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
-+, fetchPypi
- , substituteAll
- , fetchpatch
- , nose
-@@ -11,13 +11,11 @@
+diff --git a/pkgs/desktops/gnome-3/core/zenity/default.nix b/pkgs/desktops/gnome-3/core/zenity/default.nix
+index 5023ffce6b96..16ef06d8d9df 100644
+--- a/pkgs/desktops/gnome-3/core/zenity/default.nix
++++ b/pkgs/desktops/gnome-3/core/zenity/default.nix
+@@ -1,5 +1,15 @@
+-{ stdenv, fetchurl, pkgconfig, libxml2, libxslt, gnome3, gtk3
+-, gnome-doc-utils, intltool, libX11, which, itstool, wrapGAppsHook }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, libxml2
++, gnome3
++, gtk3
++, yelp-tools
++, gettext
++, libX11
++, itstool
++, wrapGAppsHook
++}:
  
- buildPythonPackage rec {
-   pname = "anytree";
--  version = "2.7.2";
-+  version = "2.7.3";
- 
--  src = fetchFromGitHub {
--    owner = "c0fec0de";
--    repo = pname;
--    rev = version;
--    sha256 = "0ag5ir9h5p7rbm2pmpxlkflwigrm7z4afh24jvbhqj7pyrbjmk9w";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "05736hamjv4f38jw6z9y4wckc7mz18ivbizm1s3pb0n6fp1sy4zk";
+ stdenv.mkDerivation rec {
+   pname = "zenity";
+@@ -10,13 +20,19 @@ stdenv.mkDerivation rec {
+     sha256 = "15fdh8xfdhnwcynyh4byx3mrjxbyprqnwxzi7qn3g5wwaqryg1p7";
    };
  
-   patches = [
+-  preBuild = ''
+-    mkdir -p $out/include
+-  '';
++  nativeBuildInputs = [
++    pkgconfig
++    gettext
++    yelp-tools
++    itstool
++    libxml2
++    wrapGAppsHook
++  ];
+ 
+-  buildInputs = [ gtk3 libxml2 libxslt libX11 itstool ];
+-
+-  nativeBuildInputs = [ pkgconfig intltool gnome-doc-utils which wrapGAppsHook ];
++  buildInputs = [
++    gtk3
++    libX11
++  ];
+ 
+   passthru = {
+     updateScript = gnome3.updateScript {
+@@ -26,6 +42,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with stdenv.lib; {
++    description = "Tool to display dialogs from the commandline and shell scripts";
++    homepage = "https://wiki.gnome.org/Projects/Zenity";
+     platforms = platforms.linux;
+     maintainers = gnome3.maintainers;
+   };
