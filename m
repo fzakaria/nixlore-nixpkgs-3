@@ -1,29 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pfetch: init at 0.4.0
-Date: Sat, 14 Dec 2019 17:06:06 +0000
-Message-ID: <75643.rc357928062@nixpkgs.nixlore.dev>
-In-Reply-To: <75643.patch.9496d086b87e@nixpkgs.nixlore.dev>
-References: <75643@nixpkgs.nixlore.dev> <75643.patch.9496d086b87e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.{root_numpy,rootpy}: remove
+Date: Sat, 14 Dec 2019 17:10:57 +0000
+Message-ID: <75656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75643#discussion_r357928062
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75656
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pfetch/default.nix b/pkgs/tools/misc/pfetch/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp pfetch $out/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A pretty system information tool written in POSIX sh.";
+###### Motivation for this change
 
-```suggestion
-    description = "A pretty system information tool written in POSIX sh";
-```
+These are broken and somewhat obsolete. I'm not going to be fixing or maintaining these anymore.
+
+###### Things done
+
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75656
+base-commit: a46e3ebae59fe31f0a943566855eeb04d4424e0c
