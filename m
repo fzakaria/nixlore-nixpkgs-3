@@ -1,37 +1,84 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procdump: 1.0.1 -> 1.1
-Date: Sat, 14 Dec 2019 18:08:06 +0000
-Message-ID: <75658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procdump: 1.0.1 -> 1.1
+Date: Sat, 14 Dec 2019 18:08:07 +0000
+Message-ID: <75658.patch.dc164b404a01@nixpkgs.nixlore.dev>
+In-Reply-To: <75658@nixpkgs.nixlore.dev>
+References: <75658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75658/commits/dc164b404a0112e9ecf166ef9b47681fa26e4627
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75658
-base-commit: 46460d3d7adf2a9a813d03eec26c8dc9149e0909
+ pkgs/os-specific/linux/procdump/default.nix | 31 +++++++++++----------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/procdump/default.nix b/pkgs/os-specific/linux/procdump/default.nix
+index 0185d3022bc2..d24f665cc7ca 100644
+--- a/pkgs/os-specific/linux/procdump/default.nix
++++ b/pkgs/os-specific/linux/procdump/default.nix
+@@ -1,28 +1,19 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, bash, coreutils, gdb, zlib }:
++{ stdenv, fetchFromGitHub, bash, coreutils, gdb, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "procdump";
+-  version = "1.0.1";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Microsoft";
+     repo = "ProcDump-for-Linux";
+     rev = version;
+-    sha256 = "1lkm05hq4hl1vadj9ifm18hi7cbf5045xlfxdfbrpsl6kxgfwcc4";
++    sha256 = "1pcf6cpslpazla0na0q680dih9wb811q5irr7d2zmw0qmxm33jw2";
+   };
+ 
+   nativeBuildInputs = [ zlib ];
+   buildInputs = [ bash coreutils gdb ];
+ 
+-  patches = [
+-    # Fix name conflict when built with musl
+-    # TODO: check if fixed upstream https://github.com/Microsoft/ProcDump-for-Linux/pull/50
+-    (fetchpatch {
+-      url = "https://github.com/Microsoft/ProcDump-for-Linux/commit/1b7b50b910f20b463fb628c8213663c8a8d11d0d.patch";
+-      sha256 = "0h0dj3gi6hw1wdpc0ih9s4kkagv0d9jzrg602cr85r2z19lmb7yk";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace src/CoreDumpWriter.c \
+       --replace '"gcore ' '"${gdb}/bin/gcore ' \
+@@ -31,16 +22,26 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   makeFlags = [
+-    "DESTDIR=$(out)"
++    "DESTDIR=${placeholder "out"}"
+     "INSTALLDIR=/bin"
+     "MANDIR=/share/man/man1"
+   ];
+ 
+-  doCheck = false; # needs root
++  doCheck = false; # needs sudo root
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    set +o pipefail
++    ($out/bin/procdump -h | grep "ProcDump v${version}") ||
++      (echo "ERROR: ProcDump is not the expected version or does not run properly" ; exit 1)
++    set -o pipefail
++    runHook postInstallCheck
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "A Linux version of the ProcDump Sysinternals tool";
+-    homepage = https://github.com/Microsoft/ProcDump-for-Linux;
++    homepage = "https://github.com/Microsoft/ProcDump-for-Linux";
+     license = licenses.mit;
+     maintainers = with maintainers; [ c0bw3b ];
+     platforms = platforms.linux;
