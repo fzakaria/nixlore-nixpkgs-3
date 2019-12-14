@@ -1,15 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS doesn't support getting hostname from DHCP server
-Date: Sat, 14 Dec 2019 14:21:28 +0000
-Message-ID: <74847.c565722179@nixpkgs.nixlore.dev>
-In-Reply-To: <74847@nixpkgs.nixlore.dev>
-References: <74847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add trilium server and module
+Date: Sat, 14 Dec 2019 15:05:29 +0000
+Message-ID: <75047.rc357922429@nixpkgs.nixlore.dev>
+In-Reply-To: <75047.rc355183721@nixpkgs.nixlore.dev>
+References: <75047@nixpkgs.nixlore.dev> <75047.rc355183721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74847#issuecomment-565722179
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#discussion_r357922429
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot create issue in https://github.com/NixOS/systemd. Either issues are disabled or I don't have rights. (It seems I can create a pull though.)
+> diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +            description = ''
+> +              Configure the nginx reverse proxy settings.
+> +            '';
+> +          };
+> +
+> +          hostName = mkOption {
+> +            type = types.str;
+> +            default = "";
+
+@aanderse Yeah, something seems to have gone wrong there, should be fixed now.
+Good catch, thanks :+1:
