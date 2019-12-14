@@ -1,27 +1,17 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sat, 14 Dec 2019 17:52:56 +0000
-Message-ID: <75620.rc357929998@nixpkgs.nixlore.dev>
-In-Reply-To: <75620.rc357893340@nixpkgs.nixlore.dev>
-References: <75620@nixpkgs.nixlore.dev> <75620.rc357893340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.12.06 -> 6.18.04
+Date: Sat, 14 Dec 2019 17:54:15 +0000
+Message-ID: <75569.c565738234@nixpkgs.nixlore.dev>
+In-Reply-To: <75569@nixpkgs.nixlore.dev>
+References: <75569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357929998
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75569#issuecomment-565738234
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> + buildInputs = [ gnused coreutils pkgconfig apacheHttpd openssl openldap ];
-> +
-> + configurePlatforms = [];
-> + configureFlags = [
-> +       "--with-apxs=${apacheHttpd.dev}/bin/apxs"
-> +	];
-> +
-> + installPhase = "make INCLUDEDIR=$out/include LIBEXECDIR=$out/libexec install";
+no problem :), it was an easy fix.
 
-I've moved it to modules - and tested that I can tweak both cyrus/imapd and wordpress sufficently to be happy. So no issues. Will be fine & can re-visit once we have done the other modules too.
+For deprecating the package, feel free to do what you would like :). Python2 is EOL in 2 weeks anyway, I just don't like seeing failure noise in nix-review
