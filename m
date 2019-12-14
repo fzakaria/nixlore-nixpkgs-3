@@ -1,29 +1,37 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: guix
-Date: Sat, 14 Dec 2019 23:07:47 +0000
-Message-ID: <75669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bless: init at 0.6.2
+Date: Sat, 14 Dec 2019 23:44:24 +0000
+Message-ID: <75670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75669
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-GNU Guix is an advanced functional package manager.... just like Nix.
+###### Motivation for this change
 
-**Metadata**
+Needed this for myself, might be useful for others, too
 
-* homepage URL: https://guix.gnu.org/
-* source URL: http://git.savannah.gnu.org/cgit/guix.git/
-* license: gpl3+
-* platforms: linux
+###### Things done
 
-Notes:
-Guix was previously removed because it was unmaintained:
-https://github.com/NixOS/nixpkgs/commit/5dab370d7779b0e372da00dcd262c64c2d8b58eb
-https://lists.gnu.org/archive/html/guix-devel/2016-03/msg00873.html
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75669
+GitHub: https://github.com/NixOS/nixpkgs/pull/75670
+base-commit: 62af92b848476e9ae92dae11dfea47f8d560e1eb
