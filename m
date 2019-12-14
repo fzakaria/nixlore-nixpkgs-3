@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse3: 3.8.0 -> 3.9.0
-Date: Sat, 14 Dec 2019 19:16:37 +0000
-Message-ID: <75655.merged.1576350997@nixpkgs.nixlore.dev>
-In-Reply-To: <75655@nixpkgs.nixlore.dev>
-References: <75655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procdump: 1.0.1 -> 1.1
+Date: Sat, 14 Dec 2019 19:25:05 +0000
+Message-ID: <75658.merged.1576351505@nixpkgs.nixlore.dev>
+In-Reply-To: <75658@nixpkgs.nixlore.dev>
+References: <75658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75655
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75658
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6b29634d2536889b3307f2920c53c07c12d9a9b.
+Merged into master as ee7ed8da31e2eb3f83ffd63b9338750306c79402.
