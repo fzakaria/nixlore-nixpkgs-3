@@ -1,15 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [19.09] update chickenPackages_4
-Date: Sat, 14 Dec 2019 16:29:13 +0000
-Message-ID: <75654.merged.1576340953@nixpkgs.nixlore.dev>
-In-Reply-To: <75654@nixpkgs.nixlore.dev>
-References: <75654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
+Date: Sat, 14 Dec 2019 16:34:27 +0000
+Message-ID: <75620.rc357926536@nixpkgs.nixlore.dev>
+In-Reply-To: <75620.rc357892997@nixpkgs.nixlore.dev>
+References: <75620@nixpkgs.nixlore.dev> <75620.rc357892997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75654
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357926536
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 57b7b019812fbe2cb760dd38d521f1cc16b14877.
+> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchurl, gnused, coreutils, pkgconfig, apacheHttpd, openssl, openldap }:
+> +
+> +stdenv.mkDerivation rec {
+> + baseurl = "https://redwax.eu/dist/rs/";
+
+Well I counted 7 other packages... but yes, essentially. I try to keep things as straight forward as possible for first time contributors. There are definitely some nice ways to abstract this out that you'll find around nixpkgs, but unless you really expect `https://redwax.eu/dist/rs/` to change often I don't see it being a problem. And even in that case a tool like `sed` goes a long way.
+
+Feel free to copy/paste from the [code I provided you with.](https://github.com/NixOS/nixpkgs/compare/master...aanderse:httpd-redwax?expand=1)
