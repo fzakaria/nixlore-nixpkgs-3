@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
-Date: Fri, 13 Dec 2019 23:57:43 +0000
-Message-ID: <75138.c565653912@nixpkgs.nixlore.dev>
-In-Reply-To: <75138@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wt: 3.4.2 -> 3.5.0, 4.1.2 -> 4.2.0
+Date: Sat, 14 Dec 2019 02:10:11 +0000
+Message-ID: <75519.r332189712@nixpkgs.nixlore.dev>
+In-Reply-To: <75519@nixpkgs.nixlore.dev>
+References: <75519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#issuecomment-565653912
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75519#pullrequestreview-332189712
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> oh, well, it's currently in buildinputs, which wouldn't get propagated anyway. If it's just needed for meson, then shouldn't that go in nativeBuildInputs?
+Approved.
 
-~It's needed for meson, we missed this because it was a runtime dependency.~
-~I checked and I don't see it in a shebang so we're good https://github.com/linuxmint/xapps/search?utf8=%E2%9C%93&q=python&type=. But python should be in `nativeBuildInputs`~
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
