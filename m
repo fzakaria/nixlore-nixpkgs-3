@@ -1,48 +1,39 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] testssl: 3.0rc5 -> 3.0rc6
-Date: Sat, 14 Dec 2019 15:25:38 +0000
-Message-ID: <75651.patch.332ccc5a5832@nixpkgs.nixlore.dev>
-In-Reply-To: <75651@nixpkgs.nixlore.dev>
-References: <75651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpstan: 0.12.0 -> 0.12.3
+Date: Sat, 14 Dec 2019 15:30:18 +0000
+Message-ID: <75652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75651/commits/332ccc5a583287ef641e516d7ae374f3f8bd0a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75652
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/drwetter/testssl.sh/releases/tag/3.0rc6
----
- pkgs/applications/networking/testssl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Changelogs:
+ - https://github.com/phpstan/phpstan/releases/tag/0.12.1
+ - https://github.com/phpstan/phpstan/releases/tag/0.12.2
+ - https://github.com/phpstan/phpstan/releases/tag/0.12.3
 
-diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
-index 0c30a3def336..e518502d6f37 100644
---- a/pkgs/applications/networking/testssl/default.nix
-+++ b/pkgs/applications/networking/testssl/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "testssl.sh";
--  version = "3.0rc5";
-+  version = "3.0rc6";
- 
-   src = fetchFromGitHub {
-     owner = "drwetter";
-     repo = pname;
-     rev = version;
--    sha256 = "14b9n0h4f2dsa292wi9gnan5ncgqblis6wyh5978lhjzi1d7gyds";
-+    sha256 = "1ks7pqgrg382ry0a0jf1dwgcwv81snhkrhkjdbcpym6w5flmpjsv";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-       CLI tool which checks a server's service on any port for the support of
-       TLS/SSL ciphers, protocols as well as recent cryptographic flaws and more.
-     '';
--    homepage = https://testssl.sh/;
-+    homepage = "https://testssl.sh/";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ etu ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75652
+base-commit: d1b80ab31ebfb62c7df9ec20338198b76c34dbae
