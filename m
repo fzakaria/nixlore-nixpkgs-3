@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nloomans" <nloomans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: check-meta.nix doesn't work with insecure packages
-Date: Sun, 15 Dec 2019 17:14:33 +0000
-Message-ID: <73737.c565828152@nixpkgs.nixlore.dev>
-In-Reply-To: <73737@nixpkgs.nixlore.dev>
-References: <73737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dante: fix package under Linux
+Date: Sun, 15 Dec 2019 19:04:23 +0000
+Message-ID: <73746.c565837038@nixpkgs.nixlore.dev>
+In-Reply-To: <73746@nixpkgs.nixlore.dev>
+References: <73746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73737#issuecomment-565828152
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73746#issuecomment-565837038
+X-GitHub-Login: nloomans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages used to have to specify a `name = ` attribute to `stdenv.mkDerivation`, more recently `mkDerivation` seems to have developed the ability to assemble one from the `pname` and `version` attributes, so many packages now don't specify `name` directly.
-
-It _appears_ that `allowInsecureDefaultPredicate` in `check-meta.nix` hasn't yet grown the ability to handle these packages and instead operates on a copy of this attr taken before its `name` has been generated.
-
-Edit: think I've spotted the problem. PR incoming.
+Anything keeping this from being merged? Building `aerc` from this branch fixes the `socksify: error: dante client not built with preloading support.` error I'm getting when opening `text/html` email.
