@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] advancecomp: fix CVE-2019-9210
-Date: Sun, 15 Dec 2019 22:54:37 +0000
-Message-ID: <75724.merged.1576450477@nixpkgs.nixlore.dev>
-In-Reply-To: <75724@nixpkgs.nixlore.dev>
-References: <75724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Another batch of Python 2 removals
+Date: Sun, 15 Dec 2019 22:55:03 +0000
+Message-ID: <75668.c565855812@nixpkgs.nixlore.dev>
+In-Reply-To: <75668@nixpkgs.nixlore.dev>
+References: <75668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75724
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75668#issuecomment-565855812
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as cdd5a99515d9425b3583623cdd8d6ecb4df7dac0.
+@GrahamcOfBorg build glib
+
+(darwin gtk-doc sometimes is...)
