@@ -1,39 +1,37 @@
-From: "cap" <cap@libre.community>
+From: "scaredmushroom" <scaredmushroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aircrack-ng: fixed missing dependency for airmon-ng
-Date: Sun, 15 Dec 2019 17:41:25 +0000
-Message-ID: <75698.patch.2978ca21804e@nixpkgs.nixlore.dev>
-In-Reply-To: <75698@nixpkgs.nixlore.dev>
-References: <75698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backport: aircrack-ng: fixed missing dependency for airmon-ng
+Date: Sun, 15 Dec 2019 17:49:33 +0000
+Message-ID: <75699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75698/commits/2978ca21804e5c400e59d7c47bb25f79433601c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75699
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/aircrack-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+airmon-ng was missing lsusb. That for it wasn't possible to use the command properly.
+Added missing dependency.
 
-diff --git a/pkgs/tools/networking/aircrack-ng/default.nix b/pkgs/tools/networking/aircrack-ng/default.nix
-index f367d2817cd1..9d948eaf8221 100644
---- a/pkgs/tools/networking/aircrack-ng/default.nix
-+++ b/pkgs/tools/networking/aircrack-ng/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, libpcap, openssl, zlib, wirelesstools
- , iw, ethtool, pciutils, libnl, pkgconfig, makeWrapper
--, autoreconfHook }:
-+, autoreconfHook, usbutils }:
- 
- stdenv.mkDerivation rec {
-   name = "aircrack-ng-1.5.2";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     wrapProgram $out/bin/airmon-ng --prefix PATH : ${stdenv.lib.makeBinPath [
--      ethtool iw pciutils
-+      ethtool iw pciutils usbutils
-     ]}
-   '';
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75699
+base-commit: 931a430dfa978c5d22460d3d9f05a8d52b4ff90e
