@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python: joblib: 0.14.0 -> 0.14.1
-Date: Sun, 15 Dec 2019 17:53:18 +0000
-Message-ID: <75700.patch.755f9609298f@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python: junos-eznc: 2.3.0 -> 2.3.1
+Date: Sun, 15 Dec 2019 17:53:19 +0000
+Message-ID: <75700.patch.a453c128c3f1@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/755f9609298f1e2a240ca69a9b079f4e88412cf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/a453c128c3f1532c28c8f8e8b08d5412576d8753
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/joblib/default.nix | 4 ++--
+ pkgs/development/python-modules/junos-eznc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index 255e3e9b3d73..d0c875cfa3bf 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
+index 7255ee538605..77b56e01b0c7 100644
+--- a/pkgs/development/python-modules/junos-eznc/default.nix
++++ b/pkgs/development/python-modules/junos-eznc/default.nix
+@@ -15,11 +15,11 @@
  
  buildPythonPackage rec {
-   pname = "joblib";
--  version = "0.14.0";
-+  version = "0.14.1";
+   pname = "junos-eznc";
+-  version = "2.3.0";
++  version = "2.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1zwkl6hgi8wbygcc6ql6yk1if665hwk43sa9shglb2afrfm5gk3g";
-+    sha256 = "0630eea4f5664c463f23fbf5dcfc54a2bc6168902719fa8e19daf033022786c8";
+-    sha256 = "c0f853cdad12256ae8c33a80ff6c31a3ce867c481f805b085d554fbb5b5b084f";
++    sha256 = "0f8c4763fe2281979bc00350b93d510368992dbae0dae4fea0bafee5904a7e68";
    };
  
-   checkInputs = [ sphinx numpydoc pytest ];
+ 
