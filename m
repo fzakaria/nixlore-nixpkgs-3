@@ -1,112 +1,46 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] nixosTests.overlayfs: Port tests to python
-Date: Sun, 15 Dec 2019 18:56:29 +0000
-Message-ID: <75703.patch.5ae92144ba04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] nixosTests.osrm-backend: Port tests to python
+Date: Sun, 15 Dec 2019 18:56:30 +0000
+Message-ID: <75703.patch.862a7393f353@nixpkgs.nixlore.dev>
 In-Reply-To: <75703@nixpkgs.nixlore.dev>
 References: <75703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75703/commits/5ae92144ba04caefaf56b4204abe85b71dbb527b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75703/commits/862a7393f353e48424f2385eabf70cb9f1486249
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/overlayfs.nix | 77 ++++++++++++++++++---------------------
- 1 file changed, 35 insertions(+), 42 deletions(-)
+ nixos/tests/osrm-backend.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/overlayfs.nix b/nixos/tests/overlayfs.nix
-index 99bb6b0f5531..33794deb9ed8 100644
---- a/nixos/tests/overlayfs.nix
-+++ b/nixos/tests/overlayfs.nix
+diff --git a/nixos/tests/osrm-backend.nix b/nixos/tests/osrm-backend.nix
+index 6e2d098d4adb..db67a5a589f9 100644
+--- a/nixos/tests/osrm-backend.nix
++++ b/nixos/tests/osrm-backend.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "overlayfs";
-   meta.maintainers = with pkgs.stdenv.lib.maintainers; [ bachp ];
- 
-@@ -9,49 +9,42 @@ import ./make-test.nix ({ pkgs, ... }: {
-   };
- 
-   testScript = ''
--    $machine->succeed("ls /dev");
-+    machine.succeed("ls /dev")
- 
--    $machine->succeed("mkdir -p /tmp/mnt");
-+    machine.succeed("mkdir -p /tmp/mnt")
- 
-     # Test ext4 + overlayfs
--    $machine->succeed(
--
--      "mkfs.ext4 -F -L overlay-ext4 /dev/vdb",
--      "mount -t ext4 /dev/vdb /tmp/mnt",
--
--      "mkdir -p /tmp/mnt/upper /tmp/mnt/lower /tmp/mnt/work /tmp/mnt/merged",
--
--      # Setup some existing files
--      "echo 'Replace' > /tmp/mnt/lower/replace.txt",
--      "echo 'Append' > /tmp/mnt/lower/append.txt",
--      "echo 'Overwrite' > /tmp/mnt/lower/overwrite.txt",
--
--      "mount -t overlay overlay -o lowerdir=/tmp/mnt/lower,upperdir=/tmp/mnt/upper,workdir=/tmp/mnt/work /tmp/mnt/merged",
--
--      # Test new
--      "echo 'New' > /tmp/mnt/merged/new.txt",
--      "[[ \"\$(cat /tmp/mnt/merged/new.txt)\" == \"New\" ]]",
--
--      # Test replace
--      "[[ \"\$(cat /tmp/mnt/merged/replace.txt)\" == \"Replace\" ]]",
--      "echo 'Replaced' > /tmp/mnt/merged/replace-tmp.txt",
--      "mv /tmp/mnt/merged/replace-tmp.txt /tmp/mnt/merged/replace.txt",
--      "[[ \"\$(cat /tmp/mnt/merged/replace.txt)\" == \"Replaced\" ]]",
--
--      # Overwrite
--      "[[ \"\$(cat /tmp/mnt/merged/overwrite.txt)\" == \"Overwrite\" ]]",
--      "echo 'Overwritten' > /tmp/mnt/merged/overwrite.txt",
--      "[[ \"\$(cat /tmp/mnt/merged/overwrite.txt)\" == \"Overwritten\" ]]",
--
--      # Test append
--      "[[ \"\$(cat /tmp/mnt/merged/append.txt)\" == \"Append\" ]]",
--      "echo 'ed' >> /tmp/mnt/merged/append.txt",
--      #"cat /tmp/mnt/merged/append.txt && exit 1",
--      "[[ \"\$(cat /tmp/mnt/merged/append.txt)\" == \"Append\ned\" ]]",
--
--      "umount /tmp/mnt/merged",
--      "umount /tmp/mnt",
--      "udevadm settle"
--    );
-+    machine.succeed(
-+        """
-+          mkfs.ext4 -F -L overlay-ext4 /dev/vdb
-+          mount -t ext4 /dev/vdb /tmp/mnt
-+          mkdir -p /tmp/mnt/upper /tmp/mnt/lower /tmp/mnt/work /tmp/mnt/merged
-+          # Setup some existing files
-+          echo 'Replace' > /tmp/mnt/lower/replace.txt
-+          echo 'Append' > /tmp/mnt/lower/append.txt
-+          echo 'Overwrite' > /tmp/mnt/lower/overwrite.txt
-+          mount -t overlay overlay -o lowerdir=/tmp/mnt/lower,upperdir=/tmp/mnt/upper,workdir=/tmp/mnt/work /tmp/mnt/merged
-+          # Test new
-+          echo 'New' > /tmp/mnt/merged/new.txt
-+          [[ "\$(cat /tmp/mnt/merged/new.txt)" == "New" ]]
-+          # Test replace
-+          [[ "\$(cat /tmp/mnt/merged/replace.txt)" == "Replace" ]]
-+          echo 'Replaced' > /tmp/mnt/merged/replace-tmp.txt
-+          mv /tmp/mnt/merged/replace-tmp.txt /tmp/mnt/merged/replace.txt
-+          [[ "\$(cat /tmp/mnt/merged/replace.txt)" == "Replaced" ]]
-+          # Overwrite
-+          [[ "\$(cat /tmp/mnt/merged/overwrite.txt)" == "Overwrite" ]]
-+          echo 'Overwritten' > /tmp/mnt/merged/overwrite.txt
-+          [[ "\$(cat /tmp/mnt/merged/overwrite.txt)" == "Overwritten" ]]
-+          # Test append
-+          [[ "\$(cat /tmp/mnt/merged/append.txt)" == "Append" ]]
-+          echo 'ed' >> /tmp/mnt/merged/append.txt
-+          #"cat /tmp/mnt/merged/append.txt && exit 1
-+          [[ "\$(cat /tmp/mnt/merged/append.txt)" == "Append\ned" ]]
-+          umount /tmp/mnt/merged
-+          umount /tmp/mnt
-+          udevadm settle
-+      """
+-import ./make-test.nix ({ pkgs, lib, ... }:
++import ./make-test-python.nix ({ pkgs, lib, ... }:
+ let
+   port = 5000;
+ in {
+@@ -45,9 +45,13 @@ in {
+   testScript = let
+     query = "http://localhost:${toString port}/route/v1/driving/7.41720,43.73304;7.42463,43.73886?steps=true";
+   in ''
+-    $machine->waitForUnit("osrm.service");
+-    $machine->waitForOpenPort(${toString port});
+-    $machine->succeed("curl --silent '${query}' | jq .waypoints[0].name | grep -F 'Boulevard Rainier III'");
+-    $machine->succeed("curl --silent '${query}' | jq .waypoints[1].name | grep -F 'Avenue de la Costa'");
++    machine.wait_for_unit("osrm.service")
++    machine.wait_for_open_port(${toString port})
++    assert "Boulevard Rainier III" in machine.succeed(
++        "curl --silent '${query}' | jq .waypoints[0].name"
++    )
++    assert "Avenue de la Costa" in machine.succeed(
++        "curl --silent '${query}' | jq .waypoints[1].name"
 +    )
    '';
  })
