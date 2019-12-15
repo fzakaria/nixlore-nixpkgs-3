@@ -1,27 +1,32 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Port NixOs tests to python
-Date: Sun, 15 Dec 2019 15:40:43 +0000
-Message-ID: <75695.rc357986956@nixpkgs.nixlore.dev>
-In-Reply-To: <75695.patch.1f2030fdcb2a@nixpkgs.nixlore.dev>
-References: <75695@nixpkgs.nixlore.dev> <75695.patch.1f2030fdcb2a@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2019 15:41:19 +0000
+Message-ID: <75695.rc357986988@nixpkgs.nixlore.dev>
+In-Reply-To: <75695.patch.23d164edb499@nixpkgs.nixlore.dev>
+References: <75695@nixpkgs.nixlore.dev> <75695.patch.23d164edb499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75695#discussion_r357986956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75695#discussion_r357986988
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mailcatcher.nix b/nixos/tests/mailcatcher.nix
-> @@ -16,11 +16,15 @@ import ./make-test.nix ({ lib, ... }:
+> diff --git a/nixos/tests/wireguard/namespaces.nix b/nixos/tests/wireguard/namespaces.nix
+> @@ -65,16 +65,16 @@ import ../make-test.nix ({ pkgs, ...} : {
 > [...]
-> -    $machine->succeed('curl http://localhost:1080/messages/1.source') =~ /this is the body of the email/ or die;
-> +    machine.wait_for_unit("mailcatcher.service")
-> +    machine.wait_for_open_port("1025")
-> +    machine.succeed(
-> +        'echo "this is the body of the email" | mail -s "subject" root@example.org'
-> +    )
-> +    machine.succeed(
-> +        'curl http://localhost:1080/messages/1.source | grep "this is the body of the email"'
+> -    $peer0->waitForUnit("wireguard-wg0.service");
+> -    $peer1->waitForUnit("wireguard-wg0.service");
+> -    $peer2->waitForUnit("wireguard-wg0.service");
+> -    $peer3->waitForUnit("wireguard-wg0.service");
+> +    peer0.wait_for_unit("wireguard-wg0.service")
+> +    peer1.wait_for_unit("wireguard-wg0.service")
+> +    peer2.wait_for_unit("wireguard-wg0.service")
+> +    peer3.wait_for_unit("wireguard-wg0.service")
 
-this would also look more elegant with a python assert.
+how about 
+
+```python
+for machine in peer0, peer1, peer2, peer3:
+  machine.wait_for_unit("wireguard-wg0.service")
+```
