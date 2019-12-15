@@ -1,27 +1,17 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Sun, 15 Dec 2019 13:53:56 +0000
-Message-ID: <75522.rc357980497@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc356871877@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc356871877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplanet: 1.3.0 -> 1.3.1
+Date: Sun, 15 Dec 2019 13:57:43 +0000
+Message-ID: <75388.r332265901@nixpkgs.nixlore.dev>
+In-Reply-To: <75388@nixpkgs.nixlore.dev>
+References: <75388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r357980497
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75388#pullrequestreview-332265901
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -1,42 +1,57 @@
-> [...]
->  
->    installPhase = ''
->      mkdir -p $out/bin
->      mkdir -p $out/lib
->      mkdir -p $out/share
-> +
->      cp $sourceRoot/opt/hopper-${rev}/bin/Hopper $out/bin/hopper
->      cp -r $sourceRoot/opt/hopper-${rev}/lib $out
+Approved.
 
-done
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
