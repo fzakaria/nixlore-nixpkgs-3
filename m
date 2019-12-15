@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP]: PostgreSQL declarative databases
-Date: Sun, 15 Dec 2019 13:29:11 +0000
-Message-ID: <72365.c565809783@nixpkgs.nixlore.dev>
-In-Reply-To: <72365@nixpkgs.nixlore.dev>
-References: <72365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3packages.stytra: init at 0.8.26
+Date: Sun, 15 Dec 2019 21:51:58 +0000
+Message-ID: <72353.rc358008690@nixpkgs.nixlore.dev>
+In-Reply-To: <72353.rc357439795@nixpkgs.nixlore.dev>
+References: <72353@nixpkgs.nixlore.dev> <72353.rc357439795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72365#issuecomment-565809783
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72353#discussion_r358008690
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There has been some discussion between several community members on this topic and the hope is that after some more discussion an agreement can be had with a solution that is amicable to all. More to come.
+> diff --git a/pkgs/development/python-modules/flammkuchen/default.nix b/pkgs/development/python-modules/flammkuchen/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    numpy
+> +    scipy
+> +    tables
+> +    pandas
+> +  ];
+
+thanks! committed
