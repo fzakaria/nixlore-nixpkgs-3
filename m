@@ -1,16 +1,16 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.Babel: Fix use of glibcLocales, skip musl tests
-Date: Sun, 15 Dec 2019 02:34:44 +0000
-Message-ID: <75676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.Babel: Fix use of glibcLocales, skip musl tests. Fixes #74904.
+Date: Sun, 15 Dec 2019 02:34:45 +0000
+Message-ID: <75676.patch.9cfb48061de1@nixpkgs.nixlore.dev>
+In-Reply-To: <75676@nixpkgs.nixlore.dev>
+References: <75676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75676/commits/9cfb48061de1808d26f0ff48a5a94e658b2e78fd
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Fixes #74904.
 
 The test failure:
 
@@ -37,29 +37,40 @@ With this commit,
     pkgsMusl.python3Packages.Babel
 
 all build.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-No maintainers listed.
-
-FYI @dtzWill  from #74904.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75676
-base-commit: 5aae6ee17fe0a7c698441c8bab6daf50b8dc0af4
+ .../python-modules/Babel/default.nix            | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/Babel/default.nix b/pkgs/development/python-modules/Babel/default.nix
+index 97b352578209..7aa743c06b2a 100644
+--- a/pkgs/development/python-modules/Babel/default.nix
++++ b/pkgs/development/python-modules/Babel/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildPythonPackage, fetchPypi, pytz, pytest, freezegun, glibcLocales }:
++{ stdenv, lib, buildPythonPackage, fetchPypi, pytz, pytest, freezegun, isPy3k, glibcLocales }:
+ 
+ buildPythonPackage rec {
+   pname = "Babel";
+@@ -11,13 +11,16 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ pytz ];
+ 
+-  checkInputs = [ pytest freezegun glibcLocales ];
++  checkInputs = [ pytest freezegun ]
++    # Without this, tests fail with a unicode error on Python < 3
++    # (checked with 2.7) if glibc is used, see:
++    # https://github.com/NixOS/nixpkgs/issues/74904
++    ++ lib.optionals (!isPy3k && stdenv.hostPlatform.libc == "glibc") [ glibcLocales ];
+ 
+-  doCheck = !stdenv.isDarwin;
+-
+-  preCheck = ''
+-    export LC_ALL="en_US.UTF-8"
+-  '';
++  doCheck = !stdenv.isDarwin
++    # Test failure on musl when Python < 3 (checked with 2.7) is used:
++    # https://github.com/NixOS/nixpkgs/issues/74904 (like above).
++    && !(stdenv.hostPlatform.isMusl && !isPy3k);
+ 
+   meta = with lib; {
+     homepage = http://babel.edgewall.org;
