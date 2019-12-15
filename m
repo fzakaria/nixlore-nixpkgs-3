@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sun, 15 Dec 2019 08:22:22 +0000
-Message-ID: <56255.c565787851@nixpkgs.nixlore.dev>
-In-Reply-To: <56255@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] btpd: init at 0.16, add module
+Date: Sun, 15 Dec 2019 20:10:01 +0000
+Message-ID: <56279.rc358002437@nixpkgs.nixlore.dev>
+In-Reply-To: <56279.patch.69bc12925fab@nixpkgs.nixlore.dev>
+References: <56279@nixpkgs.nixlore.dev> <56279.patch.69bc12925fab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#issuecomment-565787851
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56279#discussion_r358002437
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Returned `AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];`
+> diff --git a/nixos/tests/btpd.nix b/nixos/tests/btpd.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +    services.btpd.enable = true;
+> +  };
+> +
+> +  testScript = ''
+> +    $machine->start;
+> +    $machine->waitForUnit("btpd.service");
+> +    $machine->waitForOpenPort("6681");
+> +    $machine->succeed("btcli -d /var/lib/btpd stat");
+
+This needs to be ported to python: #72828
