@@ -1,46 +1,43 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nixosTests.pgmanage: Port tests to python
-Date: Sun, 15 Dec 2019 18:07:56 +0000
-Message-ID: <75701.patch.a20683acbef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] nixosTests.peerflix: Port tests to python
+Date: Sun, 15 Dec 2019 18:07:57 +0000
+Message-ID: <75701.patch.d58814ac5a3e@nixpkgs.nixlore.dev>
 In-Reply-To: <75701@nixpkgs.nixlore.dev>
 References: <75701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/a20683acbef60c0590e6ac6332f7512c6b0284e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/d58814ac5a3e49ae4dd5182d9ae73bbe5e607c1e
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/pgmanage.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ nixos/tests/peerflix.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/pgmanage.nix b/nixos/tests/pgmanage.nix
-index bacaf3f41588..4f5dbed24a97 100644
---- a/nixos/tests/pgmanage.nix
-+++ b/nixos/tests/pgmanage.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... } :
-+import ./make-test-python.nix ({ pkgs, ... } :
- let
-   role     = "test";
-   password = "secret";
-@@ -29,11 +29,13 @@ in
-   };
+diff --git a/nixos/tests/peerflix.nix b/nixos/tests/peerflix.nix
+index fae37fedaac7..37628604d49b 100644
+--- a/nixos/tests/peerflix.nix
++++ b/nixos/tests/peerflix.nix
+@@ -1,6 +1,6 @@
+ # This test runs peerflix and checks if peerflix starts
+ 
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "peerflix";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ offline ];
+@@ -15,9 +15,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+     };
  
    testScript = ''
 -    startAll;
--    $one->waitForUnit("default.target");
--    $one->requireActiveUnit("pgmanage.service");
 +    start_all()
-+    one.wait_for_unit("default.target")
-+    one.require_unit_state("pgmanage.service", "active")
  
-     # Test if we can log in.
--    $one->waitUntilSucceeds("curl 'http://localhost:8080/pgmanage/auth' --data 'action=login&connname=${conn}&username=${role}&password=${password}' --fail");
-+    one.wait_until_succeeds(
-+        "curl 'http://localhost:8080/pgmanage/auth' --data 'action=login&connname=${conn}&username=${role}&password=${password}' --fail"
-+    )
+-    $peerflix->waitForUnit("peerflix.service");
+-    $peerflix->waitUntilSucceeds("curl localhost:9000");
++    peerflix.wait_for_unit("peerflix.service")
++    peerflix.wait_until_succeeds("curl localhost:9000")
    '';
  })
