@@ -1,20 +1,20 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ansible_2_7: 2.7.11 -> 2.7.15
-Date: Sun, 15 Dec 2019 20:38:55 +0000
-Message-ID: <75716.patch.706c10b1bc50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ansible_2_8: 2.8.4 -> 2.8.7
+Date: Sun, 15 Dec 2019 20:38:56 +0000
+Message-ID: <75716.patch.b1ee58be77cd@nixpkgs.nixlore.dev>
 In-Reply-To: <75716@nixpkgs.nixlore.dev>
 References: <75716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75716/commits/706c10b1bc508961a3da7015cdf0b1bef7596480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75716/commits/b1ee58be77cd13d1cd85d81c8a43bdc17a547cc4
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the following security issues:
-  * Ansible: Splunk and Sumologic callback plugins leak sensitive data
-    in logs (CVE-2019-14864)
+This addresses the following security issues:
+
+  * Ansible: Splunk and Sumologic callback plugins leak sensitive data in logs (CVE-2019-14864)
   * CVE-2019-14846 - Several Ansible plugins could disclose aws
     credentials in log files. inventory/aws_ec2.py, inventory/aws_rds.py,
     lookup/aws_account_attribute.py, and lookup/aws_secret.py,
@@ -29,35 +29,32 @@ This fixes the following security issues:
     context being lost when converting from bytes->text during post
     processing of PlayContext. This prevents CLI provided passwords from
     being incorrectly templated (CVE-2019-14856)
-  * properly hide parameters marked with no_log in suboptions when invalid
-    parameters are passed to the module (CVE-2019-14858)
-  * resolves CVE-2019-10206, by avoiding templating passwords from
-    prompt as it is probable they have special characters.
-  * Handle improper variable substitution that was happening in
-    safe_eval, it was always meant to just do 'type enforcement' and have
-    Jinja2 deal with all variable interpolation. Also see CVE-2019-10156
+  * properly hide parameters marked with no_log in suboptions when
+    invalid parameters are passed to the module (CVE-2019-14858)
 
-Changelog: https://github.com/ansible/ansible/blob/0623dedf2d9c4afc09e5be30d3ef249f9d1ebece/changelogs/CHANGELOG-v2.7.rst#v2-7-15
-(cherry picked from commit 64e2791092add32ba0ed5ab0b990c0f54ac519fb)
+Changelog: https://github.com/ansible/ansible/blob/24220a618a6d5cd3b5c99f8c7f7771661ed08d33/changelogs/CHANGELOG-v2.8.rst
+(cherry picked from commit 71cde971c7da86123b897d0e96a2e7bd88010df0)
 ---
- pkgs/tools/admin/ansible/default.nix | 4 ++--
+ pkgs/development/python-modules/ansible/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index eaba52251509..a78345916f22 100644
---- a/pkgs/tools/admin/ansible/default.nix
-+++ b/pkgs/tools/admin/ansible/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index fab3c0df58c5..d23030fb3dfa 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -18,13 +18,13 @@
  
-   ansible_2_7 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
-     pname = "ansible";
--    version = "2.7.11";
-+    version = "2.7.15";
+ buildPythonPackage rec {
+   pname = "ansible";
+-  version = "2.8.4";
++  version = "2.8.7";
  
-     src = fetchurl {
-       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
--      sha256 = "0zipzm9al6k74h88b6zkddpcbxqs4cms7lidid6wn1vx3d3dxrp7";
-+      sha256 = "1kjqr35c11njyi3f2rjab6821bhqcrdykv4285q76gwv0qynigwr";
-     };
-   }));
+   src = fetchFromGitHub {
+     owner = "ansible";
+     repo = "ansible";
+     rev = "v${version}";
+-    sha256 = "1fp7zz8awfv70nn8i6x0ggx4472377hm7787x16qv2kz4nb069ki";
++    sha256 = "08vqjk85j0g1x0iad03d7ysws433dikii8j2lr3a1mlx6d186vv8";
+   };
  
+   prePatch = ''
