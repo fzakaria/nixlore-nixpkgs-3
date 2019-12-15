@@ -1,27 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
-Date: Sun, 15 Dec 2019 04:10:53 +0000
-Message-ID: <75680.r332242118@nixpkgs.nixlore.dev>
-In-Reply-To: <75680@nixpkgs.nixlore.dev>
-References: <75680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: fix ip46tables invocation in nat
+Date: Sun, 15 Dec 2019 04:12:02 +0000
+Message-ID: <75681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#pullrequestreview-332242118
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75681
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+This fixes the current failure in Hydra that was introduced in 3e792fb6df811878ca6a36f9e450de52265143e5.
 
-@jtojnar and I discussed how it's pretty terrible this needs an old spidermonkey version.
-Let's not readd it globally. Please move that expression into the `cjs` directory and do
+###### Things done
 
-```
-let 
-  
-  # https://github.com/linuxmint/cjs/issues/80
-  spidermonkey_52 = callPackage ./spidermonkey_52.nix {};
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-in
-```
+###### Notify maintainers
+
+cc @cleverca22 @volth @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75681
+base-commit: bfcc281a2738714a88fc4e0fbaad5055dfebbb44
