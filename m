@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lua-ml: init at 0.9
-Date: Sun, 15 Dec 2019 07:23:33 +0000
-Message-ID: <75222.merged.1576394613@nixpkgs.nixlore.dev>
-In-Reply-To: <75222@nixpkgs.nixlore.dev>
-References: <75222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] chromium: 78.0.3904.108 -> 79.0.3945.79
+Date: Sun, 15 Dec 2019 07:50:56 +0000
+Message-ID: <75516.c565786215@nixpkgs.nixlore.dev>
+In-Reply-To: <75516@nixpkgs.nixlore.dev>
+References: <75516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75222
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75516#issuecomment-565786215
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed5c0443c1f759551b2c71a98daa8c2b7e242f73.
+My patch appears to have fixed the GL issue. Updated above with my test results.
+
+Please review/merge.
