@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Agda doesn't build in master
-Date: Fri, 13 Dec 2019 10:01:43 +0000
-Message-ID: <57746.c565379668@nixpkgs.nixlore.dev>
-In-Reply-To: <57746@nixpkgs.nixlore.dev>
-References: <57746@nixpkgs.nixlore.dev>
+Subject: Re: monitoring-plugins missing some binaries
+Date: Sun, 15 Dec 2019 02:47:57 +0000
+Message-ID: <57919.c565772019@nixpkgs.nixlore.dev>
+In-Reply-To: <57919@nixpkgs.nixlore.dev>
+References: <57919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57746#issuecomment-565379668
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57919#issuecomment-565772019
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ulysses4ever yes, this is supposed to work so far. What are you trying to achieve?
+Merged a good number of these and have no need/interest to continue at the moment so closing.
