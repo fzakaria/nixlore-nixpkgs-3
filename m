@@ -1,68 +1,44 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] nixosTests.quagga: Port tests to python
-Date: Sun, 15 Dec 2019 18:07:53 +0000
-Message-ID: <75701.patch.e96802ccb22f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] nixosTests.postgis: Port tests to python
+Date: Sun, 15 Dec 2019 18:07:54 +0000
+Message-ID: <75701.patch.d029e28b78ec@nixpkgs.nixlore.dev>
 In-Reply-To: <75701@nixpkgs.nixlore.dev>
 References: <75701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/e96802ccb22f110fe9e93783856b2aef10b14608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/d029e28b78ec535cfd37a9d26d18e7b248077c79
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/quagga.nix | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ nixos/tests/postgis.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/quagga.nix b/nixos/tests/quagga.nix
-index 6aee7ea57f03..04590aa0eb38 100644
---- a/nixos/tests/quagga.nix
-+++ b/nixos/tests/quagga.nix
-@@ -5,7 +5,7 @@
- #
- # All interfaces are in OSPF Area 0.
+diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
+index 294eb50b5fe5..84bbb0bc8ec6 100644
+--- a/nixos/tests/postgis.nix
++++ b/nixos/tests/postgis.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "postgis";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ lsix ];
+@@ -20,10 +20,10 @@ import ./make-test.nix ({ pkgs, ...} : {
+   };
  
--import ./make-test.nix ({ pkgs, ... }:
-+import ./make-test-python.nix ({ pkgs, ... }:
-   let
- 
-     ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
-@@ -74,23 +74,23 @@ import ./make-test.nix ({ pkgs, ... }:
-       testScript =
-         { ... }:
-         ''
--          startAll;
-+          start_all()
- 
-           # Wait for the networking to start on all machines
--          $_->waitForUnit("network.target") foreach values %vms;
-+          for machine in client, router1, router2, server:
-+              machine.wait_for_unit("network.target")
- 
--          # Wait for OSPF to form adjacencies
--          for my $gw ($router1, $router2) {
--              $gw->waitForUnit("ospfd");
--              $gw->waitUntilSucceeds("vtysh -c 'show ip ospf neighbor' | grep Full");
--              $gw->waitUntilSucceeds("vtysh -c 'show ip route' | grep '^O>'");
--          }
-+          with subtest("Wait for OSPF to form adjacencies"):
-+              for gw in router1, router2:
-+                  gw.wait_for_unit("ospfd")
-+                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
-+                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
- 
--          # Test ICMP.
--          $client->succeed("ping -c 3 server >&2");
-+          with subtest("Test ICMP"):
-+              client.wait_until_succeeds("ping -c 3 server >&2")
- 
--          # Test whether HTTP works.
--          $server->waitForUnit("httpd");
--          $client->succeed("curl --fail http://server/ >&2");
-+          with subtest("Test whether HTTP works"):
-+              server.wait_for_unit("httpd")
-+              client.succeed("curl --fail http://server/ >&2")
-         '';
-     })
+   testScript = ''
+-    startAll;
+-    $master->waitForUnit("postgresql");
+-    $master->sleep(10); # Hopefully this is long enough!!
+-    $master->succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis;'");
+-    $master->succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis_topology;'");
++    start_all()
++    master.wait_for_unit("postgresql")
++    master.sleep(10)  # Hopefully this is long enough!!
++    master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis;'")
++    master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis_topology;'")
+   '';
+ })
