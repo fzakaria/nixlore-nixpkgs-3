@@ -1,44 +1,44 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
-Date: Sun, 15 Dec 2019 05:16:00 +0000
-Message-ID: <75680.rc357954176@nixpkgs.nixlore.dev>
-In-Reply-To: <75680.rc357953920@nixpkgs.nixlore.dev>
-References: <75680@nixpkgs.nixlore.dev> <75680.rc357953920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wire-desktop: fix desktop icon
+Date: Sun, 15 Dec 2019 07:06:40 +0000
+Message-ID: <75682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r357954176
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75682
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-> @@ -1,5 +1,16 @@
-> [...]
->  
-> +
-> +let
-> +
-> +  # https://github.com/linuxmint/cjs/issues/80
-> +  spidermonkey_52 = callPackage ./spidermonkey_52.nix {};
-> +
-> +in
+Update the Name attribute in the wire-desktop.desktop applications file.
+This fixes the icons on plasma5 which, in certain places,
+ showed a generic X.org logo instead of the Wire logo.
 
-this 
-```diff
-diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index 9da9db456a2..371015d02bb 100644
---- a/pkgs/desktops/cinnamon/default.nix
-+++ b/pkgs/desktops/cinnamon/default.nix
-@@ -4,7 +4,7 @@
- let
- 
-   # https://github.com/linuxmint/cjs/issues/80
--  spidermonkey_52 = callPackage ./spidermonkey_52.nix {};
-+  spidermonkey_52 = pkgs.callPackage ./cjs/spidermonkey_52.nix {};
- 
- in
+Either Name or StartupWMClass needed to be set to Wire for intended behavior.
+Updating Name was fewer LOC. :)
 
- ```
+###### Motivation for this change
+Plasma5 would show a generic X.org icon instead of the Wire icon because the Name/StartupWMClass weren't right.
 
-But I believe you meant for this just to be in the `cjs` expression.
+###### Things done
+This updates the Name in the share/applications/wire-desktop.desktop file to Wire instead of Wire Desktop.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75682
+base-commit: 4b1c34cac67b08724511b301db2300888f54410f
