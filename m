@@ -1,49 +1,42 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixosTests.mailcatcher: Port tests to python
-Date: Sun, 15 Dec 2019 14:53:04 +0000
-Message-ID: <75695.patch.1f2030fdcb2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixosTests.lidarr: Port tests to python
+Date: Sun, 15 Dec 2019 14:53:05 +0000
+Message-ID: <75695.patch.40ed6896e361@nixpkgs.nixlore.dev>
 In-Reply-To: <75695@nixpkgs.nixlore.dev>
 References: <75695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75695/commits/1f2030fdcb2ae86a821d44a40509b0c479c06055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75695/commits/40ed6896e361a648aff34bfe5c70b61cbbf12d6b
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/mailcatcher.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ nixos/tests/lidarr.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/mailcatcher.nix b/nixos/tests/mailcatcher.nix
-index eb5b606ecc84..2ef38544fe0a 100644
---- a/nixos/tests/mailcatcher.nix
-+++ b/nixos/tests/mailcatcher.nix
+diff --git a/nixos/tests/lidarr.nix b/nixos/tests/lidarr.nix
+index 85fcbd21d8c0..d3f83e5d9145 100644
+--- a/nixos/tests/lidarr.nix
++++ b/nixos/tests/lidarr.nix
 @@ -1,4 +1,4 @@
 -import ./make-test.nix ({ lib, ... }:
 +import ./make-test-python.nix ({ lib, ... }:
  
- {
-   name = "mailcatcher";
-@@ -16,11 +16,15 @@ import ./make-test.nix ({ lib, ... }:
-     };
+ with lib;
+ 
+@@ -11,8 +11,10 @@ with lib;
+     { services.lidarr.enable = true; };
  
    testScript = ''
--    startAll;
+-    $machine->waitForUnit('lidarr.service');
+-    $machine->waitForOpenPort('8686');
+-    $machine->succeed("curl --fail http://localhost:8686/");
 +    start_all()
- 
--    $machine->waitForUnit('mailcatcher.service');
--    $machine->waitForOpenPort('1025');
--    $machine->succeed('echo "this is the body of the email" | mail -s "subject" root@example.org');
--    $machine->succeed('curl http://localhost:1080/messages/1.source') =~ /this is the body of the email/ or die;
-+    machine.wait_for_unit("mailcatcher.service")
-+    machine.wait_for_open_port("1025")
-+    machine.succeed(
-+        'echo "this is the body of the email" | mail -s "subject" root@example.org'
-+    )
-+    assert "this is the body of the email" in machine.succeed(
-+        "curl http://localhost:1080/messages/1.source"
-+    )
++
++    machine.wait_for_unit("lidarr.service")
++    machine.wait_for_open_port("8686")
++    machine.succeed("curl --fail http://localhost:8686/")
    '';
  })
