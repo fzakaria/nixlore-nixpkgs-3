@@ -1,15 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix aarch64 build
-Date: Sun, 15 Dec 2019 05:51:27 +0000
-Message-ID: <74015.c565780595@nixpkgs.nixlore.dev>
-In-Reply-To: <74015@nixpkgs.nixlore.dev>
-References: <74015@nixpkgs.nixlore.dev>
+Subject: Re: check-meta.nix doesn't work with insecure packages
+Date: Sun, 15 Dec 2019 17:14:33 +0000
+Message-ID: <73737.c565828152@nixpkgs.nixlore.dev>
+In-Reply-To: <73737@nixpkgs.nixlore.dev>
+References: <73737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74015#issuecomment-565780595
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73737#issuecomment-565828152
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thefloweringash if you use chromium on aarch64, could you please add yourself to the chromium maintainers, so that you are pinged and can test version bumps like #75516? I cannot build or test on aarch64.
+Packages used to have to specify a `name = ` attribute to `stdenv.mkDerivation`, more recently `mkDerivation` seems to have developed the ability to assemble one from the `pname` and `version` attributes, so many packages now don't specify `name` directly.
+
+It _appears_ that `allowInsecureDefaultPredicate` in `check-meta.nix` hasn't yet grown the ability to handle these packages and instead operates on a copy of this attr taken before its `name` has been generated.
+
+Edit: think I've spotted the problem. PR incoming.
