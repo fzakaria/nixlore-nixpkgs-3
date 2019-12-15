@@ -2,15 +2,14 @@ From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lxd service disables AppArmor support because it cannot find apparmor_parser
 Date: Sun, 15 Dec 2019 20:16:24 +0000
-Message-ID: <56535.c565842794@nixpkgs.nixlore.dev>
+Message-ID: <56535.closed.1576440984@nixpkgs.nixlore.dev>
 In-Reply-To: <56535@nixpkgs.nixlore.dev>
 References: <56535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56535#issuecomment-565842794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56535
 X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't have time to verify this and not I'm not on 18.09 any longer.
-Closing.
+Closed.
