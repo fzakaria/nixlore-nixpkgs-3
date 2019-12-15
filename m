@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undeprecate networking.useDHCP
-Date: Sun, 15 Dec 2019 18:47:13 +0000
-Message-ID: <75515.c565835808@nixpkgs.nixlore.dev>
-In-Reply-To: <75515@nixpkgs.nixlore.dev>
-References: <75515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] chromium: 78.0.3904.108 -> 79.0.3945.79
+Date: Sun, 15 Dec 2019 19:48:35 +0000
+Message-ID: <75516.merged.1576439315@nixpkgs.nixlore.dev>
+In-Reply-To: <75516@nixpkgs.nixlore.dev>
+References: <75516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75515#issuecomment-565835808
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75516
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is the live CD going to be configured without a global `networking.useDHCP`? One cannot know the names of the network interfaces beforehand, so there must be some wildcard/global match in NixOS _somewhere_. If the live CD can be made to work with networkd (I guess that's the plan), surely we can make the installed NixOS too?
+Merged into master as aa4a1b01d5180f9ceee99b16dd007672aa3f2dee.
