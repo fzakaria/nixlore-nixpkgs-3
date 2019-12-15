@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python: pywebpush: 1.10.0 -> 1.10.1
-Date: Sun, 15 Dec 2019 17:53:46 +0000
-Message-ID: <75700.patch.e7c878ffe3b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python: responses: 0.10.6 -> 0.10.7
+Date: Sun, 15 Dec 2019 17:53:47 +0000
+Message-ID: <75700.patch.be7a92791a1e@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/e7c878ffe3b5f4d73a9ec3c2187da32be6cc609f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/be7a92791a1e29d1c4d6ac9665065b98e965ff2c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pywebpush/default.nix | 4 ++--
+ pkgs/development/python-modules/responses/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywebpush/default.nix b/pkgs/development/python-modules/pywebpush/default.nix
-index e6bf9f3ba483..ff9b20f8177f 100644
---- a/pkgs/development/python-modules/pywebpush/default.nix
-+++ b/pkgs/development/python-modules/pywebpush/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
+index d154499c03bf..98cf19a8f0a0 100644
+--- a/pkgs/development/python-modules/responses/default.nix
++++ b/pkgs/development/python-modules/responses/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "pywebpush";
--  version = "1.10.0";
-+  version = "1.10.1";
+   pname = "responses";
+-  version = "0.10.6";
++  version = "0.10.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "de8b7e638c6b595c6405f16fd5356e92d2feb8237ab4e50a89770e4ed93aebd6";
-+    sha256 = "e80ae0ea978b2e3b7860d2a9ae836528f5fa2e13936673e0b6613589965937ee";
+-    sha256 = "502d9c0c8008439cfcdef7e251f507fcfdd503b56e8c0c87c3c3e3393953f790";
++    sha256 = "46d4e546a19fc6106bc7e804edd4551ef04690405e41e7e750ebc295d042623b";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ cookies mock requests six ];
