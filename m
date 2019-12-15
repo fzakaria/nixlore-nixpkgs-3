@@ -1,36 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] gst_all_1.gst-validate: 1.16.1 -> 1.16.2
-Date: Sun, 15 Dec 2019 17:54:15 +0000
-Message-ID: <75700.patch.a4f6196485ca@nixpkgs.nixlore.dev>
-In-Reply-To: <75700@nixpkgs.nixlore.dev>
-References: <75700@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Port NixOS tests to python
+Date: Sun, 15 Dec 2019 18:07:49 +0000
+Message-ID: <75701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/a4f6196485caf294631ab739001d28d8f11c27a8
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/validate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gstreamer/validate/default.nix b/pkgs/development/libraries/gstreamer/validate/default.nix
-index ad424641b811..9439ddd94e8f 100644
---- a/pkgs/development/libraries/gstreamer/validate/default.nix
-+++ b/pkgs/development/libraries/gstreamer/validate/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-validate";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1698arvmpb0cvyi8ll1brvs51vs7i3f3fw19iswh8xhj5adrn1vz";
-+    sha256 = "1jpfrzg3yc6kp66bgq3jy14xsj3x71mk2zh0k16yf0326awwqqa8";
-   };
- 
-   outputs = [ "out" "dev" ];
+#72828
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tfc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75701
+base-commit: 5425557214cd59a1ddd42a8195b076717802a485
