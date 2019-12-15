@@ -1,33 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnupg package has build timestamps in manpages
-Date: Sun, 15 Dec 2019 10:41:50 +0000
-Message-ID: <75687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: fix desktop icon
+Date: Sun, 15 Dec 2019 11:27:13 +0000
+Message-ID: <75682.r332258075@nixpkgs.nixlore.dev>
+In-Reply-To: <75682@nixpkgs.nixlore.dev>
+References: <75682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75687
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75682#pullrequestreview-332258075
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The gnupg package leaks the time of the build into the manpage headers, making the build undeterministic.
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build '<nixpkgs>' -A gnupg --check`
+This seems to be accurate, the name of the application is reported as `Wire` on macOS too.
 
-**Expected behavior**
-The manpages should have the same headers each time.
-
-**Additional context**
-The manpages have the build time in their headers.
-
-The gnupg source `tar.bz2` ships with a `doc/defsincdate` file holding the timestamp of the last commit in that release. The build process is supposed to take the contents of that file and pass it as the `--date` parameter to the `yat2m` tool which generates the manpages.
-
-Unfortunately, at this point the file is empty. I'm not sure yet where in the process the file is emptied, so since it's unclear to me if this is an upstream issue or a problem in the way we are invoking the build, I'm reporting it here for now.
-
-/cc @peti @fpletz @vrthra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/75687
+Reviewed-by: toonn <toonn@users.noreply.github.com>
