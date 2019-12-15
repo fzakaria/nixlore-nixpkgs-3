@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python: pytest: 4.6.6 -> 4.6.7
-Date: Sun, 15 Dec 2019 17:53:44 +0000
-Message-ID: <75700.patch.1cee54842884@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python: pyvcd: 0.1.4 -> 0.1.5
+Date: Sun, 15 Dec 2019 17:53:45 +0000
+Message-ID: <75700.patch.ba62825af211@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/1cee5484288413d5d58385b6392571d4722f0174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/ba62825af2114379f26c1b7c433da6a405f9d1f6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest/4.nix | 4 ++--
+ pkgs/development/python-modules/pyvcd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/4.nix b/pkgs/development/python-modules/pytest/4.nix
-index a3beae4e0cf2..1148c87f0ba4 100644
---- a/pkgs/development/python-modules/pytest/4.nix
-+++ b/pkgs/development/python-modules/pytest/4.nix
-@@ -3,7 +3,7 @@
- , atomicwrites, mock, writeText, pathlib2, wcwidth, packaging, isPyPy
- }:
- buildPythonPackage rec {
--  version = "4.6.6";
-+  version = "4.6.7";
-   pname = "pytest";
+diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
+index b3d4483d65dc..0f97616e640e 100644
+--- a/pkgs/development/python-modules/pyvcd/default.nix
++++ b/pkgs/development/python-modules/pyvcd/default.nix
+@@ -6,12 +6,12 @@
+ , pytest }:
  
-   preCheck = ''
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+-  version = "0.1.4";
++  version = "0.1.5";
+   pname = "pyvcd";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "692d9351353ef709c1126266579edd4fd469dcf6b5f4f583050f72161d6f3592";
-+    sha256 = "9ea149066f566c943d3122f4b1cf1b577cab73189d11f490b54703fa5fa9df50";
+-    sha256 = "0dv9wac5y5z9j54ypyc59csxdiy9ybpphw9ipxp1k8nfg65q9jxx";
++    sha256 = "9e796f8d00d8392716bef9759f118231f5d77d2fff79d8a32151e3bb5579ff25";
    };
  
-   checkInputs = [ hypothesis mock ];
+   buildInputs = [ setuptools_scm ];
