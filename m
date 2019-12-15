@@ -1,27 +1,26 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bless: init at 0.6.2
-Date: Sun, 15 Dec 2019 13:51:45 +0000
-Message-ID: <75670.rc357980372@nixpkgs.nixlore.dev>
-In-Reply-To: <75670.patch.72337bec2269@nixpkgs.nixlore.dev>
-References: <75670@nixpkgs.nixlore.dev> <75670.patch.72337bec2269@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2019 13:57:10 +0000
+Message-ID: <75670.c565812111@nixpkgs.nixlore.dev>
+In-Reply-To: <75670@nixpkgs.nixlore.dev>
+References: <75670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670#discussion_r357980372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670#issuecomment-565812111
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/bless/default.nix b/pkgs/applications/editors/bless/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    done
-> +
-> +    export PATH="$PWD/_bin:$PATH"
-> +
-> +    # and it also wants to install that file
-> +    touch ./doc/user/bless-manual.omf
-> +
-> +    ./autogen.sh
+Ook, I was already looking forward to removing gtk-sharp.
 
-Does not `preAutoreconf` work?
+Yeah, also getting some errors:
+```ShellSession
+$ result/bin/bless 
+result/bin/bless: line 3: mono: command not found
+$ nix run -f '<nixpkgs>' mono -c result/bin/bless
+
+Unhandled Exception:
+System.TypeLoadException: Could not load type of field 'BlessMain:DataViewBox' (0) due to: Could not load file or assembly 'gtk-sharp, Version=2.12.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f' or one of its dependencies.
+[ERROR] FATAL UNHANDLED EXCEPTION: System.TypeLoadException: Could not load type of field 'BlessMain:DataViewBox' (0) due to: Could not load file or assembly 'gtk-sharp, Version=2.12.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f' or one of its dependencies.
+```
