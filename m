@@ -1,44 +1,42 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wire-desktop: fix desktop icon
-Date: Sun, 15 Dec 2019 07:06:40 +0000
-Message-ID: <75682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wire-desktop: fix desktop icon
+Date: Sun, 15 Dec 2019 07:06:41 +0000
+Message-ID: <75682.patch.4a73fbc367f0@nixpkgs.nixlore.dev>
+In-Reply-To: <75682@nixpkgs.nixlore.dev>
+References: <75682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75682/commits/4a73fbc367f06134b300a0fa9ac9dc787d6f4f4b
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the Name attribute in the wire-desktop.desktop applications file.
-This fixes the icons on plasma5 which, in certain places,
- showed a generic X.org logo instead of the Wire logo.
-
-Either Name or StartupWMClass needed to be set to Wire for intended behavior.
-Updating Name was fewer LOC. :)
-
-###### Motivation for this change
-Plasma5 would show a generic X.org icon instead of the Wire icon because the Name/StartupWMClass weren't right.
-
-###### Things done
-This updates the Name in the share/applications/wire-desktop.desktop file to Wire instead of Wire Desktop.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace
-
+Update the Name attribute in the wire-desktop.desktop applications file
+and add StartupWMClass key. This fixes the icons on plasma5 and gnome3
+which, in certain places, showed a generic X.org icon instead of the Wire
+icon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75682
-base-commit: 4b1c34cac67b08724511b301db2300888f54410f
+ .../networking/instant-messengers/wire-desktop/default.nix   | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index 0079d9f324f7..fde40c62e4d8 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -69,11 +69,14 @@ let
+     desktopItem = makeDesktopItem {
+       categories = "Network;InstantMessaging;Chat;VideoConference";
+       comment = "Secure messenger for everyone";
+-      desktopName = "Wire Desktop";
++      desktopName = "Wire";
+       exec = "wire-desktop %U";
+       genericName = "Secure messenger";
+       icon = "wire-desktop";
+       name = "wire-desktop";
++      extraEntries = ''
++        StartupWMClass="Wire"
++      '';
+     };
+ 
+     dontBuild = true;
