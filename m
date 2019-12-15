@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gebaar-libinput: init at 0.0.5
-Date: Sun, 15 Dec 2019 09:34:57 +0000
-Message-ID: <74896.r332252809@nixpkgs.nixlore.dev>
-In-Reply-To: <74896@nixpkgs.nixlore.dev>
-References: <74896@nixpkgs.nixlore.dev>
+Subject: Re: NixOS doesn't support getting hostname from DHCP server
+Date: Sun, 15 Dec 2019 10:39:47 +0000
+Message-ID: <74847.c565797289@nixpkgs.nixlore.dev>
+In-Reply-To: <74847@nixpkgs.nixlore.dev>
+References: <74847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74896#pullrequestreview-332252809
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74847#issuecomment-565797289
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+I don't have the power to enable issues up there, but I also don't, we really need a second issue tracker. It might just create confusion, where to open issues and people have to look in two places.
