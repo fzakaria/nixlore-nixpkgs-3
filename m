@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python: pyhomematic: 0.1.61 -> 0.1.62
-Date: Sun, 15 Dec 2019 17:53:41 +0000
-Message-ID: <75700.patch.ae8f3b9c7b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python: pyopengl: 3.1.0 -> 3.1.4
+Date: Sun, 15 Dec 2019 17:53:42 +0000
+Message-ID: <75700.patch.21062aa21514@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/ae8f3b9c7b519d980c96b8387c6735a64dde0869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/21062aa21514b9fc26f66513c061ddaa2a7b456b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyhomematic/default.nix | 4 ++--
+ pkgs/development/python-modules/pyopengl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhomematic/default.nix b/pkgs/development/python-modules/pyhomematic/default.nix
-index e55ef007eab3..33df2985cfc3 100644
---- a/pkgs/development/python-modules/pyhomematic/default.nix
-+++ b/pkgs/development/python-modules/pyhomematic/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
+index b00502700e81..da86b57c48a0 100644
+--- a/pkgs/development/python-modules/pyopengl/default.nix
++++ b/pkgs/development/python-modules/pyopengl/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "pyhomematic";
--  version = "0.1.61";
-+  version = "0.1.62";
- 
-   disabled = !isPy3k;
+   pname = "pyopengl";
+-  version = "3.1.0";
++  version = "3.1.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7ef0f3b2ed30023297840d365cf94dcf81b7ee6d2be62fff14730e9eb7b59c00";
-+    sha256 = "3547ad176f287a9d3b4409692485b6fb456107d70350a32071423e13803cfdab";
+-    sha256 = "9b47c5c3a094fa518ca88aeed35ae75834d53e4285512c61879f67a48c94ddaf";
++    sha256 = "0bdf5ed600df30c8830455702338902528717c0af85ac5914f1dc5aa0bfa6eee";
    };
  
-   # PyPI tarball does not include tests/ directory
+   propagatedBuildInputs = [ pkgs.libGLU pkgs.libGL pkgs.freeglut pillow ];
