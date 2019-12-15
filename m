@@ -1,35 +1,73 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpxlab: init at 0.7.0
-Date: Sun, 15 Dec 2019 21:17:55 +0000
-Message-ID: <75720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpxlab: init at 0.7.0
+Date: Sun, 15 Dec 2019 21:17:56 +0000
+Message-ID: <75720.patch.38294e305101@nixpkgs.nixlore.dev>
+In-Reply-To: <75720@nixpkgs.nixlore.dev>
+References: <75720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75720/commits/38294e305101933d7d8ab16af32b1bf945f3b43a
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```sh
-$ nix path-info -Sh /nix/store/sqir7hl9b4271sv717chy9va9k9z6045-gpxlab-0.7.0
-/nix/store/sqir7hl9b4271sv717chy9va9k9z6045-gpxlab-0.7.0	 279.8M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75720
-base-commit: c8c30fac9b37e6f173d14cbf8e245bf6a856b0fd
+ pkgs/applications/misc/gpxlab/default.nix | 34 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/misc/gpxlab/default.nix
+
+diff --git a/pkgs/applications/misc/gpxlab/default.nix b/pkgs/applications/misc/gpxlab/default.nix
+new file mode 100644
+index 000000000000..b4778f9f4f8b
+--- /dev/null
++++ b/pkgs/applications/misc/gpxlab/default.nix
+@@ -0,0 +1,34 @@
++{ mkDerivation, lib, fetchFromGitHub, qmake, qttools, qttranslations }:
++
++mkDerivation rec {
++  pname = "gpxlab";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "BourgeoisLab";
++    repo = "GPXLab";
++    rev = "v${version}";
++    sha256 = "080vnwcciqblfrbfyz9gjhl2lqw1hkdpbgr5qfrlyglkd4ynjd84";
++  };
++
++  nativeBuildInputs = [ qmake ];
++  buildInputs = [ qttools qttranslations ];
++
++  preConfigure = ''
++    lrelease GPXLab/locale/*.ts
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/BourgeoisLab/GPXLab";
++    description = "Program to show and manipulate GPS tracks";
++    longDescription = ''
++      GPXLab is an application to display and manage GPS tracks
++      previously recorded with a GPS tracker.
++    '';
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ sikmir ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31bfa97e1f31..e224f9a8bdf9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19188,6 +19188,8 @@ in
+ 
+   gpsprune = callPackage ../applications/misc/gpsprune { };
+ 
++  gpxlab = libsForQt5.callPackage ../applications/misc/gpxlab { };
++
+   gpxsee = libsForQt5.callPackage ../applications/misc/gpxsee { };
+ 
+   gspell = callPackage ../development/libraries/gspell { };
