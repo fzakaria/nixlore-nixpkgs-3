@@ -1,15 +1,23 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dolt: init at 0.12.0
-Date: Sun, 15 Dec 2019 22:58:16 +0000
-Message-ID: <75693.merged.1576450696@nixpkgs.nixlore.dev>
-In-Reply-To: <75693@nixpkgs.nixlore.dev>
-References: <75693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: reduce closure size of compiled exes by splitting outputs
+Date: Sun, 15 Dec 2019 23:01:31 +0000
+Message-ID: <75719.rc358013206@nixpkgs.nixlore.dev>
+In-Reply-To: <75719.rc358011704@nixpkgs.nixlore.dev>
+References: <75719@nixpkgs.nixlore.dev> <75719.rc358011704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75693
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75719#discussion_r358013206
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as debca548f928c23d4dcb8d66098ceba693f14982.
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -91,39 +93,44 @@ let
+>      ];
+>  
+>      FLAGS = [
+> -      "--release"
+> +      # "--release"
+
+Good catch :)
