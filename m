@@ -1,40 +1,68 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixosTests.sonarr: Port tests to python
-Date: Sun, 15 Dec 2019 18:07:52 +0000
-Message-ID: <75701.patch.bcf6aa5519c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] nixosTests.quagga: Port tests to python
+Date: Sun, 15 Dec 2019 18:07:53 +0000
+Message-ID: <75701.patch.e96802ccb22f@nixpkgs.nixlore.dev>
 In-Reply-To: <75701@nixpkgs.nixlore.dev>
 References: <75701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/bcf6aa5519c041301042abf38aeff6127b7c4567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/e96802ccb22f110fe9e93783856b2aef10b14608
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/sonarr.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/quagga.nix | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/tests/sonarr.nix b/nixos/tests/sonarr.nix
-index 3e84445099ab..764a4d05b381 100644
---- a/nixos/tests/sonarr.nix
-+++ b/nixos/tests/sonarr.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ lib, ... }:
-+import ./make-test-python.nix ({ lib, ... }:
+diff --git a/nixos/tests/quagga.nix b/nixos/tests/quagga.nix
+index 6aee7ea57f03..04590aa0eb38 100644
+--- a/nixos/tests/quagga.nix
++++ b/nixos/tests/quagga.nix
+@@ -5,7 +5,7 @@
+ #
+ # All interfaces are in OSPF Area 0.
  
- with lib;
+-import ./make-test.nix ({ pkgs, ... }:
++import ./make-test-python.nix ({ pkgs, ... }:
+   let
  
-@@ -11,8 +11,8 @@ with lib;
-     { services.sonarr.enable = true; };
+     ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
+@@ -74,23 +74,23 @@ import ./make-test.nix ({ pkgs, ... }:
+       testScript =
+         { ... }:
+         ''
+-          startAll;
++          start_all()
  
-   testScript = ''
--    $machine->waitForUnit('sonarr.service');
--    $machine->waitForOpenPort('8989');
--    $machine->succeed("curl --fail http://localhost:8989/");
-+    machine.wait_for_unit("sonarr.service")
-+    machine.wait_for_open_port("8989")
-+    machine.succeed("curl --fail http://localhost:8989/")
-   '';
- })
+           # Wait for the networking to start on all machines
+-          $_->waitForUnit("network.target") foreach values %vms;
++          for machine in client, router1, router2, server:
++              machine.wait_for_unit("network.target")
+ 
+-          # Wait for OSPF to form adjacencies
+-          for my $gw ($router1, $router2) {
+-              $gw->waitForUnit("ospfd");
+-              $gw->waitUntilSucceeds("vtysh -c 'show ip ospf neighbor' | grep Full");
+-              $gw->waitUntilSucceeds("vtysh -c 'show ip route' | grep '^O>'");
+-          }
++          with subtest("Wait for OSPF to form adjacencies"):
++              for gw in router1, router2:
++                  gw.wait_for_unit("ospfd")
++                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
++                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
+ 
+-          # Test ICMP.
+-          $client->succeed("ping -c 3 server >&2");
++          with subtest("Test ICMP"):
++              client.wait_until_succeeds("ping -c 3 server >&2")
+ 
+-          # Test whether HTTP works.
+-          $server->waitForUnit("httpd");
+-          $client->succeed("curl --fail http://server/ >&2");
++          with subtest("Test whether HTTP works"):
++              server.wait_for_unit("httpd")
++              client.succeed("curl --fail http://server/ >&2")
+         '';
+     })
