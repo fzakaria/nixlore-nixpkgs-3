@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Another batch of Python 2 removals
-Date: Sun, 15 Dec 2019 13:26:30 +0000
-Message-ID: <75668.c565809568@nixpkgs.nixlore.dev>
-In-Reply-To: <75668@nixpkgs.nixlore.dev>
-References: <75668@nixpkgs.nixlore.dev>
+Subject: Re: linux_latest broken on aarch64
+Date: Sun, 15 Dec 2019 13:37:46 +0000
+Message-ID: <75650.c565810491@nixpkgs.nixlore.dev>
+In-Reply-To: <75650@nixpkgs.nixlore.dev>
+References: <75650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75668#issuecomment-565809568
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75650#issuecomment-565810491
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully built rustc and cargo with Python 3 overnight.
+Fixed in fbe321e.
