@@ -1,15 +1,15 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "szg251" <szg251@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
-Date: Sun, 15 Dec 2019 09:28:53 +0000
-Message-ID: <75620.c565792274@nixpkgs.nixlore.dev>
-In-Reply-To: <75620@nixpkgs.nixlore.dev>
-References: <75620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ecs-cli: add darwin
+Date: Sun, 15 Dec 2019 09:37:09 +0000
+Message-ID: <75588.c565792841@nixpkgs.nixlore.dev>
+In-Reply-To: <75588@nixpkgs.nixlore.dev>
+References: <75588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#issuecomment-565792274
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75588#issuecomment-565792841
+X-GitHub-Login: szg251
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all fixed. ready for re-review.
+@marsam Thank you for the review!
