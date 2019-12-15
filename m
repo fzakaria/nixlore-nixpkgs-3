@@ -1,21 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Setup hook to make Exec= paths absolute in desktop files
-Date: Sun, 15 Dec 2019 06:03:15 +0000
-Message-ID: <68035.c565781118@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2019 20:13:52 +0000
+Message-ID: <68035.c565842570@nixpkgs.nixlore.dev>
 In-Reply-To: <68035@nixpkgs.nixlore.dev>
 References: <68035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#issuecomment-565781118
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68035#issuecomment-565842570
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I realized `desktop-file-utils` has `desktop-file-edit`.
+Yes the hook rewrites already absolute paths. But of course, this PR will only enable this behavior for derivations which opt in.
 
-```
-desktop-file-edit --set-key=Exec --set-value=\"$exec %U\" $file
-```
+> if the hook's use proliferates this will be a known convention in NixOS.
 
-But it depends on `glib`, and this is just bash. So I guess @symphorien should still prefer this.
+What do you mean ?
+
+Regarding desktop-file-edit, nice finding ! Unfortunately, it does not handle several keys (see spectacle's desktop file) nor quoting, so there is little value in using it imo.
