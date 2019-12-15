@@ -1,44 +1,40 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] nixosTests.switch-test: Port tests to python
-Date: Sun, 15 Dec 2019 18:07:51 +0000
-Message-ID: <75701.patch.aeeabe0b89d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nixosTests.sonarr: Port tests to python
+Date: Sun, 15 Dec 2019 18:07:52 +0000
+Message-ID: <75701.patch.bcf6aa5519c0@nixpkgs.nixlore.dev>
 In-Reply-To: <75701@nixpkgs.nixlore.dev>
 References: <75701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/aeeabe0b89d60bda9d35e84c643ccb62ebcd7ae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75701/commits/bcf6aa5519c041301042abf38aeff6127b7c4567
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/switch-test.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ nixos/tests/sonarr.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index 0dba3697980f..7076bd77b770 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -1,6 +1,6 @@
- # Test configuration switching.
+diff --git a/nixos/tests/sonarr.nix b/nixos/tests/sonarr.nix
+index 3e84445099ab..764a4d05b381 100644
+--- a/nixos/tests/sonarr.nix
++++ b/nixos/tests/sonarr.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ lib, ... }:
++import ./make-test-python.nix ({ lib, ... }:
  
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "switch-test";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ gleber ];
-@@ -28,7 +28,11 @@ import ./make-test.nix ({ pkgs, ...} : {
-       exec env -i "$@" | tee /dev/stderr
-     '';
-   in ''
--    $machine->succeed("${stderrRunner} ${originalSystem}/bin/switch-to-configuration test");
--    $machine->succeed("${stderrRunner} ${otherSystem}/bin/switch-to-configuration test");
-+    machine.succeed(
-+        "${stderrRunner} ${originalSystem}/bin/switch-to-configuration test"
-+    )
-+    machine.succeed(
-+        "${stderrRunner} ${otherSystem}/bin/switch-to-configuration test"
-+    )
+ with lib;
+ 
+@@ -11,8 +11,8 @@ with lib;
+     { services.sonarr.enable = true; };
+ 
+   testScript = ''
+-    $machine->waitForUnit('sonarr.service');
+-    $machine->waitForOpenPort('8989');
+-    $machine->succeed("curl --fail http://localhost:8989/");
++    machine.wait_for_unit("sonarr.service")
++    machine.wait_for_open_port("8989")
++    machine.succeed("curl --fail http://localhost:8989/")
    '';
  })
