@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.09] ansible fixes for CVE-2019-10156 CVE-2019-10206 CVE-2019-14846 CVE-2019-14856 CVE-2019-14858 CVE-2019-14864
-Date: Sun, 15 Dec 2019 22:48:10 +0000
-Message-ID: <75716.merged.1576450090@nixpkgs.nixlore.dev>
-In-Reply-To: <75716@nixpkgs.nixlore.dev>
-References: <75716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] advancecomp: fix CVE-2019-9210
+Date: Sun, 15 Dec 2019 22:53:37 +0000
+Message-ID: <75723.merged.1576450417@nixpkgs.nixlore.dev>
+In-Reply-To: <75723@nixpkgs.nixlore.dev>
+References: <75723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75716
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75723
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as dfceeb0f2db61d6470734c01857e4aad39cca79d.
+Merged into master as 5f21b4b896f9c70bf871840a434cfd75b2fdec33.
