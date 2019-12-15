@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python: tox: 3.14.1 -> 3.14.2
-Date: Sun, 15 Dec 2019 17:53:58 +0000
-Message-ID: <75700.patch.5d95fcbd6ec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python: uamqp: 1.2.3 -> 1.2.4
+Date: Sun, 15 Dec 2019 17:53:59 +0000
+Message-ID: <75700.patch.6b347877bda2@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/5d95fcbd6ec57ee9fc150a139b6be0890fc01504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/6b347877bda2264e2bb404bfa8d0334edc1b1b65
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tox/default.nix | 4 ++--
+ pkgs/development/python-modules/uamqp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
-index c24343b46953..87dc5130a9c4 100644
---- a/pkgs/development/python-modules/tox/default.nix
-+++ b/pkgs/development/python-modules/tox/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
+index af1e2dc6de39..b4bbc84f372d 100644
+--- a/pkgs/development/python-modules/uamqp/default.nix
++++ b/pkgs/development/python-modules/uamqp/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "tox";
--  version = "3.14.1";
-+  version = "3.14.2";
- 
-   buildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ packaging pluggy py six virtualenv toml filelock ];
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   pname = "uamqp";
+-  version = "1.2.3";
++  version = "1.2.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bcfa3e40abc1e9b70607b56adfd976fe7dc8286ad56aab44e3151daca7d2d0d0";
-+    sha256 = "7efd010a98339209f3a8292f02909b51c58417bfc6838ab7eca14cf90f96117a";
+-    sha256 = "9d15cb12d61a6481f7de412c2d53a99f87650e0d1e5394b047aeee5514964fb8";
++    sha256 = "efb53d244bbe336557bad206f9e48159661934baeb0bfe0addfadc1f69796137";
    };
  
-   meta = with lib; {
+   buildInputs = [
