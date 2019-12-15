@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python: runway-python: 0.5.3 -> 0.5.4
-Date: Sun, 15 Dec 2019 17:53:49 +0000
-Message-ID: <75700.patch.ef3f0927ef48@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python: scipy: 1.3.2 -> 1.3.3
+Date: Sun, 15 Dec 2019 17:53:50 +0000
+Message-ID: <75700.patch.8911e95c8cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/ef3f0927ef489a2796c91701bb34e9198a27dd6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/8911e95c8cfb47c3626fd84960d943ec9dcc80e8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/runway-python/default.nix | 4 ++--
+ pkgs/development/python-modules/scipy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/runway-python/default.nix b/pkgs/development/python-modules/runway-python/default.nix
-index 3c893a9a227a..c54c5d73cf6d 100644
---- a/pkgs/development/python-modules/runway-python/default.nix
-+++ b/pkgs/development/python-modules/runway-python/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index dd561c548530..682d70df3933 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "runway-python";
--  version = "0.5.3";
-+  version = "0.5.4";
+   pname = "scipy";
+-  version = "1.3.2";
++  version = "1.3.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "30046ced74b5502eca604b1ae766fd3daa1b5ed6379fbe1210730710c752d4f6";
-+    sha256 = "c5293bca6589747db687c593b81f52dc9df8155367ffa57ddc1993a6f9d95bde";
+-    sha256 = "a03939b431994289f39373c57bbe452974a7da724ae7f9620a1beee575434da4";
++    sha256 = "64bf4e8ae0db2d42b58477817f648d81e77f0b381d0ea4427385bba3f959380a";
    };
  
-   propagatedBuildInputs = [ flask flask-cors numpy pillow gevent wget six colorcet ];
+   checkInputs = [ nose pytest ];
