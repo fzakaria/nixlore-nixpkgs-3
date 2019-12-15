@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
-Date: Sun, 15 Dec 2019 05:07:34 +0000
-Message-ID: <75680.rc357953920@nixpkgs.nixlore.dev>
-In-Reply-To: <75680.patch.7238168f4f49@nixpkgs.nixlore.dev>
-References: <75680@nixpkgs.nixlore.dev> <75680.patch.7238168f4f49@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2019 05:07:49 +0000
+Message-ID: <75680.rc357953939@nixpkgs.nixlore.dev>
+In-Reply-To: <75680.rc357953920@nixpkgs.nixlore.dev>
+References: <75680@nixpkgs.nixlore.dev> <75680.rc357953920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r357953920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r357953939
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +in
 
-I'd do this in the actual package expression.
+Unless, there's others that need this in cinnamon?
