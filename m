@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xilinx-bootgen: init at 2019-10-23
-Date: Sun, 15 Dec 2019 22:55:05 +0000
-Message-ID: <75722.merged.1576450505@nixpkgs.nixlore.dev>
-In-Reply-To: <75722@nixpkgs.nixlore.dev>
-References: <75722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dolt: init at 0.12.0
+Date: Sun, 15 Dec 2019 22:58:16 +0000
+Message-ID: <75693.merged.1576450696@nixpkgs.nixlore.dev>
+In-Reply-To: <75693@nixpkgs.nixlore.dev>
+References: <75693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75722
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75693
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39b20f0986d483ac5a7a21e632b5dbf81310f8c5.
+Merged into master as debca548f928c23d4dcb8d66098ceba693f14982.
