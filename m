@@ -1,22 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: build with gtk3
-Date: Sun, 15 Dec 2019 00:17:07 +0000
-Message-ID: <75657.rc357945556@nixpkgs.nixlore.dev>
-In-Reply-To: <75657.patch.ac1a5ac2dbe6@nixpkgs.nixlore.dev>
-References: <75657@nixpkgs.nixlore.dev> <75657.patch.ac1a5ac2dbe6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
+Date: Sun, 15 Dec 2019 00:20:10 +0000
+Message-ID: <75620.rc357945653@nixpkgs.nixlore.dev>
+In-Reply-To: <75620.patch.dfc9845838ee@nixpkgs.nixlore.dev>
+References: <75620@nixpkgs.nixlore.dev> <75620.patch.dfc9845838ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75657#discussion_r357945556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#discussion_r357945653
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
-> @@ -1,18 +1,23 @@
-> -{stdenv, fetchurl, gtk2, gperf, pkgconfig, bzip2, tcl, tk, judy, xz}:
-> +{stdenv, fetchurl, gtk3, gperf, pkgconfig, bzip2, tcl, tk, judy, xz}:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14864,6 +14864,16 @@ in
+> [...]
+> +    # Redwax collection 
+> +    mod_ca = callPackage ../servers/http/apache-modules/mod_ca { };
+> +    mod_crl = callPackage ../servers/http/apache-modules/mod_crl { };
+> +    mod_csr = callPackage ../servers/http/apache-modules/mod_csr { };
+> +    mod_ocsp = callPackage ../servers/http/apache-modules/mod_ocsp{ };
+> +    mod_scep = callPackage ../servers/http/apache-modules/mod_scep { };
+> +    mod_pkcs12= callPackage ../servers/http/apache-modules/mod_pkcs12 { };
+> +    mod_spkac= callPackage ../servers/http/apache-modules/mod_spkac { };
 
-```suggestion
-{ stdenv, fetchurl, gtk3, gperf, pkgconfig, bzip2, tcl, tk, judy, xz }:
-```
+whitespace issue here
