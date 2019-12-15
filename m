@@ -1,36 +1,15 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-iris: 3.42.2 -> 3.43.0
-Date: Sun, 15 Dec 2019 20:17:20 +0000
-Message-ID: <75712.patch.73d577b0fd55@nixpkgs.nixlore.dev>
-In-Reply-To: <75712@nixpkgs.nixlore.dev>
-References: <75712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-gone: 0.1.2 -> 0.2.0
+Date: Sun, 15 Dec 2019 20:21:19 +0000
+Message-ID: <75675.merged.1576441279@nixpkgs.nixlore.dev>
+In-Reply-To: <75675@nixpkgs.nixlore.dev>
+References: <75675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75712/commits/73d577b0fd554c4fc615be5a934666277d73bc39
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75675
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/iris.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
-index 37e233b5e9ec..88cdde2ceb2a 100644
---- a/pkgs/applications/audio/mopidy/iris.nix
-+++ b/pkgs/applications/audio/mopidy/iris.nix
-@@ -2,11 +2,11 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "Mopidy-Iris";
--  version = "3.42.2";
-+  version = "3.43.0";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "1v1dy857kxxn1si0x7p3qz63l1af5pln1jji1f7fis6id8iy7wfm";
-+    sha256 = "1qg9xyjf27dp0810h4kdliyfb8r3kvi37lq8r93d01xwfphdzs05";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 6b3720b395f6dbdaa5a7ca99adcfb9ff8c982706.
