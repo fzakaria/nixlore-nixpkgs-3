@@ -1,35 +1,48 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-gone: 0.1.2 -> 0.2.0
-Date: Sun, 15 Dec 2019 02:17:24 +0000
-Message-ID: <75675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-gone: 0.1.2 -> 0.2.0
+Date: Sun, 15 Dec 2019 02:17:25 +0000
+Message-ID: <75675.patch.fb112af09ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <75675@nixpkgs.nixlore.dev>
+References: <75675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75675/commits/fb112af09ebd458ecca313dff79292cd21b9cc99
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75675
-base-commit: 928bc00ec4ba8a4d42c9db64b85fd0145402fae8
+ .../version-management/git-and-tools/git-gone/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-gone/default.nix b/pkgs/applications/version-management/git-and-tools/git-gone/default.nix
+index d445e0181f43..4e13d0fb497e 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-gone/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-gone/default.nix
+@@ -2,21 +2,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "git-gone";
+-  version = "0.1.2";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lunaryorn";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0vgkx227wpg9l2zza6446wzshjhnrhba3qhabibn4gg8wwcqmmxf";
++    sha256 = "11b0adh46fr0j61pz286pycqz15m1b9pfvlz7z08cd0gw526l3f0";
+   };
+ 
+-  cargoSha256 = "11h2whlgjhg3j98a9w9k29njj89wx93w0dcyf981985flin709sx";
++  cargoSha256 = "1s3v5p6qgz74sh34gvajf453fsgl13sds4v8hz8c6ivipz4hpby2";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+   buildInputs = [ openssl ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ curl libiconv Security ];
++    ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
+   meta = with stdenv.lib; {
+     description = "Cleanup stale Git branches of pull requests";
