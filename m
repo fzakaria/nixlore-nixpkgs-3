@@ -1,12 +1,12 @@
 From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crystal: reduce closure size of compiled exes by splitting outputs
-Date: Sun, 15 Dec 2019 23:01:31 +0000
-Message-ID: <75719.rc358013206@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2019 23:02:20 +0000
+Message-ID: <75719.rc358013252@nixpkgs.nixlore.dev>
 In-Reply-To: <75719.rc358011704@nixpkgs.nixlore.dev>
 References: <75719@nixpkgs.nixlore.dev> <75719.rc358011704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75719#discussion_r358013206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75719#discussion_r358013252
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      "--release"
 > +      # "--release"
 
-Good catch :)
+Had that there to speed up compiles during testing.
