@@ -1,19 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gebaar-libinput: init at 0.0.5
+Subject: Re: [PATCH 0/1] sundials: 4.1.0 -> 5.0.0
 Date: Sun, 15 Dec 2019 09:30:36 +0000
-Message-ID: <74896.rc357965475@nixpkgs.nixlore.dev>
-In-Reply-To: <74896.patch.435b929d52c1@nixpkgs.nixlore.dev>
-References: <74896@nixpkgs.nixlore.dev> <74896.patch.435b929d52c1@nixpkgs.nixlore.dev>
+Message-ID: <74988.c565792374@nixpkgs.nixlore.dev>
+In-Reply-To: <74988@nixpkgs.nixlore.dev>
+References: <74988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74896#discussion_r357965475
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74988#issuecomment-565792374
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/gebaar-libinput/default.nix b/pkgs/tools/inputmethods/gebaar-libinput/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, lib, fetchFromGitHub, pkgconfig, cmake, libinput, zlib }:
+> scikits-odes 2.5.0 was released, which should work with sundials 4.1.
+> 
+> There were plans on removing `pkgs/development/libraries/sundials/3.x.nix`, meaning this would bump sundials for scikits-odes, too.
+> @idontgetoutmuch did you check if scikits-odes builds with sundials 5.x, too?
 
-Not a big deal, but personally I like these to be at least separated with a blank line before the `mkDerivation`, or even better - put each argument in it's own line.
+It does *not* build with sundials 5.0 - the maintainer(s) of scikits-odes will need to do something as the directory structure / naming conventions have changed. See https://github.com/bmcage/odes/issues/98#issuecomment-565792712.
