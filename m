@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python: statsmodels: 0.10.1 -> 0.10.2
-Date: Sun, 15 Dec 2019 17:53:55 +0000
-Message-ID: <75700.patch.e2db90be3d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python: testfixtures: 6.10.2 -> 6.10.3
+Date: Sun, 15 Dec 2019 17:53:56 +0000
+Message-ID: <75700.patch.56ce4f46ac90@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/e2db90be3d985781afd016304c0b190c5227fe04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/56ce4f46ac908b7be40a1701712d70f38545e164
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/statsmodels/default.nix | 4 ++--
+ pkgs/development/python-modules/testfixtures/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/statsmodels/default.nix b/pkgs/development/python-modules/statsmodels/default.nix
-index 46daaa21a995..e45ccdd49c67 100644
---- a/pkgs/development/python-modules/statsmodels/default.nix
-+++ b/pkgs/development/python-modules/statsmodels/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
+index caad49409043..8fca654632e0 100644
+--- a/pkgs/development/python-modules/testfixtures/default.nix
++++ b/pkgs/development/python-modules/testfixtures/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "statsmodels";
--  version = "0.10.1";
-+  version = "0.10.2";
+   pname = "testfixtures";
+-  version = "6.10.2";
++  version = "6.10.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "320659a80f916c2edf9dfbe83512d9004bb562b72eedb7d9374562038697fa10";
-+    sha256 = "9cd2194c6642a8754e85f9a6e6912cdf996bebf6ff715d3cc67f65dadfd37cc9";
+-    sha256 = "c0eb9d20ce3b53e0cf543da7c46c263cc9792f13223def8b26edb6180ecdc895";
++    sha256 = "8f22100d4fb841b958f64e71c8820a32dc46f57d4d7e077777b932acd87b7327";
    };
  
-   checkInputs = with self; [ nose ];
+   checkInputs = [ pytest mock sybil zope_component twisted ];
