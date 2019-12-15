@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python: mysqlclient: 1.4.5 -> 1.4.6
-Date: Sun, 15 Dec 2019 17:53:25 +0000
-Message-ID: <75700.patch.84e0764b45e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python: nest_asyncio: 1.2.0 -> 1.2.1
+Date: Sun, 15 Dec 2019 17:53:26 +0000
+Message-ID: <75700.patch.41d8d9eec79d@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/84e0764b45e24166eb25a6279b807ab23bea7b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/41d8d9eec79d587ac2a6adaaf5852f1858984ed6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mysqlclient/default.nix | 4 ++--
+ pkgs/development/python-modules/nest-asyncio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mysqlclient/default.nix b/pkgs/development/python-modules/mysqlclient/default.nix
-index b2af7bded1c1..72bf06893edd 100644
---- a/pkgs/development/python-modules/mysqlclient/default.nix
-+++ b/pkgs/development/python-modules/mysqlclient/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
+index 3dec538c6d3c..a88c07c99687 100644
+--- a/pkgs/development/python-modules/nest-asyncio/default.nix
++++ b/pkgs/development/python-modules/nest-asyncio/default.nix
+@@ -5,13 +5,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "mysqlclient";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   nativeBuildInputs = [
-     libmysqlclient
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+-  version = "1.2.0";
++  version = "1.2.1";
+   pname = "nest_asyncio";
+   disabled = !(pythonAtLeast "3.5");
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e80109b0ae8d952b900b31b623181532e5e89376d707dcbeb63f99e69cefe559";
-+    sha256 = "f3fdaa9a38752a3b214a6fe79d7cae3653731a53e577821f9187e67cbecb2e16";
+-    sha256 = "f5b22dd23ee6195cea509c344d9ec34274f45bff078d8f18e9dc322dc74c6008";
++    sha256 = "7d4d7c1ca2aad0e5c2706d0222c8ff006805abfd05caa97e6127c8811d0f6adc";
    };
  
    meta = with stdenv.lib; {
