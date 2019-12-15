@@ -1,21 +1,15 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Sun, 15 Dec 2019 14:02:07 +0000
-Message-ID: <75522.rc357981045@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc356872207@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc356872207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdeApplications: kcalcore dependencies fix
+Date: Sun, 15 Dec 2019 15:13:50 +0000
+Message-ID: <75533.merged.1576422830@nixpkgs.nixlore.dev>
+In-Reply-To: <75533@nixpkgs.nixlore.dev>
+References: <75533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r357981045
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75533
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -1,42 +1,57 @@
-> -{ stdenv, fetchurl, pkgs, lib }:
-> +{
-> +  stdenv, fetchurl, lib,
-
-not a huge fan what the `nixpkgs-fmt` output looks like, but did it anyways.
+Merged into staging-next as 2abd0a559c6653f00d8dd2b73068c5c321be690c.
