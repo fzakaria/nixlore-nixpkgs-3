@@ -1,36 +1,52 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.pdfminer: 20181108 -> 20191020
-Date: Sun, 15 Dec 2019 22:33:48 +0000
-Message-ID: <75725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.pdfminer: 20181108 -> 20191020
+Date: Sun, 15 Dec 2019 22:33:49 +0000
+Message-ID: <75725.patch.b75e9a9e9909@nixpkgs.nixlore.dev>
+In-Reply-To: <75725@nixpkgs.nixlore.dev>
+References: <75725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75725/commits/b75e9a9e9909b2b3421c61991b1375142e9aab53
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: https://github.com/pdfminer/pdfminer.six/releases/tag/20191020
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75725
-base-commit: 0f783bc7ca08766fef2d059093274051c097a6a9
+ .../python-modules/pdfminer_six/default.nix        | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pdfminer_six/default.nix b/pkgs/development/python-modules/pdfminer_six/default.nix
+index 57023e786f05..18fb09acb619 100644
+--- a/pkgs/development/python-modules/pdfminer_six/default.nix
++++ b/pkgs/development/python-modules/pdfminer_six/default.nix
+@@ -1,21 +1,23 @@
+-{ stdenv, buildPythonPackage, python, fetchFromGitHub, six, pycryptodome, chardet, nose, pytest, sortedcontainers }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, isPy3k, six, pycryptodome, chardet, nose, sortedcontainers }:
+ 
+ buildPythonPackage rec {
+   pname = "pdfminer_six";
+-  version = "20181108";
++  version = "20191020";
+ 
++  # No tests in PyPi Tarball
+   src = fetchFromGitHub {
+     owner = "pdfminer";
+     repo = "pdfminer.six";
+     rev = version;
+-    sha256 = "1v8pcx43fgidv1g54s92k85anvcss08blkhm4yi1hn1ybl0mmw6c";
++    sha256 = "1fqn4ilcscvw6ws9a1yqiprha9d3rgw3d0280clkbk6s4l26wm9h";
+   };
+ 
+-  propagatedBuildInputs = [ six pycryptodome chardet sortedcontainers ];
++  propagatedBuildInputs = [ six pycryptodome sortedcontainers ]
++    ++ stdenv.lib.optionals isPy3k [ chardet ];
+ 
+-  checkInputs = [ nose pytest ];
++  checkInputs = [ nose ];
+   checkPhase = ''
+-    ${python.interpreter} -m pytest
++    nosetests
+   '';
+ 
+   meta = with stdenv.lib; {
