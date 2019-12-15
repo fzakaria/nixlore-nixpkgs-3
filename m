@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add and update vim plugins
-Date: Sun, 15 Dec 2019 23:55:08 +0000
-Message-ID: <75683.c565860506@nixpkgs.nixlore.dev>
-In-Reply-To: <75683@nixpkgs.nixlore.dev>
-References: <75683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: fix desktop icon
+Date: Sun, 15 Dec 2019 23:57:39 +0000
+Message-ID: <75682.c565860704@nixpkgs.nixlore.dev>
+In-Reply-To: <75682@nixpkgs.nixlore.dev>
+References: <75682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75683#issuecomment-565860506
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75682#issuecomment-565860704
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@softinio no, having a single PR is fine, it just needs to adhere to https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs
+> @Kiwi I actually had to add the `StartupWMClass` for gnome3. IIRC, this is what we have to do for the silly electron apps smirk
 
-You should have one commit where you run the update script. Then a commit for each package you add. each plugin addition can be thought of a separate package
+Oh. Well now we know. I wouldn't be able to check anyway because gnome3 has never worked when I've tried it so. :(
