@@ -1,27 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
-Date: Sun, 15 Dec 2019 23:17:44 +0000
-Message-ID: <75721.rc358014241@nixpkgs.nixlore.dev>
-In-Reply-To: <75721.patch.98d562f0b347@nixpkgs.nixlore.dev>
-References: <75721@nixpkgs.nixlore.dev> <75721.patch.98d562f0b347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pango: fix build on darwin
+Date: Sun, 15 Dec 2019 23:19:37 +0000
+Message-ID: <75727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#discussion_r358014241
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75727
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-> @@ -464,33 +464,27 @@ let
-> [...]
-> -          "Some virtual interface has not been properly cleaned:\n",
-> -          "$residue\n"
-> -        );
-> +        machine.start()
-> +        machine.wait_for_unit("network-online.target")
-> +
-> +        with subtest("Test interfaces set up"):
-> +            assert targetList in machine.succeed("ip tuntap list | sort")
+###### Motivation for this change
+See: https://hydra.nixos.org/build/108289330
 
-Can you preserve the original error message, here?
+Fixes https://github.com/NixOS/nixpkgs/issues/75748
+
+harfbuzz upstream enables CoreText by default on darwin https://github.com/harfbuzz/harfbuzz/blob/80762cc4d0663a9ca465e94e73424e3b352de24c/CMakeLists.txt#L41
+Should we set `withCoreText ? stdenv.isDarwin` in the harfbuzz expression? https://github.com/NixOS/nixpkgs/blob/52e9024849420f9727bac13f073db5b9bec9af7b/pkgs/development/libraries/harfbuzz/default.nix#L4
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @raskin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75727
+base-commit: debca548f928c23d4dcb8d66098ceba693f14982
