@@ -1,36 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] nghttp2: 1.39.2 -> 1.40.0
-Date: Sun, 15 Dec 2019 17:54:08 +0000
-Message-ID: <75700.patch.d67f29261dd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] unbound: install headers etc for libevent support as postInstall step
+Date: Sun, 15 Dec 2019 17:54:09 +0000
+Message-ID: <75700.patch.d17ecebcf043@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/d67f29261dd2b44676e0af1b525a1d7c61bdac14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/d17ecebcf0430ac3e138feeaa33ca4a2c04aac49
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nghttp2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/unbound/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-index 04018f0e80b5..57ed58912751 100644
---- a/pkgs/development/libraries/nghttp2/default.nix
-+++ b/pkgs/development/libraries/nghttp2/default.nix
-@@ -20,11 +20,11 @@ let inherit (stdenv.lib) optional; in
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index 08e2e07581b4..18d9defdd946 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -34,6 +34,10 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "nghttp2";
--  version = "1.39.2";
-+  version = "1.40.0";
+   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
  
-   src = fetchurl {
-     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "1l51q8xqg7d7y9413z8l0scxgbbl1qkwgq4f09jqb31j492kx8lj";
-+    sha256 = "0kyrgd4s2pq51ps5z385kw1hn62m8qp7c4h6im0g4ibrf89qwxc2";
-   };
- 
-   outputs = [ "bin" "out" "dev" "lib" ];
++  postInstall = ''
++    make unbound-event-install
++  '';
++
+   preFixup = stdenv.lib.optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl) # XXX: revisit
+     # Build libunbound again, but only against nettle instead of openssl.
+     # This avoids gnutls.out -> unbound.lib -> openssl.out.
