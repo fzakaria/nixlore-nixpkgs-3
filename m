@@ -1,40 +1,35 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: add thefloweringash (myself) as maintainer
-Date: Sun, 15 Dec 2019 12:36:15 +0000
-Message-ID: <75691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: add thefloweringash (myself) as maintainer
+Date: Sun, 15 Dec 2019 12:36:16 +0000
+Message-ID: <75691.patch.b29e3582acc1@nixpkgs.nixlore.dev>
+In-Reply-To: <75691@nixpkgs.nixlore.dev>
+References: <75691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75691/commits/b29e3582acc18e37b892c5e511538c75f8fc7f9e
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I have an interest in making Chromium available on Aarch64. I'm adding
 myself here on a recommendation from @ivan [1].
 
 [1] https://github.com/NixOS/nixpkgs/pull/74015#issuecomment-565780595
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ivan @bendlas
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75691
-base-commit: 86ed15dcce7de9c9cac5755663b622142a89d76d
+ pkgs/applications/networking/browsers/chromium/browser.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index ad7fa78527cd..bbfce71a115c 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -61,7 +61,7 @@ mkChromiumDerivation (base: rec {
+   meta = {
+     description = "An open source web browser from Google";
+     homepage = http://www.chromium.org/;
+-    maintainers = with maintainers; [ bendlas ivan ];
++    maintainers = with maintainers; [ bendlas ivan thefloweringash ];
+     license = if enableWideVine then licenses.unfree else licenses.bsd3;
+     platforms = platforms.linux;
+     hydraPlatforms = if channel == "stable" then ["aarch64-linux" "x86_64-linux"] else [];
