@@ -1,15 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual improvements
-Date: Sun, 15 Dec 2019 21:19:44 +0000
-Message-ID: <75003.c565847912@nixpkgs.nixlore.dev>
-In-Reply-To: <75003@nixpkgs.nixlore.dev>
-References: <75003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnnl: init at 1.1.2
+Date: Sun, 15 Dec 2019 21:26:28 +0000
+Message-ID: <74893.c565848498@nixpkgs.nixlore.dev>
+In-Reply-To: <74893@nixpkgs.nixlore.dev>
+References: <74893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75003#issuecomment-565847912
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74893#issuecomment-565848498
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a reasonable idea too. Would you imagine that new section to be in the NixOS manual as well, or the Nix manual?
+@FRidh what about a different package set where mkl is enabled? kinda like `pkgsMusl` where the overlay just make all the packages which support mkl now build with mkl. 
+
+something like:
+```
+python3Packages.pkgsMKL
+```
