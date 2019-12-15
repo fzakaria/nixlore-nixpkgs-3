@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python: parameterized: 0.7.0 -> 0.7.1
-Date: Sun, 15 Dec 2019 17:53:30 +0000
-Message-ID: <75700.patch.784366da8e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python: passlib: 1.7.1 -> 1.7.2
+Date: Sun, 15 Dec 2019 17:53:31 +0000
+Message-ID: <75700.patch.e3b6c99310e7@nixpkgs.nixlore.dev>
 In-Reply-To: <75700@nixpkgs.nixlore.dev>
 References: <75700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/784366da8e837cd8a42304f5645a5882072bf507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75700/commits/e3b6c99310e7367d63508f600c90d32180774f38
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/parameterized/default.nix | 4 ++--
+ pkgs/development/python-modules/passlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parameterized/default.nix b/pkgs/development/python-modules/parameterized/default.nix
-index b930b8dcd179..f5dd38cc743b 100644
---- a/pkgs/development/python-modules/parameterized/default.nix
-+++ b/pkgs/development/python-modules/parameterized/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/passlib/default.nix b/pkgs/development/python-modules/passlib/default.nix
+index 6f82c446a1ff..e49ad50d91f4 100644
+--- a/pkgs/development/python-modules/passlib/default.nix
++++ b/pkgs/development/python-modules/passlib/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "parameterized";
--  version = "0.7.0";
-+  version = "0.7.1";
+   pname = "passlib";
+-  version = "1.7.1";
++  version = "1.7.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d8c8837fb677ed2d5a93b9e2308ce0da3aeb58cf513120d501e0b7af14da78d5";
-+    sha256 = "6a94dbea30c6abde99fd4c2f2042c1bf7f980e48908bf92ead62394f93cf57ed";
+-    sha256 = "3d948f64138c25633613f303bcc471126eae67c04d5e3f6b7b8ce6242f8653e0";
++    sha256 = "8d666cef936198bc2ab47ee9b0410c94adf2ba798e5a84bf220be079ae7ab6a8";
    };
  
-   # Tests require some python3-isms but code works without.
+   checkInputs = [ nose ];
