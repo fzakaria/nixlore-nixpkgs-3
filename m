@@ -1,53 +1,29 @@
-From: "Burke Libbey" <burke@libbey.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby-modules: parse build_flags correctly:
-Date: Mon, 16 Dec 2019 22:56:48 +0000
-Message-ID: <75804.patch.3d542da9081f@nixpkgs.nixlore.dev>
-In-Reply-To: <75804@nixpkgs.nixlore.dev>
-References: <75804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
+Date: Mon, 16 Dec 2019 23:01:52 +0000
+Message-ID: <75798.rc358512072@nixpkgs.nixlore.dev>
+In-Reply-To: <75798.patch.cdbf3f78bfd1@nixpkgs.nixlore.dev>
+References: <75798@nixpkgs.nixlore.dev> <75798.patch.cdbf3f78bfd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75804/commits/3d542da9081fafe7b7b3ccc5fae4b12dad49d6af
-X-GitHub-Login: burke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#discussion_r358512072
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In building a gem whose native extension is a Rakefile, the previous
-version of this code will call essentially `rake ""`, when it means to
-call `rake`.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -67,25 +68,29 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    "-DARROW_BUILD_TESTS=ON"
+> +    "-DARROW_BUILD_TESTS=${if static then "OFF" else "ON"}"
+>      "-DARROW_DEPENDENCY_SOURCE=SYSTEM"
+> +    "-DARROW_JEMALLOC=${if static then "OFF" else "ON"}"
+>      "-DARROW_PARQUET=ON"
+>      "-DARROW_PLASMA=ON"
+> -    "-DARROW_PYTHON=ON"
+> +    "-DARROW_PYTHON=${if static then "OFF" else "ON"}"
 
-This change converts `""` into `[]` rather than `[""]`.
----
- pkgs/development/ruby-modules/gem/nix-bundle-install.rb | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+For each case where you disable a feature on `static`, please add a comment on why the feature is disabled (e.g. because upstream doesn't support that feature in combination with static builds, or because the dependencies aren't packaged accordingly in nixpkgs, etc.).
 
-diff --git a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-index 142d2da9bee2..0d501bd9add7 100644
---- a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-+++ b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-@@ -5,6 +5,7 @@ require 'rubygems/command'
- require 'fileutils'
- require 'pathname'
- require 'tmpdir'
-+require 'shellwords'
- 
- if defined?(Encoding.default_internal)
-   Encoding.default_internal = Encoding::UTF_8
-@@ -31,7 +32,7 @@ bin_dir = File.join(ENV["out"], "bin")
- type        = ARGV[0]
- name        = ARGV[1]
- version     = ARGV[2]
--build_flags = ARGV[3]
-+build_flags = Shellwords.split(ARGV[3])
- if type == "git"
-   uri         = ARGV[4]
-   REPO        = ARGV[5]
-@@ -117,7 +118,7 @@ else
-   source = Bundler::Source::Path.new(options)
- end
- spec = source.specs.search_all(name).first
--Bundler.rubygems.with_build_args [build_flags] do
-+Bundler.rubygems.with_build_args build_flags do
-   source.install(spec)
- end
- 
+This is so that this knowledge you gained on the way to this is not lost to the next person who may want to work on enabling that feature in conjunction with static builds.
