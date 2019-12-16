@@ -1,15 +1,22 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhance the Agda builder
-Date: Fri, 13 Dec 2019 09:52:08 +0000
-Message-ID: <60271.c565376254@nixpkgs.nixlore.dev>
-In-Reply-To: <60271@nixpkgs.nixlore.dev>
-References: <60271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/misc/mosquitto-go-auth: init at 0.2.0
+Date: Mon, 16 Dec 2019 16:18:42 +0000
+Message-ID: <60376.rc358326775@nixpkgs.nixlore.dev>
+In-Reply-To: <60376.patch.4372c2a37620@nixpkgs.nixlore.dev>
+References: <60376@nixpkgs.nixlore.dev> <60376.patch.4372c2a37620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60271#issuecomment-565376254
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60376#discussion_r358326775
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@langston-barrett can your project be merged into `nixpkgs`? Also, there is a PR here: https://github.com/NixOS/nixpkgs/pull/39318
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2921,6 +2921,11 @@
+>      github = "marcweber";
+>      name = "Marc Weber";
+>    };
+> +	marenz = {
+
+Indentation...
