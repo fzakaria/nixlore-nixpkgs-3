@@ -1,44 +1,17 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dockerTools.buildLayeredImage: Exclude top level implementation detail layers
-Date: Mon, 16 Dec 2019 18:23:01 +0000
-Message-ID: <75781.patch.12e24163803c@nixpkgs.nixlore.dev>
-In-Reply-To: <75781@nixpkgs.nixlore.dev>
-References: <75781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Update mailman, postorius, and hyperkitty to their respective latest versions
+Date: Mon, 16 Dec 2019 18:24:14 +0000
+Message-ID: <75782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75781/commits/12e24163803c2bd0051d93fe2957351eb8046735
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75782
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Unfortunately, this update broke the test suite of `postorious`. I have no idea why, but it seems like the suite attempts to connect to some local service that's not running in the Nix build sandbox.
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index eb3863bcfbad..bdc4f6434ed5 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -287,6 +287,12 @@ rec {
-   # unless there are more paths than $maxLayers. In that case, create
-   # $maxLayers-1 for the most popular layers, and smush the remainaing
-   # store paths in to one final layer.
-+  #
-+  # NOTE: the `closures` parameter is a list of closures to include.
-+  # The TOP LEVEL store paths themselves will never be present in the
-+  # resulting image. At this time (2019-12-16) none of these layers
-+  # are appropriate to include, as they are all created as
-+  # implementation details of dockerTools.
-   mkManyPureLayers = {
-     name,
-     # Files to add to the layer.
-@@ -327,7 +333,7 @@ rec {
-       # code behaves properly when the number of layers equals:
-       #      maxLayers-1, maxLayers, and maxLayers+1
-       paths() {
--        cat $paths
-+        cat $paths ${lib.concatMapStringsSep " " (path: "| grep -v ${path}") (closures ++ [ overallClosure ])}
-       }
- 
-       paths | head -n $((maxLayers - 1)) | cat -n | xargs -P$NIX_BUILD_CORES -n2 ${storePathToLayer}
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75782
+base-commit: 7891f3d7062ef606c68b2ca431c67dacf8b324fa
