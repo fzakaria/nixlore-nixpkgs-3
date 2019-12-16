@@ -1,61 +1,91 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] sslscan: enabling scanning for sslv3
-Date: Mon, 16 Dec 2019 20:55:55 +0000
-Message-ID: <75794.patch.cf29a5ea98b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] rs: init at 20200313
+Date: Mon, 16 Dec 2019 20:55:56 +0000
+Message-ID: <75794.patch.d344ad2483a7@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/cf29a5ea98b805a437f5c416a83654d186ea0cf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/d344ad2483a786a0eca181670cd76de5df6aad93
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openssl/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix                | 5 ++++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/text/rs/default.nix  | 52 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/text/rs/default.nix
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 322034b9fa7c..25cf73e874ab 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchurl, buildPackages, perl, coreutils
- , withCryptodev ? false, cryptodev
- , enableSSL2 ? false
-+, enableSSL3 ? false
- , static ? false
- }:
- 
-@@ -76,6 +77,7 @@ let
-       "-DHAVE_CRYPTODEV"
-       "-DUSE_CRYPTODEV_DIGESTS"
-     ] ++ stdenv.lib.optional enableSSL2 "enable-ssl2"
-+      ++ stdenv.lib.optional enableSSL3 "enable-ssl3"
-       ++ stdenv.lib.optional (versionAtLeast version "1.1.0" && stdenv.hostPlatform.isAarch64) "no-afalgeng"
-       # OpenSSL needs a specific `no-shared` configure flag.
-       # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
-@@ -164,5 +166,4 @@ in {
-     ];
-     withDocs = true;
-   };
--
- }
+diff --git a/pkgs/tools/text/rs/default.nix b/pkgs/tools/text/rs/default.nix
+new file mode 100644
+index 000000000000..bd141f491d41
+--- /dev/null
++++ b/pkgs/tools/text/rs/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchurl, libbsd }:
++
++stdenv.mkDerivation rec {
++  pname = "rs";
++  version = "20200313";
++
++  src = fetchurl {
++    url = "https://www.mirbsd.org/MirOS/dist/mir/rs/${pname}-${version}.tar.gz";
++    sha256 = "0gxwlfk7bzivpp2260w2r6gkyl7vdi05cggn1fijfnp8kzf1b4li";
++  };
++
++  buildInputs = [ libbsd ];
++
++  buildPhase = ''
++    ${stdenv.cc}/bin/cc utf8.c rs.c -o rs -lbsd
++  '';
++
++  installPhase = ''
++    install -Dm 755 rs -t $out/bin
++    install -Dm 644 rs.1 -t $out/share/man/man1
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Reshape a data array from standard input";
++    longDescription = ''
++      rs reads the standard input, interpreting each line as a row of blank-
++      separated entries in an array, transforms the array according to the op-
++      tions, and writes it on the standard output. With no arguments (argc < 2)
++      it transforms stream input into a columnar format convenient for terminal
++      viewing, i.e. if the length (in bytes!) of the first line is smaller than
++      the display width, -et is implied, -t otherwise.
++
++      The shape of the input array is deduced from the number of lines and the
++      number of columns on the first line. If that shape is inconvenient, a more
++      useful one might be obtained by skipping some of the input with the -k
++      option. Other options control interpretation of the input columns.
++
++      The shape of the output array is influenced by the rows and cols specifi-
++      cations, which should be positive integers. If only one of them is a po-
++      sitive integer, rs computes a value for the other which will accommodate
++      all of the data. When necessary, missing data are supplied in a manner
++      specified by the options and surplus data are deleted. There are options
++      to control presentation of the output columns, including transposition of
++      the rows and columns.
++    '';
++
++    homepage = "https://www.mirbsd.org/htman/i386/man1/rs.htm";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bdee77cb913..6a9ff8b71110 100644
+index 6a9ff8b71110..807c6e99e663 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6744,7 +6744,10 @@ in
-   sshpass = callPackage ../tools/networking/sshpass { };
+@@ -6203,6 +6203,8 @@ in
  
-   sslscan = callPackage ../tools/security/sslscan {
--    openssl = openssl_1_0_2.override { enableSSL2 = true; };
-+    openssl = openssl_1_0_2.override {
-+      enableSSL2 = true;
-+      enableSSL3 = true;
-+    };
-   };
+   richgo = callPackage ../development/tools/richgo {  };
  
-   sslmate = callPackage ../development/tools/sslmate { };
++  rs = callPackage ../tools/text/rs { };
++
+   rst2html5 = callPackage ../tools/text/rst2html5 { };
+ 
+   rt = callPackage ../servers/rt { };
