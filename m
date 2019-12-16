@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Mon, 16 Dec 2019 00:03:36 +0000
-Message-ID: <74091.rc358017263@nixpkgs.nixlore.dev>
-In-Reply-To: <74091.rc353995612@nixpkgs.nixlore.dev>
-References: <74091@nixpkgs.nixlore.dev> <74091.rc353995612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doas: 6.0 -> 6.6
+Date: Mon, 16 Dec 2019 03:34:30 +0000
+Message-ID: <74184.c565891652@nixpkgs.nixlore.dev>
+In-Reply-To: <74184@nixpkgs.nixlore.dev>
+References: <74184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#discussion_r358017263
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74184#issuecomment-565891652
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +        sys.exit(run())
-> +    '';
-> +
-> +    postInstall = ''
-> +      gpath=$out/bin/gunicornMlflow
-> +      cp ${gunicornScript} $gpath
-> +      chmod 555 $gpath
-> +  '';
-
-and leave `python-modules/mlflow/default.nix` to be a vanilla python package
+The CVEs mentioned seem to be for https://github.com/slicer69/doas while the package we have at hand is https://github.com/Duncaen/OpenDoas.
