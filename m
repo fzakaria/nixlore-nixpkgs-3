@@ -1,58 +1,54 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mailman: drop package for obsolete version 2.x
-Date: Mon, 16 Dec 2019 18:24:15 +0000
-Message-ID: <75782.patch.dde1b0e90c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mailman-hyperkitty: update from version 1.2.2 to 1.3.1
+Date: Mon, 16 Dec 2019 18:24:16 +0000
+Message-ID: <75782.patch.f6c845c8d9cf@nixpkgs.nixlore.dev>
 In-Reply-To: <75782@nixpkgs.nixlore.dev>
 References: <75782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75782/commits/dde1b0e90c49912a02b835f2f49a8e5d541a4b57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75782/commits/f6c845c8d9cfb54562780c679c1d146f411e5ce8
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/mailman/default.nix | 33 ---------------------------
- 1 file changed, 33 deletions(-)
- delete mode 100644 pkgs/servers/mail/mailman/default.nix
+ pkgs/servers/mail/mailman/hyperkitty.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/mail/mailman/default.nix b/pkgs/servers/mail/mailman/default.nix
-deleted file mode 100644
-index e9f66b92be29..000000000000
---- a/pkgs/servers/mail/mailman/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ stdenv, fetchurl, python2 }:
--
--stdenv.mkDerivation rec {
--  pname = "mailman";
--  version = "2.1.29";
--
--  src = fetchurl {
--    url = "mirror://gnu/mailman/${pname}-${version}.tgz";
--    sha256 = "0b0dpwf6ap260791c7lg2vpw30llf19hymbf2hja3s016rqp5243";
--  };
--
--  buildInputs = [ python2 python2.pkgs.dnspython ];
--
--  patches = [ ./fix-var-prefix.patch ];
--
--  configureFlags = [
--    "--without-permcheck"
--    "--with-cgi-ext=.cgi"
--    "--with-var-prefix=/var/lib/mailman"
--  ];
--
--  installTargets = "doinstall"; # Leave out the 'update' target that's implied by 'install'.
--
--  makeFlags = [ "DIRSETGID=:" ];
--
--  meta = {
--    homepage = https://www.gnu.org/software/mailman/;
--    description = "Free software for managing electronic mail discussion and e-newsletter lists";
--    license = stdenv.lib.licenses.gpl2Plus;
--    platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.peti ];
--  };
--}
+diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
+index 8f060da34461..f2b80e885fc8 100644
+--- a/pkgs/servers/mail/mailman/hyperkitty.nix
++++ b/pkgs/servers/mail/mailman/hyperkitty.nix
+@@ -1,25 +1,25 @@
+-{ stdenv, buildPythonPackage, fetchPypi, coverage, mock
++{ stdenv, buildPythonPackage, fetchPypi, coverage, mock, flufl_lock
+ , robot-detection, django_extensions, rjsmin, cssmin, django-mailman3
+ , django-haystack, lockfile, networkx, dateutil, defusedxml
+ , django-paintstore, djangorestframework, django, django-q
+-, django_compressor, beautifulsoup4, six, psycopg2, whoosh
++, django_compressor, beautifulsoup4, six, psycopg2, whoosh, isort
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "HyperKitty";
+-  version = "1.2.2";
++  version = "1.3.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1z2zswlml6nppxhzw9a4nrj7i5wsxd29s3q78ka1rwr5m5n7s1rz";
++    sha256 = "0agqd3hicygq7jixf6n54d5ljdlbif514hv3j7jq8hsfr9lpnay6";
+   };
+ 
+   buildInputs = [ coverage mock ];
+   propagatedBuildInputs = [
+     robot-detection django_extensions rjsmin cssmin django-mailman3
+     django-haystack lockfile networkx dateutil defusedxml
+-    django-paintstore djangorestframework django django-q
+-    django_compressor beautifulsoup4 six psycopg2 whoosh
++    django-paintstore djangorestframework django django-q flufl_lock
++    django_compressor beautifulsoup4 six psycopg2 whoosh isort
+   ];
+ 
+   checkPhase = ''
