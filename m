@@ -1,27 +1,43 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
-Date: Mon, 16 Dec 2019 07:15:35 +0000
-Message-ID: <75721.rc358079334@nixpkgs.nixlore.dev>
-In-Reply-To: <75721.patch.98d562f0b347@nixpkgs.nixlore.dev>
-References: <75721@nixpkgs.nixlore.dev> <75721.patch.98d562f0b347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mesa: 0.8.6 -> unstable-2019-12-09
+Date: Mon, 16 Dec 2019 07:17:24 +0000
+Message-ID: <75750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#discussion_r358079334
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75750
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-> @@ -155,38 +155,38 @@ let
-> [...]
-> +              client.wait_until_succeeds("ping -c 1 192.168.2.2")
-> +              client.wait_until_succeeds("ping -c 1 fd00:1234:5678:2::1")
-> +              client.wait_until_succeeds("ping -c 1 fd00:1234:5678:2::2")
-> +    
-> +              router.wait_until_succeeds("ping -c 1 192.168.2.1")
-> +              router.wait_until_succeeds("ping -c 1 192.168.2.2")
-> +              router.wait_until_succeeds("ping -c 1 fd00:1234:5678:2::1")
-> +              router.wait_until_succeeds("ping -c 1 fd00:1234:5678:2::2")
+##### Motivation for this change
+networkx 2.4 broke their api https://github.com/networkx/networkx/issues/3750
 
-this code is rather repetitive and could live with some lists of ips, loops and well-named subprocedures, as in the example before
+the last official mesa release was so long ago that patches no longer cleanly apply
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+https://github.com/NixOS/nixpkgs/pull/75750
+1 package were built:
+python37Packages.mesa
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75750
+base-commit: 01956b5605006cf1d61f58a52a049a40c1ebedc8
