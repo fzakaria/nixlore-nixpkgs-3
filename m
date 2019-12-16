@@ -1,120 +1,17 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starfish: disable due to incompatible dependencies
-Date: Mon, 16 Dec 2019 21:16:37 +0000
-Message-ID: <75744.c566246949@nixpkgs.nixlore.dev>
-In-Reply-To: <75744@nixpkgs.nixlore.dev>
-References: <75744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-dymo: fix build
+Date: Mon, 16 Dec 2019 21:20:13 +0000
+Message-ID: <75788.c566248390@nixpkgs.nixlore.dev>
+In-Reply-To: <75788@nixpkgs.nixlore.dev>
+References: <75788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75744#issuecomment-566246949
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75788#issuecomment-566248390
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the future when this package is built. These are the failing tests that I got without disabling any tests. Should make it easier to disable tests later.
+@GrahamcOfBorg build cups-dymo
 
-```shell
-starfish/core/codebook/test/test_approximate_nearest_code.py .           [  0%]
-starfish/core/codebook/test/test_code_length.py .                        [  0%]
-starfish/core/codebook/test/test_from_code_array.py .......              [  2%]
-starfish/core/codebook/test/test_metric_decode.py ..                     [  3%]
-starfish/core/codebook/test/test_normalize_code_traces.py ....ss         [  4%]
-starfish/core/codebook/test/test_per_round_max_decode.py ......          [  6%]
-starfish/core/codebook/test/test_synthetic_one_hot_codebook.py ...       [  7%]
-starfish/core/codebook/test/test_to_json.py ..                           [  7%]
-starfish/core/config/test/test_config.py ...........FFF.....             [ 13%]
-starfish/core/experiment/builder/test/test_inplace.py .                  [ 13%]
-starfish/core/experiment/builder/test/test_orderediterator.py ..         [ 14%]
-starfish/core/experiment/builder/test/test_small_axis.py ......          [ 15%]
-starfish/core/experiment/builder/test/structured_formatter/test_multiple_fov.py . [ 16%]
-                                                                         [ 16%]
-starfish/core/experiment/builder/test/structured_formatter/test_single_fov.py . [ 16%]
-....                                                                     [ 17%]
-starfish/core/experiment/builder/test/structured_formatter/test_tilepath.py . [ 17%]
-.                                                                        [ 18%]
-starfish/core/experiment/test/test_experiment.py .F..                    [ 19%]
-starfish/core/experiment/test/test_version.py ..                         [ 19%]
-starfish/core/expression_matrix/test/test_concatenate.py .               [ 20%]
-starfish/core/expression_matrix/test/test_serialization.py .             [ 20%]
-starfish/core/image/Filter/test/test_api_contract.py .............       [ 24%]
-starfish/core/image/Filter/test/test_call_bases.py ....                  [ 25%]
-starfish/core/image/Filter/test/test_filter.py .......                   [ 27%]
-starfish/core/image/Filter/test/test_histogram_matching.py .             [ 27%]
-starfish/core/image/Filter/test/test_linear_unmixing.py .                [ 27%]
-starfish/core/image/Filter/test/test_map.py .                            [ 28%]
-starfish/core/image/Filter/test/test_reduce.py .......F                  [ 30%]
-starfish/core/image/Filter/test/test_white_tophat.py ..                  [ 30%]
-starfish/core/image/Filter/test/test_zero_by_channel_magnitude.py .      [ 31%]
-starfish/core/image/_registration/ApplyTransform/test/test_warp.py F     [ 31%]
-starfish/core/image/_registration/LearnTransform/test/test_translation.py F [ 31%]
-F                                                                        [ 32%]
-starfish/core/image/_registration/test/test_transforms_list.py F         [ 32%]
-starfish/core/imagestack/test/test_apply.py .......                      [ 34%]
-starfish/core/imagestack/test/test_coordinates.py ...                    [ 35%]
-starfish/core/imagestack/test/test_cropped_load.py ..                    [ 35%]
-starfish/core/imagestack/test/test_export.py ..                          [ 36%]
-starfish/core/imagestack/test/test_from_numpy_array.py ...               [ 37%]
-starfish/core/imagestack/test/test_index.py .......                      [ 39%]
-starfish/core/imagestack/test/test_labeled_indices.py .....              [ 40%]
-starfish/core/imagestack/test/test_max_proj.py .F                        [ 41%]
-starfish/core/imagestack/test/test_metadata.py ...                       [ 42%]
-starfish/core/imagestack/test/test_physical_coordinate_calculator.py .   [ 42%]
-starfish/core/imagestack/test/test_slice_ops.py .......                  [ 44%]
-starfish/core/imagestack/test/test_slicedimage_dtype.py .....            [ 45%]
-starfish/core/intensity_table/test/test_concatenate.py .                 [ 46%]
-starfish/core/intensity_table/test/test_empty_intensity_table.py ..      [ 46%]
-starfish/core/intensity_table/test/test_from_imagestack.py ....          [ 47%]
-starfish/core/intensity_table/test/test_from_spot_data.py ....           [ 48%]
-starfish/core/intensity_table/test/test_intensity_table_coords.py ..     [ 49%]
-starfish/core/intensity_table/test/test_intensity_table_serialization.py . [ 49%]
-                                                                         [ 49%]
-starfish/core/intensity_table/test/test_overlap.py .....                 [ 51%]
-starfish/core/intensity_table/test/test_stack_intensity_table_reshaping.py . [ 51%]
-                                                                         [ 51%]
-starfish/core/intensity_table/test/test_synthetic_intensities.py .       [ 51%]
-starfish/core/intensity_table/test/test_to_mermaid.py .                  [ 51%]
-starfish/core/morphology/Binarize/test/test_threshold.py ......          [ 53%]
-starfish/core/morphology/Filter/test/test_areafilter.py ...              [ 54%]
-starfish/core/morphology/Filter/test/test_map.py .                       [ 54%]
-starfish/core/morphology/binary_mask/test/test_binary_mask.py .......    [ 56%]
-starfish/core/morphology/binary_mask/test/test_expand.py ....            [ 57%]
-starfish/core/morphology/binary_mask/test/test_from_binary_arrays_and_ticks.py . [ 58%]
-........                                                                 [ 60%]
-starfish/core/morphology/binary_mask/test/test_from_label_array_and_ticks.py . [ 60%]
-......                                                                   [ 62%]
-starfish/core/morphology/label_image/test/test_label_image.py .......    [ 64%]
-starfish/core/spacetx_format/test_codebook.py .....                      [ 65%]
-starfish/core/spacetx_format/test_coordinates.py ........                [ 68%]
-starfish/core/spacetx_format/test_experiment.py .....                    [ 69%]
-starfish/core/spacetx_format/test_field_of_view.py ......                [ 71%]
-starfish/core/spacetx_format/test_fov_manifest.py ..                     [ 71%]
-starfish/core/spacetx_format/test_fuzz.py ...                            [ 72%]
-starfish/core/spacetx_format/test/test_validate.py F                     [ 73%]
-starfish/core/spots/DecodeSpots/test/test_composite_codebook.py ...      [ 73%]
-starfish/core/spots/DecodeSpots/test/test_decoding_without_spots.py ..   [ 74%]
-starfish/core/spots/DecodeSpots/test/test_nearest_neighbor_trace_builder.py . [ 74%]
-...                                                                      [ 75%]
-starfish/core/spots/DecodeSpots/test/test_trace_builders.py ............ [ 78%]
-                                                                         [ 78%]
-starfish/core/spots/DetectPixels/test/test_calculate_mean_pixel_traces.py F [ 79%]
-                                                                         [ 79%]
-starfish/core/spots/DetectPixels/test/test_create_spot_attributes.py .   [ 79%]
-starfish/core/spots/DetectPixels/test/test_intensities_to_decoded_image.py . [ 79%]
-.                                                                        [ 80%]
-starfish/core/spots/DetectPixels/test/test_targets_map.py .              [ 80%]
-starfish/core/spots/FindSpots/test/test_spot_detection.py ...........F.. [ 84%]
-F..F..                                                                   [ 86%]
-starfish/core/spots/FindSpots/test/test_synthetic_data.py ..             [ 86%]
-starfish/core/test/test_display.py FFFFFFFF                              [ 88%]
-starfish/core/test/test_multiprocessing_workflow.py .                    [ 89%]
-starfish/core/test/test_synthetic_spot_creation.py ..                    [ 89%]
-starfish/core/types/test/test_decoded_spots.py .                         [ 90%]
-starfish/core/util/test/test_levels.py ................                  [ 94%]
-starfish/core/util/test/test_preserve_float_range.py ..............      [ 98%]
-starfish/test/full_pipelines/api/test_allen_smFISH.py s                  [ 98%]
-starfish/test/full_pipelines/api/test_dartfish.py F                      [ 99%]
-starfish/test/full_pipelines/api/test_iss_api.py F                       [ 99%]
-starfish/test/full_pipelines/api/test_iss_doc_pipeline.py F              [ 99%]
-starfish/test/full_pipelines/api/test_merfish.py F                       [100%]
-```
+cups currently builds on stable for me, is it broken on unstable?
