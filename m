@@ -1,49 +1,37 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mailman-postorius: update from version 1.2.4 to 1.3.1
-Date: Mon, 16 Dec 2019 18:24:19 +0000
-Message-ID: <75782.patch.f2dbb3b56548@nixpkgs.nixlore.dev>
-In-Reply-To: <75782@nixpkgs.nixlore.dev>
-References: <75782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.casbin: init at 0.8.3
+Date: Mon, 16 Dec 2019 18:26:24 +0000
+Message-ID: <75783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75782/commits/f2dbb3b565483eb09896222e9b377149a5687d31
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75783
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/mailman/postorius.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+### Motivation for this change
 
-diff --git a/pkgs/servers/mail/mailman/postorius.nix b/pkgs/servers/mail/mailman/postorius.nix
-index 871f2ea244dd..87ccefd1f907 100644
---- a/pkgs/servers/mail/mailman/postorius.nix
-+++ b/pkgs/servers/mail/mailman/postorius.nix
-@@ -1,19 +1,22 @@
- { stdenv, buildPythonPackage, fetchPypi, beautifulsoup4, vcrpy, mock
--, django-mailman3, mailmanclient
-+, django-mailman3, mailmanclient, readme_renderer
- }:
- 
- buildPythonPackage rec {
-   pname = "postorius";
--  version = "1.2.4";
-+  version = "1.3.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1722lnscxfl8wdigf5d80d1qmd5gblr439wa989jxlww0wkjg9fl";
-+    sha256 = "027k70p1a4glskymbw4vw3fj460a9ipgcnns7xidp604s1fwz7lx";
-   };
- 
-   buildInputs = [ beautifulsoup4 vcrpy mock ];
--  propagatedBuildInputs = [ django-mailman3 ];
-+  propagatedBuildInputs = [ django-mailman3 readme_renderer ];
- 
-+  # The test suite is broken. :-( There are tons of failed attempts to connect
-+  # to some local service. I'm not sure what is going on. Needs debugging.
-+  doCheck = false;
-   checkPhase = ''
-     cd $NIX_BUILD_TOP/$sourceRoot
-     PYTHONPATH=.:$PYTHONPATH python example_project/manage.py test --settings=test_settings postorius
+Adding poplular authorization library for python. Full test suite runs
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75783
+base-commit: 7891f3d7062ef606c68b2ca431c67dacf8b324fa
