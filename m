@@ -1,27 +1,32 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nodePackages: update
-Date: Mon, 16 Dec 2019 20:55:20 +0000
-Message-ID: <75794.patch.c9bc3eb0ce6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] inkscape: drop redundant enableParallelBuilding
+Date: Mon, 16 Dec 2019 20:55:21 +0000
+Message-ID: <75794.patch.7ab67c3528c1@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/c9bc3eb0ce6d095238c586d20233f8fcd8bb21fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/7ab67c3528c1c441722ac59d5c0f67b473c7344f
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With CMake it is on by default.
 ---
- .../node-packages/node-packages-v10.nix       | 5364 +++++++++++------
- .../node-packages/node-packages-v12.nix       |   60 +-
- .../node-packages/node-packages-v13.nix       |   40 +-
- 3 files changed, 3416 insertions(+), 2048 deletions(-)
+ pkgs/applications/graphics/inkscape/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-[nixlore: this patch is 489167 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
-diff --git a/pkgs/development/node-packages/node-packages-v12.nix b/pkgs/development/node-packages/node-packages-v12.nix
-diff --git a/pkgs/development/node-packages/node-packages-v13.nix b/pkgs/development/node-packages/node-packages-v13.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c9bc3eb0ce6d095238c586d20233f8fcd8bb21fd.patch
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index 819b74789473..86fb6e034915 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -111,8 +111,6 @@ stdenv.mkDerivation rec {
+     cairo
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+   # Make sure PyXML modules can be found at run-time.
+   postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+     install_name_tool -change $out/lib/libinkscape_base.dylib $out/lib/inkscape/libinkscape_base.dylib $out/bin/inkscape
