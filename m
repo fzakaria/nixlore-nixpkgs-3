@@ -1,86 +1,40 @@
-From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pythonPackages.py-multibase: init at 1.0.1
-Date: Mon, 16 Dec 2019 20:54:56 +0000
-Message-ID: <75794.patch.cce67ccfb682@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python37Packages.sphinxcontrib-katex: 0.5.1 -> 0.6.0
+Date: Mon, 16 Dec 2019 20:54:57 +0000
+Message-ID: <75794.patch.a8105e3b12b5@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/cce67ccfb682c968930c7b5ee978ff2f527a5cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/a8105e3b12b534e86ee6db09c1146855a598b974
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-multibase/default.nix   | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-multibase/default.nix
+ .../python-modules/sphinxcontrib-katex/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-multibase/default.nix b/pkgs/development/python-modules/py-multibase/default.nix
-new file mode 100644
-index 000000000000..59876b473a91
---- /dev/null
-+++ b/pkgs/development/python-modules/py-multibase/default.nix
-@@ -0,0 +1,46 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, isPy27
-+, lib
-+, morphys
-+, pytest
-+, pytestrunner
-+, python-baseconv
-+, six
-+}:
-+buildPythonPackage rec {
-+  pname = "py-multibase";
-+  version = "1.0.1";
-+  disabled = isPy27;
-+
-+  src = fetchPypi {
-+    inherit pname version ;
-+    sha256 = "6ed706ea321b487ba82e4172a9c82d61dacd675c865f576a937a94bca1a23443";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "[pytest]" ""
-+    substituteInPlace setup.cfg --replace "python_classes = *TestCase" ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    pytestrunner
-+  ];
-+
-+  propagatedBuildInputs = [
-+    morphys
-+    six
-+    python-baseconv
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  meta = with lib; {
-+    description = "Multibase is a protocol for distinguishing base encodings and other simple string encodings";
-+    homepage = "https://github.com/multiformats/py-multibase";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rakesh4g ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a706d420e7b4..ad22e5dbcd16 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1129,6 +1129,8 @@ in {
+diff --git a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
+index 2c3aed60b59f..d3c9fe152806 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
+@@ -2,7 +2,7 @@
  
-   py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
+ buildPythonPackage rec {
+   pname = "sphinxcontrib-katex";
+-  version = "0.5.1";
++  version = "0.6.0";
  
-+  py-multibase = callPackage ../development/python-modules/py-multibase { };
-+
-   py-multihash = callPackage ../development/python-modules/py-multihash { };
+   # pkgutil namespaces are broken in nixpkgs (because they can't scan multiple
+   # directories). But python2 is EOL, so not supporting it should be ok.
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
  
-   py-radix = callPackage ../development/python-modules/py-radix { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0qssq2qc12rnwb6yhw3xj69cwij3jp3sqzwb6n85qp36g4vxrkb6";
++    sha256 = "1692q3f3z1rsd3nyxd8wrv0vscwcq2gqjbv79c8ws402y3m7y5ni";
+   };
+ 
+   propagatedBuildInputs = [ sphinx ];
