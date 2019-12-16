@@ -1,38 +1,37 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools.buildLayeredImage: update maxlayers from 24 to 100 to match documentation
-Date: Mon, 16 Dec 2019 18:17:33 +0000
-Message-ID: <75779.patch.9c02760855d8@nixpkgs.nixlore.dev>
-In-Reply-To: <75779@nixpkgs.nixlore.dev>
-References: <75779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: the API has basically never changed
+Date: Mon, 16 Dec 2019 18:19:52 +0000
+Message-ID: <75780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75779/commits/9c02760855d8a33ca9c8915458bd9f1647d8e433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75780
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mkManyPureLayers already was changed, and this function was not updated.
----
- pkgs/build-support/docker/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 2a25ac04d40f..fba6b15d2384 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -528,11 +528,9 @@ rec {
-     created ? "1970-01-01T00:00:01Z",
-     # Optional bash script to run on the files prior to fixturizing the layer.
-     extraCommands ? "", uid ? 0, gid ? 0,
--    # Docker's lowest maximum layer limit is 42-layers for an old
--    # version of the AUFS graph driver. We pick 24 to ensure there is
--    # plenty of room for extension. I believe the actual maximum is
--    # 128.
--    maxLayers ? 24
-+    # We pick 100 to ensure there is plenty of room for extension. I
-+    # believe the actual maximum is 128.
-+    maxLayers ? 100
-   }:
-     let
-       baseName = baseNameOf name;
+This API has never really changed, and people are dissuaded from using it because of this warning.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75780
+base-commit: b9a558aaa4e9a1101f68d76f1a2a79f1396b4d5b
