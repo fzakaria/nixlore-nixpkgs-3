@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add rubyMinimal
-Date: Mon, 16 Dec 2019 12:18:57 +0000
-Message-ID: <75566.c566037595@nixpkgs.nixlore.dev>
-In-Reply-To: <75566@nixpkgs.nixlore.dev>
-References: <75566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allowInsecureDefaultPredicate: fix to use getName
+Date: Mon, 16 Dec 2019 12:23:34 +0000
+Message-ID: <75702.r332530270@nixpkgs.nixlore.dev>
+In-Reply-To: <75702@nixpkgs.nixlore.dev>
+References: <75702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75566#issuecomment-566037595
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75702#pullrequestreview-332530270
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Feel free to propose a set of options we should enable by default even for `rubyMinimal`. I’m not a ruby user, just a grumpy devops guy who wants minimal CI overhead. :)
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
