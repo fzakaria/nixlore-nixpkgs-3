@@ -1,64 +1,90 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: remove _manylinux.py
-Date: Mon, 16 Dec 2019 15:30:05 +0000
-Message-ID: <75763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: remove _manylinux.py
+Date: Mon, 16 Dec 2019 15:30:06 +0000
+Message-ID: <75763.patch.e9f522eee136@nixpkgs.nixlore.dev>
+In-Reply-To: <75763@nixpkgs.nixlore.dev>
+References: <75763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75763/commits/e9f522eee13629bb39a30950d4db1493596778c4
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This will turn manylinux support back on by default.
 
-    This will turn manylinux support back on by default.
+PIP will now do runtime checks against the compatible glibc version to
+determine if the current interpreter is compatible with a given
+manylinux specification. However it will not check if any of the
+required libraries are present.
 
-    PIP will now do runtime checks against the compatible glibc version to
-    determine if the current interpreter is compatible with a given
-    manylinux specification. However it will not check if any of the
-    required libraries are present.
+The motivation here is that we want to support building python packages
+with wheels that require manylinux support. There is no real change for
+users of source builds as they are still buildings packages from source.
 
-    The motivation here is that we want to support building python packages
-    with wheels that require manylinux support. There is no real change for
-    users of source builds as they are still buildings packages from source.
+The real noticeable(?) change is that impure usages (e.g. running `pip
+install package`) will install manylinux packages that previously
+refused to install.
+Previously we did claim that we were not compatible with manylinux and
+thus they wouldn't be installed at all.
 
-    The real noticeable(?) change is that impure usages (e.g. running `pip
-    install package`) will install manylinux packages that previously
-    refused to install.
-    Previously we did claim that we were not compatible with manylinux and
-    thus they wouldn't be installed at all.
+Now impure users will have basically the same situation as before: If
+you require some wheel only package it didn't work before and will not
+properly work now. Now the program will fail during runtime vs during
+installation time.
 
-    Now impure users will have basically the same situation as before: If
-    you require some wheel only package it didn't work before and will not
-    properly work now. Now the program will fail during runtime vs during
-    installation time.
+I think it is a reasonable trade-off since it allows us to install
+manylinux packages with nix expressions and enables tools like
+poetry2nix.
 
-    I think it is a reasonable trade-off since it allows us to install
-    manylinux packages with nix expressions and enables tools like
-    poetry2nix.
-
-    This should be a net win for users as it allows wheels, that we
-    previously couldn't really support, to be used.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FRidh
-
+This should be a net win for users as it allows wheels, that we
+previously couldn't really support, to be used.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75763
-base-commit: 3e046ee556190a833cb9583166b25193e8ee1f0c
+ pkgs/development/interpreters/python/cpython/2.7/default.nix | 3 ---
+ pkgs/development/interpreters/python/cpython/default.nix     | 3 ---
+ pkgs/development/interpreters/python/pypy/default.nix        | 3 ---
+ 3 files changed, 9 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index de980f1ca687..e6b3dff433b3 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -234,9 +234,6 @@ in with passthru; stdenv.mkDerivation ({
+         ln -s $out/lib/${libPrefix}/pdb.py $out/bin/pdb${sourceVersion.major}.${sourceVersion.minor}
+         ln -s $out/share/man/man1/{python2.7.1.gz,python.1.gz}
+ 
+-        # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
+-        echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
+-
+         rm "$out"/lib/python*/plat-*/regen # refers to glibc.dev
+ 
+         # Determinism: Windows installers were not deterministic.
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 43d2d159e36a..e75bd0a09875 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -208,9 +208,6 @@ in with passthru; stdenv.mkDerivation {
+ 
+     ln -s "$out/include/${executable}m" "$out/include/${executable}"
+ 
+-    # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
+-    echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
+-
+     # Determinism: Windows installers were not deterministic.
+     # We're also not interested in building Windows installers.
+     find "$out" -name 'wininst*.exe' | xargs -r rm -f
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 8154a87f667d..b220bfa0f934 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -137,9 +137,6 @@ in with passthru; stdenv.mkDerivation rec {
+     # verify cffi modules
+     $out/bin/${executable} -c ${if isPy3k then "'import tkinter;import sqlite3;import curses;import lzma'" else "'import Tkinter;import sqlite3;import curses'"}
+ 
+-    # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
+-    echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
+-
+     # Include a sitecustomize.py file
+     cp ${../sitecustomize.py} $out/lib/${libPrefix}/${sitePackages}/sitecustomize.py
+   '';
