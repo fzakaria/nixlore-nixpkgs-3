@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildSkawarePackage: pass through extra args
-Date: Mon, 16 Dec 2019 13:27:11 +0000
-Message-ID: <75322.merged.1576502831@nixpkgs.nixlore.dev>
-In-Reply-To: <75322@nixpkgs.nixlore.dev>
-References: <75322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns: 4.2.0 -> 4.2.1
+Date: Mon, 16 Dec 2019 14:06:41 +0000
+Message-ID: <75292.r332589477@nixpkgs.nixlore.dev>
+In-Reply-To: <75292@nixpkgs.nixlore.dev>
+References: <75292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75322
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75292#pullrequestreview-332589477
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a50653295df5e2565b4a6a316923f9e939f1945b.
+Approved.
+
+Test passes and it's only a bugfix release.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
