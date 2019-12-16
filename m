@@ -1,36 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] errbot: fix darwin tests
-Date: Mon, 16 Dec 2019 20:23:36 +0000
-Message-ID: <75791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] errbot: fix darwin tests
+Date: Mon, 16 Dec 2019 20:23:37 +0000
+Message-ID: <75791.patch.9a65d6d3d101@nixpkgs.nixlore.dev>
+In-Reply-To: <75791@nixpkgs.nixlore.dev>
+References: <75791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75791/commits/9a65d6d3d101f679eb4d5a563dae7db2ddc5e5aa
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was failing in another PR
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75791
-base-commit: 3ad650a14b0477a0df2795abe185c66849a5012d
+ pkgs/applications/networking/errbot/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/errbot/default.nix b/pkgs/applications/networking/errbot/default.nix
+index 402017e129d6..7ab357c45256 100644
+--- a/pkgs/applications/networking/errbot/default.nix
++++ b/pkgs/applications/networking/errbot/default.nix
+@@ -37,6 +37,7 @@ py.pkgs.buildPythonApplication rec {
+     sleekxmpp pyasn1 pyasn1-modules hypchat
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
+   checkInputs = with py.pkgs; [ mock pytest ];
+   # avoid tests that do network calls
+   checkPhase = ''
