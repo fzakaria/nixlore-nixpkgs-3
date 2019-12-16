@@ -1,39 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gym: disable due to missing dependencies
-Date: Mon, 16 Dec 2019 06:42:21 +0000
-Message-ID: <75749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gym: disable due to missing dependencies
+Date: Mon, 16 Dec 2019 06:42:22 +0000
+Message-ID: <75749.patch.c8f8320c0931@nixpkgs.nixlore.dev>
+In-Reply-To: <75749@nixpkgs.nixlore.dev>
+References: <75749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75749/commits/c8f8320c0931950c60eeacb70a7a605c4d91120d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-tired of seeing the broken noise when reviewing other packages for the past few weeks. It's broken, and unless someone wants to package opencv-python, I'm disabling this
-```
-ERROR: Could not find a version that satisfies the requirement opencv-python (from gym==0.15.4) (from versions: none)
-  ERROR: No matching distribution found for opencv-python (from gym==0.15.4)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75749
-base-commit: 303c94493c36406159c033aa9100e4aac534e366
+ pkgs/development/python-modules/gym/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/gym/default.nix b/pkgs/development/python-modules/gym/default.nix
+index d90ded1fb5fa..19e07f68f959 100644
+--- a/pkgs/development/python-modules/gym/default.nix
++++ b/pkgs/development/python-modules/gym/default.nix
+@@ -29,5 +29,6 @@ buildPythonPackage rec {
+     homepage = https://gym.openai.com/;
+     license = licenses.mit;
+     maintainers = with maintainers; [ hyphon81 ];
++    broken = true; # now requires opencv-python, but it's unavailable
+   };
+ }
