@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [WIP]: PostgreSQL declarative databases
-Date: Mon, 16 Dec 2019 17:18:27 +0000
-Message-ID: <72365.rc358360727@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2019 17:29:28 +0000
+Message-ID: <72365.rc358366275@nixpkgs.nixlore.dev>
 In-Reply-To: <72365.rc357977423@nixpkgs.nixlore.dev>
 References: <72365@nixpkgs.nixlore.dev> <72365.rc357977423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72365#discussion_r358360727
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72365#discussion_r358366275
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        };
 > +        extensions = mkOption {
 
-Hm, that doesn't sound right. I'd have to test this myself to confirm, but if that's true, the documentation is plain wrong. Refer to https://www.postgresql.org/docs/current/sql-createextension.html - the first sentence is `CREATE EXTENSION loads a new extension into the current database.`
+It's not impossible I am remembering this from an older version, but I have this nagging feeling that something was iffy here. Best to test, I agree.
