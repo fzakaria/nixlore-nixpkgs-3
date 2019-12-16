@@ -1,15 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starfish: disable due to incompatible dependencies
-Date: Mon, 16 Dec 2019 20:31:28 +0000
-Message-ID: <75744.c566230421@nixpkgs.nixlore.dev>
-In-Reply-To: <75744@nixpkgs.nixlore.dev>
-References: <75744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
+Date: Mon, 16 Dec 2019 20:31:42 +0000
+Message-ID: <75721.rc358448900@nixpkgs.nixlore.dev>
+In-Reply-To: <75721.rc358014241@nixpkgs.nixlore.dev>
+References: <75721@nixpkgs.nixlore.dev> <75721.rc358014241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75744#issuecomment-566230421
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#discussion_r358448900
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of marking it broken does pushing it to a newer version fix the issue? I see that `0.1.10` was released 3 days ago.
+> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+> @@ -464,33 +464,27 @@ let
+> [...]
+> -          "Some virtual interface has not been properly cleaned:\n",
+> -          "$residue\n"
+> -        );
+> +        machine.start()
+> +        machine.wait_for_unit("network-online.target")
+> +
+> +        with subtest("Test interfaces set up"):
+> +            assert targetList in machine.succeed("ip tuntap list | sort")
+
+Yep, done
