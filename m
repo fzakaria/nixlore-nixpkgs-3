@@ -1,33 +1,15 @@
-From: "Leonhard Markert" <curiousleo@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lorri: add git to daemon path
-Date: Mon, 16 Dec 2019 09:12:06 +0000
-Message-ID: <75753.patch.56622fa33911@nixpkgs.nixlore.dev>
-In-Reply-To: <75753@nixpkgs.nixlore.dev>
-References: <75753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spamassassin: 3.4.2 -> 3.4.3
+Date: Mon, 16 Dec 2019 09:12:45 +0000
+Message-ID: <75710.merged.1576487565@nixpkgs.nixlore.dev>
+In-Reply-To: <75710@nixpkgs.nixlore.dev>
+References: <75710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75753/commits/56622fa339118b89d14a86ea4d56d3d0f3b5b6ba
-X-GitHub-Login: curiousleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75710
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lorri's daemon invokes Nix which requires Git on its path.
-https://github.com/target/lorri/issues/255
----
- nixos/modules/services/development/lorri.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/development/lorri.nix b/nixos/modules/services/development/lorri.nix
-index 68264ee869d1..c843aa56d133 100644
---- a/nixos/modules/services/development/lorri.nix
-+++ b/nixos/modules/services/development/lorri.nix
-@@ -32,7 +32,7 @@ in {
-       description = "Lorri Daemon";
-       requires = [ "lorri.socket" ];
-       after = [ "lorri.socket" ];
--      path = with pkgs; [ config.nix.package gnutar gzip ];
-+      path = with pkgs; [ config.nix.package git gnutar gzip ];
-       serviceConfig = {
-         ExecStart = "${pkgs.lorri}/bin/lorri daemon";
-         PrivateTmp = true;
+Merged into master as 0dfc60af8676aed99fedc2ecac4728d51c1e9609.
