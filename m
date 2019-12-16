@@ -1,15 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: option request: services.baloo.enable
-Date: Wed, 11 Dec 2019 00:44:17 +0000
-Message-ID: <63489.c564325814@nixpkgs.nixlore.dev>
-In-Reply-To: <63489@nixpkgs.nixlore.dev>
-References: <63489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fbthrift: init at 2019.06.10.00
+Date: Mon, 16 Dec 2019 16:13:09 +0000
+Message-ID: <63097.r332685077@nixpkgs.nixlore.dev>
+In-Reply-To: <63097@nixpkgs.nixlore.dev>
+References: <63097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-564325814
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63097#pullrequestreview-332685077
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not to bikeshed, but I don't think "need to wait for upstream to provide mechanism" is reasonable for closing an issue? I'd just wait till upstream does indeed "do the thing", and then continue...
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
