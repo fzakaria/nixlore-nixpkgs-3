@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeDesktopItem: add desktop file validation
-Date: Mon, 16 Dec 2019 00:12:05 +0000
-Message-ID: <75729.c565862295@nixpkgs.nixlore.dev>
-In-Reply-To: <75729@nixpkgs.nixlore.dev>
-References: <75729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.pdfminer: 20181108 -> 20191020
+Date: Mon, 16 Dec 2019 00:52:23 +0000
+Message-ID: <75725.c565866490@nixpkgs.nixlore.dev>
+In-Reply-To: <75725@nixpkgs.nixlore.dev>
+References: <75725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75729#issuecomment-565862295
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75725#issuecomment-565866490
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible current expressions using `makeDesktopItem` will fail to build because of this change.
+good catch! I've bumped ocrmypdf
