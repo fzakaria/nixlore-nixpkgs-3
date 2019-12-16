@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Numpy-1.17.{2-4} segfaults tests when built with openblas
-Date: Mon, 16 Dec 2019 10:24:54 +0000
-Message-ID: <75718.closed.1576491894@nixpkgs.nixlore.dev>
-In-Reply-To: <75718@nixpkgs.nixlore.dev>
-References: <75718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Port NixOS tests to python
+Date: Mon, 16 Dec 2019 10:25:35 +0000
+Message-ID: <75703.r332467362@nixpkgs.nixlore.dev>
+In-Reply-To: <75703@nixpkgs.nixlore.dev>
+References: <75703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75718
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75703#pullrequestreview-332467362
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+The orangefs part is OK.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
