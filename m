@@ -1,47 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mypy: 0.740 -> 0.750
-Date: Mon, 16 Dec 2019 03:19:04 +0000
-Message-ID: <75738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mypy: 0.740 -> 0.750
+Date: Mon, 16 Dec 2019 03:19:05 +0000
+Message-ID: <75738.patch.3b3d392034e5@nixpkgs.nixlore.dev>
+In-Reply-To: <75738@nixpkgs.nixlore.dev>
+References: <75738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75738/commits/3b3d392034e5490561ed5b5ce64a8e414b452dac
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-looking through @r-ryantm logs
-
 Also refactored expression to follow ordering of most other python packages
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-python38Packages.pyls-mypy is failing due to upstream python3.8 issue, unrelated to PR
-```
-https://github.com/NixOS/nixpkgs/pull/75738
-1 package failed to build:
-python38Packages.pyls-mypy
-
-18 package were built:
-git-revise mypy nix-pin python37Packages.algebraic-data-types python37Packages.ics python37Packages.pyls-mypy python37Packages.pynamodb python37Packages.pytest-mypy python37Packages.tatsu python38Packages.algebraic-data-types python38Packages.git-revise python38Packages.ics python38Packages.mypy python38Packages.pynamodb python38Packages.pytest-mypy python38Packages.tatsu thonny zfs-replicate
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75738
-base-commit: a5097e915d6fce6812e7c67eb7995cc2a358b92c
+ .../python-modules/mypy/default.nix           | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index 6c64580b2cf7..b2731f5bb62a 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -5,20 +5,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "mypy";
+-  version = "0.740";
+-
+-  # Tests not included in pip package.
+-  doCheck = false;
++  version = "0.750";
++  disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "48c8bc99380575deb39f5d3400ebb6a8a1cb5cc669bbba4d3bb30f904e0a0e7d";
++    sha256 = "0k0l74g3jcq7ppzn234sffsaacn6qaq242famckk0cviwgld1jvf";
+   };
+ 
+-  disabled = !isPy3k;
+-
+   propagatedBuildInputs = [ typed-ast psutil mypy-extensions typing-extensions ];
+ 
++  # Tests not included in pip package.
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "mypy"
++    "mypy.types"
++    "mypy.api"
++    "mypy.fastparse"
++    "mypy.report"
++  ];
++
+   meta = with stdenv.lib; {
+     description = "Optional static typing for Python";
+     homepage    = "http://www.mypy-lang.org";
