@@ -1,51 +1,28 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_ocamlPackages.ocsigen-start:_2.7.0_=E2=86=92_2.16.1?=
-Date: Mon, 16 Dec 2019 15:55:44 +0000
-Message-ID: <75766.patch.4347de3c4bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <75766@nixpkgs.nixlore.dev>
-References: <75766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
+Date: Mon, 16 Dec 2019 16:07:31 +0000
+Message-ID: <75721.rc358319677@nixpkgs.nixlore.dev>
+In-Reply-To: <75721.rc358079204@nixpkgs.nixlore.dev>
+References: <75721@nixpkgs.nixlore.dev> <75721.rc358079204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75766/commits/4347de3c4bd8fa03c625159cae6f8588e9e4d8ff
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#discussion_r358319677
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ocsigen-start/default.nix           | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+> @@ -155,38 +155,38 @@ let
+> [...]
+> -          $router->waitUntilSucceeds("ping -c 1 192.168.2.1");
+> -          $router->waitUntilSucceeds("ping -c 1 192.168.2.2");
+> -          $router->waitUntilSucceeds("ping -c 1 fd00:1234:5678:2::1");
+> -          $router->waitUntilSucceeds("ping -c 1 fd00:1234:5678:2::2");
+> +          client.wait_until_succeeds("ip addr show dev eth1 | grep -q '192.168.1'")
+> +          client.wait_until_succeeds("ip addr show dev eth1 | grep -q 'fd00:1234:5678:1:'")
+> +          client.wait_until_succeeds("ip addr show dev eth2 | grep -q '192.168.2'")
+> +          client.wait_until_succeeds("ip addr show dev eth2 | grep -q 'fd00:1234:5678:2:'")
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-start/default.nix b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
-index bbdf3d56a474..6d8beb8b07b1 100644
---- a/pkgs/development/ocaml-modules/ocsigen-start/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
-@@ -1,15 +1,14 @@
--{ stdenv, fetchFromGitHub, ocaml, findlib, camlp4, ocsigen-toolkit, pgocaml, macaque, safepass, yojson
--, js_of_ocaml-camlp4, lwt_camlp4
-+{ stdenv, fetchFromGitHub, ocaml, findlib, ocsigen-toolkit, pgocaml_ppx, macaque, safepass, yojson
- , cohttp-lwt-unix
- , resource-pooling
- }:
- 
- stdenv.mkDerivation rec {
-   name = "ocaml${ocaml.version}-ocsigen-start-${version}";
--  version = "2.7.0";
-+  version = "2.16.1";
- 
--  buildInputs = [ ocaml findlib js_of_ocaml-camlp4 lwt_camlp4 ];
--  propagatedBuildInputs = [ pgocaml macaque safepass ocsigen-toolkit yojson resource-pooling cohttp-lwt-unix camlp4 ];
-+  buildInputs = [ ocaml findlib ];
-+  propagatedBuildInputs = [ pgocaml_ppx safepass ocsigen-toolkit yojson resource-pooling cohttp-lwt-unix ];
- 
-   patches = [ ./templates-dir.patch ];
- 
-@@ -23,7 +22,7 @@ stdenv.mkDerivation rec {
-     owner = "ocsigen";
-     repo = "ocsigen-start";
-     rev = version;
--    sha256 = "1kp9g679xnff2ybwsicnc9c203hi9ri1ijbpp6221b2sj6zxf2wc";
-+    sha256 = "1pzpyrd3vbhc7zvzh6bv44793ikx5bglpd5p4wk5jj65v1w39jwd";
-   };
- 
-   meta = {
+Turns out that my idea, although interesting, is somewhat [impossible](https://mail.python.org/pipermail/python-ideas/2013-May/020633.html).
+I'll think about a different approach and send a new PR for a library function.
