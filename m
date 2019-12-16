@@ -1,15 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 3.6.1 -> 3.6.2
-Date: Mon, 16 Dec 2019 00:02:27 +0000
-Message-ID: <75587.c565861312@nixpkgs.nixlore.dev>
-In-Reply-To: <75587@nixpkgs.nixlore.dev>
-References: <75587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-credential-helpers: init at 0.6.3
+Date: Mon, 16 Dec 2019 00:04:25 +0000
+Message-ID: <75728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75587#issuecomment-565861312
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75728
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not currently. That is why I opened https://github.com/NixOS/nixpkgs/pull/49378 some while ago. Unfortunately that wasn't accepted. Maybe you can cherry-pick it into this PR and look at the error ofBorg generates.
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/75726
+
+I could not build docker-credential-pass on darwin, I'll try again once https://github.com/docker/docker-credential-helpers/pull/169 is merged
+cc: @NilsIrl
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75728
+base-commit: a991de49f2aa3ab8716c73f6bfba722df23a3b50
