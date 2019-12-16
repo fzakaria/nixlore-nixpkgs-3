@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3packages.stytra: init at 0.8.26
-Date: Mon, 16 Dec 2019 00:04:31 +0000
-Message-ID: <72353.r332298218@nixpkgs.nixlore.dev>
-In-Reply-To: <72353@nixpkgs.nixlore.dev>
-References: <72353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP]: PostgreSQL declarative databases
+Date: Mon, 16 Dec 2019 17:18:27 +0000
+Message-ID: <72365.rc358360727@nixpkgs.nixlore.dev>
+In-Reply-To: <72365.rc357977423@nixpkgs.nixlore.dev>
+References: <72365@nixpkgs.nixlore.dev> <72365.rc357977423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72353#pullrequestreview-332298218
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72365#discussion_r358360727
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -28,8 +28,86 @@ in
+> [...]
+> +            <link xlink:href="https://www.postgresql.org/docs/current/manage-ag-createdb.html">Creating a Database</link>,
+> +            <link xlink:href="https://www.postgresql.org/docs/current/sql-reassign-owned.html">REASSIGN OWNED</link>
+> +            and
+> +            <link xlink:href="https://www.postgresql.org/docs/current/sql-alterdatabase.html">ALTER DATABASE</link>
+> +            for more details.
+> +          '';
+> +        };
+> +        extensions = mkOption {
 
-diff LGTM
-commits LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/72353
-12 package were built:
-python27Packages.colorspacious python27Packages.flammkuchen python37Packages.arrayqueues python37Packages.colorspacious python37Packages.flammkuchen python37Packages.lightparam python37Packages.qimage2ndarray python37Packages.stytra python38Packages.arrayqueues python38Packages.colorspacious python38Packages.lightparam python38Packages.qimage2ndarray
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Hm, that doesn't sound right. I'd have to test this myself to confirm, but if that's true, the documentation is plain wrong. Refer to https://www.postgresql.org/docs/current/sql-createextension.html - the first sentence is `CREATE EXTENSION loads a new extension into the current database.`
