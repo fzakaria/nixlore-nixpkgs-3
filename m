@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns: 4.2.0 -> 4.2.1
-Date: Mon, 16 Dec 2019 14:06:41 +0000
-Message-ID: <75292.r332589477@nixpkgs.nixlore.dev>
-In-Reply-To: <75292@nixpkgs.nixlore.dev>
-References: <75292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: 2019.07.01 -> 2019.12.10
+Date: Mon, 16 Dec 2019 14:07:14 +0000
+Message-ID: <75433.merged.1576505234@nixpkgs.nixlore.dev>
+In-Reply-To: <75433@nixpkgs.nixlore.dev>
+References: <75433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75292#pullrequestreview-332589477
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75433
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Test passes and it's only a bugfix release.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 8636580d6f4801754789dee2dfeefec100ca9ec9.
