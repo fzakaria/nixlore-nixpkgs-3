@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pyspf: 2.0.13 -> 2.0.14pre1
+Subject: [PATCH 053/100] nodePackages: update
 Date: Mon, 16 Dec 2019 20:55:20 +0000
-Message-ID: <75604.r332859413@nixpkgs.nixlore.dev>
-In-Reply-To: <75604@nixpkgs.nixlore.dev>
-References: <75604@nixpkgs.nixlore.dev>
+Message-ID: <75794.patch.c9bc3eb0ce6d@nixpkgs.nixlore.dev>
+In-Reply-To: <75794@nixpkgs.nixlore.dev>
+References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75604#pullrequestreview-332859413
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/c9bc3eb0ce6d095238c586d20233f8fcd8bb21fd
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ .../node-packages/node-packages-v10.nix       | 5364 +++++++++++------
+ .../node-packages/node-packages-v12.nix       |   60 +-
+ .../node-packages/node-packages-v13.nix       |   40 +-
+ 3 files changed, 3416 insertions(+), 2048 deletions(-)
 
-diff LGTM
-commit LGTM
+[nixlore: this patch is 489167 bytes, so its hunks are left out. The file headers below are complete.]
 
-```
-[5 built, 3 copied (0.4 MiB), 0.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/75604
-4 package were built:
-pypolicyd-spf python27Packages.pyspf python37Packages.pyspf python38Packages.pyspf
-```
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v12.nix b/pkgs/development/node-packages/node-packages-v12.nix
+diff --git a/pkgs/development/node-packages/node-packages-v13.nix b/pkgs/development/node-packages/node-packages-v13.nix
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c9bc3eb0ce6d095238c586d20233f8fcd8bb21fd.patch
