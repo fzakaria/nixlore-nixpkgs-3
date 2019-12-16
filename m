@@ -1,23 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.39.2 -> 1.40.0
-Date: Mon, 16 Dec 2019 14:25:23 +0000
-Message-ID: <75023.c566083323@nixpkgs.nixlore.dev>
-In-Reply-To: <75023@nixpkgs.nixlore.dev>
-References: <75023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitiles: init
+Date: Mon, 16 Dec 2019 15:12:24 +0000
+Message-ID: <74862.c566102454@nixpkgs.nixlore.dev>
+In-Reply-To: <74862@nixpkgs.nixlore.dev>
+References: <74862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75023#issuecomment-566083323
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74862#issuecomment-566102454
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> I am just an annoying literalist: `fetchFromGitiles` says it accepts
+> arguments similar to `fetchgit`, and the latter says it prefers full
+> `refs/tags/` form so I wonder whether Gitiles fully supports the full
+> form.
 
-On Sun, 15 Dec 2019 09:45:31 -0800, Frederik Rietdijk <notifications@github.com> wrote:
-> Merged #75023 into staging.
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/75023#event-2884117573Non-text part: text/html
+It does support it, but I still don't want to use it here, because
+whatever fetchgit says, refs/tags/ is not the norm in NixOS.  Either
+there should be a treewide change to refs/tags/, or the documentation
+should be changed, and both of those things are out of scope for this
+PR.
+
+The documentation shouldn't say something different to what actual
+practice is.
