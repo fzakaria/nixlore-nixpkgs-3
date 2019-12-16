@@ -1,36 +1,15 @@
-From: "Chuck" <chuck@intelligence.org>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nixos-option: "See also configuration.nix manpage" in nixos-option manpage
-Date: Mon, 16 Dec 2019 19:29:17 +0000
-Message-ID: <75787.patch.55eb76a783fc@nixpkgs.nixlore.dev>
-In-Reply-To: <75787@nixpkgs.nixlore.dev>
-References: <75787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [19.09] chromium: 78.0.3904.108 -> 79.0.3945.79
+Date: Mon, 16 Dec 2019 19:36:10 +0000
+Message-ID: <75713.c566209831@nixpkgs.nixlore.dev>
+In-Reply-To: <75713@nixpkgs.nixlore.dev>
+References: <75713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75787/commits/55eb76a783fcbef9030f55ba0c923cecdb082657
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75713#issuecomment-566209831
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/man-nixos-option.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/nixos/doc/manual/man-nixos-option.xml b/nixos/doc/manual/man-nixos-option.xml
-index beabf020c92a..b82f31256099 100644
---- a/nixos/doc/manual/man-nixos-option.xml
-+++ b/nixos/doc/manual/man-nixos-option.xml
-@@ -119,4 +119,13 @@ Defined by:
-    bug, please report to Nicolas Pierron.
-   </para>
-  </refsection>
-+ <refsection>
-+  <title>See also</title>
-+  <para>
-+   <citerefentry>
-+    <refentrytitle>configuration.nix</refentrytitle>
-+    <manvolnum>5</manvolnum>
-+   </citerefentry>
-+  </para>
-+ </refsection>
- </refentry>
+All builds succeeded on x86_64, but I did not run the outputs.
