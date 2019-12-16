@@ -1,23 +1,29 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "ksixty" <ksixty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ripgrep-all: Doesn't explicitly reference dependencies such as zip/unzip and tesseract
-Date: Mon, 16 Dec 2019 23:12:30 +0000
-Message-ID: <75735.c566290716@nixpkgs.nixlore.dev>
-In-Reply-To: <75735@nixpkgs.nixlore.dev>
-References: <75735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx/gitweb: add some (crucial) options
+Date: Mon, 16 Dec 2019 23:13:40 +0000
+Message-ID: <75602.rc358515811@nixpkgs.nixlore.dev>
+In-Reply-To: <75602.rc357934081@nixpkgs.nixlore.dev>
+References: <75602@nixpkgs.nixlore.dev> <75602.rc357934081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75735#issuecomment-566290716
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75602#discussion_r358515811
+X-GitHub-Login: ksixty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The (known) missing dependencies are `tesseract`, `pdfpages`, `sqlite`, `tar`, `decompress`, and `zip`. Adding `tesseract` alone would likely increase the closure size of the package significantly.
+> diff --git a/nixos/modules/services/web-servers/nginx/gitweb.nix b/nixos/modules/services/web-servers/nginx/gitweb.nix
+> @@ -17,13 +18,45 @@ in
+> [...]
+> +      '';
+> +    };
+> +
+> +    group = mkOption {
+> +      default = "nginx";
+> +      type = types.str;
+> +      description = ''
+> +        Group that the CGI process will belong to. (Set to <literal>config.services.gitolite.group</literal> if you are using gitolite.)
 
-Do users of ripgrep-all expect **all** of its supported adapters to be available? I'm assuming that on other distros, users install the dependencies for the adapters they want to use. I see a few possibilities:
+> repos are not world-redable in the gitolite state directory?
 
-1. Add the dependencies to support all the adapters.
-2. Create a "full" package which features support for all the adapters.
-3. Apply a patch which forces ripgrep-all to look for executable dependencies in `/run/current-system/sw/bin/`. This should allow users to install executable dependencies (like zip), similar to how they would do in other distros.
-
-Pinging the maintainer @zaninime for insight.
+They aren't.
