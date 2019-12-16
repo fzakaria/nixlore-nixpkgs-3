@@ -1,64 +1,130 @@
 From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] snappy: add pkgsStatic support
-Date: Mon, 16 Dec 2019 21:39:17 +0000
-Message-ID: <75798.patch.a244885c63ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] thrift: build with CMake; add pkgsStatic support
+Date: Mon, 16 Dec 2019 21:39:18 +0000
+Message-ID: <75798.patch.0a21b3223469@nixpkgs.nixlore.dev>
 In-Reply-To: <75798@nixpkgs.nixlore.dev>
 References: <75798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798/commits/a244885c63adf4d0c21702cd6a370dc656b9f353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798/commits/0a21b322346977d7413c8cd2a3d834d8f1b03c96
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/snappy/default.nix | 9 ++++++---
- pkgs/top-level/static.nix                     | 3 +++
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/thrift/default.nix | 36 +++++++++++--------
+ pkgs/top-level/static.nix                     | 12 ++++---
+ 2 files changed, 30 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/snappy/default.nix b/pkgs/development/libraries/snappy/default.nix
-index f35f5bfc55a2..0ad1a4b28987 100644
---- a/pkgs/development/libraries/snappy/default.nix
-+++ b/pkgs/development/libraries/snappy/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake }:
-+{ stdenv, fetchFromGitHub, cmake, static ? false }:
+diff --git a/pkgs/development/libraries/thrift/default.nix b/pkgs/development/libraries/thrift/default.nix
+index ecdb831fcfaf..b1b66ed052fb 100644
+--- a/pkgs/development/libraries/thrift/default.nix
++++ b/pkgs/development/libraries/thrift/default.nix
+@@ -1,6 +1,5 @@
+-{ stdenv, fetchurl, boost, zlib, libevent, openssl, python, pkgconfig, bison
+-, flex, twisted
+-}:
++{ stdenv, fetchurl, boost, zlib, libevent, openssl, python, cmake, pkgconfig
++, bison, flex, twisted, static ? false }:
  
  stdenv.mkDerivation rec {
-   pname = "snappy";
-@@ -17,7 +17,10 @@ stdenv.mkDerivation rec {
+   pname = "thrift";
+@@ -11,27 +10,36 @@ stdenv.mkDerivation rec {
+     sha256 = "0yai9c3bdsrkkjshgim7zk0i7malwfprg00l9774dbrkh2w4ilvs";
+   };
  
-   nativeBuildInputs = [ cmake ];
+-  #enableParallelBuilding = true; problems on hydra
+-
+   # Workaround to make the python wrapper not drop this package:
+   # pythonFull.buildEnv.override { extraLibs = [ thrift ]; }
+   pythonPath = [];
  
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [
+-    boost zlib libevent openssl python bison flex twisted
+-  ];
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ boost zlib libevent openssl python bison flex ]
++    ++ stdenv.lib.optional (!static) twisted;
+ 
+   preConfigure = "export PY_PREFIX=$out";
+ 
+-  # TODO: package boost-test, so we can run the test suite. (Currently it fails
+-  # to find libboost_unit_test_framework.a.)
+-  configureFlags = [ "--enable-tests=no" ];
+-  doCheck = false;
 +  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-+    "-DCMAKE_SKIP_BUILD_RPATH=OFF"
++    # FIXME: Fails to link in static mode with undefined reference to
++    # `boost::unit_test::unit_test_main(bool (*)(), int, char**)'
++    "-DBUILD_TESTING:BOOL=${if static then "OFF" else "ON"}"
++  ] ++ stdenv.lib.optionals static [
++    "-DWITH_STATIC_LIB:BOOL=ON"
++    "-DOPENSSL_USE_STATIC_LIBS=ON"
 +  ];
- 
-   postInstall = ''
-     substituteInPlace "$out"/lib/cmake/Snappy/SnappyTargets.cmake \
-@@ -29,7 +32,7 @@ stdenv.mkDerivation rec {
-   doCheck = true;
++
++  doCheck = !static;
++  checkPhase = ''
++    runHook preCheck
++    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib ctest -E PythonTestSSLSocket
++    runHook postCheck
++  '';
++  enableParallelChecking = false;
  
    meta = with stdenv.lib; {
--    homepage = https://google.github.io/snappy/;
-+    homepage = "https://google.github.io/snappy/";
-     license = licenses.bsd3;
-     description = "Compression/decompression library for very high speeds";
-     platforms = platforms.all;
+     description = "Library for scalable cross-language services";
+-    homepage = http://thrift.apache.org/;
++    homepage = "http://thrift.apache.org/";
+     license = licenses.asl20;
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = [ maintainers.bjornfor ];
 diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 1d3c4af50430..c75e5127534f 100644
+index c75e5127534f..81c977b79814 100644
 --- a/pkgs/top-level/static.nix
 +++ b/pkgs/top-level/static.nix
-@@ -206,6 +206,9 @@ in {
-   woff2 = super.woff2.override {
+@@ -55,7 +55,7 @@ self: super: let
+   removeUnknownConfigureFlags = f: with self.lib;
+     remove "--disable-shared"
+     (remove "--enable-static" f);
+-  
++
+   ocamlFixPackage = b:
+     b.overrideAttrs (o: {
+       configurePlatforms = [ ];
+@@ -63,7 +63,7 @@ self: super: let
+       buildInputs = o.buildInputs ++ o.nativeBuildInputs or [ ];
+       propagatedNativeBuildInputs = o.propagatedBuildInputs or [ ];
+     });
+-  
++
+   ocamlStaticAdapter = _: super:
+     self.lib.mapAttrs
+       (_: p: if p ? overrideAttrs then ocamlFixPackage p else p)
+@@ -170,6 +170,10 @@ in {
+     # --disable-shared flag
+     stdenv = super.stdenv;
+   };
++  thrift = super.thrift.override {
++    static = true;
++    twisted = null;
++  };
+   double-conversion = super.double-conversion.override {
      static = true;
    };
-+  snappy = super.snappy.override {
-+    static = true;
-+  };
-   lz4 = super.lz4.override {
-     enableShared = false;
-     enableStatic = true;
+@@ -227,7 +231,7 @@ in {
+   kmod = super.kmod.override {
+     withStatic = true;
+   };
+-  
++
+   curl = super.curl.override {
+     # a very sad story: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=439039
+     gssSupport = false;
+@@ -263,6 +267,6 @@ in {
+   ocaml-ng = self.lib.mapAttrs (_: set:
+     if set ? overrideScope' then set.overrideScope' ocamlStaticAdapter else set
+   ) super.ocaml-ng;
+-  
++
+   python27 = super.python27.override { static = true; };
+ }
