@@ -1,12 +1,12 @@
 From: "Salar Rahmanian" <code@softinio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Add gen_tags vim plugin
-Date: Mon, 16 Dec 2019 16:23:34 +0000
-Message-ID: <75769.patch.54967317efcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Add vim-slash vim plugin
+Date: Mon, 16 Dec 2019 16:23:35 +0000
+Message-ID: <75769.patch.25821857c746@nixpkgs.nixlore.dev>
 In-Reply-To: <75769@nixpkgs.nixlore.dev>
 References: <75769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75769/commits/54967317efcda03e0b9f6f7da807131d2e6676f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75769/commits/25821857c746305a976a5ddb73fc180f74997165
 X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index e9b989e849a5..265b0f8852d5 100644
+index 265b0f8852d5..7eb71797aa6d 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1221,6 +1221,17 @@ let
+@@ -4931,6 +4931,17 @@ let
      };
    };
  
-+  gen_tags-vim = buildVimPluginFrom2Nix {
-+    pname = "gen_tags-vim";
-+    version = "2019-06-28";
++  vim-slash = buildVimPluginFrom2Nix {
++    pname = "vim-slash";
++    version = "2019-08-28";
 +    src = fetchFromGitHub {
-+      owner = "jsfaint";
-+      repo = "gen_tags.vim";
-+      rev = "208cd0490547bc8f7615eea1b26e4635d2e60a96";
-+      sha256 = "00s1kxi1bsvz06z7x78kls0k6ncnbqdyz14fvdxxq82f6s1kdvdw";
++      owner = "junegunn";
++      repo = "vim-slash";
++      rev = "31aee09b7ea8893a18fa34f65e63e364fc998444";
++      sha256 = "0ifdd3yqbk8hdvdmr4k44967lyvjnv9ig3r2145wn1lab797sbl4";
 +    };
 +  };
 +
-   gentoo-syntax = buildVimPluginFrom2Nix {
-     pname = "gentoo-syntax";
-     version = "2019-12-13";
+   vim-sleuth = buildVimPluginFrom2Nix {
+     pname = "vim-sleuth";
+     version = "2019-11-16";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 6a6a796b3129..e74063d8411a 100644
+index e74063d8411a..fbadc2874ded 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -158,6 +158,7 @@ joonty/vim-xdebug
- josa42/coc-go
- jpalardy/vim-slime
- jreybert/vimagit
-+jsfaint/gen_tags.vim
- JuliaEditorSupport/deoplete-julia
- JuliaEditorSupport/julia-vim
- Julian/vim-textobj-variable-segment
+@@ -172,6 +172,7 @@ junegunn/vim-easy-align
+ junegunn/vim-github-dashboard
+ junegunn/vim-peekaboo
+ junegunn/vim-plug
++junegunn/vim-slash
+ justincampbell/vim-eighties
+ justinmk/vim-dirvish
+ justinmk/vim-sneak
