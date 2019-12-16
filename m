@@ -1,61 +1,37 @@
-From: "marcb" <marcb@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ripgrep-all: Doesn't explicitly reference dependencies such as zip/unzip and tesseract
-Date: Mon, 16 Dec 2019 02:18:33 +0000
-Message-ID: <75735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srt: 1.4.0 -> 1.4.1
+Date: Mon, 16 Dec 2019 02:53:38 +0000
+Message-ID: <75736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75735
-X-GitHub-Login: marcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75736
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The package doesn't install all dependent applications for file formats that it supports searching across, so if installed on a minimal system it issues errors.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. on a minimal system: `nix-env -i ripgrep-all`
-2. run `rga` to search across a directory with ZIP archives within. Will get the following error:
-```
--------------------------------------------------------------------------------
-adapter: zip
-Error: Unsupported Zip archive: The file length is not available in the local header
--------------------------------------------------------------------------------
-```
+Changelog: https://github.com/Haivision/srt/releases/tag/v1.4.1
 
-**Expected behavior**
-Expectation is that `ripgrep-all` would bring in all dependent applications and not rely upon global or independent installation for it to work.
+###### Things done
 
-**Screenshots**
-```
-$ rga test .
-./parse-san.zip: preprocessor command failed: '"rga-preproc" "./parse-san.zip"':
--------------------------------------------------------------------------------
-adapter: zip
-Error: Unsupported Zip archive: The file length is not available in the local header
--------------------------------------------------------------------------------
-$
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-```
-$ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.81, NixOS, 19.09.1476.72a2ced2523 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1019.c5aabb0d603, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Notify maintainers
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-   - ripgrep-all
-```
+myself
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75735
+GitHub: https://github.com/NixOS/nixpkgs/pull/75736
+base-commit: 3e046ee556190a833cb9583166b25193e8ee1f0c
