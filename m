@@ -1,37 +1,36 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nixos/networking: fix setting .macAddress and .mtu with networkd
-Date: Mon, 16 Dec 2019 20:55:31 +0000
-Message-ID: <75794.patch.edddb2c487fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nixos/networking: add assertion catching setting mac addresses on tun devices
+Date: Mon, 16 Dec 2019 20:55:32 +0000
+Message-ID: <75794.patch.8824a42db714@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/edddb2c487fa662912a5f47e632516f549f238cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/8824a42db714c21345f056330753e76f68d74fd1
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be set in the .linkConfig of a .network
+Setting a MAC Address on a tun interface isn't supported, and invoking
+the corresponding command fails.
 ---
- nixos/modules/tasks/network-interfaces-systemd.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/tasks/network-interfaces.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 41deceb000e6..23e1e611a71e 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -94,7 +94,12 @@ in
-           address = forEach (interfaceIps i)
-             (ip: "${ip.address}/${toString ip.prefixLength}");
-           networkConfig.IPv6PrivacyExtensions = "kernel";
--        } ];
-+          linkConfig = optionalAttrs (i.macAddress != null) {
-+            MACAddress = i.macAddress;
-+          } // optionalAttrs (i.mtu != null) {
-+            MTUBytes = toString i.mtu;
-+          };
-+        }];
-       })))
-       (mkMerge (flip mapAttrsToList cfg.bridges (name: bridge: {
-         netdevs."40-${name}" = {
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 63a79abd4eb3..53430b0a9349 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1031,6 +1031,11 @@ in
+         message = ''
+           Temporary addresses are only needed when IPv6 is enabled.
+         '';
++      })) ++ (forEach interfaces (i: {
++        assertion = (i.virtual && i.virtualType == "tun") -> i.macAddress == null;
++        message = ''
++          Setting a MAC Address for tun device ${i.name} isn't supported.
++        '';
+       })) ++ [
+         {
+           assertion = cfg.hostId == null || (stringLength cfg.hostId == 8 && isHexString cfg.hostId);
