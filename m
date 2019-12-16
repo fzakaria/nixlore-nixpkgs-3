@@ -1,58 +1,49 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mypy: 0.740 -> 0.750
-Date: Mon, 16 Dec 2019 03:19:05 +0000
-Message-ID: <75738.patch.3b3d392034e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ics: fix build
+Date: Mon, 16 Dec 2019 03:19:06 +0000
+Message-ID: <75738.patch.5a40252ce471@nixpkgs.nixlore.dev>
 In-Reply-To: <75738@nixpkgs.nixlore.dev>
 References: <75738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75738/commits/3b3d392034e5490561ed5b5ce64a8e414b452dac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75738/commits/5a40252ce47102a59d1a905f913fc86a1eda06db
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also refactored expression to follow ordering of most other python packages
 ---
- .../python-modules/mypy/default.nix           | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/ics/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 6c64580b2cf7..b2731f5bb62a 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -5,20 +5,27 @@
- 
+diff --git a/pkgs/development/python-modules/ics/default.nix b/pkgs/development/python-modules/ics/default.nix
+index 20fb38b187c0..b642bdf311e1 100644
+--- a/pkgs/development/python-modules/ics/default.nix
++++ b/pkgs/development/python-modules/ics/default.nix
+@@ -6,6 +6,7 @@
  buildPythonPackage rec {
-   pname = "mypy";
--  version = "0.740";
--
--  # Tests not included in pip package.
--  doCheck = false;
-+  version = "0.750";
-+  disabled = !isPy3k;
+   pname = "ics";
+   version = "0.6";
++  disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "48c8bc99380575deb39f5d3400ebb6a8a1cb5cc669bbba4d3bb30f904e0a0e7d";
-+    sha256 = "0k0l74g3jcq7ppzn234sffsaacn6qaq242famckk0cviwgld1jvf";
+   src = fetchFromGitHub {
+     owner = "C4ptainCrunch";
+@@ -15,9 +16,16 @@ buildPythonPackage rec {
    };
  
--  disabled = !isPy3k;
--
-   propagatedBuildInputs = [ typed-ast psutil mypy-extensions typing-extensions ];
+   propagatedBuildInputs = [ tatsu arrow ];
+-  checkInputs = [ pytest-sugar pytestpep8 pytest-flakes pytestcov ];
  
-+  # Tests not included in pip package.
-+  doCheck = false;
+-  disabled = pythonOlder "3.6";
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "arrow>=0.11,<0.15" "arrow"
++  '';
 +
-+  pythonImportsCheck = [
-+    "mypy"
-+    "mypy.types"
-+    "mypy.api"
-+    "mypy.fastparse"
-+    "mypy.report"
-+  ];
-+
++  checkInputs = [ pytest-sugar pytestpep8 pytest-flakes pytestcov ];
++  checkPhase = ''
++    pytest
++  '';
+ 
    meta = with stdenv.lib; {
-     description = "Optional static typing for Python";
-     homepage    = "http://www.mypy-lang.org";
+     description = "Pythonic and easy iCalendar library (RFC 5545)";
