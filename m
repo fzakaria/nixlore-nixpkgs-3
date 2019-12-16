@@ -1,68 +1,73 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] electron: fix wrapGAppsHook usage
-Date: Mon, 16 Dec 2019 20:54:30 +0000
-Message-ID: <75794.patch.b080a7dcf8d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] ulauncher: 5.6.1 -> 5.7.3
+Date: Mon, 16 Dec 2019 20:54:31 +0000
+Message-ID: <75794.patch.3000f81e9df9@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/b080a7dcf8d9c97c9983d18a799e46d75092963e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/3000f81e9df94c9658970c95e18014742b17f742
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/default.nix |  2 +-
- pkgs/development/tools/electron/generic.nix | 13 ++++++++-----
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/ulauncher/default.nix         |  9 ++++-----
+ .../misc/ulauncher/fix-permissions.patch             | 12 ------------
+ 2 files changed, 4 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/applications/misc/ulauncher/fix-permissions.patch
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index d23c5a663e62..9897405d06f9 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core }@args:
-+{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, glib, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core }@args:
+diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
+index 93ef9f3da4fb..34ca82b8d04c 100644
+--- a/pkgs/applications/misc/ulauncher/default.nix
++++ b/pkgs/applications/misc/ulauncher/default.nix
+@@ -17,18 +17,18 @@
+ , librsvg
+ }:
  
- let
-   mkElectron = import ./generic.nix args;
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index 9bcc4dd6ff31..018625da456a 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -1,4 +1,4 @@
--{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core}:
-+{ stdenv, libXScrnSaver, makeWrapper, fetchurl, wrapGAppsHook, glib, gtk3, unzip, atomEnv, libuuid, at-spi2-atk, at-spi2-core}:
+-python3Packages.buildPythonApplication rec  {
++python3Packages.buildPythonApplication rec {
+   pname = "ulauncher";
+-  version = "5.6.1";
++  version = "5.7.3";
  
- version: hashes:
- let
-@@ -34,7 +34,7 @@ let
+   disabled = python3Packages.isPy27;
+ 
+   src = fetchurl {
+     url = "https://github.com/Ulauncher/Ulauncher/releases/download/${version}/ulauncher_${version}.tar.gz";
+-    sha256 = "14k68lp58wldldhaq4cf0ffkhi81czv4ps9xa86iw1j5b1gd2vbl";
++    sha256 = "0wq2zsq3496fjfg89q01dsm7sb7kv92sycvqm6ad8z1z2kpisrbh";
    };
  
-   linux = {
--    buildInputs = [ gtk3 ];
-+    buildInputs = [ glib gtk3 ];
+-  nativeBuildInputs = with python3Packages;  [
++  nativeBuildInputs = with python3Packages; [
+     distutils_extra
+     intltool
+     wrapGAppsHook
+@@ -71,7 +71,6 @@ python3Packages.buildPythonApplication rec  {
  
-     nativeBuildInputs = [
-       unzip
-@@ -44,13 +44,16 @@ let
- 
-     dontWrapGApps = true; # electron is in lib, we need to wrap it manually
- 
--    buildCommand = ''
-+    dontUnpack = true;
-+    dontBuild = true;
-+
-+    installPhase = ''
-       mkdir -p $out/lib/electron $out/bin
-       unzip -d $out/lib/electron $src
-       ln -s $out/lib/electron/electron $out/bin
-+    '';
- 
--      fixupPhase
--
-+    postFixup = ''
-       patchelf \
-         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-         --set-rpath "${atomEnv.libPath}:${stdenv.lib.makeLibraryPath [ libuuid at-spi2-atk at-spi2-core ]}:$out/lib/electron" \
+   patches = [
+     ./fix-path.patch
+-    ./fix-permissions.patch # ulauncher PR #523
+     ./0001-Adjust-get_data_path-for-NixOS.patch
+     ./fix-extensions.patch
+   ];
+diff --git a/pkgs/applications/misc/ulauncher/fix-permissions.patch b/pkgs/applications/misc/ulauncher/fix-permissions.patch
+deleted file mode 100644
+index 9d743c950f9d..000000000000
+--- a/pkgs/applications/misc/ulauncher/fix-permissions.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/ulauncher/utils/Theme.py b/ulauncher/utils/Theme.py
+-index 9cde624..4e36c4f 100644
+---- a/ulauncher/utils/Theme.py
+-+++ b/ulauncher/utils/Theme.py
+-@@ -138,6 +138,9 @@ class Theme:
+-         rmtree(new_theme_dir)
+-         copytree(self.path, new_theme_dir)
+- 
+-+        # change file permissions (because Nix store is read-only)
+-+        os.chmod(new_theme_dir, 0o755)
+-+
+-         return os.path.join(new_theme_dir, 'generated.css')
