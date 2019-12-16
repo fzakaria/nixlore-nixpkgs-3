@@ -1,27 +1,49 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
-Date: Mon, 16 Dec 2019 15:03:08 +0000
-Message-ID: <75721.rc358281807@nixpkgs.nixlore.dev>
-In-Reply-To: <75721.rc358079204@nixpkgs.nixlore.dev>
-References: <75721@nixpkgs.nixlore.dev> <75721.rc358079204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonata: fix runtime error
+Date: Mon, 16 Dec 2019 15:24:03 +0000
+Message-ID: <75762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#discussion_r358281807
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75762
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-> @@ -155,38 +155,38 @@ let
-> [...]
-> -          $router->waitUntilSucceeds("ping -c 1 192.168.2.1");
-> -          $router->waitUntilSucceeds("ping -c 1 192.168.2.2");
-> -          $router->waitUntilSucceeds("ping -c 1 fd00:1234:5678:2::1");
-> -          $router->waitUntilSucceeds("ping -c 1 fd00:1234:5678:2::2");
-> +          client.wait_until_succeeds("ip addr show dev eth1 | grep -q '192.168.1'")
-> +          client.wait_until_succeeds("ip addr show dev eth1 | grep -q 'fd00:1234:5678:1:'")
-> +          client.wait_until_succeeds("ip addr show dev eth2 | grep -q '192.168.2'")
-> +          client.wait_until_succeeds("ip addr show dev eth2 | grep -q 'fd00:1234:5678:2:'")
+Currently sonata fails to run with this error:
+```
+$ sonata 
+/nix/store/b1f3r3g9lpmn591fpk40syrh4m80y971-sonata-1.7b1/lib/python3.7/site-packages/sonata/launcher.py:159: PyGIWarning: Gtk was imported without specifying a version first. Use gi.require_version('Gtk', '3.0') before import to ensure that the right version gets loaded.
+  from gi.repository import Gtk, Gdk
+Traceback (most recent call last):
+  File "/nix/store/b1f3r3g9lpmn591fpk40syrh4m80y971-sonata-1.7b1/bin/..sonata-wrapped-wrapped", line 9, in <module>
+    sys.exit(run())
+  File "/nix/store/b1f3r3g9lpmn591fpk40syrh4m80y971-sonata-1.7b1/lib/python3.7/site-packages/sonata/launcher.py", line 186, in run
+    from sonata import main
+  File "/nix/store/b1f3r3g9lpmn591fpk40syrh4m80y971-sonata-1.7b1/lib/python3.7/site-packages/sonata/main.py", line 38, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+Adding `setuptools` to propagatedBuildInputs fixes it
 
-That looks interesting. That i suggested this on `wait_until_complete` code was my mistake (i am usually suggesting this on `succeed` calls for the reasons you state). Building extra-library is of course out of scope for this PR. Feel free to ignore.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @rvl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75762
+base-commit: 7591046012fcaa394b2d5886cc32f3740ea2e66e
