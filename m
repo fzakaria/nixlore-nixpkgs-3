@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux-libre_latest: update automatically; fix build
-Date: Mon, 16 Dec 2019 13:36:05 +0000
-Message-ID: <75741.c566063895@nixpkgs.nixlore.dev>
-In-Reply-To: <75741@nixpkgs.nixlore.dev>
-References: <75741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: add git to daemon path
+Date: Mon, 16 Dec 2019 13:36:47 +0000
+Message-ID: <75754.c566064164@nixpkgs.nixlore.dev>
+In-Reply-To: <75754@nixpkgs.nixlore.dev>
+References: <75754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75741#issuecomment-566063895
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75754#issuecomment-566064164
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maintainers of kernel have to be ok with picking up this one, as it makes it update the libre one.
-
-Absolutely, hence the request for a review from @NeQuissimus. fwiw, I don’t think the kernel maintainers have any responsibility for ensuring Linux-libre build after updating it — this is just something that needs to be done at the same time. The alternative would be I write a bot to do it, which would just be more annoying for everyone I suspect.
+This one needs to be re-cherry-picked with `git cherry-pick -x`, like `git cherry-pick -x 56622fa339118b89d14a86ea4d56d3d0f3b5b6ba`.
