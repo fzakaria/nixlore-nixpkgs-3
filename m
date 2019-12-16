@@ -1,19 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Port NixOS tests to python
-Date: Mon, 16 Dec 2019 10:25:35 +0000
-Message-ID: <75703.r332467362@nixpkgs.nixlore.dev>
-In-Reply-To: <75703@nixpkgs.nixlore.dev>
-References: <75703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herwig: 7.1.6 -> 7.2.0
+Date: Mon, 16 Dec 2019 10:26:53 +0000
+Message-ID: <75734.merged.1576492013@nixpkgs.nixlore.dev>
+In-Reply-To: <75734@nixpkgs.nixlore.dev>
+References: <75734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75703#pullrequestreview-332467362
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75734
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The orangefs part is OK.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Merged into master as 83c5184398d57181ffe722876f4c807e098a0b49.
