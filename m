@@ -1,15 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
-Date: Mon, 16 Dec 2019 00:05:02 +0000
-Message-ID: <75031.c565861595@nixpkgs.nixlore.dev>
-In-Reply-To: <75031@nixpkgs.nixlore.dev>
-References: <75031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Various fetchcargo improvements
+Date: Mon, 16 Dec 2019 00:32:16 +0000
+Message-ID: <74863.rc358019370@nixpkgs.nixlore.dev>
+In-Reply-To: <74863.rc358012634@nixpkgs.nixlore.dev>
+References: <74863@nixpkgs.nixlore.dev> <74863.rc358012634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031#issuecomment-565861595
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74863#discussion_r358019370
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst I think separating the container options from NixOS options is cleaner, because they're like on a higher level than just a standard NixOS configuration. Similarly I'd like for nixops to not use `deployment.*` NixOS options for what really are nixops options. Also, doing it this way makes backwards compatibility easier.
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -19,17 +19,17 @@
+> [...]
+> +      inherit cargo;
+> +    };
+>  
+> -      fetchcargo = buildPackages.callPackage ../../../build-support/rust/fetchcargo.nix {
+> -        inherit cargo;
+> -      };
+> +    buildRustPackage = callPackage ../../../build-support/rust {
+> +      inherit rustc cargo fetchcargo;
+
+Not sure I understand? It’s used here:
+
+https://github.com/NixOS/nixpkgs/blob/83ac9c07e4df352e177ebdf978320089a137183a/pkgs/build-support/rust/default.nix#L31
