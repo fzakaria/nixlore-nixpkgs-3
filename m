@@ -1,40 +1,39 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] mame: 0.219 -> 0.220 (#84978)
-Date: Mon, 16 Dec 2019 20:54:33 +0000
-Message-ID: <75794.patch.477e4e1d11ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] liburing: 0.4pre514_2454d630 -> 0.6pre600
+Date: Mon, 16 Dec 2019 20:54:34 +0000
+Message-ID: <75794.patch.ab0fac5c99af@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/477e4e1d11ca95e123ee849884936d73132066a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/ab0fac5c99af61bb33e7377b55dca89c3e848a95
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/misc/emulators/mame/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/liburing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
-index 9b2204869b29..695937606128 100644
---- a/pkgs/misc/emulators/mame/default.nix
-+++ b/pkgs/misc/emulators/mame/default.nix
-@@ -7,7 +7,7 @@ with stdenv;
+diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
+index 1b1aa8a4e048..519023bb27e1 100644
+--- a/pkgs/development/libraries/liburing/default.nix
++++ b/pkgs/development/libraries/liburing/default.nix
+@@ -4,12 +4,12 @@
  
- let
-   majorVersion = "0";
--  minorVersion = "219";
-+  minorVersion = "220";
+ stdenv.mkDerivation rec {
+   pname = "liburing";
+-  version = "0.4pre514_${builtins.substring 0 8 src.rev}";
++  version = "0.6pre600_${builtins.substring 0 8 src.rev}";
  
-   desktopItem = makeDesktopItem {
-     name = "MAME";
-@@ -26,7 +26,7 @@ in mkDerivation {
-     owner = "mamedev";
-     repo = "mame";
-     rev = "mame${majorVersion}${minorVersion}";
--    sha256 = "048ar1j2vsrvqqc3spy9qcch2lbxn0ycd9lv4ig5wfnvjkdjdvgr";
-+    sha256 = "0ddmq3lagk7f1wkgybckcci4sigcqn1gzafggnnqjzq2q8viww0c";
+   src = fetchgit {
+     url    = "http://git.kernel.dk/${pname}";
+-    rev    = "2454d6301d83a714d0775662b512fd46dbf82a0d";
+-    sha256 = "0qdycr0w0rymnizc4p5rh2qcnzr05afris4ggaawdg4zr07jms7k";
++    rev    = "f2e1f3590f7bed3040bd1691676b50839f7d5c39";
++    sha256 = "0wg0pgcbilbb2wg08hsvd18q1m8vdk46b3piz7qb1pvgyq01idj2";
    };
  
-   hardeningDisable = [ "fortify" ];
+   separateDebugInfo = true;
