@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
-Date: Mon, 16 Dec 2019 20:35:27 +0000
-Message-ID: <75721.c566231872@nixpkgs.nixlore.dev>
-In-Reply-To: <75721@nixpkgs.nixlore.dev>
-References: <75721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starfish: disable due to incompatible dependencies
+Date: Mon, 16 Dec 2019 20:39:26 +0000
+Message-ID: <75744.c566233337@nixpkgs.nixlore.dev>
+In-Reply-To: <75744@nixpkgs.nixlore.dev>
+References: <75744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#issuecomment-566231872
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75744#issuecomment-566233337
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test networking.scripted
+I tried that, but it does not
