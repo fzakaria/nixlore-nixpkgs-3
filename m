@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2_mixer: add opusfile dependency for opus support
-Date: Mon, 16 Dec 2019 15:58:07 +0000
-Message-ID: <68767.r332673199@nixpkgs.nixlore.dev>
-In-Reply-To: <68767@nixpkgs.nixlore.dev>
-References: <68767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decred: 1.1.2 -> 1.5.0
+Date: Mon, 16 Dec 2019 22:29:39 +0000
+Message-ID: <68798.c566275607@nixpkgs.nixlore.dev>
+In-Reply-To: <68798@nixpkgs.nixlore.dev>
+References: <68798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68767#pullrequestreview-332673199
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798#issuecomment-566275607
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Updated to new 1.5.0 and squashed commits
