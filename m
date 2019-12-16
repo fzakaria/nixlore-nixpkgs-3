@@ -1,27 +1,15 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiorun: init at 2019.11.1
-Date: Mon, 16 Dec 2019 22:51:53 +0000
-Message-ID: <75797.rc358508484@nixpkgs.nixlore.dev>
-In-Reply-To: <75797.rc358497230@nixpkgs.nixlore.dev>
-References: <75797@nixpkgs.nixlore.dev> <75797.rc358497230@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2019 22:52:20 +0000
+Message-ID: <75797.c566283697@nixpkgs.nixlore.dev>
+In-Reply-To: <75797@nixpkgs.nixlore.dev>
+References: <75797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75797#discussion_r358508484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75797#issuecomment-566283697
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  checkInputs = [
-> +    pytest
-> +    pytestcov
-> +    uvloop
-> +  ];
-> +
-> +  checkPhase = ''
-> +    HOME=$TMPDIR pytest
-
-fixed.
+@GrahamcOfBorg build python37Packages.aiorun python38Packages.aiorun
