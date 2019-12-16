@@ -1,32 +1,37 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] ethminer: mark as broken
-Date: Mon, 16 Dec 2019 20:55:30 +0000
-Message-ID: <75794.patch.faf12d0ba7dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] nixos/networking: fix setting .macAddress and .mtu with networkd
+Date: Mon, 16 Dec 2019 20:55:31 +0000
+Message-ID: <75794.patch.edddb2c487fa@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/faf12d0ba7dd51fb0985374ba9a2486b0c3a9c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/edddb2c487fa662912a5f47e632516f549f238cd
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build with gcc9, and if overlayed to use gcc8 stdenv fails on CUDA issues.
+This needs to be set in the .linkConfig of a .network
 ---
- pkgs/tools/misc/ethminer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/tasks/network-interfaces-systemd.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
-index 8eb795c23830..d593d677cc32 100644
---- a/pkgs/tools/misc/ethminer/default.nix
-+++ b/pkgs/tools/misc/ethminer/default.nix
-@@ -71,6 +71,8 @@ stdenv.mkDerivation rec {
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ nand0p ];
-     license = licenses.gpl2;
-+    # Doesn't build with gcc9, and if overlayed to use gcc8 stdenv fails on CUDA issues.
-+    broken = true;
-   };
- 
- }
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 41deceb000e6..23e1e611a71e 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -94,7 +94,12 @@ in
+           address = forEach (interfaceIps i)
+             (ip: "${ip.address}/${toString ip.prefixLength}");
+           networkConfig.IPv6PrivacyExtensions = "kernel";
+-        } ];
++          linkConfig = optionalAttrs (i.macAddress != null) {
++            MACAddress = i.macAddress;
++          } // optionalAttrs (i.mtu != null) {
++            MTUBytes = toString i.mtu;
++          };
++        }];
+       })))
+       (mkMerge (flip mapAttrsToList cfg.bridges (name: bridge: {
+         netdevs."40-${name}" = {
