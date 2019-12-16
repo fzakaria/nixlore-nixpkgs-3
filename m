@@ -1,83 +1,44 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] miniserve: build on darwin (#85187)
-Date: Mon, 16 Dec 2019 20:54:51 +0000
-Message-ID: <75794.patch.d488a77a446f@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] ocamlPackages.index: 1.0.1 -> 1.2.0
+Date: Mon, 16 Dec 2019 20:54:52 +0000
+Message-ID: <75794.patch.8edbb0398127@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/d488a77a446f4f11141edb1a5b078cfb9bfa32af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/8edbb03981274e86963d9499e87a112845a29a73
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Note: tests are available, should be added in the future (crowbar is required)
 ---
- pkgs/tools/misc/miniserve/default.nix | 25 ++++++++++++++++---------
- pkgs/top-level/all-packages.nix       |  4 +++-
- 2 files changed, 19 insertions(+), 10 deletions(-)
+ pkgs/development/ocaml-modules/index/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/miniserve/default.nix b/pkgs/tools/misc/miniserve/default.nix
-index 9add75acee20..ea3afdab0982 100644
---- a/pkgs/tools/misc/miniserve/default.nix
-+++ b/pkgs/tools/misc/miniserve/default.nix
-@@ -1,13 +1,20 @@
--{ stdenv, rustPlatform, fetchFromGitHub, cmake, pkg-config, zlib, openssl }:
-+{ stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, zlib
-+, openssl
-+, Security
-+}:
+diff --git a/pkgs/development/ocaml-modules/index/default.nix b/pkgs/development/ocaml-modules/index/default.nix
+index b1141f814a89..d0857f7ef0a1 100644
+--- a/pkgs/development/ocaml-modules/index/default.nix
++++ b/pkgs/development/ocaml-modules/index/default.nix
+@@ -1,16 +1,17 @@
+-{ lib, fetchurl, buildDunePackage, fmt, logs }:
++{ lib, fetchurl, buildDunePackage, fmt, logs, stdlib-shims }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "miniserve";
-   version = "0.6.0";
+ buildDunePackage rec {
+   pname = "index";
+-  version = "1.0.1";
++  version = "1.2.0";
  
-   src = fetchFromGitHub {
--    owner  = "svenstaro";
--    repo   = "miniserve";
--    rev    = "v${version}";
-+    owner = "svenstaro";
-+    repo = "miniserve";
-+    rev = "v${version}";
-     sha256 = "0ybxnxjg0vqm4q60z4zjl3hfls0s2rvy44m6jgyhlj1p6cr3dbyw";
+   minimumOCamlVersion = "4.07";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/index/releases/download/${version}/index-${version}.tbz";
+-    sha256 = "1006wr3g21s4j2vsd73gphhkrh1fy4swh6gqvlsa9c6q7vz9wbvz";
++    sha256 = "0d44s1d2mpxvpg0zh57c928wf1w1wd33l1fw5r62al5zmi710ff6";
    };
  
-@@ -15,14 +22,14 @@ rustPlatform.buildRustPackage rec {
++  buildInputs = [ stdlib-shims ];
+   propagatedBuildInputs = [ fmt logs ];
  
-   RUSTC_BOOTSTRAP = 1;
- 
--  nativeBuildInputs = [ cmake pkg-config zlib ];
--  buildInputs = [ openssl ];
-+  nativeBuildInputs = [ pkg-config zlib ];
-+  buildInputs = if stdenv.isDarwin then [ Security ] else [ openssl ];
- 
-   meta = with stdenv.lib; {
-     description = "For when you really just want to serve some files over HTTP right now!";
--    homepage    = "https://github.com/svenstaro/miniserve";
--    license     = with licenses; [ mit ];
-+    homepage = "https://github.com/svenstaro/miniserve";
-+    license = with licenses; [ mit ];
-     maintainers = with maintainers; [ nequissimus ];
--    platforms   = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 767f6fe37827..0f89c825d630 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2009,7 +2009,9 @@ in
- 
-   mididings = callPackage ../tools/audio/mididings { };
- 
--  miniserve = callPackage ../tools/misc/miniserve { };
-+  miniserve = callPackage ../tools/misc/miniserve {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   mkspiffs = callPackage ../tools/filesystems/mkspiffs { };
- 
+   meta = {
