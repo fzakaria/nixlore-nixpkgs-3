@@ -1,60 +1,51 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] ocamlPackages.mirage-stack: init at 2.0.1
-Date: Mon, 16 Dec 2019 20:54:48 +0000
-Message-ID: <75794.patch.cc5b897f2a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] ocamlPackages.dns-client: init at 4.4.1
+Date: Mon, 16 Dec 2019 20:54:49 +0000
+Message-ID: <75794.patch.5a8c94ce6aba@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/cc5b897f2a67911f14b19e0c8ee4436d5eb3a002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/5a8c94ce6aba724c3c46f7d267dc2e40309b06a5
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/mirage-stack/default.nix    | 21 +++++++++++++++++++
+ pkgs/development/ocaml-modules/dns/client.nix | 12 ++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-stack/default.nix
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/dns/client.nix
 
-diff --git a/pkgs/development/ocaml-modules/mirage-stack/default.nix b/pkgs/development/ocaml-modules/mirage-stack/default.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client.nix b/pkgs/development/ocaml-modules/dns/client.nix
 new file mode 100644
-index 000000000000..64168716399d
+index 000000000000..d007533fe45b
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-stack/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildDunePackage, fetchurl, mirage-protocols }:
++++ b/pkgs/development/ocaml-modules/dns/client.nix
+@@ -0,0 +1,12 @@
++{ lib, buildDunePackage, dns, ocaml_lwt, mirage-clock, mirage-random, mirage-stack, mtime, randomconv }:
 +
-+buildDunePackage rec {
-+  pname = "mirage-stack";
-+  version = "2.0.1";
++buildDunePackage {
++  pname = "dns-client";
++  inherit (dns) src version;
 +
-+  src = fetchurl {
-+    url = "https://github.com/mirage/mirage-stack/releases/download/v${version}/mirage-stack-v${version}.tbz";
-+    sha256 = "1xdy59bxnki1r0jwm3s8fwarhhbxr0lsqqiag5b1j41hciiqp9jq";
-+  };
++  propagatedBuildInputs = [ dns mtime ocaml_lwt mirage-clock mirage-random mirage-stack randomconv ];
 +
-+  propagatedBuildInputs = [ mirage-protocols ];
-+
-+  meta = {
-+    description = "MirageOS signatures for network stacks";
-+    homepage = "https://github.com/mirage/mirage-stack";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.vbgl ];
++  meta = dns.meta // {
++    description = "Pure DNS resolver API";
 +  };
 +}
-+
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 739f6889c57e..4296d0d6ccaf 100644
+index 4296d0d6ccaf..d3f02912f531 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -544,6 +544,8 @@ let
+@@ -216,6 +216,8 @@ let
  
-     mirage-random = callPackage ../development/ocaml-modules/mirage-random { };
+     dns =  callPackage ../development/ocaml-modules/dns { };
  
-+    mirage-stack = callPackage ../development/ocaml-modules/mirage-stack { };
++    dns-client =  callPackage ../development/ocaml-modules/dns/client.nix { };
 +
-     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
+     dolmen =  callPackage ../development/ocaml-modules/dolmen { };
  
-     mlgmpidl =  callPackage ../development/ocaml-modules/mlgmpidl { };
+     dolog = callPackage ../development/ocaml-modules/dolog { };
