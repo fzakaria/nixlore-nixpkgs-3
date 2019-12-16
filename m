@@ -1,17 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fpylll: fix arch tests
-Date: Mon, 16 Dec 2019 22:18:42 +0000
-Message-ID: <75796.c566270904@nixpkgs.nixlore.dev>
-In-Reply-To: <75796@nixpkgs.nixlore.dev>
-References: <75796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiorun: init at 2019.11.1
+Date: Mon, 16 Dec 2019 22:21:11 +0000
+Message-ID: <75797.rc358497174@nixpkgs.nixlore.dev>
+In-Reply-To: <75797.patch.0683811d8ff5@nixpkgs.nixlore.dev>
+References: <75797@nixpkgs.nixlore.dev> <75797.patch.0683811d8ff5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75796#issuecomment-566270904
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75797#discussion_r358497174
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think integration tests are often the more useful kind for distro purposes. Out of the failing tests just one actually tests a number to a too-high precision. The others test a function that is supposed to determine or set the precision, so that is either a real failure or a wrong assumption about python data types.
+> diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cjrh";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "04p3sci6af6qqfkcqamsqhmqqrigcwvl4bmx8yv5ppvkyq39pxi7";
+> +  };
+> +
 
-I'd be careful when disabling a subset of the tests. Who knows, maybe in the future most new tests will be doctests. Once we have disabled them, its unlikely that we'll re-enable them in the future. I think it would be better to disable the tests conditionally (either just those failing tests, or all tests on aarch64).
+sorry, the `/homeless-shelter` error was actually during flit build step
+```suggestion
+    # allow for writable directory for darwin
+  preBuild = ''
+    export HOME=$TMPDIR
+  '';
+```
