@@ -1,29 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiorun: init at 2019.11.1
-Date: Mon, 16 Dec 2019 22:21:18 +0000
-Message-ID: <75797.rc358497230@nixpkgs.nixlore.dev>
-In-Reply-To: <75797.patch.0683811d8ff5@nixpkgs.nixlore.dev>
-References: <75797@nixpkgs.nixlore.dev> <75797.patch.0683811d8ff5@nixpkgs.nixlore.dev>
+Subject: Re: Enable tests for wxPython40
+Date: Mon, 16 Dec 2019 22:24:52 +0000
+Message-ID: <75759.c566273695@nixpkgs.nixlore.dev>
+In-Reply-To: <75759@nixpkgs.nixlore.dev>
+References: <75759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75797#discussion_r358497230
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75759#issuecomment-566273695
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  checkInputs = [
-> +    pytest
-> +    pytestcov
-> +    uvloop
-> +  ];
-> +
-> +  checkPhase = ''
-> +    HOME=$TMPDIR pytest
+I don't remember a lot of details, probably look at the thread from this point https://github.com/NixOS/nixpkgs/pull/64047#issuecomment-516100572
 
-```suggestion
-    pytest
-```
+I was building without `doCheck = false` and I think the problem was some tests were hanging due to reasons described in the thread (?, or possibly not). I asked upstream about it in https://github.com/wxWidgets/Phoenix/issues/1316 .
+I think the next step would be to enable all tests, and disable the failing tests.
+
+After that we can start figuring out how to fix the failing tests.
