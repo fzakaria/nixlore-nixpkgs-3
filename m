@@ -1,68 +1,36 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixosTests.networking: test setting MTU and MAC Address
-Date: Mon, 16 Dec 2019 20:55:36 +0000
-Message-ID: <75794.patch.814842d912de@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] dysnomia: 0.9 -> 0.9.1
+Date: Mon, 16 Dec 2019 20:55:37 +0000
+Message-ID: <75794.patch.e4a7268fb0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/814842d912def393cd4c64056f6e8d97b6337aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/e4a7268fb0b2fd8f47b2a6161002657b1910cbfa
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both the scripted and networkd backend now support setting MTU and MAC
-Address, so do this in a test to ensure it doesn't break.
 ---
- nixos/tests/networking.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/tools/package-management/disnix/dysnomia/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 5dde9046fc30..3d8ab761a446 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -200,6 +200,7 @@ let
-           useDHCP = false;
-           interfaces.eth1 = {
-             ipv4.addresses = mkOverride 0 [ ];
-+            mtu = 1343;
-             useDHCP = true;
-           };
-           interfaces.eth2.ipv4.addresses = mkOverride 0 [ ];
-@@ -216,6 +217,9 @@ let
-           with subtest("Wait until we have an ip address on each interface"):
-               client.wait_until_succeeds("ip addr show dev eth1 | grep -q '192.168.1'")
+diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+index 12956590c7bf..2485becc9e57 100644
+--- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
++++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+@@ -22,10 +22,10 @@ assert enableMongoDatabase -> (mongodb != null && mongodb-tools != null);
+ assert enableInfluxDatabase -> influxdb != null;
  
-+          with subtest("ensure MTU is set"):
-+              assert "mtu 1343" in client.succeed("ip link show dev eth1")
-+
-           with subtest("Test vlan 1"):
-               client.wait_until_succeeds("ping -c 1 192.168.1.1")
-               client.wait_until_succeeds("ping -c 1 192.168.1.2")
-@@ -455,11 +459,14 @@ let
-           ipv4.addresses = [ { address = "192.168.1.1"; prefixLength = 24; } ];
-           ipv6.addresses = [ { address = "2001:1470:fffd:2096::"; prefixLength = 64; } ];
-           virtual = true;
-+          mtu = 1342;
-+          macAddress = "02:de:ad:be:ef:01";
-         };
-         networking.interfaces.tun0 = {
-           ipv4.addresses = [ { address = "192.168.1.2"; prefixLength = 24; } ];
-           ipv6.addresses = [ { address = "2001:1470:fffd:2097::"; prefixLength = 64; } ];
-           virtual = true;
-+          mtu = 1343;
-         };
-       };
+ stdenv.mkDerivation {
+-  name = "dysnomia-0.9";
++  name = "dysnomia-0.9.1";
+   src = fetchurl {
+-    url = "https://github.com/svanderburg/dysnomia/releases/download/dysnomia-0.9/dysnomia-0.9.tar.gz";
+-    sha256 = "09pk2l3pss48kvm5wvskh842vakbzmjzxzfzyw1nkqnvni130ikl";
++    url = "https://github.com/svanderburg/dysnomia/releases/download/dysnomia-0.9.1/dysnomia-0.9.1.tar.gz";
++    sha256 = "1rrq9jnmpsjg1rrjbnq7znm4gma2ga5j4nlykvxwkylp72dq12ks";
+   };
  
-@@ -486,6 +493,10 @@ let
-             """.format(
-                 list, targetList
-             )
-+        with subtest("Test MTU and MAC Address are configured"):
-+            assert "mtu 1342" in machine.succeed("ip link show dev tap0")
-+            assert "mtu 1343" in machine.succeed("ip link show dev tun0")
-+            assert "02:de:ad:be:ef:01" in machine.succeed("ip link show dev tap0")
-       '' # network-addresses-* only exist in scripted networking
-       + optionalString (!networkd) ''
-         with subtest("Test interfaces clean up"):
+   preConfigure = if enableEjabberdDump then "export PATH=$PATH:${ejabberd}/sbin" else "";
