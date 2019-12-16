@@ -1,79 +1,50 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] ocamlPackages.mirage-flow-unix/-combinators: init at 2.0.1
-Date: Mon, 16 Dec 2019 20:56:01 +0000
-Message-ID: <75794.patch.4a66d666e32b@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] gitAndTools.git-trim: 0.2.4 -> 0.3.1
+Date: Mon, 16 Dec 2019 20:56:02 +0000
+Message-ID: <75794.patch.cabba816b861@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/4a66d666e32b24eb29dc2f27dd0a48f4b7ba5240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/cabba816b861eeb1849dac7fcbdf8b6a38169851
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/mirage-flow/combinators.nix   | 13 +++++++++++++
- .../ocaml-modules/mirage-flow/unix.nix          | 17 +++++++++++++++++
- pkgs/top-level/ocaml-packages.nix               |  4 ++++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-flow/combinators.nix
- create mode 100644 pkgs/development/ocaml-modules/mirage-flow/unix.nix
+ .../version-management/git-and-tools/git-trim/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-flow/combinators.nix b/pkgs/development/ocaml-modules/mirage-flow/combinators.nix
-new file mode 100644
-index 000000000000..2ad6e5b0b974
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-flow/combinators.nix
-@@ -0,0 +1,13 @@
-+{ buildDunePackage, mirage-flow, fmt, ocaml_lwt, logs, cstruct, mirage-clock }:
-+
-+buildDunePackage {
-+  pname = "mirage-flow-combinators";
-+
-+  inherit (mirage-flow) version src;
-+
-+  propagatedBuildInputs = [ ocaml_lwt logs cstruct mirage-clock mirage-flow ];
-+
-+  meta = mirage-flow.meta // {
-+    description = "Flow implementations and combinators for MirageOS specialized to lwt";
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/mirage-flow/unix.nix b/pkgs/development/ocaml-modules/mirage-flow/unix.nix
-new file mode 100644
-index 000000000000..7a20ca87f8f3
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-flow/unix.nix
-@@ -0,0 +1,17 @@
-+{ buildDunePackage, fmt, logs, mirage-flow, ocaml_lwt, cstruct
-+, alcotest, mirage-flow-combinators }:
-+
-+buildDunePackage {
-+  pname = "mirage-flow-unix";
-+
-+  inherit (mirage-flow) version src;
-+
-+  propagatedBuildInputs = [ fmt logs mirage-flow ocaml_lwt cstruct ];
-+
-+  doCheck = true;
-+  checkInputs = [ alcotest mirage-flow-combinators ];
-+
-+  meta = mirage-flow.meta // {
-+    description = "Flow implementations and combinators for MirageOS on Unix";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 81ec367f76ee..b8493c6eff96 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -550,6 +550,10 @@ let
+diff --git a/pkgs/applications/version-management/git-and-tools/git-trim/default.nix b/pkgs/applications/version-management/git-and-tools/git-trim/default.nix
+index ab558ec42d92..0a3360b33b0d 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-trim/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-trim/default.nix
+@@ -2,23 +2,23 @@
  
-     mirage-flow = callPackage ../development/ocaml-modules/mirage-flow { };
+ rustPlatform.buildRustPackage rec {
+   pname = "git-trim";
+-  version = "0.2.4";
++  version = "0.3.1";
  
-+    mirage-flow-combinators = callPackage ../development/ocaml-modules/mirage-flow/combinators.nix { };
-+
-+    mirage-flow-unix = callPackage ../development/ocaml-modules/mirage-flow/unix.nix { };
-+
-     mirage-protocols = callPackage ../development/ocaml-modules/mirage-protocols { };
+   src = fetchFromGitHub {
+     owner = "foriequal0";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0gfmv9bwhh6bv0s9kfbxq9wsvrk3zz3ibavbpp9l8cpqc3145pqy";
++    sha256 = "06wni47s8yq274bh5f7bcy0sah23938kjiw5pdxnma5kwwnrccrr";
+   };
  
-     mirage-random = callPackage ../development/ocaml-modules/mirage-random { };
+-  cargoSha256 = "0xklczk4vbh2mqf76r3rsfyclyza9imf6yss7vbkm9w4ir3ar9f3";
++  cargoSha256 = "06ndja8212xy4rybh1117wijsyj70w4z8h6km538a7598s49vzdk";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ] ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
+   postInstall = ''
+-    install -Dm644 docs/git-trim.md.1 $out/share/man/man1/git-trim.1
++    install -Dm644 -t $out/share/man/man1/ docs/git-trim.1
+   '';
+ 
+   # fails with sandbox
