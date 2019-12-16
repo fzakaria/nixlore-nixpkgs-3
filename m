@@ -1,17 +1,36 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: enable rdkafka feature
-Date: Mon, 16 Dec 2019 21:09:27 +0000
-Message-ID: <75767.r332867435@nixpkgs.nixlore.dev>
-In-Reply-To: <75767@nixpkgs.nixlore.dev>
-References: <75767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fpylll: fix arch tests
+Date: Mon, 16 Dec 2019 21:13:55 +0000
+Message-ID: <75796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75767#pullrequestreview-332867435
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75796
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to reuse the *existing* `rdkafka` package, rather than having the Rust Crate build an entirely separate copy in the background? This will make the build closure smaller and probably improve build times a bit.
+###### Motivation for this change
+related: https://github.com/NixOS/nixpkgs/pull/74372#issuecomment-566233686
 
-When I tried it, it was particularly annoying for some reason, but CMake may handle it better?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75796
+base-commit: b443abf91494fa416ac1af7c8a751a44349d6253
