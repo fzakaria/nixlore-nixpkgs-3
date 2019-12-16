@@ -1,218 +1,141 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Mon, 16 Dec 2019 21:54:30 +0000
-Message-ID: <75800.patch.4ec5a7ee3f11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] iwd: add patch to avoid modification of config files managed by Nix
+Date: Mon, 16 Dec 2019 21:54:31 +0000
+Message-ID: <75800.patch.70dac67e2763@nixpkgs.nixlore.dev>
 In-Reply-To: <75800@nixpkgs.nixlore.dev>
 References: <75800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800/commits/4ec5a7ee3f11227115171d6c9540d3f89fb23605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800/commits/70dac67e2763420e247b64cfe5ca07ea6bb8e210
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change adds support for declarative networks with `iwd(8)`, similar
-to `networking.wireless.networks` and an `interfaces` option which tells
-the service which to use (by default, the interfaces will be found
-automatically).
-
-In contrast to the `wpa_supplicant` module it's still possible to
-add additional networks imperatively using `iwctl(1)` since all networks
-are stored as separated files in `/var/lib/iwd`.
-
-Please note that this change doesn't add support for 802.1x networks[1]
-as this would currently mean that we'd have to store sensitive secrets
-for those networks world-readably in the Nix-store. It's recommended to
-add those networks imperatively.
-
-This module supports open networks and networks with a WPA PSK or a raw
-passphrase. If a SSID doesn't contain alphanumeric chars and `-_` only,
-the network-configuration will be stored as `=<hex-encoded-version>.<ext>`
-in `/var/lib/iwd`.
-
-[1] https://iwd.wiki.kernel.org/networkconfigurationsettings#x_wpawpa2_enterprise_settings
 ---
- nixos/modules/services/networking/iwd.nix | 153 +++++++++++++++++++++-
- 1 file changed, 150 insertions(+), 3 deletions(-)
+ ...nnect_psk-check-if-the-config-file-f.patch | 72 +++++++++++++++++++
+ pkgs/os-specific/linux/iwd/default.nix        | 12 +++-
+ 2 files changed, 82 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/iwd/0001-agent-network_connect_psk-check-if-the-config-file-f.patch
 
-diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-index 6be67a8b96f4..a7b298278235 100644
---- a/nixos/modules/services/networking/iwd.nix
-+++ b/nixos/modules/services/networking/iwd.nix
-@@ -4,8 +4,129 @@ with lib;
+diff --git a/pkgs/os-specific/linux/iwd/0001-agent-network_connect_psk-check-if-the-config-file-f.patch b/pkgs/os-specific/linux/iwd/0001-agent-network_connect_psk-check-if-the-config-file-f.patch
+new file mode 100644
+index 000000000000..25341f3d034a
+--- /dev/null
++++ b/pkgs/os-specific/linux/iwd/0001-agent-network_connect_psk-check-if-the-config-file-f.patch
+@@ -0,0 +1,72 @@
++From bd0a222cca9973d7662a92c794ae04b40c29d914 Mon Sep 17 00:00:00 2001
++From: Maximilian Bosch <maximilian@mbosch.me>
++Date: Thu, 30 Jul 2020 00:43:20 +0200
++Subject: [PATCH] agent/network_connect_psk: check if the config-file for the
++ SSID points to a store path
++
++If the network is declaratively configured by NixOS, it must not be
++modified imperatively.
++---
++ src/dbus.c    |  6 ++++++
++ src/dbus.h    |  1 +
++ src/network.c | 14 +++++++++++++-
++ 3 files changed, 20 insertions(+), 1 deletion(-)
++
++diff --git a/src/dbus.c b/src/dbus.c
++index ceede5c..f8b8109 100644
++--- a/src/dbus.c
+++++ b/src/dbus.c
++@@ -114,6 +114,12 @@ struct l_dbus_message *dbus_error_not_supported(struct l_dbus_message *msg)
++ 					"Operation not supported");
++ }
++ 
+++struct l_dbus_message *dbus_error_file_is_a_nix_store_path(struct l_dbus_message *msg, char *ssid)
+++{
+++	return l_dbus_message_new_error(msg, IWD_SERVICE ".NotSupportNixOS",
+++					"Cannot update SSID %s as it's configured in a file that points to a store path! Please update your NixOS config accordingly!", ssid);
+++}
+++
++ struct l_dbus_message *dbus_error_no_agent(struct l_dbus_message *msg)
++ {
++ 	return l_dbus_message_new_error(msg, IWD_SERVICE ".NoAgent",
++diff --git a/src/dbus.h b/src/dbus.h
++index ebae85d..adb0241 100644
++--- a/src/dbus.h
+++++ b/src/dbus.h
++@@ -59,6 +59,7 @@ struct l_dbus_message *dbus_error_invalid_format(struct l_dbus_message *msg);
++ struct l_dbus_message *dbus_error_already_exists(struct l_dbus_message *msg);
++ struct l_dbus_message *dbus_error_not_found(struct l_dbus_message *msg);
++ struct l_dbus_message *dbus_error_not_supported(struct l_dbus_message *msg);
+++struct l_dbus_message *dbus_error_file_is_a_nix_store_path(struct l_dbus_message *msg, char *ssid);
++ struct l_dbus_message *dbus_error_no_agent(struct l_dbus_message *msg);
++ struct l_dbus_message *dbus_error_not_connected(struct l_dbus_message *msg);
++ struct l_dbus_message *dbus_error_not_configured(struct l_dbus_message *msg);
++diff --git a/src/network.c b/src/network.c
++index 70541b5..d510f5e 100644
++--- a/src/network.c
+++++ b/src/network.c
++@@ -851,8 +851,20 @@ static struct l_dbus_message *network_connect_psk(struct network *network,
++ 
++ 	l_debug("ask_passphrase: %s",
++ 		network->ask_passphrase ? "true" : "false");
++-
++ 	if (network->ask_passphrase) {
+++		char store_dir[] = "@storeDir@";
+++		char full_path[PATH_MAX];
+++		char *cfgpath;
+++		if (network->info != NULL) {
+++			cfgpath = network->info->ops->get_file_path(network->info);
+++			int ret = readlink(cfgpath, full_path, sizeof(full_path));
+++			l_free(cfgpath);
+++
+++			if (ret != -1 && strncmp(full_path, store_dir, strlen(store_dir)) == 0) {
+++				return dbus_error_file_is_a_nix_store_path(message, network->ssid);
+++			}
+++		}
+++
++ 		network->ask_passphrase = false;
++ 
++ 		network->agent_request =
++-- 
++2.25.4
++
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index fd34440f6036..2c1a3a177987 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -9,6 +9,7 @@
+ , readline
+ , openssl
+ , python3Packages
++, substituteAll
+ }:
  
- let
-   cfg = config.networking.wireless.iwd;
-+
-+  encodeFileName = pkgs.writeScript "encode" ''
-+    #! ${pkgs.runtimeShell} -e
-+    echo "=$(printf "$1" | ${pkgs.unixtools.xxd}/bin/xxd -pu)"
-+  '';
-+
-+  # If a network consists of alphanumeric chars and `_` and `-`, the network will be stored
-+  # as `/var/lib/iwd/<ssid>.<ext>`. In any other case a hex-encoded version of the SSID will
-+  # be stored with an `=` as prefix.
-+  encodeIfNeeded = file: ext: let
-+    allowedChars = stringToCharacters "01234556789abcdefghijklmnopqrstuvwxyz-_ ";
-+    skipEncoding = all (char: elem (toLower char) allowedChars) (stringToCharacters file);
-+  in
-+    "/var/lib/iwd/${if skipEncoding then file else "$(${encodeFileName} \"${file}\")"}.${ext}";
-+
-+  # Basically `types.str`, but the `check` function validates the string-length as well.
-+  fixedStringLength = min: max: mkOptionType {
-+    name = "str-with-length";
-+    description = if min == max
-+      then "string with exactly ${toString min} chars."
-+      else "string which must have at least ${toString min} and at most ${toString max} chars.";
-+    inherit (types.str) merge;
-+    check = x: isString x && stringLength x >= min && stringLength x <= max;
-+  };
-+
-+  # The file extension of the network-config determines the type of the network. Currently,
-+  # we support public networks (`open`) and networks protected with a passphrase (`psk`).
-+  # Anything else, like 802.1x networks are not supported by this module.
-+  determineType = cfg: if cfg.psk != null || cfg.passphrase != null then "psk" else "open";
-+
-+  # Generates a name-value-pair with configurations for a SSID. For further information
-+  # about the configuration options, please refer to the upstream docs:
-+  #
-+  # https://iwd.wiki.kernel.org/networkconfigurationsettings
-+  predefinedNetworks = flip mapAttrs cfg.networks (name: cfg: {
-+    extension = determineType cfg;
-+
-+    # Cannot use the SSID here: the hex-encode is done at build-time, not eval time
-+    # and several special chars in a file name would break `writeText`.
-+    file = pkgs.writeText "ssid" (generators.toINI {} ({
-+      Settings.AutoConnect = cfg.autoConnect;
-+      Settings.Hidden = cfg.hidden;
-+    } // (optionalAttrs (cfg.psk != null) {
-+      Security.PreSharedKey = cfg.psk;
-+    }) // (optionalAttrs (cfg.passphrase != null) {
-+      Security.Passprase = cfg.passphrase;
-+    })));
-+  });
- in {
--  options.networking.wireless.iwd.enable = mkEnableOption "iwd";
-+  options.networking.wireless.iwd = {
-+    enable = mkEnableOption "iwd";
-+
-+    interfaces = mkOption {
-+      type = types.nullOr (types.listOf types.str);
-+      example = [ "wlp2s0" ];
-+      apply = x: if x == null then x else concatStringsSep " " x;
-+      default = null;
-+      description = ''
-+        List of interfaces to use.
-+      '';
-+    };
-+
-+    networks = mkOption {
-+      default = {};
-+      example = {
-+        "karlsruhe.freifunk.net" = {};
-+        "secured".passphrase = "12345678";
-+        "network-with-psk".psk = "bf4c086e055e492373a0f59ff614f61fc2d597a56db94e17a165f9ef1d42c066";
-+      };
-+
-+      description = ''
-+        Declarative configuration of wifi networks for
-+        <citerefentry><refentrytitle>iwd</refentrytitle><manvolnum>8</manvolnum></citerefentry>.
-+
-+        All networks will be stored in
-+        <literal>/var/lib/iwd/&lt;name&gt;.&lt;type&gt;</literal>.
-+
-+        Since each network is stored in its own file, declarative networks can be used in an
-+        environment with imperatively added networks via
-+        <citerefentry><refentrytitle>iwctl</refentrytitle><manvolnum>1</manvolnum></citerefentry>.
-+      '';
-+
-+      type = types.attrsOf (types.submodule {
-+        options = {
-+          psk = mkOption {
-+            type = types.nullOr (fixedStringLength 64 64);
-+            default = null;
-+            description = ''
-+              WPA PSK for the currently defined network. This can be generated by using
-+              <citerefentry><refentrytitle>wpa_passphrase</refentrytitle><manvolnum>8</manvolnum></citerefentry>.
-+            '';
-+          };
-+
-+          passphrase = mkOption {
-+            type = types.nullOr (fixedStringLength 8 63);
-+            default = null;
-+            description = ''
-+              Raw passphrase for the currently defined network.
-+            '';
-+          };
-+
-+          autoConnect = mkOption {
-+            default = true;
-+            type = types.bool;
-+            apply = boolToString;
-+            description = ''
-+              Disable automatic connection to the network.
-+            '';
-+          };
-+
-+          hidden = mkOption {
-+            default = false;
-+            type = types.bool;
-+            apply = boolToString;
-+            description = ''
-+              Used for hidden networks that don't respond to scans unless
-+              their SSID is explicitly specified.
-+            '';
-+          };
-+        };
-+      });
-+    };
-+  };
+ stdenv.mkDerivation rec {
+@@ -23,6 +24,13 @@ stdenv.mkDerivation rec {
  
-   config = mkIf cfg.enable {
-     assertions = [{
-@@ -13,7 +134,12 @@ in {
-       message = ''
-         Only one wireless daemon is allowed at the time: networking.wireless.enable and networking.wireless.iwd.enable are mutually exclusive.
-       '';
--    }];
-+    }] ++ (flip mapAttrsToList cfg.networks (name: value: {
-+      assertion = value.psk != null -> value.passphrase == null;
-+      message = ''
-+        Cannot set WPA PSK and raw passphrase at the same time for network ${name}!
-+      '';
-+    }));
+   outputs = [ "out" "man" ];
  
-     # for iwctl
-     environment.systemPackages =  [ pkgs.iwd ];
-@@ -22,8 +148,29 @@ in {
++  patches = [
++    (substituteAll {
++      src = ./0001-agent-network_connect_psk-check-if-the-config-file-f.patch;
++      inherit (builtins) storeDir;
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     docutils
+@@ -54,7 +62,7 @@ stdenv.mkDerivation rec {
+     "--with-systemd-networkdir=${placeholder "out"}/lib/systemd/network/"
+   ];
  
-     systemd.packages = [ pkgs.iwd ];
+-  postUnpack = ''
++  postPatch = ''
+     patchShebangs .
+   '';
  
-+    systemd.services.iwd.preStart = mkIf (cfg.networks != {}) (let
-+      ssids = flip mapAttrsToList predefinedNetworks (file: content: {
-+        inherit (content) file;
-+        local = encodeIfNeeded file content.extension;
-+      });
-+    in ''
-+      find /var/lib/iwd -type l -lname '${builtins.storeDir}/*' ${optionalString (ssids != {}) ''
-+        -not \( ${concatMapStringsSep " -o " ({ local, ... }: "-name '${baseNameOf local}*'") ssids} \) \
-+      ''} \
-+        | xargs -I {} rm -f {}
-+
-+      ${concatMapStrings ({ file, local }: ''
-+        ln -sf '${file}' "${local}"
-+      '') ssids}
-+    '');
-+
-+    systemd.services.iwd.serviceConfig.ExecStart = mkIf (cfg.interfaces != null) [
-+      ""
-+      "${pkgs.iwd}/libexec/iwd -i ${cfg.interfaces}"
-+    ];
-+
-     systemd.services.iwd.wantedBy = [ "multi-user.target" ];
+@@ -85,6 +93,6 @@ stdenv.mkDerivation rec {
+     description = "Wireless daemon for Linux";
+     license = licenses.lgpl21;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ dtzWill fpletz ];
++    maintainers = with maintainers; [ dtzWill fpletz ma27 ];
    };
- 
--  meta.maintainers = with lib.maintainers; [ mic92 dtzWill ];
-+  meta.maintainers = with lib.maintainers; [ mic92 dtzWill ma27 ];
  }
