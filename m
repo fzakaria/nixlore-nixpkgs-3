@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add GNU threading and Fortran libraries to MKL package
-Date: Mon, 16 Dec 2019 10:42:01 +0000
-Message-ID: <75526.rc358162548@nixpkgs.nixlore.dev>
-In-Reply-To: <75526.patch.153597a3203e@nixpkgs.nixlore.dev>
-References: <75526@nixpkgs.nixlore.dev> <75526.patch.153597a3203e@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2019 10:48:25 +0000
+Message-ID: <75526.rc358165703@nixpkgs.nixlore.dev>
+In-Reply-To: <75526.rc358162548@nixpkgs.nixlore.dev>
+References: <75526@nixpkgs.nixlore.dev> <75526.rc358162548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75526#discussion_r358162548
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75526#discussion_r358165703
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      [ rpmextract ];
 > +      [ rpm cpio ];
 
-What is the advantage of using rpm and cpio over using rpmextract?
+The `intel-mkl-core-${rpm-ver}.x86_64.rpm` package contains the `.pc` files and some static libraries. If I use `rpm2cpio` and pipe its output to `cpio` I can avoid unpacking the static libraries (and the corresponding `.pc` files) when `enableStatic` is `false`. Otherwise no advantage, it's actually more verbose...
