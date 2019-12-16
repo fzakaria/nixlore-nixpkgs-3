@@ -1,26 +1,39 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make python interpreters manylinux aware
-Date: Mon, 16 Dec 2019 13:02:20 +0000
-Message-ID: <75757.rc358219590@nixpkgs.nixlore.dev>
-In-Reply-To: <75757.rc358213444@nixpkgs.nixlore.dev>
-References: <75757@nixpkgs.nixlore.dev> <75757.rc358213444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insomnia: 7.0.3 -> 7.0.5
+Date: Mon, 16 Dec 2019 13:06:12 +0000
+Message-ID: <75758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75757#discussion_r358219590
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75758
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -234,8 +242,7 @@ in with passthru; stdenv.mkDerivation ({
->          ln -s $out/lib/${libPrefix}/pdb.py $out/bin/pdb${sourceVersion.major}.${sourceVersion.minor}
->          ln -s $out/share/man/man1/{python2.7.1.gz,python.1.gz}
->  
-> -        # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
-> -        echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
-> +        ln -s ${manyLinux} $out/lib/${libPrefix}/_manylinux.py
+###### Motivation for this change
+https://github.com/Kong/insomnia/releases/tag/v7.0.5
 
-I think that duplication is an unfortunate result of the duplicated python build expressions. I have the feeling that this duplication is still okay. If there would be yet another we should think of a solution. Also newer manylinux specifications might not be valid for python2.
+###### Things done
 
-Regardless of that I think we should use `cp` instead of `ln` since otherwise we create a depenency on a single file output for everything that depends on python while it might as well be copied in there.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @markus1189 @babariviere
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75758)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75758
+base-commit: 75f8327773f73fa8a9fd94792fd1018edb20332c
