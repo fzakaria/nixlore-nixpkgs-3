@@ -1,15 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pyspf: 2.0.13 -> 2.0.14pre1
+Subject: [PATCH 063/100] ethminer: mark as broken
 Date: Mon, 16 Dec 2019 20:55:30 +0000
-Message-ID: <75604.c566239038@nixpkgs.nixlore.dev>
-In-Reply-To: <75604@nixpkgs.nixlore.dev>
-References: <75604@nixpkgs.nixlore.dev>
+Message-ID: <75794.patch.faf12d0ba7dd@nixpkgs.nixlore.dev>
+In-Reply-To: <75794@nixpkgs.nixlore.dev>
+References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75604#issuecomment-566239038
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/faf12d0ba7dd51fb0985374ba9a2486b0c3a9c12
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pypolicyd-spf python27Packages.pyspf python37Packages.pyspf python38Packages.pyspf
+Doesn't build with gcc9, and if overlayed to use gcc8 stdenv fails on CUDA issues.
+---
+ pkgs/tools/misc/ethminer/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
+index 8eb795c23830..d593d677cc32 100644
+--- a/pkgs/tools/misc/ethminer/default.nix
++++ b/pkgs/tools/misc/ethminer/default.nix
+@@ -71,6 +71,8 @@ stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ nand0p ];
+     license = licenses.gpl2;
++    # Doesn't build with gcc9, and if overlayed to use gcc8 stdenv fails on CUDA issues.
++    broken = true;
+   };
+ 
+ }
