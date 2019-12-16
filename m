@@ -1,72 +1,45 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydroxide: init at 0.2.11
-Date: Mon, 16 Dec 2019 16:23:28 +0000
-Message-ID: <75768.patch.2318f7fc4491@nixpkgs.nixlore.dev>
-In-Reply-To: <75768@nixpkgs.nixlore.dev>
-References: <75768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add new vim plugins
+Date: Mon, 16 Dec 2019 16:23:31 +0000
+Message-ID: <75769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75768/commits/2318f7fc44918b79b233eccd9a8edb72d26e5604
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75769
+X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/hydroxide/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/networking/hydroxide/default.nix
+###### Motivation for this change
+Added vim plugins missing from pkgs:
 
-diff --git a/pkgs/applications/networking/hydroxide/default.nix b/pkgs/applications/networking/hydroxide/default.nix
-new file mode 100644
-index 000000000000..75c1cdaece96
---- /dev/null
-+++ b/pkgs/applications/networking/hydroxide/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
-+
-+buildGoModule rec {
-+  pname = "hydroxide";
-+  version = "0.2.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "emersion";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0rn35iyli80kgj3yn93lrx0ybgc8fhvmkvx1d18ill7r4cmavand";
-+  };
-+
-+  modSha256 = "0b19rcif8yiyvhrsjd3q5nsvr580lklamlphx4dk47n456ckcqfp";
-+
-+  # FIXME: remove with next release
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/emersion/hydroxide/commit/80e0fa6f3e0154338fb0af8a82ca32ae6281dd15.patch";
-+      sha256 = "1xi0clzgz14a7sxnwr0li7sz9p05sfh3zh5iqg2qz5f415k9jknj";
-+    })
-+  ];
-+
-+  subPackages = [ "cmd/hydroxide" ];
-+
-+  meta = with lib; {
-+    description = "A third-party, open-source ProtonMail bridge";
-+    homepage = "https://github.com/emersion/hydroxide";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ filalex77 ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6b16b1ef32f..689147f068ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19274,6 +19274,8 @@ in
- 
-   hydrogen = callPackage ../applications/audio/hydrogen { };
- 
-+  hydroxide = callPackage ../applications/networking/hydroxide { };
-+
-   hyper = callPackage ../applications/misc/hyper { };
- 
-   hyper-haskell-server-with-packages = callPackage ../development/tools/haskell/hyper-haskell/server.nix {
+- gorkunov/smartpairs.vim
+- jsfaint/gen_tags.vim
+- junegunn/vim-slash
+- vimlab/split-term.vim
+
+Also existing plugins updated.
+
+All as a separate commit as per @jonringer request here: https://github.com/NixOS/nixpkgs/pull/75683 - Thank you !
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75769
+base-commit: 09c0b6af8014f9d197cc5c3ef3583be33df8b566
