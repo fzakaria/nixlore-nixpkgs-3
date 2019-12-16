@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "bkase" <bkase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samba: 4.10.10 -> 4.11.3
-Date: Sun, 15 Dec 2019 10:29:19 +0000
-Message-ID: <73315.c565796579@nixpkgs.nixlore.dev>
-In-Reply-To: <73315@nixpkgs.nixlore.dev>
-References: <73315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: init at 2.1.2
+Date: Mon, 16 Dec 2019 00:57:19 +0000
+Message-ID: <73260.c565867005@nixpkgs.nixlore.dev>
+In-Reply-To: <73260@nixpkgs.nixlore.dev>
+References: <73260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73315#issuecomment-565796579
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73260#issuecomment-565867005
+X-GitHub-Login: bkase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.11.3 update is also working properly in my setup.
+@ryantm is this ready to go now?
