@@ -1,40 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python37Packages.sphinxcontrib-katex: 0.5.1 -> 0.6.0
-Date: Mon, 16 Dec 2019 20:54:57 +0000
-Message-ID: <75794.patch.a8105e3b12b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] kdeApplications.kbreakout: init at 19.12.3
+Date: Mon, 16 Dec 2019 20:54:58 +0000
+Message-ID: <75794.patch.47e4004364fe@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/a8105e3b12b534e86ee6db09c1146855a598b974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/47e4004364fe7021707df093411cac0678c9c605
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-katex/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/default.nix   |  1 +
+ pkgs/applications/kde/kbreakout.nix | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/kde/kbreakout.nix
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-index 2c3aed60b59f..d3c9fe152806 100644
---- a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-katex";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   # pkgutil namespaces are broken in nixpkgs (because they can't scan multiple
-   # directories). But python2 is EOL, so not supporting it should be ok.
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0qssq2qc12rnwb6yhw3xj69cwij3jp3sqzwb6n85qp36g4vxrkb6";
-+    sha256 = "1692q3f3z1rsd3nyxd8wrv0vscwcq2gqjbv79c8ws402y3m7y5ni";
-   };
- 
-   propagatedBuildInputs = [ sphinx ];
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 5994eaf1c713..c5dad95becdb 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -90,6 +90,7 @@ let
+       kalarm = callPackage ./kalarm.nix {};
+       kalarmcal = callPackage ./kalarmcal.nix {};
+       kate = callPackage ./kate.nix {};
++      kbreakout = callPackage ./kbreakout.nix {};
+       kcachegrind = callPackage ./kcachegrind.nix {};
+       kcalc = callPackage ./kcalc.nix {};
+       kcalutils = callPackage ./kcalutils.nix {};
+diff --git a/pkgs/applications/kde/kbreakout.nix b/pkgs/applications/kde/kbreakout.nix
+new file mode 100644
+index 000000000000..fbcddd46ca85
+--- /dev/null
++++ b/pkgs/applications/kde/kbreakout.nix
+@@ -0,0 +1,22 @@
++{ mkDerivation, lib
++, extra-cmake-modules
++, cmake
++, kdbusaddons
++, ki18n
++, kconfigwidgets
++, kcrash
++, kxmlgui
++, libkdegames
++}:
++
++mkDerivation {
++  name = "kbreakout";
++  meta.license = with lib.licenses; [ lgpl21 gpl3 ];
++  outputs = [ "out" "dev" ];
++  nativeBuildInputs = [
++    cmake extra-cmake-modules
++  ];
++  propagatedBuildInputs = [
++    kdbusaddons ki18n kconfigwidgets kcrash kxmlgui libkdegames
++  ];
++}
