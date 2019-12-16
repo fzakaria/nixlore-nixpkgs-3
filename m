@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 7.0.3 -> 7.0.5
-Date: Mon, 16 Dec 2019 16:35:38 +0000
-Message-ID: <75758.c566138826@nixpkgs.nixlore.dev>
-In-Reply-To: <75758@nixpkgs.nixlore.dev>
-References: <75758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux-libre_latest: update automatically; fix build
+Date: Mon, 16 Dec 2019 16:39:46 +0000
+Message-ID: <75741.c566140573@nixpkgs.nixlore.dev>
+In-Reply-To: <75741@nixpkgs.nixlore.dev>
+References: <75741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75758#issuecomment-566138826
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75741#issuecomment-566140573
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Pushed a tiny ﬁxup I noticed just after merging: d770ae120293e8e796ab7c974c123f143bc9d5a1
