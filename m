@@ -1,15 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable tests for wxPython40
-Date: Mon, 16 Dec 2019 16:27:11 +0000
-Message-ID: <75759.c566135318@nixpkgs.nixlore.dev>
-In-Reply-To: <75759@nixpkgs.nixlore.dev>
-References: <75759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux-libre_latest: update automatically; fix build
+Date: Mon, 16 Dec 2019 16:30:06 +0000
+Message-ID: <75741.c566136553@nixpkgs.nixlore.dev>
+In-Reply-To: <75741@nixpkgs.nixlore.dev>
+References: <75741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75759#issuecomment-566135318
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75741#issuecomment-566136553
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deliciouslytyped re: https://github.com/NixOS/nixpkgs/pull/64047#pullrequestreview-267514631, were you just building with doCheck= false; and then nix-shell to run tests?
+That sounds good to me.
