@@ -1,23 +1,49 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add GNU threading and Fortran libraries to MKL package
-Date: Mon, 16 Dec 2019 10:48:25 +0000
-Message-ID: <75526.rc358165703@nixpkgs.nixlore.dev>
-In-Reply-To: <75526.rc358162548@nixpkgs.nixlore.dev>
-References: <75526@nixpkgs.nixlore.dev> <75526.rc358162548@nixpkgs.nixlore.dev>
+Subject: Re: lice: exception on startup
+Date: Mon, 16 Dec 2019 11:04:59 +0000
+Message-ID: <75521.c566013855@nixpkgs.nixlore.dev>
+In-Reply-To: <75521@nixpkgs.nixlore.dev>
+References: <75521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75526#discussion_r358165703
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75521#issuecomment-566013855
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-> @@ -39,19 +39,36 @@ in stdenvNoCC.mkDerivation {
->      then
->        [ undmg darwin.cctools ]
->      else
-> -      [ rpmextract ];
-> +      [ rpm cpio ];
+Give this a try
 
-The `intel-mkl-core-${rpm-ver}.x86_64.rpm` package contains the `.pc` files and some static libraries. If I use `rpm2cpio` and pipe its output to `cpio` I can avoid unpacking the static libraries (and the corresponding `.pc` files) when `enableStatic` is `false`. Otherwise no advantage, it's actually more verbose...
+```
+{ stdenv, python3Packages }:
+
+python3Packages.buildPythonPackage rec {
+
+  pname = "lice";
+  version = "0.6";
+
+  src = python3Packages.fetchPypi {
+    inherit pname version;
+    sha256 = "0skyyirbidknfdzdvsjga8zb4ar6xpd5ilvz11dfm2a9yxh3d59d";
+  };
+
+  propagatedBuildInputs = [
+    python3Packages.setuptools
+  ];
+
+  checkInputs = [
+    python3Packages.pytest
+  ];
+
+  checkPhase = "pytest";
+
+  meta = with stdenv.lib; {
+    description = "Print license based on selection and user options.";
+    homepage = https://github.com/licenses/lice;
+    license = licenses.bsd3;
+    maintainers = with maintainers; [ swflint ];
+    platforms = platforms.unix;
+  };
+
+}
+```
