@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Steam:_unable_to_input_umlauts_and_=E2=82=AC?=
-Date: Fri, 06 Dec 2019 20:40:14 +0000
-Message-ID: <63832.closed.1575664814@nixpkgs.nixlore.dev>
-In-Reply-To: <63832@nixpkgs.nixlore.dev>
-References: <63832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
+Date: Mon, 16 Dec 2019 14:09:18 +0000
+Message-ID: <64047.c566076561@nixpkgs.nixlore.dev>
+In-Reply-To: <64047@nixpkgs.nixlore.dev>
+References: <64047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63832
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#issuecomment-566076561
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm not volunteering right now but does anyone want to work on getting tests enabled and following up with upstream about the tests?
