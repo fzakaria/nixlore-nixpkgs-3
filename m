@@ -1,17 +1,24 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make python interpreters manylinux aware
-Date: Mon, 16 Dec 2019 12:49:36 +0000
-Message-ID: <75757.r332541914@nixpkgs.nixlore.dev>
-In-Reply-To: <75757@nixpkgs.nixlore.dev>
-References: <75757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: provide a working pygmentex executable
+Date: Mon, 16 Dec 2019 12:51:29 +0000
+Message-ID: <75730.rc358215181@nixpkgs.nixlore.dev>
+In-Reply-To: <75730.rc358021401@nixpkgs.nixlore.dev>
+References: <75730@nixpkgs.nixlore.dev> <75730.rc358021401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75757#pullrequestreview-332541914
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75730#discussion_r358215181
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really understand how this works so I can only provide with a superficial review.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -333,6 +333,7 @@ mapAliases ({
+>    ppl-address-book = throw "deprecated in 2019-05-02: abandoned by upstream.";
+>    processing3 = processing; # added 2019-08-16
+>    procps-ng = procps; # added 2018-06-08
+> +  pygmentex = texlive.bin.pygmentex; # added 2019-12-15
 
-I noticed the same block of code is copied 3 times. Are there any other places in nixpkgs where it might be used again?
+It is ok.
+
+What matters is the availability of both the latex package and the python script when compiling a document that uses `pygmentex`. Until now they were not provided by the same package.
