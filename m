@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "burke" <burke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiorun: init at 2019.11.1
-Date: Mon, 16 Dec 2019 22:54:46 +0000
-Message-ID: <75797.c566284524@nixpkgs.nixlore.dev>
-In-Reply-To: <75797@nixpkgs.nixlore.dev>
-References: <75797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby-modules: parse build_flags correctly
+Date: Mon, 16 Dec 2019 22:56:47 +0000
+Message-ID: <75804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75797#issuecomment-566284524
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75804
+X-GitHub-Login: burke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds on darwin
+In building a gem whose native extension is a Rakefile, the previous version of this code will call essentially `rake ""`, when it means to call `rake`. This breaks the intent to call the default task.
+
+This change converts `""` into `[]` rather than `[""]`, and probably un-breaks conditions where we're trying to pass multiple flags, since bundler/rubygems seems to want them as an array of flags.
+
+cc @aneeshusa @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75804
+base-commit: 21770f817cf3e755ebc8427a70ec9406b83fb801
