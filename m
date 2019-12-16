@@ -1,35 +1,22 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: the API has basically never changed
-Date: Mon, 16 Dec 2019 18:19:53 +0000
-Message-ID: <75780.patch.310a028a0cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <75780@nixpkgs.nixlore.dev>
-References: <75780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: provide a working pygmentex executable
+Date: Mon, 16 Dec 2019 18:20:37 +0000
+Message-ID: <75730.rc358389521@nixpkgs.nixlore.dev>
+In-Reply-To: <75730.rc358021401@nixpkgs.nixlore.dev>
+References: <75730@nixpkgs.nixlore.dev> <75730.rc358021401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75780/commits/310a028a0cd0c32006896d2c3b12109d7764e067
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75730#discussion_r358389521
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/builders/images/dockertools.xml | 6 ------
- 1 file changed, 6 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -333,6 +333,7 @@ mapAliases ({
+>    ppl-address-book = throw "deprecated in 2019-05-02: abandoned by upstream.";
+>    processing3 = processing; # added 2019-08-16
+>    procps-ng = procps; # added 2018-06-08
+> +  pygmentex = texlive.bin.pygmentex; # added 2019-12-15
 
-diff --git a/doc/builders/images/dockertools.xml b/doc/builders/images/dockertools.xml
-index 2243453c3e97..e7f37fdaaf00 100644
---- a/doc/builders/images/dockertools.xml
-+++ b/doc/builders/images/dockertools.xml
-@@ -8,12 +8,6 @@
-   <varname>pkgs.dockerTools</varname> is a set of functions for creating and manipulating Docker images according to the <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#docker-image-specification-v120"> Docker Image Specification v1.2.0 </link>. Docker itself is not used to perform any of the operations done by these functions.
-  </para>
- 
-- <warning>
--  <para>
--   The <varname>dockerTools</varname> API is unstable and may be subject to backwards-incompatible changes in the future.
--  </para>
-- </warning>
--
-  <section xml:id="ssec-pkgs-dockerTools-buildImage">
-   <title>buildImage</title>
- 
+Well, I believe this PR will improve user experience by providing a working python script. However I also care about backward compatibility. The workaround from #10885 is old, simple and expected to be widely used, and the good news is that it should not break with this alias. Supporting the workaround suggested in #56063 would require adding the legacy stuff to `texlive.bin.pygmentex`, which I would like to avoid.
