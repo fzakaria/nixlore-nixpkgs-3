@@ -1,19 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mesa: 0.8.6 -> unstable-2019-12-09
-Date: Mon, 16 Dec 2019 17:05:08 +0000
-Message-ID: <75750.c566151083@nixpkgs.nixlore.dev>
-In-Reply-To: <75750@nixpkgs.nixlore.dev>
-References: <75750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: reduce closure size of compiled exes by splitting outputs
+Date: Mon, 16 Dec 2019 17:07:24 +0000
+Message-ID: <75719.rc358354710@nixpkgs.nixlore.dev>
+In-Reply-To: <75719.patch.42cc7428bc15@nixpkgs.nixlore.dev>
+References: <75719@nixpkgs.nixlore.dev> <75719.patch.42cc7428bc15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75750#issuecomment-566151083
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75719#discussion_r358354710
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's a bit of a hack, but I do
-```
-nix-shell --pure -p "with import ./nixpkgs {}; python3Packages.mesa"
-```
-that way, there's only one package, and it doesn't collide with the other packages that were built
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -56,6 +56,8 @@ let
+>        inherit sha256;
+>      };
+>  
+> +    outputs = [ "out" "lib" "bin" "share" ];
+
+"share" is a little bit unusual. For instance, we don't have a lib.getShare, like we do for lib.getDev, lib.getLib, and lib.getBin. Unless the share & out outputs are intentionally separate, I would recommend just putting share in $out.
