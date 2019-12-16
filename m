@@ -1,36 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fpylll: fix arch tests
-Date: Mon, 16 Dec 2019 21:13:55 +0000
-Message-ID: <75796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fpylll: fix arch tests
+Date: Mon, 16 Dec 2019 21:13:56 +0000
+Message-ID: <75796.patch.630c5f8e981e@nixpkgs.nixlore.dev>
+In-Reply-To: <75796@nixpkgs.nixlore.dev>
+References: <75796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75796/commits/630c5f8e981e10613ff93e2ec64b6f565014c0e1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-related: https://github.com/NixOS/nixpkgs/pull/74372#issuecomment-566233686
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75796
-base-commit: b443abf91494fa416ac1af7c8a751a44349d6253
+ pkgs/development/python-modules/fpylll/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
+index 7bc4ed82fea7..08f036642202 100644
+--- a/pkgs/development/python-modules/fpylll/default.nix
++++ b/pkgs/development/python-modules/fpylll/default.nix
+@@ -45,11 +45,9 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
+-    # Since upstream introduced --doctest-modules in
+-    # https://github.com/fplll/fpylll/commit/9732fdb40cf1bd43ad1f60762ec0a8401743fc79,
+-    # it is necessary to ignore import mismatches. Not sure why, but the files
+-    # should be identical anyway.
+-    PY_IGNORE_IMPORTMISMATCH=1 pytest
++    # avoid importing local files, and doing doc tests
++    cd tests
++    pytest
+   '';
+ 
+   meta = {
