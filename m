@@ -1,54 +1,50 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] alertmanager: implement HA clustering support
-Date: Mon, 16 Dec 2019 20:55:57 +0000
-Message-ID: <75794.patch.a7f372737b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] php.packages.phpstan: 0.12.14 -> 0.12.18
+Date: Mon, 16 Dec 2019 20:55:58 +0000
+Message-ID: <75794.patch.d46e6a6689fe@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/a7f372737b165078d54d1c2f720ba3f907040729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/d46e6a6689fe06f45970e432df8a6a030f58ec6b
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/alertmanager.nix   | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.12.18
 
-diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-index 69e3dcf14085..1b02ebf37045 100644
---- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-+++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-@@ -21,6 +21,8 @@ let
-     "--config.file /tmp/alert-manager-substituted.yaml"
-     "--web.listen-address ${cfg.listenAddress}:${toString cfg.port}"
-     "--log.level ${cfg.logLevel}"
-+    "--storage.path /var/lib/alertmanager"
-+    (toString (map (peer: "--cluster.peer ${peer}:9094") cfg.clusterPeers))
-     ] ++ (optional (cfg.webExternalUrl != null)
-       "--web.external-url ${cfg.webExternalUrl}"
-     ) ++ (optional (cfg.logFormat != null)
-@@ -120,6 +122,14 @@ in {
-         '';
+Also switch to phpWithExtensions because it complained about missing
+extensions when running the binary.
+---
+ pkgs/top-level/php-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 4c6f4b4faeb8..0cda058459df 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -203,12 +203,12 @@ in
+     };
+ 
+     phpstan = mkDerivation rec {
+-      version = "0.12.14";
++      version = "0.12.18";
+       pname = "phpstan";
+ 
+       src = pkgs.fetchurl {
+         url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
+-        sha256 = "JAq1/+bVhTgKRR7oFusqZ/yBOYewaOM38ZoiCjirsTg=";
++        sha256 = "0xf0q2z6rhpnbys53si05mddfyjn3wx5wc8zx5y6dv5fzw6z7rch";
        };
  
-+      clusterPeers = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = ''
-+          Initial peers for HA cluster.
-+        '';
-+      };
-+
-       extraFlags = mkOption {
-         type = types.listOf types.str;
-         default = [];
-@@ -162,6 +172,7 @@ in {
-         '';
-         serviceConfig = {
-           Restart  = "always";
-+          StateDirectory = "alertmanager";
-           DynamicUser = true; # implies PrivateTmp
-           EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-           WorkingDirectory = "/tmp";
+       phases = [ "installPhase" ];
+@@ -217,7 +217,7 @@ in
+       installPhase = ''
+         mkdir -p $out/bin
+         install -D $src $out/libexec/phpstan/phpstan.phar
+-        makeWrapper ${php}/bin/php $out/bin/phpstan \
++        makeWrapper ${phpWithExtensions}/bin/php $out/bin/phpstan \
+           --add-flags "$out/libexec/phpstan/phpstan.phar"
+       '';
+ 
