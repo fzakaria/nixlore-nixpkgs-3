@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: remove _manylinux.py
-Date: Mon, 16 Dec 2019 17:02:55 +0000
-Message-ID: <75763.r332721698@nixpkgs.nixlore.dev>
-In-Reply-To: <75763@nixpkgs.nixlore.dev>
-References: <75763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
+Date: Mon, 16 Dec 2019 17:04:31 +0000
+Message-ID: <75721.c566150860@nixpkgs.nixlore.dev>
+In-Reply-To: <75721@nixpkgs.nixlore.dev>
+References: <75721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75763#pullrequestreview-332721698
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#issuecomment-566150860
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@Ma27 Thank you, I saw the commit but after I left the comment.
