@@ -1,27 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
-Date: Mon, 16 Dec 2019 10:40:42 +0000
-Message-ID: <75721.rc358161969@nixpkgs.nixlore.dev>
-In-Reply-To: <75721.rc358080112@nixpkgs.nixlore.dev>
-References: <75721@nixpkgs.nixlore.dev> <75721.rc358080112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quartus: init at 19.1.0.670
+Date: Mon, 16 Dec 2019 10:43:04 +0000
+Message-ID: <75561.c566006128@nixpkgs.nixlore.dev>
+In-Reply-To: <75561@nixpkgs.nixlore.dev>
+References: <75561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#discussion_r358161969
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561#issuecomment-566006128
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-> @@ -294,25 +294,25 @@ let
-> [...]
-> +    
-> +              client2.wait_until_succeeds("ping -c 1 192.168.1.1")
-> +              client2.wait_until_succeeds("ping -c 1 192.168.1.2")
-> +              client2.wait_until_succeeds("ping -c 1 192.168.1.3")
-> +    
-> +              router.wait_until_succeeds("ping -c 1 192.168.1.1")
-> +              router.wait_until_succeeds("ping -c 1 192.168.1.2")
-> +              router.wait_until_succeeds("ping -c 1 192.168.1.3")
+`quartus/bin/jtagconfig` works, `quartus/bin/quartus` obviously does, `quartus/sopc_builder/bin/qsys-edit` is OK. Any others I should check?
 
-Don't see it as a hard requirement. I am fine with either solutions, i just like code to be compact which also reduces the risk for unseen typos
+`modelsim_ase/bin/vsim` exits with `Read failure in vlm process`. I assume I also have to set-up some licensing things to run this directly, since it works when launched from the main UI.
