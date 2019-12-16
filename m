@@ -1,29 +1,24 @@
-From: "ksixty" <ksixty@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx/gitweb: add some (crucial) options
-Date: Mon, 16 Dec 2019 23:13:40 +0000
-Message-ID: <75602.rc358515811@nixpkgs.nixlore.dev>
-In-Reply-To: <75602.rc357934081@nixpkgs.nixlore.dev>
-References: <75602@nixpkgs.nixlore.dev> <75602.rc357934081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: Fix build on Darwin
+Date: Mon, 16 Dec 2019 23:36:39 +0000
+Message-ID: <75785.rc358522956@nixpkgs.nixlore.dev>
+In-Reply-To: <75785@nixpkgs.nixlore.dev>
+References: <75785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75602#discussion_r358515811
-X-GitHub-Login: ksixty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75785#discussion_r358522956
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/gitweb.nix b/nixos/modules/services/web-servers/nginx/gitweb.nix
-> @@ -17,13 +18,45 @@ in
-> [...]
-> +      '';
-> +    };
-> +
-> +    group = mkOption {
-> +      default = "nginx";
-> +      type = types.str;
-> +      description = ''
-> +        Group that the CGI process will belong to. (Set to <literal>config.services.gitolite.group</literal> if you are using gitolite.)
+> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+> @@ -31,10 +31,12 @@ stdenv.mkDerivation {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  postInstall = ''
+> +  postInstall = let
+> +    dllext = if stdenv.isDarwin then "dylib" else "so";
 
-> repos are not world-redable in the gitolite state directory?
-
-They aren't.
+you can use `stdenv.hostPlatform.extensions.sharedLibrary` here
