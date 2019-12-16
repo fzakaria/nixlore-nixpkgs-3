@@ -1,19 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quartus: init at 19.1.0.670
-Date: Mon, 16 Dec 2019 11:06:12 +0000
-Message-ID: <75561.c566014298@nixpkgs.nixlore.dev>
-In-Reply-To: <75561@nixpkgs.nixlore.dev>
-References: <75561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-tools: 1.16.1 -> v1.17.0
+Date: Mon, 16 Dec 2019 11:16:15 +0000
+Message-ID: <75752.r332496594@nixpkgs.nixlore.dev>
+In-Reply-To: <75752@nixpkgs.nixlore.dev>
+References: <75752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561#issuecomment-566014298
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75752#pullrequestreview-332496594
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good job @kwohlfahrt. There are many more executables it would be nice to check (e.g `quartus_asm`, `quartus_cdb`...) - please see the list in this [PDF's TOC](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/tclscriptrefmnl.pdf).
+Approved.
 
-As for the modelsim error, see this suggested solution:
+LGTM :tiger:
 
-https://bbs.archlinux.org/viewtopic.php?pid=1708875#p1708875
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
