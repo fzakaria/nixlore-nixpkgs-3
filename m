@@ -1,46 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.odo: disable due to dask incompatibility
-Date: Mon, 16 Dec 2019 05:03:19 +0000
-Message-ID: <75742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.odo: disable due to dask incompatibility
+Date: Mon, 16 Dec 2019 05:03:20 +0000
+Message-ID: <75742.patch.cadec3dbe23d@nixpkgs.nixlore.dev>
+In-Reply-To: <75742@nixpkgs.nixlore.dev>
+References: <75742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75742/commits/cadec3dbe23dd523d37a9a2ffa78d0922f8c71af
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The dask backend is no longer compatible with the version of dask we have in nixpkgs.
-
 Also did:
- - fix commit date https://github.com/blaze/odo/commits/master
-
-noticed it was broken when reviewing  #75739
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-Nothing changed
-https://github.com/NixOS/nixpkgs/pull/75742
-$ nix-shell /home/jon/.cache/nix-review/pr-75742/shell.nix
-```
-
+ - fix commit date
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75742
-base-commit: 303c94493c36406159c033aa9100e4aac534e366
+ pkgs/development/python-modules/odo/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/odo/default.nix b/pkgs/development/python-modules/odo/default.nix
+index 6e82119faa57..6c19bf0a0fd0 100644
+--- a/pkgs/development/python-modules/odo/default.nix
++++ b/pkgs/development/python-modules/odo/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "odo";
+-  version= "unstable-2019-07-16";
++  version= "unstable-2018-09-21";
+ 
+   src = fetchFromGitHub {
+     owner = "blaze";
+@@ -54,5 +54,6 @@ buildPythonPackage rec {
+     description = "Data migration utilities";
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ fridh costrouc ];
++    broken = true; # no longer compatible with dask>=2.0
+   };
+ }
