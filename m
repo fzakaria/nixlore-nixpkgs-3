@@ -1,15 +1,15 @@
-From: "ldeck" <ldeck@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idea-ultimate-2019.2.4 dependencies couldn't be built
-Date: Mon, 16 Dec 2019 18:06:33 +0000
-Message-ID: <75171.c566174858@nixpkgs.nixlore.dev>
-In-Reply-To: <75171@nixpkgs.nixlore.dev>
-References: <75171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocurl: 0.8.2 -> 0.9.0
+Date: Mon, 16 Dec 2019 20:49:26 +0000
+Message-ID: <75300.c566236856@nixpkgs.nixlore.dev>
+In-Reply-To: <75300@nixpkgs.nixlore.dev>
+References: <75300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75171#issuecomment-566174858
-X-GitHub-Login: ldeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75300#issuecomment-566236856
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How might the sdk be overriden so this version installs correctly?
+Builds fine for me.
