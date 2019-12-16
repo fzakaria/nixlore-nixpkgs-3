@@ -1,19 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: run make install in parallel
-Date: Mon, 16 Dec 2019 17:31:33 +0000
-Message-ID: <75696.c566161874@nixpkgs.nixlore.dev>
-In-Reply-To: <75696@nixpkgs.nixlore.dev>
-References: <75696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] croc: 6.4.6 -> 6.4.7
+Date: Mon, 16 Dec 2019 17:32:13 +0000
+Message-ID: <75775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75696#issuecomment-566161874
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75775
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems weird! Is Linux building things in the install phase? I
-> always assumed that `make install` would just do `install` / `cp` so
-> that cores wouldn't make a difference, and the bottleneck would be IO.
+###### Motivation for this change
 
-It does build things in the install phase as well, I just noticed.
+New version has been released with some minor fixes:
+https://github.com/schollz/croc/releases/tag/v6.4.7
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75775
+base-commit: e1c6965beb89e861ec5b4f2d9d75c89f8bc8bfa8
