@@ -1,52 +1,43 @@
 From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] js_of_ocaml: 3.4.0 -> 3.5.2
-Date: Mon, 16 Dec 2019 15:55:40 +0000
-Message-ID: <75766.patch.b1efdc1ba36e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Try to patch why3
+Date: Mon, 16 Dec 2019 15:55:41 +0000
+Message-ID: <75766.patch.5b2bd8517aff@nixpkgs.nixlore.dev>
 In-Reply-To: <75766@nixpkgs.nixlore.dev>
 References: <75766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75766/commits/b1efdc1ba36e503e3b088d7268199bdedcd1f2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75766/commits/5b2bd8517affb8917544ea4f80d08efd19628f61
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-drive-by contributions, as I was playing around with this (it has better
-support for the `num` library, it seems.)
 ---
- pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/logic/why3/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-index 801e41427804..90e0a7935de5 100644
---- a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-@@ -1,23 +1,23 @@
- { lib, fetchFromGitHub, buildDunePackage
--, ocaml, findlib, cmdliner, dune, cppo, yojson
-+, ocaml, findlib, cmdliner, dune, cppo, yojson, ocaml-migrate-parsetree
- }:
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index eeb3a6b6d361..e57644618196 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, fetchurl, stdenv
++{ callPackage, fetchurl, fetchpatch, stdenv
+ , ocamlPackages, coqPackages, rubber, hevea, emacs }:
  
- buildDunePackage rec {
- 	pname = "js_of_ocaml-compiler";
--	version = "3.4.0";
-+	version = "3.5.2";
+ stdenv.mkDerivation {
+@@ -30,7 +30,13 @@ stdenv.mkDerivation {
+   enableParallelBuilding = true;
  
- 	src = fetchFromGitHub {
- 		owner = "ocsigen";
- 		repo = "js_of_ocaml";
- 		rev = version;
--		sha256 = "0c537say0f3197zn8d83nrihabrxyn28xc6d7c9c3l0vvrv6qvfj";
-+		sha256 = "1fm855iavljx7rf9hii2qb7ky920zv082d9zlcl504by1bxp1yg8";
- 	};
+   # Remove unnecessary call to which
+-  patches = [ ./configure.patch ];
++  patches = [ ./configure.patch
++    # Compatibility with js_of_ocaml 3.5
++    (fetchpatch {
++      url = "https://gitlab.inria.fr/why3/why3/commit/269ab313382fe3e64ef224813937314748bf7cf0.diff";
++      sha256 = "0i92wdnbh8pihvl93ac0ma1m5g95jgqqqj4kw6qqvbbjjqdgvzwa";
++    })
++  ];
  
- 	nativeBuildInputs = [ ocaml findlib dune cppo ];
-   buildInputs = [ cmdliner ];
+   configureFlags = [ "--enable-verbose-make" ];
  
-   configurePlatforms = [];
--	propagatedBuildInputs = [ yojson ];
-+	propagatedBuildInputs = [ yojson ocaml-migrate-parsetree ];
- 
- 	meta = {
- 		description = "Compiler from OCaml bytecode to Javascript";
