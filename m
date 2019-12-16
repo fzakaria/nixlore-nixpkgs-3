@@ -1,92 +1,52 @@
-From: "msm" <msm@cert.pl>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ursadb: init at v1.2.0
-Date: Mon, 16 Dec 2019 20:54:37 +0000
-Message-ID: <75794.patch.6c08089e2560@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] lib/options: Relax showOption quoting
+Date: Mon, 16 Dec 2019 20:54:38 +0000
+Message-ID: <75794.patch.fc10514be2f5@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/6c08089e25609d1ff1151e5638fce8f851304d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/fc10514be2f59b5e39d8eea7d15f0718119a9080
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix |  6 ++++++
- pkgs/servers/ursadb/default.nix | 35 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 3 files changed, 43 insertions(+)
- create mode 100644 pkgs/servers/ursadb/default.nix
+https://github.com/NixOS/nixpkgs/commit/124cccbe3b63122733e02e41e45a383ec48752fd
+broke the build of NixOS manual.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a09fa258fde1..f1f5a4bb2307 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5302,6 +5302,12 @@
-     githubId = 133448;
-     name = "Mikołaj Siedlarek";
-   };
-+  msm = {
-+    email = "msm@tailcall.net";
-+    github = "msm-code";
-+    githubId = 7026881;
-+    name = "Jarosław Jedynak";
-+  };
-   mstarzyk = {
-     email = "mstarzyk@gmail.com";
-     github = "mstarzyk";
-diff --git a/pkgs/servers/ursadb/default.nix b/pkgs/servers/ursadb/default.nix
-new file mode 100644
-index 000000000000..8a2f768443f5
---- /dev/null
-+++ b/pkgs/servers/ursadb/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl, cmake, zeromq, cppzmq }:
+It does not make sense to be as strict as with attributes since we
+are not limited by the CLI's inability to handle numbers.
+Placeholders should not be quoted either as they are not part of Nix
+syntax but a meta-level construct.
+---
+ lib/options.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index a53b8c9f264c..7407905131b5 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -192,8 +192,21 @@ rec {
+      Example:
+        (showOption ["foo" "bar" "baz"]) == "foo.bar.baz"
+        (showOption ["foo" "bar.baz" "tux"]) == "foo.\"bar.baz\".tux"
 +
-+stdenv.mkDerivation {
-+  name = "ursadb";
-+  version = "1.2.0";
++     Placeholders will not be quoted as they are not actual values:
++       (showOption ["foo" "*" "bar"]) == "foo.*.bar"
++       (showOption ["foo" "<name>" "bar"]) == "foo.<name>.bar"
 +
-+  src = fetchurl {
-+    url = "https://github.com/CERT-Polska/ursadb/archive/v1.2.0.tar.gz";
-+    sha256 = "10dax3mswq0x4cfrpi31b7ii7bxl536wz1j11b7f5c0zw9pjxzym";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ursadb $out/bin/
-+    cp ursadb_new $out/bin/
-+    cp ursadb_trim $out/bin/
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    zeromq
-+    cppzmq
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/CERT-Polska/ursadb";
-+    description = "Trigram database written in C++, suited for malware indexing";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ msm ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c99b9bb7ccf..767f6fe37827 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7161,6 +7161,8 @@ in
++     Unlike attributes, options can also start with numbers:
++       (showOption ["windowManager" "2bwm" "enable"]) == "windowManager.2bwm.enable"
+   */
+-  showOption = parts: concatMapStringsSep "." escapeNixIdentifier parts;
++  showOption = parts:
++    let
++      escapeOptionPart = part:
++        if part == "*" || builtins.match "<.+>" part != null || builtins.match "[a-zA-Z0-9_][a-zA-Z0-9_'-]+" part != null
++        then part
++        else escapeNixIdentifier part;
++    in concatMapStringsSep "." escapeOptionPart parts;
+   showFiles = files: concatStringsSep " and " (map (f: "`${f}'") files);
+   unknownModule = "<unknown-file>";
  
-   urlview = callPackage ../applications/misc/urlview {};
- 
-+  ursadb = callPackage ../servers/ursadb {};
-+
-   usbmuxd = callPackage ../tools/misc/usbmuxd {};
- 
-   usync = callPackage ../applications/misc/usync { };
