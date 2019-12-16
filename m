@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ldeck" <ldeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xandikos: init at 0.1.0
-Date: Mon, 16 Dec 2019 18:02:16 +0000
-Message-ID: <75532.r332758671@nixpkgs.nixlore.dev>
-In-Reply-To: <75532@nixpkgs.nixlore.dev>
-References: <75532@nixpkgs.nixlore.dev>
+Subject: Re: idea-ultimate-2019.2.4 dependencies couldn't be built
+Date: Mon, 16 Dec 2019 18:06:33 +0000
+Message-ID: <75171.c566174858@nixpkgs.nixlore.dev>
+In-Reply-To: <75171@nixpkgs.nixlore.dev>
+References: <75171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75532#pullrequestreview-332758671
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75171#issuecomment-566174858
+X-GitHub-Login: ldeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good to me.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+How might the sdk be overriden so this version installs correctly?
