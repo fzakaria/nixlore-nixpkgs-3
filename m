@@ -1,38 +1,36 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pokerth: Add Qt wrapper
-Date: Mon, 16 Dec 2019 20:55:01 +0000
-Message-ID: <75794.patch.b02607bc5d2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] xmoto: Fix missing text
+Date: Mon, 16 Dec 2019 20:55:02 +0000
+Message-ID: <75794.patch.886402e68264@nixpkgs.nixlore.dev>
 In-Reply-To: <75794@nixpkgs.nixlore.dev>
 References: <75794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/b02607bc5d2d35a59d747621d4ba224d785c118b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794/commits/886402e68264db007406f14893e88e2a2414da1c
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/pokerth/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/games/xmoto/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/pokerth/default.nix b/pkgs/games/pokerth/default.nix
-index 83665bb072c4..5d6316b1ddd6 100644
---- a/pkgs/games/pokerth/default.nix
-+++ b/pkgs/games/pokerth/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchFromGitHub, runCommand, fetchpatch, patchutils, qmake, qtbase
- , SDL, SDL_mixer, boost, curl, gsasl, libgcrypt, libircclient, protobuf, sqlite
-+, wrapQtAppsHook
- , tinyxml2, target ? "client" }:
+diff --git a/pkgs/games/xmoto/default.nix b/pkgs/games/xmoto/default.nix
+index eb561d27a2fb..d49998a68d73 100644
+--- a/pkgs/games/xmoto/default.nix
++++ b/pkgs/games/xmoto/default.nix
+@@ -17,7 +17,12 @@ stdenv.mkDerivation rec {
+     lua5 ode libxdg_basedir libxml2
+   ];
  
- with stdenv.lib;
-@@ -39,7 +40,7 @@ stdenv.mkDerivation rec {
-     done
-   '';
+-  CXXFLAGS = [ "-fpermissive" ];
++  CXXFLAGS = [
++    "-fpermissive"
++    # Build using the old C++ ABI to fix issue with missing text; the issue
++    # should be fixed in the next stable release (if that ever does happen)
++    "-D_GLIBCXX_USE_CXX11_ABI=0"
++  ];
  
--  nativeBuildInputs = [ qmake ];
-+  nativeBuildInputs = [ qmake wrapQtAppsHook ];
- 
-   buildInputs = [
-     SDL
+   meta = with stdenv.lib; {
+     description = "Obstacled race game";
