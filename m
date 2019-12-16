@@ -1,15 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2019.11.07 -> 2019.12.14
-Date: Mon, 16 Dec 2019 13:09:52 +0000
-Message-ID: <75733.c566053893@nixpkgs.nixlore.dev>
-In-Reply-To: <75733@nixpkgs.nixlore.dev>
-References: <75733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux-libre_latest: update automatically; fix build
+Date: Mon, 16 Dec 2019 13:14:12 +0000
+Message-ID: <75741.c566055348@nixpkgs.nixlore.dev>
+In-Reply-To: <75741@nixpkgs.nixlore.dev>
+References: <75741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75733#issuecomment-566053893
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75741#issuecomment-566055348
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericdallo changes look good, but could you squash your commits in only one?
+> > AND whenever update scripts are run — I think r-ryantm does this?
+> 
+> I believe this is handled completely differently. These updates scripts are usually only ran by humans.
+
+Oh, you’re right. :(
