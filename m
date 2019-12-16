@@ -1,27 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
-Date: Mon, 16 Dec 2019 13:59:54 +0000
-Message-ID: <72828.c566073042@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2019 17:22:05 +0000
+Message-ID: <72828.c566158049@nixpkgs.nixlore.dev>
 In-Reply-To: <72828@nixpkgs.nixlore.dev>
 References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-566073042
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-566158049
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what makes people think the networking tests aren't executed. Most of them are, see `nixos/release-combined.nix`:
-```
-        (all nixos.tests.networking.scripted.loopback)
-        (all nixos.tests.networking.scripted.static)
-        (all nixos.tests.networking.scripted.dhcpSimple)
-        (all nixos.tests.networking.scripted.dhcpOneIf)
-        (all nixos.tests.networking.scripted.bond)
-        (all nixos.tests.networking.scripted.bridge)
-        (all nixos.tests.networking.scripted.macvlan)
-        (all nixos.tests.networking.scripted.sit)
-        (all nixos.tests.networking.scripted.vlan)
-```
-However some tests (e.g. `virtual` and `privacy`) are not listed there so they are not executed. Also we only test scripted networking, not networkd-based networking.
+My comments were in response to:
+
+>We should have automatic CI on them. Don't we have that already?
+
+It's very possible right now to have a PR which affects networking to be merged without the tests being ran. 
+
+From my point of view, running the networking tests before a release falls more into the category of CD (continuous delivery); as the CI part is done as the code already been merged, and now you have to git bisect to see which change broke the related test.
