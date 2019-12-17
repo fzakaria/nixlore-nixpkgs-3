@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gauche: 0.9.8 -> 0.9.9
-Date: Tue, 17 Dec 2019 03:32:46 +0000
-Message-ID: <75809.c566364822@nixpkgs.nixlore.dev>
-In-Reply-To: <75809@nixpkgs.nixlore.dev>
-References: <75809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydroxide: init at 0.2.11
+Date: Tue, 17 Dec 2019 03:34:11 +0000
+Message-ID: <75768.merged.1576553651@nixpkgs.nixlore.dev>
+In-Reply-To: <75768@nixpkgs.nixlore.dev>
+References: <75768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75809#issuecomment-566364822
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75768
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gauche
+Merged into master as f95f587630817dd696badf2545d078cda7f91f9a.
