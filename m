@@ -1,95 +1,32 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uberwriter: init at 2019-11-29
-Date: Tue, 17 Dec 2019 22:33:50 +0000
-Message-ID: <75840.patch.4988f6246fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <75840@nixpkgs.nixlore.dev>
-References: <75840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cocoapods-beta: 1.9.0.beta.1 -> 1.9.0.beta.2
+Date: Tue, 17 Dec 2019 22:34:26 +0000
+Message-ID: <75841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840/commits/4988f6246fe08b9df9a8f48c1a455f9f44ff371a
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75841
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/uberwriter/default.nix            | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/editors/uberwriter/default.nix
+###### Motivation for this change
+https://github.com/CocoaPods/CocoaPods/releases/tag/1.9.0.beta.2
 
-diff --git a/pkgs/applications/editors/uberwriter/default.nix b/pkgs/applications/editors/uberwriter/default.nix
-new file mode 100644
-index 000000000000..ac3fb920da05
---- /dev/null
-+++ b/pkgs/applications/editors/uberwriter/default.nix
-@@ -0,0 +1,54 @@
-+{ stdenv, fetchFromGitHub, meson, ninja, cmake
-+, wrapGAppsHook, pkgconfig, desktop-file-utils
-+, appstream-glib, pythonPackages, glib, gobject-introspection
-+, gtk3, webkitgtk, glib-networking, gnome3, gspell, texlive
-+, haskellPackages}:
-+
-+let
-+  pythonEnv = pythonPackages.python.withPackages(p: with p;
-+    [ regex setuptools python-Levenshtein pyenchant pygobject3 pycairo pypandoc ]);
-+  texliveDist = texlive.combined.scheme-medium;
-+
-+in stdenv.mkDerivation rec {
-+  pname = "uberwriter";
-+  version = "unstable-2019-11-29";
-+
-+  src = fetchFromGitHub {
-+    owner  = pname;
-+    repo   = pname;
-+    rev    = "7606a55389f8516d9fed7927fa50ff8822ee9e38";
-+    sha256 = "0ky001vs9nfvqf05h4q7fl0n8vsgim59z22i66a8sw6bqipv62sg";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja cmake pkgconfig desktop-file-utils
-+    appstream-glib wrapGAppsHook ];
-+
-+  buildInputs = [ glib pythonEnv gobject-introspection gtk3
-+    gnome3.adwaita-icon-theme webkitgtk gspell texliveDist
-+    glib-networking ];
-+
-+  postPatch = ''
-+    patchShebangs --build build-aux/meson_post_install.py
-+
-+    substituteInPlace uberwriter/config.py --replace "/usr/share/uberwriter" "$out/share/uberwriter"
-+
-+    # get rid of unused distributed dependencies
-+    rm -r uberwriter/{pylocales,pressagio}
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PYTHONPATH : "$out/lib/python${pythonEnv.pythonVersion}/site-packages/"
-+      --prefix PATH : "${texliveDist}/bin"
-+      --prefix PATH : "${haskellPackages.pandoc-citeproc}/bin"
-+    )
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://uberwriter.github.io/uberwriter/;
-+    description = "A distraction free Markdown editor for GNU/Linux";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.sternenseemann ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06cbdd971d53..e47e3af19d31 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6847,6 +6847,10 @@ in
- 
-   ua = callPackage ../tools/networking/ua { };
- 
-+  uberwriter = callPackage ../applications/editors/uberwriter {
-+    pythonPackages = python3Packages;
-+  };
-+
-   ubridge = callPackage ../tools/networking/ubridge { };
- 
-   ucl = callPackage ../development/libraries/ucl { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75841
+base-commit: a3b15e50ce7c424922f35c7b6f769085bc80d244
