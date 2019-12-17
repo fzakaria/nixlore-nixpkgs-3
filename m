@@ -1,75 +1,95 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pypandoc: 1.4 -> 2018-06-18
-Date: Tue, 17 Dec 2019 22:33:49 +0000
-Message-ID: <75840.patch.0353324898b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uberwriter: init at 2019-11-29
+Date: Tue, 17 Dec 2019 22:33:50 +0000
+Message-ID: <75840.patch.4988f6246fe0@nixpkgs.nixlore.dev>
 In-Reply-To: <75840@nixpkgs.nixlore.dev>
 References: <75840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840/commits/0353324898b83197e18dad3a33a1d6cd8d6f4e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840/commits/4988f6246fe08b9df9a8f48c1a455f9f44ff371a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to an unstable version to make it work with pandoc v2.
-
-Based on #56592 by @Twey. Reworked dependency handling.
 ---
- .../python-modules/pypandoc/default.nix       | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ .../editors/uberwriter/default.nix            | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/editors/uberwriter/default.nix
 
-diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
-index 3af86dabe215..fc5263d81096 100644
---- a/pkgs/development/python-modules/pypandoc/default.nix
-+++ b/pkgs/development/python-modules/pypandoc/default.nix
-@@ -1,33 +1,33 @@
--{ stdenv, buildPythonPackage, fetchPypi
--, pip, pandoc, glibcLocales, haskellPackages, texlive }:
-+{ stdenv, buildPythonPackage, fetchFromGitHub
-+, pandoc, haskellPackages, texlive }:
- 
- buildPythonPackage rec {
-   pname = "pypandoc";
--  version = "1.4";
-+  version = "unstable-2018-06-18";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "e914e6d5f84a76764887e4d909b09d63308725f0cbb5293872c2c92f07c11a5b";
-+  src = fetchFromGitHub {
-+    owner = "bebraw";
-+    repo = pname;
-+    rev = "87912f0f17e0a71c1160008df708c876d32e5819";
-+    sha256 = "0l6knkxxhmni4lx8hyvbb71svnhza08ivyklqlk5fw637gznc0hx";
-   };
- 
--  # Fix tests: first requires network access, second is a bug (reported upstream)
--  preConfigure = ''
-+  postPatch = ''
-+    # set pandoc path statically
-+    sed -i '/^__pandoc_path = None$/c__pandoc_path = "${pandoc}/bin/pandoc"' pypandoc/__init__.py
+diff --git a/pkgs/applications/editors/uberwriter/default.nix b/pkgs/applications/editors/uberwriter/default.nix
+new file mode 100644
+index 000000000000..ac3fb920da05
+--- /dev/null
++++ b/pkgs/applications/editors/uberwriter/default.nix
+@@ -0,0 +1,54 @@
++{ stdenv, fetchFromGitHub, meson, ninja, cmake
++, wrapGAppsHook, pkgconfig, desktop-file-utils
++, appstream-glib, pythonPackages, glib, gobject-introspection
++, gtk3, webkitgtk, glib-networking, gnome3, gspell, texlive
++, haskellPackages}:
 +
-+    # Fix tests: requires network access
-     substituteInPlace tests.py --replace "pypandoc.convert(url, 'html')" "'GPL2 license'"
--    substituteInPlace tests.py --replace "pypandoc.convert_file(file_name, lua_file_name)" "'<h1 id=\"title\">title</h1>'"
-   '';
- 
--  LC_ALL="en_US.UTF-8";
--
--  propagatedBuildInputs = [ pip ];
--
--  buildInputs = [ pandoc texlive.combined.scheme-small haskellPackages.pandoc-citeproc glibcLocales ];
-+  preCheck = ''
-+    export PATH="${haskellPackages.pandoc-citeproc}/bin:${texlive.combined.scheme-small}/bin:$PATH"
++let
++  pythonEnv = pythonPackages.python.withPackages(p: with p;
++    [ regex setuptools python-Levenshtein pyenchant pygobject3 pycairo pypandoc ]);
++  texliveDist = texlive.combined.scheme-medium;
++
++in stdenv.mkDerivation rec {
++  pname = "uberwriter";
++  version = "unstable-2019-11-29";
++
++  src = fetchFromGitHub {
++    owner  = pname;
++    repo   = pname;
++    rev    = "7606a55389f8516d9fed7927fa50ff8822ee9e38";
++    sha256 = "0ky001vs9nfvqf05h4q7fl0n8vsgim59z22i66a8sw6bqipv62sg";
++  };
++
++  nativeBuildInputs = [ meson ninja cmake pkgconfig desktop-file-utils
++    appstream-glib wrapGAppsHook ];
++
++  buildInputs = [ glib pythonEnv gobject-introspection gtk3
++    gnome3.adwaita-icon-theme webkitgtk gspell texliveDist
++    glib-networking ];
++
++  postPatch = ''
++    patchShebangs --build build-aux/meson_post_install.py
++
++    substituteInPlace uberwriter/config.py --replace "/usr/share/uberwriter" "$out/share/uberwriter"
++
++    # get rid of unused distributed dependencies
++    rm -r uberwriter/{pylocales,pressagio}
 +  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PYTHONPATH : "$out/lib/python${pythonEnv.pythonVersion}/site-packages/"
++      --prefix PATH : "${texliveDist}/bin"
++      --prefix PATH : "${haskellPackages.pandoc-citeproc}/bin"
++    )
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://uberwriter.github.io/uberwriter/;
++    description = "A distraction free Markdown editor for GNU/Linux";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06cbdd971d53..e47e3af19d31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6847,6 +6847,10 @@ in
  
-   meta = with stdenv.lib; {
-     description = "Thin wrapper for pandoc";
-     homepage = https://github.com/bebraw/pypandoc;
-     license = licenses.mit;
-     maintainers = with maintainers; [ bennofs ];
--
--    broken = true; # incompatible with pandoc v2
-   };
- }
+   ua = callPackage ../tools/networking/ua { };
+ 
++  uberwriter = callPackage ../applications/editors/uberwriter {
++    pythonPackages = python3Packages;
++  };
++
+   ubridge = callPackage ../tools/networking/ubridge { };
+ 
+   ucl = callPackage ../development/libraries/ucl { };
