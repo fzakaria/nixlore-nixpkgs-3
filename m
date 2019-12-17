@@ -1,15 +1,21 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kresd: Unified listen declarations
-Date: Tue, 17 Dec 2019 11:23:38 +0000
-Message-ID: <75803.c566500638@nixpkgs.nixlore.dev>
-In-Reply-To: <75803@nixpkgs.nixlore.dev>
-References: <75803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] public-inbox: init at 1.2.0
+Date: Tue, 17 Dec 2019 11:26:38 +0000
+Message-ID: <75799.r333169803@nixpkgs.nixlore.dev>
+In-Reply-To: <75799@nixpkgs.nixlore.dev>
+References: <75799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75803#issuecomment-566500638
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75799#pullrequestreview-333169803
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat my motivation was to listen to all interfaces on port 53. systemd sockets allow to specify a port without an address which makes the bind to wildcard address. On another setup, I'm currently using `unbound` (on a high port) behind `dnsmasq` (on port 53). I will replace this with `kresd` soon. Therefore an alternative port is needed, too.
+Approved.
+
+perl packages file doesn't seem generated so you could use ${version} in the urls instead of hardcoding it.
+
+I was able to init and index https://lore.kernel.org/netdev/20191213230022.28144-1-mathew.j.martineau@linux.intel.com/ but didn't test further as I am not familiar with public-inbox yet. Looks ok.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
