@@ -1,22 +1,22 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] BuildRustCrate: Fixing compilation issue on Darwin
-Date: Tue, 17 Dec 2019 20:09:40 +0000
-Message-ID: <74664.rc359003756@nixpkgs.nixlore.dev>
-In-Reply-To: <74664.patch.faafc7cd3924@nixpkgs.nixlore.dev>
-References: <74664@nixpkgs.nixlore.dev> <74664.patch.faafc7cd3924@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -qa shows unfree software
+Date: Tue, 17 Dec 2019 20:27:47 +0000
+Message-ID: <74622.c566735434@nixpkgs.nixlore.dev>
+In-Reply-To: <74622@nixpkgs.nixlore.dev>
+References: <74622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74664#discussion_r359003756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74622#issuecomment-566735434
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-> @@ -94,6 +97,7 @@ stdenv.mkDerivation (rec {
->      name = "rust_${crate.crateName}-${crate.version}";
->      depsBuildBuild = [ rust stdenv.cc ];
->      buildInputs = (crate.buildInputs or []) ++ buildInputs_;
-> +    dontStrip = stdenv.hostPlatform.isDarwin;
+We don't have a good way to control what shows up in `nix-env`. The two options are:
 
-could you add a comment linking to the issue in case we ever revisit this
+1. Assert on evaluation of "name" causing nix-env to silently hide them but also causing issues like https://github.com/NixOS/nixpkgs/issues/38952.
+2. Assert on "drvPath" & "outPath" as done after ae16dd1 and before 50148f06304ba1dce9130f9476a73fc2d955e10e, causing `nix-env -q` to show even unfree and broken derivations.
+
+I would prefer this to be resolved in Nix by checking something like `meta.available` and hiding for `nix-env -q` but not `nix-env -i`. But until we get that we have choose between these two bad behaviors.
+
+See also https://github.com/NixOS/nix/issues/1963
