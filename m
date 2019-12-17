@@ -1,21 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pschuprikov" <pschuprikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] public-inbox: init at 5a4caaca8f
-Date: Mon, 16 Dec 2019 15:09:33 +0000
-Message-ID: <61158.c566101333@nixpkgs.nixlore.dev>
-In-Reply-To: <61158@nixpkgs.nixlore.dev>
-References: <61158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] blast: init at 2.10.0
+Date: Tue, 17 Dec 2019 14:49:05 +0000
+Message-ID: <61430.c566573442@nixpkgs.nixlore.dev>
+In-Reply-To: <61430@nixpkgs.nixlore.dev>
+References: <61430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61158#issuecomment-566101333
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#issuecomment-566573442
+X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alyssais if you have a finished package for the new version I'm happy
-> for that to be submitted instead of this PR. If your packaging isn't
-> ready though I'm also happy to rebase and update the version in this
-> PR.
-
-I'll submit my package.  I don't think the module is quite finished, but
-the package should be.  I'll try to get to it later today.
+I have successfully built it locally. The tests are not being run
+```
+running tests
+no check/test target in Makefile, doing nothing
+```
+Since you remove the unit tests at `postInstall` due to the lack of external databases, are you sure that`doCheck = true` is any useful? (BTW, `boost` seems to be only needed for tests)
