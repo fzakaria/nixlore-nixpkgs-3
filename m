@@ -1,27 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] public-inbox: init at 1.2.0
-Date: Tue, 17 Dec 2019 10:29:45 +0000
-Message-ID: <75799.rc358713119@nixpkgs.nixlore.dev>
-In-Reply-To: <75799.patch.e4e7ad24bd47@nixpkgs.nixlore.dev>
-References: <75799@nixpkgs.nixlore.dev> <75799.patch.e4e7ad24bd47@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gleam: init at 0.5.0
+Date: Tue, 17 Dec 2019 10:39:38 +0000
+Message-ID: <75814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75799#discussion_r358713119
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75814
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -4721,6 +4721,19 @@ let
-> [...]
-> +    src = fetchurl {
-> +      url = mirror://cpan/authors/id/N/NI/NI-S/Devel-Leak-0.03.tar.gz;
-> +      sha256 = "0lkj2xwc3lhxv7scl43r8kfmls4am0b98sqf5vmf7d72257w6hkg";
-> +    };
-> +    meta = {
-> +      description = "Utility for looking for perl objects that are not reclaimed";
-> +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ]; # According to Debian
-> +    };
+###### Motivation for this change
+Close #71432.
 
-maybe https://metacpan.org/release/Devel-Leak as a homepage ? I can't find any better homepage
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @NobbZ
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75814)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75814
+base-commit: 4cccc3c543bd9b9cf289f44b610e866a743e5124
