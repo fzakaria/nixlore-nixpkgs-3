@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfprint: 1.0 -> 1.90
-Date: Tue, 17 Dec 2019 16:55:25 +0000
-Message-ID: <74656.c566651487@nixpkgs.nixlore.dev>
-In-Reply-To: <74656@nixpkgs.nixlore.dev>
-References: <74656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] BuildRustCrate: Fixing compilation issue on Darwin
+Date: Tue, 17 Dec 2019 20:08:49 +0000
+Message-ID: <74664.rc359003379@nixpkgs.nixlore.dev>
+In-Reply-To: <74664.patch.faafc7cd3924@nixpkgs.nixlore.dev>
+References: <74664@nixpkgs.nixlore.dev> <74664.patch.faafc7cd3924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74656#issuecomment-566651487
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74664#discussion_r359003379
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Elyhaka 
-> so I didn't noticed it
+> diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
+> @@ -22,7 +22,10 @@ let
+>            else
+>              extern;
+>          in (if lib.lists.any (x: x == "lib") dep.crateType then
+> -           " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}.rlib"
+> +           if linked then
+> +              " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}.rlib"
+> +	   else
 
-Using `nix-review` command should help you not to miss such issues: https://github.com/Mic92/nixpkgs-review
-For e.g. `nix-review pr 74656`
+```suggestion
+           else
+```
