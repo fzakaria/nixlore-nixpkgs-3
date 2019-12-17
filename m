@@ -1,53 +1,75 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uberwriter: init at 2019-11-29 (and update dependency pypandoc to unstable)
-Date: Tue, 17 Dec 2019 22:33:48 +0000
-Message-ID: <75840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pypandoc: 1.4 -> 2018-06-18
+Date: Tue, 17 Dec 2019 22:33:49 +0000
+Message-ID: <75840.patch.0353324898b8@nixpkgs.nixlore.dev>
+In-Reply-To: <75840@nixpkgs.nixlore.dev>
+References: <75840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840/commits/0353324898b83197e18dad3a33a1d6cd8d6f4e23
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Switch to an unstable version to make it work with pandoc v2.
 
-Add [uberwriter](https://github.com/UberWriter/uberwriter), a simple, but feature-rich markdown editor.
-
-###### Changes
-
-First I updated `pypandoc` to an unstable version to make it work with pandoc v2. I based my change on PR #56592. There's also news on the `pypandoc` situation: It seems like the maintainer of `uberwriter` will [maintain `pypandoc` in the future](https://github.com/UberWriter/uberwriter/issues/184#issuecomment-565523550).
-
-Then I added a package for `uberwriter`'s current master revision. I chose to use an unstable version because `uberwriter` recently switched build system. I had already previously tried to get `uberwriter` to work, but I couldn't manage to make Nix and its custom build system to get along. Now they use `meson` and `ninja` which works pretty well together with `wrapGAppsHook`. As they'll probably stick with this for the next major release 2.2.0, it's probably not worth it to invest any more time into the old build system. Sadly the last beta release also includes this old build system.
-
-I also delete two packages that are distributed with UberWriter: `pylocales` and `pressagio`. These could probably be distributed by Nix, but would require light patching of UberWriter. However this is currently not necessary as `pylocale` is never imported and `pressagio` is only used in an internal module for auto correct that is in turn never imported, as this feature is not used currently.
-
-###### Things done
-
-Tested the following features of UberWriter that I am aware of:
-
-* Editing, Different Editor modes
-* Preview
-* Inline Preview (for footnotes, LaTeX formulas, images ...)
-* Inline Dictonary Integration
-* Dark Mode
-* Export (pdf and xml)
-* Tutorial
-
-What I haven't thoroughly tested so far is Spell Checking with Gspell, as I don't have a proper Gspell dictionary set up on my system. Gspell behaves in Gedit same as in UberWriter, so it seems fine.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Based on #56592 by @Twey. Reworked dependency handling.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75840
-base-commit: dae537c37adcc3bece8d3dba599fd842f74b6df6
+ .../python-modules/pypandoc/default.nix       | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
+index 3af86dabe215..fc5263d81096 100644
+--- a/pkgs/development/python-modules/pypandoc/default.nix
++++ b/pkgs/development/python-modules/pypandoc/default.nix
+@@ -1,33 +1,33 @@
+-{ stdenv, buildPythonPackage, fetchPypi
+-, pip, pandoc, glibcLocales, haskellPackages, texlive }:
++{ stdenv, buildPythonPackage, fetchFromGitHub
++, pandoc, haskellPackages, texlive }:
+ 
+ buildPythonPackage rec {
+   pname = "pypandoc";
+-  version = "1.4";
++  version = "unstable-2018-06-18";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "e914e6d5f84a76764887e4d909b09d63308725f0cbb5293872c2c92f07c11a5b";
++  src = fetchFromGitHub {
++    owner = "bebraw";
++    repo = pname;
++    rev = "87912f0f17e0a71c1160008df708c876d32e5819";
++    sha256 = "0l6knkxxhmni4lx8hyvbb71svnhza08ivyklqlk5fw637gznc0hx";
+   };
+ 
+-  # Fix tests: first requires network access, second is a bug (reported upstream)
+-  preConfigure = ''
++  postPatch = ''
++    # set pandoc path statically
++    sed -i '/^__pandoc_path = None$/c__pandoc_path = "${pandoc}/bin/pandoc"' pypandoc/__init__.py
++
++    # Fix tests: requires network access
+     substituteInPlace tests.py --replace "pypandoc.convert(url, 'html')" "'GPL2 license'"
+-    substituteInPlace tests.py --replace "pypandoc.convert_file(file_name, lua_file_name)" "'<h1 id=\"title\">title</h1>'"
+   '';
+ 
+-  LC_ALL="en_US.UTF-8";
+-
+-  propagatedBuildInputs = [ pip ];
+-
+-  buildInputs = [ pandoc texlive.combined.scheme-small haskellPackages.pandoc-citeproc glibcLocales ];
++  preCheck = ''
++    export PATH="${haskellPackages.pandoc-citeproc}/bin:${texlive.combined.scheme-small}/bin:$PATH"
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Thin wrapper for pandoc";
+     homepage = https://github.com/bebraw/pypandoc;
+     license = licenses.mit;
+     maintainers = with maintainers; [ bennofs ];
+-
+-    broken = true; # incompatible with pandoc v2
+   };
+ }
