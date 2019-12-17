@@ -1,27 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] public-inbox: init at 1.2.0
-Date: Tue, 17 Dec 2019 10:25:01 +0000
-Message-ID: <75799.rc358710865@nixpkgs.nixlore.dev>
-In-Reply-To: <75799.patch.38169407afbd@nixpkgs.nixlore.dev>
-References: <75799@nixpkgs.nixlore.dev> <75799.patch.38169407afbd@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2019 10:26:33 +0000
+Message-ID: <75799.rc358711629@nixpkgs.nixlore.dev>
+In-Reply-To: <75799.patch.fff3052725b9@nixpkgs.nixlore.dev>
+References: <75799@nixpkgs.nixlore.dev> <75799.patch.fff3052725b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75799#discussion_r358710865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75799#discussion_r358711629
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
+> @@ -28,10 +28,27 @@ stdenv.mkDerivation rec {
 > [...]
-> +  nativeBuildInputs = [ makeWrapper ];
+> +  postCheck = ''
+> +    perl -Iextras/swig extras/swig/testmod.pl
+> +  '';
 > +
-> +  buildInputs = [
-> +    DBDSQLite EmailMIME IOSocketSSL IPCRun Plack PlackMiddlewareReverseProxy
-> +    SearchXapian TimeDate URI highlight
-> +  ];
-> +
-> +  doCheck = true;
+> +  preInstall = ''
+> +    mkdir -p $out/${perl.libPrefix}
+> +    install -m644 extras/swig/highlight.{so,pm} $out/${perl.libPrefix}
+> +    make -C extras/swig clean # Clean up intermediate files.
 
-you can remove it
+is that needed ? shouldn't upstream only install the required file ?
