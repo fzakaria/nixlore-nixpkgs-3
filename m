@@ -1,36 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] dpdk: 17.11.2 -> 17.11.9, addressing CVE-2019-14818
-Date: Tue, 17 Dec 2019 18:47:45 +0000
-Message-ID: <75829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpdk: 17.11.2 -> 17.11.9 (security)
+Date: Tue, 17 Dec 2019 18:47:46 +0000
+Message-ID: <75829.patch.a55900621b78@nixpkgs.nixlore.dev>
+In-Reply-To: <75829@nixpkgs.nixlore.dev>
+References: <75829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75829/commits/a55900621b78a2a2bc808ed842ae7c2a51bc4cc1
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #73555
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+addressing CVE-2019-14818
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75829
-base-commit: d40f024a3ba99c4964ce5612b860d9de5fe06eb4
+ pkgs/os-specific/linux/dpdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 13614493f610..8ea7b86efef7 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -8,11 +8,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "17.11.2";
++  version = "17.11.9";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "19m5l3jkrns8r1zbjb6ry18w50ff36kbl5b5g6pfcp9p57sfisd2";
++    sha256 = "0vrcc9mdjs5fk69lh7bigsk9208dfmjsz3jxaddkjlvk2hds1id6";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
