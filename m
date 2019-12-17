@@ -1,13 +1,13 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agda-categories: init at 0.1
-Date: Tue, 17 Dec 2019 00:55:30 +0000
-Message-ID: <74773.rc358543016@nixpkgs.nixlore.dev>
-In-Reply-To: <74773.patch.bca7b3db2a56@nixpkgs.nixlore.dev>
-References: <74773@nixpkgs.nixlore.dev> <74773.patch.bca7b3db2a56@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2019 09:22:46 +0000
+Message-ID: <74773.rc358679661@nixpkgs.nixlore.dev>
+In-Reply-To: <74773.rc358543016@nixpkgs.nixlore.dev>
+References: <74773@nixpkgs.nixlore.dev> <74773.rc358543016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74773#discussion_r358543016
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74773#discussion_r358679661
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > + name: agda-categories
 > +-depend: standard-library
 
-Perhaps `AgdaStdLib` is badly named so it can't detect it. Probably it'd not be too hard to figure out what this agda-lib stuff is looking for and make it so that AgdaStdLib dependency is picked up by it without changing this file.
+The problem is that the default for all the agda-lib stuff is `~/.agda` which isn't a very convenient location for nix. I believe this can be modified by the `AGDA_DIR` environment variable so I might have a play around at some point if I have time. I wonder if wrapping agda to have this set to some nix generated folder would allow the agda builder to be simpler/ make an `agdaWithPackages` derivation very easy
