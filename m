@@ -1,15 +1,15 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Newer version of pango seems to have broken a few packages
-Date: Tue, 17 Dec 2019 20:29:50 +0000
-Message-ID: <75790.c566736188@nixpkgs.nixlore.dev>
-In-Reply-To: <75790@nixpkgs.nixlore.dev>
-References: <75790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
+Date: Tue, 17 Dec 2019 20:48:45 +0000
+Message-ID: <75798.c566742709@nixpkgs.nixlore.dev>
+In-Reply-To: <75798@nixpkgs.nixlore.dev>
+References: <75798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75790#issuecomment-566736188
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#issuecomment-566742709
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lutris is broken too - not an urgent requirement but just making you fine folks aware!
+One more thing: This PR should be targeting staging.
