@@ -1,15 +1,15 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "sjfloat" <sjfloat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] jetbrains.* 2019.2.* -> 2019.3
-Date: Tue, 17 Dec 2019 19:56:48 +0000
-Message-ID: <73879.c566724125@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2019 20:01:26 +0000
+Message-ID: <73879.c566725830@nixpkgs.nixlore.dev>
 In-Reply-To: <73879@nixpkgs.nixlore.dev>
 References: <73879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73879#issuecomment-566724125
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73879#issuecomment-566725830
+X-GitHub-Login: sjfloat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything blocking this PR from being merged?
+A review, apparently.
