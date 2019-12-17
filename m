@@ -1,36 +1,39 @@
-From: "rkoe" <rkoe@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pygtk: cannot import gtk
-Date: Tue, 17 Dec 2019 14:00:33 +0000
-Message-ID: <75820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtv: remove
+Date: Tue, 17 Dec 2019 14:24:48 +0000
+Message-ID: <75821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75820
-X-GitHub-Login: rkoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75821
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Python2 cannot "import gtk", although pygtk is installed.
+###### Motivation for this change
+See #75817.
 
-It looks like the Python-GTK+2-modules are missing in pygtk.
+###### Things done
 
-Maybe this is like  #6607.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
-```
-$ nix-shell -p python2 -p gtk2 -p python27Packages.pygtk 
-$ python2
->>> import  pygtk
->>> pygtk.require("2.0")
->>> import gtk
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ImportError: No module named gtk
-```
-**Metadata**
- - system: `"x86_64-linux"`
- - channels(root): `"nixos-19.09.1529.808d3c6d123"`
+###### Notify maintainers
+
+cc @matthiasbeyer
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75820
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75821)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75821
+base-commit: a5e98ed7cf88b380db42e885ba3f8ec2bdef7425
