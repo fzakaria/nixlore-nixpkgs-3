@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] dpdk: 17.11.2 -> 17.11.9, addressing CVE-2019-14818
-Date: Tue, 17 Dec 2019 18:48:10 +0000
-Message-ID: <73580.c566696760@nixpkgs.nixlore.dev>
-In-Reply-To: <73580@nixpkgs.nixlore.dev>
-References: <73580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] jetbrains.* 2019.2.* -> 2019.3
+Date: Tue, 17 Dec 2019 19:56:48 +0000
+Message-ID: <73879.c566724125@nixpkgs.nixlore.dev>
+In-Reply-To: <73879@nixpkgs.nixlore.dev>
+References: <73879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73580#issuecomment-566696760
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73879#issuecomment-566724125
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #75829 for 19.09
+Is there anything blocking this PR from being merged?
