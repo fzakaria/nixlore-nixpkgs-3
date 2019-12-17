@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undeprecate networking.useDHCP
-Date: Tue, 17 Dec 2019 07:41:07 +0000
-Message-ID: <75515.c566422115@nixpkgs.nixlore.dev>
-In-Reply-To: <75515@nixpkgs.nixlore.dev>
-References: <75515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash 5.0p9 -> 5.0p11
+Date: Tue, 17 Dec 2019 08:39:09 +0000
+Message-ID: <75301.c566440564@nixpkgs.nixlore.dev>
+In-Reply-To: <75301@nixpkgs.nixlore.dev>
+References: <75301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75515#issuecomment-566422115
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75301#issuecomment-566440564
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor wouldn't a "*" work for the live iso?
+Sorry for that... I just fixed it now
