@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] BuildRustCrate: Fixing compilation issue on Darwin
-Date: Tue, 17 Dec 2019 20:08:49 +0000
-Message-ID: <74664.rc359003379@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2019 20:09:10 +0000
+Message-ID: <74664.rc359003545@nixpkgs.nixlore.dev>
 In-Reply-To: <74664.patch.faafc7cd3924@nixpkgs.nixlore.dev>
 References: <74664@nixpkgs.nixlore.dev> <74664.patch.faafc7cd3924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74664#discussion_r359003379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74664#discussion_r359003545
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +           if linked then
 > +              " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}.rlib"
 > +	   else
+> +	      " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}.rmeta"
 
 ```suggestion
-           else
+             " --extern ${name}=${dep.lib}/lib/lib${extern}-${dep.metadata}.rmeta"
 ```
