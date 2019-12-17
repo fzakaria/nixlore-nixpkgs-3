@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgpod: drop pygobject2
-Date: Tue, 17 Dec 2019 06:47:24 +0000
-Message-ID: <75555.merged.1576565244@nixpkgs.nixlore.dev>
-In-Reply-To: <75555@nixpkgs.nixlore.dev>
-References: <75555@nixpkgs.nixlore.dev>
+Subject: Re: Undeprecate networking.useDHCP
+Date: Tue, 17 Dec 2019 07:41:07 +0000
+Message-ID: <75515.c566422115@nixpkgs.nixlore.dev>
+In-Reply-To: <75515@nixpkgs.nixlore.dev>
+References: <75515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75555
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75515#issuecomment-566422115
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ea98c1329b3736101dbc9bc1e656a7b7cd3819d.
+@bjornfor wouldn't a "*" work for the live iso?
