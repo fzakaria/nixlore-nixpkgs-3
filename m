@@ -1,23 +1,68 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[RFC]_mkDerivation:_support_version_suffix,_whi?= =?utf-8?q?ch_is_part_of_derivation_nam=E2=80=A6?=
-Date: Tue, 17 Dec 2019 10:39:45 +0000
-Message-ID: <75813.c566485519@nixpkgs.nixlore.dev>
-In-Reply-To: <75813@nixpkgs.nixlore.dev>
-References: <75813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] python: remove _manylinux.py
+Date: Tue, 17 Dec 2019 10:57:20 +0000
+Message-ID: <75815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75813#issuecomment-566485519
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75815
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst Thanks for your effort.
+Backport of https://github.com/NixOS/nixpkgs/pull/75763.
 
-What is the goal of having a version suffix?
+This will turn manylinux support back on by default.
 
-The `pre` versions are not good because you don't know the next version until it is released. Even if it was announced, a patch release might be needed.
+PIP will now do runtime checks against the compatible glibc version to
+determine if the current interpreter is compatible with a given
+manylinux specification. However it will not check if any of the
+required libraries are present.
 
-I don't like the `YYYY.MM.DD` syntax. ISO 8601 defines a standard that is commonly used. It can be recognized as a date and parsed by tools like repology. https://xkcd.com/1179/
+The motivation here is that we want to support building python packages
+with wheels that require manylinux support. There is no real change for
+users of source builds as they are still buildings packages from source.
 
-Should the derivation name and meta.name differ? Might be less confusing if they don't.
+The real noticeable(?) change is that impure usages (e.g. running `pip
+install package`) will install manylinux packages that previously
+refused to install.
+Previously we did claim that we were not compatible with manylinux and
+thus they wouldn't be installed at all.
+
+Now impure users will have basically the same situation as before: If
+you require some wheel only package it didn't work before and will not
+properly work now. Now the program will fail during runtime vs during
+installation time.
+
+I think it is a reasonable trade-off since it allows us to install
+manylinux packages with nix expressions and enables tools like
+poetry2nix.
+
+This should be a net win for users as it allows wheels, that we
+previously couldn't really support, to be used.
+
+(cherry picked from commit e9f522eee13629bb39a30950d4db1493596778c4)
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75815
+base-commit: 36f766f310682c9f12e0f216c49e104844ad633d
