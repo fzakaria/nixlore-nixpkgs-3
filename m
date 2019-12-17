@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Very slow evaluation and huge RAM usage with many nixos-containers
-Date: Tue, 17 Dec 2019 09:49:09 +0000
-Message-ID: <65690.closed.1576576149@nixpkgs.nixlore.dev>
-In-Reply-To: <65690@nixpkgs.nixlore.dev>
-References: <65690@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2019-9848: libreoffice
+Date: Tue, 17 Dec 2019 14:03:06 +0000
+Message-ID: <65684.c566553728@nixpkgs.nixlore.dev>
+In-Reply-To: <65684@nixpkgs.nixlore.dev>
+References: <65684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65690
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65684#issuecomment-566553728
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://security.gentoo.org/glsa/201908-13 says it's fixed since 6.2.5.2, I think we can close it.
