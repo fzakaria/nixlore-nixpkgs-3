@@ -1,41 +1,72 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tuir: init at 1.28.03
-Date: Tue, 17 Dec 2019 12:36:38 +0000
-Message-ID: <75817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tuir: init at 1.28.03
+Date: Tue, 17 Dec 2019 12:36:39 +0000
+Message-ID: <75817.patch.84e0fbfcac18@nixpkgs.nixlore.dev>
+In-Reply-To: <75817@nixpkgs.nixlore.dev>
+References: <75817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75817/commits/84e0fbfcac1876000b959773dc69a3e83d5c441d
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`rtv` is [no longer maintained](https://github.com/michael-lazar/rtv/issues/696). `tuir` is one of the [suggested alternatives](https://github.com/michael-lazar/rtv/blob/master/ALTERNATIVES.md#alternative-projects), seems to be maintained and advancing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @matthiasbeyer @wedens
-
-Feel free to let me know if you want to also maintain this package.
-
+Co-authored-by: Nikolay Korotkiy <sikmir@gmail.com>
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75817)
+ pkgs/applications/misc/tuir/default.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/misc/tuir/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/75817
-base-commit: 9bc8e546c9ff38ece6f178a88055e19d16f872c9
+diff --git a/pkgs/applications/misc/tuir/default.nix b/pkgs/applications/misc/tuir/default.nix
+new file mode 100644
+index 000000000000..d6cb2daa8811
+--- /dev/null
++++ b/pkgs/applications/misc/tuir/default.nix
+@@ -0,0 +1,32 @@
++{ lib, fetchFromGitLab, python3Packages }:
++
++with python3Packages;
++buildPythonApplication rec {
++  pname = "tuir";
++  version = "1.28.3";
++
++  src = fetchFromGitLab {
++    owner = "ajak";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0nhpbb0vdngwb0fhlimjgm3wq2s67m4rb3vv920zyllnmfplk0lk";
++  };
++
++  # Tests try to access network
++  doCheck = false;
++
++  checkPhase = ''
++    py.test
++  '';
++
++  checkInputs = [ coverage coveralls docopt mock pylint pytest vcrpy ];
++
++  propagatedBuildInputs = [ beautifulsoup4 decorator kitchen requests ];
++
++  meta = with lib; {
++    description = "Browse Reddit from your Terminal (fork of rtv)";
++    homepage = "https://gitlab.com/ajak/tuir/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6b16b1ef32f..2d36df96defa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6823,6 +6823,8 @@ in
+ 
+   ttylog = callPackage ../tools/misc/ttylog { };
+ 
++  tuir = callPackage ../applications/misc/tuir { };
++
+   turses = callPackage ../applications/networking/instant-messengers/turses { };
+ 
+   oysttyer = callPackage ../applications/networking/instant-messengers/oysttyer { };
