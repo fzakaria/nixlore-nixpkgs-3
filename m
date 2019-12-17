@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: add xdg_utils to the PATH
-Date: Tue, 17 Dec 2019 21:03:45 +0000
-Message-ID: <75825.merged.1576616625@nixpkgs.nixlore.dev>
-In-Reply-To: <75825@nixpkgs.nixlore.dev>
-References: <75825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2019.11.07 -> 2019.12.14
+Date: Tue, 17 Dec 2019 21:04:36 +0000
+Message-ID: <75733.r333578937@nixpkgs.nixlore.dev>
+In-Reply-To: <75733@nixpkgs.nixlore.dev>
+References: <75733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75825
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75733#pullrequestreview-333578937
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 529cd9020f020af7ceec8f3f8ef5f0206d62ed22.
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
