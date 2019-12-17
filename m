@@ -1,19 +1,17 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-dymo: fix build
-Date: Tue, 17 Dec 2019 08:33:36 +0000
-Message-ID: <75788.r333101819@nixpkgs.nixlore.dev>
-In-Reply-To: <75788@nixpkgs.nixlore.dev>
-References: <75788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Port NixOS tests to python
+Date: Tue, 17 Dec 2019 08:38:25 +0000
+Message-ID: <75795.c566440308@nixpkgs.nixlore.dev>
+In-Reply-To: <75795@nixpkgs.nixlore.dev>
+References: <75795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75788#pullrequestreview-333101819
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75795#issuecomment-566440308
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: makefu <makefu@users.noreply.github.com>
+@GrahamcOfBorg test hadoop.hdfs
+@GrahamcOfBorg test hadoop.yarn
+@GrahamcOfBorg test hitch
