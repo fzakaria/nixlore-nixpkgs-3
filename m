@@ -1,53 +1,38 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildPythonApplication + flask in debug mode broken
-Date: Tue, 17 Dec 2019 22:29:50 +0000
-Message-ID: <75838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot_pigeonhole: 0.5.8 -> 0.5.9
+Date: Tue, 17 Dec 2019 22:31:46 +0000
+Message-ID: <75839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75838
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75839
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If a flask python application is packaged with buildPythonApplication and the flask application has the DEBUG mode set then the wrapper fails on execution because flask tries to debug itself and uses $0 which is the shell wrapper and not the python script in question.
+Fixes build with dovecot 2.3.9+.
 
-```
- * Restarting with stat
-  File "/nix/store/a7w5aafylk1khrpfyjhzy9394q249ffk-deezer-downloader-1.0.0/bin/deezer-run", line 2
-    export PATH='/nix/store/drr8qcgiccfc5by09r5zc30flgwh1mbx-python3-3.7.5/bin:/nix/store/a7w5aafylk1khrpfyjhzy9394q249ffk-deezer-downloader-1.0.0/bin:/nix/store/l8za759yvjwfw126rscgaj9djqsas5i5-python3.7-Flask-1.1.1/bin:/nix/store/yan5xaszd3xgizi6n4ifckb50ffpi7r5-python3.7-mutagen-1.42.0/bin:/nix/store/jvsl6f2g5v4r4s812v0q2pvc7x2clyin-python3.7-chardet-3.0.4/bin'${PATH:+':'}$PATH
-              ^
-SyntaxError: invalid syntax
-```
+###### Motivation for this change
 
-**To Reproduce**
-```
-python37Packages.buildPythonApplication rec {
-[...]
-```
-In Python source:
-```
-app.config.from_mapping(
-    DEBUG=True,
-    TESTING=True,
-    ENV="development",
-)
+###### Things done
 
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 5.4.3-hardened, NixOS, 19.09.1594.fbe321e6669 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1594.fbe321e6669, nixos-unstable-20.03pre202088.e89b21504f3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Notify maintainers
 
-```
+cc @rickynils @globin
+involved in #75704: @andir @fpletz
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75838
+GitHub: https://github.com/NixOS/nixpkgs/pull/75839
+base-commit: a3b15e50ce7c424922f35c7b6f769085bc80d244
