@@ -1,17 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
-Date: Tue, 17 Dec 2019 06:11:45 +0000
-Message-ID: <75680.c566397380@nixpkgs.nixlore.dev>
-In-Reply-To: <75680@nixpkgs.nixlore.dev>
-References: <75680@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2019 06:12:55 +0000
+Message-ID: <75680.rc358617038@nixpkgs.nixlore.dev>
+In-Reply-To: <75680.patch.7238168f4f49@nixpkgs.nixlore.dev>
+References: <75680@nixpkgs.nixlore.dev> <75680.patch.7238168f4f49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#issuecomment-566397380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r358617038
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/75680#issuecomment-565776400 and https://github.com/NixOS/nixpkgs/pull/75680#discussion_r357952141 still stand.
+> diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    sha256 = "0q5h2pbwysc6hwq5js3lwi6zn7i5qjjy070ynfhfn3z69lw5iz2d";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    autoconf-archive
+> +    autoreconfHook
+> +    wrapGAppsHook
+> +    gobject-introspection
 
-I don't see references to some of those deps like upower https://github.com/linuxmint/cjs/search?q=upower&unscoped_q=upower. Or maybe the GitHub search isn't working.
+gobject-introspection should be a buildInput actually
