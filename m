@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuir: init at 1.28.03
-Date: Tue, 17 Dec 2019 13:43:42 +0000
-Message-ID: <75817.r333281411@nixpkgs.nixlore.dev>
-In-Reply-To: <75817@nixpkgs.nixlore.dev>
-References: <75817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] python: remove _manylinux.py
+Date: Tue, 17 Dec 2019 13:56:11 +0000
+Message-ID: <75815.closed.1576590971@nixpkgs.nixlore.dev>
+In-Reply-To: <75815@nixpkgs.nixlore.dev>
+References: <75815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75817#pullrequestreview-333281411
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75815
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Closed without merging.
