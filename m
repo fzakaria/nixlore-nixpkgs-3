@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods-beta: 1.8.4 -> 1.9.0.beta.1
-Date: Tue, 17 Dec 2019 02:56:56 +0000
-Message-ID: <75806.c566357416@nixpkgs.nixlore.dev>
-In-Reply-To: <75806@nixpkgs.nixlore.dev>
-References: <75806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 6.4.6 -> 6.4.7
+Date: Tue, 17 Dec 2019 03:22:07 +0000
+Message-ID: <75775.merged.1576552927@nixpkgs.nixlore.dev>
+In-Reply-To: <75775@nixpkgs.nixlore.dev>
+References: <75775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75806#issuecomment-566357416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75775
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 44196537938cfcd376600e34b791a489e4fc5682.
