@@ -1,17 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/displayManager: introduce defaultSession
-Date: Mon, 16 Dec 2019 17:15:33 +0000
-Message-ID: <53843.c566155337@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2019 08:42:49 +0000
+Message-ID: <53843.c566441799@nixpkgs.nixlore.dev>
 In-Reply-To: <53843@nixpkgs.nixlore.dev>
 References: <53843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53843#issuecomment-566155337
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53843#issuecomment-566441799
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @grahamc: with this pr LightDM will launch wayland sessions (just double checked that it works with sway), and you'll be able to use `displayManager.defaultSession` to force LightDM to select the sway session by default :)
-
-This reminds me I have a branch with https://github.com/canonical/lightdm/commit/03f218981733e50d810767f9d04e42ee156f7feb on top of this. Will PR this after, I'm not sure how it works for sway without the commit though (perhaps it uses the key in the session that forces it)
+Just tried this with my `xmonad + lightdm autologin` setup. Works perfectly. I was a bit surprised to get an xterm window though, when not explicitly setting `defaultSession` to "none+xmonad"
+(it chose "xterm+xmonad" otherwise) even though I set `services.xserver.desktopManager.xterm.enable` to false. I guess xterm somehow always winds up in the sessions?
