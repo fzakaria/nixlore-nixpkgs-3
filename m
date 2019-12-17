@@ -1,15 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash 5.0p9 -> 5.0p11
-Date: Mon, 16 Dec 2019 21:34:28 +0000
-Message-ID: <75301.c566253870@nixpkgs.nixlore.dev>
-In-Reply-To: <75301@nixpkgs.nixlore.dev>
-References: <75301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fusuma: 0.10.2 -> 1.3.0
+Date: Tue, 17 Dec 2019 03:42:30 +0000
+Message-ID: <75404.merged.1576554150@nixpkgs.nixlore.dev>
+In-Reply-To: <75404@nixpkgs.nixlore.dev>
+References: <75404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75301#issuecomment-566253870
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75404
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase this on top of master? Lot of merge commits and whatnot in the branch.
+Merged into master as 26eecab3cab270bf52e43d196997b9716a505fbc.
