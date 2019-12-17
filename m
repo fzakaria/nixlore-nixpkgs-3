@@ -1,17 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
-Date: Tue, 17 Dec 2019 18:04:45 +0000
-Message-ID: <75031.r333472914@nixpkgs.nixlore.dev>
-In-Reply-To: <75031@nixpkgs.nixlore.dev>
-References: <75031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.numpy: consistent mklSupport attribute
+Date: Tue, 17 Dec 2019 18:16:54 +0000
+Message-ID: <74894.c566684490@nixpkgs.nixlore.dev>
+In-Reply-To: <74894@nixpkgs.nixlore.dev>
+References: <74894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031#pullrequestreview-333472914
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74894#issuecomment-566684490
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: danbst <danbst@users.noreply.github.com>
+Could another option be some sort of compute-optimized stdenv? The hope is that then we can just assume LAPACK/BLAS are consistent for anything compute-related. GPUs would probably need another stdenv that wraps a cpu-only stdenv. Folks can then overlay with the compute environment of their choice and we can centralize the various hacks used to add nvidia support.
