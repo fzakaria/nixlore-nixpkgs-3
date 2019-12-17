@@ -1,30 +1,36 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dockerTools: split raw and cooked images
-Date: Tue, 17 Dec 2019 18:38:33 +0000
-Message-ID: <75810.rc358960746@nixpkgs.nixlore.dev>
-In-Reply-To: <75810.patch.8b04b2b6281b@nixpkgs.nixlore.dev>
-References: <75810@nixpkgs.nixlore.dev> <75810.patch.8b04b2b6281b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.09] dpdk: 17.11.2 -> 17.11.9, addressing CVE-2019-14818
+Date: Tue, 17 Dec 2019 18:47:45 +0000
+Message-ID: <75829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75810#discussion_r358960746
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75829
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -679,14 +692,38 @@ rec {
-> [...]
->          };
->        result = runCommand "docker-image-${baseName}.tar.gz" {
-> +        nativeBuildInputs = [ pigz coreutils ];
-> +        passthru.buildArgs = args;
-> +        passthru.layer = layer;
-> +        passthru.raw = result_raw;
-> +        passthru.contentsList = let
-> +          contentsList = if builtins.isList contents then contents else [ contents ];
+###### Motivation for this change
+Backport of #73555
 
-the lib has a function that does the same thing:
-```suggestion
-          contentsList = lib.toList contents;
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75829
+base-commit: d40f024a3ba99c4964ce5612b860d9de5fe06eb4
