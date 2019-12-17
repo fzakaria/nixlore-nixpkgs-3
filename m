@@ -1,15 +1,16 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] signal-desktop: 1.29.0 -> 1.29.1 (backport)
-Date: Tue, 17 Dec 2019 23:20:59 +0000
-Message-ID: <75842.merged.1576624859@nixpkgs.nixlore.dev>
-In-Reply-To: <75842@nixpkgs.nixlore.dev>
-References: <75842@nixpkgs.nixlore.dev>
+Subject: Re: fsv: build fails at autoconf stage
+Date: Tue, 17 Dec 2019 23:24:54 +0000
+Message-ID: <75835.c566794866@nixpkgs.nixlore.dev>
+In-Reply-To: <75835@nixpkgs.nixlore.dev>
+References: <75835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75842
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75835#issuecomment-566794866
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as c2f1d026c9e9a480045b89246e632dd069cf6548.
+Thank you for the report! It seems like a breaking change in gettext.
+I will push a fix ~tomorrow~ done.
