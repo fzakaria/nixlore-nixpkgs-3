@@ -1,37 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpdk: 17.11.2 -> 17.11.9 (security)
-Date: Tue, 17 Dec 2019 18:47:46 +0000
-Message-ID: <75829.patch.a55900621b78@nixpkgs.nixlore.dev>
-In-Reply-To: <75829@nixpkgs.nixlore.dev>
-References: <75829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dockerTools: split raw and cooked images
+Date: Tue, 17 Dec 2019 18:51:02 +0000
+Message-ID: <75810.rc358966490@nixpkgs.nixlore.dev>
+In-Reply-To: <75810.patch.8b04b2b6281b@nixpkgs.nixlore.dev>
+References: <75810@nixpkgs.nixlore.dev> <75810.patch.8b04b2b6281b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75829/commits/a55900621b78a2a2bc808ed842ae7c2a51bc4cc1
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75810#discussion_r358966490
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2019-14818
----
- pkgs/os-specific/linux/dpdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -820,10 +870,9 @@ rec {
+> [...]
+>          chmod -R a-w image
+>  
+> -        echo "Cooking the image..."
+> -        tar -C image --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --xform s:'^./':: -c . | pigz -nT > $out
+> -
+>          echo "Finished."
+> +        echo "To cook and load:"
+> +        printf "\e[32m%s\e[0m" 'tar -C result/image --dereference --hard-dereference --sort=name --mtime="1" --owner=0 --group=0 --mode=a-w --xform s:'^./':: -c . | docker load'
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 13614493f610..8ea7b86efef7 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -8,11 +8,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
--  version = "17.11.2";
-+  version = "17.11.9";
- 
-   src = fetchurl {
-     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
--    sha256 = "19m5l3jkrns8r1zbjb6ry18w50ff36kbl5b5g6pfcp9p57sfisd2";
-+    sha256 = "0vrcc9mdjs5fk69lh7bigsk9208dfmjsz3jxaddkjlvk2hds1id6";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+More of an idea but this should also work nicely:
+```sh
+skopeo copy dir:./result/image docker-daemon://image-name:tag-name
+```
+Skopeo requires to pass the image-name and tag-name to the destination so those could be extracted from the result as well.
