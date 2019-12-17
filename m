@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc7: 7.4.0 -> 7.5.0
-Date: Tue, 17 Dec 2019 09:17:10 +0000
-Message-ID: <73561.c566453979@nixpkgs.nixlore.dev>
-In-Reply-To: <73561@nixpkgs.nixlore.dev>
-References: <73561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: init at 0.26.2
+Date: Tue, 17 Dec 2019 12:08:45 +0000
+Message-ID: <73941.c566514826@nixpkgs.nixlore.dev>
+In-Reply-To: <73941@nixpkgs.nixlore.dev>
+References: <73941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73561#issuecomment-566453979
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73941#issuecomment-566514826
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe some general-purpose search engine will do better than GitHub itself (Google.com or others).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/94
