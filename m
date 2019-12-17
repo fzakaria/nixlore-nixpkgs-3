@@ -1,15 +1,15 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "SkyLeite" <SkyLeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decred: 1.1.2 -> 1.5.0
-Date: Mon, 16 Dec 2019 22:29:39 +0000
-Message-ID: <68798.c566275607@nixpkgs.nixlore.dev>
-In-Reply-To: <68798@nixpkgs.nixlore.dev>
-References: <68798@nixpkgs.nixlore.dev>
+Subject: Re: Get navi10 (RX 5700 XT) amdgpu working
+Date: Tue, 17 Dec 2019 16:53:17 +0000
+Message-ID: <68809.c566650623@nixpkgs.nixlore.dev>
+In-Reply-To: <68809@nixpkgs.nixlore.dev>
+References: <68809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798#issuecomment-566275607
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68809#issuecomment-566650623
+X-GitHub-Login: SkyLeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to new 1.5.0 and squashed commits
+This doesn't work for me. Using the settings described, my system freezes when starting X11. Using the 5700 XT + Ryzen 5 3600
