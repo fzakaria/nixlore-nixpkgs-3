@@ -1,33 +1,39 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strelka: fix broken build
-Date: Tue, 17 Dec 2019 00:32:15 +0000
-Message-ID: <75807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strelka: fix broken build
+Date: Tue, 17 Dec 2019 00:32:16 +0000
+Message-ID: <75807.patch.c3f09c33ebb7@nixpkgs.nixlore.dev>
+In-Reply-To: <75807@nixpkgs.nixlore.dev>
+References: <75807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75807/commits/c3f09c33ebb773a03efbf0f042340c318aebfbb8
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build was marked as broken caused by the default -Werror compile flag. This disables errors for potentially uninitialised variables.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75807
-base-commit: db59e94059480134b99da9815597b7cc2bf53e81
+ pkgs/applications/science/biology/strelka/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/biology/strelka/default.nix b/pkgs/applications/science/biology/strelka/default.nix
+index c791e8ef89bb..cb83b19269bd 100644
+--- a/pkgs/applications/science/biology/strelka/default.nix
++++ b/pkgs/applications/science/biology/strelka/default.nix
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ zlib python2 ];
+ 
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" ];
++
+   preConfigure = ''
+     sed -i 's|/usr/bin/env python|${python2}/bin/python|' src/python/lib/makeRunScript.py
+     patchShebangs .
+@@ -33,7 +35,6 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/Illumina/strelka;
+     maintainers = with maintainers; [ jbedo ];
+     platforms = [ "x86_64-linux" ];
+-    broken = true;
+   };
+ 
+ }
