@@ -1,29 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
-Date: Tue, 17 Dec 2019 20:12:31 +0000
-Message-ID: <75798.rc359004959@nixpkgs.nixlore.dev>
-In-Reply-To: <75798.patch.c06a0b2c8cf5@nixpkgs.nixlore.dev>
-References: <75798@nixpkgs.nixlore.dev> <75798.patch.c06a0b2c8cf5@nixpkgs.nixlore.dev>
+Subject: Re: ripgrep-all: Doesn't explicitly reference dependencies such as zip/unzip and tesseract
+Date: Tue, 17 Dec 2019 20:25:02 +0000
+Message-ID: <75735.c566734459@nixpkgs.nixlore.dev>
+In-Reply-To: <75735@nixpkgs.nixlore.dev>
+References: <75735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#discussion_r359004959
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75735#issuecomment-566734459
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-> @@ -14,56 +15,50 @@ stdenv.mkDerivation rec {
-> [...]
-> -  nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-> -
-> -  makeFlags = [
-> -    "ZSTD_LEGACY_SUPPORT=${if legacySupport then "1" else "0"}"
-> -  ] ++ stdenv.lib.optional stdenv.hostPlatform.isWindows "OS=Windows";
-> +  cmakeFlags = [
-> +    "-DZSTD_BUILD_SHARED:BOOL=${if static then "OFF" else "ON"}"
-> +    "-DZSTD_LEGACY_SUPPORT:BOOl=${if legacySupport then "ON" else "OFF"}"
+Point 3 is already there. `rga` will look for executables in the `$PATH`, so it shouldn't necessary to pin it to a folder (especially since there are multiple ways to install binaries).
 
-```suggestion
-    "-DZSTD_LEGACY_SUPPORT:BOOL=${if legacySupport then "ON" else "OFF"}"
-```
+Point 1 and 2 can be made available by doing something similar to what's done here: https://github.com/NixOS/nixpkgs-channels/blob/7d5375ebf4cd417465327d7ab453687fd19663c9/pkgs/applications/science/robotics/gazebo/default.nix#L11
+
+...by then using `makeWrapper` and prepending to the `$PATH` the selected binaries. That would also allow for overriding through an overlay.
