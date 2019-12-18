@@ -1,27 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muse: Use wrapQtAppsHook
-Date: Wed, 18 Dec 2019 08:39:58 +0000
-Message-ID: <75405.rc359215033@nixpkgs.nixlore.dev>
-In-Reply-To: <75405.rc359173401@nixpkgs.nixlore.dev>
-References: <75405@nixpkgs.nixlore.dev> <75405.rc359173401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.haproxy: port test to python
+Date: Wed, 18 Dec 2019 09:38:12 +0000
+Message-ID: <75459.c566953610@nixpkgs.nixlore.dev>
+In-Reply-To: <75459@nixpkgs.nixlore.dev>
+References: <75459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405#discussion_r359215033
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75459#issuecomment-566953610
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
-> @@ -45,13 +47,13 @@ stdenv.mkDerivation {
-> [...]
->    buildInputs = [
->      libjack2
-> -    qt5.qtsvg
-> -    qt5.qttools
-> +    wrapQtAppsHook
-> +    qtsvg
-> +    qttools
->      cmake
-
-Moved.
+Hi @mmilata 
+The PR looks good, but sadly I saw it too late and the test is already ported in master.
+Sorry about that. If you don't see any issues with the master test, I think this PR can be closed.
