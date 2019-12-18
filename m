@@ -1,32 +1,30 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zoom-us: "Sign in with google" causes browser to open, without any link
-Date: Wed, 18 Dec 2019 22:31:31 +0000
-Message-ID: <75903@nixpkgs.nixlore.dev>
+Subject: thunderbird: It's branded as thunderbird daily, although it's a release version
+Date: Wed, 18 Dec 2019 22:36:02 +0000
+Message-ID: <75904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75904
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-SSO login in zoom just opens the default browser that loads the default homepage
+Seems like it really does use release source code, so it should be branded as that
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Open zoom-us
-2. Click sign-in
-3. Click sign in with google
+1. Open thunderbird
 
 **Expected behavior**
-A browser should open _pointed at the Google SSO page_
+Should be branded as thunderbird _release_ not _daily_
 
 **Screenshots**
-
+If applicable, add screenshots to help explain your problem.
 
 **Additional context**
-Seems like the argument isn't passed properly to the browser. Possibly wrapper issue or the default-browser-command-thing is somehow swallowing the parameter.
+
 
 **Metadata**
  - system: `"x86_64-linux"`
@@ -37,13 +35,14 @@ Seems like the argument isn't passed properly to the browser. Possibly wrapper i
  - channels(root): `"nixos-20.03pre205780.d942688fc13"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
+
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute: zoom-us
+attribute: thunderbird
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75903
+GitHub: https://github.com/NixOS/nixpkgs/issues/75904
