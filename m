@@ -1,46 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqitchPg: fix build on darwin
-Date: Wed, 18 Dec 2019 11:46:38 +0000
-Message-ID: <75864.patch.f42f6df759e1@nixpkgs.nixlore.dev>
-In-Reply-To: <75864@nixpkgs.nixlore.dev>
-References: <75864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cfdyndns: fix broken build
+Date: Wed, 18 Dec 2019 11:48:11 +0000
+Message-ID: <75865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75864/commits/f42f6df759e1c4daedd8f2bd26e94c0b628dcab8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75865
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/sqitch/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/sqitch/default.nix b/pkgs/development/tools/misc/sqitch/default.nix
-index a077367622eb..66d40ae31279 100644
---- a/pkgs/development/tools/misc/sqitch/default.nix
-+++ b/pkgs/development/tools/misc/sqitch/default.nix
-@@ -1,4 +1,4 @@
--{ name, stdenv, perl, makeWrapper, sqitchModule, databaseModule }:
-+{ name, stdenv, perl, makeWrapper, sqitchModule, databaseModule, shortenPerlShebang }:
- 
- stdenv.mkDerivation {
-   name = "${name}-${sqitchModule.version}";
-@@ -8,6 +8,8 @@ stdenv.mkDerivation {
-   src = sqitchModule;
-   dontBuild = true;
- 
-+  nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     for d in bin/sqitch etc lib share ; do
-@@ -17,6 +19,8 @@ stdenv.mkDerivation {
-         ln -s ${sqitchModule}/$d $out/$d
-       fi
-     done
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    shortenPerlShebang $out/bin/sqitch
-   '';
-   dontStrip = true;
-   postFixup = "wrapProgram $out/bin/sqitch --prefix PERL5LIB : $PERL5LIB";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75865
+base-commit: 96d73edaf33f4c9ee452f65504bfdfab9a653eaa
