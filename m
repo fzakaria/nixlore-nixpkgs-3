@@ -1,81 +1,36 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tebreak: init at 1.0
-Date: Wed, 18 Dec 2019 21:32:33 +0000
-Message-ID: <75900.patch.11460d4cac3a@nixpkgs.nixlore.dev>
-In-Reply-To: <75900@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua: allow static build
+Date: Wed, 18 Dec 2019 21:34:40 +0000
+Message-ID: <75901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900/commits/11460d4cac3a7cd744522511f2f6cf68cbfff8ff
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75901
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/tebreak/default.nix       | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/science/biology/tebreak/default.nix
+###### Motivation for this change
+This is a step forward to allow static building pandoc.
 
-diff --git a/pkgs/applications/science/biology/tebreak/default.nix b/pkgs/applications/science/biology/tebreak/default.nix
-new file mode 100644
-index 000000000000..9ff81944f6a7
---- /dev/null
-+++ b/pkgs/applications/science/biology/tebreak/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchFromGitHub, last, exonerate, minia, python3Packages, bwa
-+, samtools, findutils }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "tebreak";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "adamewing";
-+    repo = "tebreak";
-+    rev = version;
-+    sha256 = "194av17wz66n4zxyi56mbkik31j2wmkly5i9qmxgaxymhavzi3kq";
-+  };
-+
-+  nativeBuildInputs = [ findutils python3Packages.cython ];
-+  propagatedBuildInputs = with python3Packages; [
-+    pysam
-+    scipy
-+    bx-python
-+    scikit-bio
-+  ];
-+
-+  preConfigure = ''
-+    # patch the paths to all required software
-+    for f in $(find . -type f) ; do
-+      sed -i "s|'bwa'|'${bwa}/bin/bwa'|" $f
-+      sed -i "s|'minia'|'${minia}/bin/minia'|" $f
-+      sed -i "s|'exonerate'|'${exonerate}/bin/exonerate'|" $f
-+      sed -i "s|'samtools'|'${samtools}/bin/samtools'|" $f
-+      sed -i "s|'lastal'|'${last}/bin/lastal'|" $f
-+      sed -i "s|'lastdb'|'${last}/bin/lastdb'|" $f
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Find and characterise transposable element insertions";
-+    homepage = "https://github.com/adamewing/tebreak";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jbedo ];
-+    platforms = platforms.x86_64;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be2ae96387a9..73e5304749e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23677,6 +23677,8 @@ in
- 
-   svaba = callPackage ../applications/science/biology/svaba { };
- 
-+  tebreak = callPackage ../applications/science/biology/tebreak { };
-+
-   trimal = callPackage ../applications/science/biology/trimal { };
- 
-   truvari = callPackage ../applications/science/biology/truvari { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nh2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75901
+base-commit: 35b56558a0b2b5978bea9f6dd14927b8125c2921
