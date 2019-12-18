@@ -1,17 +1,30 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] WIP: Fix hie-bios test suite
-Date: Wed, 18 Dec 2019 13:10:30 +0000
-Message-ID: <75869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages.stack2cabal: mark unbroken
+Date: Wed, 18 Dec 2019 13:10:31 +0000
+Message-ID: <75869.patch.09b6fbba69ae@nixpkgs.nixlore.dev>
+In-Reply-To: <75869@nixpkgs.nixlore.dev>
+References: <75869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75869/commits/09b6fbba69aed3459a591cacd60647b96a5a8548
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I tried to fix the `hie-bios` test suite, see https://github.com/mpickering/hie-bios/issues/107. It needs the `stack` and `cabal` executables in path. But they need to access directories `~/.stack` and `~/.cabal`, so I guess we need to `mkdir` them before the `checkPhase`? I'm not sure where to do that.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75869
-base-commit: 0b626654adb3c24067846012c58651587e551df1
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 0645db14eb0b..4fcf5e785cc6 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -9199,7 +9199,6 @@ broken-packages:
+   - stack-run-auto
+   - stack-type
+   - stack-wrapper
+-  - stack2cabal
+   - stack2nix
+   - stackage
+   - stackage-build-plan
