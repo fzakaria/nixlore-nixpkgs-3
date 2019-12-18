@@ -1,43 +1,49 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.9.5 -> 0.9.6
-Date: Wed, 18 Dec 2019 16:14:14 +0000
-Message-ID: <75880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: 0.9.5 -> 0.9.6
+Date: Wed, 18 Dec 2019 16:14:15 +0000
+Message-ID: <75880.patch.41d13ed3459f@nixpkgs.nixlore.dev>
+In-Reply-To: <75880@nixpkgs.nixlore.dev>
+References: <75880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75880/commits/41d13ed3459fdfbfe97f1d9b4af2c997cae1dae7
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/restic/restic/releases/tag/v0.9.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/dzqrqh2s111rzlji10qpraz7j0yi5ynp-restic-0.9.5-bin      20.8M
-/nix/store/bs8380hc0d0rq1py616hh56xx2ckis23-restic-0.9.6-bin      19.7M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mbrgm
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75880)
+ pkgs/tools/backup/restic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/75880
-base-commit: 4cccc3c543bd9b9cf289f44b610e866a743e5124
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index b78fc9b61f74..a02c67366123 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "restic";
+-  version = "0.9.5";
++  version = "0.9.6";
+ 
+   goPackagePath = "github.com/restic/restic";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    sha256 = "1bhn3xwlycpnjg2qbqblwxn3apj43lr5cakgkmrblk13yfwfv5xv";
++    sha256 = "0lydll93n1lcn1fl669b9cikmzz9d6vfpc8ky3ng5fi8kj3v1dz7";
+   };
+ 
+   buildPhase = ''
+@@ -32,7 +32,7 @@ buildGoPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = https://restic.net;
++    homepage = "https://restic.net";
+     description = "A backup program that is fast, efficient and secure";
+     platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.bsd2;
