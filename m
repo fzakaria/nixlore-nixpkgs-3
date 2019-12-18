@@ -1,80 +1,69 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.bx-python: init at 0.8.6
-Date: Wed, 18 Dec 2019 21:32:30 +0000
-Message-ID: <75900.patch.4b3112f8a479@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] last: init at 1042
+Date: Wed, 18 Dec 2019 21:32:31 +0000
+Message-ID: <75900.patch.6741cff52769@nixpkgs.nixlore.dev>
 In-Reply-To: <75900@nixpkgs.nixlore.dev>
 References: <75900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900/commits/4b3112f8a4798470e5896670e6f7536eae01337e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900/commits/6741cff52769f7fe28a1cf1988dee8c9d76f4088
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bx-python/default.nix      | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/bx-python/default.nix
+ .../science/biology/last/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/last/default.nix
 
-diff --git a/pkgs/development/python-modules/bx-python/default.nix b/pkgs/development/python-modules/bx-python/default.nix
+diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
 new file mode 100644
-index 000000000000..57a3609bad0a
+index 000000000000..5ece9a463d43
 --- /dev/null
-+++ b/pkgs/development/python-modules/bx-python/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, fetchFromGitHub, buildPythonPackage, isPy27, numpy, cython, zlib, six
-+, python-lzo, nose }:
++++ b/pkgs/applications/science/biology/last/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, unzip, zlib, python3, parallel }:
 +
-+buildPythonPackage rec {
-+  pname = "bx-python";
-+  version = "0.8.6";
-+  disabled = isPy27;
++stdenv.mkDerivation rec {
++  pname = "last";
++  version = "1042";
 +
-+  src = fetchFromGitHub {
-+    owner = "bxlab";
-+    repo = "bx-python";
-+    rev = "v${version}";
-+    sha256 = "1i40vmn8n83vqcpqj843riv9vp16s753jc4wc90p0cmrnhmzcv13";
++  src = fetchurl {
++    url = "http://last.cbrc.jp/last-${version}.zip";
++    sha256 = "0mgbhd01m9riqza2gx56qk6x5682kg71zflhisr6d3q05wrv103f";
 +  };
 +
-+  nativeBuildInputs = [ cython ];
-+  buildInputs = [ zlib ];
-+  propagatedBuildInputs = [ numpy six python-lzo ];
-+  checkInputs = [ nose ];
++  nativeBuildInputs = [ unzip ];
++  buildInputs = [ zlib python3 ];
 +
-+  postInstall = ''
-+    cp -r scripts/* $out/bin
++  makeFlags = [ "prefix=${placeholder "out"}" ];
 +
-+    # This is a small hack; the test suit uses the scripts which need to
-+    # be patched. Linking the patched scripts in $out back to the
-+    # working directory allows the tests to run
-+    rm -rf scripts
-+    ln -s $out/bin scripts
++  postFixup = ''
++    for f in $out/bin/parallel-* ; do
++      sed -i 's|parallel |${parallel}/bin/parallel |' $f
++    done
 +  '';
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/bxlab/bx-python";
-+    description =
-+      "Tools for manipulating biological data, particularly multiple sequence alignments";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.jbedo ];
-+    platforms = [ "x86_64-linux" ];
++  meta = with stdenv.lib; {
++    description = "Genomic sequence aligner";
++    homepage = "http://last.cbrc.jp/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ jbedo ];
++    platforms = platforms.x86_64;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42c885c29295..4da1aeba98db 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1694,6 +1694,10 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e11f942c6fb3..d10c7ad1a763 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23581,6 +23581,8 @@ in
  
-   bumps = callPackage ../development/python-modules/bumps {};
+   kssd = callPackage ../applications/science/biology/kssd { };
  
-+  bx-python = callPackage ../development/python-modules/bx-python {
-+    inherit (pkgs) zlib;
-+  };
++  last = callPackage ../applications/science/biology/last { };
 +
-   cached-property = callPackage ../development/python-modules/cached-property { };
+   macse = callPackage ../applications/science/biology/macse { };
  
-   caffe = toPythonModule (pkgs.caffe.override {
+   migrate = callPackage ../applications/science/biology/migrate { };
