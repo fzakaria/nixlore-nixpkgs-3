@@ -1,12 +1,12 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dupeguru: init at 4.0.4
-Date: Wed, 18 Dec 2019 06:38:21 +0000
-Message-ID: <75054.rc359171956@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2019 09:41:58 +0000
+Message-ID: <75054.rc359242860@nixpkgs.nixlore.dev>
 In-Reply-To: <75054.rc357636174@nixpkgs.nixlore.dev>
 References: <75054@nixpkgs.nixlore.dev> <75054.rc357636174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75054#discussion_r359171956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75054#discussion_r359242860
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  #preFixup = ''
 > +  #  makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
 
-Fixing this
+I take that back, testing this change on my laptop is impossible, @worldofpeace tag!
