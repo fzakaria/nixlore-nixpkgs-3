@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Newer version of pango seems to have broken a few packages
-Date: Wed, 18 Dec 2019 17:51:40 +0000
-Message-ID: <75790.c567140306@nixpkgs.nixlore.dev>
-In-Reply-To: <75790@nixpkgs.nixlore.dev>
-References: <75790@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: Failed to initialize a valid firewall backend
+Date: Wed, 18 Dec 2019 17:57:59 +0000
+Message-ID: <75878.c567142565@nixpkgs.nixlore.dev>
+In-Reply-To: <75878@nixpkgs.nixlore.dev>
+References: <75878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75790#issuecomment-567140306
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75878#issuecomment-567142565
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Lutris is broken too - not an urgent requirement but just making you fine folks aware!
-
-It's a failure in the dependency chain, in this case `pangox-compat`.
+Have you looked  into libvirtd logs for a better characterization of the issue ?
