@@ -1,15 +1,15 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sundials: replace liblapack by openblas
-Date: Wed, 18 Dec 2019 12:28:00 +0000
-Message-ID: <75823.c567011586@nixpkgs.nixlore.dev>
-In-Reply-To: <75823@nixpkgs.nixlore.dev>
-References: <75823@nixpkgs.nixlore.dev>
+Subject: Re: buildPythonApplication + flask in debug mode broken
+Date: Wed, 18 Dec 2019 12:46:20 +0000
+Message-ID: <75838.c567017039@nixpkgs.nixlore.dev>
+In-Reply-To: <75838@nixpkgs.nixlore.dev>
+References: <75838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75823#issuecomment-567011586
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75838#issuecomment-567017039
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am going to try building on macos now.
+IIRC it's a shortcoming of nixpkgs wrapper script. Duplicated of https://github.com/NixOS/nixpkgs/issues/72345
