@@ -1,28 +1,21 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] dune: init at 2.1.0
-Date: Wed, 18 Dec 2019 16:00:01 +0000
-Message-ID: <74261.rc359427084@nixpkgs.nixlore.dev>
-In-Reply-To: <74261.rc357911737@nixpkgs.nixlore.dev>
-References: <74261@nixpkgs.nixlore.dev> <74261.rc357911737@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2019 16:00:57 +0000
+Message-ID: <74261.c567095380@nixpkgs.nixlore.dev>
+In-Reply-To: <74261@nixpkgs.nixlore.dev>
+References: <74261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261#discussion_r359427084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261#issuecomment-567095380
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/cppo/default.nix b/pkgs/development/tools/ocaml/cppo/default.nix
-> @@ -7,11 +7,15 @@ assert stdenv.lib.versionAtLeast ocaml.version "3.12";
-> [...]
->      buildInputs = [ dune ];
->      extra = {
-> -      inherit (dune) installPhase;
-> +      installPhase = ''
-> +        runHook preInstall
-> +        ${dune}/bin/dune install --prefix=$out --libdir=$OCAMLFIND_DESTDIR
-> +        runHook postInstall
-> +      '';
+>Why would we want to keep Dune 1.11 in nixpkgs?
 
-~I simply prefer to use dune install over opaline. I recall trying to set it to into `buildDunePackage` but there were some failing packages, but I haven't investigated much.~  Edit: I've reverted these changes
-I'll try to set into `buildDunePackage` it in another PR
+dune 2 is a major version bump, a there are multiple packages which still haven't been migrated, for instance, janestreet packages.
+
+I tried to set dune 2 as default, but I encountered various errors, hence only added dune_2 only as another attribute. 
+
+Only the last three commits are relevant; @vbgl should I cut the other commits into a separated PR?
