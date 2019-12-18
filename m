@@ -1,42 +1,55 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] haskellPackages.snap-server: patch for network >= 3.0
-Date: Wed, 18 Dec 2019 10:04:19 +0000
-Message-ID: <75857.patch.9f053666aeec@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] spago: add update script for automatically updating to new versions
+Date: Wed, 18 Dec 2019 10:04:20 +0000
+Message-ID: <75857.patch.7cbc498a0eda@nixpkgs.nixlore.dev>
 In-Reply-To: <75857@nixpkgs.nixlore.dev>
 References: <75857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/9f053666aeecb071a7fbf774cce0dbba4849ba64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/7cbc498a0edac3ccfda186fd3312566d78553f49
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix      | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../tools/purescript/spago/update.sh          | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100755 pkgs/development/tools/purescript/spago/update.sh
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c424669f9895..a525ef162091 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1322,4 +1322,19 @@ self: super: {
-   # hoping to make a proper derivation with plugins enabled and more reliable building -- kiwi
-   glirc = doJailbreak super.glirc;
- 
-+  # apply patches from https://github.com/snapframework/snap-server/pull/126
-+  # manually until they are accepted upstream
-+  snap-server = overrideCabal super.snap-server (drv: {
-+    patches = [(pkgs.fetchpatch {
-+      # allow compilation with network >= 3
-+      url = https://github.com/snapframework/snap-server/pull/126/commits/4338fe15d68e11e3c7fd0f9862f818864adc1d45.patch;
-+      sha256 = "1nlw9lckm3flzkmhkzwc7zxhdh9ns33w8p8ds8nf574nqr5cr8bv";
-+    })
-+    (pkgs.fetchpatch {
-+      # prefer fdSocket over unsafeFdSocket
-+      url = https://github.com/snapframework/snap-server/pull/126/commits/410de2df123b1d56b3093720e9c6a1ad79fe9de6.patch;
-+      sha256 = "08psvw0xny64q4bw1nwg01pkzh01ak542lw6k1ps7cdcwaxk0n94";
-+    })];
-+  });
+diff --git a/pkgs/development/tools/purescript/spago/update.sh b/pkgs/development/tools/purescript/spago/update.sh
+new file mode 100755
+index 000000000000..df903abd598e
+--- /dev/null
++++ b/pkgs/development/tools/purescript/spago/update.sh
+@@ -0,0 +1,30 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p cabal2nix curl jq
++#
++# This script will update the spago derivation to the latest version using
++# cabal2nix.
++#
++# Note that you should always try building spago after updating it here, since
++# some of the overrides in pkgs/development/haskell/configuration-nix.nix may
++# need to be updated/changed.
 +
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
++set -eo pipefail
++
++# This is the directory of this update.sh script.
++script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
++
++# Spago derivation created with cabal2nix.
++spago_derivation_file="${script_dir}/default.nix"
++
++# This is the current revision of spago in Nixpkgs.
++old_version="$(sed -En 's/.*\bversion = "(.*?)".*/\1/p' "$spago_derivation_file")"
++
++# This is the latest release version of spago on GitHub.
++new_version=$(curl --silent "https://api.github.com/repos/spacchetti/spago/releases" | jq '.[0].tag_name' --raw-output)
++
++echo "Updating spago from old version $old_version to new version $new_version."
++echo "Running cabal2nix and outputting to ${spago_derivation_file}..."
++
++cabal2nix --revision "$new_version" "https://github.com/spacchetti/spago.git" > "$spago_derivation_file"
++
++echo "Finished."
