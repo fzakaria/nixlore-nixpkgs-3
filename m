@@ -1,17 +1,43 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sundials: replace liblapack by openblas
-Date: Wed, 18 Dec 2019 12:17:35 +0000
-Message-ID: <75823.c567008490@nixpkgs.nixlore.dev>
-In-Reply-To: <75823@nixpkgs.nixlore.dev>
-References: <75823@nixpkgs.nixlore.dev>
+Subject: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
+Date: Wed, 18 Dec 2019 12:20:00 +0000
+Message-ID: <75867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75823#issuecomment-567008490
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using OpenBLAS for performance sounds reasonable.
+**Describe the bug**
 
-In terms of building and passing tests: The sundials pass on both linux amd64 and aarch64 - for some reasons ofborg hasn't reported back about macos yet, and I lack the hardware to properly test this.
+When plasma5 and gnome3 are enabled on my configuration.nix I get the following error:
+```
+# nixos-rebuild boot 2>&1 | tee /var/log/nixos-rebuild.log
+building Nix...
+building the system configuration...
+trace: warning: mlocate does not support searching as user other than root
+error: The option `programs.ssh.askPassword' has conflicting definitions, in `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/plasma5.nix' and `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/programs/seahorse.nix'.
+(use '--show-trace' to show detailed location information)
+```
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.3, NixOS, 20.03pre205624.8636580d6f4 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre205710.352f030b715"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: services/x11/desktop-managers/plasma5.nix programs/seahorse.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75867
