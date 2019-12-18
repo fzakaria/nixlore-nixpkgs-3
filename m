@@ -1,32 +1,33 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lollypop broken with `Namespace Gtk not available`
-Date: Tue, 17 Dec 2019 23:58:25 +0000
-Message-ID: <75844.c566803285@nixpkgs.nixlore.dev>
-In-Reply-To: <75844@nixpkgs.nixlore.dev>
-References: <75844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bedtools: 2.29.1 -> 2.29.2
+Date: Wed, 18 Dec 2019 00:04:17 +0000
+Message-ID: <75848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75844#issuecomment-566803285
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75848
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This suggested patch does not work: 
-```patch
-diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
-index 2d2062696d7..93194f6bf67 100644
---- a/pkgs/applications/audio/lollypop/default.nix
-+++ b/pkgs/applications/audio/lollypop/default.nix
-@@ -80,7 +80,9 @@ python3.pkgs.buildPythonApplication rec  {
-   dontWrapGApps = true;
- 
-   preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+    # TODO: A bug in python wrapper
-+    # see https://github.com/NixOS/nixpkgs/pull/75054#discussion_r357656916
-+    local -a makeWrapperArgs="''${gappsWrapperArgs[@]}"
-   '';
- 
-   meta = with lib; {
-```
+###### Motivation for this change
+
+Update bedtools.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75848
+base-commit: 5b08ec45fe8fe110681b52396e97b8870c9b8c54
