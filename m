@@ -1,28 +1,30 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] ghc: add 8.8.2-rc1
-Date: Wed, 18 Dec 2019 10:04:31 +0000
-Message-ID: <75857.patch.56f1127a427f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] ghc: add 8.10.1-alpha2
+Date: Wed, 18 Dec 2019 10:04:32 +0000
+Message-ID: <75857.patch.525b8cd3f6c7@nixpkgs.nixlore.dev>
 In-Reply-To: <75857@nixpkgs.nixlore.dev>
 References: <75857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/56f1127a427f17fba869ea20d947c320e1ccc907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/525b8cd3f6c71e89eb6ea450881e233771b1fc9f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.8.2.nix | 232 +++++++++++++++++++++++
- pkgs/top-level/haskell-packages.nix      |  11 ++
- 2 files changed, 243 insertions(+)
- create mode 100644 pkgs/development/compilers/ghc/8.8.2.nix
+ pkgs/development/compilers/ghc/8.10.1.nix     | 232 ++++++++++++++++++
+ .../configuration-ghc-8.10.x.nix              |  44 ++++
+ pkgs/top-level/haskell-packages.nix           |  11 +
+ 3 files changed, 287 insertions(+)
+ create mode 100644 pkgs/development/compilers/ghc/8.10.1.nix
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
 
-diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
 new file mode 100644
-index 000000000000..4ed99a8402aa
+index 000000000000..25226d4d0e6b
 --- /dev/null
-+++ b/pkgs/development/compilers/ghc/8.8.2.nix
++++ b/pkgs/development/compilers/ghc/8.10.1.nix
 @@ -0,0 +1,232 @@
 +{ stdenv, pkgsBuildTarget, targetPackages
 +
@@ -112,12 +114,12 @@ index 000000000000..4ed99a8402aa
 +
 +in
 +stdenv.mkDerivation (rec {
-+  version = "8.8.1.20191211";
++  version = "8.10.0.20191210";
 +  name = "${targetPrefix}ghc-${version}";
 +
 +  src = fetchurl {
-+    url = "https://downloads.haskell.org/ghc/8.8.2-rc1/ghc-${version}-src.tar.xz";
-+    sha256 = "1gl4fzakjbhd94v1saxmr9sfzgk22m1b95jq51rxm93b2g4cixl4";
++    url = "https://downloads.haskell.org/ghc/8.10.1-alpha2/ghc-${version}-src.tar.xz";
++    sha256 = "1mmv8s9cs41kp7wh1qqnzin5wv32cvs3lmzgda7njz0ssqb0mmvj";
 +  };
 +
 +  enableParallelBuilding = true;
@@ -256,31 +258,81 @@ index 000000000000..4ed99a8402aa
 +  dontPatchELF = true;
 +  noAuditTmpdir = true;
 +})
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+new file mode 100644
+index 000000000000..e2164f8686f2
+--- /dev/null
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -0,0 +1,44 @@
++{ pkgs, haskellLib }:
++
++with haskellLib;
++
++self: super: {
++
++  # This compiler version needs llvm 9.x.
++  llvmPackages = pkgs.llvmPackages_9;
++
++  # Disable GHC 8.10.x core libraries.
++  array = null;
++  base = null;
++  binary = null;
++  bytestring = null;
++  Cabal = null;
++  containers = null;
++  deepseq = null;
++  directory = null;
++  filepath = null;
++  ghc-boot = null;
++  ghc-boot-th = null;
++  ghc-compact = null;
++  ghc-heap = null;
++  ghc-prim = null;
++  ghci = null;
++  haskeline = null;
++  hpc = null;
++  integer-gmp = null;
++  libiserv = null;
++  mtl = null;
++  parsec = null;
++  pretty = null;
++  process = null;
++  rts = null;
++  stm = null;
++  template-haskell = null;
++  terminfo = null;
++  text = null;
++  time = null;
++  transformers = null;
++  unix = null;
++  xhtml = null;
++
++}
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 8f1133d9ba26..ce4aef3aecba 100644
+index ce4aef3aecba..c4c18b264f1d 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -62,6 +62,12 @@ in {
+@@ -68,6 +68,12 @@ in {
        buildLlvmPackages = buildPackages.llvmPackages_7;
        llvmPackages = pkgs.llvmPackages_7;
      };
-+    ghc882 = callPackage ../development/compilers/ghc/8.8.2.nix {
++    ghc8101 = callPackage ../development/compilers/ghc/8.10.1.nix {
 +      bootPkgs = packages.ghc863Binary;
 +      inherit (buildPackages.python3Packages) sphinx;
-+      buildLlvmPackages = buildPackages.llvmPackages_7;
-+      llvmPackages = pkgs.llvmPackages_7;
++      buildLlvmPackages = buildPackages.llvmPackages_9;
++      llvmPackages = pkgs.llvmPackages_9;
 +    };
      ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
        bootPkgs = packages.ghc863Binary;
        inherit (buildPackages.python3Packages) sphinx;
-@@ -120,6 +126,11 @@ in {
-       ghc = bh.compiler.ghc881;
+@@ -131,6 +137,11 @@ in {
+       ghc = bh.compiler.ghc882;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
      };
-+    ghc882 = callPackage ../development/haskell-modules {
-+      buildHaskellPackages = bh.packages.ghc882;
-+      ghc = bh.compiler.ghc882;
-+      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
++    ghc8101 = callPackage ../development/haskell-modules {
++      buildHaskellPackages = bh.packages.ghc8101;
++      ghc = bh.compiler.ghc8101;
++      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.10.x.nix { };
 +    };
      ghcHEAD = callPackage ../development/haskell-modules {
        buildHaskellPackages = bh.packages.ghcHEAD;
