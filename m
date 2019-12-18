@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minio, minio-client: 2019-10-12 -> 2019-12-17
-Date: Wed, 18 Dec 2019 17:04:40 +0000
-Message-ID: <75879.c567122883@nixpkgs.nixlore.dev>
-In-Reply-To: <75879@nixpkgs.nixlore.dev>
-References: <75879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mypy: 0.740 -> 0.750
+Date: Wed, 18 Dec 2019 17:04:48 +0000
+Message-ID: <75738.c567122928@nixpkgs.nixlore.dev>
+In-Reply-To: <75738@nixpkgs.nixlore.dev>
+References: <75738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75879#issuecomment-567122883
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75738#issuecomment-567122928
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build minio-client
+failures are outside of this PR, in different packages
