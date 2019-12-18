@@ -1,27 +1,15 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 18 Dec 2019 11:44:27 +0000
-Message-ID: <75522.rc359299940@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc357989584@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc357989584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
+Date: Wed, 18 Dec 2019 12:18:56 +0000
+Message-ID: <75449.c567008882@nixpkgs.nixlore.dev>
+In-Reply-To: <75449@nixpkgs.nixlore.dev>
+References: <75449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r359299940
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#issuecomment-567008882
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -1,42 +1,78 @@
-> [...]
-> +, autoPatchelfHook
-> +, wrapQtAppsHook
-> +, libbsd
-> +, python27
-> +, gmpxx
-> +, ncurses5
-> +, gnustep
-> +,
-
-done
+Another dependency, `hie-bios`, is broken on `haskell-updates`. Something with the test suite. I'll see whether I can fix it easily.
