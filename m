@@ -1,64 +1,28 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobuster: init at 3.0.1
-Date: Wed, 18 Dec 2019 22:19:59 +0000
-Message-ID: <75902.patch.583b1a3b8960@nixpkgs.nixlore.dev>
-In-Reply-To: <75902@nixpkgs.nixlore.dev>
-References: <75902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix Python packages nevow and magic-wormhole-mailbox-server
+Date: Wed, 18 Dec 2019 22:21:30 +0000
+Message-ID: <75899.rc359598601@nixpkgs.nixlore.dev>
+In-Reply-To: <75899.patch.a4ba117fb9fd@nixpkgs.nixlore.dev>
+References: <75899@nixpkgs.nixlore.dev> <75899.patch.a4ba117fb9fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75902/commits/583b1a3b89604e2c6c5a97d5f8947b51e4634060
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75899#discussion_r359598601
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gobuster/default.nix | 25 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/security/gobuster/default.nix
+> diff --git a/pkgs/development/python-modules/nevow/default.nix b/pkgs/development/python-modules/nevow/default.nix
+> @@ -10,6 +10,14 @@ buildPythonPackage rec {
+>      sha256 = "2299a0d2a0c1312040705599d5d571acfea74df82b968c0b9264f6f45266cf6e";
+>    };
+>  
+> +  patches = [
+> +    # Fix builds against recent Twisted.
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/twisted/nevow/pull/109.patch";
 
-diff --git a/pkgs/tools/security/gobuster/default.nix b/pkgs/tools/security/gobuster/default.nix
-new file mode 100644
-index 000000000000..c3426bee965b
---- /dev/null
-+++ b/pkgs/tools/security/gobuster/default.nix
-@@ -0,0 +1,25 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "gobuster";
-+  version = "3.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "OJ";
-+    repo = "gobuster";
-+    rev = "v${version}";
-+    sha256 = "0q8ighqykh8qyvidnm6az6dc9mp32bbmhkmkqzl1ybbw6paa8pym";
-+  };
-+
-+  modSha256 = "0jq0z5s05vqdvq7v1gdjwlqqwbl1j2rv9f16k52idl50vdiqviql";
-+
-+  meta = with lib; {
-+    description = "Tool used to brute-force URIs, DNS subdomains, Virtual Host names on target web servers";
-+    homepage = "https://github.com/OJ/gobuster";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ pamplemousse ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad7a9654970a..82cbd1e232d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24533,6 +24533,8 @@ in
-     binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
-   };
- 
-+  gobuster = callPackage ../tools/security/gobuster { };
-+
-   guetzli = callPackage ../applications/graphics/guetzli { };
- 
-   gummi = callPackage ../applications/misc/gummi { };
+please use the commit patch url
+```suggestion
+      url = "https://github.com/twisted/nevow/commit/f1b366f1a73009b6a1df12fa6f4dc464c564c944.patch";
+```
