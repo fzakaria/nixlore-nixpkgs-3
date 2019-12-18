@@ -1,17 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
-Date: Wed, 18 Dec 2019 10:47:04 +0000
-Message-ID: <75449.c566979410@nixpkgs.nixlore.dev>
-In-Reply-To: <75449@nixpkgs.nixlore.dev>
-References: <75449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
+Date: Wed, 18 Dec 2019 11:44:27 +0000
+Message-ID: <75522.rc359299940@nixpkgs.nixlore.dev>
+In-Reply-To: <75522.rc357989584@nixpkgs.nixlore.dev>
+References: <75522@nixpkgs.nixlore.dev> <75522.rc357989584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#issuecomment-566979410
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r359299940
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please re-base this PR on top of a current version of `haskell-updates` to resolve the merge conflicts?
+> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
+> @@ -1,42 +1,78 @@
+> [...]
+> +, autoPatchelfHook
+> +, wrapQtAppsHook
+> +, libbsd
+> +, python27
+> +, gmpxx
+> +, ncurses5
+> +, gnustep
+> +,
 
-@peti Yes, since the conflicts are only internal to `haskell-updates`. But it seems that you added a commit that obsoletes my PR. Also, it seems that it doesn't work anymore because `haskell-lsp` has advanced to 0.19.0.0 in the meantime.
+done
