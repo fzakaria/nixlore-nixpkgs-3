@@ -1,47 +1,43 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.protobuf: 3.11.1 -> 3.11.2
-Date: Wed, 18 Dec 2019 08:52:25 +0000
-Message-ID: <75855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.protobuf: 3.11.1 -> 3.11.2
+Date: Wed, 18 Dec 2019 08:52:26 +0000
+Message-ID: <75855.patch.b2d353737f4b@nixpkgs.nixlore.dev>
+In-Reply-To: <75855@nixpkgs.nixlore.dev>
+References: <75855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75855/commits/b2d353737f4b107e08832549924f9f1150325578
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/protocolbuffers/protobuf/releases/tag/v3.11.2 fixes the build with PHP 7.4.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nix-review` [1](https://github.com/Mic92/nix-review)
-
-  6 package were built:
-- php72Packages-unit.protobuf
-  - php72Packages.protobuf
-  - php73Packages-unit.protobuf
-  - php73Packages.protobuf
-  - php74Packages-unit.protobuf
-  - php74Packages.protobuf
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75855
-base-commit: 2e3d5051b0c16f97082aa740ef56ec357e6b8aee
+ pkgs/top-level/php-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 7beaa43adad4..6adc4c837d59 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -507,10 +507,10 @@ let
+   };
+ 
+   protobuf = buildPecl {
+-    version = "3.11.1";
++    version = "3.11.2";
+     pname = "protobuf";
+ 
+-    sha256 = "1dv2hln2rifjlljry4b7qqx3gx68fm0a6nf66sh4ls2p9if1jzp2";
++    sha256 = "0bhdykdyk58ywqj940zb7jyvrlgdr6hdb4s8kn79fz3p0i79l9hz";
+ 
+     buildInputs = with pkgs; [ (if isPhp73 then pcre2 else pcre) ];
+ 
+@@ -520,7 +520,6 @@ let
+       '';
+       license = licenses.bsd3;
+       homepage = "https://developers.google.com/protocol-buffers/";
+-      broken = isPhp74; # Build error
+     };
+   };
+ 
