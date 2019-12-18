@@ -1,16 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tree-sitter out of date
-Date: Wed, 18 Dec 2019 16:47:29 +0000
-Message-ID: <75863.c567115740@nixpkgs.nixlore.dev>
-In-Reply-To: <75863@nixpkgs.nixlore.dev>
-References: <75863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neo-cowsay: init at 1.0.0
+Date: Wed, 18 Dec 2019 16:50:53 +0000
+Message-ID: <75883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75863#issuecomment-567115740
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75883
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current progress https://github.com/teto/nixpkgs/tree/treesitter. I am on a slow laptop right now so I don't think I will make much progress in case anyone wants to have a look at it.
-The version bump ends up with 33 tests failing.
+###### Motivation for this change
+https://github.com/Code-Hex/Neo-cowsay/releases/tag/v1.0.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75883)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75883
+base-commit: 52ed4751af8bb8008fcceba9c74e55eb324b81d6
