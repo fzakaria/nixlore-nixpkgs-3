@@ -1,27 +1,27 @@
 From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] muse: Use wrapQtAppsHook
-Date: Wed, 18 Dec 2019 08:39:51 +0000
-Message-ID: <75405.rc359214991@nixpkgs.nixlore.dev>
-In-Reply-To: <75405.rc359172927@nixpkgs.nixlore.dev>
-References: <75405@nixpkgs.nixlore.dev> <75405.rc359172927@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2019 08:39:58 +0000
+Message-ID: <75405.rc359215033@nixpkgs.nixlore.dev>
+In-Reply-To: <75405.rc359173401@nixpkgs.nixlore.dev>
+References: <75405@nixpkgs.nixlore.dev> <75405.rc359173401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405#discussion_r359214991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405#discussion_r359215033
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
-> @@ -65,15 +67,5 @@ stdenv.mkDerivation {
+> @@ -45,13 +47,13 @@ stdenv.mkDerivation {
 > [...]
-> -  '';
-> -
-> -  installPhase = ''
-> -    mkdir $out
-> -    cd build
-> -    make install
-> -  '';
-> +  enableParallelBuilding = true;
+>    buildInputs = [
+>      libjack2
+> -    qt5.qtsvg
+> -    qt5.qttools
+> +    wrapQtAppsHook
+> +    qtsvg
+> +    qttools
+>      cmake
 
-Removed.
+Moved.
