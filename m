@@ -1,61 +1,41 @@
 From: "Ryan Orendorff" <orendorff@magneticinsight.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vlc: fix GLib-GIO-ERROR rg.gtk.Settings.FileChooser
-Date: Wed, 18 Dec 2019 02:41:54 +0000
-Message-ID: <75851.patch.a88f17c99f50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vlc: add note about double wrapping from wrapGAppsHook
+Date: Wed, 18 Dec 2019 02:41:55 +0000
+Message-ID: <75851.patch.332fcbfc4cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <75851@nixpkgs.nixlore.dev>
 References: <75851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75851/commits/a88f17c99f509edf4bbe329bf457d2ed6ad5d3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75851/commits/332fcbfc4cf69ff75b0f69c3d550c7bb7375e7fb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On gnome 3.34, attempting to open a file from the VLC media menu causes the
-following error.
-
-    (vlc:22800): GLib-GIO-ERROR **: 10:08:13.004: Settings schema
-    'org.gtk.Settings.FileChooser' does not contain a key named
-    'show-type-column' Trace/breakpoint trap (core dumped)
-
-Adding the wrapQtAppsHook allows gnome access to this schema setting.
+At the moment the double wrapping works as it solves the open file schema
+issue mentioned in PR 75851, but in the future we want to prevent the
+binaries in the vlc package from being wrapped by both the qtWrapperArgs and
+gappsWrapperArgs.
 ---
- pkgs/applications/video/vlc/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/video/vlc/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 2396a224d451..7b74c7fb9397 100644
+index 7b74c7fb9397..aed51ea939f8 100644
 --- a/pkgs/applications/video/vlc/default.nix
 +++ b/pkgs/applications/video/vlc/default.nix
-@@ -9,7 +9,8 @@
- , libass, libva, libdvbpsi, libdc1394, libraw1394, libopus
- , libvdpau, libsamplerate, live555, fluidsynth, wayland, wayland-protocols
- , onlyLibVLC ? false
--, withQt5 ? true, qtbase ? null, qtsvg ? null, qtx11extras ? null, wrapQtAppsHook ? null
-+, withQt5 ? true, qtbase ? null, qtsvg ? null, qtx11extras ? null
-+, wrapQtAppsHook ? null, wrapGAppsHook ? null
- , jackSupport ? false
- , removeReferencesTo
- , chromecastSupport ? true, protobuf, libmicrodns
-@@ -21,7 +22,7 @@
- 
- with stdenv.lib;
- 
--assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null && wrapQtAppsHook != null);
-+assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null && wrapQtAppsHook != null && wrapGAppsHook != null);
- 
- stdenv.mkDerivation rec {
-   pname = "vlc";
-@@ -49,8 +50,9 @@ stdenv.mkDerivation rec {
+@@ -50,7 +50,13 @@ stdenv.mkDerivation rec {
      ++ optional jackSupport libjack2
      ++ optionals chromecastSupport [ protobuf libmicrodns ];
  
--  nativeBuildInputs = [ autoreconfHook perl pkgconfig removeReferencesTo ]
--    ++ optionals withQt5 [ wrapQtAppsHook ];
-+    nativeBuildInputs =
-+      [ autoreconfHook perl pkgconfig removeReferencesTo wrapGAppsHook ]
-+      ++ optionals withQt5 [ wrapQtAppsHook ];
- 
-   enableParallelBuilding = true;
+-    nativeBuildInputs =
++  # TODO: Currently having both `wrapGAppsHook` and `wrapQtAppsHook` causes the
++  # binaries to be wrapped twice. However, the solution to merge the two
++  # wrappers specified in the following URL does not add all the necessary
++  # wrapping parameters. Once `wrapGAppsHook` is updated (suggested in the
++  # URL), it should be possible to prevent the double wrapping.
++  # https://github.com/NixOS/nixpkgs/pull/76283#issuecomment-568801591
++  nativeBuildInputs =
+       [ autoreconfHook perl pkgconfig removeReferencesTo wrapGAppsHook ]
+       ++ optionals withQt5 [ wrapQtAppsHook ];
  
