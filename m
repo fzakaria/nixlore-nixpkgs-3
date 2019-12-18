@@ -1,12 +1,12 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libspnav: init at 2.3.0
-Date: Wed, 18 Dec 2019 13:40:45 +0000
-Message-ID: <75866.rc359347582@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2019 13:41:07 +0000
+Message-ID: <75866.rc359347755@nixpkgs.nixlore.dev>
 In-Reply-To: <75866.patch.373c6ad893d4@nixpkgs.nixlore.dev>
 References: <75866@nixpkgs.nixlore.dev> <75866.patch.373c6ad893d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r359347582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r359347755
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,27 @@
 > [...]
 > +
-> +with lib;
+> +  buildInputs = [ libX11 ];
 > +
-> +stdenv.mkDerivation rec {
-> +  version = "0.2.3";
-> +  name = "libspnav-${version}";
+> +  configureFlags = [ "--disable-debug"];
 > +
-> +  src = fetchurl {
+> +  preInstall = "mkdir -p $out/{lib,include}";
+> +
+> +  meta = {
 
-You might want to use fetchFromGitHub.
+you can do `with stdenv.lib;` here, if you want to
