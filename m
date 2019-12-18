@@ -1,43 +1,55 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jsoncpp: fix build on aarch64
-Date: Wed, 18 Dec 2019 11:31:32 +0000
-Message-ID: <75862.patch.613add003de0@nixpkgs.nixlore.dev>
-In-Reply-To: <75862@nixpkgs.nixlore.dev>
-References: <75862@nixpkgs.nixlore.dev>
+Subject: tree-sitter out of date
+Date: Wed, 18 Dec 2019 11:40:37 +0000
+Message-ID: <75863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75862/commits/613add003de0600c1d5704abec0c008be13b321f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75863
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jsoncpp/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+**Describe the bug**
+ tree-sitter on nixos-unstable doesn't build.
+So I tried bumping the package but ended up with another issue:
 
-diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
-index a6eae7a79fa7..72158e186ac2 100644
---- a/pkgs/development/libraries/jsoncpp/default.nix
-+++ b/pkgs/development/libraries/jsoncpp/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv , fetchFromGitHub , cmake , python }:
-+{ stdenv, fetchFromGitHub, cmake, python, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "jsoncpp";
-@@ -30,6 +30,14 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake python ];
- 
-+  # fix inverted sense in isAnyCharRequiredQuoting on aarch64. See: https://github.com/open-source-parsers/jsoncpp/pull/1120
-+  patches = stdenv.lib.optionals stdenv.isAarch64 [
-+    (fetchpatch {
-+      url = "https://github.com/open-source-parsers/jsoncpp/commit/9093358efae9e5981aa60013487fc7215f040a59.patch";
-+      sha256 = "1wiqp70sck2md14sfc0zdkblqk9750cl55ykf9d6b9vs1ifzzzq5";
-+     })
-+  ];
-+
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
-     "-DBUILD_STATIC_LIBS=OFF"
+```
+---- tests::highlight_test::test_highlighting_ejs stdout ----
+thread 'tests::highlight_test::test_highlighting_ejs' panicked at 'called `Result::unwrap()` on an `Err` value: Error(["/build/source/target/scratch/html.so: invalid ELF header", "Error opening dynamic library \"/build/source/target/scratch/html.so\""])', src/libcore/result.rs:1165:5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
+
+```
+May need a patchelf ?
+
+**To Reproduce**
+nix build tree-sitter -f channel:nixos-unstable
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+
+**Metadata**
+```
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.84, NixOS, 20.03.git.2bb799f (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(teto): `"nixos-18.09.tar.gz-18.09"`
+ - channels(root): `""`
+ - nixpkgs: `/home/teto/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: tree-sitter
+# a list of nixos modules affected by the problem
+module:
+```
+CC @Profpatsch as per  https://github.com/NixOS/nixpkgs/pull/66758
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75863
