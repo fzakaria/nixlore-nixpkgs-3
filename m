@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] muse: Use wrapQtAppsHook
-Date: Wed, 18 Dec 2019 06:45:04 +0000
-Message-ID: <75405.r333754591@nixpkgs.nixlore.dev>
-In-Reply-To: <75405@nixpkgs.nixlore.dev>
-References: <75405@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2019 08:39:51 +0000
+Message-ID: <75405.rc359214991@nixpkgs.nixlore.dev>
+In-Reply-To: <75405.rc359172927@nixpkgs.nixlore.dev>
+References: <75405@nixpkgs.nixlore.dev> <75405.rc359172927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405#pullrequestreview-333754591
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405#discussion_r359214991
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
+> @@ -65,15 +67,5 @@ stdenv.mkDerivation {
+> [...]
+> -  '';
+> -
+> -  installPhase = ''
+> -    mkdir $out
+> -    cd build
+> -    make install
+> -  '';
+> +  enableParallelBuilding = true;
+
+Removed.
