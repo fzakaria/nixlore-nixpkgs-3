@@ -1,40 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-13_x: 13.3.0 -> 13.5.0
-Date: Wed, 18 Dec 2019 20:08:30 +0000
-Message-ID: <75890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-13_x: 13.3.0 -> 13.5.0
+Date: Wed, 18 Dec 2019 20:08:31 +0000
+Message-ID: <75890.patch.e095d22de7ec@nixpkgs.nixlore.dev>
+In-Reply-To: <75890@nixpkgs.nixlore.dev>
+References: <75890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75890/commits/e095d22de7ec992a3b6024e6299dd4ebe0051ec1
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Changelog:
 - https://github.com/nodejs/node/releases/tag/v13.4.0
 - https://github.com/nodejs/node/releases/tag/v13.5.0
-
-Targetting staging because it requires https://github.com/NixOS/nixpkgs/pull/75261
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75890
-base-commit: 8185415b55a479052df70eb7d96b8846f9397f93
+ pkgs/development/web/nodejs/v13.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v13.nix b/pkgs/development/web/nodejs/v13.nix
+index f5e9952233b7..d649e80b3408 100644
+--- a/pkgs/development/web/nodejs/v13.nix
++++ b/pkgs/development/web/nodejs/v13.nix
+@@ -5,8 +5,8 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "13.3.0";
+-    sha256 = "0j36jf0ybq470w91kzg28bcmxlml7ccl4swwklb6x1ibkz697np7";
++    version = "13.5.0";
++    sha256 = "1ng959fm8ls222mmn2vpkw4n4jba02qigpxc8p85jxfj36dsq4ak";
+ 
+     patches = stdenv.lib.optionals stdenv.isDarwin [ ./disable-libatomic-darwin.patch ];
+   }
