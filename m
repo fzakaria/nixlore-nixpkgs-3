@@ -1,21 +1,19 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash 5.0p9 -> 5.0p11
-Date: Wed, 18 Dec 2019 03:38:15 +0000
-Message-ID: <75301.c566853022@nixpkgs.nixlore.dev>
-In-Reply-To: <75301@nixpkgs.nixlore.dev>
-References: <75301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse: Use wrapQtAppsHook
+Date: Wed, 18 Dec 2019 04:12:51 +0000
+Message-ID: <75405.c566859409@nixpkgs.nixlore.dev>
+In-Reply-To: <75405@nixpkgs.nixlore.dev>
+References: <75405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75301#issuecomment-566853022
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405#issuecomment-566859409
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not flagging this as a thing to change (as part of the review process) because it doesn't appear to be related to this PR (presumably existed before it), but do you know what's going on with the build logs referencing an older version of bash?
+> an action we will need to undo soon
 
-Specifically referring to the line:
+#71089 won’t require us to undo this; it leaves Qt `mkDerivation` as a compatibility wrapper. (Also “soon” is unclear to me.)
 
-```
-substituteStream(): WARNING: pattern '/nix/store/m7g5jss6wkwx7b8m2x7qg3wdb4x0whw6-bash-4.4-p23/bin/bash' doesn't match anything in file '/nix/store/y16q3sapa9v9hiyw11iad8nrj1jrzmr2-bash-interactive-5.0-p11/bin/bashbug'
-```
+Nonetheless, in the interest of getting something done, here’s a version with `wrapQtAppsHook` instead. Feel free to merge either this or the [Qt `mkDerivation` version](https://github.com/NixOS/nixpkgs/commit/f8b0a9a2c59015947a6abd482f1347c67acdd71a).
