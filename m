@@ -1,64 +1,68 @@
 From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/spacenavd: init
-Date: Wed, 18 Dec 2019 12:01:14 +0000
-Message-ID: <75866.patch.725966b870d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] spacenav-cube-example: init at 2.3.0
+Date: Wed, 18 Dec 2019 12:01:15 +0000
+Message-ID: <75866.patch.ea15465201a3@nixpkgs.nixlore.dev>
 In-Reply-To: <75866@nixpkgs.nixlore.dev>
 References: <75866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866/commits/725966b870d983b59af74246a7a6d03a12aa8923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866/commits/ea15465201a395d73e2ce670fd4fac0b8db7a739
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/hardware/spacenavd.nix | 26 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 nixos/modules/services/hardware/spacenavd.nix
+ .../misc/spacenav-cube-example/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/misc/spacenav-cube-example/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0d26b7300d05..1d0312061dfc 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -377,6 +377,7 @@
-   ./services/hardware/sane.nix
-   ./services/hardware/sane_extra_backends/brscan4.nix
-   ./services/hardware/sane_extra_backends/dsseries.nix
-+  ./services/hardware/spacenavd.nix
-   ./services/hardware/tcsd.nix
-   ./services/hardware/tlp.nix
-   ./services/hardware/thinkfan.nix
-diff --git a/nixos/modules/services/hardware/spacenavd.nix b/nixos/modules/services/hardware/spacenavd.nix
+diff --git a/pkgs/applications/misc/spacenav-cube-example/default.nix b/pkgs/applications/misc/spacenav-cube-example/default.nix
 new file mode 100644
-index 000000000000..7afae76cc4fb
+index 000000000000..1221db1ad962
 --- /dev/null
-+++ b/nixos/modules/services/hardware/spacenavd.nix
-@@ -0,0 +1,26 @@
-+{ config, lib, pkgs, ... }:
++++ b/pkgs/applications/misc/spacenav-cube-example/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, lib, libspnav, libX11, mesa_glu }:
 +
-+with lib;
++stdenv.mkDerivation {
++  pname = "spacenav-cube-example";
++  version = libspnav.version;
 +
-+let cfg = config.hardware.spacenavd;
++  src = libspnav.src;
 +
-+in {
++  sourceRoot = "source/examples/cube";
 +
-+  options = {
-+    hardware.spacenavd = {
-+      enable = mkEnableOption "spacenavd to support 3DConnexion devices";
-+    };
-+  };
++  buildInputs = [ libX11 mesa_glu libspnav ];
 +
-+  config = mkIf cfg.enable {
-+    systemd.user.services.spacenavd = {
-+      description = "Daemon for the Spacenavigator 6DOF mice by 3Dconnexion";
-+      after = [ "syslog.target" ];
-+      wantedBy = [ "graphical.target" ];
-+      serviceConfig = {
-+        ExecStart = "${pkgs.spacenavd}/bin/spacenavd -d -l syslog";
-+        StandardError = "syslog";
-+      };
-+    };
++  configureFlags = [ "--disable-debug" ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp cube $out/bin/spacenav-cube-example
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "http://spacenav.sourceforge.net/";
++    description = "An example application to test the spacenavd driver";
++    license = licenses.bsd3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ sohalt ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 77a7396078c0..d7826ba7442a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29226,6 +29226,8 @@ in
+ 
+   spacenavd = callPackage ../misc/drivers/spacenavd { };
+ 
++  spacenav-cube-example = callPackage ../applications/misc/spacenav-cube-example { };
++
+   splix = callPackage ../misc/cups/drivers/splix { };
+ 
+   steamcontroller = callPackage ../misc/drivers/steamcontroller { };
