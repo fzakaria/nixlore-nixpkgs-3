@@ -1,27 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gubbi-font: init at 1.3
-Date: Wed, 18 Dec 2019 07:28:23 +0000
-Message-ID: <75761.rc359190665@nixpkgs.nixlore.dev>
-In-Reply-To: <75761.patch.cad12aee9bcb@nixpkgs.nixlore.dev>
-References: <75761@nixpkgs.nixlore.dev> <75761.patch.cad12aee9bcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kpat: init at 19.12.0
+Date: Wed, 18 Dec 2019 07:59:55 +0000
+Message-ID: <75846.c566921000@nixpkgs.nixlore.dev>
+In-Reply-To: <75846@nixpkgs.nixlore.dev>
+References: <75846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75761#discussion_r359190665
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75846#issuecomment-566921000
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/gubbi/default.nix b/pkgs/data/fonts/gubbi/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  dontConfigure = true;
-> +
-> +  preBuild = "patchShebangs generate.pe";
-> +
-> +  installPhase = "install -Dm444 -t $out/share/fonts/truetype/ Gubbi.ttf";
-> +
-> +  meta = with stdenv.lib; {
+> what is this compiling? there's no src. lol
 
-Can you add `meta.homepage` too?
+It's a KDE application: the source is defined in `pkgs/applications/kde/srcs/nix` and the build is done using a modified `mkDerivation`.
