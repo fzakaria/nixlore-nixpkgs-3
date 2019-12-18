@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uberwriter: init at 2019-11-29 (and update dependency pypandoc to unstable)
-Date: Wed, 18 Dec 2019 17:13:50 +0000
-Message-ID: <75840.rc359467587@nixpkgs.nixlore.dev>
-In-Reply-To: <75840.rc359075176@nixpkgs.nixlore.dev>
-References: <75840@nixpkgs.nixlore.dev> <75840.rc359075176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripgrep-all: add missing dependencies
+Date: Wed, 18 Dec 2019 17:13:56 +0000
+Message-ID: <75874.c567126496@nixpkgs.nixlore.dev>
+In-Reply-To: <75874@nixpkgs.nixlore.dev>
+References: <75874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840#discussion_r359467587
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75874#issuecomment-567126496
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
-> @@ -1,33 +1,33 @@
-> [...]
-> -  propagatedBuildInputs = [ pip ];
-> -
-> -  buildInputs = [ pandoc texlive.combined.scheme-small haskellPackages.pandoc-citeproc glibcLocales ];
-> +  propagatedNativeBuildInputs = [
-> +    pandoc
-> +    texlive.combined.scheme-small
-> +    haskellPackages.pandoc-citeproc
-> +    glibcLocales
-
-as an example:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pydot/default.nix
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pydot/hardcode-graphviz-path.patch
+This way there's no opt-out from tesseract or imagemagick, right? We could merge this and I could open another PR where we also add support for (en/dis)abling those.
