@@ -1,34 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] haskell-lsp-test: update override to the latest version
-Date: Wed, 18 Dec 2019 10:04:27 +0000
-Message-ID: <75857.patch.dbcb34900a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] git-annex: update sha256 hash for version 7.20191218
+Date: Wed, 18 Dec 2019 10:04:28 +0000
+Message-ID: <75857.patch.4979823e46e4@nixpkgs.nixlore.dev>
 In-Reply-To: <75857@nixpkgs.nixlore.dev>
 References: <75857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/dbcb34900a44f5652d5e87e5d3e8b89fd7bf9fda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/4979823e46e437082a06c86c0950b9db9a4eb411
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 850c904ea28a..feacfad04142 100644
+index feacfad04142..c53aff41d406 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1337,9 +1337,9 @@ self: super: {
-   spacecookie = super.spacecookie.override { systemd = self.systemd_2_2_0; };
- 
-   # ghcide needs the latest versions of haskell-lsp.
--  ghcide = super.ghcide.override { haskell-lsp = self.haskell-lsp_0_18_0_0; lsp-test = self.lsp-test_0_8_2_0; };
-+  ghcide = super.ghcide.override { haskell-lsp = self.haskell-lsp_0_18_0_0; lsp-test = self.lsp-test_0_9_0_0; };
-   haskell-lsp_0_18_0_0 = super.haskell-lsp_0_18_0_0.override { haskell-lsp-types = self.haskell-lsp-types_0_18_0_0; };
--  lsp-test_0_8_2_0 = (dontCheck super.lsp-test_0_8_2_0).override { haskell-lsp = self.haskell-lsp_0_18_0_0; };
-+  lsp-test_0_9_0_0 = (dontCheck super.lsp-test_0_9_0_0).override { haskell-lsp = self.haskell-lsp_0_18_0_0; };
- 
-   # 2019-12-19 - glirc wants regex-tdfa >=1.3 which results in errors with regex-base which errors more
-   # hoping to make a proper derivation with plugins enabled and more reliable building -- kiwi
+@@ -74,7 +74,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "04l1yrjq7n4nlzkmkg73xp6p7vpw1iq53mrmyb8162wqb7zapg4f";
++      sha256 = "1i4arhwbc05iz8hl7kk843m2f49i3ysby1kxcm9qfhpk7z9nyzj4";
+     };
+   }).override {
+     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
