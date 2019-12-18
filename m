@@ -1,69 +1,304 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] last: init at 1042
-Date: Wed, 18 Dec 2019 21:32:31 +0000
-Message-ID: <75900.patch.6741cff52769@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] minia: init at 3.2.1
+Date: Wed, 18 Dec 2019 21:32:32 +0000
+Message-ID: <75900.patch.219191227446@nixpkgs.nixlore.dev>
 In-Reply-To: <75900@nixpkgs.nixlore.dev>
 References: <75900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900/commits/6741cff52769f7fe28a1cf1988dee8c9d76f4088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900/commits/21919122744688bb919ad1fa6b84cf8ee100b1e7
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/last/default.nix          | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/science/biology/last/default.nix
+ .../science/biology/minia/default.nix         |  33 +++
+ .../science/biology/minia/no-bundle.patch     | 222 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +
+ 3 files changed, 259 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/minia/default.nix
+ create mode 100644 pkgs/applications/science/biology/minia/no-bundle.patch
 
-diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
+diff --git a/pkgs/applications/science/biology/minia/default.nix b/pkgs/applications/science/biology/minia/default.nix
 new file mode 100644
-index 000000000000..5ece9a463d43
+index 000000000000..2a80de733b08
 --- /dev/null
-+++ b/pkgs/applications/science/biology/last/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, unzip, zlib, python3, parallel }:
++++ b/pkgs/applications/science/biology/minia/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, cmake, hdf5, boost }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "last";
-+  version = "1042";
++  pname = "minia";
++  version = "3.2.1";
 +
-+  src = fetchurl {
-+    url = "http://last.cbrc.jp/last-${version}.zip";
-+    sha256 = "0mgbhd01m9riqza2gx56qk6x5682kg71zflhisr6d3q05wrv103f";
++  src = fetchFromGitHub {
++    owner = "GATB";
++    repo = "minia";
++    rev = "v${version}";
++    sha256 = "0bmfrywixaaql898l0ixsfkhxjf2hb08ssnqzlzacfizxdp46siq";
++    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = [ unzip ];
-+  buildInputs = [ zlib python3 ];
++  patches = [ ./no-bundle.patch ];
 +
-+  makeFlags = [ "prefix=${placeholder "out"}" ];
++  NIX_CFLAGS_COMPILE = [ "-Wformat" ];
 +
-+  postFixup = ''
-+    for f in $out/bin/parallel-* ; do
-+      sed -i 's|parallel |${parallel}/bin/parallel |' $f
-+    done
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ hdf5 boost ];
++
++  prePatch = ''
++    rm -rf thirdparty/gatb-core/gatb-core/thirdparty/{hdf5,boost}
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Genomic sequence aligner";
-+    homepage = "http://last.cbrc.jp/";
-+    license = licenses.gpl3;
++    description = "Short read genome assembler";
++    homepage = "https://github.com/GATB/minia";
++    license = licenses.agpl3;
 +    maintainers = with maintainers; [ jbedo ];
-+    platforms = platforms.x86_64;
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
+diff --git a/pkgs/applications/science/biology/minia/no-bundle.patch b/pkgs/applications/science/biology/minia/no-bundle.patch
+new file mode 100644
+index 000000000000..21d12c7f6f2d
+--- /dev/null
++++ b/pkgs/applications/science/biology/minia/no-bundle.patch
+@@ -0,0 +1,222 @@
++diff --git a/thirdparty/gatb-core/gatb-core/CMakeLists.txt b/thirdparty/gatb-core/gatb-core/CMakeLists.txt
++index f48a70b..0e11ece 100644
++--- a/thirdparty/gatb-core/gatb-core/CMakeLists.txt
+++++ b/thirdparty/gatb-core/gatb-core/CMakeLists.txt
++@@ -257,7 +257,6 @@ ADD_SUBDIRECTORY(thirdparty)
++ #  DEPENDENCIES 
++ ################################################################################
++ # we must be sure that hdf5 is built and installed before building gatb-core
++-ADD_DEPENDENCIES (gatbcore-static hdf5 hdf5_postbuild)
++ 
++ ################################################################################
++ #  DOCUMENTATION GENERATION 
++@@ -288,7 +287,6 @@ IF (NOT DEFINED GATB_CORE_INSTALL_EXCLUDE)
++     INSTALL (FILES ${PROJECT_SOURCE_DIR}/doc/misc/README.txt  DESTINATION . OPTIONAL)
++     INSTALL (FILES ${PROJECT_SOURCE_DIR}/LICENCE              DESTINATION . OPTIONAL)
++     INSTALL (FILES ${PROJECT_SOURCE_DIR}/THIRDPARTIES.md      DESTINATION . OPTIONAL)
++-    INSTALL (DIRECTORY ${PROJECT_SOURCE_DIR}/thirdparty/boost DESTINATION ./include)
++ ENDIF()
++ 
++ ################################################################################
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/LargeInt.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/LargeInt.hpp
++index dfeee1c..d5553a2 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/LargeInt.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/LargeInt.hpp
++@@ -35,7 +35,7 @@
++ #include <stdint.h>
++ #include <algorithm>
++ #include <iostream>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ #include <gatb/system/api/Exception.hpp>
++ #include <gatb/system/api/config.hpp>
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt128.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt128.hpp
++index 60be5d5..25ae75e 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt128.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt128.hpp
++@@ -33,7 +33,7 @@
++ /********************************************************************************/
++ 
++ #include <iostream>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ #include <gatb/system/api/types.hpp>
++ #include <gatb/tools/misc/api/Abundance.hpp>
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt16.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt16.hpp
++index 6a71bb0..b9205df 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt16.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt16.hpp
++@@ -31,7 +31,7 @@
++ #include <iostream>
++ #include <gatb/system/api/types.hpp>
++ #include <gatb/tools/misc/api/Abundance.hpp>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ /********************************************************************************/
++ namespace gatb  {
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt32.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt32.hpp
++index c22b892..62e6586 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt32.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt32.hpp
++@@ -31,7 +31,7 @@
++ #include <iostream>
++ #include <gatb/system/api/types.hpp>
++ #include <gatb/tools/misc/api/Abundance.hpp>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ /********************************************************************************/
++ namespace gatb  {
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt64.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt64.hpp
++index c06aaab..e0befba 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt64.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt64.hpp
++@@ -31,7 +31,7 @@
++ #include <iostream>
++ #include <gatb/system/api/types.hpp>
++ #include <gatb/tools/misc/api/Abundance.hpp>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ extern const unsigned char revcomp_4NT[];
++ extern const unsigned char comp_NT    [];
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt8.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt8.hpp
++index 9659874..0c79ff6 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt8.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/math/NativeInt8.hpp
++@@ -31,7 +31,7 @@
++ #include <iostream>
++ #include <gatb/system/api/types.hpp>
++ #include <gatb/tools/misc/api/Abundance.hpp>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ /********************************************************************************/
++ namespace gatb  {
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/Abundance.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/Abundance.hpp
++index 3cb84f8..cd5d382 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/Abundance.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/Abundance.hpp
++@@ -31,7 +31,7 @@
++ /********************************************************************************/
++ 
++ #include <sys/types.h>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ /********************************************************************************/
++ namespace gatb      {
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/IHistogram.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/IHistogram.hpp
++index b8f6c79..a040832 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/IHistogram.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/misc/api/IHistogram.hpp
++@@ -28,7 +28,7 @@
++ 
++ #include <gatb/system/api/ISmartPointer.hpp>
++ #include <gatb/tools/storage/impl/Storage.hpp>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ /********************************************************************************/
++ namespace gatb      {
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5.hpp
++index 2645abd..fad48c0 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5.hpp
++@@ -40,7 +40,7 @@
++ #include <string>
++ #include <vector>
++ #include <stdarg.h>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ /********************************************************************************/
++ namespace gatb      {
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5Patch.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5Patch.hpp
++index a92b729..66d552f 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5Patch.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/CollectionHDF5Patch.hpp
++@@ -40,7 +40,7 @@
++ #include <string>
++ #include <vector>
++ #include <stdarg.h>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ 
++ /********************************************************************************/
++ namespace gatb      {
++diff --git a/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/StorageHDF5.hpp b/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/StorageHDF5.hpp
++index 29e0949..0565cc4 100644
++--- a/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/StorageHDF5.hpp
+++++ b/thirdparty/gatb-core/gatb-core/src/gatb/tools/storage/impl/StorageHDF5.hpp
++@@ -33,7 +33,7 @@
++ #include <gatb/tools/storage/impl/CollectionHDF5.hpp>
++ #include <gatb/tools/storage/impl/CollectionHDF5Patch.hpp>
++ #include <gatb/system/impl/System.hpp>
++-#include <hdf5/hdf5.h>
+++#include <hdf5.h>
++ #include <sstream>
++ 
++ /********************************************************************************/
++diff --git a/thirdparty/gatb-core/gatb-core/thirdparty/CMakeLists.txt b/thirdparty/gatb-core/gatb-core/thirdparty/CMakeLists.txt
++index 6e0b5c4..34aef28 100644
++--- a/thirdparty/gatb-core/gatb-core/thirdparty/CMakeLists.txt
+++++ b/thirdparty/gatb-core/gatb-core/thirdparty/CMakeLists.txt
++@@ -1,54 +1,3 @@
++-################################################################################
++-#  HDF5 GENERATION 
++-################################################################################
++-
++-#SET (HDF5_ENABLE_THREADSAFE       ON)
++-#SET (H5_HAVE_THREADSAFE 1)
++-
++-##########  MOMENTARY DEACTIVATED => CRASH ON MACOS TO BE INVESTIGATED  ##########
++-SET (HDF5_BUILD_TOOLS             ON CACHE BOOL "Build HDF5 Tools")
++-#SET (CMAKE_EXE_LINKER_FLAGS       "-lpthread -lz")
++-
++-SET (HDF5_EXTERNALLY_CONFIGURED     ON)
++-
++-#SET (HDF5_INSTALL_BIN_DIR           ${PROJECT_BINARY_DIR}/bin/${CMAKE_BUILD_TYPE})
++-#SET (HDF5_INSTALL_LIB_DIR           ${PROJECT_BINARY_DIR}/lib/${CMAKE_BUILD_TYPE})
++-SET (HDF5_INSTALL_BIN_DIR           bin)
++-SET (HDF5_INSTALL_LIB_DIR           lib)
++-
++-SET (HDF5_INSTALL_INCLUDE_DIR       ${PROJECT_BINARY_DIR}/include/${CMAKE_BUILD_TYPE}/hdf5)
++-SET (HDF5_INSTALL_DATA_DIR          ${PROJECT_BINARY_DIR}/share/${CMAKE_BUILD_TYPE})
++-SET (HDF5_INSTALL_CMAKE_DIR         ${PROJECT_BINARY_DIR}/share/${CMAKE_BUILD_TYPE})
++-
++-IF (NOT DEFINED GATB_CORE_INSTALL_EXCLUDE)
++-    SET (HDF5_EXPORTED_TARGETS          "gatb-hdf5")
++-ENDIF()
++-
++-IF (NOT DEFINED GATB_CORE_EXCLUDE_HDF5_ZLIB)
++-	OPTION (HDF5_ENABLE_Z_LIB_SUPPORT "Enable Zlib Filters" ON)
++-ENDIF()
++-
++-# We don't want warnings from HDF5 compilation
++-set (COMPILE_DEFINITIONS  "${COMPILE_DEFINITIONS}  -w")
++-add_definitions (${COMPILE_DEFINITIONS})
++-
++-# add HDF5 generation
++-ADD_SUBDIRECTORY (hdf5)
++-
++-# We add a custom target for copying header files.
++-add_custom_target (hdf5_postbuild ALL)
++-
++-# We build the output directory
++-add_custom_command (TARGET hdf5_postbuild POST_BUILD  COMMAND ${CMAKE_COMMAND} -E make_directory ${HDF5_INSTALL_INCLUDE_DIR})
++-
++-# We define all the header files to be copied
++-file (GLOB headerfiles ${PROJECT_SOURCE_DIR}/thirdparty/hdf5/src/*.h ${PROJECT_BINARY_DIR}/thirdparty/hdf5/H5pubconf.h)
++-
++-# We copy each header file
++-foreach (header ${headerfiles})
++-  add_custom_command (TARGET hdf5_postbuild POST_BUILD  COMMAND ${CMAKE_COMMAND} -E copy_if_different ${header} ${HDF5_INSTALL_INCLUDE_DIR}  )
++-endforeach()
++-
++ # include other smaller libraries (json, Boophf)
++ 
++ add_custom_target (thirdparty_copy ALL)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e11f942c6fb3..d10c7ad1a763 100644
+index d10c7ad1a763..be2ae96387a9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23581,6 +23581,8 @@ in
- 
-   kssd = callPackage ../applications/science/biology/kssd { };
- 
-+  last = callPackage ../applications/science/biology/last { };
-+
-   macse = callPackage ../applications/science/biology/macse { };
+@@ -23587,6 +23587,10 @@ in
  
    migrate = callPackage ../applications/science/biology/migrate { };
+ 
++  minia = callPackage ../applications/science/biology/minia {
++    boost = boost159;
++  };
++
+   mirtk = callPackage ../development/libraries/science/biology/mirtk { };
+ 
+   muscle = callPackage ../applications/science/biology/muscle { };
