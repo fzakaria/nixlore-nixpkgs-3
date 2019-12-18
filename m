@@ -1,31 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitor: init at 0.6.1
-Date: Wed, 18 Dec 2019 23:30:20 +0000
-Message-ID: <75897.rc359620591@nixpkgs.nixlore.dev>
-In-Reply-To: <75897@nixpkgs.nixlore.dev>
-References: <75897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atlassian-confluence: 7.0.3 -> 7.2.0
+Date: Wed, 18 Dec 2019 23:32:11 +0000
+Message-ID: <75907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75897#discussion_r359620591
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75907
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/monitor/default.nix b/pkgs/applications/misc/monitor/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    gettext
-> +    meson
-> +    ninja
-> +    vala
-> +    pkgconfig
+###### Motivation for this change
+https://confluence.atlassian.com/doc/confluence-security-advisory-2019-12-18-982324349.html
 
-```suggestion
-    pkg-config
-```
+###### Things done
+Added myself as maintainer.
+Successfully upgraded an existing installation without problems.
 
-This is an alias yet to be deprecated
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75907
+base-commit: 41fed73b892ad0a357a1be0fc25872a05674ca26
