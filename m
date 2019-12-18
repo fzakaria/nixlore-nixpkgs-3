@@ -1,30 +1,27 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodePackages.dat :init at 13.13.1
-Date: Wed, 18 Dec 2019 22:23:13 +0000
-Message-ID: <75832.c567239642@nixpkgs.nixlore.dev>
-In-Reply-To: <75832@nixpkgs.nixlore.dev>
-References: <75832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.colorgram: init at 1.2.0
+Date: Wed, 18 Dec 2019 22:24:52 +0000
+Message-ID: <75896.rc359599825@nixpkgs.nixlore.dev>
+In-Reply-To: <75896.patch.368196ccebe5@nixpkgs.nixlore.dev>
+References: <75896@nixpkgs.nixlore.dev> <75896.patch.368196ccebe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75832#issuecomment-567239642
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75896#discussion_r359599825
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW if you wrap your long outputs in a `` tag that will help with navigating the PR. That looks like
-```markdown
-<details><summary>Description goes here</summary>
+> diff --git a/pkgs/development/python-modules/colorgram/default.nix b/pkgs/development/python-modules/colorgram/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ pillow ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A Python module for extracting colors from images. Get a palette of any picture!";
+> +    homepage = https://github.com/obskyr/colorgram.py;
+> +    license = licenses.mit;
 
-markdown contents goes here
-
-</details>
-```
-(the blank lines are to ensure block-level markdown inside the tag is parsed)
-
-This renders like
-
-Description goes here
-```bash
-echo "this is your contents"
-```
+would you mind adding yourself as maintainer?
