@@ -1,21 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -qa shows unfree software
-Date: Wed, 18 Dec 2019 19:04:33 +0000
-Message-ID: <74622.c567167023@nixpkgs.nixlore.dev>
-In-Reply-To: <74622@nixpkgs.nixlore.dev>
-References: <74622@nixpkgs.nixlore.dev>
+Subject: Re: python2.7-python-otr-1.2.0: Test failure: ImportError: No module named zope.interface
+Date: Wed, 18 Dec 2019 19:30:52 +0000
+Message-ID: <74619.c567176998@nixpkgs.nixlore.dev>
+In-Reply-To: <74619@nixpkgs.nixlore.dev>
+References: <74619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74622#issuecomment-567167023
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74619#issuecomment-567176998
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Failing `nix-env -i` is correct IMO; the problem is that it's silent, as it should fail and show the exception text. In 19.03 this aspect works correctly for me (nix-env 2.3).
+Sad to say there are still many users still firmly based on Python 2.7 and this is not likely to change for some while to come (let alone in the next 2 weeks).
 
-19.03 should not have that issue, while 18.09 will. For instance:
+Are there official plans to drop Python 2 support from nixpkgs at some point?  I hope not.
 
-```
-$ nix-env --arg config '{}' -f channel:nixos-18.09 -iA zoom-us
-```
+Absent such plans, this seems like an important issue to fix.  Presently a large chunk of Python 2 libraries are unavailable from Nixpkgs either due directly to this issue or because of transitive dependencies that are affected.
