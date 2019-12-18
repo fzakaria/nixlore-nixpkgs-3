@@ -1,18 +1,36 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: autoupgrade allows to specify only dates (startAt)
-Date: Wed, 18 Dec 2019 11:28:33 +0000
-Message-ID: <75861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lgogdownloader: fix build
+Date: Wed, 18 Dec 2019 11:31:30 +0000
+Message-ID: <75862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75861
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75862
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using autoupgrade in my NixOS, it allows me to set dates only. On laptop that goes sleep, resume, it means it barely has opportunity to upgrade since the dates can specify just one point in day (or repeat it). So it either does not upgrade or upgrades every specified intervals which might be too often (dates='00/2:00')
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/75836
+cc: @alexarice
+###### Things done
 
-So whan is needed is to add `Persistent = true` to the systemd timer used for autoupgrade so it runs upgrade if timer was missed which allows to set dates='00:00' and it either updates at specified time or right after reboot if it did not.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75861
+GitHub: https://github.com/NixOS/nixpkgs/pull/75862
+base-commit: bf29ba5a7fc1f08c109d94dc9d083927c0aa50cc
