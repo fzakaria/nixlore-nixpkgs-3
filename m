@@ -1,48 +1,36 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "poliez" <poliez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: thunderbird: It's branded as thunderbird daily, although it's a release version
-Date: Wed, 18 Dec 2019 22:36:02 +0000
-Message-ID: <75904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add vim-elm-syntax to vimPlugins
+Date: Wed, 18 Dec 2019 22:40:30 +0000
+Message-ID: <75905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75904
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75905
+X-GitHub-Login: poliez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Seems like it really does use release source code, so it should be branded as that
+###### Motivation for this change
+This is the elm syntax package recommended [here](https://github.com/elm-tooling/elm-vim) and, since i use coc-nvim, I'd prefer not to use [elm-vim](https://github.com/ElmCast/elm-vim)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open thunderbird
+###### Things done
 
-**Expected behavior**
-Should be branded as thunderbird _release_ not _daily_
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+###### Notify maintainers
 
-**Additional context**
-
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.89, NixOS, 20.03pre-git (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre205780.d942688fc13"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: thunderbird
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75904
+GitHub: https://github.com/NixOS/nixpkgs/pull/75905
+base-commit: cb5f27d0d101e1acf949629e04d22b2682cf5f96
