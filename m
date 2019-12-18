@@ -1,31 +1,34 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] pandoc: update override for the ghc-8.8.x to the latest version
-Date: Wed, 18 Dec 2019 10:04:26 +0000
-Message-ID: <75857.patch.6010ce05b7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] haskell-lsp-test: update override to the latest version
+Date: Wed, 18 Dec 2019 10:04:27 +0000
+Message-ID: <75857.patch.dbcb34900a44@nixpkgs.nixlore.dev>
 In-Reply-To: <75857@nixpkgs.nixlore.dev>
 References: <75857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/6010ce05b7f7d15b5a8789c18d3668c23c8e4989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857/commits/dbcb34900a44f5652d5e87e5d3e8b89fd7bf9fda
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index b785c5314797..02f2f67462dc 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -91,7 +91,7 @@ self: super: {
-   microlens-th = self.microlens-th_0_4_3_2;
-   network = self.network_3_1_1_1;
-   optparse-applicative = self.optparse-applicative_0_15_1_0;
--  pandoc = self.pandoc_2_9;
-+  pandoc = self.pandoc_2_9_1;
-   pandoc-types = self.pandoc-types_1_20;
-   prettyprinter = self.prettyprinter_1_5_1;
-   primitive = dontCheck super.primitive_0_7_0_0;  # evaluating the test suite gives an infinite recursion
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 850c904ea28a..feacfad04142 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1337,9 +1337,9 @@ self: super: {
+   spacecookie = super.spacecookie.override { systemd = self.systemd_2_2_0; };
+ 
+   # ghcide needs the latest versions of haskell-lsp.
+-  ghcide = super.ghcide.override { haskell-lsp = self.haskell-lsp_0_18_0_0; lsp-test = self.lsp-test_0_8_2_0; };
++  ghcide = super.ghcide.override { haskell-lsp = self.haskell-lsp_0_18_0_0; lsp-test = self.lsp-test_0_9_0_0; };
+   haskell-lsp_0_18_0_0 = super.haskell-lsp_0_18_0_0.override { haskell-lsp-types = self.haskell-lsp-types_0_18_0_0; };
+-  lsp-test_0_8_2_0 = (dontCheck super.lsp-test_0_8_2_0).override { haskell-lsp = self.haskell-lsp_0_18_0_0; };
++  lsp-test_0_9_0_0 = (dontCheck super.lsp-test_0_9_0_0).override { haskell-lsp = self.haskell-lsp_0_18_0_0; };
+ 
+   # 2019-12-19 - glirc wants regex-tdfa >=1.3 which results in errors with regex-base which errors more
+   # hoping to make a proper derivation with plugins enabled and more reliable building -- kiwi
