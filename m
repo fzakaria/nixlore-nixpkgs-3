@@ -1,15 +1,36 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc: fix GLib-GIO-ERROR rg.gtk.Settings.FileChooser
-Date: Wed, 18 Dec 2019 14:00:25 +0000
-Message-ID: <75851.c567043326@nixpkgs.nixlore.dev>
-In-Reply-To: <75851@nixpkgs.nixlore.dev>
-References: <75851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Updates poetry, cachy, and clikit
+Date: Wed, 18 Dec 2019 14:11:15 +0000
+Message-ID: <75873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75851#issuecomment-567043326
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75873
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jtojnar
+###### Motivation for this change
+Updates the ~pyrsistent~ poetry, cachy, and clikit Python packages to their latest released versions on PyPI
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jbaum98 @desiderius
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75873
+base-commit: cbd67719fdb0632141d57bcfb73f6e207e2a0b2d
