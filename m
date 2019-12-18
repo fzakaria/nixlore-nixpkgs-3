@@ -1,15 +1,39 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nkpart" <nkpart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_pigeonhole: 0.5.8 -> 0.5.9
-Date: Wed, 18 Dec 2019 00:26:52 +0000
-Message-ID: <75839.c566810702@nixpkgs.nixlore.dev>
-In-Reply-To: <75839@nixpkgs.nixlore.dev>
-References: <75839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emscripten: 1.38.28 -> 1.39.1
+Date: Wed, 18 Dec 2019 00:41:51 +0000
+Message-ID: <75849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75839#issuecomment-566810702
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75849
+X-GitHub-Login: nkpart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 0dc46b0e1c89c2218e0ac637c541c1086cf3be0c.
+#### Motivation for this change
+
+It's been almost a year since the last emscripten update. 1.39.1 is the latest release that has matching version releases of `emscripten` and `binaryen`.
+
+###### Things done
+
+Tested via `nix-build default.nix -A emscriptenPackages` on Linux and macOS.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75849
+base-commit: 5d01945b400243d6906bfc105a0cd5bc45b191d3
