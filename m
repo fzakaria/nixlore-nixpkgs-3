@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpat: init at 19.12.0
-Date: Wed, 18 Dec 2019 05:46:59 +0000
-Message-ID: <75846.c566877831@nixpkgs.nixlore.dev>
-In-Reply-To: <75846@nixpkgs.nixlore.dev>
-References: <75846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sundials: replace liblapack by openblas
+Date: Wed, 18 Dec 2019 06:52:54 +0000
+Message-ID: <75823.c566893432@nixpkgs.nixlore.dev>
+In-Reply-To: <75823@nixpkgs.nixlore.dev>
+References: <75823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75846#issuecomment-566877831
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75823#issuecomment-566893432
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what is this compiling? there's no src. lol
+@smaret I googled and found nothing to suggest that openblas gives performance improvements over lapack. I am sure you are right but do you have some evidence? A suite of performance tests? A reference? I found this: https://github.com/bmcage/odes/blob/master/ipython_examples/Performance%20tests.ipynb but have not tried running it yet. Maybe you know something better? Or maybe we can email the SUNDIALS mailing list?
