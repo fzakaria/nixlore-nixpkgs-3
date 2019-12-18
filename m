@@ -1,63 +1,80 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.python-lzo: init at 1.12
-Date: Wed, 18 Dec 2019 21:32:29 +0000
-Message-ID: <75900.patch.cf436a812ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.bx-python: init at 0.8.6
+Date: Wed, 18 Dec 2019 21:32:30 +0000
+Message-ID: <75900.patch.4b3112f8a479@nixpkgs.nixlore.dev>
 In-Reply-To: <75900@nixpkgs.nixlore.dev>
 References: <75900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900/commits/cf436a812ad8a924b9b9bc2a2a6d4b462a36175d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900/commits/4b3112f8a4798470e5896670e6f7536eae01337e
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-lzo/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-lzo/default.nix
+ .../python-modules/bx-python/default.nix      | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bx-python/default.nix
 
-diff --git a/pkgs/development/python-modules/python-lzo/default.nix b/pkgs/development/python-modules/python-lzo/default.nix
+diff --git a/pkgs/development/python-modules/bx-python/default.nix b/pkgs/development/python-modules/bx-python/default.nix
 new file mode 100644
-index 000000000000..5025b86361a3
+index 000000000000..57a3609bad0a
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-lzo/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchPypi, buildPythonPackage, lzo, nose }:
++++ b/pkgs/development/python-modules/bx-python/default.nix
+@@ -0,0 +1,39 @@
++{ lib, fetchFromGitHub, buildPythonPackage, isPy27, numpy, cython, zlib, six
++, python-lzo, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "python-lzo";
-+  version = "1.12";
++  pname = "bx-python";
++  version = "0.8.6";
++  disabled = isPy27;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0iakqgd51n1cd7r3lpdylm2rgbmd16y74cra9kcapwg84mlf9a4p";
++  src = fetchFromGitHub {
++    owner = "bxlab";
++    repo = "bx-python";
++    rev = "v${version}";
++    sha256 = "1i40vmn8n83vqcpqj843riv9vp16s753jc4wc90p0cmrnhmzcv13";
 +  };
 +
-+  buildInputs = [ lzo ];
-+  propagatedBuildInputs = [ ];
++  nativeBuildInputs = [ cython ];
++  buildInputs = [ zlib ];
++  propagatedBuildInputs = [ numpy six python-lzo ];
 +  checkInputs = [ nose ];
 +
++  postInstall = ''
++    cp -r scripts/* $out/bin
++
++    # This is a small hack; the test suit uses the scripts which need to
++    # be patched. Linking the patched scripts in $out back to the
++    # working directory allows the tests to run
++    rm -rf scripts
++    ln -s $out/bin scripts
++  '';
++
 +  meta = with lib; {
-+    homepage = "https://github.com/jd-boyd/python-lzo";
-+    description = "Python bindings for the LZO data compression library";
-+    license = licenses.gpl2;
++    homepage = "https://github.com/bxlab/bx-python";
++    description =
++      "Tools for manipulating biological data, particularly multiple sequence alignments";
++    license = licenses.mit;
 +    maintainers = [ maintainers.jbedo ];
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dba6218ec5a0..42c885c29295 100644
+index 42c885c29295..4da1aeba98db 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2930,6 +2930,10 @@ in {
+@@ -1694,6 +1694,10 @@ in {
  
-   python-ctags3 = callPackage ../development/python-modules/python-ctags3 { };
+   bumps = callPackage ../development/python-modules/bumps {};
  
-+  python-lzo = callPackage ../development/python-modules/python-lzo {
-+    inherit (pkgs) lzo;
++  bx-python = callPackage ../development/python-modules/bx-python {
++    inherit (pkgs) zlib;
 +  };
 +
-   junos-eznc = callPackage ../development/python-modules/junos-eznc {};
+   cached-property = callPackage ../development/python-modules/cached-property { };
  
-   raven = callPackage ../development/python-modules/raven { };
+   caffe = toPythonModule (pkgs.caffe.override {
