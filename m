@@ -1,33 +1,23 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.niv: 0.2.8 -> 0.2.9
-Date: Wed, 18 Dec 2019 10:02:59 +0000
-Message-ID: <75856.patch.2cf52df2bb98@nixpkgs.nixlore.dev>
-In-Reply-To: <75856@nixpkgs.nixlore.dev>
-References: <75856@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] Update Haskell Package Set
+Date: Wed, 18 Dec 2019 10:04:11 +0000
+Message-ID: <75857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75856/commits/2cf52df2bb987ad419339314e32c9c06302d6e8a
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/hackage-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2019-12-27 [20:00 CET](http://www.thetimezoneconverter.com/?t=20:00&tz=Berlin). You can watch this live on Twitch: https://www.twitch.tv/peti343. If you'd like to chat with me (and others) during the stream, you're welcome to use the Twitch chat or join the [`#haskell4nix` voice conference](https://discord.gg/YTEa3XR).
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 0ec409dc8ed7..2e94c92a2f90 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -172619,8 +172619,8 @@ self: {
-      }:
-      mkDerivation {
-        pname = "niv";
--       version = "0.2.8";
--       sha256 = "0nggarlbfc8x5y7rp8n5fdzy3xipykxq4fk6irz1jsz4m6fbi9a4";
-+       version = "0.2.9";
-+       sha256 = "1rmmipa33a8nip6fn616ihdiqdax15niblzspfk8ckrz5fpj2476";
-        isLibrary = true;
-        isExecutable = true;
-        enableSeparateDataOutput = true;
+## TODO
+
+- [x] figure out what to do about `ghcide`: https://github.com/NixOS/nixpkgs/pull/75449 & https://github.com/NixOS/nixpkgs/pull/76103
+- [x] package https://downloads.haskell.org/ghc/8.10.1-alpha2/
+- [x] package https://downloads.haskell.org/~ghc/8.8.2-rc1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75857
+base-commit: 24a323b767e923507950ae7e856f5235db75f65b
