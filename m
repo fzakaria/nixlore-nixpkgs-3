@@ -1,30 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitor: init at 0.6.1
-Date: Wed, 18 Dec 2019 22:53:24 +0000
-Message-ID: <75897.rc359609652@nixpkgs.nixlore.dev>
-In-Reply-To: <75897@nixpkgs.nixlore.dev>
-References: <75897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: allow static build
+Date: Wed, 18 Dec 2019 23:01:05 +0000
+Message-ID: <75901.c567250906@nixpkgs.nixlore.dev>
+In-Reply-To: <75901@nixpkgs.nixlore.dev>
+References: <75901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75897#discussion_r359609652
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75901#issuecomment-567250906
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/monitor/default.nix b/pkgs/applications/misc/monitor/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +, glib
-> +, gtk3
-> +, bamf
-> +, libwnck3
-> +, libgee
-> +, libgtop
-> +, libxml2
-> +, wrapGAppsHook }:
-
-```suggestion
-, wrapGAppsHook 
-}:
-```
+@malbarbo I don't think you can avoid it, you should just target `staging` instead of `master`.
