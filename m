@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 1.13.1 -> 1.13.2
-Date: Thu, 19 Dec 2019 10:37:09 +0000
-Message-ID: <75928.merged.1576751829@nixpkgs.nixlore.dev>
-In-Reply-To: <75928@nixpkgs.nixlore.dev>
-References: <75928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.networking: Port tests to python
+Date: Thu, 19 Dec 2019 10:55:39 +0000
+Message-ID: <75721.r334554199@nixpkgs.nixlore.dev>
+In-Reply-To: <75721@nixpkgs.nixlore.dev>
+References: <75721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75928
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75721#pullrequestreview-334554199
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf90ea146b131cb44e6043321a22020933663425.
+Approved.
+
+It looks all good to me.
+All the tests (except networkd.virtual) are passing and the error reporting, if I force a failure, is working as expected.
+Some tests could be rewritter more concisely but I too agree with @kampka that's better to keep things explicit and use fewer abstractions in tests.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
