@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rav1e: init at 0.2.0
-Date: Thu, 19 Dec 2019 14:30:33 +0000
-Message-ID: <75660.merged.1576765833@nixpkgs.nixlore.dev>
-In-Reply-To: <75660@nixpkgs.nixlore.dev>
-References: <75660@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: "Sign in with google" causes browser to open, without any link
+Date: Thu, 19 Dec 2019 14:35:01 +0000
+Message-ID: <75903.c567514123@nixpkgs.nixlore.dev>
+In-Reply-To: <75903@nixpkgs.nixlore.dev>
+References: <75903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75660
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75903#issuecomment-567514123
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf29ba5a7fc1f08c109d94dc9d083927c0aa50cc.
+Indeed, didn't realise there's `--run` argument to `makeWrapper` which could perhaps be used to switch to the correct directory before launching the executable?
