@@ -1,21 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
-Date: Wed, 18 Dec 2019 22:27:24 +0000
-Message-ID: <75031.c567240990@nixpkgs.nixlore.dev>
-In-Reply-To: <75031@nixpkgs.nixlore.dev>
-References: <75031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.conduit: 1.0.0 -> 1.4.0 and dependencies
+Date: Thu, 19 Dec 2019 02:14:38 +0000
+Message-ID: <74821.rc359658267@nixpkgs.nixlore.dev>
+In-Reply-To: <74821.rc354343303@nixpkgs.nixlore.dev>
+References: <74821@nixpkgs.nixlore.dev> <74821.rc354343303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031#issuecomment-567240990
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74821#discussion_r359658267
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst @Infinisil `specialArgs` is generally not comparable. For example, a `lib` override has functions. I think we can require that they're uniquely defined, somewhat like `readOnly` option values.
+> diff --git a/pkgs/development/ocaml-modules/conduit/lwt.nix b/pkgs/development/ocaml-modules/conduit/lwt.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, buildDunePackage, ppx_sexp_conv, conduit, ocaml_lwt }:
+> +{ stdenv, buildDunePackage, ppx_sexp_conv, sexplib, conduit, ocaml_lwt }:
 
-`shorthandOnlyDefinesConfig` should probably default to `null` to make it "mergeable" like `uniq`
-
-`pruneSubOptions` should only apply to the modules that are defined in that `submoduleWith` call, which I believe it already does.
-
-Adding `modules` we now have four very different merge strategies, so I don't think there's much value in singling out one of them. By leaving the interface as is, it is consistent with both `evalModules` and `cleanSourceWith`.
+Huh indeed - must be some leftovers from intermediate state
