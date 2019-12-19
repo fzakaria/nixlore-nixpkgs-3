@@ -1,22 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.26.4 -> 0.26.5
-Date: Thu, 19 Dec 2019 14:16:59 +0000
-Message-ID: <75933.rc359880787@nixpkgs.nixlore.dev>
-In-Reply-To: <75933.patch.ae4071efd2c2@nixpkgs.nixlore.dev>
-References: <75933@nixpkgs.nixlore.dev> <75933.patch.ae4071efd2c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] powerd: init at 1.0.0
+Date: Thu, 19 Dec 2019 14:19:07 +0000
+Message-ID: <75706.rc359881895@nixpkgs.nixlore.dev>
+In-Reply-To: <75706.patch.46670f43f799@nixpkgs.nixlore.dev>
+References: <75706@nixpkgs.nixlore.dev> <75706.patch.46670f43f799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75933#discussion_r359880787
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75706#discussion_r359881895
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-> @@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
->    cmakeFlags = [
->      "-DUSE_BUNDLED_DEPS=OFF"
->      "-DSYSDIG_VERSION=${version}"
-> +    "-DCREATE_TEST_TARGETS=OFF"
+> diff --git a/nixos/modules/services/hardware/powerd.nix b/nixos/modules/services/hardware/powerd.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +            --check-interval ${toString cfg.checkInterval} \
+> +            --warn-on-level ${toString cfg.warnOnLevel} \
+> +            --warn-message "${cfg.warnMessage}" \
+> +            --exec-on-level ${toString cfg.execOnLevel} \
+> +            --exec-command "${cfg.execCommand}"
+> +      '';
+> +      serviceConfig = {
+> +        User = cfg.user;
 
-does it disable tests ?
+Hm, I don't like how this is root by default. How about this:
+- The module sets `--exec-command` to be `echo TRIGGER > /run/powerd/triggerfile`
+- In parallel to that a script that executes `execCommand` every time that file is written to
+- This script can then run as root or whatever, while powerd can run with `DynamicUser = true` without any privileges. This way we know that only `execCommand` can be run as root
+- This doesn't change the module interface at all, but is more secure
