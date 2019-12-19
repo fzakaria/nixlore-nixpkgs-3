@@ -1,18 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
-Date: Thu, 19 Dec 2019 01:13:37 +0000
-Message-ID: <75900.r334358550@nixpkgs.nixlore.dev>
-In-Reply-To: <75900@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.lab: 0.17.1 -> 0.17.2
+Date: Thu, 19 Dec 2019 01:16:40 +0000
+Message-ID: <75895.merged.1576718200@nixpkgs.nixlore.dev>
+In-Reply-To: <75895@nixpkgs.nixlore.dev>
+References: <75895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#pullrequestreview-334358550
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75895
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should use the "installable" path for packages in the commit message:
-```
-  pythonPackages.bx-python: init at XX
-```
+Merged into master as 67a401362e533e03497125d86ad88bfbee8376ff.
