@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python: sentry-sdk: 0.13.2 -> 0.13.5
-Date: Thu, 19 Dec 2019 12:41:17 +0000
-Message-ID: <75939.patch.6084c5eb3256@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python: sqlmap: 1.3.11 -> 1.3.12
+Date: Thu, 19 Dec 2019 12:41:18 +0000
+Message-ID: <75939.patch.acae45fb1d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/6084c5eb3256968910b49e5961394d8cdf3f485d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/acae45fb1d8d652164a6fc1d7480894a82116966
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index daba816cfdb5..67584789995e 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
+index 56d2c6799b4f..17141897d580 100644
+--- a/pkgs/development/python-modules/sqlmap/default.nix
++++ b/pkgs/development/python-modules/sqlmap/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "0.13.2";
-+  version = "0.13.5";
+   pname = "sqlmap";
+-  version = "1.3.11";
++  version = "1.3.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ff1fa7fb85703ae9414c8b427ee73f8363232767c9cd19158f08f6e4f0b58fc7";
-+    sha256 = "c6b919623e488134a728f16326c6f0bcdab7e3f59e7f4c472a90eea4d6d8fe82";
+-    sha256 = "27ef900b1116776128d0d09bff21f8d2f6bb2ea887cd59fe1a32aec5563aacb0";
++    sha256 = "3bad3275e2f29ffa54d4013a2ac2c77e87d01a1d745065d54ed5e60bc68dfbf0";
    };
  
-   checkInputs = [ django flask tornado bottle rq falcon ]
+   # No tests in archive
