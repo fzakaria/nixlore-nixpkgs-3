@@ -1,20 +1,25 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 79: qtbase-5.12.0: 1 advisory
-Date: Thu, 19 Dec 2019 15:46:20 +0000
-Message-ID: <76025@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 79: rubygems-2.7.7.tgz: 6 advisories
+Date: Thu, 19 Dec 2019 15:46:21 +0000
+Message-ID: <76026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76026
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=qtbase&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qtbase+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=rubygems&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=rubygems+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-18281](https://nvd.nist.gov/vuln/detail/CVE-2019-18281) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2019-8324](https://nvd.nist.gov/vuln/detail/CVE-2019-8324) CVSSv3=8.8 (nixos-19.03)
+* [ ] [CVE-2019-8321](https://nvd.nist.gov/vuln/detail/CVE-2019-8321) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2019-8322](https://nvd.nist.gov/vuln/detail/CVE-2019-8322) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2019-8323](https://nvd.nist.gov/vuln/detail/CVE-2019-8323) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2019-8325](https://nvd.nist.gov/vuln/detail/CVE-2019-8325) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2019-8320](https://nvd.nist.gov/vuln/detail/CVE-2019-8320) CVSSv3=7.4 (nixos-19.03)
 
 Scanned versions: nixos-19.03: d1dff0bcd9f. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76025
+GitHub: https://github.com/NixOS/nixpkgs/issues/76026
