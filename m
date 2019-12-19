@@ -1,30 +1,19 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hplip: add dbus-python to the deps
-Date: Thu, 19 Dec 2019 00:46:12 +0000
-Message-ID: <75910.patch.821d50e3042e@nixpkgs.nixlore.dev>
-In-Reply-To: <75910@nixpkgs.nixlore.dev>
-References: <75910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.7.0 -> 1.7.1
+Date: Thu, 19 Dec 2019 00:48:48 +0000
+Message-ID: <75860.c567278438@nixpkgs.nixlore.dev>
+In-Reply-To: <75860@nixpkgs.nixlore.dev>
+References: <75860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75910/commits/821d50e3042ee4a9302262faae8f6586cd16320d
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75860#issuecomment-567278438
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/hplip/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@pacien (Can we enable automatic testing with NixOS tests for this package?)
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index 39efd0998dc6..d81032ef270f 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -75,6 +75,7 @@ python3Packages.buildPythonApplication {
-     reportlab
-     usbutils
-     sip
-+    dbus-python
-   ] ++ stdenv.lib.optionals withQt5 [
-     pyqt5
-     enum-compat
+This would be something like adding `passthru.tests.nixos-test = nixosTests.matrix-synapse;` along with adding `nixosTests` in the arguments to the package.
+
+I planned to do that someday (as well as for all other nixos tests), but have been under the water for more than a year… :( feel free to submit a PR with changes like that! (that said, for it to actually work, we'll have to wait for https://github.com/NixOS/ofborg/pull/410 to get merged and deployed)
