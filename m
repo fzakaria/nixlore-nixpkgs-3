@@ -1,27 +1,35 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
-Date: Thu, 19 Dec 2019 10:03:50 +0000
-Message-ID: <75900.rc359778329@nixpkgs.nixlore.dev>
-In-Reply-To: <75900.rc359708923@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev> <75900.rc359708923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysdig: 0.26.4 -> 0.26.5
+Date: Thu, 19 Dec 2019 10:04:31 +0000
+Message-ID: <75933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#discussion_r359778329
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75933
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    url = "http://last.cbrc.jp/last-${version}.zip";
-> +    sha256 = "0mgbhd01m9riqza2gx56qk6x5682kg71zflhisr6d3q05wrv103f";
-> +  };
-> +
-> +  nativeBuildInputs = [ unzip ];
-> +  buildInputs = [ zlib python3 ];
-> +
-> +  installPhase = "make install prefix=$out";
+###### Motivation for this change
 
-This didn't work, the $ was escaped so $out didn't expand. Is there a way to prevent escaping?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75933
+base-commit: cbd67719fdb0632141d57bcfb73f6e207e2a0b2d
