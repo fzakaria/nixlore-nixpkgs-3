@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python: python-gitlab: 1.13.0 -> 1.15.0
-Date: Thu, 19 Dec 2019 19:35:17 +0000
-Message-ID: <76059.patch.2d328eed5add@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python: python-rapidjson: 0.8.0 -> 0.9.1
+Date: Thu, 19 Dec 2019 19:35:18 +0000
+Message-ID: <76059.patch.ea3f2db0afb7@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/2d328eed5add50a60b6c4ec25d040c6aaf712c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/ea3f2db0afb7436e2ca142c1fc4e5bf26cd5ab80
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-gitlab/default.nix | 4 ++--
+ pkgs/development/python-modules/python-rapidjson/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-gitlab/default.nix b/pkgs/development/python-modules/python-gitlab/default.nix
-index 4858ef8f8a6f..bbdf7aa6033c 100644
---- a/pkgs/development/python-modules/python-gitlab/default.nix
-+++ b/pkgs/development/python-modules/python-gitlab/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/python-rapidjson/default.nix b/pkgs/development/python-modules/python-rapidjson/default.nix
+index 213a1386a9b8..9c2b18ba0069 100644
+--- a/pkgs/development/python-modules/python-rapidjson/default.nix
++++ b/pkgs/development/python-modules/python-rapidjson/default.nix
+@@ -8,13 +8,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname   = "python-gitlab";
--  version = "1.13.0";
-+  version = "1.15.0";
+-  version = "0.8.0";
++  version = "0.9.1";
+   pname = "python-rapidjson";
+   disabled = pythonOlder "3.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "125zimbdprfx2j90dp19hyh60lzj11264bm494awc585pr6v9d3k";
-+    sha256 = "45125a0ed4d0027d4317bdbd71ca02fc52b0ac160b9d2c3c5be131b4d19f867e";
+-    sha256 = "13fgy5bqslx913p9gachj9djk3g6wx1igwaccfnxjl2msrbwclwp";
++    sha256 = "ad80bd7e4bb15d9705227630037a433e2e2a7982b54b51de2ebabdd1611394a1";
    };
  
-   propagatedBuildInputs = [ requests six ];
+   LC_ALL="en_US.utf-8";
