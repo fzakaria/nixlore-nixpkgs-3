@@ -1,39 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python: pywbem: 0.14.6 -> 0.15.0
-Date: Thu, 19 Dec 2019 19:35:24 +0000
-Message-ID: <76059.patch.a3d23680833c@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python: pywinrm: 0.3.0 -> 0.4.1
+Date: Thu, 19 Dec 2019 19:35:25 +0000
+Message-ID: <76059.patch.7b0f103b1fed@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/a3d23680833ca47ac19c8498cc2c7714f6b8a0c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/7b0f103b1fedfdf4c86c97938def4429af43c710
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pywbem/default.nix | 4 ++--
+ pkgs/development/python-modules/pywinrm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index d87d772db146..c5ffb79a5d68 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/python-modules/pywinrm/default.nix b/pkgs/development/python-modules/pywinrm/default.nix
+index 3bdc5efaaa53..9ed44c83b602 100644
+--- a/pkgs/development/python-modules/pywinrm/default.nix
++++ b/pkgs/development/python-modules/pywinrm/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "pywbem";
--  version = "0.14.6";
-+  version = "0.15.0";
- 
-   # Support added in master https://github.com/pywbem/pywbem/commit/b2f2f1a151a30355bbc6652dca69a7b30bfe941e awaiting release
-   disabled = isPy37;
+   pname = "pywinrm";
+-  version = "0.3.0";
++  version = "0.4.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5ed6ac486a0a363848f2091a49ddc1c4e0871c6feb71766cc0e266e9c6fd084f";
-+    sha256 = "6f4304518b2ba89a97bd4f5f0decc8ad382b38a9303032ae17a1a601d95d24b8";
+-    sha256 = "799fc3e33fec8684443adf5778860388289102ea4fa1458f1bf307d167855573";
++    sha256 = "4ede5c6c85b53780ad0dbf9abef2fa2ea58f44c82256a84a63eae5f1205cea81";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ mock pytest ];
