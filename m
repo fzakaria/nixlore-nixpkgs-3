@@ -1,20 +1,21 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 79: fribidi-1.0.5: 1 advisory
-Date: Thu, 19 Dec 2019 15:38:34 +0000
-Message-ID: <75969@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 79: gcc-6.5.0: 2 advisories
+Date: Thu, 19 Dec 2019 15:38:35 +0000
+Message-ID: <75970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75970
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=fribidi&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=fribidi+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gcc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gcc+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-18397](https://nvd.nist.gov/vuln/detail/CVE-2019-18397) CVSSv3=7.8 (nixos-19.03)
+* [ ] [CVE-2018-12886](https://nvd.nist.gov/vuln/detail/CVE-2018-12886) CVSSv3=8.1 (nixos-19.03)
+* [ ] [CVE-2019-15847](https://nvd.nist.gov/vuln/detail/CVE-2019-15847) CVSSv3=7.5 (nixos-19.03)
 
 Scanned versions: nixos-19.03: d1dff0bcd9f. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75969
+GitHub: https://github.com/NixOS/nixpkgs/issues/75970
