@@ -1,21 +1,37 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripgrep-all: add missing dependencies
-Date: Wed, 18 Dec 2019 23:59:08 +0000
-Message-ID: <75874.c567266876@nixpkgs.nixlore.dev>
-In-Reply-To: <75874@nixpkgs.nixlore.dev>
-References: <75874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-synapse: 1.7.1 [security] [19.09]
+Date: Thu, 19 Dec 2019 00:05:28 +0000
+Message-ID: <75908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75874#issuecomment-567266876
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75908
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's correct. This change makes tesseract and imagemagick required dependencies.
+###### Motivation for this change
 
-I noticed that the Rust development environment is quite large (~500 MB download) and that the Rust dependencies are built in a temporary environment, meaning they are not cached in the Nix store. Thus I think using only optional parameters for tesseract and imagemagick would cause the user to have to download the Rust dev environment and built all of the dependencies; It takes a while ;)
+Backport of #75860 for security reasons, see that PR.
 
-One approach is to have a separate package, and another is to follow in the footsteps of, say, the firefox package, and provide an unwrapped version of the package. That way, the bulk of the work would be done by Hydra and users would only end up installing a wrapper, which would build quickly by comparison.
+###### Things done
 
-Either way, when tesseract and imagemagick are excluded, the `installCheckPhase` I added needs to be disabled.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ma27 @andir @WilliButz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75908
+base-commit: f60352728b4922ea0c5f4d848382d7f952ca7068
