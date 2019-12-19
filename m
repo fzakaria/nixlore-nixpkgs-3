@@ -1,25 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: fix web login
-Date: Thu, 19 Dec 2019 20:23:49 +0000
-Message-ID: <76056.rc360093212@nixpkgs.nixlore.dev>
-In-Reply-To: <76056.patch.c379dc736ee9@nixpkgs.nixlore.dev>
-References: <76056@nixpkgs.nixlore.dev> <76056.patch.c379dc736ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add NixOS module: xidlehook
+Date: Thu, 19 Dec 2019 20:26:29 +0000
+Message-ID: <76063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#discussion_r360093212
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76063
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-> @@ -95,9 +95,28 @@ in mkDerivation {
->          cp $icon $out/share/icons/hicolor/$path/apps/us.zoom.Zoom.png
->      done
->  
-> -    ln -s $out/share/zoom-us/zoom $out/bin/zoom-us
-> +
-> +    # Do the manual Qt wrapping, because existing hook doesn't support our usecase
-> +    qtWrapperArgs+=(--prefix XDG_DATA_DIRS : "$out/share/zoom-us")
+###### Motivation for this change
+xautolock has been unmaintained since 2007 and has bugs.  xidlehook is the new hotness.  This module is intended to be a drop-in replacement for xautolock -- users can just replace all occurrences of `xautolock` with `xidlehook` in their configs & be switched over†.
 
-can use use the nix attr below for this, or does it not work? (I believe you can use placeholder)
+† (And delete `nowlocker`, which has no counterpart, but was typically just the same thing as `locker`.)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @WilliButz @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76063
+base-commit: 7887a811935a4b1cf11f6869d715603ca5e3f56c
