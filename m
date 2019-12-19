@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python: uamqp: 1.2.3 -> 1.2.4
-Date: Thu, 19 Dec 2019 12:41:24 +0000
-Message-ID: <75939.patch.52065fa3b2e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python: validators: 0.14.0 -> 0.14.1
+Date: Thu, 19 Dec 2019 12:41:25 +0000
+Message-ID: <75939.patch.f130ad0f8dea@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/52065fa3b2e6bdb3a6d33fb8f35b0c399157b480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/f130ad0f8dea7dd42f2a4701d74c1e6475d4fb56
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uamqp/default.nix | 4 ++--
+ pkgs/development/python-modules/validators/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index af1e2dc6de39..b4bbc84f372d 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/validators/default.nix b/pkgs/development/python-modules/validators/default.nix
+index 241dffe71678..5efd676f53dd 100644
+--- a/pkgs/development/python-modules/validators/default.nix
++++ b/pkgs/development/python-modules/validators/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "uamqp";
--  version = "1.2.3";
-+  version = "1.2.4";
+   pname = "validators";
+-  version = "0.14.0";
++  version = "0.14.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9d15cb12d61a6481f7de412c2d53a99f87650e0d1e5394b047aeee5514964fb8";
-+    sha256 = "efb53d244bbe336557bad206f9e48159661934baeb0bfe0addfadc1f69796137";
+-    sha256 = "1bhla1l8gbks572zp4f254acz23822dz2mp122djxvp328i87b7h";
++    sha256 = "0bfe836a1af37bb266d71ec1e98b530c38ce11bc7fbe0c4c96ef7b1532d019e5";
    };
  
-   buildInputs = [
+   propagatedBuildInputs = [
