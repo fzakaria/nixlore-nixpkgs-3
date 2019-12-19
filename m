@@ -1,31 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitor: init at 0.6.1
-Date: Thu, 19 Dec 2019 16:49:48 +0000
-Message-ID: <75897.c567570294@nixpkgs.nixlore.dev>
-In-Reply-To: <75897@nixpkgs.nixlore.dev>
-References: <75897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django: 1.11.26 -> 1.11.27 (for CVE)
+Date: Thu, 19 Dec 2019 16:59:32 +0000
+Message-ID: <76045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75897#issuecomment-567570294
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76045
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Building with your patch did eliminate the issue, but I still can't see the the indicator in Wingpanel sweat_smile
+See https://docs.djangoproject.com/en/1.11/releases/1.11.27/ for release
+information.
 
-I've patched wingpanel for purity, so wingpanel-with-indicators takes a `indicators` argument so you can configure it.
+###### Motivation for this change
 
-```
-with import ./. {};
+###### Things done
 
-pantheon.wingpanel-with-indicators.override {
-  indicators = [
-    monitor
-  ] ++ pantheon.wingpanelIndicators;
-}
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I specifically didn't want it so it reads indicators from `/run/current-system/sw/*` (it makes things harder).
+###### Notify maintainers
 
-But I haven't added a nixos interface to this because there was no package extra package in nixos that had an extra indicator. I should do this now :+1: .
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76045
+base-commit: 05caa97701353f92478ab403b854e15d54bfa2ef
