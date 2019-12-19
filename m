@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python: pyobjc: 6.0.1 -> 6.1
-Date: Thu, 19 Dec 2019 19:35:03 +0000
-Message-ID: <76059.patch.8479a41f76ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python: pyOpenSSL: 19.0.0 -> 19.1.0
+Date: Thu, 19 Dec 2019 19:35:04 +0000
+Message-ID: <76059.patch.1c0cbdc9e978@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/8479a41f76ad897363855fd71dcf7dba3a57e2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/1c0cbdc9e978e81e91ef1f301eeb4caad817d9c4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyobjc/default.nix | 4 ++--
+ pkgs/development/python-modules/pyopenssl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
-index e71ab630b84c..8576de1b379c 100644
---- a/pkgs/development/python-modules/pyobjc/default.nix
-+++ b/pkgs/development/python-modules/pyobjc/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
+index 018463ead546..4e643257a0c6 100644
+--- a/pkgs/development/python-modules/pyopenssl/default.nix
++++ b/pkgs/development/python-modules/pyopenssl/default.nix
+@@ -64,11 +64,11 @@ in
  
  buildPythonPackage rec {
-   pname = "pyobjc";
--  version = "6.0.1";
-+  version = "6.1";
- 
-   # Gives "No matching distribution found for
-   # pyobjc-framework-Collaboration==4.0b1 (from pyobjc==4.0b1)"
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
+   pname = "pyOpenSSL";
+-  version = "19.0.0";
++  version = "19.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f19dcd668473d61e500440569936b2272333ec385a603730c39f68a8d42b474b";
-+    sha256 = "53ae86caaedc48350c6e93d6e778a0c5044e802340b6d6a679e55014758be540";
+-    sha256 = "aeca66338f6de19d1aa46ed634c3b9ae519a64b458f8468aec688e7e3c20f200";
++    sha256 = "9a24494b2602aaf402be5c9e30a0b82d4a5c67528fe8fb475e3f3bc00dd69507";
    };
  
-   meta = {
+   outputs = [ "out" "dev" ];
