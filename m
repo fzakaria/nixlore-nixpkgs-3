@@ -1,20 +1,50 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 79: gstreamer-1.14.4: 1 advisory
-Date: Thu, 19 Dec 2019 15:45:09 +0000
-Message-ID: <75988@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 79: imagemagick-6.9.9-34: 31 advisories
+Date: Thu, 19 Dec 2019 15:45:11 +0000
+Message-ID: <75989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75989
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gstreamer&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gstreamer+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=imagemagick&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=imagemagick+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-9928](https://nvd.nist.gov/vuln/detail/CVE-2019-9928) CVSSv3=8.8 (nixos-19.03)
+* [ ] [CVE-2016-5841](https://nvd.nist.gov/vuln/detail/CVE-2016-5841) CVSSv3=9.8 (nixos-19.03)
+* [ ] [CVE-2016-6520](https://nvd.nist.gov/vuln/detail/CVE-2016-6520) CVSSv3=9.1 (nixos-19.03)
+* [ ] [CVE-2017-11449](https://nvd.nist.gov/vuln/detail/CVE-2017-11449) CVSSv3=8.8 (nixos-19.03)
+* [ ] [CVE-2017-11450](https://nvd.nist.gov/vuln/detail/CVE-2017-11450) CVSSv3=8.8 (nixos-19.03)
+* [ ] [CVE-2019-17540](https://nvd.nist.gov/vuln/detail/CVE-2019-17540) CVSSv3=8.8 (nixos-19.03)
+* [ ] [CVE-2019-17541](https://nvd.nist.gov/vuln/detail/CVE-2019-17541) CVSSv3=8.8 (nixos-19.03)
+* [ ] [CVE-2019-17547](https://nvd.nist.gov/vuln/detail/CVE-2019-17547) CVSSv3=8.8 (nixos-19.03)
+* [ ] [CVE-2016-8677](https://nvd.nist.gov/vuln/detail/CVE-2016-8677) CVSSv3=7.8 (nixos-19.03)
+* [ ] [CVE-2016-8862](https://nvd.nist.gov/vuln/detail/CVE-2016-8862) CVSSv3=7.8 (nixos-19.03)
+* [ ] [CVE-2016-8866](https://nvd.nist.gov/vuln/detail/CVE-2016-8866) CVSSv3=7.8 (nixos-19.03)
+* [ ] [CVE-2016-5842](https://nvd.nist.gov/vuln/detail/CVE-2016-5842) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2016-6823](https://nvd.nist.gov/vuln/detail/CVE-2016-6823) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2017-9098](https://nvd.nist.gov/vuln/detail/CVE-2017-9098) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2016-7101](https://nvd.nist.gov/vuln/detail/CVE-2016-7101) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-11352](https://nvd.nist.gov/vuln/detail/CVE-2017-11352) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-11447](https://nvd.nist.gov/vuln/detail/CVE-2017-11447) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-11448](https://nvd.nist.gov/vuln/detail/CVE-2017-11448) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-12876](https://nvd.nist.gov/vuln/detail/CVE-2017-12876) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-12877](https://nvd.nist.gov/vuln/detail/CVE-2017-12877) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-13768](https://nvd.nist.gov/vuln/detail/CVE-2017-13768) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-13769](https://nvd.nist.gov/vuln/detail/CVE-2017-13769) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-17504](https://nvd.nist.gov/vuln/detail/CVE-2017-17504) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2017-1000445](https://nvd.nist.gov/vuln/detail/CVE-2017-1000445) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2018-16749](https://nvd.nist.gov/vuln/detail/CVE-2018-16749) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2018-16750](https://nvd.nist.gov/vuln/detail/CVE-2018-16750) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2019-18853](https://nvd.nist.gov/vuln/detail/CVE-2019-18853) CVSSv3=6.5 (nixos-19.03)
+* [ ] [CVE-2015-8896](https://nvd.nist.gov/vuln/detail/CVE-2015-8896) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-7799](https://nvd.nist.gov/vuln/detail/CVE-2016-7799) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-9559](https://nvd.nist.gov/vuln/detail/CVE-2016-9559) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-10060](https://nvd.nist.gov/vuln/detail/CVE-2016-10060) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-10061](https://nvd.nist.gov/vuln/detail/CVE-2016-10061) CVSSv3=5.5 (nixos-19.03)
 
 Scanned versions: nixos-19.03: d1dff0bcd9f. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75988
+GitHub: https://github.com/NixOS/nixpkgs/issues/75989
