@@ -1,27 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wfuzz: init at 2.4.2
-Date: Thu, 19 Dec 2019 22:27:15 +0000
-Message-ID: <76058.rc360150186@nixpkgs.nixlore.dev>
-In-Reply-To: <76058.rc360132102@nixpkgs.nixlore.dev>
-References: <76058@nixpkgs.nixlore.dev> <76058.rc360132102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: fix web login
+Date: Thu, 19 Dec 2019 22:29:06 +0000
+Message-ID: <76056.rc360150719@nixpkgs.nixlore.dev>
+In-Reply-To: <76056.rc360093212@nixpkgs.nixlore.dev>
+References: <76056@nixpkgs.nixlore.dev> <76056.rc360093212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76058#discussion_r360150186
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#discussion_r360150719
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wfuzz/default.nix b/pkgs/development/python-modules/wfuzz/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
+> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+> @@ -95,9 +95,28 @@ in mkDerivation {
+>          cp $icon $out/share/icons/hicolor/$path/apps/us.zoom.Zoom.png
+>      done
+>  
+> -    ln -s $out/share/zoom-us/zoom $out/bin/zoom-us
 > +
-> +  propagatedBuildInputs = [
-> +    chardet
-> +    future
-> +    pycurl
-> +    six
-> +  ];
-> +
+> +    # Do the manual Qt wrapping, because existing hook doesn't support our usecase
+> +    qtWrapperArgs+=(--prefix XDG_DATA_DIRS : "$out/share/zoom-us")
 
-avoid the tests which require the server
+@worldofpeace 
+> I also believe you're wrapping in the wrong phase, can this be done in preFixup?
+
+changed to `postFixup`, as I see there are some hooks added in `preFixup` in wrap-qt-setup-hook.sh. I don't know what will be the run order, but postFixup will definitely run after.
