@@ -1,59 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/52] libproxy: remove Python 2 bidnings
-Date: Thu, 19 Dec 2019 08:33:16 +0000
-Message-ID: <75929.patch.f288a7c077f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/52] cargo: switch to python3
+Date: Thu, 19 Dec 2019 08:33:17 +0000
+Message-ID: <75929.patch.08c0f1200a68@nixpkgs.nixlore.dev>
 In-Reply-To: <75929@nixpkgs.nixlore.dev>
 References: <75929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/f288a7c077f945ff4a1ac9c88bd2d003b9cc94f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/08c0f1200a689d14cb1ee6bb53432247cfd854fd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing was using them.
-
-Another step in Python 2 removal.
 ---
- pkgs/development/libraries/libproxy/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/rust/cargo.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
-index c9b08079c380..8d4febcde288 100644
---- a/pkgs/development/libraries/libproxy/default.nix
-+++ b/pkgs/development/libraries/libproxy/default.nix
-@@ -11,7 +11,6 @@
- , gsettings-desktop-schemas
- , glib
- , makeWrapper
--, python2
- , python3
- , SystemConfiguration
- , CoreFoundation
-@@ -29,7 +28,7 @@ stdenv.mkDerivation rec {
-     sha256 = "10swd3x576pinx33iwsbd4h15fbh2snmfxzcmab4c56nb08qlbrs";
-   };
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+index 91a31be9f8dd..f639d330566d 100644
+--- a/pkgs/development/compilers/rust/cargo.nix
++++ b/pkgs/development/compilers/rust/cargo.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, file, curl, pkgconfig, python, openssl, cmake, zlib
++{ stdenv, file, curl, pkgconfig, python3, openssl, cmake, zlib
+ , makeWrapper, libiconv, cacert, rustPlatform, rustc, libgit2
+ , CoreFoundation, Security
+ }:
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage {
+   dontUpdateAutotoolsGnuConfigScripts = true;
  
--  outputs = [ "out" "dev" "py2" "py3" ];
-+  outputs = [ "out" "dev" "py3" ];
+   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
+-  buildInputs = [ cacert file curl python openssl zlib libgit2 ]
++  buildInputs = [ cacert file curl python3 openssl zlib libgit2 ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation Security libiconv ];
  
-   nativeBuildInputs = [
-     pkgconfig
-@@ -39,7 +38,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     pcre
--    python2
-     python3
-     zlib
-   ] ++ (if stdenv.hostPlatform.isDarwin then [
-@@ -55,7 +53,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DWITH_MOZJS=ON"
--    "-DPYTHON2_SITEPKG_DIR=${placeholder "py2"}/${python2.sitePackages}"
-+    "-DWITH_PYTHON2=OFF"
-     "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
-   ];
- 
+   LIBGIT2_SYS_USE_PKG_CONFIG = 1;
