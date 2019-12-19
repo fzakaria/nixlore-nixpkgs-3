@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/wireguard: init wg-quick
-Date: Thu, 19 Dec 2019 21:35:18 +0000
-Message-ID: <74504.c567686235@nixpkgs.nixlore.dev>
-In-Reply-To: <74504@nixpkgs.nixlore.dev>
-References: <74504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update iOS for XCode 11
+Date: Thu, 19 Dec 2019 22:49:26 +0000
+Message-ID: <74284.r334982956@nixpkgs.nixlore.dev>
+In-Reply-To: <74284@nixpkgs.nixlore.dev>
+References: <74284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74504#issuecomment-567686235
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74284#pullrequestreview-334982956
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test wg-quick
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
