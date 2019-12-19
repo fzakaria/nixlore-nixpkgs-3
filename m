@@ -1,15 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django: 1.11.26 -> 1.11.27 (for CVE)
-Date: Thu, 19 Dec 2019 22:28:12 +0000
-Message-ID: <76045.c567706601@nixpkgs.nixlore.dev>
-In-Reply-To: <76045@nixpkgs.nixlore.dev>
-References: <76045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
+Date: Thu, 19 Dec 2019 22:37:10 +0000
+Message-ID: <75900.rc360153186@nixpkgs.nixlore.dev>
+In-Reply-To: <75900.rc359708923@nixpkgs.nixlore.dev>
+References: <75900@nixpkgs.nixlore.dev> <75900.rc359708923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76045#issuecomment-567706601
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#discussion_r360153186
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build
+> diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    url = "http://last.cbrc.jp/last-${version}.zip";
+> +    sha256 = "0mgbhd01m9riqza2gx56qk6x5682kg71zflhisr6d3q05wrv103f";
+> +  };
+> +
+> +  nativeBuildInputs = [ unzip ];
+> +  buildInputs = [ zlib python3 ];
+> +
+> +  installPhase = "make install prefix=$out";
+
+Thanks!
