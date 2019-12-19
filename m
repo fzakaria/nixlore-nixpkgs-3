@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add mimeType to discord package
-Date: Thu, 19 Dec 2019 19:28:11 +0000
-Message-ID: <76057.c567629197@nixpkgs.nixlore.dev>
-In-Reply-To: <76057@nixpkgs.nixlore.dev>
-References: <76057@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2019 19:30:18 +0000
+Message-ID: <76057.rc360045731@nixpkgs.nixlore.dev>
+In-Reply-To: <76057.patch.8d5365677b7d@nixpkgs.nixlore.dev>
+References: <76057@nixpkgs.nixlore.dev> <76057.patch.8d5365677b7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76057#issuecomment-567629197
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76057#discussion_r360045731
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
+> @@ -48,6 +48,7 @@ in stdenv.mkDerivation rec {
+>      inherit desktopName;
+>      genericName = meta.description;
+>      categories = "Network;InstantMessaging;";
+> +    mimeType="x-scheme-handler/discord";
 
-https://discourse.nixos.org/t/mimetype-issue-with-discord-package/5143/5
+```suggestion
+    mimeType = "x-scheme-handler/discord";
+```
