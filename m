@@ -1,39 +1,74 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/52] lilv: switch to python3
-Date: Thu, 19 Dec 2019 08:33:09 +0000
-Message-ID: <75929.patch.a4721054c19e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/52] fail2ban: switch to Python 3
+Date: Thu, 19 Dec 2019 08:33:10 +0000
+Message-ID: <75929.patch.7adbfb1220e1@nixpkgs.nixlore.dev>
 In-Reply-To: <75929@nixpkgs.nixlore.dev>
 References: <75929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/a4721054c19eb1c7491bc2061eca1541315394ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/7adbfb1220e158cd62540b2137851f368dc15e77
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/lilv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+We are dropping Python support from gamin so nothing is holding us any more.
+Instead of gamin, we will use systemd on Linux and polling on Darwin;
+gamin is the worst backend any way, according to upstream:
 
-diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
-index 04752fd29519..8d429987ad8d 100644
---- a/pkgs/development/libraries/audio/lilv/default.nix
-+++ b/pkgs/development/libraries/audio/lilv/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, lv2, pkgconfig, python, serd, sord, sratom, wafHook }:
-+{ stdenv, fetchurl, lv2, pkgconfig, python3, serd, sord, sratom, wafHook }:
+https://github.com/fail2ban/fail2ban/issues/1330#issuecomment-314429043
+---
+ pkgs/tools/security/fail2ban/default.nix | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
+index 324ac46b0841..1280b4bd3f11 100644
+--- a/pkgs/tools/security/fail2ban/default.nix
++++ b/pkgs/tools/security/fail2ban/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchFromGitHub, python, pythonPackages, gamin }:
++{ stdenv, fetchFromGitHub, fetchpatch, python3, gamin }:
  
- stdenv.mkDerivation rec {
-   pname = "lilv";
-@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0f24cd7wkk5l969857g2ydz2kjjrkvvddg1g87xzzs78lsvq8fy3";
+ let version = "0.10.4"; in
+ 
+-pythonPackages.buildPythonApplication {
++python3.pkgs.buildPythonApplication {
+   pname = "fail2ban";
+   inherit version;
+ 
+@@ -13,8 +13,19 @@ pythonPackages.buildPythonApplication {
+     sha256 = "07ik6rm856q0ic2r7vbg6j3hsdcdgkv44hh5ck0c2y21fqwrck3l";
    };
  
--  nativeBuildInputs = [ pkgconfig wafHook ];
--  buildInputs = [ lv2 python serd sord sratom ];
-+  nativeBuildInputs = [ pkgconfig python3 wafHook ];
-+  buildInputs = [ lv2 serd sord sratom ];
+-  propagatedBuildInputs = [ gamin ]
+-    ++ (stdenv.lib.optional stdenv.isLinux pythonPackages.systemd);
++  patches = [
++    # 0.10.3 supports Python 3 but somehow this got into the way
++    # https://github.com/fail2ban/fail2ban/issues/2255
++    (fetchpatch {
++      url = "https://github.com/fail2ban/fail2ban/commit/657b147c0d7830f3600f3dc7feaa4815a7e19fde.patch";
++      sha256 = "1hrk2x7ssrfhab1wrjk5xw1sxhiv2735glfcp6qcj8x4dss3q7f7";
++    })
++  ];
++
++  pythonPath = with python3.pkgs;
++    stdenv.lib.optionals stdenv.isLinux [
++      systemd
++    ];
  
-   meta = with stdenv.lib; {
-     homepage = http://drobilla.net/software/lilv;
+   preConfigure = ''
+     for i in config/action.d/sendmail*.conf; do
+@@ -33,11 +44,11 @@ pythonPackages.buildPythonApplication {
+     substituteInPlace setup.py --replace /usr/share/doc/ share/doc/
+ 
+     # see https://github.com/NixOS/nixpkgs/issues/4968
+-    ${python}/bin/${python.executable} setup.py install_data --install-dir=$out --root=$out
++    ${python3.interpreter} setup.py install_data --install-dir=$out --root=$out
+   '';
+ 
+   postInstall = let
+-    sitePackages = "$out/lib/${python.libPrefix}/site-packages";
++    sitePackages = "$out/${python3.sitePackages}";
+   in ''
+     # see https://github.com/NixOS/nixpkgs/issues/4968
+     rm -rf ${sitePackages}/etc ${sitePackages}/usr ${sitePackages}/var;
