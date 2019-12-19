@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python: psutil: 5.6.5 -> 5.6.7
-Date: Thu, 19 Dec 2019 12:41:02 +0000
-Message-ID: <75939.patch.cdae3642155f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python: publicsuffix: 1.1.0 -> 1.1.1
+Date: Thu, 19 Dec 2019 12:41:03 +0000
+Message-ID: <75939.patch.3c261ab51b06@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/cdae3642155f2a8b62613c32120ca6d0c74f6bae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/3c261ab51b06c7cbbcf4de09f52a87b1288f6e4a
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psutil/default.nix | 4 ++--
+ pkgs/development/python-modules/publicsuffix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index a3d909bb3d46..388716cb7005 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/publicsuffix/default.nix b/pkgs/development/python-modules/publicsuffix/default.nix
+index 9c90161c6eaa..027b017c23ec 100644
+--- a/pkgs/development/python-modules/publicsuffix/default.nix
++++ b/pkgs/development/python-modules/publicsuffix/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.6.5";
-+  version = "5.6.7";
+   pname = "publicsuffix";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d051532ac944f1be0179e0506f6889833cf96e466262523e57a871de65a15147";
-+    sha256 = "ffad8eb2ac614518bbe3c0b8eb9dffdb3a8d2e3a7d5da51c5b974fb723a5c5aa";
+-    sha256 = "1adx520249z2cy7ykwjr1k190mn2888wqn9jf8qm27ly4qymjxxf";
++    sha256 = "22ce1d65ab6af5e9b2122e2443facdb93fb5c4abf24138099cb10fe7989f43b6";
    };
  
-   # No tests in archive
+ 
