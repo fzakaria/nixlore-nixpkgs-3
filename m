@@ -1,30 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
-Date: Thu, 19 Dec 2019 01:10:45 +0000
-Message-ID: <75900.rc359645555@nixpkgs.nixlore.dev>
-In-Reply-To: <75900.patch.4b3112f8a479@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev> <75900.patch.4b3112f8a479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailutils: 3.2 -> 3.8
+Date: Thu, 19 Dec 2019 01:11:45 +0000
+Message-ID: <75912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#discussion_r359645555
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75912
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bx-python/default.nix b/pkgs/development/python-modules/bx-python/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "bxlab";
-> +    repo = "bx-python";
-> +    rev = "v${version}";
-> +    sha256 = "1i40vmn8n83vqcpqj843riv9vp16s753jc4wc90p0cmrnhmzcv13";
-> +  };
-> +
-> +  buildInputs = [ zlib cython ];
+##### Motivation for this change
 
-```suggestion
-  nativeBuildInputs = [ cython ];
-  buildInputs = [ zlib ];
-```
+Recent versions support python3 :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75912
+base-commit: a417db67dd253a4bddf34406c19245253d425a38
