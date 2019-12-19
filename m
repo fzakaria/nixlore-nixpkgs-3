@@ -1,81 +1,44 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/52] zenity: clean up
-Date: Thu, 19 Dec 2019 08:32:52 +0000
-Message-ID: <75929.patch.54a75e910942@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/52] libdbusmenu-gtk3: do not depend on python2 (via gnome-doc-utils)
+Date: Thu, 19 Dec 2019 08:32:53 +0000
+Message-ID: <75929.patch.d58a42ad78a4@nixpkgs.nixlore.dev>
 In-Reply-To: <75929@nixpkgs.nixlore.dev>
 References: <75929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/54a75e9109420d4cb89f1fe56c28aca5920a09d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/d58a42ad78a44ebc89ccce66ee4e34ad3ba6ac29
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* format with nixpkgs-fmt
-* drop unneeded dependencies
-    * gnome-doc-utils → yelp-tools since 3.6.0
-    * intltool → gettext since 3.16.2
-* move build-time deps to nativeBuildInputs
-* add metadata
 ---
- pkgs/desktops/gnome-3/core/zenity/default.nix | 34 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libdbusmenu/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/zenity/default.nix b/pkgs/desktops/gnome-3/core/zenity/default.nix
-index 5023ffce6b96..16ef06d8d9df 100644
---- a/pkgs/desktops/gnome-3/core/zenity/default.nix
-+++ b/pkgs/desktops/gnome-3/core/zenity/default.nix
-@@ -1,5 +1,15 @@
--{ stdenv, fetchurl, pkgconfig, libxml2, libxslt, gnome3, gtk3
--, gnome-doc-utils, intltool, libX11, which, itstool, wrapGAppsHook }:
-+{ stdenv
-+, fetchurl
-+, pkgconfig
-+, libxml2
-+, gnome3
-+, gtk3
-+, yelp-tools
-+, gettext
-+, libX11
-+, itstool
-+, wrapGAppsHook
-+}:
+diff --git a/pkgs/development/libraries/libdbusmenu/default.nix b/pkgs/development/libraries/libdbusmenu/default.nix
+index a7bfe7f17a24..770e95472ea5 100644
+--- a/pkgs/development/libraries/libdbusmenu/default.nix
++++ b/pkgs/development/libraries/libdbusmenu/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, lib, file
+ , pkgconfig, intltool
+ , glib, dbus-glib, json-glib
+-, gobject-introspection, vala, gnome-doc-utils
++, gobject-introspection, vala
+ , gtkVersion ? null, gtk2 ? null, gtk3 ? null }:
  
- stdenv.mkDerivation rec {
-   pname = "zenity";
-@@ -10,13 +20,19 @@ stdenv.mkDerivation rec {
-     sha256 = "15fdh8xfdhnwcynyh4byx3mrjxbyprqnwxzi7qn3g5wwaqryg1p7";
+ with lib;
+@@ -18,11 +18,10 @@ stdenv.mkDerivation rec {
+     sha256 = "12l7z8dhl917iy9h02sxmpclnhkdjryn08r8i4sr8l3lrlm4mk5r";
    };
  
--  preBuild = ''
--    mkdir -p $out/include
--  '';
-+  nativeBuildInputs = [
-+    pkgconfig
-+    gettext
-+    yelp-tools
-+    itstool
-+    libxml2
-+    wrapGAppsHook
-+  ];
+-  nativeBuildInputs = [ vala pkgconfig intltool ];
++  nativeBuildInputs = [ vala pkgconfig intltool gobject-introspection ];
  
--  buildInputs = [ gtk3 libxml2 libxslt libX11 itstool ];
--
--  nativeBuildInputs = [ pkgconfig intltool gnome-doc-utils which wrapGAppsHook ];
-+  buildInputs = [
-+    gtk3
-+    libX11
-+  ];
+   buildInputs = [
+     glib dbus-glib json-glib
+-    gobject-introspection gnome-doc-utils
+   ] ++ optional (gtkVersion != null) (if gtkVersion == "2" then gtk2 else gtk3);
  
-   passthru = {
-     updateScript = gnome3.updateScript {
-@@ -26,6 +42,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
-+    description = "Tool to display dialogs from the commandline and shell scripts";
-+    homepage = "https://wiki.gnome.org/Projects/Zenity";
-     platforms = platforms.linux;
-     maintainers = gnome3.maintainers;
-   };
+   postPatch = ''
