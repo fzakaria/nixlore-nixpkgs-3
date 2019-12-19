@@ -1,37 +1,29 @@
-From: "gustavderdrache" <gustavderdrache@users.noreply.github.com>
+From: "gustavderdrache" <aford@forumone.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oniguruma: set CMake flags for static builds
-Date: Thu, 19 Dec 2019 15:20:00 +0000
-Message-ID: <75950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oniguruma: set CMake flags for static builds
+Date: Thu, 19 Dec 2019 15:20:01 +0000
+Message-ID: <75950.patch.468d752667cf@nixpkgs.nixlore.dev>
+In-Reply-To: <75950@nixpkgs.nixlore.dev>
+References: <75950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75950/commits/468d752667cf3c44639f220ea4e63747d7343054
 X-GitHub-Login: gustavderdrache
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change makes it possible to build oniguruma statically, based on what I found in the [CMakeLists.txt](https://github.com/kkos/oniguruma/blob/master/CMakeLists.txt#L9). Ultimately this unblocks my building PHP 7.4 statically (since multibyte support requires oniguruma now).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75950
-base-commit: fd9a8608ab8803ed43734bec30a7d602fd00d1df
+ pkgs/top-level/static.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index 687086b6ed3b..33cd6c47f7fb 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -243,4 +243,6 @@ in {
+   ) super.ocaml-ng;
+   
+   python27 = super.python27.override { static = true; };
++
++  oniguruma = super.oniguruma.overrideAttrs (_: { cmakeFlags = ["-DBUILD_SHARED_LIBS=OFF"]; });
+ }
