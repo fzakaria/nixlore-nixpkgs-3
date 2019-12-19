@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python: dulwich: 0.19.13 -> 0.19.14
-Date: Thu, 19 Dec 2019 12:40:35 +0000
-Message-ID: <75939.patch.3faaedb21204@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python: Faker: 2.0.4 -> 2.0.5
+Date: Thu, 19 Dec 2019 12:40:36 +0000
+Message-ID: <75939.patch.0db10cfc26f8@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/3faaedb21204953ed6c6e4aae5362777ba0e53a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/0db10cfc26f8fa444a1c21a5e649e785783516d5
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
+ pkgs/development/python-modules/faker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index ae6507c44428..785f37144bec 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -4,12 +4,12 @@
- , git, glibcLocales }:
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index f9155187ca30..8daa637724d7 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -17,11 +17,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
  
  buildPythonPackage rec {
--  version = "0.19.13";
-+  version = "0.19.14";
-   pname = "dulwich";
+   pname = "Faker";
+-  version = "2.0.4";
++  version = "2.0.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "aa628449c5f594a9a282f4d9e5993fef65481ef5e3b9b6c52ff31200f8f5dc95";
-+    sha256 = "d1320232c859ab086fff79eee8fa6ddbcbcbe01ff0c64c9bed48eca470b00b46";
+-    sha256 = "6327c665c0d8721280b3036d9c9e851c60092bc1f30c8394cc433f8723e2bda5";
++    sha256 = "29093e61f12745150774fd05ab499e87252a4fa51ed51e45c40179e854f87925";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   nativeBuildInputs = [ pytestrunner ];
