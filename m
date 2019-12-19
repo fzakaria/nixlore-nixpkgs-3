@@ -1,23 +1,26 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oniguruma: set CMake flags for static builds
+Subject: Container network interfaces dependency loop
 Date: Thu, 19 Dec 2019 15:37:41 +0000
-Message-ID: <75950.rc359923980@nixpkgs.nixlore.dev>
-In-Reply-To: <75950.patch.8445a0f803a7@nixpkgs.nixlore.dev>
-References: <75950@nixpkgs.nixlore.dev> <75950.patch.8445a0f803a7@nixpkgs.nixlore.dev>
+Message-ID: <75951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75950#discussion_r359923980
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75951
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-> @@ -243,4 +243,6 @@ in {
->    ) super.ocaml-ng;
->    
->    python27 = super.python27.override { static = true; };
-> +
-> +  oniguruma = super.oniguruma.overrideAttrs (_: { cmakeFlags = ["-DBUILD_SHARED_LIBS=OFF"]; });
+To be able to view this problem through a more concrete lens, I have the following situation:
 
-I think it is more standard for these sort of per-package overrides to be documented in the package  definition itself. That said, I'm not certain why these other ones are in here :)
+- I have a VPN service which requires internet access to download some configuration files (at least on the first start)
+- I am running this in a container
+- a container is not up until its services are up (?)
+- (the problem is here!) the host does not enable the host side veth until the container is up, in a post-script, see: https://github.com/NixOS/nixpkgs/blob/c3b0e1268a3786b0ec00f1bd6accca5b1d57d550/nixos/modules/virtualisation/containers.nix#L198
+- if the host side veth is not configured the container has no internet
+
+Therefore, the vpn cannot download the configuration files until the vpn is up, contradiction.
+
+~~I did a dirty hack of just dumping the postscript into the prescript so the interface is brought up properly on time, and this seems to work~~ (did it in the wrong place, don't have a solution yet) - but is there a better solution? Will pre-activating the interface break anything? Is there some refactoring possible in the above linked implementation?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75951
