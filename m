@@ -1,29 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.snap-server: patch for network >= 3.0
-Date: Thu, 19 Dec 2019 07:16:26 +0000
-Message-ID: <75882.rc359715078@nixpkgs.nixlore.dev>
-In-Reply-To: <75882.rc359647127@nixpkgs.nixlore.dev>
-References: <75882@nixpkgs.nixlore.dev> <75882.rc359647127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages: 3.6.0-beta5 -> 3.6.0-rc1
+Date: Thu, 19 Dec 2019 07:27:05 +0000
+Message-ID: <75924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75882#discussion_r359715078
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75924
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1327,4 +1327,15 @@ self: super: {
-> [...]
-> +    patches = [(pkgs.fetchpatch {
-> +      url = https://github.com/snapframework/snap-server/pull/126/commits/4338fe15d68e11e3c7fd0f9862f818864adc1d45.patch;
-> +      sha256 = "1nlw9lckm3flzkmhkzwc7zxhdh9ns33w8p8ds8nf574nqr5cr8bv";
-> +    })
-> +    (pkgs.fetchpatch {
-> +      url = https://github.com/snapframework/snap-server/pull/126/commits/410de2df123b1d56b3093720e9c6a1ad79fe9de6.patch;
-> +      sha256 = "08psvw0xny64q4bw1nwg01pkzh01ak542lw6k1ps7cdcwaxk0n94";
-> +    })];
+###### Things done
 
-When reviewing bumps to packages, it's a lot easier to just read the comments to see if they are relevant, rather than having to copy a link into a browser, skim, digest the material, then make a determination.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That being said, please use comments to describe what the patches are fixing
+###### Notify maintainers
+
+cc @primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75924
+base-commit: 7315dc071c901b83dfcacb5536f32699b2cb610a
