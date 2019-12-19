@@ -1,73 +1,36 @@
-From: "Robert Djubek" <envy1988@gmail.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glirc: init at 2.33.1
-Date: Thu, 19 Dec 2019 14:42:48 +0000
-Message-ID: <75945.patch.19299f65bffc@nixpkgs.nixlore.dev>
-In-Reply-To: <75945@nixpkgs.nixlore.dev>
-References: <75945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Merge pull request #75946 from davidtwco/computecpp-init
+Date: Thu, 19 Dec 2019 14:47:04 +0000
+Message-ID: <75946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75945/commits/19299f65bffc78ff4de92279206cee1db82904fb
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75946
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haskellPackages.glirc is a "Console IRC Client." I've added a doJailbreak
-to fix the build (thanks @infinisil) and added it to top-level/all-packages.nix
-so people can find and install it as they would normally.
+###### Motivation for this change
+Adds package for [ComputeCpp](https://www.codeplay.com/products/computesuite/computecpp).
 
-Would be nice to make this build in a way that allows the OTR extension to be
-enabled. One thing at a time....
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc me!
+
 ---
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix.yaml            | 3 ++-
- pkgs/top-level/all-packages.nix                               | 2 ++
- 3 files changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 90030c0c8d1a..4b2e526f6dc2 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1327,4 +1327,8 @@ self: super: {
-   haskell-lsp_0_18_0_0 = super.haskell-lsp_0_18_0_0.override { haskell-lsp-types = self.haskell-lsp-types_0_18_0_0; };
-   lsp-test_0_8_2_0 = (dontCheck super.lsp-test_0_8_2_0).override { haskell-lsp = self.haskell-lsp_0_18_0_0; };
- 
-+  # 2019-12-19 - glirc wants regex-tdfa >=1.3 which results in errors with regex-base which errors more
-+  # hoping to make a proper derivation with plugins enabled and more reliable building -- kiwi
-+  glirc = doJailbreak super.glirc;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 4fcf5e785cc6..9e9e622f7fa5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2575,6 +2575,8 @@ package-maintainers:
-     - elm-export-persistent
-     - pipes-mongodb
-     - streaming-wai
-+  kiwi:
-+    - glirc
-   psibi:
-     - path-pieces
-     - persistent
-@@ -5080,7 +5082,6 @@ broken-packages:
-   - gli
-   - glicko
-   - glider-nlp
--  - glirc
-   - GLMatrix
-   - glob-posix
-   - global
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d71a039199cb..c02845e3d80a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11621,6 +11621,8 @@ in
- 
-   glib-networking = callPackage ../development/libraries/glib-networking {};
- 
-+  glirc = haskell.lib.justStaticExecutables haskellPackages.glirc;
-+
-   gom = callPackage ../development/libraries/gom { };
- 
-   ace = callPackage ../development/libraries/ace { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/75946
+base-commit: 15dbf5221f59d9a8dbb0fa2473e22d4e3621cbc6
