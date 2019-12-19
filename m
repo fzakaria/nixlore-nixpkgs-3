@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python: spyder: 3.3.6 -> 4.0.0
-Date: Thu, 19 Dec 2019 19:35:45 +0000
-Message-ID: <76059.patch.5c8cbf976231@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python: SQLObject: 3.7.3 -> 3.8.0
+Date: Thu, 19 Dec 2019 19:35:46 +0000
+Message-ID: <76059.patch.bd1ccf2abe81@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/5c8cbf976231b06ac768c87d1dfe258164ead9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/bd1ccf2abe81cdd9d436207c69a624539d39f62c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spyder/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlobject/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index b707d4a0abc1..47094fcb9933 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
+index 52b2fad62a21..05dab8d0265e 100644
+--- a/pkgs/development/python-modules/sqlobject/default.nix
++++ b/pkgs/development/python-modules/sqlobject/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "spyder";
--  version = "3.3.6";
-+  version = "4.0.0";
+   pname = "SQLObject";
+-  version = "3.7.3";
++  version = "3.8.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1z7qw1h3rhca12ycv8xrzw6z2gf81v0j6lfq9kpwh472w4vk75v1";
-+    sha256 = "f2bfece9743188e3d1da68f02271a7c6eb7f0a3b692c3df4952458ab96b037a8";
+-    sha256 = "0dgzmzdv3alfdqcrl4x0xf9161ls80h33rnqbz0yhmfpkjg99b9n";
++    sha256 = "00fb93313067cdbe52fe436eef1e79038b42c969cf44016b24f9eae0511db2d7";
    };
  
-   nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
+   checkInputs = [ pytest ];
