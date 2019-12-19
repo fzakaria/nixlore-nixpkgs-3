@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python: pybullet: 2.5.8 -> 2.6.0
-Date: Thu, 19 Dec 2019 19:34:53 +0000
-Message-ID: <76059.patch.76accbec9942@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python: pycares: 3.0.0 -> 3.1.0
+Date: Thu, 19 Dec 2019 19:34:54 +0000
+Message-ID: <76059.patch.6a6a2a5187f6@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/76accbec9942f1267e102f361205c6865b9658af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/6a6a2a5187f6c41a134d57ea7c3d2a535d0c698e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybullet/default.nix | 4 ++--
+ pkgs/development/python-modules/pycares/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybullet/default.nix b/pkgs/development/python-modules/pybullet/default.nix
-index b17e8a5aa94a..d0fc6709c2e3 100644
---- a/pkgs/development/python-modules/pybullet/default.nix
-+++ b/pkgs/development/python-modules/pybullet/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
+index f68a10d6186e..22f519c04865 100644
+--- a/pkgs/development/python-modules/pycares/default.nix
++++ b/pkgs/development/python-modules/pycares/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "pybullet";
--  version = "2.5.8";
-+  version = "2.6.0";
+   pname = "pycares";
+-  version = "3.0.0";
++  version = "3.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5824e902e0dd8bf7177ce5d9e038c6b04be65f72621fe13f93ec15c9d9c85a49";
-+    sha256 = "5a75a4fc828f59a538e6b6381cfb37019193829beca4da2acf8cd0a749cf63b8";
+-    sha256 = "b253f5dcaa0ac7076b79388a3ac80dd8f3bd979108f813baade40d3a9b8bf0bd";
++    sha256 = "663c000625725d3a63466a674df4ee7f62bf8ca1ae8a0b87a6411eb811e0e794";
    };
  
-   buildInputs = [
+   buildInputs = [ c-ares ];
