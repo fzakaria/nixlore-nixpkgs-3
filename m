@@ -1,27 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: fix web login
-Date: Thu, 19 Dec 2019 20:52:15 +0000
-Message-ID: <76056.rc360111281@nixpkgs.nixlore.dev>
-In-Reply-To: <76056.rc360098110@nixpkgs.nixlore.dev>
-References: <76056@nixpkgs.nixlore.dev> <76056.rc360098110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set major updates
+Date: Thu, 19 Dec 2019 20:52:52 +0000
+Message-ID: <76059.c567672105@nixpkgs.nixlore.dev>
+In-Reply-To: <76059@nixpkgs.nixlore.dev>
+References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#discussion_r360111281
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059#issuecomment-567672105
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-> @@ -95,9 +95,28 @@ in mkDerivation {
-> [...]
->  
-> -    ln -s $out/share/zoom-us/zoom $out/bin/zoom-us
-> +
-> +    # Do the manual Qt wrapping, because existing hook doesn't support our usecase
-> +    qtWrapperArgs+=(--prefix XDG_DATA_DIRS : "$out/share/zoom-us")
-> +
-> +    find "$out/share/zoom-us" ! -type d -executable -print0 | while IFS= read -r -d "" file; do
-> +      patchelf --print-interpreter "$file" >/dev/null 2>&1 || continue
+there's a PR to fix imgaug here: https://github.com/NixOS/nixpkgs/pull/67494
+gym doesn't need it unless it's bumped
+and baselines currently removes it from the install_requires
 
-right! thanks
+Although eventually, we should add it. I just don't have the will right now.
