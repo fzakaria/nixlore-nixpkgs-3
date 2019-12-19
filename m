@@ -1,40 +1,41 @@
 From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode.extensions.scala-lang.scala: init at 0.3.8
-Date: Thu, 19 Dec 2019 21:14:56 +0000
-Message-ID: <76066.patch.ef90184df715@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode.extensions.scalameta.metals: init at 1.6.3
+Date: Thu, 19 Dec 2019 21:14:57 +0000
+Message-ID: <76066.patch.211a38e50f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <76066@nixpkgs.nixlore.dev>
 References: <76066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76066/commits/ef90184df71531c59c1333bfb99c0ca75d82881e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76066/commits/211a38e50f0f8bb1ba3f44b18af77962a73fb019
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 5d4fafacadde..809337d8d513 100644
+index 809337d8d513..d5c1f8be25b5 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -138,6 +138,17 @@ in
+@@ -150,6 +150,18 @@ in
      };
    };
  
-+  scala-lang.scala = buildVscodeMarketplaceExtension {
++  scalameta.metals = buildVscodeMarketplaceExtension {
 +    mktplcRef = {
-+      name = "scala";
-+      publisher = "scala-lang";
-+      version = "0.3.8";
-+      sha256 = "17dl10m3ayf57sqgil4mr9fjdm7i8gb5clrs227b768pp2d39ll9";
++      name = "metals";
++      publisher = "scalameta";
++      version = "1.6.3";
++      sha256 = "1mc3awybzd2ql1b86inirhsw3j2c7cs0b0nvbjp38jjpq674bmj7";
 +    };
 +    meta = {
-+      license = stdenv.lib.licenses.mit;
++      license = stdenv.lib.licenses.asl20;
 +    };
 +  };
- 
++
    skyapps.fish-vscode = buildVscodeMarketplaceExtension {
      mktplcRef = {
+       name = "fish-vscode";
