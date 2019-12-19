@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python: SQLObject: 3.7.3 -> 3.8.0
-Date: Thu, 19 Dec 2019 19:35:46 +0000
-Message-ID: <76059.patch.bd1ccf2abe81@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python: starfish: 0.1.9 -> 0.1.10
+Date: Thu, 19 Dec 2019 19:35:47 +0000
+Message-ID: <76059.patch.d37f9a3575ae@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/bd1ccf2abe81cdd9d436207c69a624539d39f62c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/d37f9a3575aed4eb3bef6b6037093768af562557
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlobject/default.nix | 4 ++--
+ pkgs/development/python-modules/starfish/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
-index 52b2fad62a21..05dab8d0265e 100644
---- a/pkgs/development/python-modules/sqlobject/default.nix
-+++ b/pkgs/development/python-modules/sqlobject/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/starfish/default.nix b/pkgs/development/python-modules/starfish/default.nix
+index 38934d9497ad..8fc0a23b065f 100644
+--- a/pkgs/development/python-modules/starfish/default.nix
++++ b/pkgs/development/python-modules/starfish/default.nix
+@@ -26,11 +26,11 @@
  
  buildPythonPackage rec {
-   pname = "SQLObject";
--  version = "3.7.3";
-+  version = "3.8.0";
+   pname = "starfish";
+-  version = "0.1.9";
++  version = "0.1.10";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0dgzmzdv3alfdqcrl4x0xf9161ls80h33rnqbz0yhmfpkjg99b9n";
-+    sha256 = "00fb93313067cdbe52fe436eef1e79038b42c969cf44016b24f9eae0511db2d7";
+-    sha256 = "02002b908572fcd2c7471475936a6c375f143d15df871399ce86ced6d7aef865";
++    sha256 = "0340e37b732e184081b150f21bbbd4eed3643ab49f74633b9c4d827bda663235";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [
