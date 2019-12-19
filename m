@@ -1,30 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.snap-server: patch for network >= 3.0
-Date: Thu, 19 Dec 2019 07:49:08 +0000
-Message-ID: <75882.rc359724099@nixpkgs.nixlore.dev>
-In-Reply-To: <75882.patch.f8a4352aec46@nixpkgs.nixlore.dev>
-References: <75882@nixpkgs.nixlore.dev> <75882.patch.f8a4352aec46@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio: add missing emulator dependency
+Date: Thu, 19 Dec 2019 07:49:30 +0000
+Message-ID: <75925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75882#discussion_r359724099
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75925
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1327,4 +1327,17 @@ self: super: {
-> [...]
-> +  # apply patches from https://github.com/snapframework/snap-server/pull/126
-> +  # manually until they are accepted upstream
-> +  snap-server = overrideCabal super.snap-server (drv: {
-> +    patches = [(pkgs.fetchpatch {
-> +      url = https://github.com/snapframework/snap-server/pull/126/commits/4338fe15d68e11e3c7fd0f9862f818864adc1d45.patch;
-> +      sha256 = "1nlw9lckm3flzkmhkzwc7zxhdh9ns33w8p8ds8nf574nqr5cr8bv";
-> +    })
-> +    (pkgs.fetchpatch {
+###### Motivation for this change
 
-```suggestion
-    # prefer fdSocket over unsafeFdSocket
-    (pkgs.fetchpatch {
-```
+New versions of android emulator require libuuid which is missing from current FHS environment
+Similar to recent PR https://github.com/NixOS/nixpkgs/pull/70857
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75925
+base-commit: 7315dc071c901b83dfcacb5536f32699b2cb610a
