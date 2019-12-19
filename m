@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hplip: python2 -> python3
-Date: Thu, 19 Dec 2019 01:51:01 +0000
-Message-ID: <75910.rc359653869@nixpkgs.nixlore.dev>
-In-Reply-To: <75910.patch.821d50e3042e@nixpkgs.nixlore.dev>
-References: <75910@nixpkgs.nixlore.dev> <75910.patch.821d50e3042e@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2019 01:53:55 +0000
+Message-ID: <75910.rc359654462@nixpkgs.nixlore.dev>
+In-Reply-To: <75910.rc359653869@nixpkgs.nixlore.dev>
+References: <75910@nixpkgs.nixlore.dev> <75910.rc359653869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75910#discussion_r359653869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75910#discussion_r359654462
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      pillow
 >      pygobject2
 
-Does this really use old pygobject bindings? I feel like this dependency would be really out of date (something something 2010)
+There's a distros.dat file that suggests you can use different version of that library `pygobject3`.
