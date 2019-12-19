@@ -1,26 +1,20 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Container network interfaces dependency loop
-Date: Thu, 19 Dec 2019 15:37:41 +0000
-Message-ID: <75951@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 79: aspell-0.60.6.1: 1 advisory
+Date: Thu, 19 Dec 2019 15:37:58 +0000
+Message-ID: <75952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75951
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75952
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be able to view this problem through a more concrete lens, I have the following situation:
+[search](https://search.nix.gsc.io/?q=aspell&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=aspell+in%3Apath&type=Code)
 
-- I have a VPN service which requires internet access to download some configuration files (at least on the first start)
-- I am running this in a container
-- a container is not up until its services are up (?)
-- (the problem is here!) the host does not enable the host side veth until the container is up, in a post-script, see: https://github.com/NixOS/nixpkgs/blob/c3b0e1268a3786b0ec00f1bd6accca5b1d57d550/nixos/modules/virtualisation/containers.nix#L198
-- if the host side veth is not configured the container has no internet
+* [ ] [CVE-2019-17544](https://nvd.nist.gov/vuln/detail/CVE-2019-17544) CVSSv3=9.1 (nixos-19.03)
 
-Therefore, the vpn cannot download the configuration files until the vpn is up, contradiction.
-
-~~I did a dirty hack of just dumping the postscript into the prescript so the interface is brought up properly on time, and this seems to work~~ (did it in the wrong place, don't have a solution yet) - but is there a better solution? Will pre-activating the interface break anything? Is there some refactoring possible in the above linked implementation?
+Scanned versions: nixos-19.03: d1dff0bcd9f. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75951
+GitHub: https://github.com/NixOS/nixpkgs/issues/75952
