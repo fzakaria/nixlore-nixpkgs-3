@@ -1,19 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kbfs, nixos/keybase, nixos/kbfs: fix KBFS, add enableRedirector option
-Date: Thu, 19 Dec 2019 09:28:08 +0000
-Message-ID: <75922.r334502132@nixpkgs.nixlore.dev>
-In-Reply-To: <75922@nixpkgs.nixlore.dev>
-References: <75922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Updates poetry, cachy, and clikit
+Date: Thu, 19 Dec 2019 09:53:13 +0000
+Message-ID: <75873.c567418578@nixpkgs.nixlore.dev>
+In-Reply-To: <75873@nixpkgs.nixlore.dev>
+References: <75873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75922#pullrequestreview-334502132
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75873#issuecomment-567418578
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+@GrahamcOfBorg build python3Packages.poetry python3Packages.cachy python3Packages.clikit
