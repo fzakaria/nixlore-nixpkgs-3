@@ -1,74 +1,41 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ghc: always use llvm with iOS
-Date: Thu, 19 Dec 2019 22:43:57 +0000
-Message-ID: <76070.patch.036cef94733d@nixpkgs.nixlore.dev>
-In-Reply-To: <76070@nixpkgs.nixlore.dev>
-References: <76070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] WIP: nixos/vagrant-virtualbox-image: init
+Date: Thu, 19 Dec 2019 22:44:41 +0000
+Message-ID: <76071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76070/commits/036cef94733d2af03f3732eb8673cf0744303972
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76071
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even when building for the simulator.
----
- pkgs/development/compilers/ghc/8.4.4.nix | 2 +-
- pkgs/development/compilers/ghc/8.6.5.nix | 2 +-
- pkgs/development/compilers/ghc/8.8.1.nix | 2 +-
- pkgs/development/compilers/ghc/head.nix  | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+Introduce a new vagrant profile
 
-diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
-index 52fb926cdc68..96ad43e2e054 100644
---- a/pkgs/development/compilers/ghc/8.4.4.nix
-+++ b/pkgs/development/compilers/ghc/8.4.4.nix
-@@ -7,7 +7,7 @@
- 
- , libiconv ? null, ncurses
- 
--, useLLVM ? !stdenv.targetPlatform.isx86 || (stdenv.targetPlatform.isMusl && stdenv.hostPlatform != stdenv.targetPlatform)
-+, useLLVM ? !stdenv.targetPlatform.isx86 || (stdenv.targetPlatform.isMusl && stdenv.hostPlatform != stdenv.targetPlatform) || stdenv.targetPlatform.isiOS
- , # LLVM is conceptually a run-time-only depedendency, but for
-   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
-   # build-time dependency too.
-diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
-index cdbcb8e1aedc..ae6a870bd4ee 100644
---- a/pkgs/development/compilers/ghc/8.6.5.nix
-+++ b/pkgs/development/compilers/ghc/8.6.5.nix
-@@ -10,7 +10,7 @@
- , # GHC can be built with system libffi or a bundled one.
-   libffi ? null
- 
--, useLLVM ? !stdenv.targetPlatform.isx86
-+, useLLVM ? !stdenv.targetPlatform.isx86 || stdenv.targetPlatform.isiOS
- , # LLVM is conceptually a run-time-only depedendency, but for
-   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
-   # build-time dependency too.
-diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
-index 95bbab3cb3e1..5719548a0121 100644
---- a/pkgs/development/compilers/ghc/8.8.1.nix
-+++ b/pkgs/development/compilers/ghc/8.8.1.nix
-@@ -10,7 +10,7 @@
- , # GHC can be built with system libffi or a bundled one.
-   libffi ? null
- 
--, useLLVM ? !stdenv.targetPlatform.isx86
-+, useLLVM ? !stdenv.targetPlatform.isx86 || stdenv.targetPlatform.isiOS
- , # LLVM is conceptually a run-time-only depedendency, but for
-   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
-   # build-time dependency too.
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index b78f5bc2204c..159e05fa7770 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -7,7 +7,7 @@
- 
- , libiconv ? null, ncurses
- 
--, useLLVM ? !stdenv.targetPlatform.isx86
-+, useLLVM ? !stdenv.targetPlatform.isx86 || stdenv.targetPlatform.isiOS
- , # LLVM is conceptually a run-time-only depedendency, but for
-   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
-   # build-time dependency too.
+Build vagrant boxes directly out of nixos configurations instead of using packer like in nix-community/nixbox project.
+
+This is untested for now as I don't have a virtualbox setup at the moment.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76071
+base-commit: 2783a1025a92708bdc769678a835ad66c0f9d03c
