@@ -1,27 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
-Date: Thu, 19 Dec 2019 03:36:06 +0000
-Message-ID: <75900.rc359673559@nixpkgs.nixlore.dev>
-In-Reply-To: <75900.rc359645555@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev> <75900.rc359645555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: python2 -> python3
+Date: Thu, 19 Dec 2019 03:39:21 +0000
+Message-ID: <75910.c567317747@nixpkgs.nixlore.dev>
+In-Reply-To: <75910@nixpkgs.nixlore.dev>
+References: <75910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#discussion_r359673559
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75910#issuecomment-567317747
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bx-python/default.nix b/pkgs/development/python-modules/bx-python/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "bxlab";
-> +    repo = "bx-python";
-> +    rev = "v${version}";
-> +    sha256 = "1i40vmn8n83vqcpqj843riv9vp16s753jc4wc90p0cmrnhmzcv13";
-> +  };
-> +
-> +  buildInputs = [ zlib cython ];
-
-Thanks for the review, fixed this and the commit messages.
+@grahamc I tested a few binaries and got an import error `dbus.service`. I believe we're missing `dbus-python`. I first thought it was there but the `with python3Packages` had me fooled on the attr name.
