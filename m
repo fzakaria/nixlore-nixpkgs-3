@@ -1,15 +1,15 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] blast: init at 2.10.0
-Date: Thu, 19 Dec 2019 14:34:33 +0000
-Message-ID: <61430.c567513933@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2019 22:01:06 +0000
+Message-ID: <61430.c567694424@nixpkgs.nixlore.dev>
 In-Reply-To: <61430@nixpkgs.nixlore.dev>
 References: <61430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#issuecomment-567513933
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#issuecomment-567694424
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right. Disabled tests.
+@GrahamcOfBorg build blast
