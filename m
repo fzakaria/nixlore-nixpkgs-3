@@ -1,51 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sondr3" <sondr3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Numerous games crashing on 19.09 exclusively
-Date: Thu, 19 Dec 2019 16:38:58 +0000
-Message-ID: <75776.c567566085@nixpkgs.nixlore.dev>
-In-Reply-To: <75776@nixpkgs.nixlore.dev>
-References: <75776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: 2.0.18 -> 2.0.19
+Date: Thu, 19 Dec 2019 16:45:29 +0000
+Message-ID: <76044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75776#issuecomment-567566085
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76044
+X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> same wine version as the working one on 19.03
+###### Motivation for this change
 
-So, if you go back to nixos 19.03, I mean like right now, does it work? Because if it does not, it could be a hardware bug or something else (besides wine) that changed in the 19.09 upgrade.
+###### Things done
 
-The first log show pretty clearly (thanks wine) that the crash happens in libvulkan_radeon.so, mesa.
-I don't see any relevant error in the other logs, except in total war: warhammer 2, which confirms the same error caused by mesa.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-If you can downgrade only mesa and confirm the crash goes away I'd say it's a bug in mesa and should be reported upstream. To do this try installing the 19.03 channel, if you don't have it already:
+###### Notify maintainers
 
-    $ sudo nix-channel --add https://nixos.org/channels/nixos-19.03 nixos-19.03
+cc @rvolosatovs @benpye
 
-then import this expression into your configuration.nix and rebuild
-```nix
-{ config, lib, pkgs, }:
-
-with lib;
-
-let
-  
-  oldPkgs = import <nixos-19.03> { };
-
-  makePackage = p: pkgs.buildEnv {
-    name = "mesa-drivers+txc-${p.mesa.version}";
-    paths =
-      [ p.mesa.drivers
-        p.libtxc_dxtn_s2tc
-      ];
-  };
-
-in
-
-{
-  hardware.opengl.package   = mkDefault (makePackage oldPkgs);
-  hardware.opengl.package32 = mkDefault (makePackage oldPkgs.pkgsi686Linux);
-}
-```
-I have never tried this so I'm not 100% sure this works.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76044
+base-commit: c0c65fe83c9cca5d66a7b75bfd4b5e0c6c63d32f
