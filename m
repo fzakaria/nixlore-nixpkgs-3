@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python: awkward: 0.12.16 -> 0.12.17
-Date: Thu, 19 Dec 2019 12:40:22 +0000
-Message-ID: <75939.patch.a4d9e8663cf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python: aws-xray-sdk: 2.4.2 -> 2.4.3
+Date: Thu, 19 Dec 2019 12:40:23 +0000
+Message-ID: <75939.patch.3eaba28f6063@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/a4d9e8663cf1c6411908c34dcbad771f1d7160bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/3eaba28f6063b2da464957354c7a62b5d71566f6
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
+ pkgs/development/python-modules/aws-xray-sdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index 5757b7fb15c9..2c5d562657b6 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/aws-xray-sdk/default.nix b/pkgs/development/python-modules/aws-xray-sdk/default.nix
+index 8c4215322883..c0ca69085862 100644
+--- a/pkgs/development/python-modules/aws-xray-sdk/default.nix
++++ b/pkgs/development/python-modules/aws-xray-sdk/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "awkward";
--  version = "0.12.16";
-+  version = "0.12.17";
+   pname = "aws-xray-sdk";
+-  version = "2.4.2";
++  version = "2.4.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "df5380b96dc9c1b129e68057578e4a2d42d9b73a0ae97ff263a9072baf8f7a5e";
-+    sha256 = "f794c926e726b3545035ffcb8e6defe6a4ea975c6266c0154024e4591739a253";
+-    sha256 = "ce4adb60fe67ebe91f2fc57d5067b4e44df6e233652987be4fb2e549688cf9fe";
++    sha256 = "263a38f3920d9dc625e3acb92e6f6d300f4250b70f538bd009ce6e485676ab74";
    };
  
-   nativeBuildInputs = [ pytestrunner ];
+   propagatedBuildInputs = [
