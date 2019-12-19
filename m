@@ -1,15 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set major updates
-Date: Thu, 19 Dec 2019 20:51:05 +0000
-Message-ID: <76059.c567671481@nixpkgs.nixlore.dev>
-In-Reply-To: <76059@nixpkgs.nixlore.dev>
-References: <76059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: fix web login
+Date: Thu, 19 Dec 2019 20:51:44 +0000
+Message-ID: <76056.rc360111064@nixpkgs.nixlore.dev>
+In-Reply-To: <76056.rc360092260@nixpkgs.nixlore.dev>
+References: <76056@nixpkgs.nixlore.dev> <76056.rc360092260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059#issuecomment-567671481
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#discussion_r360111064
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the only packages i can think of that use opencv-python are imgaug, baselines, and gym
+> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+> @@ -81,7 +81,7 @@ in mkDerivation {
+>      # Desktop File
+>      cp ${desktopIntegration}/us.zoom.Zoom.desktop $out/share/applications
+>      substituteInPlace $out/share/applications/us.zoom.Zoom.desktop \
+> -        --replace "Exec=zoom" "Exec=$out/bin/zoom-us"
+> +        --replace "Exec=zoom" "Exec=$out/share/zoom-us/ZoomLauncher"
+
+actually, you're right here.
