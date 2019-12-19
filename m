@@ -1,23 +1,41 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glirc: init at 2.33.1
-Date: Thu, 19 Dec 2019 14:53:40 +0000
-Message-ID: <75945.c567521218@nixpkgs.nixlore.dev>
-In-Reply-To: <75945@nixpkgs.nixlore.dev>
-References: <75945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcl: fix dangling symlink
+Date: Thu, 19 Dec 2019 14:55:39 +0000
+Message-ID: <75947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75945#issuecomment-567521218
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75947
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kiwi Thanks for this PR.
+###### Motivation for this change
 
-Could you rebase this on top of the `haskell-updates` branch?
+The recent weechat version update fails to build on Darwin now.  They
+changed how the TCL library is detected, and it is now attempting to
+link against the dangling symlink, causing the build to fail.
 
-Also, if you'd like this to never be marked broken, you can add yourself as a maintainer for this package:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/bf29ba5a7fc1f08c109d94dc9d083927c0aa50cc/pkgs/development/haskell-modules/configuration-hackage2nix.yaml#L2538
+Verified that the derivation's hash does not change on Linux.
 
-We would expect you to fix up `glirc` if it ever breaks in the future.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vrthra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75947
+base-commit: 859b51598b1ddc31d80e8ab541be75d0c9f00a67
