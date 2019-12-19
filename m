@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python: uamqp: 1.2.4 -> 1.2.5
-Date: Thu, 19 Dec 2019 19:36:01 +0000
-Message-ID: <76059.patch.ca567bf690b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python: uncompyle6: 3.5.1 -> 3.6.0
+Date: Thu, 19 Dec 2019 19:36:02 +0000
+Message-ID: <76059.patch.8162dd784881@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/ca567bf690b40dacf2f17105f08125cff66e6496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/8162dd7848811c819a428d5b36479fe33ae428f1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uamqp/default.nix | 4 ++--
+ pkgs/development/python-modules/uncompyle6/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index b4bbc84f372d..8e74c6460fe7 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
+diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
+index d4e8d1505d68..2fa777aab350 100644
+--- a/pkgs/development/python-modules/uncompyle6/default.nix
++++ b/pkgs/development/python-modules/uncompyle6/default.nix
 @@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "uamqp";
--  version = "1.2.4";
-+  version = "1.2.5";
+   pname = "uncompyle6";
+-  version = "3.5.1";
++  version = "3.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "efb53d244bbe336557bad206f9e48159661934baeb0bfe0addfadc1f69796137";
-+    sha256 = "02d78242fcd0a58489aaf275964a6cf7581d7a2334ee240d2d547f8aca8607c6";
+-    sha256 = "af6aea84ca42c889986f8baf86ccb9e3faae5ac1eaef470d2317dfe4131708b3";
++    sha256 = "4d35a3f7224ab2ee08aa4db59a8ad808eb710ce3bf5dd3c6b0996373994d6447";
    };
  
-   buildInputs = [
+   checkInputs = [ nose pytest hypothesis six ];
