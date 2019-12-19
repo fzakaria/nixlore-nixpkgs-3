@@ -1,25 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 79: rubygems-2.7.7.tgz: 6 advisories
-Date: Thu, 19 Dec 2019 15:46:21 +0000
-Message-ID: <76026@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 79: safe-0.3.18: 1 advisory
+Date: Thu, 19 Dec 2019 15:46:23 +0000
+Message-ID: <76027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76027
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=rubygems&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=rubygems+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=safe&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=safe+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-8324](https://nvd.nist.gov/vuln/detail/CVE-2019-8324) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-8321](https://nvd.nist.gov/vuln/detail/CVE-2019-8321) CVSSv3=7.5 (nixos-19.03)
-* [ ] [CVE-2019-8322](https://nvd.nist.gov/vuln/detail/CVE-2019-8322) CVSSv3=7.5 (nixos-19.03)
-* [ ] [CVE-2019-8323](https://nvd.nist.gov/vuln/detail/CVE-2019-8323) CVSSv3=7.5 (nixos-19.03)
-* [ ] [CVE-2019-8325](https://nvd.nist.gov/vuln/detail/CVE-2019-8325) CVSSv3=7.5 (nixos-19.03)
-* [ ] [CVE-2019-8320](https://nvd.nist.gov/vuln/detail/CVE-2019-8320) CVSSv3=7.4 (nixos-19.03)
+* [ ] [CVE-2019-11644](https://nvd.nist.gov/vuln/detail/CVE-2019-11644) CVSSv3=7.8 (nixos-unstable)
 
-Scanned versions: nixos-19.03: d1dff0bcd9f. May contain false positives.
+Scanned versions: nixos-unstable: d942688fc13. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76026
+GitHub: https://github.com/NixOS/nixpkgs/issues/76027
