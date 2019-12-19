@@ -1,31 +1,37 @@
-From: "danbst" <abcz2.uprola@gmail.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers update.nix: fix typo in script help
-Date: Thu, 19 Dec 2019 19:17:38 +0000
-Message-ID: <76056.patch.50db72d5486c@nixpkgs.nixlore.dev>
-In-Reply-To: <76056@nixpkgs.nixlore.dev>
-References: <76056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add mimeType to discord package
+Date: Thu, 19 Dec 2019 19:25:32 +0000
+Message-ID: <76057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056/commits/50db72d5486cae3eb57303fbcb45155b0b730ac9
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76057
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/update.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+A bug in the discord package cause url links to not be opened in the browser when clicked.
 
-diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
-index 60c6113bf70f..bbc3004b1c4e 100755
---- a/maintainers/scripts/update.nix
-+++ b/maintainers/scripts/update.nix
-@@ -105,7 +105,7 @@ let
-     to run all update scripts for all packages that lists \`garbas\` as a maintainer
-     and have \`updateScript\` defined, or:
- 
--        % nix-shell maintainers/scripts/update.nix --argstr package garbas
-+        % nix-shell maintainers/scripts/update.nix --argstr package gnome3.nautilus
- 
-     to run update script for specific package, or
- 
+###### Things done
+Added the `mimeType` property to the package
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76057
+base-commit: 03beaedc77d20cb394b680bc0c7d4fed345c6bd8
