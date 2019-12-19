@@ -1,37 +1,38 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-synapse: 1.7.1 [security] [19.09]
-Date: Thu, 19 Dec 2019 00:05:28 +0000
-Message-ID: <75908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-synapse: 1.6.1 -> 1.7.0
+Date: Thu, 19 Dec 2019 00:05:29 +0000
+Message-ID: <75908.patch.1b40f7e29e15@nixpkgs.nixlore.dev>
+In-Reply-To: <75908@nixpkgs.nixlore.dev>
+References: <75908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75908/commits/1b40f7e29e1559778804158540d46361a04d1619
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #75860 for security reasons, see that PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Ma27 @andir @WilliButz
-
+https://github.com/matrix-org/synapse/releases/tag/v1.7.0
+(cherry picked from commit 73322737a36a6f816ad5a224cf1c87ad92c8d099)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75908
-base-commit: f60352728b4922ea0c5f4d848382d7f952ca7068
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 07087315dc27..0aa5d207e243 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -23,11 +23,11 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.6.1";
++  version = "1.7.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "184d7qd76bb2714pfkx9p4zzn4akb6xkx2iw86cpn7aqmccxysld";
++    sha256 = "1z7q34yazjb3glzhm0si0pzif32gnp03bmd490gckkl30rklyxsp";
+   };
+ 
+   patches = [
