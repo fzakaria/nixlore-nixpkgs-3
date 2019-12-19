@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python: pyro-ppl: 0.5.1 -> 1.1.0
-Date: Thu, 19 Dec 2019 19:35:06 +0000
-Message-ID: <76059.patch.05bb0fd5a29e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python: pyscreenshot: 0.5.1 -> 0.6
+Date: Thu, 19 Dec 2019 19:35:07 +0000
+Message-ID: <76059.patch.77a297347150@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/05bb0fd5a29ef2a0a8eff31175c8e52e797d40a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/77a297347150147ecbf52b58790c1da2f93f961a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyro-ppl/default.nix | 4 ++--
+ pkgs/development/python-modules/pyscreenshot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-index daed808deb11..a0545ece74a2 100644
---- a/pkgs/development/python-modules/pyro-ppl/default.nix
-+++ b/pkgs/development/python-modules/pyro-ppl/default.nix
-@@ -1,12 +1,12 @@
- { buildPythonPackage, fetchPypi, lib, pytorch, contextlib2
- , graphviz, networkx, six, opt-einsum, tqdm }:
+diff --git a/pkgs/development/python-modules/pyscreenshot/default.nix b/pkgs/development/python-modules/pyscreenshot/default.nix
+index 9e9d15e52956..2865380076ae 100644
+--- a/pkgs/development/python-modules/pyscreenshot/default.nix
++++ b/pkgs/development/python-modules/pyscreenshot/default.nix
+@@ -6,11 +6,11 @@
+ 
  buildPythonPackage rec {
+   pname = "pyscreenshot";
 -  version = "0.5.1";
-+  version = "1.1.0";
-   pname = "pyro-ppl";
++  version = "0.6";
  
    src = fetchPypi {
-     inherit version pname;
--    sha256 = "cac2cb2a283c65d4187b7e19f0ff3b10a0ded1f377caba4f279c7898b206cd42";
-+    sha256 = "5ca2fd19276fcfcf52babb48d22892a41d6238d7a6c65e63f704b070a3816479";
+     inherit pname version;
+-    sha256 = "19ec6d17a61c0cd4e7fcf3ab2685598a54b53dc781755393cc5f76dcb7bf359c";
++    sha256 = "7322ad9454652b1702a3689646ce53ef01ed2b14869ea557030bd4e03a06fc0e";
    };
  
    propagatedBuildInputs = [
