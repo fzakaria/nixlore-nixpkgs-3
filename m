@@ -1,23 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: fix cargoSha256 (again)
-Date: Thu, 19 Dec 2019 22:48:33 +0000
-Message-ID: <76060.rc360156547@nixpkgs.nixlore.dev>
-In-Reply-To: <76060.rc360140079@nixpkgs.nixlore.dev>
-References: <76060@nixpkgs.nixlore.dev> <76060.rc360140079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iOS with xcode 11 cherry pick for 19.09
+Date: Thu, 19 Dec 2019 22:48:50 +0000
+Message-ID: <76070.r334982737@nixpkgs.nixlore.dev>
+In-Reply-To: <76070@nixpkgs.nixlore.dev>
+References: <76070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76060#discussion_r360156547
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76070#pullrequestreview-334982737
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/wmfocus.nix b/pkgs/applications/window-managers/i3/wmfocus.nix
-> @@ -12,7 +12,7 @@ rustPlatform.buildRustPackage rec {
->      sha256 = "0jx0h2zyghs3bp4sg8f3vk5rkyprz2dqfqs0v72vmkp3cvgzxbvs";
->    };
->  
-> -  cargoSha256 = "1xmc28ns59jcmnv17102s2084baxqdvi0ibbyqwb108385qnixzf";
-> +  cargoSha256 = "000000004cb26jc9rynhva0640xgb92wvs7ybqq4bsbb0l1xfxz6";
+Approved.
 
-Oh, rq didn’t get properly updated either…
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
