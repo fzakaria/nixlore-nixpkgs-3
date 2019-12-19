@@ -1,36 +1,34 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrayfire: build with current gcc version
-Date: Thu, 19 Dec 2019 17:35:57 +0000
-Message-ID: <76050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrayfire: build with current gcc version
+Date: Thu, 19 Dec 2019 17:35:58 +0000
+Message-ID: <76050.patch.c437dbf634f8@nixpkgs.nixlore.dev>
+In-Reply-To: <76050@nixpkgs.nixlore.dev>
+References: <76050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76050/commits/c437dbf634f867fba23843bc56460dfa50993e00
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lift the requirement `stdenv = gcc6Stdenv`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @chessai
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76050
-base-commit: 05caa97701353f92478ab403b854e15d54bfa2ef
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e0f2060ef3d..975775ae985f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10729,10 +10729,7 @@ in
+ 
+   armadillo = callPackage ../development/libraries/armadillo {};
+ 
+-  arrayfire = callPackage ../development/libraries/arrayfire {
+-    # fails to build with gcc >= 7
+-    stdenv = gcc6Stdenv;
+-  };
++  arrayfire = callPackage ../development/libraries/arrayfire {};
+ 
+   arrow-cpp = callPackage ../development/libraries/arrow-cpp ({
+     gtest = gtest.override { static = true; };
