@@ -1,26 +1,42 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 79: graphite2-1.3.6: 7 advisories
-Date: Thu, 19 Dec 2019 15:45:04 +0000
-Message-ID: <75986@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 79: gstreamer-0.10.36: 23 advisories
+Date: Thu, 19 Dec 2019 15:45:05 +0000
+Message-ID: <75987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75987
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=graphite2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=graphite2+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gstreamer&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gstreamer+in%3Apath&type=Code)
 
-* [ ] [CVE-2017-7778](https://nvd.nist.gov/vuln/detail/CVE-2017-7778) CVSSv3=9.8 (nixos-19.03)
-* [ ] [CVE-2017-7774](https://nvd.nist.gov/vuln/detail/CVE-2017-7774) CVSSv3=9.1 (nixos-19.03)
-* [ ] [CVE-2017-7772](https://nvd.nist.gov/vuln/detail/CVE-2017-7772) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2017-7773](https://nvd.nist.gov/vuln/detail/CVE-2017-7773) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2017-7777](https://nvd.nist.gov/vuln/detail/CVE-2017-7777) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2017-7771](https://nvd.nist.gov/vuln/detail/CVE-2017-7771) CVSSv3=8.1 (nixos-19.03)
-* [ ] [CVE-2017-7776](https://nvd.nist.gov/vuln/detail/CVE-2017-7776) CVSSv3=8.1 (nixos-19.03)
+* [ ] [CVE-2016-9634](https://nvd.nist.gov/vuln/detail/CVE-2016-9634) CVSSv3=9.8 (nixos-19.03)
+* [ ] [CVE-2016-9635](https://nvd.nist.gov/vuln/detail/CVE-2016-9635) CVSSv3=9.8 (nixos-19.03)
+* [ ] [CVE-2016-9636](https://nvd.nist.gov/vuln/detail/CVE-2016-9636) CVSSv3=9.8 (nixos-19.03)
+* [ ] [CVE-2016-9809](https://nvd.nist.gov/vuln/detail/CVE-2016-9809) CVSSv3=7.8 (nixos-19.03)
+* [ ] [CVE-2016-9808](https://nvd.nist.gov/vuln/detail/CVE-2016-9808) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2016-9812](https://nvd.nist.gov/vuln/detail/CVE-2016-9812) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2016-10199](https://nvd.nist.gov/vuln/detail/CVE-2016-10199) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2017-5838](https://nvd.nist.gov/vuln/detail/CVE-2017-5838) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2017-5839](https://nvd.nist.gov/vuln/detail/CVE-2017-5839) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2017-5840](https://nvd.nist.gov/vuln/detail/CVE-2017-5840) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2017-5841](https://nvd.nist.gov/vuln/detail/CVE-2017-5841) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2017-5843](https://nvd.nist.gov/vuln/detail/CVE-2017-5843) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2017-5845](https://nvd.nist.gov/vuln/detail/CVE-2017-5845) CVSSv3=7.5 (nixos-19.03)
+* [ ] [CVE-2016-9807](https://nvd.nist.gov/vuln/detail/CVE-2016-9807) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-9810](https://nvd.nist.gov/vuln/detail/CVE-2016-9810) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-9813](https://nvd.nist.gov/vuln/detail/CVE-2016-9813) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-10198](https://nvd.nist.gov/vuln/detail/CVE-2016-10198) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2017-5837](https://nvd.nist.gov/vuln/detail/CVE-2017-5837) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2017-5842](https://nvd.nist.gov/vuln/detail/CVE-2017-5842) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2017-5844](https://nvd.nist.gov/vuln/detail/CVE-2017-5844) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2017-5846](https://nvd.nist.gov/vuln/detail/CVE-2017-5846) CVSSv3=5.5 (nixos-19.03)
+* [ ] [CVE-2016-9811](https://nvd.nist.gov/vuln/detail/CVE-2016-9811) CVSSv3=4.7 (nixos-19.03)
+* [ ] [CVE-2015-0797](https://nvd.nist.gov/vuln/detail/CVE-2015-0797) (nixos-19.03)
 
 Scanned versions: nixos-19.03: d1dff0bcd9f. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75986
+GitHub: https://github.com/NixOS/nixpkgs/issues/75987
