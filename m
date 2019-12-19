@@ -1,39 +1,57 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtbase: python2 -> python3
-Date: Thu, 19 Dec 2019 02:12:42 +0000
-Message-ID: <75916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtbase: python2 -> python3
+Date: Thu, 19 Dec 2019 02:12:43 +0000
+Message-ID: <75916.patch.ef96a4ad7854@nixpkgs.nixlore.dev>
+In-Reply-To: <75916@nixpkgs.nixlore.dev>
+References: <75916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75916/commits/ef96a4ad7854e2f1f8d4b14c4718302503d16586
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The only python reference in qtbase's dev output is a python script
-which imports print from __future__ (mkspecs/features/uikit/devices.py)
-so I guess it is good enough.
+which imports print from __future__ (mkspecs/features/uikit/devices.py).
+It's not clear whether it depends on python or it just provides a python
+script. But I believe it's still good to have in buildInputs so it has
+a proper shebang.
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75916
-base-commit: b1710379448dd7a6d59b8e85c783941dcd293552
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 3dbdb2a9770b..c7cb6d509dc2 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -2,7 +2,7 @@
+   stdenv, lib,
+   src, patches, version, qtCompatVersion,
+ 
+-  coreutils, bison, flex, gdb, gperf, lndir, perl, pkgconfig, python2,
++  coreutils, bison, flex, gdb, gperf, lndir, perl, pkgconfig, python3,
+   which,
+   # darwin support
+   darwin, libiconv,
+@@ -75,7 +75,8 @@ stdenv.mkDerivation {
+     );
+ 
+   buildInputs =
+-    lib.optionals (!stdenv.isDarwin)
++    [ python3 ]
++    ++ lib.optionals (!stdenv.isDarwin)
+     (
+       [ libinput ]
+       ++ lib.optional withGtk3 gtk3
+@@ -86,7 +87,7 @@ stdenv.mkDerivation {
+     ++ lib.optional (postgresql != null) postgresql;
+ 
+   nativeBuildInputs =
+-    [ bison flex gperf lndir perl pkgconfig python2 which ];
++    [ bison flex gperf lndir perl pkgconfig which ];
+ 
+   propagatedNativeBuildInputs = [ lndir ];
+ 
