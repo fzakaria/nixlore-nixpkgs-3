@@ -1,21 +1,39 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix haskellPackages.dhall_1_28_0 and spago
-Date: Thu, 19 Dec 2019 09:17:15 +0000
-Message-ID: <75931.rc359756554@nixpkgs.nixlore.dev>
-In-Reply-To: <75931@nixpkgs.nixlore.dev>
-References: <75931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nushell: 0.6.1 -> 0.7.0
+Date: Thu, 19 Dec 2019 09:18:15 +0000
+Message-ID: <75932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75931#discussion_r359756554
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75932
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/purescript/spago/spago-0.12.1-dhall-1.28.0.patch b/pkgs/development/tools/purescript/spago/spago-0.12.1-dhall-1.28.0.patch
-> @@ -0,0 +1,122 @@
-> +--- a/src/Spago/Config.hs
+###### Motivation for this change
+https://github.com/nushell/nushell/releases/tag/0.7.0
 
-If possible, we generally don't like to carry around patches in the nixpkgs repo, but instead fetch them from upstream.
+###### Things done
 
-Could you pull this patch directly from upstream and apply it using `fetchPatch`.  If you grep through `pkgs/development/haskell-modules/configuration-common.nix` you should be able to find examples of people pulling in patches from GitHub PRs.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @marsam
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75932)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75932
+base-commit: cbd67719fdb0632141d57bcfb73f6e207e2a0b2d
