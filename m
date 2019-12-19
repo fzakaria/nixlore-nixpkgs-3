@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python: responses: 0.10.7 -> 0.10.8
-Date: Thu, 19 Dec 2019 19:35:33 +0000
-Message-ID: <76059.patch.20ab906528d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python: rlp: 1.1.0 -> 1.2.0
+Date: Thu, 19 Dec 2019 19:35:34 +0000
+Message-ID: <76059.patch.9c308a0dee71@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/20ab906528d4483533ed48feaa9d34f6c7effd56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/9c308a0dee7150d6ce595ec6b43531d1c1a43dd8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/responses/default.nix | 4 ++--
+ pkgs/development/python-modules/rlp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
-index 98cf19a8f0a0..e9fed28596be 100644
---- a/pkgs/development/python-modules/responses/default.nix
-+++ b/pkgs/development/python-modules/responses/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/rlp/default.nix b/pkgs/development/python-modules/rlp/default.nix
+index c8c4315b66bb..303a8bc6d7fd 100644
+--- a/pkgs/development/python-modules/rlp/default.nix
++++ b/pkgs/development/python-modules/rlp/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "responses";
--  version = "0.10.7";
-+  version = "0.10.8";
+   pname = "rlp";
+-  version = "1.1.0";
++  version = "1.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "46d4e546a19fc6106bc7e804edd4551ef04690405e41e7e750ebc295d042623b";
-+    sha256 = "caa5f7afd14666f970ea54a4125a639f6491218b45a013c6dc2544f0473ae2b8";
+-    sha256 = "0742hdnhwcx1bm7pdk83290rxfcb0i2xskgl8yn6lg8fql1hms7b";
++    sha256 = "27273fc2dbc3513c1e05ea6b8af28aac8745fb09c164e39e2ed2807bf7e1b342";
    };
  
-   propagatedBuildInputs = [ cookies mock requests six ];
+   checkInputs = [ pytest hypothesis ];
