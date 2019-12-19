@@ -1,56 +1,128 @@
-From: "Kovacsics Robert" <rmk35@cam.ac.uk>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] wrapGAppsHook: don't add empty variables
-Date: Thu, 19 Dec 2019 12:40:09 +0000
-Message-ID: <75939.patch.a21b773a016f@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nixos/nfs: convert test to python
+Date: Thu, 19 Dec 2019 12:40:10 +0000
+Message-ID: <75939.patch.015f79214ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/a21b773a016fce3dfaac67b4d4fed80adeaca350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/015f79214ce0ce271b021b2c3f82e330375bb1f3
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding empty variables can lead to this problem:
-
-```diff
- wrapProgram \
-     ./pye_menu_shell \
-     --prefix PATH : /nix/store/4c3z5r6yxsf2cxwwyazhdn92xixn4j5b-python3-3.7.5/bin:/nix/store/b3l3niilvqcxcsbxmd6sgqk1dy1rk81c-pye-menu-1.0/bin:/nix/store/y8j1cfj8d9r5rbbxc22w7hnfjw5f4fd3-cairo-1.16.0-dev/bin:/nix/store/6mg7lfbdh9pgx7pbxr3544qqbrigdl1q-freetype-2.10.1-dev/bin:/nix/store/gpszqcy0xi0lavbbjdq82zkkjp3jbp2a-bzip2-1.0.6.0.1-bin/bin:/nix/store/031c5pk5lzabgmpqpyd46hzi625as6bp-libpng-apng-1.6.37-dev/bin:/nix/store/f8kl7kmpv130aw9zm542p74a3hg0yc13-fontconfig-2.12.6-bin/bin:/nix/store/bqp30vkncmm222mjvwggz0s7p318sflj-expat-2.2.7-dev/bin:/nix/store/w57xa8g4s4aviwmqwgra7m5hwj2b005m-glib-2.60.7-dev/bin:/nix/store/v5d4966ahvfir2hwpv003022f3pb7vik-gettext-0.19.8.1/bin:/nix/store/qpvxhl1jr0fxnrx9idnpdagqs00m5m2z-glib-2.60.7/bin \
-     --set PYTHONNOUSERSITE true \
-     --set GDK_PIXBUF_MODULE_FILE /nix/store/7ddlakx6xjczqbfs80xjd14f30fzadws-gdk-pixbuf-2.38.1/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
-     --prefix XDG_DATA_DIRS : /nix/store/0snjc1qg89zqn3v35l9d55xrykh9nj5c-gtk+3-3.24.10/share/gsettings-schemas/gtk+3-3.24.10:/nix/store/b41z51vdv11n6df8ki5vj8dynxw98f9l-gsettings-desktop-schemas-3.32.0/share/gsettings-schemas/gsettings-desktop-schemas-3.32.0:/nix/store/0snjc1qg89zqn3v35l9d55xrykh9nj5c-gtk+3-3.24.10/share/gsettings-schemas/gtk+3-3.24.10 \
--     --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : \
-+     --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "" \
-     --prefix GI_TYPELIB_PATH : /nix/store/0snjc1qg89zqn3v35l9d55xrykh9nj5c-gtk+3-3.24.10/lib/girepository-1.0:/nix/store/z29l5xaaxh1s0697mcldj71ab0zshry1-librsvg-2.44.15/lib/girepository-1.0:/nix/store/pija1xzm7izxfb5m2hvhvlwp1l38ffxa-gobject-introspection-1.60.2/lib/girepository-1.0 \
--     --prefix GRL_PLUGIN_PATH :
-+     --prefix GRL_PLUGIN_PATH : ""
-```
-Where the diff is to highlight the problem: we don't have a valid value
-for GST_PLUGIN_SYSTEM_PATH_1_0 or GRL_PLUGIN_PATH, and instead of
-passing the empy string, the empty string gets unquoted somewhere, so we
-end up passing no arguments, thus the parser in wrapProgram takes
---prefix as the argument of GST_PLUGIN_SYSTEM_PATH_1_0, and then
-GI_TYPELIB_PATH is missing it's --prefix so wrapProgram complains/dies.
-
-The easiest change is to not add empty arguments to the wrapper
 ---
- pkgs/build-support/setup-hooks/wrap-gapps-hook.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/tests/nfs.nix | 96 +++++++++++++++++++++++----------------------
+ 1 file changed, 50 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-index a05d4f689db9..ff0cda7eaf0d 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-@@ -42,7 +42,9 @@ wrapGAppsHook() {
-   fi
+diff --git a/nixos/tests/nfs.nix b/nixos/tests/nfs.nix
+index 2f655336e757..fd0e39adc09a 100644
+--- a/nixos/tests/nfs.nix
++++ b/nixos/tests/nfs.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, version ? 4, ... }:
++import ./make-test-python.nix ({ pkgs, version ? 4, ... }:
  
-   for v in ${wrapPrefixVariables:-} GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH; do
--    gappsWrapperArgs+=(--prefix "$v" : "${!v}")
-+    if [ -n "${!v}" ]; then
-+      gappsWrapperArgs+=(--prefix "$v" : "${!v}")
-+    fi
-   done
+ let
  
-   if [[ -z "${dontWrapGApps:-}" ]]; then
+@@ -41,50 +41,54 @@ in
+ 
+   testScript =
+     ''
+-      $server->waitForUnit("nfs-server");
+-      $server->succeed("systemctl start network-online.target");
+-      $server->waitForUnit("network-online.target");
+-
+-      startAll;
+-
+-      $client1->waitForUnit("data.mount");
+-      $client1->succeed("echo bla > /data/foo");
+-      $server->succeed("test -e /data/foo");
+-
+-      $client2->waitForUnit("data.mount");
+-      $client2->succeed("echo bla > /data/bar");
+-      $server->succeed("test -e /data/bar");
+-
+-      # Test whether restarting ‘nfs-server’ works correctly.
+-      $server->succeed("systemctl restart nfs-server");
+-      $client2->succeed("echo bla >> /data/bar"); # will take 90 seconds due to the NFS grace period
+-
+-      # Test whether we can get a lock.
+-      $client2->succeed("time flock -n -s /data/lock true");
+-
+-      # Test locking: client 1 acquires an exclusive lock, so client 2
+-      # should then fail to acquire a shared lock.
+-      $client1->succeed("flock -x /data/lock -c 'touch locked; sleep 100000' &");
+-      $client1->waitForFile("locked");
+-      $client2->fail("flock -n -s /data/lock true");
+-
+-      # Test whether client 2 obtains the lock if we reset client 1.
+-      $client2->succeed("flock -x /data/lock -c 'echo acquired; touch locked; sleep 100000' >&2 &");
+-      $client1->crash;
+-      $client1->start;
+-      $client2->waitForFile("locked");
+-
+-      # Test whether locks survive a reboot of the server.
+-      $client1->waitForUnit("data.mount");
+-      $server->shutdown;
+-      $server->start;
+-      $client1->succeed("touch /data/xyzzy");
+-      $client1->fail("time flock -n -s /data/lock true");
+-
+-      # Test whether unmounting during shutdown happens quickly.
+-      my $t1 = time;
+-      $client1->shutdown;
+-      my $duration = time - $t1;
+-      die "shutdown took too long ($duration seconds)" if $duration > 30;
++      import time
++
++      server.wait_for_unit("nfs-server")
++      server.succeed("systemctl start network-online.target")
++      server.wait_for_unit("network-online.target")
++
++      start_all()
++
++      client1.wait_for_unit("data.mount")
++      client1.succeed("echo bla > /data/foo")
++      server.succeed("test -e /data/foo")
++
++      client2.wait_for_unit("data.mount")
++      client2.succeed("echo bla > /data/bar")
++      server.succeed("test -e /data/bar")
++
++      with subtest("restarting 'nfs-server' works correctly"):
++          server.succeed("systemctl restart nfs-server")
++          # will take 90 seconds due to the NFS grace period
++          client2.succeed("echo bla >> /data/bar")
++
++      with subtest("can get a lock"):
++          client2.succeed("time flock -n -s /data/lock true")
++
++      with subtest("client 2 fails to acquire lock held by client 1"):
++          client1.succeed("flock -x /data/lock -c 'touch locked; sleep 100000' &")
++          client1.wait_for_file("locked")
++          client2.fail("flock -n -s /data/lock true")
++
++      with subtest("client 2 obtains lock after resetting client 1"):
++          client2.succeed(
++              "flock -x /data/lock -c 'echo acquired; touch locked; sleep 100000' >&2 &"
++          )
++          client1.crash()
++          client1.start()
++          client2.wait_for_file("locked")
++
++      with subtest("locks survive server reboot"):
++          client1.wait_for_unit("data.mount")
++          server.shutdown()
++          server.start()
++          client1.succeed("touch /data/xyzzy")
++          client1.fail("time flock -n -s /data/lock true")
++
++      with subtest("unmounting during shutdown happens quickly"):
++          t1 = time.monotonic()
++          client1.shutdown()
++          duration = time.monotonic() - t1
++          assert duration < 30, f"shutdown took too long ({duration} seconds)"
+     '';
+ })
