@@ -1,19 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix haskellPackages.dhall_1_28_0 and spago
-Date: Thu, 19 Dec 2019 15:35:32 +0000
-Message-ID: <75931.c567539610@nixpkgs.nixlore.dev>
-In-Reply-To: <75931@nixpkgs.nixlore.dev>
-References: <75931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.snap-server: patch for network >= 3.0
+Date: Thu, 19 Dec 2019 15:36:22 +0000
+Message-ID: <75882.c567539982@nixpkgs.nixlore.dev>
+In-Reply-To: <75882@nixpkgs.nixlore.dev>
+References: <75882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75931#issuecomment-567539610
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75882#issuecomment-567539982
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ijaketak I got spago building statically.  I did it by just using `dhall_1_27_0`:
+thanks for this @jerith666 I was about to do this myself so you saved me some time:D
 
-https://github.com/spacchetti/spago/issues/528#issuecomment-567538877
-
-This was pretty easy.  I recommend you do the same for this PR.
+I can confirm this builds fine for me on nixos and that it fixes broken build of `elmPackages.elm`.
