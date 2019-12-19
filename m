@@ -1,27 +1,15 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitor: init at 0.6.1
-Date: Thu, 19 Dec 2019 14:11:37 +0000
-Message-ID: <75897.rc359878041@nixpkgs.nixlore.dev>
-In-Reply-To: <75897.rc359620591@nixpkgs.nixlore.dev>
-References: <75897@nixpkgs.nixlore.dev> <75897.rc359620591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 1.4.2 -> 1.9.3
+Date: Thu, 19 Dec 2019 14:15:57 +0000
+Message-ID: <75937.merged.1576764957@nixpkgs.nixlore.dev>
+In-Reply-To: <75937@nixpkgs.nixlore.dev>
+References: <75937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75897#discussion_r359878041
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75937
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/monitor/default.nix b/pkgs/applications/misc/monitor/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    gettext
-> +    meson
-> +    ninja
-> +    vala
-> +    pkgconfig
-
-Good to know, thank's
+Merged into master as a71a2ee654585a79659927458f72a3f3076f3d48.
