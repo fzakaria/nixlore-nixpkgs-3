@@ -1,19 +1,36 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnnl: init at 1.1.2
-Date: Thu, 19 Dec 2019 04:28:48 +0000
-Message-ID: <74893.c567327212@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2019 04:58:25 +0000
+Message-ID: <74893.c567333278@nixpkgs.nixlore.dev>
 In-Reply-To: <74893@nixpkgs.nixlore.dev>
 References: <74893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74893#issuecomment-567327212
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74893#issuecomment-567333278
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you could give a hint about how this would be implemented, I'd be happy to give it a shot in #74894, then update this PR accordingly.
+the overrides attr is to allow for people to create a new python package set when wrapping an application like with [azure-cli](https://github.com/NixOS/nixpkgs/blob/f2b55f28271c6c93e54d0025b9291ac37f2e7e2e/pkgs/tools/admin/azure-cli/python-packages.nix#L43)
 
-I see that the top of `top-level/python-packages.nix` has an `overrides` attr.  Should we hook in there?
+If this did happen, then it would probably involve merging https://github.com/NixOS/nixpkgs/pull/67422 and using the overrideScope to create new package sets were `withMklSupport = true`
 
-One consideration though is that compute-optimized libraries are wider than just the python package set.  This `dnnl` library, for instance, has no python dependency, so it feels to me like we need the overlay at the top-level, not the python level (as in `pkgsMusl` or `pkgsStatic`).
+```
+  # definition in top-level/python-packages.nix
+  pkgsMkl = self.overrideScope( self: super: { withMklSupport = true; });
+```
+```
+  # usage
+  propagatedBuildInputs = with python.pkgs.pkgsMkl [ numpy pandas ];
+```
+
+the overrideScope is also nice, because the overlay construct allows for composition
+```
+  # usage
+  propagatedBuildInputs = with python.pkgs.pkgsCuda.pkgsMkl [ tensorflow pandas ];
+```
+
+and, we  would get a tensoflow-gpu package from it
+
+Edit: cc @Infinisil thoughts?
