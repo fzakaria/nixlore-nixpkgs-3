@@ -1,38 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] gst_all_1.gst-plugins-good: 1.16.1 -> 1.16.2
-Date: Thu, 19 Dec 2019 12:41:38 +0000
-Message-ID: <75939.patch.2dd25d78a003@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] gst_all_1.gst-rtsp-server: 1.16.1 -> 1.16.2
+Date: Thu, 19 Dec 2019 12:41:39 +0000
+Message-ID: <75939.patch.5792621ff87b@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/2dd25d78a0034ea502c2cfd8e6b241c1d20cd4b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/5792621ff87b759dada720dc4076c6227e1f7e86
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/good/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 9fa94a02f88a..136dd1e1712f 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -48,13 +48,13 @@ let
- in
+diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+index e602a96291e2..dfb18754c839 100644
+--- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
++++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+@@ -11,11 +11,11 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "gst-plugins-good";
+   pname = "gst-rtsp-server";
 -  version = "1.16.1";
 +  version = "1.16.2";
  
-   outputs = [ "out" "dev" ];
- 
    src = fetchurl {
      url = "${meta.homepage}/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "07wgz9anf4ram2snp8n1wv6l0q3pd00iaw8bvw3wgklg05lvxflz";
-+    sha256 = "068k3cbv1yf3gbllfdzqsg263kzwh21y8dpwr0wvgh15vapkpfs0";
+-    sha256 = "0i01f1nr0921z6z4nrh8icz76s2n7i228aqxg1ihvxl65ynsraxh";
++    sha256 = "0vn23nxwvs96g7gcxw5zbnw23hkhky8a8r42wq68411vgf1s41yy";
    };
  
-   patches = [ ./fix_pkgconfig_includedir.patch ];
+   outputs = [ "out" "dev" ];
