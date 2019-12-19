@@ -1,37 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/52] serd: switch to python3
-Date: Thu, 19 Dec 2019 08:33:05 +0000
-Message-ID: <75929.patch.486e3ecafd09@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/52] sord: switch to python3
+Date: Thu, 19 Dec 2019 08:33:06 +0000
+Message-ID: <75929.patch.d06be85bdc90@nixpkgs.nixlore.dev>
 In-Reply-To: <75929@nixpkgs.nixlore.dev>
 References: <75929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/486e3ecafd09135c8acd24c42277e5f610896612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/d06be85bdc90ec09136f22f32c9e18dc029aa99f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/serd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/sord/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/serd/default.nix b/pkgs/development/libraries/serd/default.nix
-index 63b6ae94a385..c390603c51da 100644
---- a/pkgs/development/libraries/serd/default.nix
-+++ b/pkgs/development/libraries/serd/default.nix
+diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
+index c1c22cb910d7..38636776e9dd 100644
+--- a/pkgs/development/libraries/sord/default.nix
++++ b/pkgs/development/libraries/sord/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, python, wafHook }:
-+{ stdenv, fetchurl, pkgconfig, python3, wafHook }:
+-{ stdenv, fetchurl, pkgconfig, python, serd, pcre, wafHook }:
++{ stdenv, fetchurl, pkgconfig, python3, serd, pcre, wafHook }:
  
  stdenv.mkDerivation rec {
-   pname = "serd";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1yyfyvc6kwagi5w43ljp1bbjdvdpmgpds74lmjxycm91bkx0xyvf";
+   pname = "sord";
+@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "13fshxwpipjrvsah1m2jw1kf022z2q5vpw24bzcznglgvms13x89";
    };
  
--  nativeBuildInputs = [ pkgconfig python wafHook ];
+-  nativeBuildInputs = [ pkgconfig wafHook ];
+-  buildInputs = [ python serd pcre ];
 +  nativeBuildInputs = [ pkgconfig python3 wafHook ];
++  buildInputs = [ serd pcre ];
  
    meta = with stdenv.lib; {
-     homepage = http://drobilla.net/software/serd;
+     homepage = http://drobilla.net/software/sord;
