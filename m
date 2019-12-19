@@ -1,35 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python package set major updates
-Date: Thu, 19 Dec 2019 19:34:51 +0000
-Message-ID: <76059@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: pybids: 0.9.5 -> 0.10.0
+Date: Thu, 19 Dec 2019 19:34:52 +0000
+Message-ID: <76059.patch.a0bf2352a639@nixpkgs.nixlore.dev>
+In-Reply-To: <76059@nixpkgs.nixlore.dev>
+References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/a0bf2352a63941860eccaab46856ac292e93bd0c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76059
-base-commit: 74e3c9bcaf2913276e4a6f528c19265b6633aae7
+ pkgs/development/python-modules/pybids/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
+index 84f5a41c45b6..dc9cbefe0b57 100644
+--- a/pkgs/development/python-modules/pybids/default.nix
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -15,12 +15,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.9.5";
++  version = "0.10.0";
+   pname = "pybids";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0e8f8466067ff3023f53661c390c02702fcd5fe712bdd5bf167ffb0c2b920430";
++    sha256 = "b37ba89eb7407bbfdf8e26e1230b6ef452da3d986df5eed21aab96be61b6e844";
+   };
+ 
+   propagatedBuildInputs = [
