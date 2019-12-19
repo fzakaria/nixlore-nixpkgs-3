@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hplip: python2 -> python3
-Date: Thu, 19 Dec 2019 03:54:36 +0000
-Message-ID: <75910.c567320848@nixpkgs.nixlore.dev>
-In-Reply-To: <75910@nixpkgs.nixlore.dev>
-References: <75910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtbase: python2 -> python3
+Date: Thu, 19 Dec 2019 03:59:09 +0000
+Message-ID: <75916.merged.1576727949@nixpkgs.nixlore.dev>
+In-Reply-To: <75916@nixpkgs.nixlore.dev>
+References: <75916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75910#issuecomment-567320848
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75916
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hopefully can exercise the patience for CI here.
+Merged into staging as 5782c395d33a6e1f64b801f530695a4e485b1c20.
