@@ -1,39 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python: matplotlib: 3.1.1 -> 3.1.2
-Date: Thu, 19 Dec 2019 12:40:49 +0000
-Message-ID: <75939.patch.e0686323ec1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python: mysqlclient: 1.4.5 -> 1.4.6
+Date: Thu, 19 Dec 2019 12:40:50 +0000
+Message-ID: <75939.patch.e903241173a9@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/e0686323ec1a8e8ef6c811678bd602c7dbe8bb42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/e903241173a9944cae03681ef6909c50f77ed26b
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mysqlclient/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 9f9d1010d98b..44d2bf672470 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -20,14 +20,14 @@ assert enableTk -> (tcl != null)
- assert enableQt -> pyqt5 != null;
- 
- buildPythonPackage rec {
--  version = "3.1.1";
-+  version = "3.1.2";
-   pname = "matplotlib";
- 
-   disabled = !isPy3k;
+diff --git a/pkgs/development/python-modules/mysqlclient/default.nix b/pkgs/development/python-modules/mysqlclient/default.nix
+index 74249224d928..72bf06893edd 100644
+--- a/pkgs/development/python-modules/mysqlclient/default.nix
++++ b/pkgs/development/python-modules/mysqlclient/default.nix
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1febd22afe1489b13c6749ea059d392c03261b2950d1d45c17e3aed812080c93";
-+    sha256 = "8e8e2c2fe3d873108735c6ee9884e6f36f467df4a143136209cff303b183bada";
+-    sha256 = "05ifrfz7rrl7j4gq4xz5acd76lrnmry9vrvg98hknakm72damzgk";
++    sha256 = "f3fdaa9a38752a3b214a6fe79d7cae3653731a53e577821f9187e67cbecb2e16";
    };
  
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+   meta = with stdenv.lib; {
