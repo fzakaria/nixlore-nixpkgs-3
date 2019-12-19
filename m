@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: tblib: 1.5.0 -> 1.6.0
-Date: Thu, 19 Dec 2019 19:35:51 +0000
-Message-ID: <76059.patch.2b5606883254@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: tenacity: 5.1.5 -> 6.0.0
+Date: Thu, 19 Dec 2019 19:35:52 +0000
+Message-ID: <76059.patch.3d89801d1317@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/2b5606883254a1b69011710e0ebf80ff6a73a420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/3d89801d1317723ccca1268a49cee08d5c66e9a0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tblib/default.nix | 4 ++--
+ pkgs/development/python-modules/tenacity/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tblib/default.nix b/pkgs/development/python-modules/tblib/default.nix
-index 62e7faa121ff..55a164773cae 100644
---- a/pkgs/development/python-modules/tblib/default.nix
-+++ b/pkgs/development/python-modules/tblib/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
+index 254b91891c71..fa039e7b1706 100644
+--- a/pkgs/development/python-modules/tenacity/default.nix
++++ b/pkgs/development/python-modules/tenacity/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "tblib";
--  version = "1.5.0";
-+  version = "1.6.0";
+   pname = "tenacity";
+-  version = "5.1.5";
++  version = "6.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1735ff8fd6217446384b5afabead3b142cf1a52d242cfe6cab4240029d6d131a";
-+    sha256 = "229bee3754cb5d98b4837dd5c4405e80cfab57cb9f93220410ad367f8b352344";
+-    sha256 = "e664bd94f088b17f46da33255ae33911ca6a0fe04b156d334b601a4ef66d3c5f";
++    sha256 = "72f397c2bb1887e048726603f3f629ea16f88cb3e61e4ed3c57e98582b8e3571";
    };
  
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ pbr setuptools_scm ];
