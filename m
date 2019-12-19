@@ -1,17 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/modules-closure.sh: fix the modules closure
-Date: Tue, 10 Dec 2019 20:20:42 +0000
-Message-ID: <66235.c564233108@nixpkgs.nixlore.dev>
-In-Reply-To: <66235@nixpkgs.nixlore.dev>
-References: <66235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior: depend on jira, remove unused test deps
+Date: Thu, 19 Dec 2019 15:40:16 +0000
+Message-ID: <66234.c567541760@nixpkgs.nixlore.dev>
+In-Reply-To: <66234@nixpkgs.nixlore.dev>
+References: <66234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66235#issuecomment-564233108
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#issuecomment-567541760
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second one 
-> Also fixes a bug in the original implementation where the check for missing modules did not work as indended (the exit status of
-modprobe was ignored due to a pipe).
+any update on this?
