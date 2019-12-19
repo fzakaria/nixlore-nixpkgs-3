@@ -1,40 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python.pkgs.setuptools: 41.6.0 -> 42.0.2
-Date: Thu, 19 Dec 2019 12:41:30 +0000
-Message-ID: <75939.patch.cfa83a7998a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python.pkgs.pyopengl: fix pname of src
+Date: Thu, 19 Dec 2019 12:41:31 +0000
+Message-ID: <75939.patch.546fc0456a68@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/cfa83a7998a1240c74799520d6ebf1b6d0a6040b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/546fc0456a68d90eb2b762c38e6fb24aa5388398
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyopengl/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index ae39271a4b00..f52a49313772 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
+index da86b57c48a0..a425fcf5be96 100644
+--- a/pkgs/development/python-modules/pyopengl/default.nix
++++ b/pkgs/development/python-modules/pyopengl/default.nix
+@@ -10,7 +10,8 @@ buildPythonPackage rec {
+   version = "3.1.4";
  
- let
-   pname = "setuptools";
--  version = "41.6.0";
-+  version = "42.0.2";
- 
-   # Create an sdist of setuptools
-   sdist = stdenv.mkDerivation rec {
-@@ -23,7 +23,7 @@ let
-       owner = "pypa";
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "0j7bfxq9fwa55ijzw8zn9aa2z2zx4lw2n4jbn1662pjg7v62knv1";
-+      sha256 = "1xqx3sha5ir40g1h15r7q063bcbl9bvh967vig574k3jgwxrz2ik";
-       name = "${pname}-${version}-source";
-     };
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "PyOpenGL";
++    inherit version;
+     sha256 = "0bdf5ed600df30c8830455702338902528717c0af85ac5914f1dc5aa0bfa6eee";
+   };
  
