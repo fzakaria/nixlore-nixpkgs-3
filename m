@@ -1,21 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volctl: init at 0.6.2
-Date: Thu, 19 Dec 2019 22:09:00 +0000
-Message-ID: <75949.c567699531@nixpkgs.nixlore.dev>
-In-Reply-To: <75949@nixpkgs.nixlore.dev>
-References: <75949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix haskellPackages.dhall_1_28_0 and spago
+Date: Thu, 19 Dec 2019 22:10:54 +0000
+Message-ID: <75931.rc360144459@nixpkgs.nixlore.dev>
+In-Reply-To: <75931.patch.669e9b5cea36@nixpkgs.nixlore.dev>
+References: <75931@nixpkgs.nixlore.dev> <75931.patch.669e9b5cea36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75949#issuecomment-567699531
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75931#discussion_r360144459
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure about making `pavucontrol` a dependency, because it is optional. The mixer can be set in the preferences dialog. But the source has a reference to `/usr/bin/pavucontrol`
-> 
-> Maybe changing it just to `pavucontrol` (without the directory) and expect that it can be found in `$PATH` would be a better solution.
-> 
-> @worldofpeace what do you think about this?
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -637,6 +637,19 @@ self: super: builtins.intersectAttrs super {
+>    cairo = addBuildTool super.cairo self.buildHaskellPackages.gtk2hs-buildtools;
+>    pango = disableHardening (addBuildTool super.pango self.buildHaskellPackages.gtk2hs-buildtools) ["fortify"];
+>  
+> +  # prettyprinter-1.5.1 fixes the specific bug.
+> +  # https://github.com/dhall-lang/dhall-haskell/commit/dedd5e0ea6fd12f87d887af3d2220eebc61ee8af
+> +  dhall_1_28_0 =
+> +    let
+> +      prettyprinter-ansi-terminal = super.prettyprinter-ansi-terminal.override { prettyprinter = super.prettyprinter_1_5_1; };
 
-I agree. Sometimes it's better left up to the environment when it's a gui application, and optional.
+```suggestion
+      prettyprinter-ansi-terminal = super.prettyprinter-ansi-terminal.override { prettyprinter = self.prettyprinter_1_5_1; };
+```
