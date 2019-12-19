@@ -1,15 +1,26 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.snap-server: patch for network >= 3.0
-Date: Thu, 19 Dec 2019 03:29:27 +0000
-Message-ID: <75882.c567315500@nixpkgs.nixlore.dev>
-In-Reply-To: <75882@nixpkgs.nixlore.dev>
-References: <75882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: python2 -> python3
+Date: Thu, 19 Dec 2019 03:35:55 +0000
+Message-ID: <75910.rc359673526@nixpkgs.nixlore.dev>
+In-Reply-To: <75910.rc359653869@nixpkgs.nixlore.dev>
+References: <75910@nixpkgs.nixlore.dev> <75910.rc359653869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75882#issuecomment-567315500
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75910#discussion_r359673526
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 Sorry I missed this earlier, but could you rebase this PR on the `haskell-updates` branch?
+> diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+> @@ -68,7 +68,7 @@ python2Packages.buildPythonApplication {
+>      pkgconfig
+>    ];
+>  
+> -  pythonPath = with python2Packages; [
+> +  pythonPath = with python3Packages; [
+>      dbus
+>      pillow
+>      pygobject2
+
+@grahamc Sometime I amaze myself. (reading back my comments, I wonder was it really me who typed it?)
