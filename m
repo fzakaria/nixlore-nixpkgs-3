@@ -1,12 +1,12 @@
 From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wooting-udev-rules: init at 20190601
-Date: Thu, 19 Dec 2019 12:46:29 +0000
-Message-ID: <75940.patch.4a0819805a6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wootility: init at 3.3.3
+Date: Thu, 19 Dec 2019 12:46:30 +0000
+Message-ID: <75940.patch.47d402e4f70b@nixpkgs.nixlore.dev>
 In-Reply-To: <75940@nixpkgs.nixlore.dev>
 References: <75940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75940/commits/4a0819805a6e389bb5e37a72d8d41345b1ad4a1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75940/commits/47d402e4f70bc96daed0f8cc4bd9d94bea4cedce
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wood <david.wood@codeplay.com>
 ---
- .../linux/wooting-udev-rules/default.nix      | 23 +++++++++++++++++++
- .../linux/wooting-udev-rules/wooting.rules    |  9 ++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/os-specific/linux/wooting-udev-rules/default.nix
- create mode 100644 pkgs/os-specific/linux/wooting-udev-rules/wooting.rules
+ pkgs/tools/misc/wootility/default.nix | 32 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/wootility/default.nix
 
-diff --git a/pkgs/os-specific/linux/wooting-udev-rules/default.nix b/pkgs/os-specific/linux/wooting-udev-rules/default.nix
+diff --git a/pkgs/tools/misc/wootility/default.nix b/pkgs/tools/misc/wootility/default.nix
 new file mode 100644
-index 000000000000..49da843e3ad9
+index 000000000000..e88322f7f756
 --- /dev/null
-+++ b/pkgs/os-specific/linux/wooting-udev-rules/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv }:
++++ b/pkgs/tools/misc/wootility/default.nix
+@@ -0,0 +1,32 @@
++{ appimageTools, fetchurl, lib, gsettings-desktop-schemas, gtk3, udev, wooting-udev-rules }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "wooting-udev-rules";
-+  version = "20190601";
++let
++  pname = "wootility";
++  version = "3.3.3";
++in
++appimageTools.wrapType2 rec {
++  name = "${pname}-${version}";
 +
-+  # Source: https://wooting.helpscoutdocs.com/article/68-wootility-configuring-device-access-for-wootility-under-linux-udev-rules
-+  src = [ ./wooting.rules ];
++  src = fetchurl {
++    url = "https://s3.eu-west-2.amazonaws.com/wooting-update/wootility-linux-latest/wootility-${version}.AppImage";
++    sha256 = "1qdiacwnvqahqkrhwnblz0jjywn63c6ndl3z450myhx5x55fdcja";
++  };
 +
-+  unpackPhase = ":";
-+
-+  installPhase = ''
-+    install -Dpm644 $src $out/lib/udev/rules.d/70-wooting.rules
++  profile = ''
++    export LC_ALL=C.UTF-8
++    export XDG_DATA_DIRS="${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS"
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://wooting.helpscoutdocs.com/article/34-linux-udev-rules;
-+    description = "udev rules that give NixOS permission to communicate with Wooting keyboards";
-+    platforms = platforms.linux;
++  multiPkgs = extraPkgs;
++  extraPkgs =
++    pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ ([ udev wooting-udev-rules ]);
++  extraInstallCommands = "mv $out/bin/{${name},${pname}}";
++
++  meta = with lib; {
++    homepage = https://wooting.io/wootility;
++    description = "Wootility is customization and management software for Wooting keyboards.";
++    platforms = [ "x86_64-linux" ];
 +    license = "unknown";
 +    maintainers = with maintainers; [ davidtwco ];
 +  };
 +}
-diff --git a/pkgs/os-specific/linux/wooting-udev-rules/wooting.rules b/pkgs/os-specific/linux/wooting-udev-rules/wooting.rules
-new file mode 100644
-index 000000000000..d906df3d4c6a
---- /dev/null
-+++ b/pkgs/os-specific/linux/wooting-udev-rules/wooting.rules
-@@ -0,0 +1,9 @@
-+# Wooting One
-+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff01", MODE:="0660", GROUP="input"
-+# Wooting One update mode
-+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402", MODE:="0660", GROUP="input"
-+
-+# Wooting Two
-+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff02", MODE:="0660", GROUP="input"
-+# Wooting Two update mode
-+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2403", MODE:="0660", GROUP="input"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39b764537f7e..ab90b14e41f8 100644
+index ab90b14e41f8..de240791c11a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17052,6 +17052,8 @@ in
+@@ -7078,6 +7078,8 @@ in
  
-   wirelesstools = callPackage ../os-specific/linux/wireless-tools { };
+   woof = callPackage ../tools/misc/woof { };
  
-+  wooting-udev-rules = callPackage ../os-specific/linux/wooting-udev-rules { };
++  wootility = callPackage ../tools/misc/wootility { };
 +
-   wpa_supplicant = callPackage ../os-specific/linux/wpa_supplicant { };
+   wpscan = callPackage ../tools/security/wpscan { };
  
-   wpa_supplicant_gui = libsForQt5.callPackage ../os-specific/linux/wpa_supplicant/gui.nix { };
+   wsmancli = callPackage ../tools/system/wsmancli {};
