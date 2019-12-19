@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.django: 1.11.26 -> 1.11.27 (for CVE)
-Date: Thu, 19 Dec 2019 16:59:32 +0000
-Message-ID: <76045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.django: 1.11.26 -> 1.11.27
+Date: Thu, 19 Dec 2019 16:59:33 +0000
+Message-ID: <76045.patch.d53ceb4369a8@nixpkgs.nixlore.dev>
+In-Reply-To: <76045@nixpkgs.nixlore.dev>
+References: <76045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76045/commits/d53ceb4369a849c86678aea03fe3a5193ea904b3
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See https://docs.djangoproject.com/en/1.11/releases/1.11.27/ for release
 information.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76045
-base-commit: 05caa97701353f92478ab403b854e15d54bfa2ef
+ pkgs/development/python-modules/django/1_11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
+index 55d2561c8ae0..cbfeb4288cf0 100644
+--- a/pkgs/development/python-modules/django/1_11.nix
++++ b/pkgs/development/python-modules/django/1_11.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "1.11.26";
++  version = "1.11.27";
+ 
+   src = fetchurl {
+     url = "https://www.djangoproject.com/m/releases/1.11/${pname}-${version}.tar.gz";
+-    sha256 = "0i7vj8qad0500xz9q0y2yz05zz41ra6yschq87hl7arn4kwbf7c6";
++    sha256 = "1f39c5af0lkls6mqw1fd2r9rf4mbshchqjy900ab3lcshs1i6490";
+   };
+ 
+   patches = stdenv.lib.optionals withGdal [
