@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python: Rtree: 0.9.1 -> 0.9.2
-Date: Thu, 19 Dec 2019 12:40:19 +0000
-Message-ID: <75939.patch.905950154aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python: aresponses: 1.1.1 -> 1.1.2
+Date: Thu, 19 Dec 2019 12:40:20 +0000
+Message-ID: <75939.patch.0ea3a0998a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/905950154aeadf8e53bea490545778896e029829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/0ea3a0998a3cd610eed3877697e650bc3f742bc4
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/Rtree/default.nix | 4 ++--
+ pkgs/development/python-modules/aresponses/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Rtree/default.nix b/pkgs/development/python-modules/Rtree/default.nix
-index b57d33a87ecf..1ac721874da2 100644
---- a/pkgs/development/python-modules/Rtree/default.nix
-+++ b/pkgs/development/python-modules/Rtree/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/aresponses/default.nix b/pkgs/development/python-modules/aresponses/default.nix
+index 9e64d2f65ffe..472911340ad8 100644
+--- a/pkgs/development/python-modules/aresponses/default.nix
++++ b/pkgs/development/python-modules/aresponses/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "Rtree";
--  version = "0.9.1";
-+  version = "0.9.2";
+   pname = "aresponses";
+-  version = "1.1.1";
++  version = "1.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "140j1vsbcj6sivq1b6pgkwm0czivx2x3d66mqq0d9ymg46njrzn9";
-+    sha256 = "6a34b25f588e1563e45af251a8469b43a125d972eb2fa66e9ce96ed29f06c454";
+-    sha256 = "d1d6ef52b9a97142d106688cf9b112602ef3dc66f6368de8f91f47241d8cfc9c";
++    sha256 = "20a63536d86af6f31f9b0720c561bdc595b6bfe071940e347ab58b11caff9e1b";
    };
  
-   propagatedBuildInputs = [ libspatialindex ];
+   propagatedBuildInputs = [
