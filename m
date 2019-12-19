@@ -1,39 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] gst_all_1.gstreamer: 1.16.1 -> 1.16.2
-Date: Thu, 19 Dec 2019 12:41:45 +0000
-Message-ID: <75939.patch.7c5aa2db8470@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] release: remove metrics from unstable channel (temporarily)
+Date: Thu, 19 Dec 2019 12:41:46 +0000
+Message-ID: <75939.patch.22820faae4f5@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/7c5aa2db8470ff77af17e4cf06db050cf7d2d337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/22820faae4f5c3526f8371cb1b6589947888f926
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since friday the metrics machine (along with other replaceable ones)
+has no public-IP connectivity.  I hoped I'd be able to resolve this
+with ISP quickly, but apparently not.  Let's not block the channel
+at least.  The metrics data can get filled retrospectively by restarting
+the individual Hydra jobs.
 ---
- pkgs/development/libraries/gstreamer/core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/release.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index bbef01783123..3dd7a547de96 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -25,14 +25,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gstreamer";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0z9pyhf6zm1r0spw6zym80bvbyx6h8xg9h6535csbnn48ws1q882";
-+    sha256 = "0kp93622y29pck8asvil1fmzf55s2gx76wv475a6izc3cwj49w73";
-   };
- 
-   patches = [
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index f832268899d0..3d8aad5b18de 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -89,7 +89,7 @@ let
+           meta.description = "Release-critical builds for the Nixpkgs unstable channel";
+           constituents =
+             [ jobs.tarball
+-              jobs.metrics
++              #jobs.metrics #FIXME(vcunat): re-enable this as soon as possible
+               jobs.manual
+               jobs.lib-tests
+               jobs.stdenv.x86_64-linux
