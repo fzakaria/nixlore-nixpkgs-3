@@ -1,33 +1,23 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update nixos/modules/virtualisation/vagrant-guest.nix
-Date: Thu, 19 Dec 2019 22:44:44 +0000
-Message-ID: <76071.patch.d6daf4509202@nixpkgs.nixlore.dev>
-In-Reply-To: <76071@nixpkgs.nixlore.dev>
-References: <76071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: fix cargoSha256 (again)
+Date: Thu, 19 Dec 2019 22:48:33 +0000
+Message-ID: <76060.rc360156547@nixpkgs.nixlore.dev>
+In-Reply-To: <76060.rc360140079@nixpkgs.nixlore.dev>
+References: <76060@nixpkgs.nixlore.dev> <76060.rc360140079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76071/commits/d6daf4509202fcfec5fdc0d0d19c1a3fccfdcd32
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76060#discussion_r360156547
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- nixos/modules/virtualisation/vagrant-guest.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/i3/wmfocus.nix b/pkgs/applications/window-managers/i3/wmfocus.nix
+> @@ -12,7 +12,7 @@ rustPlatform.buildRustPackage rec {
+>      sha256 = "0jx0h2zyghs3bp4sg8f3vk5rkyprz2dqfqs0v72vmkp3cvgzxbvs";
+>    };
+>  
+> -  cargoSha256 = "1xmc28ns59jcmnv17102s2084baxqdvi0ibbyqwb108385qnixzf";
+> +  cargoSha256 = "000000004cb26jc9rynhva0640xgb92wvs7ybqq4bsbb0l1xfxz6";
 
-diff --git a/nixos/modules/virtualisation/vagrant-guest.nix b/nixos/modules/virtualisation/vagrant-guest.nix
-index 4778fd318910..dff4ebb2049b 100644
---- a/nixos/modules/virtualisation/vagrant-guest.nix
-+++ b/nixos/modules/virtualisation/vagrant-guest.nix
-@@ -31,8 +31,7 @@
-     ];
-   };
- 
--  security.sudo.configFile =
--    ''
-+  security.sudo.configFile = ''
-       Defaults:root,%wheel env_keep+=LOCALE_ARCHIVE
-       Defaults:root,%wheel env_keep+=NIX_PATH
-       Defaults:root,%wheel env_keep+=TERMINFO_DIRS
+Oh, rq didn’t get properly updated either…
