@@ -1,45 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/52] libsemanage: default to python3
-Date: Thu, 19 Dec 2019 08:32:57 +0000
-Message-ID: <75929.patch.9d295b8e6af9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/52] epoxy: do not depend on python2
+Date: Thu, 19 Dec 2019 08:32:58 +0000
+Message-ID: <75929.patch.91a276cd799c@nixpkgs.nixlore.dev>
 In-Reply-To: <75929@nixpkgs.nixlore.dev>
 References: <75929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/9d295b8e6af930d94b9cfd428dc25fe0b589f518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/91a276cd799c625a223cbad61c45c245910d3ad3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/epoxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4346fc57fdcd..e8b31918ff4c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16545,7 +16545,9 @@ in
-     python = python3;
-   };
+diff --git a/pkgs/development/libraries/epoxy/default.nix b/pkgs/development/libraries/epoxy/default.nix
+index aa7b2ee9a059..362607eed181 100644
+--- a/pkgs/development/libraries/epoxy/default.nix
++++ b/pkgs/development/libraries/epoxy/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, utilmacros, python
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, utilmacros, python3
+ , libGL, libX11
+ }:
  
--  libsemanage = callPackage ../os-specific/linux/libsemanage { };
-+  libsemanage = callPackage ../os-specific/linux/libsemanage {
-+    python = python3;
-+  };
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
  
-   libraw = callPackage ../development/libraries/libraw { };
+   outputs = [ "out" "dev" ];
  
-@@ -25034,10 +25036,7 @@ in
-   seafile-shared = callPackage ../misc/seafile-shared { };
+-  nativeBuildInputs = [ autoreconfHook pkgconfig utilmacros python ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig utilmacros python3 ];
+   buildInputs = [ libGL libX11 ];
  
-   serviio = callPackage ../servers/serviio {};
--  selinux-python = callPackage ../os-specific/linux/selinux-python {
--    # needs python3 bindings
--    libsemanage = libsemanage.override { python = python3; };
--  };
-+  selinux-python = callPackage ../os-specific/linux/selinux-python { };
- 
-   slock = callPackage ../misc/screensavers/slock {
-     conf = config.slock.conf or null;
+   preConfigure = optionalString stdenv.isDarwin ''
