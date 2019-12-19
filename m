@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python: pyopengl: 3.1.0 -> 3.1.4
-Date: Thu, 19 Dec 2019 12:41:07 +0000
-Message-ID: <75939.patch.92d1f5ca7251@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python: pyrsistent: 0.15.5 -> 0.15.6
+Date: Thu, 19 Dec 2019 12:41:08 +0000
+Message-ID: <75939.patch.f7185739d6ef@nixpkgs.nixlore.dev>
 In-Reply-To: <75939@nixpkgs.nixlore.dev>
 References: <75939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/92d1f5ca7251f6f49be7d46ab1e1cd72a9e548b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75939/commits/f7185739d6ef41a15b5b35204f625c8b682aaa93
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopengl/default.nix | 4 ++--
+ pkgs/development/python-modules/pyrsistent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
-index b00502700e81..da86b57c48a0 100644
---- a/pkgs/development/python-modules/pyopengl/default.nix
-+++ b/pkgs/development/python-modules/pyopengl/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
+index b4edb02258a1..bbed677dfaf6 100644
+--- a/pkgs/development/python-modules/pyrsistent/default.nix
++++ b/pkgs/development/python-modules/pyrsistent/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "pyopengl";
--  version = "3.1.0";
-+  version = "3.1.4";
+   pname = "pyrsistent";
+-  version = "0.15.5";
++  version = "0.15.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9b47c5c3a094fa518ca88aeed35ae75834d53e4285512c61879f67a48c94ddaf";
-+    sha256 = "0bdf5ed600df30c8830455702338902528717c0af85ac5914f1dc5aa0bfa6eee";
+-    sha256 = "eb6545dbeb1aa69ab1fb4809bfbf5a8705e44d92ef8fc7c2361682a47c46c778";
++    sha256 = "f3b280d030afb652f79d67c5586157c5c1355c9a58dfc7940566e28d28f3df1b";
    };
  
-   propagatedBuildInputs = [ pkgs.libGLU pkgs.libGL pkgs.freeglut pillow ];
+   propagatedBuildInputs = [ six ];
