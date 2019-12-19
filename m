@@ -1,57 +1,15 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/52] qt5.qtbase: python2 -> python3
-Date: Thu, 19 Dec 2019 08:33:25 +0000
-Message-ID: <75929.patch.ef96a4ad7854@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/52] Merge pull request #75916 from grahamc/python3/qtbase
+Date: Thu, 19 Dec 2019 08:33:26 +0000
+Message-ID: <75929.patch.5782c395d33a@nixpkgs.nixlore.dev>
 In-Reply-To: <75929@nixpkgs.nixlore.dev>
 References: <75929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/ef96a4ad7854e2f1f8d4b14c4718302503d16586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75929/commits/5782c395d33a6e1f64b801f530695a4e485b1c20
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only python reference in qtbase's dev output is a python script
-which imports print from __future__ (mkspecs/features/uikit/devices.py).
-It's not clear whether it depends on python or it just provides a python
-script. But I believe it's still good to have in buildInputs so it has
-a proper shebang.
-
-Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
----
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 3dbdb2a9770b..c7cb6d509dc2 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -2,7 +2,7 @@
-   stdenv, lib,
-   src, patches, version, qtCompatVersion,
- 
--  coreutils, bison, flex, gdb, gperf, lndir, perl, pkgconfig, python2,
-+  coreutils, bison, flex, gdb, gperf, lndir, perl, pkgconfig, python3,
-   which,
-   # darwin support
-   darwin, libiconv,
-@@ -75,7 +75,8 @@ stdenv.mkDerivation {
-     );
- 
-   buildInputs =
--    lib.optionals (!stdenv.isDarwin)
-+    [ python3 ]
-+    ++ lib.optionals (!stdenv.isDarwin)
-     (
-       [ libinput ]
-       ++ lib.optional withGtk3 gtk3
-@@ -86,7 +87,7 @@ stdenv.mkDerivation {
-     ++ lib.optional (postgresql != null) postgresql;
- 
-   nativeBuildInputs =
--    [ bison flex gperf lndir perl pkgconfig python2 which ];
-+    [ bison flex gperf lndir perl pkgconfig which ];
- 
-   propagatedNativeBuildInputs = [ lndir ];
- 
+[nixlore: commit 5782c395d33a6e1f64b801f530695a4e485b1c20 is a merge and has no patch of its own.]
