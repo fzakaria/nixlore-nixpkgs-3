@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: 0.0.20191212 -> 0.0.20191219
-Date: Thu, 19 Dec 2019 09:24:52 +0000
-Message-ID: <75920.c567407733@nixpkgs.nixlore.dev>
-In-Reply-To: <75920@nixpkgs.nixlore.dev>
-References: <75920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kbfs, nixos/keybase, nixos/kbfs: fix KBFS, add enableRedirector option
+Date: Thu, 19 Dec 2019 09:27:14 +0000
+Message-ID: <75922.rc359760996@nixpkgs.nixlore.dev>
+In-Reply-To: <75922.patch.b4bacff13f02@nixpkgs.nixlore.dev>
+References: <75922@nixpkgs.nixlore.dev> <75922.patch.b4bacff13f02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75920#issuecomment-567407733
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75922#discussion_r359760996
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported the last two bumps as f80c916efbc2233a3152c9b4bb049de01b50522f and 7cb5ccd7fa76e4155d1a25b878618e229f4a156d.
+> diff --git a/nixos/modules/services/networking/keybase.nix b/nixos/modules/services/networking/keybase.nix
+> @@ -24,13 +24,24 @@ in {
+> [...]
+> +    # Upstream: https://github.com/keybase/client/blob/master/packaging/linux/systemd/keybase.service
+>      systemd.user.services.keybase = {
+>        description = "Keybase service";
+>        unitConfig.ConditionUser = "!@system";
+> +      environment.KEYBASE_SERVICE_TYPE = "systemd";
+> +
+> +      script = ''
+> +        ${pkgs.keybase}/bin/keybase --use-default-log-file --debug service
+
+`--debug` seems unnecessary, but I guess since upstream does that it should be fine
