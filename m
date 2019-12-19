@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python: python-socketio: 4.3.1 -> 4.4.0
-Date: Thu, 19 Dec 2019 19:35:20 +0000
-Message-ID: <76059.patch.04d21172e4c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python: python2-pythondialog: 3.4.0 -> 3.5.1
+Date: Thu, 19 Dec 2019 19:35:21 +0000
+Message-ID: <76059.patch.962df45844ad@nixpkgs.nixlore.dev>
 In-Reply-To: <76059@nixpkgs.nixlore.dev>
 References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/04d21172e4c36d93fd4e65d12754707504c04790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059/commits/962df45844ad13090de2d72acec20064b8bcf881
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-socketio/default.nix | 4 ++--
+ .../python-modules/python2-pythondialog/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
-index a666a6428e77..8f85f991534d 100644
---- a/pkgs/development/python-modules/python-socketio/default.nix
-+++ b/pkgs/development/python-modules/python-socketio/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/python2-pythondialog/default.nix b/pkgs/development/python-modules/python2-pythondialog/default.nix
+index 144887c75b31..a19156d1018b 100644
+--- a/pkgs/development/python-modules/python2-pythondialog/default.nix
++++ b/pkgs/development/python-modules/python2-pythondialog/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "python-socketio";
--  version = "4.3.1";
-+  version = "4.4.0";
+   pname = "python2-pythondialog";
+-  version = "3.4.0";
++  version = "3.5.1";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "506b2cf7a520b40ea0b3f25e1272eff8de134dce6f471c1f6bc0de8c90fe8c57";
-+    sha256 = "48cba5b827ac665dbf923a4f5ec590812aed5299a831fc43576a9af346272534";
+-    sha256 = "a96d9cea9a371b5002b5575d1ec351233112519268d382ba6f3582323b3d1335";
++    sha256 = "ad159c7b455d9cb2a5173590656d19a26e9cc208264cfab755f5827070d18613";
    };
  
-   propagatedBuildInputs = [
+   patchPhase = ''
