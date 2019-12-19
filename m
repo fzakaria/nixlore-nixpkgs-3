@@ -1,17 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: "Sign in with google" causes browser to open, without any link
-Date: Thu, 19 Dec 2019 14:26:31 +0000
-Message-ID: <75903.c567510824@nixpkgs.nixlore.dev>
-In-Reply-To: <75903@nixpkgs.nixlore.dev>
-References: <75903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rav1e: init at 0.2.0
+Date: Thu, 19 Dec 2019 14:30:33 +0000
+Message-ID: <75660.merged.1576765833@nixpkgs.nixlore.dev>
+In-Reply-To: <75660@nixpkgs.nixlore.dev>
+References: <75660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75903#issuecomment-567510824
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75660
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan If it looks in PWD, why not CD in the wrapper
-
-Another idea would be to move the zoom binary to share and symlink it to bin, so it would pick up share as it's PWD
+Merged into master as bf29ba5a7fc1f08c109d94dc9d083927c0aa50cc.
