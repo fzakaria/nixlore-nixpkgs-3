@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zoom-us: fix web login
-Date: Thu, 19 Dec 2019 20:27:28 +0000
-Message-ID: <76056.rc360096298@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2019 20:29:04 +0000
+Message-ID: <76056.rc360097708@nixpkgs.nixlore.dev>
 In-Reply-To: <76056.rc360093212@nixpkgs.nixlore.dev>
 References: <76056@nixpkgs.nixlore.dev> <76056.rc360093212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#discussion_r360096298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#discussion_r360097708
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Do the manual Qt wrapping, because existing hook doesn't support our usecase
 > +    qtWrapperArgs+=(--prefix XDG_DATA_DIRS : "$out/share/zoom-us")
 
-After inspecting the produced wrappers they're missing an entry to XDG_DATA_DIRS for `$out/share` which **needs** to be in these wrappers too. I see code in wrapQtAppsHook for that, so this confuses me.
-
-Can you also add a comment why we need the `zoom-us` subdir in XDG_DATA_DIRS?
+I also believe you're wrapping in the wrong phase, can this be done in `preFixup`?
