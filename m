@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: fix web login
-Date: Thu, 19 Dec 2019 20:35:50 +0000
-Message-ID: <76056.r334909147@nixpkgs.nixlore.dev>
-In-Reply-To: <76056@nixpkgs.nixlore.dev>
-References: <76056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set major updates
+Date: Thu, 19 Dec 2019 20:42:10 +0000
+Message-ID: <76059.c567658231@nixpkgs.nixlore.dev>
+In-Reply-To: <76059@nixpkgs.nixlore.dev>
+References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#pullrequestreview-334909147
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059#issuecomment-567658231
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+IIRC, we can also use the opencv package to make the bindings, the https://github.com/skvark/opencv-python repo is just there to publish the wheels.
 
-This change is a bit confusing to me, I'm rather familiar with the wrapping setup hooks as well.
+But tying to build from opencv-python is painful as it makes a lot of assumptions about network access, git, and cmake integration.
