@@ -1,24 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mimeType to discord package
-Date: Thu, 19 Dec 2019 19:30:18 +0000
-Message-ID: <76057.rc360045731@nixpkgs.nixlore.dev>
-In-Reply-To: <76057.patch.8d5365677b7d@nixpkgs.nixlore.dev>
-References: <76057@nixpkgs.nixlore.dev> <76057.patch.8d5365677b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Python package set major updates
+Date: Thu, 19 Dec 2019 19:34:51 +0000
+Message-ID: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76057#discussion_r360045731
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
-> @@ -48,6 +48,7 @@ in stdenv.mkDerivation rec {
->      inherit desktopName;
->      genericName = meta.description;
->      categories = "Network;InstantMessaging;";
-> +    mimeType="x-scheme-handler/discord";
+###### Motivation for this change
 
-```suggestion
-    mimeType = "x-scheme-handler/discord";
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76059
+base-commit: 74e3c9bcaf2913276e4a6f528c19265b6633aae7
