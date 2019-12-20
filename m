@@ -1,39 +1,65 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minc-tools: 2017-09-11 -> unstable-2019-12-04
-Date: Fri, 20 Dec 2019 17:13:03 +0000
-Message-ID: <76107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minc-tools: 2017-09-11 -> unstable-2019-12-04
+Date: Fri, 20 Dec 2019 17:13:04 +0000
+Message-ID: <76107.patch.2b2afa0bc8a8@nixpkgs.nixlore.dev>
+In-Reply-To: <76107@nixpkgs.nixlore.dev>
+References: <76107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76107/commits/2b2afa0bc8a886150a723fa470b581312640d99b
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had to include a patch to fix a missing header, but have commented upstream as well.
-
-###### Motivation for this change
-
-Update to get bugfixes in minc/nifti file conversion.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76107
-base-commit: 744aeeb59aa09ac13f3bef7c5fc2ee91d7d5b34b
+ .../science/biology/minc-tools/default.nix           | 10 ++++++----
+ .../biology/minc-tools/fix-netcdf-header.patch       | 12 ++++++++++++
+ 2 files changed, 18 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch
+
+diff --git a/pkgs/applications/science/biology/minc-tools/default.nix b/pkgs/applications/science/biology/minc-tools/default.nix
+index 033f78609e9a..87d5ceaa125e 100644
+--- a/pkgs/applications/science/biology/minc-tools/default.nix
++++ b/pkgs/applications/science/biology/minc-tools/default.nix
+@@ -1,16 +1,18 @@
+ { stdenv, fetchFromGitHub, cmake, makeWrapper, flex, bison, perlPackages, libminc, libjpeg, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "minc-tools";
+-  name  = "${pname}-2017-09-11";
++  pname   = "minc-tools";
++  version = "unstable-2019-12-04";
+ 
+   src = fetchFromGitHub {
+     owner  = "BIC-MNI";
+     repo   = pname;
+-    rev    = "5b7c40425cd4f67a018055cb85c0157ee50a3056";
+-    sha256 = "0zkcs05svp1gj5h0cdgc0k20c7lrk8m7wg3ks3xc5mkaiannj8g7";
++    rev    = "d4dddfdb4e4fa0cea389b8fdce51cfc076565d94";
++    sha256 = "1wwdss59qq4hz1jp35qylfswzzv0d37if23al0srnxkkgc5f8zng";
+   };
+ 
++  patches = [ ./fix-netcdf-header.patch ];
++
+   nativeBuildInputs = [ cmake flex bison makeWrapper ];
+   buildInputs = [ libminc libjpeg zlib ];
+   propagatedBuildInputs = with perlPackages; [ perl TextFormat ];
+diff --git a/pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch b/pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch
+new file mode 100644
+index 000000000000..89c7564f8b62
+--- /dev/null
++++ b/pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch
+@@ -0,0 +1,12 @@
++diff --git a/progs/mincdump/mincdump.h b/progs/mincdump/mincdump.h
++index 14c95cd..117ab26 100644
++--- a/progs/mincdump/mincdump.h
+++++ b/progs/mincdump/mincdump.h
++@@ -3,6 +3,7 @@
++  *   See netcdf/COPYRIGHT file for copying and redistribution conditions.
++  *   $Header: /private-cvsroot/minc/progs/mincdump/mincdump.h,v 1.1 2004-04-27 15:35:15 bert Exp $
++  *********************************************************************/
+++#include <netcdf_meta.h>
++ 
++ 
++ /* error checking macro */
