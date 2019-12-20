@@ -1,17 +1,35 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.GLUT: Fix freeglut.pc -> glut.pc
-Date: Fri, 20 Dec 2019 02:44:56 +0000
-Message-ID: <76073.c567763861@nixpkgs.nixlore.dev>
-In-Reply-To: <76073@nixpkgs.nixlore.dev>
-References: <76073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: 440.36 -> 440.44
+Date: Fri, 20 Dec 2019 02:48:27 +0000
+Message-ID: <76075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76073#issuecomment-567763861
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76075
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My novice instincts says we should follow Arch Linux's choice to just add the freeglut.pc link.
+###### Motivation for this change
 
-@barryfm I have nothing against that, but i think my PR is still correct, because the [Haskell GLUT package](https://hackage.haskell.org/package/GLUT) seems to support any GLUT implementation, freeglut or normal glut, so I think it makes sense that the nixpkgs patch makes it search for a general `glut.pc`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76075
+base-commit: c0628397e14f6ad4307cfa8a34738af88833e51f
