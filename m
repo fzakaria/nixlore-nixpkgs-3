@@ -1,17 +1,17 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lmms: 1.2.0-rc7 is crashing (not starting at all)
-Date: Fri, 20 Dec 2019 02:36:30 +0000
-Message-ID: <76074.c567762274@nixpkgs.nixlore.dev>
-In-Reply-To: <76074@nixpkgs.nixlore.dev>
-References: <76074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.GLUT: Fix freeglut.pc -> glut.pc
+Date: Fri, 20 Dec 2019 02:44:56 +0000
+Message-ID: <76073.c567763861@nixpkgs.nixlore.dev>
+In-Reply-To: <76073@nixpkgs.nixlore.dev>
+References: <76073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76074#issuecomment-567762274
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76073#issuecomment-567763861
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @yegortimoshenko 
+> My novice instincts says we should follow Arch Linux's choice to just add the freeglut.pc link.
 
-Here is an issue I found which sounds similar : #21668
+@barryfm I have nothing against that, but i think my PR is still correct, because the [Haskell GLUT package](https://hackage.haskell.org/package/GLUT) seems to support any GLUT implementation, freeglut or normal glut, so I think it makes sense that the nixpkgs patch makes it search for a general `glut.pc`.
