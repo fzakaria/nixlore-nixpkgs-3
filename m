@@ -1,15 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
-Date: Fri, 20 Dec 2019 00:00:54 +0000
-Message-ID: <75900.c567729989@nixpkgs.nixlore.dev>
-In-Reply-To: <75900@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
+Date: Fri, 20 Dec 2019 00:10:47 +0000
+Message-ID: <75798.c567732252@nixpkgs.nixlore.dev>
+In-Reply-To: <75798@nixpkgs.nixlore.dev>
+References: <75798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#issuecomment-567729989
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#issuecomment-567732252
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please disable darwin for minia and bx-python packages, unless you want to troubleshoot their failures: https://github.com/NixOS/nixpkgs/pull/75900/checks?check_run_id=357315508
+ I wasn't able to remove the python restriction. The actual culprit is openblas, which currently does not build with the `static` option due the `omp.h` not being found.
+That file exists in regular gcc outputs but not in the `musl-stage-final` one.
