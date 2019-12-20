@@ -1,29 +1,49 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=9A=A8_New_commits_are_not_being_built_by_Hydra,_and_?= =?utf-8?q?channels_updates_are_stopped_due_to_a_down_database_server._?= =?utf-8?q?=F0=9F=9A=A8?=
-Date: Fri, 20 Dec 2019 22:55:08 +0000
-Message-ID: <76106.c568117498@nixpkgs.nixlore.dev>
-In-Reply-To: <76106@nixpkgs.nixlore.dev>
-References: <76106@nixpkgs.nixlore.dev>
+Subject: networking.nat - can't access services on the NAT box host
+Date: Fri, 20 Dec 2019 23:03:46 +0000
+Message-ID: <76115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76106#issuecomment-568117498
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76115
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pg_dumpall` finished:
+**Describe the bug**
+
+I have a bit of a NAT scenario that doesn't work. Either due to a bug in the scripted NAT setup or due to gaps in my understanding/expectations here.
+
+* Physical Network: 192.168.1.0/24.
+* Gateway is 192.168.1.1.
+* Clients:
+  * `xeep`: 192.168.1.35
+  * `denon_receiver`: 192.168.1.112
+
+I have a WG interface configured to live on 192.168.2.1. It has two clients. The clients connect fine.
+
+wg_client0 can (when forcing ALL connections through the VPN via Android 10) access: the Internet, other LAN devices (aka, the denon receiver). **But NOT services on the WG host itself 192.168.1.35**.
+
+I have Home-Assistant running, for example, but the same thing happens when I try to just start python3. In both cases I've confirmed they're listening on all interfaces.
 
 ```
-# du --apparent-size -h ./pg_dumpall.sql
-109G	./pg_dumpall.sql
-
-# du -h ./pg_dumpall.sql
-48G	./pg_dumpall.sql
+networking.nat = {
+  enable = true;
+  internalInterfaces = [ "wg0" ];
+  externalInterface = "eth0";
+}
 ```
 
-I took a snapshot and will be sending this to my secondary backup machine as soon as the first transfer finishes (likely won't finish before morning, as it is going much further away than Germany to Amsterdam, and also not going to a fancypants Packet datacenter.)
+I've also tried with `forwardPorts` like so ....
+```
+networking.nat.forwardPorts = [
+  { destination="127.0.0.1:8123"; proto="tcp"; sourcePort=8123; }
+];
+```
+
+But no matter what I do I can't access services on the NAT host.
+
+Additional problems: I have limited experience with iptables (and what I have came from lots of reading last night), and I'm not even sure what level of support there is for this. But I can't imagine I'm the only one trying to run an additional accessible service on a VPN host/gateway.
 
 ---
-
-We've now requested Hetzner replace the failed disk now. We should be back online once that RAID array recovers. No word yet on the new server we ordered.
+GitHub: https://github.com/NixOS/nixpkgs/issues/76115
