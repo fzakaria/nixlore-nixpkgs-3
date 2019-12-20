@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
-Date: Fri, 20 Dec 2019 19:52:36 +0000
-Message-ID: <75449.c568066876@nixpkgs.nixlore.dev>
-In-Reply-To: <75449@nixpkgs.nixlore.dev>
-References: <75449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Add support for setting test flags
+Date: Fri, 20 Dec 2019 19:54:03 +0000
+Message-ID: <75061.c568067309@nixpkgs.nixlore.dev>
+In-Reply-To: <75061@nixpkgs.nixlore.dev>
+References: <75061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#issuecomment-568066876
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75061#issuecomment-568067309
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have attempted to fix the `ghcide` build in Nixpkgs, too, but it is quite a mess. Honestly, I think it's much easier to work with upstream to fix `ghcide`'s build with recent versions of its dependencies than trying to build it in Nixpkgs with old ones.
+@andir is it now better?
