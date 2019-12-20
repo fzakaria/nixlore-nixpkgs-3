@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.30.1 -> 0.31.0
-Date: Fri, 20 Dec 2019 12:35:49 +0000
-Message-ID: <76090.merged.1576845349@nixpkgs.nixlore.dev>
-In-Reply-To: <76090@nixpkgs.nixlore.dev>
-References: <76090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add NixOS module: xidlehook
+Date: Fri, 20 Dec 2019 12:36:08 +0000
+Message-ID: <76063.r335229352@nixpkgs.nixlore.dev>
+In-Reply-To: <76063@nixpkgs.nixlore.dev>
+References: <76063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76090
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76063#pullrequestreview-335229352
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2149652a479137d93a610ddfbd5c48a8ed300f6f.
+Changes requested.
+
+Some things to improve. Also the manual doesn't build, check with `nix-build nixos/release.nix -A manual.x86_64-linux`
