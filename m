@@ -1,30 +1,37 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python38Packages.bleach build broken
-Date: Fri, 20 Dec 2019 11:06:07 +0000
-Message-ID: <76093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flyway: 6.1.0 -> 6.1.2
+Date: Fri, 20 Dec 2019 11:14:39 +0000
+Message-ID: <76094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76093
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76094
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-2012dd5734ef0f15a68794020283b112625b3f95 broke the build of python38Packages.bleach, see [here](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python38Packages.bleach.x86_64-linux), python37 is still [fine](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python37Packages.bleach.x86_64-linux).
-This is probably an upstream issue in either bleach or python.
-bleach [master](https://github.com/mozilla/bleach/commit/27bac8e7c00f8a15dc2a80f19e592e2fe98bbc93) still has this behavior, though.
-They do [test on 3.8](https://github.com/mozilla/bleach/pull/490), that is however 3.8.0, not 3.8.1 as of writing this.
+###### Motivation for this change
+flyway: 6.1.0 -> 6.1.2
+Fix for : jarDirs set by default to the proper location of share/flyway/jars
+Related to https://github.com/NixOS/nixpkgs/issues/59687
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python38Packages.bleach
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-cc @FRidh
+###### Notify maintainers
+
+cc @CMCDragonkai
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76093
+GitHub: https://github.com/NixOS/nixpkgs/pull/76094
+base-commit: aef959ed9339b1cfaf0409f30a5a941360c434ef
