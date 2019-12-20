@@ -1,49 +1,16 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.nat - can't access services on the NAT box host
-Date: Fri, 20 Dec 2019 23:03:46 +0000
-Message-ID: <76115@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=9A=A8_New_commits_are_not_being_built_by_Hydra,_and_?= =?utf-8?q?channels_updates_are_stopped_due_to_a_down_database_server._?= =?utf-8?q?=F0=9F=9A=A8?=
+Date: Fri, 20 Dec 2019 23:25:22 +0000
+Message-ID: <76106.c568123862@nixpkgs.nixlore.dev>
+In-Reply-To: <76106@nixpkgs.nixlore.dev>
+References: <76106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76115
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76106#issuecomment-568123862
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-I have a bit of a NAT scenario that doesn't work. Either due to a bug in the scripted NAT setup or due to gaps in my understanding/expectations here.
-
-* Physical Network: 192.168.1.0/24.
-* Gateway is 192.168.1.1.
-* Clients:
-  * `xeep`: 192.168.1.35
-  * `denon_receiver`: 192.168.1.112
-
-I have a WG interface configured to live on 192.168.2.1. It has two clients. The clients connect fine.
-
-wg_client0 can (when forcing ALL connections through the VPN via Android 10) access: the Internet, other LAN devices (aka, the denon receiver). **But NOT services on the WG host itself 192.168.1.35**.
-
-I have Home-Assistant running, for example, but the same thing happens when I try to just start python3. In both cases I've confirmed they're listening on all interfaces.
-
-```
-networking.nat = {
-  enable = true;
-  internalInterfaces = [ "wg0" ];
-  externalInterface = "eth0";
-}
-```
-
-I've also tried with `forwardPorts` like so ....
-```
-networking.nat.forwardPorts = [
-  { destination="127.0.0.1:8123"; proto="tcp"; sourcePort=8123; }
-];
-```
-
-But no matter what I do I can't access services on the NAT host.
-
-Additional problems: I have limited experience with iptables (and what I have came from lots of reading last night), and I'm not even sure what level of support there is for this. But I can't imagine I'm the only one trying to run an additional accessible service on a VPN host/gateway.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76115
+It looks like Hetzner took the machine down to replace the disk at 2019-12-21 00:20GMT: 
+![https://status.nixos.org/grafana/d/5LANB9pZk/per-instance-metrics?orgId=1&var-instance=chef:9100&from=1576882800000&to=1576884600000](https://user-images.githubusercontent.com/76716/71298425-fd795100-2355-11ea-908e-f1f34228b96c.png)
