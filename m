@@ -1,52 +1,37 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netcdf: 4.6.1 -> 4.7.3
-Date: Fri, 20 Dec 2019 03:32:13 +0000
-Message-ID: <76077.patch.9fff97e1711d@nixpkgs.nixlore.dev>
-In-Reply-To: <76077@nixpkgs.nixlore.dev>
-References: <76077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spago: add update script for automatically updating to new versions
+Date: Fri, 20 Dec 2019 04:26:40 +0000
+Message-ID: <76078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76077/commits/9fff97e1711d4b8a6fca6103bd239a544228fc87
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76078
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and enable tests as per unmerged #56830
----
- pkgs/development/libraries/netcdf/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/netcdf/default.nix b/pkgs/development/libraries/netcdf/default.nix
-index af4f8a5d1299..1436fb021271 100644
---- a/pkgs/development/libraries/netcdf/default.nix
-+++ b/pkgs/development/libraries/netcdf/default.nix
-@@ -9,11 +9,12 @@ let
-   mpiSupport = hdf5.mpiSupport;
-   mpi = hdf5.mpi;
- in stdenv.mkDerivation rec {
--  name = "netcdf-4.6.1";
-+  pname = "netcdf";
-+  version = "4.7.3";
- 
-   src = fetchurl {
--    url = "https://www.unidata.ucar.edu/downloads/netcdf/ftp/${name}.tar.gz";
--    sha256 = "0hi61cdihwwvz5jz1l7yq712j7ca1cj4bhr8x0x7c2vlb1s9biw9";
-+    url = "https://www.unidata.ucar.edu/downloads/netcdf/ftp/${pname}-c-${version}.tar.gz";
-+    sha256 = "12s4w2s96p51hlsa81lw92w56rdx8i3mk21pz2ydwcamw579z34f";
-   };
- 
-   postPatch = ''
-@@ -37,9 +38,12 @@ in stdenv.mkDerivation rec {
-       "--enable-netcdf-4"
-       "--enable-dap"
-       "--enable-shared"
-+      "--disable-dap-remote-tests"
-   ]
-   ++ (stdenv.lib.optionals mpiSupport [ "--enable-parallel-tests" "CC=${mpi}/bin/mpicc" ]);
- 
-+  doCheck = !mpiSupport;
-+
-   meta = {
-       description = "Libraries for the Unidata network Common Data Format";
-       platforms = stdenv.lib.platforms.unix;
+This adds an update script that can be used to automatically update spago for new releases here in nixpkgs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76078
+base-commit: 36b99dbca3519091538c639d2fc5a94d0a8e011e
