@@ -1,19 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Fix allowKeysForGroup not applying immediately
-Date: Fri, 20 Dec 2019 09:05:20 +0000
-Message-ID: <72056.c567849381@nixpkgs.nixlore.dev>
-In-Reply-To: <72056@nixpkgs.nixlore.dev>
-References: <72056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vivaldi: fix patched paths
+Date: Fri, 20 Dec 2019 10:40:19 +0000
+Message-ID: <72207.c567879989@nixpkgs.nixlore.dev>
+In-Reply-To: <72207@nixpkgs.nixlore.dev>
+References: <72207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72056#issuecomment-567849381
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72207#issuecomment-567879989
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I just only noticed this PR. Please next time run the text suite (named `acme`) before merging though.
-. This change seems to have broken automatic renewal due to the reload job for nginx not being able to retrigger due to `RemainAfterExit`
-
-
-Fixed in https://github.com/NixOS/nixpkgs/pull/76052
+I didnt notice this PR hasnt been merged yet :/
+I'm gonna try to work on a PR for 2.10 and include these changes tomorrow in the train.
