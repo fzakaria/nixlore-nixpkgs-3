@@ -1,16 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
-Date: Fri, 20 Dec 2019 00:10:47 +0000
-Message-ID: <75798.c567732252@nixpkgs.nixlore.dev>
-In-Reply-To: <75798@nixpkgs.nixlore.dev>
-References: <75798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: reduce closure size of compiled exes by splitting outputs
+Date: Fri, 20 Dec 2019 00:11:58 +0000
+Message-ID: <75719.merged.1576800718@nixpkgs.nixlore.dev>
+In-Reply-To: <75719@nixpkgs.nixlore.dev>
+References: <75719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#issuecomment-567732252
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75719
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I wasn't able to remove the python restriction. The actual culprit is openblas, which currently does not build with the `static` option due the `omp.h` not being found.
-That file exists in regular gcc outputs but not in the `musl-stage-final` one.
+Merged into master as b0a78e25bfe391a5483ed34dcacd6d32cf05a452.
