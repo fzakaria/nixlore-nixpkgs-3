@@ -1,38 +1,53 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-lsp: init at 2019-12-17
-Date: Fri, 20 Dec 2019 18:32:02 +0000
-Message-ID: <76109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-lsp: init at 2019-12-17
+Date: Fri, 20 Dec 2019 18:32:03 +0000
+Message-ID: <76109.patch.0f28ca5e55c1@nixpkgs.nixlore.dev>
+In-Reply-To: <76109@nixpkgs.nixlore.dev>
+References: <76109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76109/commits/0f28ca5e55c172b62ce3a2b16c7e2bbc7be48f5d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New *out of the box* neovim lsp implementation.
-Works pretty well in my experience. Not as good as coc.nvim but pretty close and withtout the npm dependency.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76109
-base-commit: 4a6c8d5c270139d82d58b02a48286225947358fd
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 4b06bcb80d24..5ce4f929152d 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2069,6 +2069,17 @@ let
+     };
+   };
+ 
++  nvim-lsp = buildVimPluginFrom2Nix {
++    pname = "nvim-lsp";
++    version = "2019-12-17";
++    src = fetchFromGitHub {
++      owner = "neovim";
++      repo = "nvim-lsp";
++      rev = "29edb620716055819d38f572f7a0d0a00303d5d0";
++      sha256 = "0d7aph6rlx8g8a0dqpvp5xl6887z5pab34d0ip3gpggab1281grr";
++    };
++  };
++
+   nvim-terminal-lua = buildVimPluginFrom2Nix {
+     pname = "nvim-terminal-lua";
+     version = "2019-10-17";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index d4fd3e423f6d..498c70e584f8 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -315,6 +315,7 @@ neomake/neomake
+ neovimhaskell/haskell-vim
+ neovimhaskell/nvim-hs.vim
+ neovim/nvimdev.nvim
++neovim/nvim-lsp
+ neutaaaaan/iosvkem
+ nfnty/vim-nftables
+ nicoe/deoplete-khard
