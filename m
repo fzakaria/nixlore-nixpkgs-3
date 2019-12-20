@@ -1,15 +1,15 @@
-From: "ijaketak" <ijaketak@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix haskellPackages.dhall_1_28_0 and spago
-Date: Fri, 20 Dec 2019 08:40:10 +0000
-Message-ID: <75931.closed.1576831210@nixpkgs.nixlore.dev>
-In-Reply-To: <75931@nixpkgs.nixlore.dev>
-References: <75931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volctl: init at 0.6.2
+Date: Fri, 20 Dec 2019 08:46:45 +0000
+Message-ID: <75949.c567843789@nixpkgs.nixlore.dev>
+In-Reply-To: <75949@nixpkgs.nixlore.dev>
+References: <75949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75931
-X-GitHub-Login: ijaketak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75949#issuecomment-567843789
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+nice app I was looking for ! Tested and it worked.
