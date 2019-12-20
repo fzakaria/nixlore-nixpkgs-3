@@ -1,39 +1,25 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "barryfm" <barryfm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lmms: 1.2.0-rc7 is crashing (not starting at all)
-Date: Fri, 20 Dec 2019 02:35:20 +0000
-Message-ID: <76074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.GLUT: Fix freeglut.pc -> glut.pc
+Date: Fri, 20 Dec 2019 02:35:26 +0000
+Message-ID: <76073.c567762051@nixpkgs.nixlore.dev>
+In-Reply-To: <76073@nixpkgs.nixlore.dev>
+References: <76073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76074
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76073#issuecomment-567762051
+X-GitHub-Login: barryfm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-lmms does not seem to work anymore.
+Isn't this really a issue with freeglut?  If the package is called freeglut but provides libglut and a glut.pc pkgconf file, isn't this inconsistency the issue?
 
-**To Reproduce**
+Freeglut has the option of building with the FREEGLUT_REPLACE_GLUT=OFF and produce a freeglut.pc and libfreeglut libraries.  Or it can just add to freeglut/default.nix
 
-```
-$ nix-shell -p lmms --run lmms
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+  postFixup = ''
+    ln -s glut.pc $dev/lib/pkgconfig/freeglut.pc
+  '';
 
-/tmp/nix-shell-24710-0/rc: line 1: 24727 Aborted                 (core dumped) lmms
-```
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
-error: attribute 'nixpkgs' in selection path 'nixpkgs.nix-info' not found
-```
+Or (I think) the package could be named glut with a freeglut alias added to nixpkgs.  Otherwise I suspect more than just Haskell's GLUT package will have to change, and we have another gratuitous inconsistency between version.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - lmms
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76074
+My novice instincts says we should follow Arch Linux's choice to just add the freeglut.pc link.
