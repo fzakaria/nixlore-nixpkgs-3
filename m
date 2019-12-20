@@ -1,19 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Merge pull request #75946 from davidtwco/computecpp-init
-Date: Fri, 20 Dec 2019 13:58:56 +0000
-Message-ID: <75946.r335270677@nixpkgs.nixlore.dev>
-In-Reply-To: <75946@nixpkgs.nixlore.dev>
-References: <75946@nixpkgs.nixlore.dev>
+Subject: Re: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
+Date: Fri, 20 Dec 2019 14:32:01 +0000
+Message-ID: <75867.c567944382@nixpkgs.nixlore.dev>
+In-Reply-To: <75867@nixpkgs.nixlore.dev>
+References: <75867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75946#pullrequestreview-335270677
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867#issuecomment-567944382
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The derivation looks good to me now but I am no expert in compiler integration. Maybe @bhipple @Ericson2314 @Mic92 @FRidh want to have a look?
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Right, I thought `mkDefault` would take care of that, but apparently not. Is the only way to fix things like these to hardcode a specific priority @worldofpeace?
