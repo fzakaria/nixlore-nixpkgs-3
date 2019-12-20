@@ -1,23 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Numerous games crashing on 19.09 exclusively
-Date: Fri, 20 Dec 2019 14:34:22 +0000
-Message-ID: <75776.c567945162@nixpkgs.nixlore.dev>
-In-Reply-To: <75776@nixpkgs.nixlore.dev>
-References: <75776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volctl: init at 0.6.2
+Date: Fri, 20 Dec 2019 14:35:16 +0000
+Message-ID: <75949.rc360397953@nixpkgs.nixlore.dev>
+In-Reply-To: <75949.rc360355927@nixpkgs.nixlore.dev>
+References: <75949@nixpkgs.nixlore.dev> <75949.rc360355927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75776#issuecomment-567945162
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75949#discussion_r360397953
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> function had to be mkForce
+> diff --git a/pkgs/tools/audio/volctl/default.nix b/pkgs/tools/audio/volctl/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  strictDeps = false;
+> +
+> +  postPatch = ''
+> +    # The user can set a mixer application in the preferences. The
+> +    # default is pavucontrol. Do not hard code its path and hope it
+> +    # can be found in $PATH.
+> +
+> +    substituteInPlace volctl/app.py --replace /usr/bin/pavucontrol pavucontrol
 
-Of course, my bad: I copied the code from the NixOS module and I forgot about priority.
-
->  It worked! Every game I listed is running fine again on 19.09 with 19.03 channel mesa.
-
-Very nice! So this pinpoints the issue to mesa. You could also try a newer version from the nixos-unstable channel: maybe it has already been fixed. 
-
-I gave a quick look at the mesa [issue tracker](https://gitlab.freedesktop.org/mesa/mesa/issues) but I didn't find anything like this bug. I think you should report it in case it hasn't been fixed yet.
+I have submitted a PR to upstream.
