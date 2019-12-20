@@ -1,53 +1,41 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.GLUT: Fix freeglut.pc -> glut.pc
-Date: Fri, 20 Dec 2019 01:58:04 +0000
-Message-ID: <76073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.GLUT: Fix freeglut.pc -> glut.pc.
+Date: Fri, 20 Dec 2019 01:58:05 +0000
+Message-ID: <76073.patch.4bf23ce6f969@nixpkgs.nixlore.dev>
+In-Reply-To: <76073@nixpkgs.nixlore.dev>
+References: <76073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76073/commits/4bf23ce6f969bbfb1612de47b6b30ef6737caafd
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This was broken by PR #70235 with commit
 
-See https://github.com/NixOS/nixpkgs/pull/70235#issuecomment-567753164
+    f5ae5cac - freeglut: 3.0.0 -> 3.2.1
 
-This was broken by PR #70235 with commit:
-
-* f5ae5cac - freeglut: 3.0.0 -> 3.2.1
-
-The in the newer freeglut version, the pkg-config file is called `glut.pc`, no longer `freeglut.pc`.
+The in the newer freeglut version, the pkg-config file is called
+`glut.pc`, no longer `freeglut.pc`.
 
 Found in:
 
-* https://github.com/NixOS/nixpkgs/pull/70235#issuecomment-567536852
-
-Fixes error:
-```
-Setup: The pkg-config package 'freeglut' is required but it could not be found.
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peti
-
-FYI @bjornfor @barryfm @jonringer
-
+    https://github.com/NixOS/nixpkgs/pull/70235#issuecomment-567536852
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76073
-base-commit: aa54998817ed42bda6ab7d9911fe5649404e68f8
+ pkgs/development/haskell-modules/patches/GLUT.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/patches/GLUT.patch b/pkgs/development/haskell-modules/patches/GLUT.patch
+index 3025812213bc..f2b63738611f 100644
+--- a/pkgs/development/haskell-modules/patches/GLUT.patch
++++ b/pkgs/development/haskell-modules/patches/GLUT.patch
+@@ -6,7 +6,7 @@ index f370d6c..a404e1e 100644
+    else
+      cpp-options: "-DCALLCONV=ccall"
+      cc-options: "-DUSE_DLSYM"
+-+  pkgconfig-depends: freeglut
+++  pkgconfig-depends: glut
+  
+  executable BOGLGP01-OnYourOwn1
+    if !flag(BuildExamples)
