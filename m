@@ -1,52 +1,22 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=9A=A8_New_commits_are_not_being_built_by_Hydra,_and_?= =?utf-8?q?channels_updates_are_stopped_due_to_a_down_database_server._?= =?utf-8?q?=F0=9F=9A=A8?=
-Date: Fri, 20 Dec 2019 23:34:40 +0000
-Message-ID: <76106.c568125430@nixpkgs.nixlore.dev>
-In-Reply-To: <76106@nixpkgs.nixlore.dev>
-References: <76106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handbrake: 1.2.2 -> 1.3.0
+Date: Fri, 20 Dec 2019 23:43:34 +0000
+Message-ID: <76112.rc360609412@nixpkgs.nixlore.dev>
+In-Reply-To: <76112.patch.7978601e8dfe@nixpkgs.nixlore.dev>
+References: <76112@nixpkgs.nixlore.dev> <76112.patch.7978601e8dfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76106#issuecomment-568125430
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76112#discussion_r360609412
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[>....................]  recovery =  0.5% (2366080/468719424) finish=39.4min speed=197173K/sec
-```
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -96,6 +92,8 @@ stdenv.mkDerivation rec {
+>      substituteInPlace libhb/module.defs \
+>        --replace '$(CONTRIB.build/)include/libxml2' ${libxml2.dev}/include/libxml2
+>  
+> +    substituteInPlace gtk/configure.ac --replace 'HB_LIBS="-lhandbrake -lavformat -lavfilter -lavcodec -lavutil -ldav1d -lswresample -lpostproc -ldvdnav -ldvdread -lmp3lame -lvorbis -lvorbisenc -logg -lx264 -lswscale -ltheoraenc -ltheoradec -lvpx -lz -lbz2 -lbluray -lass -lfontconfig -lfreetype -lxml2 -ljansson -lopus -lspeex -llzma"' 'HB_LIBS="-lhandbrake -lavformat -lavfilter -lavcodec -lavutil -ldav1d -lswresample -lpostproc -ldvdnav -ldvdread -lmp3lame -lvorbis -lvorbisenc -logg -lx264 -lswscale -ltheoraenc -ltheoradec -lvpx -lz -lbz2 -lbluray -lass -lfontconfig -lfreetype -lxml2 -ljansson -lopus -lspeex -llzma -ldl"'
 
-
-```
-[root@chef:~]# mdadm -D /dev/md127
-/dev/md127:
-           Version : 1.2
-     Creation Time : Mon Mar 19 14:49:55 2018
-        Raid Level : raid1
-        Array Size : 468719424 (447.01 GiB 479.97 GB)
-     Used Dev Size : 468719424 (447.01 GiB 479.97 GB)
-      Raid Devices : 2
-     Total Devices : 2
-       Persistence : Superblock is persistent
-
-     Intent Bitmap : Internal
-
-       Update Time : Sat Dec 21 00:39:38 2019
-             State : clean, degraded, recovering
-    Active Devices : 1
-   Working Devices : 2
-    Failed Devices : 0
-     Spare Devices : 1
-
-Consistency Policy : bitmap
-
-    Rebuild Status : 12% complete
-
-              Name : chef:data  (local to host chef)
-              UUID : c3e8f78f:39d17bae:d1522247:19c60b91
-            Events : 691
-
-    Number   Major   Minor   RaidDevice State
-       0       8       33        0      active sync   /dev/sdc1
-       2       8       49        1      spare rebuilding   /dev/sdd1
-```
+Would not something like `NIX_LDFLAGS = "-ldl";` be more clear? Also could you add a comment linking to an upstream issue? It [uses](https://github.com/HandBrake/HandBrake/blob/20fe4b6ebd371b96af85090b3a23c7a14b405bdf/libhb/ports.c#L1394) `dlopen`, so it should link against libdl.
