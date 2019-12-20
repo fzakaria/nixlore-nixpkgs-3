@@ -1,15 +1,17 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: init at 81.0.4044.92-2
-Date: Fri, 20 Dec 2019 19:16:46 +0000
-Message-ID: <76082.c568050591@nixpkgs.nixlore.dev>
-In-Reply-To: <76082@nixpkgs.nixlore.dev>
-References: <76082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.GLUT: Fix freeglut.pc -> glut.pc
+Date: Fri, 20 Dec 2019 19:29:57 +0000
+Message-ID: <76073.c568058606@nixpkgs.nixlore.dev>
+In-Reply-To: <76073@nixpkgs.nixlore.dev>
+References: <76073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76082#issuecomment-568050591
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76073#issuecomment-568058606
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be willing to copy/paste into a new package. I agree that the chromium release should not be held back due to a delay in the patchset release.
+I don't understand how the upstream package can do anything useful without depending on `glut` (or `freeglut`). My guess is that it won't even compile (which is why we added that dependency in our repository). So why is that dependency not included in the upstream Cabal file? Why do we have to add it in the first place?
+
+Am I missing something?
