@@ -1,73 +1,62 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] 3proxy: init at 0.8.13
-Date: Thu, 19 Dec 2019 21:42:01 +0000
-Message-ID: <67507.c567688345@nixpkgs.nixlore.dev>
-In-Reply-To: <67507@nixpkgs.nixlore.dev>
-References: <67507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imgaug: 0.3.0-patch
+Date: Fri, 20 Dec 2019 00:59:01 +0000
+Message-ID: <67494.c567742836@nixpkgs.nixlore.dev>
+In-Reply-To: <67494@nixpkgs.nixlore.dev>
+References: <67494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507#issuecomment-567688345
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67494#issuecomment-567742836
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos manual currently fails to build because of that:
-```
-⇒  nix-build nixos/release.nix -A manual.x86_64-linux
-these derivations will be built:
-  /nix/store/66fgw6v1w9qmb1f3bp8i45w0jisppjnj-nixos-manual-combined.drv
-  /nix/store/wiwciawbfr5i0lmskyi0vhmpdg0p6z4f-manual-olinkdb.drv
-  /nix/store/n5kmhmlzpf5jr5p7yb1za20q0pc0xkj5-nixos-manual-html.drv
-building '/nix/store/66fgw6v1w9qmb1f3bp8i45w0jisppjnj-nixos-manual-combined.drv'...
+I believe those Darwin problems are the same as NixOS problems until imgaug maintainers disabled those tests on NixOS platform. But not on Mac.
 
-manual-combined.xml:19885: element para: Relax-NG validity error : Did not expect element para there
- 19881    </para></listitem>
- 19882    <listitem><para>
- 19883      <literal>"strong"</literal>: authentication by username/password. If user is not registered his access is denied regardless of ACLs.
- 19884    </para></listitem>
- 19885  </itemizedlist></para><para>Double authentication is possible, e.g.
- 19886  <para>
- 19887    {
+On 20 December 2019 06:08:30 GMT+11:00, Jon <notifications@github.com> wrote:
+>jonringer commented on this pull request.
+>
+>
+>
+>>
+>   meta = with stdenv.lib; {
+>     homepage = https://github.com/aleju/imgaug;
+>   description = "Image augmentation for machine learning experiments";
+>     license = licenses.mit;
+>-    maintainers = with maintainers; [ cmcdragonkai ];
+>-    broken = true; # opencv-python bindings aren't available yet, and
+>look non-trivial
+>+    maintainers = with maintainers; [ cmcdragonkai rakesh4g ];
+>
+>```suggestion
+>    maintainers = with maintainers; [ cmcdragonkai rakesh4g ];
+>    platforms = platforms.linux;
+>```
+>looks like darwin has odd behavior:
+>```
+>Current thread 0x0000700003d9d000 (most recent call first):
+>File
+>"/private/tmp/nix-build-python3.7-imgaug-0.3.0.drv-0/imgaug-c3d99a420efc45652a1264920dc20378a54b1325/imgaug/augmenters/blur.py",
+>line 262 in blur_gaussian_
+>File
+>"/private/tmp/nix-build-python3.7-imgaug-0.3.0.drv-0/imgaug-c3d99a420efc45652a1264920dc20378a54b1325/imgaug/augmenters/blur.py",
+>line 466 in _augment_batch
+>File
+>"/private/tmp/nix-build-python3.7-imgaug-0.3.0.drv-0/imgaug-c3d99a420efc45652a1264920dc20378a54b1325/imgaug/augmenters/meta.py",
+>line 606 in augment_batch
+>File
+>"/private/tmp/nix-build-python3.7-imgaug-0.3.0.drv-0/imgaug-c3d99a420efc45652a1264920dc20378a54b1325/imgaug/multicore.py",
+>line 506 in _Pool_worker
+>File
+>"/private/tmp/nix-build-python3.7-imgaug-0.3.0.drv-0/imgaug-c3d99Fatal
+>Python error: Segmentation fault
+>```
+>
+>--
+>You are receiving this because you were mentioned.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/67494#pullrequestreview-334868800
 
-manual-combined.xml:19885: element para: Relax-NG validity error : Expecting element example, got para
- 19881    </para></listitem>
- 19882    <listitem><para>
- 19883      <literal>"strong"</literal>: authentication by username/password. If user is not registered his access is denied regardless of ACLs.
- 19884    </para></listitem>
- 19885  </itemizedlist></para><para>Double authentication is possible, e.g.
- 19886  <para>
- 19887    {
-
-manual-combined.xml:19885: element para: Relax-NG validity error : Expecting element bridgehead, got para
- 19881    </para></listitem>
- 19882    <listitem><para>
- 19883      <literal>"strong"</literal>: authentication by username/password. If user is not registered his access is denied regardless of ACLs.
- 19884    </para></listitem>
- 19885  </itemizedlist></para><para>Double authentication is possible, e.g.
- 19886  <para>
- 19887    {
-
-manual-combined.xml:19885: element para: Relax-NG validity error : Element para has extra content: text
- 19881    </para></listitem>
- 19882    <listitem><para>
- 19883      <literal>"strong"</literal>: authentication by username/password. If user is not registered his access is denied regardless of ACLs.
- 19884    </para></listitem>
- 19885  </itemizedlist></para><para>Double authentication is possible, e.g.
- 19886  <para>
- 19887    {
-
-manual-combined.xml:19885: element para: Relax-NG validity error : Expecting element annotation, got para
- 19881    </para></listitem>
- 19882    <listitem><para>
- 19883      <literal>"strong"</literal>: authentication by username/password. If user is not registered his access is denied regardless of ACLs.
- 19884    </para></listitem>
- 19885  </itemizedlist></para><para>Double authentication is possible, e.g.
- 19886  <para>
- 19887    {
-
-manual-combined.xml fails to validate
-builder for '/nix/store/66fgw6v1w9qmb1f3bp8i45w0jisppjnj-nixos-manual-combined.drv' failed with exit code 3
-cannot build derivation '/nix/store/n5kmhmlzpf5jr5p7yb1za20q0pc0xkj5-nixos-manual-html.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/n5kmhmlzpf5jr5p7yb1za20q0pc0xkj5-nixos-manual-html.drv' failed
-```
+--
+Sent from my Android device with K-9 Mail. Please excuse my brevity.
