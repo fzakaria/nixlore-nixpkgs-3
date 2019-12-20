@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] signal-desktop: 1.29.2 -> 1.29.3 (backport)
-Date: Fri, 20 Dec 2019 13:48:23 +0000
-Message-ID: <76101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 1.29.2 -> 1.29.3
+Date: Fri, 20 Dec 2019 13:48:24 +0000
+Message-ID: <76101.patch.762a5527757a@nixpkgs.nixlore.dev>
+In-Reply-To: <76101@nixpkgs.nixlore.dev>
+References: <76101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76101/commits/762a5527757abd55e55ffb68962e5effaf339c58
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,29 @@ Content-Transfer-Encoding: 8bit
 (cherry picked from commit 313eba4451cb8e75001213f7a4aabafd124b6396)
 Reason: Avoid an expired (unusable) release in the stable release
 (Signal-Desktop releases expire after 90 days).
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76101
-base-commit: 2514f095c5db02d8e826e406277f982c749830c6
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index e4247414ecba..c84a4725ff67 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -58,7 +58,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "1.29.2"; # Please backport all updates to the stable channel.
++  version = "1.29.3"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -68,7 +68,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "1w35x0p3znylgr0vx72x3kdm3cyg0xymqy12q8bygvijd0h6182d";
++    sha256 = "1rkj6rwmwwvyd5041r96j1dxlfbmc6xsdrza43c0ykdrhfj73h11";
+   };
+ 
+   phases = [ "unpackPhase" "installPhase" ];
