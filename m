@@ -1,35 +1,38 @@
-From: "iterprise" <iterprise@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox: fails to start VMs, "Kernel driver not accessible"
-Date: Fri, 20 Dec 2019 18:06:09 +0000
-Message-ID: <75808.c568023141@nixpkgs.nixlore.dev>
-In-Reply-To: <75808@nixpkgs.nixlore.dev>
-References: <75808@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage can fail when other nix builds are in progress
+Date: Fri, 20 Dec 2019 18:21:11 +0000
+Message-ID: <75888.c568034271@nixpkgs.nixlore.dev>
+In-Reply-To: <75888@nixpkgs.nixlore.dev>
+References: <75888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75808#issuecomment-568023141
-X-GitHub-Login: iterprise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75888#issuecomment-568034271
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem. If i run Vbox not on root user I got "Kernel driver not accessible"
+For the second `tar` command, I think if we can not need to reference `/nix/store` that will get us what we need. 
 
-I don't have virtualbox in my user environment but i still have got this problem. 
-type VirtualBox
-VirtualBox /run/current-system/sw/bin/VirtualBox
+I've been experimenting with this combination of tar commands
 
-groups 
-users wheel networkmanager libvirtd vboxusers kvm
+```
+mkdir -p nix/store                                                                                                                                             
+tar -cf "$layerPath/layer.tar"  \                                                                                                                              
+    --mtime="@$SOURCE_DATE_EPOCH" \                                                                                                                            
+    --owner=0 --group=0 \                                                                                                                                      
+    --transform='s,nix,/nix,' \                                                                                                                                
+    nix                                                                                                                                                        
+                                                                                                                                                               
+n=$(basename "$@")                                                                                                                                       
+tar -C /nix/store -rpf "$layerPath/layer.tar" \                                                                                                                
+    --hard-dereference --sort=name \                                                                                                                           
+    --mtime="@$SOURCE_DATE_EPOCH" \                                                                                                                            
+    --owner=0 --group=0 \                                                                                                                                      
+    --transform="s,$n,/nix/store/$n," \                                                                                                                        
+    "$n"                                                                                                                                                       
+```
 
-id
-uid=1000(user) gid=100(users) группы=100(users),1(wheel),57(networkmanager),67(libvirtd),72(vboxusers),302(kvm)
+The first is as you suggested. The second does the packing from `/nix/store`. We use `basename` to get the subpath, and use the transform to prepend `/nix/store/` to each of the paths in the archive. This way `tar` isn't trying to monitor everything in `/nix/store` and will only care about our specific path.
 
-ls -l /dev/vbox*
-crw-rw---- 1 root vboxusers 10, 58 дек 20 19:59 /dev/vboxdrv
-crw-rw-rw- 1 root root      10, 57 дек 20 19:59 /dev/vboxdrvu
-crw-rw---- 1 root vboxusers 10, 56 дек 20 19:59 /dev/vboxnetctl
-
-/dev/vboxusb:
-итого 0
-drwxr-x--- 2 root vboxusers 100 дек 20 19:59 002
-drwxr-x--- 2 root vboxusers  60 дек 20 19:59 003
+I'll update my PR with that approach.
