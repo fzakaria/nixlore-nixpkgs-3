@@ -1,27 +1,15 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Merge pull request #75946 from davidtwco/computecpp-init
-Date: Fri, 20 Dec 2019 11:36:28 +0000
-Message-ID: <75946.rc360336928@nixpkgs.nixlore.dev>
-In-Reply-To: <75946.rc360316705@nixpkgs.nixlore.dev>
-References: <75946@nixpkgs.nixlore.dev> <75946.rc360316705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.xserver.imwheel: Fix default extraOptions
+Date: Fri, 20 Dec 2019 11:55:48 +0000
+Message-ID: <76054.c567900631@nixpkgs.nixlore.dev>
+In-Reply-To: <76054@nixpkgs.nixlore.dev>
+References: <76054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75946#discussion_r360336928
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76054#issuecomment-567900631
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/computecpp/default.nix b/pkgs/development/compilers/computecpp/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      ncurses5
-> +      ocl-icd
-> +      zlib
-> +    ];
-> +  in
-> +    ''
-> +      runHook prePatch
-> +
-
-Switched to using `autoPatchelfHook`.
+@Infinisil changed inlast commit though I have a feeling it might be quite unobvious behaviour for the user.
