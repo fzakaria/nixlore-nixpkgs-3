@@ -1,27 +1,19 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "boogewooge" <boogewooge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfdyndns: fix broken build
-Date: Fri, 20 Dec 2019 14:54:18 +0000
-Message-ID: <75865.rc360406328@nixpkgs.nixlore.dev>
-In-Reply-To: <75865.rc359561969@nixpkgs.nixlore.dev>
-References: <75865@nixpkgs.nixlore.dev> <75865.rc359561969@nixpkgs.nixlore.dev>
+Subject: Re: Numerous games crashing on 19.09 exclusively
+Date: Fri, 20 Dec 2019 15:00:40 +0000
+Message-ID: <75776.c567954111@nixpkgs.nixlore.dev>
+In-Reply-To: <75776@nixpkgs.nixlore.dev>
+References: <75776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75865#discussion_r360406328
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75776#issuecomment-567954111
+X-GitHub-Login: boogewooge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/dyndns/cfdyndns/default.nix b/pkgs/applications/networking/dyndns/cfdyndns/default.nix
-> @@ -8,13 +8,13 @@ buildRustPackage rec {
-> [...]
-> +    sha256 = "1q6mm586vn2928fb567yi09d0iclw2b51xh2kdzawzi2qpgc2vhs";
->    };
->  
-> -  cargoSha256 = "1d7jpffkw2m2v37bfdqsl9sqwsl19cgglpa00lwy4ih09kzbc2n9";
-> +  cargoSha256 = "0xa8w792rsyj1pb6i1rxsn2b1wk4bdm0kmbfhq7yzndfngbrapss";
->  
-> -  buildInputs = [ makeWrapper openssl ];
-> +  buildInputs = [ makeWrapper openssl pkg-config];
+Getting mesa from the unstable channel instead of 19.03 indeed also works. So I'll assume it's fixed upstream. :)
+Thanks again for your input here.
 
-Sure can
+P.S.: If you could leave me a message about what exactly in the logs made you realize this is a mesa problem, I'd be very thankful! Hopefully I'll get better at identifying such an issue myself this way. :)
+P.P.S.: I just realized there's no such functionality on github. Nevermind then. :p
