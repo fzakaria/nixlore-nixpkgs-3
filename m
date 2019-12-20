@@ -1,17 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Fix haskell-lsp and lsp-test references
-Date: Fri, 20 Dec 2019 11:31:16 +0000
-Message-ID: <76087.c567894588@nixpkgs.nixlore.dev>
-In-Reply-To: <76087@nixpkgs.nixlore.dev>
-References: <76087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-lsp: Added 0.18.* to extra-packages for ghcide
+Date: Fri, 20 Dec 2019 11:40:33 +0000
+Message-ID: <76095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76087#issuecomment-567894588
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76095
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately it looks like `ghcide` depends on `haskell-lsp ==0.18.*, haskell-lsp-types ==0.18.*`, so updating them here doesn't work.
+###### Motivation for this change
 
-@mgttlinger Could you make `haskell-lsp_0_18_0_0` and `haskell-lsp_types_0_18_0_0` available?  You can do this by sending a PR adding the required lines to `extra-packages` in `configuration-hackage2nix.yaml` and waiting for hackage-packages.nix to be regenerated.
+See https://github.com/NixOS/nixpkgs/pull/76087#issuecomment-567894588
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76095
+base-commit: ab31f3c0c48fc2b591abae75864ffee40eb44f4e
