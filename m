@@ -1,43 +1,32 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spago: 0.12.1.0 -> 0.13.0
-Date: Fri, 20 Dec 2019 07:15:08 +0000
-Message-ID: <76084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.dhall_1_27_0: fix build
+Date: Fri, 20 Dec 2019 07:15:09 +0000
+Message-ID: <76084.patch.0dd1238313b4@nixpkgs.nixlore.dev>
+In-Reply-To: <76084@nixpkgs.nixlore.dev>
+References: <76084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76084/commits/0dd1238313b47841c2cb08c073bedf8009a29690
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update spago to the latest release:
-
-https://github.com/spacchetti/spago/releases/tag/0.13.0
-
-This requires that `haskellPackages.dhall_1_27_0` exists, which was added in #76081 but hasn't been generated yet.
-
-When it gets generated, this PR can be rebased on top of `haskell-updates` and merged in.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76084
-base-commit: 8dcda0ca97e3f5598c6a9484947632362104dd40
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 718f72b4ad85..3e56f6ee46ff 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1079,6 +1079,9 @@ self: super: {
+       };
+   };
+ 
++  # Tests for dhall access the network.
++  dhall_1_27_0 = dontCheck super.dhall_1_27_0;
++
+   # Missing test files in source distribution, fixed once 1.4.0 is bumped
+   # https://github.com/dhall-lang/dhall-haskell/pull/997
+   dhall-json =
