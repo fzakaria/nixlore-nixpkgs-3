@@ -1,37 +1,22 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam fails to launch
-Date: Fri, 20 Dec 2019 07:39:17 +0000
-Message-ID: <76085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcdf: 4.6.1 -> 4.7.3
+Date: Fri, 20 Dec 2019 07:56:25 +0000
+Message-ID: <76077.rc360260408@nixpkgs.nixlore.dev>
+In-Reply-To: <76077.patch.9fff97e1711d@nixpkgs.nixlore.dev>
+References: <76077@nixpkgs.nixlore.dev> <76077.patch.9fff97e1711d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76085
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76077#discussion_r360260408
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Steam fails to launch
+> diff --git a/pkgs/development/libraries/netcdf/default.nix b/pkgs/development/libraries/netcdf/default.nix
+> @@ -37,9 +38,12 @@ in stdenv.mkDerivation rec {
+>        "--enable-netcdf-4"
+>        "--enable-dap"
+>        "--enable-shared"
+> +      "--disable-dap-remote-tests"
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ... launch steam
-
-**Expected behavior**
-Steam opens
-
-**Additional context**
-Strace [here](https://gist.github.com/Fuzen-py/e349e90454746990329351fdce0855a2)
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.5-zen1, NixOS, 20.03pre205780.d942688fc13 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(aizuzu): `""`
- - channels(root): `"nixos-20.03pre205780.d942688fc13"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76085
+why the disable ? maybe put an inline comment
