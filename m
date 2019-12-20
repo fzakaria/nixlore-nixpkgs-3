@@ -1,19 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: fix web login
-Date: Fri, 20 Dec 2019 13:42:27 +0000
-Message-ID: <76056.r335262271@nixpkgs.nixlore.dev>
-In-Reply-To: <76056@nixpkgs.nixlore.dev>
-References: <76056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] signal-desktop: 1.29.2 -> 1.29.3 (backport)
+Date: Fri, 20 Dec 2019 13:48:23 +0000
+Message-ID: <76101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#pullrequestreview-335262271
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76101
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit 313eba4451cb8e75001213f7a4aabafd124b6396)
+Reason: Avoid an expired (unusable) release in the stable release
+(Signal-Desktop releases expire after 90 days).
 
-Looks about correct :+1:
+###### Motivation for this change
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76101
+base-commit: 2514f095c5db02d8e826e406277f982c749830c6
