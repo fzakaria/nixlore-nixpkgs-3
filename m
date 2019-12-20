@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vector: enable rdkafka feature
-Date: Fri, 20 Dec 2019 02:08:52 +0000
-Message-ID: <75767.merged.1576807732@nixpkgs.nixlore.dev>
-In-Reply-To: <75767@nixpkgs.nixlore.dev>
-References: <75767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Babel: Fix use of glibcLocales, skip musl tests
+Date: Fri, 20 Dec 2019 02:09:30 +0000
+Message-ID: <75676.c567756701@nixpkgs.nixlore.dev>
+In-Reply-To: <75676@nixpkgs.nixlore.dev>
+References: <75676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75767
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75676#issuecomment-567756701
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0628397e14f6ad4307cfa8a34738af88833e51f.
+@GrahamcOfBorg build python27Packages.Babel python3Packages.Babel
