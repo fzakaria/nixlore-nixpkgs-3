@@ -1,37 +1,42 @@
-From: "david-sawatzke" <david-sawatzke@users.noreply.github.com>
+From: "David Sawatzke" <david-sawatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csfml: 2.4 -> 2.5
-Date: Fri, 20 Dec 2019 22:11:03 +0000
-Message-ID: <76114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csfml: 2.4 -> 2.5
+Date: Fri, 20 Dec 2019 22:11:04 +0000
+Message-ID: <76114.patch.83021ac031bf@nixpkgs.nixlore.dev>
+In-Reply-To: <76114@nixpkgs.nixlore.dev>
+References: <76114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76114/commits/83021ac031bf45a60b9ea58310fbc488dda3562e
 X-GitHub-Login: david-sawatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Updating the package to the latest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jpdoyle
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76114
-base-commit: b42bede861206e10e2c6670f4a0a504c531b6571
+ pkgs/development/libraries/csfml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/csfml/default.nix b/pkgs/development/libraries/csfml/default.nix
+index 506aa5f475d6..9bfff5c4aa81 100644
+--- a/pkgs/development/libraries/csfml/default.nix
++++ b/pkgs/development/libraries/csfml/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, cmake, sfml }:
+ 
+ let
+-  version = "2.4";
++  version = "2.5";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -10,8 +10,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "SFML";
+     repo  = "CSFML";
+-    rev   = "b5facb85d13bff451a5fd2d088a97472a685576c";
+-    sha256 = "1q716gd7c7jlxzwpq5z4rjj5lsrn71ql2djphccdf9jannllqizn";
++    rev   = version;
++    sha256 = "071magxif5nrdddzk2z34czqmz1dfws4d7dqynb2zpn7cwhwxcpm";
+   };
+   buildInputs = [ cmake sfml ];
+   cmakeFlags = [ "-DCMAKE_MODULE_PATH=${sfml}/share/SFML/cmake/Modules/" ];
