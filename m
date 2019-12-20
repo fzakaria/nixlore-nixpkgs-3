@@ -1,15 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: 0.100.3 -> 0.103.2
-Date: Fri, 20 Dec 2019 11:25:33 +0000
-Message-ID: <76088.c567893068@nixpkgs.nixlore.dev>
-In-Reply-To: <76088@nixpkgs.nixlore.dev>
-References: <76088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.30.1 -> 0.31.0
+Date: Fri, 20 Dec 2019 11:29:25 +0000
+Message-ID: <76090.r335206673@nixpkgs.nixlore.dev>
+In-Reply-To: <76090@nixpkgs.nixlore.dev>
+References: <76090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76088#issuecomment-567893068
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76090#pullrequestreview-335206673
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've cherry-picked and tested these changes. Works for me. Thanks!
+Approved.
+
+Compiled and tested with nix-review
+
+Reviewed-by: davidtwco <davidtwco@users.noreply.github.com>
