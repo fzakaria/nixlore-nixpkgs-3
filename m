@@ -1,10 +1,12 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.dhall_1_28_0: fix overrides so it builds
-Date: Fri, 20 Dec 2019 04:57:44 +0000
-Message-ID: <76079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.dhall_1_28_0: fix overrides so it builds
+Date: Fri, 20 Dec 2019 04:57:45 +0000
+Message-ID: <76079.patch.077103a6af9b@nixpkgs.nixlore.dev>
+In-Reply-To: <76079@nixpkgs.nixlore.dev>
+References: <76079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76079/commits/077103a6af9b9d3da82279b6e98343a286c22d04
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +20,41 @@ LTS package set.
 
 This is from https://github.com/NixOS/nixpkgs/pull/75931 by @ijaketak.
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Co-authored-by: Keito Kajitani <ijaketak@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76079
-base-commit: 41fbc6971b3f1ed05b5cf044f6c01c939c471247
+ .../haskell-modules/configuration-common.nix  | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 20733ff4db6c..718f72b4ad85 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1057,7 +1057,27 @@ self: super: {
+     generateOptparseApplicativeCompletion "dhall" (
+       dontCheck super.dhall
+   );
+-  dhall_1_28_0 = dontCheck super.dhall_1_28_0;
++  # https://github.com/dhall-lang/dhall-haskell/commit/dedd5e0ea6fd12f87d887af3d2220eebc61ee8af
++  # This raises the lower bound on prettyprinter to 1.5.1 since
++  # `removeTrailingWhitespace` is buggy in earlier versions.
++  # This will probably be able to be removed when we update to LTS-15.
++  dhall_1_28_0 =
++    dontCheck (super.dhall_1_28_0.override {
++      prettyprinter = self.prettyprinter_1_5_1;
++      prettyprinter-ansi-terminal =
++        self.prettyprinter-ansi-terminal.override {
++          prettyprinter = self.prettyprinter_1_5_1;
++        };
++    });
++  dhall-bash_1_0_25 = super.dhall-bash_1_0_25.override { dhall = self.dhall_1_28_0; };
++  dhall-json_1_6_0 = super.dhall-json_1_6_0.override {
++    dhall = self.dhall_1_28_0;
++    prettyprinter = self.prettyprinter_1_5_1;
++    prettyprinter-ansi-terminal =
++      self.prettyprinter-ansi-terminal.override {
++        prettyprinter = self.prettyprinter_1_5_1;
++      };
++  };
+ 
+   # Missing test files in source distribution, fixed once 1.4.0 is bumped
+   # https://github.com/dhall-lang/dhall-haskell/pull/997
