@@ -1,51 +1,25 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ettercap: fix pango not finding hb.h from harfbuzz
-Date: Fri, 20 Dec 2019 20:45:53 +0000
-Message-ID: <75789.c568081424@nixpkgs.nixlore.dev>
-In-Reply-To: <75789@nixpkgs.nixlore.dev>
-References: <75789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pygobject2: 2.28.6 -> 2.28.7
+Date: Fri, 20 Dec 2019 20:48:09 +0000
+Message-ID: <75627.c568081949@nixpkgs.nixlore.dev>
+In-Reply-To: <75627@nixpkgs.nixlore.dev>
+References: <75627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75789#issuecomment-568081424
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75627#issuecomment-568081949
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still the same
-
-```diff
-diff --git a/pkgs/applications/networking/sniffers/ettercap/default.nix b/pkgs/applications/networking/sniffers/ettercap/default.nix
-index 164d11bd39f..5ca7aac7468 100644
---- a/pkgs/applications/networking/sniffers/ettercap/default.nix
-+++ b/pkgs/applications/networking/sniffers/ettercap/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, libpcap, libnet, zlib, curl, pcre
-+{ stdenv, fetchFromGitHub, fetchpatch, cmake, libpcap, libnet, zlib, curl, pcre
- , openssl, ncurses, glib, gtk3, atk, pango, flex, bison, geoip, harfbuzz
- , pkgconfig }:
- 
-@@ -13,6 +13,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0m40bmbrv9a8qlg54z3b5f8r541gl9vah5hm0bbqcgyyljpg39bz";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/Ettercap/ettercap/compare/ebc85131c656ea13907195b6e1981e0f8c121c50...78da46d1488fa9903344fc993555461f54ae9c6a.diff";
-+      sha256 = "02nzps4ca3d20gvykyaz8qjnsgjvks2czfmq8ic9xk17v2pn19ji";
-+    })
-+  ];
-+
-   strictDeps = true;
-   nativeBuildInputs = [ cmake flex bison pkgconfig ];
-   buildInputs = [
-@@ -31,8 +38,6 @@ stdenv.mkDerivation rec {
-     "-DGTK3_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-I${harfbuzz.dev}/include/harfbuzz" ];
--
-   meta = with stdenv.lib; {
-     description = "Comprehensive suite for man in the middle attacks";
-     homepage = http://ettercap.github.io/ettercap/;
+On master this fails to build:
+```
+/nix/store/xb062l4b76zyhq6grqf4iyfdikkpg8fl-bash-4.4-p23/bin/bash /build/pygobject-2.28.7/install-sh -d /nix/store/lgvyv8c87zj5slk54zsxw77dc6257j09-python3.7-pygobject-2.28.7/lib/python3.7/site-packages
+echo "gtk-2.0" > /nix/store/lgvyv8c87zj5slk54zsxw77dc6257j09-python3.7-pygobject-2.28.7/lib/python3.7/site-packages/pygtk.pth
+ /nix/store/d7hlkykjjqs3f200jnmjm1y2hzgvbqa8-coreutils-8.31/bin/mkdir -p '/nix/store/lgvyv8c87zj5slk54zsxw77dc6257j09-python3.7-pygobject-2.28.7/lib/pkgconfig'
+ /nix/store/d7hlkykjjqs3f200jnmjm1y2hzgvbqa8-coreutils-8.31/bin/install -c -m 644 pygobject-2.0.pc '/nix/store/lgvyv8c87zj5slk54zsxw77dc6257j09-python3.7-pygobject-2.28.7/lib/pkgconfig'
+make[2]: Leaving directory '/build/pygobject-2.28.7'
+make[1]: Leaving directory '/build/pygobject-2.28.7'
+chmod: missing operand after ‘a-x’
+Try 'chmod --help' for more information.
 ```
