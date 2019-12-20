@@ -1,15 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
-Date: Fri, 20 Dec 2019 01:55:47 +0000
-Message-ID: <75900.c567754172@nixpkgs.nixlore.dev>
-In-Reply-To: <75900@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django: 1.11.26 -> 1.11.27 (for CVE)
+Date: Fri, 20 Dec 2019 01:56:44 +0000
+Message-ID: <76045.r335034412@nixpkgs.nixlore.dev>
+In-Reply-To: <76045@nixpkgs.nixlore.dev>
+References: <76045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#issuecomment-567754172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76045#pullrequestreview-335034412
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build last minia python27Packages.python-lzo python37Packages.bx-python python37Packages.python-lzo python38Packages.bx-python python38Packages.python-lzo tebreak
+Approved.
+
+LGTM
+
+failures are broken on master:
+```
+https://github.com/NixOS/nixpkgs/pull/76045
+4 package are marked as broken and were skipped:
+python27Packages.django_evolution python27Packages.django_pipeline python37Packages.django_pipeline python38Packages.django_pipeline
+
+33 package failed to build:
+python27Packages.django-cors-headers python27Packages.django-filter python27Packages.django-jinja python27Packages.django-rest-auth python27Packages.django-sesame python27Packages.django_contrib_comments python27Packages.django_guardian python27Packages.djangorestframework python27Packages.djangorestframework-jwt python27Packages.easy-thumbnails python27Packages.mezzanine python27Packages.thumbor python37Packages.django-jinja python37Packages.django-sesame python37Packages.django_contrib_comments python37Packages.django_guardian python37Packages.easy-thumbnails python37Packages.google_cloud_error_reporting python37Packages.google_cloud_logging python37Packages.hyperkitty python37Packages.mailman-web python37Packages.mezzanine python37Packages.postorius python38Packages.django-sesame python38Packages.django_contrib_comments python38Packages.django_guardian python38Packages.easy-thumbnails python38Packages.google_cloud_error_reporting python38Packages.google_cloud_logging python38Packages.hyperkitty python38Packages.mailman-web python38Packages.mezzanine python38Packages.postorius
+
+156 package were built:
+buildbot buildbot-full buildbot-ui mkdocs octoprint python27Packages.django python27Packages.django-cleanup python27Packages.django-configurations python27Packages.django-csp python27Packages.django-discover-runner python27Packages.django-dynamic-preferences python27Packages.django-haystack python27Packages.django-ipware python27Packages.django-logentry-admin python27Packages.django-multiselectfield python27Packages.django-pglocks python27Packages.django-picklefield python27Packages.django-q python27Packages.django-sampledatahelper python27Packages.django-sites python27Packages.django-sr python27Packages.django-storages python27Packages.django_appconf python27Packages.django_classytags python27Packages.django_colorful python27Packages.django_compat python27Packages.django_compressor python27Packages.django_environ python27Packages.django_extensions python27Packages.django_hijack python27Packages.django_hijack_admin python27Packages.django_nose python27Packages.django_polymorphic python27Packages.django_redis python27Packages.django_reversion python27Packages.django_silk python27Packages.django_tagging python27Packages.django_treebeard python27Packages.djangoql python27Packages.djmail python27Packages.filebrowser_safe python27Packages.libthumbor python27Packages.livereload python27Packages.pelican python27Packages.pytest-django python27Packages.sentry-sdk python27Packages.suseapi python27Packages.typogrify python37Packages.channels python37Packages.channels-redis python37Packages.django python37Packages.django-allauth python37Packages.django-cleanup python37Packages.django-configurations python37Packages.django-cors-headers python37Packages.django-csp python37Packages.django-discover-runner python37Packages.django-dynamic-preferences python37Packages.django-filter python37Packages.django-haystack python37Packages.django-ipware python37Packages.django-logentry-admin python37Packages.django-mailman3 python37Packages.django-multiselectfield python37Packages.django-pglocks python37Packages.django-picklefield python37Packages.django-q python37Packages.django-rest-auth python37Packages.django-sampledatahelper python37Packages.django-sites python37Packages.django-sr python37Packages.django-storages python37Packages.django_appconf python37Packages.django_classytags python37Packages.django_colorful python37Packages.django_compat python37Packages.django_compressor python37Packages.django_environ python37Packages.django_extensions python37Packages.django_hijack python37Packages.django_hijack_admin python37Packages.django_nose python37Packages.django_polymorphic python37Packages.django_redis python37Packages.django_reversion python37Packages.django_silk python37Packages.django_tagging python37Packages.django_taggit python37Packages.django_treebeard python37Packages.djangoql python37Packages.djangorestframework python37Packages.djangorestframework-jwt python37Packages.djmail python37Packages.filebrowser_safe python37Packages.libthumbor python37Packages.livereload python37Packages.pelican python37Packages.pyjade python37Packages.pytest-django python37Packages.sentry-sdk python37Packages.suseapi python37Packages.typogrify python38Packages.channels python38Packages.channels-redis python38Packages.django python38Packages.django-allauth python38Packages.django-cleanup python38Packages.django-configurations python38Packages.django-cors-headers python38Packages.django-csp python38Packages.django-discover-runner python38Packages.django-dynamic-preferences python38Packages.django-filter python38Packages.django-haystack python38Packages.django-ipware python38Packages.django-jinja python38Packages.django-logentry-admin python38Packages.django-mailman3 python38Packages.django-multiselectfield python38Packages.django-pglocks python38Packages.django-picklefield python38Packages.django-q python38Packages.django-rest-auth python38Packages.django-sampledatahelper python38Packages.django-sites python38Packages.django-sr python38Packages.django-storages python38Packages.django_appconf python38Packages.django_classytags python38Packages.django_colorful python38Packages.django_compat python38Packages.django_compressor python38Packages.django_environ python38Packages.django_extensions python38Packages.django_hijack python38Packages.django_hijack_admin python38Packages.django_nose python38Packages.django_polymorphic python38Packages.django_redis python38Packages.django_reversion python38Packages.django_silk python38Packages.django_tagging python38Packages.django_taggit python38Packages.django_treebeard python38Packages.djangoql python38Packages.djangorestframework python38Packages.djangorestframework-jwt python38Packages.filebrowser_safe python38Packages.libthumbor python38Packages.livereload python38Packages.pelican python38Packages.pyjade python38Packages.pytest-django python38Packages.suseapi python38Packages.typogrify redo-apenwarr
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
