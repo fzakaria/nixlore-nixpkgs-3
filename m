@@ -1,22 +1,21 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handbrake: 1.2.2 -> 1.3.0
-Date: Sat, 21 Dec 2019 03:04:26 +0000
-Message-ID: <76112.rc360625381@nixpkgs.nixlore.dev>
-In-Reply-To: <76112.rc360619960@nixpkgs.nixlore.dev>
-References: <76112@nixpkgs.nixlore.dev> <76112.rc360619960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.3.0 -> 68.3.1
+Date: Sat, 21 Dec 2019 03:08:03 +0000
+Message-ID: <76118.c568146984@nixpkgs.nixlore.dev>
+In-Reply-To: <76118@nixpkgs.nixlore.dev>
+References: <76118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76112#discussion_r360625381
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76118#issuecomment-568146984
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-> @@ -110,8 +105,10 @@ stdenv.mkDerivation rec {
->    ];
->  
->    # NOTE: 2018-12-27: Check NixOS HandBrake test if changing
-> +  # NOTE: The -ldl flag was fixed upstream for a release after 1.3.0
-
-Done.
+Looking good!
+```
+[2 built]
+https://github.com/NixOS/nixpkgs/pull/76118
+2 package were built:
+thunderbird thunderbird-bin
+```
