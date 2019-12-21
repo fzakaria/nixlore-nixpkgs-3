@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 14.7.1965 -> 15.0.8397
-Date: Fri, 20 Dec 2019 22:39:12 +0000
-Message-ID: <75059.merged.1576881552@nixpkgs.nixlore.dev>
-In-Reply-To: <75059@nixpkgs.nixlore.dev>
-References: <75059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniguruma: 6.9.3 -> 6.9.4
+Date: Sat, 21 Dec 2019 00:04:22 +0000
+Message-ID: <75302.c568130021@nixpkgs.nixlore.dev>
+In-Reply-To: <75302@nixpkgs.nixlore.dev>
+References: <75302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75059
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75302#issuecomment-568130021
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3546e6eb41ef4070680406252a47fdd8a9dcc797.
+Fixes several CVEs. [CVE-2019-19246](https://nvd.nist.gov/vuln/detail/CVE-2019-19246) is relevant for PHP 7.3
