@@ -1,15 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Drakonis" <Drakonis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: 4.41.0 -> 4.51.1
-Date: Sat, 21 Dec 2019 22:00:01 +0000
-Message-ID: <76111.c568214959@nixpkgs.nixlore.dev>
-In-Reply-To: <76111@nixpkgs.nixlore.dev>
-References: <76111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gzdoom: include missing soundfont files
+Date: Sat, 21 Dec 2019 22:15:44 +0000
+Message-ID: <76154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76111#issuecomment-568214959
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76154
+X-GitHub-Login: Drakonis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i would have cherry picked if the commit message had the package name, sorry :(
+
+###### Motivation for this change
+Including missing soundfont files fixes audio issues
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Lassulus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76154
+base-commit: 7b6d5dfcab63d49611c6da91acef4b9329386c27
