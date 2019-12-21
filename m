@@ -1,47 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=9A=A8_New_commits_are_not_being_built_by_Hydra,_and_?= =?utf-8?q?channels_updates_are_stopped_due_to_a_down_database_server._?= =?utf-8?q?=F0=9F=9A=A8?=
-Date: Sat, 21 Dec 2019 00:15:03 +0000
-Message-ID: <76106.c568131687@nixpkgs.nixlore.dev>
-In-Reply-To: <76106@nixpkgs.nixlore.dev>
-References: <76106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Pantheon cleanups
+Date: Sat, 21 Dec 2019 00:17:41 +0000
+Message-ID: <76116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76106#issuecomment-568131687
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76116
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a clean array!
+###### Motivation for this change
+Various things improving Pantheon superficially.
+Prominently `extraWingpanelIndicators` and `extraSwitchboardPlugs`
 
-```
-[root@chef:~]# mdadm -D /dev/md127
-/dev/md127:
-           Version : 1.2
-     Creation Time : Mon Mar 19 14:49:55 2018
-        Raid Level : raid1
-        Array Size : 468719424 (447.01 GiB 479.97 GB)
-     Used Dev Size : 468719424 (447.01 GiB 479.97 GB)
-      Raid Devices : 2
-     Total Devices : 2
-       Persistence : Superblock is persistent
+###### Things done
 
-     Intent Bitmap : Internal
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-       Update Time : Sat Dec 21 01:13:57 2019
-             State : clean
-    Active Devices : 2
-   Working Devices : 2
-    Failed Devices : 0
-     Spare Devices : 0
+###### Notify maintainers
 
-Consistency Policy : bitmap
+cc @
 
-              Name : chef:data  (local to host chef)
-              UUID : c3e8f78f:39d17bae:d1522247:19c60b91
-            Events : 1126
-
-    Number   Major   Minor   RaidDevice State
-       0       8       33        0      active sync   /dev/sdc1
-       2       8       49        1      active sync   /dev/sdd1
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76116
+base-commit: e7c568a0b0d6a54a384a8a32b8cf278d58d681a7
