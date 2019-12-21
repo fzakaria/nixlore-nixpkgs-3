@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2019.11.07 -> 2019.12.14
-Date: Sat, 21 Dec 2019 17:15:38 +0000
-Message-ID: <75733.c568196914@nixpkgs.nixlore.dev>
-In-Reply-To: <75733@nixpkgs.nixlore.dev>
-References: <75733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
+Date: Sat, 21 Dec 2019 17:25:55 +0000
+Message-ID: <75827.rc360659383@nixpkgs.nixlore.dev>
+In-Reply-To: <75827.patch.ecef2975e342@nixpkgs.nixlore.dev>
+References: <75827@nixpkgs.nixlore.dev> <75827.patch.ecef2975e342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75733#issuecomment-568196914
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r360659383
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+> @@ -122,18 +120,28 @@ in buildPythonPackage rec {
+> [...]
+>  
+> +  # Use pytorch's custom configurations
+> +  dontUseCmakeConfigure = true;
+> +
+> +  BUILD_NAMEDTENSOR = true;
+> +  BUILD_DOCS = buildDocs;
+> +  USE_MKLDNN = mklSupport;
+> +  preBuild = with lib.strings; concatStringsSep "\n" [
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/80
+```suggestion
+  preBuild = ''
+```
