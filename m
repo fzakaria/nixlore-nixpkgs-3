@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: init at release-20191223T204324
-Date: Sat, 21 Dec 2019 17:11:36 +0000
-Message-ID: <75124.c568196629@nixpkgs.nixlore.dev>
-In-Reply-To: <75124@nixpkgs.nixlore.dev>
-References: <75124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gohufont: generate opentype files
+Date: Sat, 21 Dec 2019 17:34:49 +0000
+Message-ID: <75163.c568198244@nixpkgs.nixlore.dev>
+In-Reply-To: <75163@nixpkgs.nixlore.dev>
+References: <75163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75124#issuecomment-568196629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75163#issuecomment-568198244
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/95
+The results seems to depend on the builder OS. This is pretty bad.
+I don't know how to debug this... maybe I could try to build on the community aarch64 server....
