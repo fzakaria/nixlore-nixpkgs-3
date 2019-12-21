@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtkglext build is broken in master
-Date: Sat, 21 Dec 2019 11:57:07 +0000
-Message-ID: <75943.closed.1576929427@nixpkgs.nixlore.dev>
-In-Reply-To: <75943@nixpkgs.nixlore.dev>
-References: <75943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] js_of_ocaml: 3.4.0 -> 3.5.2
+Date: Sat, 21 Dec 2019 15:31:21 +0000
+Message-ID: <75766.c568189462@nixpkgs.nixlore.dev>
+In-Reply-To: <75766@nixpkgs.nixlore.dev>
+References: <75766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75943
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75766#issuecomment-568189462
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build why3
