@@ -1,37 +1,35 @@
-From: "Drakonis" <Drakonis@users.noreply.github.com>
+From: "drakonis" <drakonis@nix>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzdoom: include missing soundfont files
-Date: Sat, 21 Dec 2019 22:15:44 +0000
-Message-ID: <76154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzdoom: include missing soundfont files
+Date: Sat, 21 Dec 2019 22:15:45 +0000
+Message-ID: <76154.patch.9cef3d6b3ca8@nixpkgs.nixlore.dev>
+In-Reply-To: <76154@nixpkgs.nixlore.dev>
+References: <76154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76154/commits/9cef3d6b3ca84c14f6e635fb705f97ffecb0c156
 X-GitHub-Login: Drakonis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Including missing soundfont files fixes audio issues
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Lassulus
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76154
-base-commit: 7b6d5dfcab63d49611c6da91acef4b9329386c27
+ pkgs/games/gzdoom/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index 34819f90f526..288d3369dfb7 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
+     for i in *.pk3; do
+       install -Dm644 "$i" "$out/lib/gzdoom/$i"
+     done
++    for i in fm_banks/*; do
++      install -Dm644 "$i" "$out/lib/gzdoom/$i"
++    done
++    for i in soundfonts/*; do
++      install -Dm644 "$i" "$out/lib/gzdoom/$i"
++    done
+     mkdir $out/bin
+     makeWrapper $out/lib/gzdoom/gzdoom $out/bin/gzdoom
+   '';
