@@ -1,46 +1,36 @@
-From: "Tyler Benster" <tbenst@gmail.com>
+From: "tbenst" <lensman@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.tifffile: add missing dependency
-Date: Sat, 21 Dec 2019 20:21:23 +0000
-Message-ID: <76148.patch.ba31a6835df4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.imagecodecs-lite: 2019.4.20 -> 2019.12.3
+Date: Sat, 21 Dec 2019 20:21:24 +0000
+Message-ID: <76148.patch.71d0fe364276@nixpkgs.nixlore.dev>
 In-Reply-To: <76148@nixpkgs.nixlore.dev>
 References: <76148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76148/commits/ba31a6835df40677095ffa952d3a2e07c95555a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76148/commits/71d0fe36427689abcd8425afab32d3d84ecd387b
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tifffile/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/imagecodecs-lite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
-index 1fd33c5d7e4d..0585e48348b1 100644
---- a/pkgs/development/python-modules/tifffile/default.nix
-+++ b/pkgs/development/python-modules/tifffile/default.nix
-@@ -1,6 +1,7 @@
--{ lib, fetchPypi, buildPythonPackage, isPy27
-+{ lib, fetchPypi, buildPythonPackage, isPy27, isPy3k
- , numpy, enum34, futures, pathlib
- , pytest
-+, imagecodecs-lite
- }:
+diff --git a/pkgs/development/python-modules/imagecodecs-lite/default.nix b/pkgs/development/python-modules/imagecodecs-lite/default.nix
+index 6374b882718b..e8a315bd0f32 100644
+--- a/pkgs/development/python-modules/imagecodecs-lite/default.nix
++++ b/pkgs/development/python-modules/imagecodecs-lite/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-@@ -23,11 +24,12 @@ buildPythonPackage rec {
-   '';
+   pname = "imagecodecs-lite";
+-  version = "2019.4.20";
++  version = "2019.12.3";
  
-   propagatedBuildInputs = [ numpy ]
--    ++ lib.optional isPy27 [ futures enum34 pathlib ];
-+    ++ lib.optional isPy27 [ futures enum34 pathlib ]
-+    ++ lib.optional isPy3k [ imagecodecs-lite ];
- 
-   meta = with lib; {
-     description = "Read and write image data from and to TIFF files.";
--    homepage = https://www.lfd.uci.edu/~gohlke/;
-+    homepage = "https://www.lfd.uci.edu/~gohlke/";
-     maintainers = [ maintainers.lebastr ];
-     license = licenses.bsd3;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1cp88g7g91gdhjhaz6gvb4jzvi5ad817id9f2bnc5r95ag93bqb0";
++    sha256 = "0s4xb17qd7vimc46rafbjnibj4sf0lnv8cwl22k1h6zb7jhqmlcm";
    };
+ 
+   checkInputs = [ pytest ];
