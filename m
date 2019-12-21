@@ -1,36 +1,57 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnunet: fix license
-Date: Sat, 21 Dec 2019 21:47:37 +0000
-Message-ID: <76152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnunet fix license
+Date: Sat, 21 Dec 2019 21:47:38 +0000
+Message-ID: <76152.patch.fa3793e8a484@nixpkgs.nixlore.dev>
+In-Reply-To: <76152@nixpkgs.nixlore.dev>
+References: <76152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76152/commits/fa3793e8a48452d5b94fcc729c6a8e39a411869a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes https://github.com/NixOS/nixpkgs/issues/76145
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vrthra
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76152
-base-commit: 7b6d5dfcab63d49611c6da91acef4b9329386c27
+ pkgs/applications/networking/p2p/gnunet/default.nix | 2 +-
+ pkgs/applications/networking/p2p/gnunet/git.nix     | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/gnunet/default.nix b/pkgs/applications/networking/p2p/gnunet/default.nix
+index a461b1fbd744..eff2499be9df 100644
+--- a/pkgs/applications/networking/p2p/gnunet/default.nix
++++ b/pkgs/applications/networking/p2p/gnunet/default.nix
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+     '';
+ 
+     homepage = https://gnunet.org/;
+-    license = licenses.gpl2Plus;
++    license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ vrthra ];
+     platforms = platforms.gnu ++ platforms.linux;
+   };
+diff --git a/pkgs/applications/networking/p2p/gnunet/git.nix b/pkgs/applications/networking/p2p/gnunet/git.nix
+index c9e2f8f67140..e8f209239bfe 100644
+--- a/pkgs/applications/networking/p2p/gnunet/git.nix
++++ b/pkgs/applications/networking/p2p/gnunet/git.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation {
+     '';
+   */
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "GNUnet, GNU's decentralized anonymous and censorship-resistant P2P framework";
+ 
+     longDescription = ''
+@@ -84,9 +84,9 @@ stdenv.mkDerivation {
+ 
+     homepage = https://gnunet.org/;
+ 
+-    license = stdenv.lib.licenses.gpl2Plus;
++    license = licenses.agpl3Plus;
+ 
+     maintainers = with stdenv.lib.maintainers; [ ];
+-    platforms = stdenv.lib.platforms.gnu ++ stdenv.lib.platforms.linux;
++    platforms = platforms.gnu ++ platforms.linux;
+   };
+ }
