@@ -1,36 +1,34 @@
-From: "tbenst" <lensman@tylerbenster.com>
+From: "gabibbo97" <gabibbo97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.imagecodecs-lite: 2019.4.20 -> 2019.12.3
-Date: Sat, 21 Dec 2019 20:21:24 +0000
-Message-ID: <76148.patch.71d0fe364276@nixpkgs.nixlore.dev>
-In-Reply-To: <76148@nixpkgs.nixlore.dev>
-References: <76148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipse: 19.09 -> 19.12
+Date: Sat, 21 Dec 2019 20:24:47 +0000
+Message-ID: <76149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76148/commits/71d0fe36427689abcd8425afab32d3d84ecd387b
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76149
+X-GitHub-Login: gabibbo97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imagecodecs-lite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#### Motivation for this change
+Update
+###### Things done
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/python-modules/imagecodecs-lite/default.nix b/pkgs/development/python-modules/imagecodecs-lite/default.nix
-index 6374b882718b..e8a315bd0f32 100644
---- a/pkgs/development/python-modules/imagecodecs-lite/default.nix
-+++ b/pkgs/development/python-modules/imagecodecs-lite/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "imagecodecs-lite";
--  version = "2019.4.20";
-+  version = "2019.12.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1cp88g7g91gdhjhaz6gvb4jzvi5ad817id9f2bnc5r95ag93bqb0";
-+    sha256 = "0s4xb17qd7vimc46rafbjnibj4sf0lnv8cwl22k1h6zb7jhqmlcm";
-   };
- 
-   checkInputs = [ pytest ];
+###### Notify maintainers
+
+cc @rycee
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76149
+base-commit: 7b6d5dfcab63d49611c6da91acef4b9329386c27
