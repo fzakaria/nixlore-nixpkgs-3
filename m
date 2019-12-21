@@ -1,40 +1,56 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pantheon.switchboard-with-plugs: have plugs argument only append to defaults
-Date: Sat, 21 Dec 2019 00:17:47 +0000
-Message-ID: <76116.patch.4f49053ad977@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/pantheon: options for extra switchboard plugs and wingpanel indicators
+Date: Sat, 21 Dec 2019 00:17:48 +0000
+Message-ID: <76116.patch.016c589bb476@nixpkgs.nixlore.dev>
 In-Reply-To: <76116@nixpkgs.nixlore.dev>
 References: <76116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76116/commits/4f49053ad977e20695a5e27ca163cec0e6e435ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76116/commits/016c589bb4768cad423b9f33de83b203e236ba74
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switchboard was designed identically to Wingpanel, so the same justification
-stands here.
 ---
- pkgs/desktops/pantheon/apps/switchboard/wrapper.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../x11/desktop-managers/pantheon.nix         | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-index c0abb172806b..0abce8098535 100644
---- a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-@@ -5,10 +5,14 @@
- , switchboard
- , switchboardPlugs
- , plugs
-+  # Only useful to disable for development testing.
-+, useDefaultPlugs ? true
- }:
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 474e7a577337..b46a2d189ef9 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -52,6 +52,18 @@ in
+         ];
+       };
  
- let
--  selectedPlugs = if plugs == null then switchboardPlugs else plugs;
-+  selectedPlugs =
-+    if plugs == null then switchboardPlugs
-+    else plugs ++ (lib.optional useDefaultPlugs switchboardPlugs);
- in
- symlinkJoin {
-   name = "${switchboard.name}-with-plugs";
++      extraWingpanelIndicators = mkOption {
++        default = null;
++        type = with types; nullOr (listOf package);
++        description = "Indicators to add to Wingpanel.";
++      };
++
++      extraSwitchboardPlugs = mkOption {
++        default = null;
++        type = with types; nullOr (listOf package);
++        description = "Plugs to add to Switchboard.";
++      };
++
+       extraGSettingsOverrides = mkOption {
+         default = "";
+         type = types.lines;
+@@ -183,8 +195,12 @@ in
+         elementary-session-settings
+         elementary-shortcut-overlay
+         gala
+-        switchboard-with-plugs
+-        wingpanel-with-indicators
++        (switchboard-with-plugs.override {
++          plugs = cfg.extraSwitchboardPlugs;
++        })
++        (wingpanel-with-indicators.override {
++          indicators = cfg.extraWingpanelIndicators;
++        })
+ 
+         # Services
+         cerbere
