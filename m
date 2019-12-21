@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.rspamd: port to python
-Date: Sat, 21 Dec 2019 00:25:18 +0000
-Message-ID: <75464.merged.1576887918@nixpkgs.nixlore.dev>
-In-Reply-To: <75464@nixpkgs.nixlore.dev>
-References: <75464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
+Date: Sat, 21 Dec 2019 00:26:41 +0000
+Message-ID: <75449.c568133332@nixpkgs.nixlore.dev>
+In-Reply-To: <75449@nixpkgs.nixlore.dev>
+References: <75449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75464
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#issuecomment-568133332
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2915c1616294aa28c2ad5ec53f27e0afc8eae14.
+I think @mdorman might have gotten ghcide working in https://github.com/NixOS/nixpkgs/pull/76103.
