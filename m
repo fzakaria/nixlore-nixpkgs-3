@@ -1,22 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: 4.41.0 -> 4.51.1
-Date: Sat, 21 Dec 2019 01:41:31 +0000
-Message-ID: <76111.r335581705@nixpkgs.nixlore.dev>
-In-Reply-To: <76111@nixpkgs.nixlore.dev>
-References: <76111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handbrake: 1.2.2 -> 1.3.0
+Date: Sat, 21 Dec 2019 01:46:10 +0000
+Message-ID: <76112.rc360621418@nixpkgs.nixlore.dev>
+In-Reply-To: <76112.rc360620180@nixpkgs.nixlore.dev>
+References: <76112@nixpkgs.nixlore.dev> <76112.rc360620180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76111#pullrequestreview-335581705
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76112#discussion_r360621418
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -99,6 +93,7 @@ stdenv.mkDerivation rec {
+>      # Force using nixpkgs dependencies
+>      sed -i '/MODULES += contrib/d' make/include/main.defs
+>      sed -i '/PKG_CONFIG_PATH=/d' gtk/module.rules
+> +    sed -i 's/^[[:space:]]*\(meson\|ninja\)[[:space:]]*= ToolProbe.*$//g' make/configure.py
 
-commit message should be:
-
-```
-pythonPackages.hypothesis: 4.41.0 -> 4.51.1
-```
-you forgot the package name
+Also possibly for nasm.
