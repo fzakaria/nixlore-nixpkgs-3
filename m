@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.2.25 -> 7.2.26, 7.3.12 -> 7.3.13, 7.4.0 -> 7.4.1
-Date: Sat, 21 Dec 2019 15:33:20 +0000
-Message-ID: <76132.c568189583@nixpkgs.nixlore.dev>
-In-Reply-To: <76132@nixpkgs.nixlore.dev>
-References: <76132@nixpkgs.nixlore.dev>
+Subject: Re: python.withPackages does not honor lowPrio
+Date: Sat, 21 Dec 2019 15:37:45 +0000
+Message-ID: <76135.c568189908@nixpkgs.nixlore.dev>
+In-Reply-To: <76135@nixpkgs.nixlore.dev>
+References: <76135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76132#issuecomment-568189583
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76135#issuecomment-568189908
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php74
+In theory, there is `ignoreCollisions` argument which should allow to do things you want without the `lowPrio`, see https://nixos.org/nixpkgs/manual/#python.buildenv-function . If I remember correctly the `pyqt5` contains it's own copy of "sip", so, probably, you don't need the additional `sip`, so it's not clear why do you need to do this in the first place.
