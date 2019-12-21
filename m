@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handbrake: 1.2.2 -> 1.3.0
-Date: Sat, 21 Dec 2019 01:28:16 +0000
-Message-ID: <76112.rc360620180@nixpkgs.nixlore.dev>
-In-Reply-To: <76112.patch.7978601e8dfe@nixpkgs.nixlore.dev>
-References: <76112@nixpkgs.nixlore.dev> <76112.patch.7978601e8dfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wfuzz: init at 2.4.2
+Date: Sat, 21 Dec 2019 01:29:16 +0000
+Message-ID: <76058.c568139994@nixpkgs.nixlore.dev>
+In-Reply-To: <76058@nixpkgs.nixlore.dev>
+References: <76058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76112#discussion_r360620180
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76058#issuecomment-568139994
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-> @@ -99,6 +93,7 @@ stdenv.mkDerivation rec {
->      # Force using nixpkgs dependencies
->      sed -i '/MODULES += contrib/d' make/include/main.defs
->      sed -i '/PKG_CONFIG_PATH=/d' gtk/module.rules
-> +    sed -i 's/^[[:space:]]*\(meson\|ninja\)[[:space:]]*= ToolProbe.*$//g' make/configure.py
-
-Could this be done for cmake as well?
+arch build is broken for unrelated reasons
