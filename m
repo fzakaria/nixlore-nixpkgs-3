@@ -1,23 +1,40 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.tox is broken
-Date: Sat, 21 Dec 2019 20:31:57 +0000
-Message-ID: <76150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hydra: 2019-08-30 -> 2019-11-13
+Date: Sat, 21 Dec 2019 21:17:38 +0000
+Message-ID: <76151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76150
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76151
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Broken by https://github.com/NixOS/nixpkgs/commit/5d95fcbd6ec57ee9fc150a139b6be0890fc01504 (tested `nix-build -I nixpkgs=. -A "python3Packages.tox"` build before and after)
-```
-ERROR: Could not find a version that satisfies the requirement importlib-metadata<2,>=1.1.0; python_version < "3.8" (from tox==3.14.2) (from versions: none)
-ERROR: No matching distribution found for importlib-metadata<2,>=1.1.0; python_version < "3.8" (from tox==3.14.2)
-```
-Maintainer information:
-@FRidh @
+###### Motivation for this change
+
+Updates Hydra to the latest revision available. This PR contains the following changes:
+
+* c1d5d406d6e8857d1f2f71e970a3485a64858802 ("hydra: 2019-08-30 -> 2019-11-13", update to the latest git revision available).
+* 875ec0a70717fadfe451f14727fbc5418afe4d84 ("nixos/hydra: also run test with `pkgs.nixFlakes`", run Hydra tests against the Nix-derivation with `flakes` support)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76150
+GitHub: https://github.com/NixOS/nixpkgs/pull/76151
+base-commit: 7b6d5dfcab63d49611c6da91acef4b9329386c27
