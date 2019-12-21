@@ -1,23 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oniguruma: set CMake flags for static builds
-Date: Sat, 21 Dec 2019 22:26:55 +0000
-Message-ID: <75950.rc360670951@nixpkgs.nixlore.dev>
-In-Reply-To: <75950.rc359923980@nixpkgs.nixlore.dev>
-References: <75950@nixpkgs.nixlore.dev> <75950.rc359923980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scons: Switch to Python 3
+Date: Sat, 21 Dec 2019 22:33:34 +0000
+Message-ID: <75877.c568216780@nixpkgs.nixlore.dev>
+In-Reply-To: <75877@nixpkgs.nixlore.dev>
+References: <75877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75950#discussion_r360670951
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75877#issuecomment-568216780
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-> @@ -243,4 +243,6 @@ in {
->    ) super.ocaml-ng;
->    
->    python27 = super.python27.override { static = true; };
-> +
-> +  oniguruma = super.oniguruma.overrideAttrs (_: { cmakeFlags = ["-DBUILD_SHARED_LIBS=OFF"]; });
+@jonringer did a rebase but unfortunately this is far from being ready to merge anyway :o
 
-Typically you add an explicit `static` (or `staticOnly`) parameter to the package expression. Take a look at brotli, you should be able to copy the flags handling verbatim.
+@FRidh @jonringer: What do you think of my [proposal to resolve this](https://github.com/NixOS/nixpkgs/pull/75877#issue-354670615)? Currently the switch to Python 3 causes ~22 builds to fail (there could be more failures in transient dependencies later). IMO it would be best to notify the maintainers of these packages as they're the most familiar with it (e.g. also with testing if it still works correctly with Python 3 at runtime). Do you have any suggestions, changes, etc. regarding this proposal (before I ping the maintainers)?
