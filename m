@@ -1,31 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/hydra: also run test with `pkgs.nixFlakes`
-Date: Sat, 21 Dec 2019 21:17:40 +0000
-Message-ID: <76151.patch.875ec0a70717@nixpkgs.nixlore.dev>
-In-Reply-To: <76151@nixpkgs.nixlore.dev>
-References: <76151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnunet: fix license
+Date: Sat, 21 Dec 2019 21:47:37 +0000
+Message-ID: <76152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76151/commits/875ec0a70717fadfe451f14727fbc5418afe4d84
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76152
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/hydra/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/76145
 
-diff --git a/nixos/tests/hydra/default.nix b/nixos/tests/hydra/default.nix
-index 6ca05a2c7797..43f8052de5f7 100644
---- a/nixos/tests/hydra/default.nix
-+++ b/nixos/tests/hydra/default.nix
-@@ -30,7 +30,7 @@ let
-   callTest = f: f { inherit system pkgs; };
- 
-   hydraPkgs = {
--    inherit (pkgs) nixStable nixUnstable;
-+    inherit (pkgs) nixStable nixUnstable nixFlakes;
-   };
- 
-   tests = pkgs.lib.flip pkgs.lib.mapAttrs hydraPkgs (name: nix:
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vrthra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76152
+base-commit: 7b6d5dfcab63d49611c6da91acef4b9329386c27
