@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: introduce `foreach`, `combined` and `combined map` idioms
-Date: Wed, 18 Dec 2019 21:55:54 +0000
-Message-ID: <57091.c567230146@nixpkgs.nixlore.dev>
-In-Reply-To: <57091@nixpkgs.nixlore.dev>
-References: <57091@nixpkgs.nixlore.dev>
+Subject: Re: nvidia building failure for linux 5
+Date: Sat, 21 Dec 2019 07:29:03 +0000
+Message-ID: <57062.c568160128@nixpkgs.nixlore.dev>
+In-Reply-To: <57062@nixpkgs.nixlore.dev>
+References: <57062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57091#issuecomment-567230146
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-568160128
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/would-you-like-to-use-nix-instead-of-consul-template-templating-language/5145/1
+@haslersn yes
