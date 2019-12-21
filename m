@@ -1,15 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set major updates
-Date: Sat, 21 Dec 2019 03:31:30 +0000
-Message-ID: <76059.c568148413@nixpkgs.nixlore.dev>
-In-Reply-To: <76059@nixpkgs.nixlore.dev>
-References: <76059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.19.0 -> 0.20.0
+Date: Sat, 21 Dec 2019 03:38:50 +0000
+Message-ID: <76119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059#issuecomment-568148413
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76119
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like now would be a good time to bump pytest and hypothesis
+###### Motivation for this change
+
+https://github.com/junegunn/fzf/blob/master/CHANGELOG.md#0200
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @filalex77
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76119
+base-commit: bebfff6fc556ac2c95bb3d262fbf939ae05d6e65
