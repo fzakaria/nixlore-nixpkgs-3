@@ -1,15 +1,19 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: 4.41.0 -> 4.51.1
-Date: Sat, 21 Dec 2019 19:50:17 +0000
-Message-ID: <76111.closed.1576957817@nixpkgs.nixlore.dev>
-In-Reply-To: <76111@nixpkgs.nixlore.dev>
-References: <76111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.3.0 -> 68.3.1
+Date: Sat, 21 Dec 2019 20:04:04 +0000
+Message-ID: <76118.r335620700@nixpkgs.nixlore.dev>
+In-Reply-To: <76118@nixpkgs.nixlore.dev>
+References: <76118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76111
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76118#pullrequestreview-335620700
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Both work fine for me (x86_64 NixOS).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
