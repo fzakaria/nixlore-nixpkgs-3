@@ -1,27 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sway: refactor with a wrapper
-Date: Sat, 21 Dec 2019 16:17:04 +0000
-Message-ID: <75247.rc360656472@nixpkgs.nixlore.dev>
-In-Reply-To: <75247.rc360653467@nixpkgs.nixlore.dev>
-References: <75247@nixpkgs.nixlore.dev> <75247.rc360653467@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2019 16:19:17 +0000
+Message-ID: <75247.rc360656567@nixpkgs.nixlore.dev>
+In-Reply-To: <75247.rc360653678@nixpkgs.nixlore.dev>
+References: <75247@nixpkgs.nixlore.dev> <75247.rc360653678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75247#discussion_r360656472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75247#discussion_r360656567
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-> @@ -1,41 +1,36 @@
+> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+> @@ -1,53 +1,48 @@
 > [...]
-> -        default = true;
-> -        example = "false";
-> -        description = ''
-> -          Make use of the base wrapper to execute extra session commands
-> -          and prepend a dbus-run-session to the sway command.
-> +    options =
-> +      let
-> +        mkWrapperFeature  = default: description: mkOption {
+>    postBuild = ''
+> -    wrapProgram $out/bin/sway --prefix PATH : "${swaybg}/bin"
+> -  ''
+> -  + optionalString withGTKWrapper "wrapGAppsHook";
+> +    wrapProgram $out/bin/sway \
+> +      --prefix PATH : "${swaybg}/bin" ${optionalString withGtkWrapper ''\
+> +        "''${gappsWrapperArgs[@]}"
+> +      ''}
 
-This is really clean, I didn't know it could be written this way, thanks for showing it :)
+I see, I had to read it twice to understand the intent (but I'm not yet comfortable with all Nix subtleties), maybe we could let a comment here ?
