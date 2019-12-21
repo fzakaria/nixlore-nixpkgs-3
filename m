@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm: add patch to fix wayland sessions
-Date: Sat, 21 Dec 2019 18:23:09 +0000
-Message-ID: <76143.c568201397@nixpkgs.nixlore.dev>
-In-Reply-To: <76143@nixpkgs.nixlore.dev>
-References: <76143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: 4.41.0 -> 4.51.1
+Date: Sat, 21 Dec 2019 18:28:47 +0000
+Message-ID: <76111.rc360661877@nixpkgs.nixlore.dev>
+In-Reply-To: <76111.rc360655205@nixpkgs.nixlore.dev>
+References: <76111@nixpkgs.nixlore.dev> <76111.rc360655205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76143#issuecomment-568201397
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76111#discussion_r360661877
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test lightdm
+> diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+> @@ -27,14 +27,10 @@ buildPythonPackage rec {
+>    checkInputs = [ pytest pytest_xdist flaky mock pexpect ];
+>    inherit doCheck;
+>  
+> -  checkPhase = ''
+> -    rm tox.ini # This file changes how py.test runs and breaks it
+> -    py.test tests/cover
+> -  '';
+
+Ah, ok.
+And when trying to use `pytestCheckHook`, many tests are failing...
+So I put this `checkPhase` back.
