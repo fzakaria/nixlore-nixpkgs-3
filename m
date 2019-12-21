@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanagerapplet: default to withGnome
-Date: Sat, 21 Dec 2019 16:58:19 +0000
-Message-ID: <75583.c568195701@nixpkgs.nixlore.dev>
-In-Reply-To: <75583@nixpkgs.nixlore.dev>
-References: <75583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2019.11.07 -> 2019.12.14
+Date: Sat, 21 Dec 2019 17:15:38 +0000
+Message-ID: <75733.c568196914@nixpkgs.nixlore.dev>
+In-Reply-To: <75733@nixpkgs.nixlore.dev>
+References: <75733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75583#issuecomment-568195701
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75733#issuecomment-568196914
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir Lmk if you did have an issue with this.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/80
