@@ -1,50 +1,37 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python.withPackages does not honor lowPrio
-Date: Sat, 21 Dec 2019 14:44:49 +0000
-Message-ID: <76135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redmine: 4.0.5 -> 4.0.6, 3.4.12 -> 3.4.13 [19.09]
+Date: Sat, 21 Dec 2019 15:17:46 +0000
+Message-ID: <76136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76135
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76136
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When calling python.withPackages with multiple packages that collide, setting lowPrio on one of those packages does not change anything
+###### Motivation for this change
+https://www.redmine.org/news/126
+[CVE-2019-16782](https://www.openwall.com/lists/oss-security/2019/12/18/2)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add the expression `(python3.withPackages(ps: with ps; [ (lib.lowPrio pyqt5) dbus-python sip ]))` to buildInputs of any derivation
-2. Build that derivation
+###### Things done
 
-**Expected behavior**
-.withPackages should detect pyqt5 being lowPrio and resolve the collision with sip's `sipconfig.py`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Screenshots**
+###### Notify maintainers
 
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.90, NixOS, 20.03pre-git (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(maciej): `"nixpkgs-20.03pre205792.fb1bc1b891f"`
- - channels(root): `"nixos-20.03pre205780.d942688fc13"`
- - nixpkgs: `/home/maciej/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - python3
- - python
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76135
+GitHub: https://github.com/NixOS/nixpkgs/pull/76136
+base-commit: 968381812b4629816414555bc342899e7b84fedf
