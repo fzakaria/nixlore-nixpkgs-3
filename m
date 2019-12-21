@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazelisk: 1.1.0 -> 1.2.1
-Date: Sat, 21 Dec 2019 15:31:50 +0000
-Message-ID: <76122.merged.1576942310@nixpkgs.nixlore.dev>
-In-Reply-To: <76122@nixpkgs.nixlore.dev>
-References: <76122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] php: 7.2.24 -> 7.2.26, 7.3.11 -> 7.3.13
+Date: Sat, 21 Dec 2019 15:32:51 +0000
+Message-ID: <76133.c568189549@nixpkgs.nixlore.dev>
+In-Reply-To: <76133@nixpkgs.nixlore.dev>
+References: <76133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76122
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76133#issuecomment-568189549
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78857e1e7c634c73c86e1ea90af587ad2cd45849.
+@GrahamcOfBorg build php72
