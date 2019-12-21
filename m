@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set major updates
-Date: Sat, 21 Dec 2019 10:14:08 +0000
-Message-ID: <76059.c568169474@nixpkgs.nixlore.dev>
-In-Reply-To: <76059@nixpkgs.nixlore.dev>
-References: <76059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscid: init at 2.8.5
+Date: Sat, 21 Dec 2019 10:57:01 +0000
+Message-ID: <76125.r335600323@nixpkgs.nixlore.dev>
+In-Reply-To: <76125@nixpkgs.nixlore.dev>
+References: <76125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059#issuecomment-568169474
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76125#pullrequestreview-335600323
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-had to revert sip bump, as it broke a lot of pyqt builds
+Approved.
+
+builds on NixOS, "binary" works, LGTM
+
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
