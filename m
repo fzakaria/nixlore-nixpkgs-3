@@ -1,37 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "deadloko" <deadloko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-nspawn: use `config.systemd.package`
-Date: Sat, 21 Dec 2019 16:20:59 +0000
-Message-ID: <76139.patch.77d8988b7b63@nixpkgs.nixlore.dev>
-In-Reply-To: <76139@nixpkgs.nixlore.dev>
-References: <76139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtcreator: 4.10.0 -> 4.11.0
+Date: Sat, 21 Dec 2019 16:38:38 +0000
+Message-ID: <76140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76139/commits/77d8988b7b6374b0cc0aaa2f16d68c4b2d81a55f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76140
+X-GitHub-Login: deadloko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using a modified systemd-package (e.g. to test a patch), it's
-recommended to use the `systemd.package`-option to avoid rebuilding all packages
-that somehow depend on systemd.
+###### Motivation for this change
+Minor qtcreator [update](https://www.qt.io/blog/qt-creator-4.11.0-is-released).
 
-With this change, the modified package is also used by `systemd-nspawn@`
-units.
+###### Things done
+
+- [X] Updated patches to fit new qtc codebase
+- [X] Tested that code model is working and clang-tidy/clazy checks are executed on cmake project
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @akaWolf
+
 ---
- nixos/modules/system/boot/systemd-nspawn.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
-index 3ddd45b13482..1e2435e36f0c 100644
---- a/nixos/modules/system/boot/systemd-nspawn.nix
-+++ b/nixos/modules/system/boot/systemd-nspawn.nix
-@@ -126,7 +126,7 @@ in {
-           systemd.services."systemd-nspawn@".serviceConfig.ExecStart = [ 
-             ""  # deliberately empty. signals systemd to override the ExecStart
-             # Only difference between upstream is that we do not pass the -U flag
--            "${pkgs.systemd}/bin/systemd-nspawn --quiet --keep-unit --boot --link-journal=try-guest --network-veth --settings=override --machine=%i"
-+            "${config.systemd.package}/bin/systemd-nspawn --quiet --keep-unit --boot --link-journal=try-guest --network-veth --settings=override --machine=%i"
-           ];
-         }
-       ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/76140
+base-commit: b42bede861206e10e2c6670f4a0a504c531b6571
