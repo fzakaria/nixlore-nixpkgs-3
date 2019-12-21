@@ -1,26 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.purescript-psa: init at 0.7.3
-Date: Fri, 20 Dec 2019 21:18:01 +0000
-Message-ID: <74727.c568091211@nixpkgs.nixlore.dev>
-In-Reply-To: <74727@nixpkgs.nixlore.dev>
-References: <74727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giflib: fix dylib names on Darwin
+Date: Sat, 21 Dec 2019 03:17:16 +0000
+Message-ID: <74620.merged.1576898236@nixpkgs.nixlore.dev>
+In-Reply-To: <74620@nixpkgs.nixlore.dev>
+References: <74620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74727#issuecomment-568091211
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74620
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
- ___________ 
-< Congrats! >
- ----------- 
-       \     (\/)
-        \   (_o |
-             /  |
-             \  \______
-              \        )o
-               /|----- |
-               \|     /|
-```
+Merged into staging as 27d78addb4f9a4716e67c389e9f80e212506aaa4.
