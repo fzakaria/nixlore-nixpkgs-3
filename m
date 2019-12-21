@@ -1,27 +1,16 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: 4.41.0 -> 4.51.1
-Date: Sat, 21 Dec 2019 18:28:47 +0000
-Message-ID: <76111.rc360661877@nixpkgs.nixlore.dev>
-In-Reply-To: <76111.rc360655205@nixpkgs.nixlore.dev>
-References: <76111@nixpkgs.nixlore.dev> <76111.rc360655205@nixpkgs.nixlore.dev>
+Subject: gnunet package update: 0.12.0
+Date: Sat, 21 Dec 2019 18:41:46 +0000
+Message-ID: <76144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76111#discussion_r360661877
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76144
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-> @@ -27,14 +27,10 @@ buildPythonPackage rec {
->    checkInputs = [ pytest pytest_xdist flaky mock pexpect ];
->    inherit doCheck;
->  
-> -  checkPhase = ''
-> -    rm tox.ini # This file changes how py.test runs and breaks it
-> -    py.test tests/cover
-> -  '';
+ https://gnunet.org/en/news/2019-0.12.0.html
 
-Ah, ok.
-And when trying to use `pytestCheckHook`, many tests are failing...
-So I put this `checkPhase` back.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76144
