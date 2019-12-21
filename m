@@ -1,25 +1,22 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=9A=A8_New_commits_are_not_being_built_by_Hydra,_and_?= =?utf-8?q?channels_updates_are_stopped_due_to_a_down_database_server._?= =?utf-8?q?=F0=9F=9A=A8?=
-Date: Sat, 21 Dec 2019 00:47:51 +0000
-Message-ID: <76106.c568135826@nixpkgs.nixlore.dev>
-In-Reply-To: <76106@nixpkgs.nixlore.dev>
-References: <76106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handbrake: 1.2.2 -> 1.3.0
+Date: Sat, 21 Dec 2019 00:50:47 +0000
+Message-ID: <76112.rc360617202@nixpkgs.nixlore.dev>
+In-Reply-To: <76112.rc360609412@nixpkgs.nixlore.dev>
+References: <76112@nixpkgs.nixlore.dev> <76112.rc360609412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76106#issuecomment-568135826
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76112#discussion_r360617202
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're back! 
+> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+> @@ -96,6 +92,8 @@ stdenv.mkDerivation rec {
+>      substituteInPlace libhb/module.defs \
+>        --replace '$(CONTRIB.build/)include/libxml2' ${libxml2.dev}/include/libxml2
+>  
+> +    substituteInPlace gtk/configure.ac --replace 'HB_LIBS="-lhandbrake -lavformat -lavfilter -lavcodec -lavutil -ldav1d -lswresample -lpostproc -ldvdnav -ldvdread -lmp3lame -lvorbis -lvorbisenc -logg -lx264 -lswscale -ltheoraenc -ltheoradec -lvpx -lz -lbz2 -lbluray -lass -lfontconfig -lfreetype -lxml2 -ljansson -lopus -lspeex -llzma"' 'HB_LIBS="-lhandbrake -lavformat -lavfilter -lavcodec -lavutil -ldav1d -lswresample -lpostproc -ldvdnav -ldvdread -lmp3lame -lvorbis -lvorbisenc -logg -lx264 -lswscale -ltheoraenc -ltheoradec -lvpx -lz -lbz2 -lbluray -lass -lfontconfig -lfreetype -lxml2 -ljansson -lopus -lspeex -llzma -ldl"'
 
-![https://status.nixos.org/grafana/d/MJw9PcAiz/hydra-jobs?orgId=1&from=1576888500000&to=1576889100000](https://user-images.githubusercontent.com/76716/71300215-c78d9a00-2360-11ea-9ec4-1bfe1d33dea1.png)
-
-I'm closing this issue. We will be getting a new machine for the database within the next week, to address the next impending-doom problem:
-
-```
-[root@chef:~]# df -ha /data
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/md127      439G  426G   14G  97% /data
-```
+I'm happy to do something else. I didn't add to `NIX_LDFLAGS` because it's one specific part of the build that's not working for us: the GTk-using `ghb` executable. The library is mentioned for that build [here](https://github.com/HandBrake/HandBrake/blob/master/gtk/configure.ac#L256), but I'm not sure how our build is not working as expected, so I opted for something to minimize the patching. In that respect, I'd prefer `NIX_LDFLAGS`, too.
