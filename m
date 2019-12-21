@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] precice: init at 1.6.1
-Date: Sat, 21 Dec 2019 12:21:46 +0000
-Message-ID: <75509.merged.1576930906@nixpkgs.nixlore.dev>
-In-Reply-To: <75509@nixpkgs.nixlore.dev>
-References: <75509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
+Date: Sat, 21 Dec 2019 14:12:02 +0000
+Message-ID: <75449.c568183866@nixpkgs.nixlore.dev>
+In-Reply-To: <75449@nixpkgs.nixlore.dev>
+References: <75449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75509
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#issuecomment-568183866
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cff373dd7b492af7ee499440e93f7160568eb69.
+This is why I maintain https://github.com/hercules-ci/ghcide-nix
