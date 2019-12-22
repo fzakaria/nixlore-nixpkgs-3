@@ -1,49 +1,49 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] golden-cheetah: 3.5-DEV1903 -> 3.5-RC2X
-Date: Sun, 22 Dec 2019 14:53:35 +0000
-Message-ID: <76172.patch.57ad13175cd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] golden-cheeta: Use qtwebengine instead of qtwebkit
+Date: Sun, 22 Dec 2019 14:53:36 +0000
+Message-ID: <76172.patch.358ab81ffffc@nixpkgs.nixlore.dev>
 In-Reply-To: <76172@nixpkgs.nixlore.dev>
 References: <76172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76172/commits/57ad13175cd5e3be8d26baf0155a4f6305697a14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76172/commits/358ab81ffffc5cebbbf298c27788e77db9d0d7d7
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/golden-cheetah/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/golden-cheetah/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
-index 7abee2c55394..6fd5b1530c27 100644
+index 6fd5b1530c27..dde1c32e805f 100644
 --- a/pkgs/applications/misc/golden-cheetah/default.nix
 +++ b/pkgs/applications/misc/golden-cheetah/default.nix
-@@ -16,13 +16,13 @@ let
-   };
- in mkDerivation rec {
-   pname = "golden-cheetah";
--  version = "3.5-DEV1903";
-+  version = "3.5-RC2X";
- 
-   src = fetchFromGitHub {
-     owner = "GoldenCheetah";
-     repo = "GoldenCheetah";
--    rev = "v${version}";
--    sha256 = "130b0hm04i0hf97rs1xrdfhbal5vjsknj3x4cdxjh7rgbg2p1sm3";
-+    rev = "V${version}";
-+    sha256 = "1d85700gjbcw2badwz225rjdr954ai89900vp8sal04sk79wbr6g";
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, mkDerivation
+-, qtbase, qtsvg, qtserialport, qtwebkit, qtmultimedia, qttools
++, qtbase, qtsvg, qtserialport, qtwebengine, qtmultimedia, qttools
+ , qtconnectivity, qtcharts, libusb
+ , yacc, flex, zlib, qmake, makeDesktopItem, makeWrapper
+ }:
+@@ -26,7 +26,7 @@ in mkDerivation rec {
    };
  
    buildInputs = [
-@@ -56,9 +56,6 @@ in mkDerivation rec {
-     runHook postInstall
+-    qtbase qtsvg qtserialport qtwebkit qtmultimedia qttools zlib
++    qtbase qtsvg qtserialport qtwebengine qtmultimedia qttools zlib
+     qtconnectivity qtcharts libusb
+   ];
+   nativeBuildInputs = [ flex makeWrapper qmake yacc ];
+@@ -43,6 +43,10 @@ in mkDerivation rec {
+     echo 'LIBUSB_INCLUDE = ${libusb.dev}/include' >> src/gcconfig.pri
+     echo 'LIBUSB_LIBS = -L${libusb}/lib -lusb' >> src/gcconfig.pri
+     sed -i -e '21,23d' qwt/qwtconfig.pri # Removed forced installation to /usr/local
++
++    # Use qtwebengine instead of qtwebkit
++    substituteInPlace src/gcconfig.pri \
++      --replace "#DEFINES += NOWEBKIT" "DEFINES += NOWEBKIT"
    '';
  
--  # RCC: Error in 'Resources/application.qrc': Cannot find file 'translations/gc_fr.qm'
--  enableParallelBuilding = false;
--
-   meta = with stdenv.lib; {
-     description = "Performance software for cyclists, runners and triathletes";
-     platforms = platforms.linux;
+   installPhase = ''
