@@ -1,37 +1,31 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] modules: boot.extraTTYs to console.extraTTYs
-Date: Sun, 22 Dec 2019 17:33:08 +0000
-Message-ID: <76182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-manual: boot.extraTTYs -> console.extraTTYs
+Date: Sun, 22 Dec 2019 17:33:09 +0000
+Message-ID: <76182.patch.2914f2a282ff@nixpkgs.nixlore.dev>
+In-Reply-To: <76182@nixpkgs.nixlore.dev>
+References: <76182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76182/commits/2914f2a282ff69bb4c3ccc48192d0f7d36607cd0
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A recent change changed an option name and I think these modules should have this module changed as well.
-
-###### Things done
-Changed `boot.extraTTYs` to `console.extraTTYs` in the nixos manual module and rogue module.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rnhmjoj as I believe you made the console change
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76182
-base-commit: edcd34ab8370299615efbda5111f81268d30f114
+ nixos/modules/services/misc/nixos-manual.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nixos-manual.nix b/nixos/modules/services/misc/nixos-manual.nix
+index 20ba3d8ef0bc..ab73f49d4be5 100644
+--- a/nixos/modules/services/misc/nixos-manual.nix
++++ b/nixos/modules/services/misc/nixos-manual.nix
+@@ -52,7 +52,7 @@ in
+       };
+     })
+     (mkIf (cfg.showManual && cfgd.enable && cfgd.nixos.enable) {
+-      boot.extraTTYs = [ "tty${toString cfg.ttyNumber}" ];
++      console.extraTTYs = [ "tty${toString cfg.ttyNumber}" ];
+ 
+       systemd.services.nixos-manual = {
+         description = "NixOS Manual";
