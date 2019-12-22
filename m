@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Fri, 20 Dec 2019 22:08:27 +0000
-Message-ID: <73223.c568105842@nixpkgs.nixlore.dev>
-In-Reply-To: <73223@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver:services.xserver.xkbOptions is now commas
+Date: Sun, 22 Dec 2019 02:25:34 +0000
+Message-ID: <73394.c568227298@nixpkgs.nixlore.dev>
+In-Reply-To: <73394@nixpkgs.nixlore.dev>
+References: <73394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#issuecomment-568105842
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394#issuecomment-568227298
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ unfortunately `chown` could be called on anything by any `.php` script then. I'm hoping to get back to this after my [apache](https://github.com/NixOS/nixpkgs/pull/73113) pr is merged.
+@pasqui23 Do you know how you can change the commit description the way @worldofpeace suggests? If not, `git commit --amend` is what you need.
