@@ -1,50 +1,43 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.fpylll: fix tests on aarch64
-Date: Sun, 22 Dec 2019 16:07:18 +0000
-Message-ID: <76176.patch.80b0639857aa@nixpkgs.nixlore.dev>
-In-Reply-To: <76176@nixpkgs.nixlore.dev>
-References: <76176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] starship: 0.31.0 -> 0.32.1
+Date: Sun, 22 Dec 2019 16:09:30 +0000
+Message-ID: <76177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76176/commits/80b0639857aa2c1c3b31498d94c14fdc730d9100
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76177
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/fpylll/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+###### Motivation for this change
+https://github.com/starship/starship/releases/tag/v0.32.1
 
-diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
-index b342bc4d3e80..e23351d3da6d 100644
---- a/pkgs/development/python-modules/fpylll/default.nix
-+++ b/pkgs/development/python-modules/fpylll/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchFromGitHub
-+, fetchpatch
- , buildPythonPackage
- , pkgconfig
- , gmp
-@@ -23,6 +24,20 @@ buildPythonPackage rec {
-     sha256 = "15vdfgx448mr1nf054h7lr2j3dd35fsfhikqzrh9zsng8n12hxa5";
-   };
- 
-+  patches = [
-+    # two patches to fix the testsuite on aarch64 (https://github.com/fplll/fpylll/issues/162)
-+    (fetchpatch {
-+      url = "https://github.com/fplll/fpylll/commit/d5809a8fdb86b2693b1fa94e655bbbe4ad80e286.patch";
-+      name = "less-precision-in-tests.patch";
-+      sha256 = "0vkvi25nwwvk5r4a4xmkbf060di4hjq32bys75l2hsaysxmk93nz";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/fplll/fpylll/commit/b5b146a010d50da219a313adc4b6f7deddcc146b.patch";
-+      name = "dont-hardcode-precision.patch";
-+      sha256 = "1rsbwh90i1j5p2rp6jd5n25v1jzw1n8728fzz1lhb91zmk0hlxc9";
-+    })
-+  ];
-+
-   buildInputs = [
-     gmp
-     pari
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/vfyf0kd4kvs3n0xkzsw46kvc2q6cm41j-starship-0.31.0	  37.1M
+/nix/store/4wswfmfipwnpxdsqib09b0flswdf8jf6-starship-0.32.1	  34.2M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bbigras @davidtwco
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76177)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76177
+base-commit: 6f7f88677bde757f38740be54b063777ca315824
