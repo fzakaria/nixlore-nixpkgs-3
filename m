@@ -1,19 +1,15 @@
-From: "judaew" <judaew@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keybase,keybase-gui: 5.0.0 -> 5.1.1
-Date: Sun, 22 Dec 2019 19:27:24 +0000
-Message-ID: <75531.r335666895@nixpkgs.nixlore.dev>
-In-Reply-To: <75531@nixpkgs.nixlore.dev>
-References: <75531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20190920 -> 20191125
+Date: Sun, 22 Dec 2019 23:01:00 +0000
+Message-ID: <75295.merged.1577055660@nixpkgs.nixlore.dev>
+In-Reply-To: <75295@nixpkgs.nixlore.dev>
+References: <75295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531#pullrequestreview-335666895
-X-GitHub-Login: judaew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75295
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@charles-dyfis-net Sorry for the late answer. Just now I saw your message. It's LGTM, thanks 🌟
-
-Reviewed-by: judaew <judaew@users.noreply.github.com>
+Merged into master as e615edeb208e3fa316274f2ed4195f3fbc59ebdc.
