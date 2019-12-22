@@ -1,20 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] golden-cheetah: Add libusb (ANT+ sensors), 3.5-DEV1903 -> 3.5-RC2X
-Date: Sun, 22 Dec 2019 18:36:01 +0000
-Message-ID: <76172.r335665115@nixpkgs.nixlore.dev>
-In-Reply-To: <76172@nixpkgs.nixlore.dev>
-References: <76172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.fpylll: 0.5.0dev -> 0.5.1dev, fix tests on aarch64
+Date: Sun, 22 Dec 2019 18:46:29 +0000
+Message-ID: <76176.merged.1577040389@nixpkgs.nixlore.dev>
+In-Reply-To: <76176@nixpkgs.nixlore.dev>
+References: <76176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76172#pullrequestreview-335665115
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76176
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, could we add
-```
-substituteInPlace src/gcconfig.pri \
-  --replace "#DEFINES += NOWEBKIT" "DEFINES += NOWEBKIT"
-```
-And replace `qtwebkit` with `qtwebengine`?
+Merged into master as c8f49feafc6a19705851d0ce7844c99a3e560c57.
