@@ -1,37 +1,51 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] file: 5.37 -> 5.38
-Date: Sun, 22 Dec 2019 04:12:41 +0000
-Message-ID: <76159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] file: 5.37 -> 5.38
+Date: Sun, 22 Dec 2019 04:12:42 +0000
+Message-ID: <76159.patch.6027b84728c4@nixpkgs.nixlore.dev>
+In-Reply-To: <76159@nixpkgs.nixlore.dev>
+References: <76159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76159/commits/6027b84728c4fe997cb713fde0c3f731f8627d45
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://mailman.astron.com/pipermail/file/2019-December/000246.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76159
-base-commit: a96918dc15bc0ba095922ce52c8f4c1b89602901
+ pkgs/tools/misc/file/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index a06b38c0ec73..cfd9722da31f 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -1,25 +1,17 @@
+-{ stdenv, fetchurl, fetchpatch, file, zlib, libgnurx }:
++{ stdenv, fetchurl, file, zlib, libgnurx }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "file";
+-  version = "5.37";
++  version = "5.38";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.astron.com/pub/file/${pname}-${version}.tar.gz"
+       "https://distfiles.macports.org/file/${pname}-${version}.tar.gz"
+     ];
+-    sha256 = "0zz0p9bqnswfx0c16j8k62ivjq1m16x10xqv4hy9lcyxyxkkkhg9";
++    sha256 = "0d7s376b4xqymnrsjxi3nsv3f5v89pzfspzml2pcajdk5by2yg2r";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2019-18218.patch";
+-      url = "https://sources.debian.org/data/main/f/file/1:5.37-6/debian/patches/cherry-pick.FILE5_37-67-g46a8443f.limit-the-number-of-elements-in-a-vector-found-by-oss-fuzz.patch";
+-      sha256 = "1i22y91yndc3n2p2ngczp1lwil8l05sp8ciicil74xrc5f91y6mj";
+-    })
+-  ];
+-
+   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
+   buildInputs = [ zlib ]
+               ++ stdenv.lib.optional stdenv.hostPlatform.isWindows libgnurx;
