@@ -1,39 +1,50 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] golden-cheetah: Add libusb (ANT+ sensors), 3.5-DEV1903 -> 3.5-RC2X
-Date: Sun, 22 Dec 2019 14:53:33 +0000
-Message-ID: <76172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] golden-cheetah: Enable libusb support
+Date: Sun, 22 Dec 2019 14:53:34 +0000
+Message-ID: <76172.patch.6c8283e33742@nixpkgs.nixlore.dev>
+In-Reply-To: <76172@nixpkgs.nixlore.dev>
+References: <76172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76172/commits/6c8283e337423909ca8335a696584304bfdfc5c7
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to use ANT+ sensors with GoldenCheetah, now with libusb it's possible.
-I tested it using the ANT USB-Stick-m and a handful of ANT+ sensors - works flawlessly.
-
-While at it, I upgraded the version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ocharles
-
+Makes it possible to use ANT+ sensors using an ANT+ USB transceiver.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76172
-base-commit: ef666d86fc63bc1717b69f210d6be3d7c71040ed
+ pkgs/applications/misc/golden-cheetah/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
+index 7fba1d49d747..7abee2c55394 100644
+--- a/pkgs/applications/misc/golden-cheetah/default.nix
++++ b/pkgs/applications/misc/golden-cheetah/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, mkDerivation
+ , qtbase, qtsvg, qtserialport, qtwebkit, qtmultimedia, qttools
+-, qtconnectivity, qtcharts
++, qtconnectivity, qtcharts, libusb
+ , yacc, flex, zlib, qmake, makeDesktopItem, makeWrapper
+ }:
+ 
+@@ -27,7 +27,7 @@ in mkDerivation rec {
+ 
+   buildInputs = [
+     qtbase qtsvg qtserialport qtwebkit qtmultimedia qttools zlib
+-    qtconnectivity qtcharts
++    qtconnectivity qtcharts libusb
+   ];
+   nativeBuildInputs = [ flex makeWrapper qmake yacc ];
+ 
+@@ -39,6 +39,9 @@ in mkDerivation rec {
+     cp src/gcconfig.pri.in src/gcconfig.pri
+     cp qwt/qwtconfig.pri.in qwt/qwtconfig.pri
+     echo 'QMAKE_LRELEASE = ${qttools.dev}/bin/lrelease' >> src/gcconfig.pri
++    echo 'LIBUSB_INSTALL = ${libusb}' >> src/gcconfig.pri
++    echo 'LIBUSB_INCLUDE = ${libusb.dev}/include' >> src/gcconfig.pri
++    echo 'LIBUSB_LIBS = -L${libusb}/lib -lusb' >> src/gcconfig.pri
+     sed -i -e '21,23d' qwt/qwtconfig.pri # Removed forced installation to /usr/local
+   '';
+ 
