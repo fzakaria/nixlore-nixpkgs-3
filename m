@@ -1,109 +1,45 @@
 From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/nginx: don't hide nginx config errors on nixos-rebuild --switch with reload enabled
-Date: Sun, 22 Dec 2019 17:04:08 +0000
-Message-ID: <76179.patch.27777cf75faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] few fixes
+Date: Sun, 22 Dec 2019 17:04:09 +0000
+Message-ID: <76179.patch.14b65e58a782@nixpkgs.nixlore.dev>
 In-Reply-To: <76179@nixpkgs.nixlore.dev>
 References: <76179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76179/commits/27777cf75fafea384bc8c596985538df6cac34a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76179/commits/14b65e58a7828368924a04c2e07590a505a8c2b1
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/73455
 ---
- .../services/web-servers/nginx/default.nix     | 12 +++++++++---
- nixos/tests/nginx.nix                          | 18 +++++++++++++++++-
- 2 files changed, 26 insertions(+), 4 deletions(-)
+ nixos/modules/services/web-servers/nginx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 9b476ba7f1e5..24d994f8fdbc 100644
+index 24d994f8fdbc..98b7e24cdeea 100644
 --- a/nixos/modules/services/web-servers/nginx/default.nix
 +++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -178,6 +178,8 @@ let
-     then "/etc/nginx/nginx.conf"
-     else configFile;
- 
-+  execCommand = "${cfg.package}/bin/nginx -c '${configPath}' -p '${cfg.stateDir}'";
-+
-   vhosts = concatStringsSep "\n" (mapAttrsToList (vhostName: vhost:
-     let
-         onlySSL = vhost.onlySSL || vhost.enableSSL;
-@@ -684,7 +686,7 @@ in
-         ${cfg.package}/bin/nginx -c '${configPath}' -p '${cfg.stateDir}' -t
+@@ -683,7 +683,7 @@ in
+       stopIfChanged = false;
+       preStart = ''
+         ${cfg.preStart}
+-        ${cfg.package}/bin/nginx -c '${configPath}' -p '${cfg.stateDir}' -t
++        ${execCommand} -t
        '';
        serviceConfig = {
--        ExecStart = "${cfg.package}/bin/nginx -c '${configPath}' -p '${cfg.stateDir}'";
-+        ExecStart = execCommand;
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         Restart = "always";
-         RestartSec = "10s";
-@@ -705,11 +707,15 @@ in
-     };
- 
-     systemd.services.nginx-config-reload = mkIf cfg.enableReload {
--      wantedBy = [ "nginx.service" ];
-+      wants = [ "nginx.service" ];
-+      wantedBy = [ "multi-user.target" ];
+         ExecStart = execCommand;
+@@ -710,11 +710,11 @@ in
+       wants = [ "nginx.service" ];
+       wantedBy = [ "multi-user.target" ];
        restartTriggers = [ configFile ];
-+      stopIfChanged = false;
-+      serviceConfig.Type = "oneshot";
+-      stopIfChanged = false;
+       serviceConfig.Type = "oneshot";
++      serviceConfig.TimeoutStartSec = 60;
        script = ''
          if ${pkgs.systemd}/bin/systemctl -q is-active nginx.service ; then
--          ${pkgs.systemd}/bin/systemctl reload nginx.service
-+          ${execCommand} -s reload && \
-+            ${pkgs.systemd}/bin/systemctl reload nginx.service
+-          ${execCommand} -s reload && \
++          ${execCommand} -t && \
+             ${pkgs.systemd}/bin/systemctl reload nginx.service
          fi
        '';
-       serviceConfig.RemainAfterExit = true;
-diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
-index d0b7306ae83b..9f2981a40488 100644
---- a/nixos/tests/nginx.nix
-+++ b/nixos/tests/nginx.nix
-@@ -7,7 +7,7 @@
- import ./make-test.nix ({ pkgs, ... }: {
-   name = "nginx";
-   meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ mbbx6spp ];
-+    maintainers = [ mbbx6spp danbst ];
-   };
- 
-   nodes = {
-@@ -59,6 +59,11 @@ import ./make-test.nix ({ pkgs, ... }: {
-         {
-           services.nginx.package = pkgs.nginxUnstable;
-         }
-+
-+        {
-+          services.nginx.package = pkgs.nginxUnstable;
-+          services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
-+        }
-       ];
-     };
- 
-@@ -68,6 +73,7 @@ import ./make-test.nix ({ pkgs, ... }: {
-     etagSystem = "${nodes.webserver.config.system.build.toplevel}/fine-tune/child-1";
-     justReloadSystem = "${nodes.webserver.config.system.build.toplevel}/fine-tune/child-2";
-     reloadRestartSystem = "${nodes.webserver.config.system.build.toplevel}/fine-tune/child-3";
-+    reloadWithErrorsSystem = "${nodes.webserver.config.system.build.toplevel}/fine-tune/child-4";
-   in ''
-     my $url = 'http://localhost/index.html';
- 
-@@ -107,5 +113,15 @@ import ./make-test.nix ({ pkgs, ... }: {
-       $webserver->waitForUnit("nginx");
-       $webserver->succeed("journalctl -u nginx | grep -q -i stopped");
-     };
-+
-+    subtest "nixos-rebuild --switch should fail when there are configuration errors", sub {
-+      $webserver->fail("${reloadWithErrorsSystem}/bin/switch-to-configuration test >&2");
-+      $webserver->succeed("[[ \$(systemctl is-failed nginx-config-reload) == failed ]]");
-+      $webserver->succeed("[[ \$(systemctl is-failed nginx) == active ]]");
-+
-+      # just to make sure operation is idempotent. During development I had a situation
-+      # when first time it shows error, but stops showing it on subsequent rebuilds
-+      $webserver->fail("${reloadWithErrorsSystem}/bin/switch-to-configuration test >&2");
-+    };
-   '';
- })
