@@ -1,19 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handbrake: 1.2.2 -> 1.3.0
-Date: Sun, 22 Dec 2019 19:57:30 +0000
-Message-ID: <76112.r335667915@nixpkgs.nixlore.dev>
-In-Reply-To: <76112@nixpkgs.nixlore.dev>
-References: <76112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: fix web login
+Date: Sun, 22 Dec 2019 20:05:13 +0000
+Message-ID: <76056.c568298895@nixpkgs.nixlore.dev>
+In-Reply-To: <76056@nixpkgs.nixlore.dev>
+References: <76056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76112#pullrequestreview-335667915
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76056#issuecomment-568298895
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+cherried to https://github.com/NixOS/nixpkgs/commit/33bacd39b946bb0c5b449a81779f953e466c12f4
 
-tested with nix-review, seems to work, weird behavior when I try to open files
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+Also, updated Zoom to latest in release-19.09
