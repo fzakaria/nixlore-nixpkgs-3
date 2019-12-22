@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] powerd: init at 1.0.0
-Date: Sun, 22 Dec 2019 17:00:31 +0000
-Message-ID: <75706.closed.1577034031@nixpkgs.nixlore.dev>
-In-Reply-To: <75706@nixpkgs.nixlore.dev>
-References: <75706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fpylll: fix arch tests
+Date: Sun, 22 Dec 2019 17:26:30 +0000
+Message-ID: <75796.c568284611@nixpkgs.nixlore.dev>
+In-Reply-To: <75796@nixpkgs.nixlore.dev>
+References: <75796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75706
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75796#issuecomment-568284611
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Upstream fix in https://github.com/NixOS/nixpkgs/pull/76176.
