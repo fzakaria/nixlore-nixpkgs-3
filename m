@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set major updates
-Date: Sun, 22 Dec 2019 19:36:43 +0000
-Message-ID: <76059.c568296962@nixpkgs.nixlore.dev>
-In-Reply-To: <76059@nixpkgs.nixlore.dev>
-References: <76059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/python-test-driver: add an option to disable python linter
+Date: Sun, 22 Dec 2019 19:41:01 +0000
+Message-ID: <76171.c568297283@nixpkgs.nixlore.dev>
+In-Reply-To: <76171@nixpkgs.nixlore.dev>
+References: <76171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059#issuecomment-568296962
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76171#issuecomment-568297283
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-had to revert flit major bump. they broke it into a flit and flit_core package, but they both require flit to build a wheel
+This would make me a bit happier ref https://github.com/NixOS/nixpkgs/issues/72964. I still think linting when the values are in nix strings not as great.
