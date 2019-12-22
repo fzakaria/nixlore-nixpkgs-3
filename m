@@ -1,69 +1,40 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] aspell: split outputs
-Date: Sun, 22 Dec 2019 08:59:52 +0000
-Message-ID: <76166.patch.cd891d1b771c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] README.md: fix typos
+Date: Sun, 22 Dec 2019 08:59:53 +0000
+Message-ID: <76166.patch.6bf420467e50@nixpkgs.nixlore.dev>
 In-Reply-To: <76166@nixpkgs.nixlore.dev>
 References: <76166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76166/commits/cd891d1b771c44c624074af46b6a5f953613ad86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76166/commits/6bf420467e50d8f16f486ae76226a78f508edca8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aspell/default.nix | 15 ++++++++-------
- pkgs/top-level/perl-packages.nix              |  5 ++---
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ README.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
-index ad0f910dcbf6..95353c75ca52 100644
---- a/pkgs/development/libraries/aspell/default.nix
-+++ b/pkgs/development/libraries/aspell/default.nix
-@@ -30,20 +30,21 @@ stdenv.mkDerivation rec {
+diff --git a/README.md b/README.md
+index 15ef4048d900..f5090e023289 100644
+--- a/README.md
++++ b/README.md
+@@ -16,7 +16,7 @@
  
-   buildInputs = [ perl ];
+ * [NixOS Manual](https://nixos.org/nixos/manual) - how to install, configure, and maintain a purely-functional Linux distribution
+ * [Nixpkgs Manual](https://nixos.org/nixpkgs/manual/) - contributing to Nixpkgs and using programming-language-specific Nix expressions
+-* [Nix Package Manager Manual](https://nixos.org/nix/manual) - how to write Nix expresssions (programs), and how to use Nix command line tools
++* [Nix Package Manager Manual](https://nixos.org/nix/manual) - how to write Nix expressions (programs), and how to use Nix command line tools
  
-+  outputs = [ "bin" "out" "man" "dev" "lib" ];
-+
-   doCheck = true;
-+  enableParallelBuilding = true;
+ # Community
  
--  preConfigure = ''
--    configureFlagsArray=(
--      --enable-pkglibdir=$out/lib/aspell
--      --enable-pkgdatadir=$out/lib/aspell
--    );
--  '';
-+  configureFlags = [
-+    "--enable-pkglibdir=${placeholder "lib"}/lib/aspell"
-+    "--enable-pkgdatadir=${placeholder "lib"}/lib/aspell"
-+  ];
+@@ -27,7 +27,7 @@
  
-   # Include u-deva.cmap and u-deva.cset in the aspell package
-   # to avoid conflict between 'mr' and 'hi' dictionaries as they
-   # both include those files.
-   postInstall = ''
--    cp ${devaMapsSource}/u-deva.{cmap,cset} $out/lib/aspell/
-+    cp ${devaMapsSource}/u-deva.{cmap,cset} $lib/lib/aspell/
-   '';
+ # Other Project Repositories
  
-   meta = {
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a9571032053f..bb0c745c3fe6 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -18747,10 +18747,9 @@ let
-       url = mirror://cpan/authors/id/H/HA/HANK/Text-Aspell-0.09.tar.gz;
-       sha256 = "0r9g31rd55934mp6n45b96g934ck4qns8x9i7qckn9wfy44k5sib";
-     };
--    propagatedBuildInputs = [ pkgs.aspell ];
-+    buildInputs = [ pkgs.aspell ];
-     ASPELL_CONF = "dict-dir ${pkgs.aspellDicts.en}/lib/aspell";
--    NIX_CFLAGS_COMPILE = "-I${pkgs.aspell}/include";
--    NIX_CFLAGS_LINK = "-L${pkgs.aspell}/lib -laspell";
-+    NIX_CFLAGS_LINK = "-laspell";
-   };
+-The sources of all offical Nix-related projects are in the [NixOS
++The sources of all official Nix-related projects are in the [NixOS
+ organization on GitHub](https://github.com/NixOS/). Here are some of
+ the main ones:
  
-   TextAutoformat = buildPerlPackage {
