@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pantheon update script
-Date: Sun, 22 Dec 2019 23:56:14 +0000
-Message-ID: <76192.merged.1577058974@nixpkgs.nixlore.dev>
-In-Reply-To: <76192@nixpkgs.nixlore.dev>
-References: <76192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-lsp: init at 2019-12-17
+Date: Sun, 22 Dec 2019 23:57:12 +0000
+Message-ID: <76109.c568314097@nixpkgs.nixlore.dev>
+In-Reply-To: <76109@nixpkgs.nixlore.dev>
+References: <76109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76192
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76109#issuecomment-568314097
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 144973a7e0869681a767488176cf59c0a0223051.
+yes it does; completely forgot about that: ther is some standard lua batteries included in nighlty neovim such as lsp/util.lua that are used in this plugin.
