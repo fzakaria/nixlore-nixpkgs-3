@@ -1,17 +1,16 @@
-From: "MDeltaX" <MDeltaX@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alsa-lib looking for plugin .so in the wong derivation
-Date: Tue, 29 Oct 2019 11:44:31 +0000
-Message-ID: <6860.c547381365@nixpkgs.nixlore.dev>
-In-Reply-To: <6860@nixpkgs.nixlore.dev>
-References: <6860@nixpkgs.nixlore.dev>
+Subject: Re: Adding mount options for swap
+Date: Sun, 22 Dec 2019 22:59:15 +0000
+Message-ID: <6603.c568310170@nixpkgs.nixlore.dev>
+In-Reply-To: <6603@nixpkgs.nixlore.dev>
+References: <6603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-547381365
-X-GitHub-Login: MDeltaX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6603#issuecomment-568310170
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discourse.nixos.org/t/trying-to-include-custom-firmware-but-it-doesnt-appear-under-run-current-system/3044/3
-
-https://nixos.org/nixos/options.html#system.replaceruntimedependencies
+@GCerar, according to the [man page](http://man7.org/linux/man-pages/man8/swapon.8.html) there is a single `discard=once` variant, which is NOT that bad idea:
+> perform a single-time discard operation for the whole swap area at swapon
