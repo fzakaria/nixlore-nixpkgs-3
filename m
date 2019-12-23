@@ -1,17 +1,27 @@
-From: "pstch" <pstch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lxd: add package options for LXC, LXD and ZFS
-Date: Mon, 23 Dec 2019 00:21:48 +0000
-Message-ID: <73902.c568316249@nixpkgs.nixlore.dev>
-In-Reply-To: <73902@nixpkgs.nixlore.dev>
-References: <73902@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2019 05:05:37 +0000
+Message-ID: <73902.rc360767319@nixpkgs.nixlore.dev>
+In-Reply-To: <73902.patch.ccb3846596fa@nixpkgs.nixlore.dev>
+References: <73902@nixpkgs.nixlore.dev> <73902.patch.ccb3846596fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73902#issuecomment-568316249
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73902#discussion_r360767319
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased and adapted to #71978
+> diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+> @@ -26,11 +27,37 @@ in
+> [...]
+> +        description = ''
+> +          The LXC package to use with LXD (required for AppArmor profiles).
+> +        '';
+> +      };
+> +
+> +      zfsPackage = mkOption {
+> +        type = types.package;
+> +        default = with pkgs; if zfsCfg.enableUnstable then zfsUnstable else zfs;
 
-cc @Lassulus @wucke13
+To avoid manual rebuilds if `enableUnstable` is set, please also provide a `defaultText` option.
