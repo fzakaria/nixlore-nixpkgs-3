@@ -1,15 +1,16 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] restya-board: 0.6 -> 0.6.7
-Date: Mon, 23 Dec 2019 13:39:43 +0000
-Message-ID: <74888.r335863688@nixpkgs.nixlore.dev>
-In-Reply-To: <74888@nixpkgs.nixlore.dev>
-References: <74888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add trilium server and module
+Date: Mon, 23 Dec 2019 13:41:40 +0000
+Message-ID: <75047.c568478807@nixpkgs.nixlore.dev>
+In-Reply-To: <75047@nixpkgs.nixlore.dev>
+References: <75047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74888#pullrequestreview-335863688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#issuecomment-568478807
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@kampka no problem. Thanks for the contribution :tada:
+@emmanuelrosa I'm told this should be taken care of at some point today :smile:
