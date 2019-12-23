@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvs_fast_export: 1.48 -> 1.49
-Date: Mon, 23 Dec 2019 09:44:27 +0000
-Message-ID: <76234.merged.1577094267@nixpkgs.nixlore.dev>
-In-Reply-To: <76234@nixpkgs.nixlore.dev>
-References: <76234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cookiecutter: 1.6.0 -> 1.7.0
+Date: Mon, 23 Dec 2019 09:45:49 +0000
+Message-ID: <76232.merged.1577094349@nixpkgs.nixlore.dev>
+In-Reply-To: <76232@nixpkgs.nixlore.dev>
+References: <76232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76234
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76232
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e44c3461f9601ae2fc902e5279eb715f788b05e.
+Merged into master as 8c6f5832e129f238a33c08c9a4d9516132531ccd.
