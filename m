@@ -1,18 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: reload on config change
-Date: Mon, 23 Dec 2019 08:31:25 +0000
-Message-ID: <74379.c568401748@nixpkgs.nixlore.dev>
-In-Reply-To: <74379@nixpkgs.nixlore.dev>
-References: <74379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] dune: init at 2.1.0
+Date: Mon, 23 Dec 2019 14:03:07 +0000
+Message-ID: <74261.c568483726@nixpkgs.nixlore.dev>
+In-Reply-To: <74261@nixpkgs.nixlore.dev>
+References: <74261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74379#issuecomment-568401748
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261#issuecomment-568483726
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gitlab-runner has been updated: https://github.com/NixOS/nixpkgs/pull/76190
+@marsam or @vbgl: please merge this now.
 
-> This release does no longer contain the lock file that broke the NixOS
-module in 12.5.0
+BTW: PR title should be edited to reflect the change (dune_2: init at 2.1.0).
