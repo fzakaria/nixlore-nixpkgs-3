@@ -1,22 +1,22 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/python-test-driver: add an option to disable python linter
-Date: Mon, 23 Dec 2019 05:16:22 +0000
-Message-ID: <76171.c568358301@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2019 05:17:22 +0000
+Message-ID: <76171.r335713885@nixpkgs.nixlore.dev>
 In-Reply-To: <76171@nixpkgs.nixlore.dev>
 References: <76171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76171#issuecomment-568358301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76171#pullrequestreview-335713885
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I still think linting when the values are in nix strings not as great.
-> 
-> Tbh I fully agree! This is more or less the middle-ground-solution. I thought that there are probably good reasons to use some linting, but I think that there's no point to use this when actively working on a test.
-> 
-> As this is IMHO an improvement over the current situation - is there anything that keeps this from merging? :)
+Approved.
 
+Things tested:
 
-It's a nice middle-ground improvement. Though, it's a bit funny. Our testing function has an argument to disable a linter, it's unexpected. That being said, I'm going to merge it :smile:
+Built and read NixOS manual :heavy_check_mark: 
+Ran a test with `skipLint` and saw a warning :heavy_check_mark:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
