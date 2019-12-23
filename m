@@ -1,17 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "p-alik" <p-alik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild --switch` too slow, tracking issue
-Date: Mon, 23 Dec 2019 09:58:32 +0000
-Message-ID: <57477.c568426160@nixpkgs.nixlore.dev>
-In-Reply-To: <57477@nixpkgs.nixlore.dev>
-References: <57477@nixpkgs.nixlore.dev>
+Subject: Re: remove carnix from the nixpkgs manual
+Date: Mon, 23 Dec 2019 21:09:01 +0000
+Message-ID: <57235.c568581962@nixpkgs.nixlore.dev>
+In-Reply-To: <57235@nixpkgs.nixlore.dev>
+References: <57235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57477#issuecomment-568426160
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57235#issuecomment-568581962
+X-GitHub-Login: p-alik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `nix-instantiate` is slow for your system, maybe `nixos-rebuild switch --fast` can help here, as it removes extra module evaluation.
-
-Also, it may be that switching nixos-rebuild to Nix 2 can speedup in build-phase (where many small files are built). At least it doesn't block on stdout buffering.
+While the issue primarily about [rust.section.md](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md), and `carnix` seems to be a stumbling block for many I'll add unopinionated [recomenation](https://discourse.nixos.org/t/how-to-do-carnix-rust-build/4495) to use `crate2nix` instead of `carnix`.
