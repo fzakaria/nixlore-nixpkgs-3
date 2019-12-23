@@ -1,36 +1,31 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty: Add -e to tic call following INSTALL.md
-Date: Mon, 23 Dec 2019 19:29:58 +0000
-Message-ID: <76300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty: Add -e to tic call following INSTALL.md
+Date: Mon, 23 Dec 2019 19:29:59 +0000
+Message-ID: <76300.patch.e4e7f3a80856@nixpkgs.nixlore.dev>
+In-Reply-To: <76300@nixpkgs.nixlore.dev>
+References: <76300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76300/commits/e4e7f3a80856d9196940e3350923900cf328fd4b
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Match upstream build instructions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76300
-base-commit: 8d91e4e75cc1cdf1402dfbb8603a20b39adf538e
+ pkgs/applications/misc/alacritty/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 4b4148bdc63d..2db8f7b26f3d 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -101,7 +101,7 @@ in buildRustPackage rec {
+     gzip -c extra/alacritty.man > "$out/share/man/man1/alacritty.1.gz"
+ 
+     install -dm 755 "$terminfo/share/terminfo/a/"
+-    tic -x -o "$terminfo/share/terminfo" extra/alacritty.info
++    tic -xe alacritty,alacritty-direct -o "$terminfo/share/terminfo" extra/alacritty.info
+     mkdir -p $out/nix-support
+     echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
+ 
