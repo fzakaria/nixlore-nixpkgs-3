@@ -1,15 +1,27 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option fails if configuration has trace output
-Date: Sat, 21 Dec 2019 06:02:07 +0000
-Message-ID: <67659.c568155646@nixpkgs.nixlore.dev>
-In-Reply-To: <67659@nixpkgs.nixlore.dev>
-References: <67659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fail2ban: 0.10.5 -> 0.11.1
+Date: Mon, 23 Dec 2019 10:34:19 +0000
+Message-ID: <67931.rc360842375@nixpkgs.nixlore.dev>
+In-Reply-To: <67931.rc353579834@nixpkgs.nixlore.dev>
+References: <67931@nixpkgs.nixlore.dev> <67931.rc353579834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67659#issuecomment-568155646
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67931#discussion_r360842375
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For my later reference https://github.com/NixOS/nixpkgs/pull/68193 (because github issue search is bad and doesn't let you properly search for "nixos-option")
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -65,88 +191,98 @@ in
+> [...]
+> +        RuntimeDirectoryMode = "0750";
+> +        StateDirectory = "fail2ban";
+> +        StateDirectoryMode = "0750";
+> +        LogsDirectory = "fail2ban";
+> +        LogsDirectoryMode = "0750";
+> +        PrivateDevices = "yes";
+> +        PrivateTmp = "yes";
+> +        ProtectHome = "read-only";
+
+:confused:
