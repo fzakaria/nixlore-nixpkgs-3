@@ -1,13 +1,13 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wireguard: allow setting a readable name for peers
-Date: Mon, 23 Dec 2019 17:05:39 +0000
-Message-ID: <71737.rc360948773@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2019 22:02:19 +0000
+Message-ID: <71737.rc361012286@nixpkgs.nixlore.dev>
 In-Reply-To: <71737.rc339288267@nixpkgs.nixlore.dev>
 References: <71737@nixpkgs.nixlore.dev> <71737.rc339288267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71737#discussion_r360948773
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71737#discussion_r361012286
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,22 @@ Content-Transfer-Encoding: 8bit
 > -      unitName = keyToUnitName peer.publicKey;
 > +      unitName = keyToUnitName name;
 
-Testing the PR, it looks like there is no warning or error; the first peer listed with the same name "wins" and gets put into the systemd unit.
+I feel like this calls for a change of the current peers data structure, from "list of sets" to "set of sets", e.g.:
+```
+networking.wireguard.interfaces = {
+  business = {
+    # […]
+    peers = {
+      fileserver = { publicKey = "…"; allowedIPs = ["…"]; };
+      webserver = { publicKey = "…"; allowedIPs = ["…"]; };
+    };
+  };
+};
+```
+
+This would be a breaking change for existing configurations, but it seems to me like the only sane way to properly handle the `name` collision issue based on the current implementation.
+
+On the other hand, instead of having individual service units per peer, the whole `networking.wireguard` implementation could also simply make use of systemd's native WireGuard support in systemd-networkd, so we'd end up with far less complexity and implementation overhead.
+As [since systemd 243](https://github.com/systemd/systemd/blob/v243/NEWS#L609), systemd-networkd also supports [`PrivateKeyFile=`](https://www.freedesktop.org/software/systemd/man/systemd.netdev.html#PrivateKeyFile=), this would also allow to take the requirement to keep the private key out of the configuration into account.
+
+And as systemd-networkd simply provides a [`Description=` attribute for each `.netdev`](https://www.freedesktop.org/software/systemd/man/systemd.netdev.html#Description=), the whole thing would work just fine with the existing data structure and potential `name` collisions, as it wouldn't be used as primary key anymore.
