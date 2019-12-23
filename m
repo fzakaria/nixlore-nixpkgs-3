@@ -1,36 +1,44 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "nek0" <nek0@nek0.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] restya-board: further fix for functionality
-Date: Mon, 23 Dec 2019 21:34:49 +0000
-Message-ID: <76315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] restya-board: further fix for functionality
+Date: Mon, 23 Dec 2019 21:34:50 +0000
+Message-ID: <76315.patch.e1c47b010307@nixpkgs.nixlore.dev>
+In-Reply-To: <76315@nixpkgs.nixlore.dev>
+References: <76315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315/commits/e1c47b01030714b4aa0992d715475c108417f807
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I introduced an error in configuration in #74763 which is fixed in this PR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @aanderse @c0bw3b
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76315
-base-commit: 9754ee33e6effa92f88c9b525fd99c259058cbfb
+ nixos/modules/services/web-apps/restya-board.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
+index 9d0a3f65253e..16ad5cdfcd63 100644
+--- a/nixos/modules/services/web-apps/restya-board.nix
++++ b/nixos/modules/services/web-apps/restya-board.nix
+@@ -285,7 +285,7 @@ in
+           sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', 'restya');/g" "${runDir}/server/php/config.inc.php"
+         '' else ''
+           sed -i "s/^.*'R_DB_HOST'.*$/define('R_DB_HOST', '${cfg.database.host}');/g" "${runDir}/server/php/config.inc.php"
+-          sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', ${if cfg.database.passwordFile == null then "''" else "'file_get_contents(${cfg.database.passwordFile})'"});/g" "${runDir}/server/php/config.inc.php
++          sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', ${if cfg.database.passwordFile == null then "''" else "'${builtins.replaceStrings ["\n"] [""] (builtins.readFile cfg.database.passwordFile)}');/g"}" "${runDir}/server/php/config.inc.php"
+         ''}
+         sed -i "s/^.*'R_DB_PORT'.*$/define('R_DB_PORT', '${toString cfg.database.port}');/g" "${runDir}/server/php/config.inc.php"
+         sed -i "s/^.*'R_DB_NAME'.*$/define('R_DB_NAME', '${cfg.database.name}');/g" "${runDir}/server/php/config.inc.php"
+@@ -305,9 +305,9 @@ in
+         mkdir -m 0750 -p "${cfg.dataDir}/client/img"
+         cp -r "${pkgs.restya-board}/media/"* "${cfg.dataDir}/media"
+         cp -r "${pkgs.restya-board}/client/img/"* "${cfg.dataDir}/client/img"
+-        chown "${cfg.user}"."${cfg.group}" "${cfg.dataDir}"
+-        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/media"
+-        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/client/img"
++        chown "${cfg.user}":"${cfg.group}" "${cfg.dataDir}"
++        chown -R "${cfg.user}":"${cfg.group}" "${cfg.dataDir}/media"
++        chown -R "${cfg.user}":"${cfg.group}" "${cfg.dataDir}/client/img"
+ 
+         ${optionalString (cfg.database.host == null) ''
+           if ! [ -e "${cfg.dataDir}/.db-initialized" ]; then
