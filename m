@@ -1,39 +1,36 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fix build and update dpdk and dependent packages
-Date: Mon, 23 Dec 2019 14:49:54 +0000
-Message-ID: <76272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dpdk: 19.08.2 -> 19.11
+Date: Mon, 23 Dec 2019 14:49:55 +0000
+Message-ID: <76272.patch.17884f7b151a@nixpkgs.nixlore.dev>
+In-Reply-To: <76272@nixpkgs.nixlore.dev>
+References: <76272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76272/commits/17884f7b151a9f71ddf2c43d2d85fe5e336ee7c1
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix building everything that depends on dpdk after it was switched to the meson build system in #73186:
-
-1. spdk does not expect the meson-only-generated rte_build_config.h.
-2. spdk does not expect that dpdk can depend on libbsd.
-3. dpdk with meson does not support customizing kernel modules install directory.
-4. odp-dpdk .nix did not specify the overridden dpdk source hash.
-5. pktgen does not support meson-built dpdk unless it is also built with meson, which did not work at all before 19.12.0, but now requires only minor patching.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76272
-base-commit: 93470276f953d162d53d2594927884fce17ff0a6
+ pkgs/os-specific/linux/dpdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 104fccd6955b..ecc239453fa7 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -12,11 +12,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "19.08.2";
++  version = "19.11";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "141bqqy4w6nzs9z70x7yv94a4gmxjfal46pxry9bwdh3zi1jwnyd";
++    sha256 = "1aqjn6bm9miv3v2rbqi1rh1c19wa8nip9fvnqaqpnrs3i2b36wa6";
+   };
+ 
+   nativeBuildInputs = [
