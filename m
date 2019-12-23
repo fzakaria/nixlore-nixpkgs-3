@@ -1,31 +1,33 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Mon, 23 Dec 2019 18:41:11 +0000
-Message-ID: <76233.rc360971116@nixpkgs.nixlore.dev>
-In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] crosvm: 77.12371.0.0-rc1 -> 79.12607.0.0-rc4
+Date: Mon, 23 Dec 2019 18:46:00 +0000
+Message-ID: <76295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r360971116
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76295
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
->      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
->      homepage = "https://developer.nvidia.com/cuda-toolkit";
->      platforms = [ "x86_64-linux" ];
-> -    license = licenses.unfree;
+###### Things done
 
-See section `2.3`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-2.3. Operating Systems
+###### Notify maintainers
 
-Those portions of the SDK designed exclusively for use on the Linux or FreeBSD operating systems,
-or other operating systems derived from the source code to these operating systems,
-may be copied and redistributed for use in accordance with this Agreement,
-provided that the object code files are not modified in any way (except for unzipping of compressed files).
-```
+cc @hyperfekt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76295
+base-commit: 52fb07977ed9c4b729dc5f8eb90fda28d2e8653d
