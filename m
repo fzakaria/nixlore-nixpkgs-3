@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avocode: 4.0.1 -> 4.2.1
-Date: Mon, 23 Dec 2019 13:55:18 +0000
-Message-ID: <76215.merged.1577109318@nixpkgs.nixlore.dev>
-In-Reply-To: <76215@nixpkgs.nixlore.dev>
-References: <76215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] functoria: 2.0.2 -> 3.0.3
+Date: Mon, 23 Dec 2019 13:57:06 +0000
+Message-ID: <76198.merged.1577109426@nixpkgs.nixlore.dev>
+In-Reply-To: <76198@nixpkgs.nixlore.dev>
+References: <76198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76215
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76198
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5b15985649240ae94f4fe82344cfcd522920ea5.
+Merged into master as 612752a4ae7637a12b0abfd05c52e5be3adee44b.
