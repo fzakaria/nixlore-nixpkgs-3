@@ -1,38 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.wrapPython: fix makeWrapperArgs
-Date: Mon, 23 Dec 2019 17:06:10 +0000
-Message-ID: <76283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.wrapPython: fix makeWrapperArgs
+Date: Mon, 23 Dec 2019 17:06:11 +0000
+Message-ID: <76283.patch.b0633406cb70@nixpkgs.nixlore.dev>
+In-Reply-To: <76283@nixpkgs.nixlore.dev>
+References: <76283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76283/commits/b0633406cb70e0e4ae3470a6b49e32b38d99ac16
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When `makeWrapperArgs` is a Bash array, we only passed the first item to `wrapProgram`. We need to use `"${makeWrapperArgs[@]}"` to extract all the items. But that breaks the common string case so we need to handle that case separately.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/76158
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @worldofpeace
-
+When `makeWrapperArgs` is a Bash array, we only passed the first
+item to `wrapProgram`. We need to use `"${makeWrapperArgs[@]}"`
+to extract all the items. But that breaks the common string case so
+we need to handle that case separately.
 ---
+ pkgs/development/interpreters/python/wrap.sh | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/76283
-base-commit: fd9a8608ab8803ed43734bec30a7d602fd00d1df
+diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
+index b2d65422db45..4def461c9383 100644
+--- a/pkgs/development/interpreters/python/wrap.sh
++++ b/pkgs/development/interpreters/python/wrap.sh
+@@ -78,7 +78,16 @@ wrapPythonProgramsIn() {
+ 
+                     # Add any additional arguments provided by makeWrapperArgs
+                     # argument to buildPythonPackage.
+-                    local -a user_args="($makeWrapperArgs)"
++                    local -a user_args
++                    # We need to support both the case when makeWrapperArgs
++                    # is an array and a IFS-separated string.
++                    # TODO: remove the string branch when __structuredAttrs are used.
++                    if [[ "$(declare -p makeWrapperArgs)" =~ ^'declare -a makeWrapperArgs=' ]]; then
++                        user_args=("${makeWrapperArgs[@]}")
++                    else
++                        user_args="($makeWrapperArgs)"
++                    fi
++
+                     local -a wrapProgramArgs=("${wrap_args[@]}" "${user_args[@]}")
+                     wrapProgram "${wrapProgramArgs[@]}"
+                 fi
