@@ -1,15 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: improve description of community tools
-Date: Mon, 23 Dec 2019 05:49:51 +0000
-Message-ID: <75074.c568364562@nixpkgs.nixlore.dev>
-In-Reply-To: <75074@nixpkgs.nixlore.dev>
-References: <75074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/spacecookie: init
+Date: Mon, 23 Dec 2019 10:09:53 +0000
+Message-ID: <75103.merged.1577095793@nixpkgs.nixlore.dev>
+In-Reply-To: <75103@nixpkgs.nixlore.dev>
+References: <75103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75074#issuecomment-568364562
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can agree with the comments above too 👍
+Merged into master as eeaf1f702d4b3d57b4657a162a5e536210b23efb.
