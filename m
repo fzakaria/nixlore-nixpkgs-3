@@ -1,36 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acpica-tools: 20191018 -> 20191213
-Date: Mon, 23 Dec 2019 01:36:45 +0000
-Message-ID: <76195.patch.d1e1b8465f2f@nixpkgs.nixlore.dev>
-In-Reply-To: <76195@nixpkgs.nixlore.dev>
-References: <76195@nixpkgs.nixlore.dev>
+Subject: rofi doesn't display hicolor icons
+Date: Mon, 23 Dec 2019 01:37:48 +0000
+Message-ID: <76196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76195/commits/d1e1b8465f2fd4011efbb06985a457ebd53cd3f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76196
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/acpica-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+When using rofi with icons enabled, applications icons stored in `share/icons/hicolor` aren't shown. However, icons installed under `share/pixmaps` display as expected.
 
-diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
-index 269b6a82bbca..f6177e726928 100644
---- a/pkgs/tools/system/acpica-tools/default.nix
-+++ b/pkgs/tools/system/acpica-tools/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "acpica-tools";
--  version = "20191018";
-+  version = "20191213";
- 
-   src = fetchurl {
-     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
--    sha256 = "0pz95fb1zvsj9238bg7a4vxl1svn5mnjg10sn5qvgr008q0v9782";
-+    sha256 = "1ip684is3dplf7snkn024vv6bg3dv5msx8v7pz6x9lrnk3gk0j9h";
-   };
- 
-   NIX_CFLAGS_COMPILE = "-O3";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install an application that only has hicolor icons (firefox, emacs, ...) 
+2. Run rofi with icons enabled: `rofi -show-icons -modi drun -show drun`
+
+**Expected behavior**
+Icons from the hicolor theme should be displayed if they are available.
+
+**Screenshots**
+![rofi](https://user-images.githubusercontent.com/382041/71330229-b2983e80-24f9-11ea-93a4-6998b9c1fdef.png)
+
+**Additional context**
+I've narrowed down the issue to one of rofi's dependencies: https://github.com/sardemff7/libnkutils/blob/8adccd3b1b33b2a9a29dd12a7e686907bbafc5d4/src/xdg-theme.c#L506-L529.
+
+It looks like it expects the file `share/icons/hicolor/theme.index`, and since this file doesn't exist, the icon theme won't load. I'm not sure if it would be better to add `theme.index` or patch the library.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.87, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
+ - channels(kira): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: rofi
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76196
