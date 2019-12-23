@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 2.0.10 -> 2.1.2
-Date: Mon, 23 Dec 2019 14:14:02 +0000
-Message-ID: <76266.patch.0af47a55e042@nixpkgs.nixlore.dev>
-In-Reply-To: <76266@nixpkgs.nixlore.dev>
-References: <76266@nixpkgs.nixlore.dev>
+Subject: Update all electron versions
+Date: Mon, 23 Dec 2019 14:17:03 +0000
+Message-ID: <76267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76266/commits/0af47a55e042cb830a2c9bf4317ee3eb127ca515
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76267
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/haproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+^ what is says. They're several months out of date.
 
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index 95457b012054..a1e87e3153b0 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -11,11 +11,11 @@ assert usePcre -> pcre != null;
- 
- stdenv.mkDerivation rec {
-   pname = "haproxy";
--  version = "2.0.10";
-+  version = "2.1.2";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${stdenv.lib.versions.majorMinor version}/src/${pname}-${version}.tar.gz";
--    sha256 = "1sm42q9l159pdmjs5dg544z10dn6x073caljkqh0p4syshysnf0x";
-+    sha256 = "0xqb64nyl7hqnzpqb2jhv1ash47fcf4sspl3lalybb85i65b0yb0";
-   };
- 
-   buildInputs = [ openssl zlib ]
+https://electronjs.org/releases/stable
+
+Here are the currently supported versions:
+https://electronjs.org/docs/tutorial/support#supported-versions
+
+cc @travisbhartwell @manveru
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76267
