@@ -1,15 +1,15 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restya-board: Restya board config fix
-Date: Mon, 23 Dec 2019 16:29:38 +0000
-Message-ID: <74763.c568519330@nixpkgs.nixlore.dev>
-In-Reply-To: <74763@nixpkgs.nixlore.dev>
-References: <74763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Various fetchcargo improvements
+Date: Mon, 23 Dec 2019 18:27:57 +0000
+Message-ID: <74863.merged.1577125677@nixpkgs.nixlore.dev>
+In-Reply-To: <74863@nixpkgs.nixlore.dev>
+References: <74863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74763#issuecomment-568519330
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74863
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, but it seems I made a mistake in the configuration file. I'm working on a fix right now.
+Merged into master as b9d274b89d389a35325069bcc6a78d7c482c80fc.
