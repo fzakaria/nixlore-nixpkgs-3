@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libev: 4.27 -> 4.31
-Date: Mon, 23 Dec 2019 18:23:26 +0000
-Message-ID: <76294.patch.b0d4ce6c900a@nixpkgs.nixlore.dev>
-In-Reply-To: <76294@nixpkgs.nixlore.dev>
-References: <76294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zabbix: 3.0.28 -> 3.0.29, 4.0.15 -> 4.0.16, 4.4.3 -> 4.4.4
+Date: Mon, 23 Dec 2019 18:25:54 +0000
+Message-ID: <76293.c568546743@nixpkgs.nixlore.dev>
+In-Reply-To: <76293@nixpkgs.nixlore.dev>
+References: <76293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76294/commits/b0d4ce6c900a200bbbae75fb68c39d527848f3b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76293#issuecomment-568546743
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libev/default.nix b/pkgs/development/libraries/libev/default.nix
-index 56710945ecb1..42d3b9435697 100644
---- a/pkgs/development/libraries/libev/default.nix
-+++ b/pkgs/development/libraries/libev/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libev";
--  version="4.27";
-+  version="4.31";
- 
-   src = fetchurl {
-     url = "http://dist.schmorp.de/libev/Attic/${pname}-${version}.tar.gz";
--    sha256 = "0kil23cgsp0r5shvnwwbsy7fzxb62sxqzqbkbkfp5w54ipy2cm9d";
-+    sha256 = "0nkfqv69wfyy2bpga4d53iqydycpik8jp8x6q70353hia8mmv1gd";
-   };
- 
-   meta = {
+@GrahamcOfBorg build zabbix30.agent zabbix40.agent zabbix44.agent
+@GrahamcOfBorg build zabbix30.proxy-mysql zabbix40.proxy-mysql zabbix44.proxy-mysql
+@GrahamcOfBorg build zabbbix30.proxy-pgsql zabbix40.proxy-pgsql zabbix44.proxy-pgsql
+@GrahamcOfBorg build zabbix30.proxy-sqlite zabbix40.proxy-sqlite zabbix44.proxy-sqlite
+@GrahamcOfBorg build zabbix30.server-mysql zabbix40.server-mysql zabbix44.server-mysql
+@GrahamcOfBorg build zabbix30.server-pgsql zabbix40.server-pgsql zabbix44.server-pgsql
+@GrahamcOfBorg build zabbix30.web zabbix40.web zabbix44.web
