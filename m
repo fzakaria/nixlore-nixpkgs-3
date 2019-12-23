@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: pms: init at 0.42
-Date: Mon, 23 Dec 2019 13:35:14 +0000
-Message-ID: <76188.c568477280@nixpkgs.nixlore.dev>
-In-Reply-To: <76188@nixpkgs.nixlore.dev>
-References: <76188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-extras: 5.0.0 -> 5.1.0
+Date: Mon, 23 Dec 2019 13:36:00 +0000
+Message-ID: <76251.merged.1577108160@nixpkgs.nixlore.dev>
+In-Reply-To: <76251@nixpkgs.nixlore.dev>
+References: <76251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76188#issuecomment-568477280
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76251
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where's the error? I don't think I maintain any go package, but I'm interested in learning how to (package golang projects with Nix).
+Merged into master as c382675f3aeca1fcb18e64fad1062848f32ee7ad.
