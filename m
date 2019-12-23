@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zabbix: 3.0.28 -> 3.0.29, 4.0.15 -> 4.0.16, 4.4.3 -> 4.4.4
-Date: Mon, 23 Dec 2019 18:27:59 +0000
-Message-ID: <76293.c568547154@nixpkgs.nixlore.dev>
-In-Reply-To: <76293@nixpkgs.nixlore.dev>
-References: <76293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.6.0 -> 1.6.1
+Date: Mon, 23 Dec 2019 18:35:03 +0000
+Message-ID: <76290.merged.1577126103@nixpkgs.nixlore.dev>
+In-Reply-To: <76290@nixpkgs.nixlore.dev>
+References: <76290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76293#issuecomment-568547154
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76290
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW - have been fiddling with getting a `zabbix2` agent running. Currently WIP, if anyone is interested in contributing let me know.
+Merged into staging as 13a4c3d28f3551c98e02cd29da465551af763cfa.
