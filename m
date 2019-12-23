@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtirpc: 1.1.4 -> 1.2.5
-Date: Mon, 23 Dec 2019 20:27:18 +0000
-Message-ID: <76304.patch.af5951f8c190@nixpkgs.nixlore.dev>
-In-Reply-To: <76304@nixpkgs.nixlore.dev>
-References: <76304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add coc-metals vim plugin
+Date: Mon, 23 Dec 2019 20:27:51 +0000
+Message-ID: <76305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76304/commits/af5951f8c1906baf64e3135857f7c1dad088ce90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76305
+X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ti-rpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add coc-metals vim plugin
 
-diff --git a/pkgs/development/libraries/ti-rpc/default.nix b/pkgs/development/libraries/ti-rpc/default.nix
-index d67d76185745..43f1e8b83fec 100644
---- a/pkgs/development/libraries/ti-rpc/default.nix
-+++ b/pkgs/development/libraries/ti-rpc/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, autoreconfHook, libkrb5 }:
- 
- stdenv.mkDerivation rec {
--  name = "libtirpc-1.1.4";
-+  name = "libtirpc-1.2.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libtirpc/${name}.tar.bz2";
--    sha256 = "07anqypf7c719x9y683qz65cxllmzlgmlab2hlahrqcj4bq2k99c";
-+    sha256 = "1jl6a5kkw2vrp4gb6pmvf72rqimywvwfb9f7iz2xjg4wgq63bdpk";
-   };
- 
-   outputs = [ "out" "dev" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76305
+base-commit: 9754ee33e6effa92f88c9b525fd99c259058cbfb
