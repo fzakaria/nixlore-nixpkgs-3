@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libical: 3.0.6 -> 3.0.7
-Date: Mon, 23 Dec 2019 17:52:50 +0000
-Message-ID: <76288.patch.674520d607c2@nixpkgs.nixlore.dev>
-In-Reply-To: <76288@nixpkgs.nixlore.dev>
-References: <76288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cipher: 2.0.0 -> 2.5.0
+Date: Mon, 23 Dec 2019 17:55:57 +0000
+Message-ID: <76239.rc360960622@nixpkgs.nixlore.dev>
+In-Reply-To: <76239.patch.25fb2b68a912@nixpkgs.nixlore.dev>
+References: <76239@nixpkgs.nixlore.dev> <76239.patch.25fb2b68a912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76288/commits/674520d607c2166ad2810d062b9ae6f6c267df58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76239#discussion_r360960622
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libical/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/cipher/default.nix b/pkgs/applications/misc/cipher/default.nix
+> @@ -42,10 +41,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    postPatch = ''
+> -  	substituteInPlace data/com.github.arshubham.cipher.desktop.in \
+> -  		--replace xdg-open ${xdg_utils}/bin/xdg-open
+> -    chmod +x post_install.py
+> -    patchShebangs post_install.py
+> +    substituteInPlace data/com.github.arshubham.cipher.desktop.in \
+> +                    --replace "gio" "${glib.bin}/bin/gio"
 
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index 903a1a26eb71..69c4b3aeb74e 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libical";
--  version = "3.0.6";
-+  version = "3.0.7";
- 
-   outputs = [ "out" "dev" ]; # "devdoc" ];
- 
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     owner = "libical";
-     repo = "libical";
-     rev = "v${version}";
--    sha256 = "181lf07fj36fp0rbcjjmb53yzdvv9i4qxpnbpax8hayjhha8pjh3";
-+    sha256 = "1ppf8jlpiclq3jprhx889y5lgf6lc2q4d8wy2zavzsxgnsqf67il";
-   };
- 
-   nativeBuildInputs = [
+Think the indentation here is a bit deep, can we use two spaces? Otherwise LGTM.
