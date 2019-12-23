@@ -1,22 +1,36 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Mon, 23 Dec 2019 19:27:27 +0000
-Message-ID: <76233.rc360981721@nixpkgs.nixlore.dev>
-In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: Add -e to tic call following INSTALL.md
+Date: Mon, 23 Dec 2019 19:29:58 +0000
+Message-ID: <76300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r360981721
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76300
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
->      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
->      homepage = "https://developer.nvidia.com/cuda-toolkit";
->      platforms = [ "x86_64-linux" ];
-> -    license = licenses.unfree;
+###### Motivation for this change
+Match upstream build instructions.
 
-Looks like Conda distributes the `.so` files only for CDUA. You're correct that we cannot distribute the entire SDK, I believe we'll need to make a separate derivation with the redistributable components, so I suppose there's an argument for keeping this derivation as unfree and a new derivation under the `nvidiaCuda` license
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76300
+base-commit: 8d91e4e75cc1cdf1402dfbb8603a20b39adf538e
