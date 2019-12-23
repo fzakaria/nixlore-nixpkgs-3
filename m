@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcxtools: 5.2.2 -> 5.3.0
-Date: Mon, 23 Dec 2019 14:03:30 +0000
-Message-ID: <76264.patch.6b340de7de38@nixpkgs.nixlore.dev>
-In-Reply-To: <76264@nixpkgs.nixlore.dev>
-References: <76264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cipher: 2.0.0 -> 2.5.0
+Date: Mon, 23 Dec 2019 14:08:08 +0000
+Message-ID: <76239.rc360897263@nixpkgs.nixlore.dev>
+In-Reply-To: <76239.patch.25fb2b68a912@nixpkgs.nixlore.dev>
+References: <76239@nixpkgs.nixlore.dev> <76239.patch.25fb2b68a912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76264/commits/6b340de7de3854043610fa331c5acb490610097a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76239#discussion_r360897263
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hcxtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/cipher/default.nix b/pkgs/applications/misc/cipher/default.nix
+> @@ -42,10 +41,8 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    postPatch = ''
+> -  	substituteInPlace data/com.github.arshubham.cipher.desktop.in \
+> -  		--replace xdg-open ${xdg_utils}/bin/xdg-open
 
-diff --git a/pkgs/tools/security/hcxtools/default.nix b/pkgs/tools/security/hcxtools/default.nix
-index 40e9ee03952b..8e70e0def41c 100644
---- a/pkgs/tools/security/hcxtools/default.nix
-+++ b/pkgs/tools/security/hcxtools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hcxtools";
--  version = "5.2.2";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ZerBea";
-     repo = pname;
-     rev = version;
--    sha256 = "0jschcjk9z9s3q2f7qcb4nmjmyipar3f0yqbrgmbg3jpgamahykn";
-+    sha256 = "1pqvxncpcnwxs89imma01ry30bz7cjifm8wz1s80yclkxxf80php";
-   };
- 
-   buildInputs = [ curl openssl zlib ];
+I still think it's a good idea to do this with `gio`.
+
+```
+substituteInPlace data/com.github.arshubham.cipher.desktop.in \
+  		--replace "gio" "${glib.bin}/bin/gio"
