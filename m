@@ -1,102 +1,81 @@
 From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pure-python-adb: init at 0.2.3-dev
-Date: Mon, 23 Dec 2019 13:26:40 +0000
-Message-ID: <76260.patch.7f01ec6a7967@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] androidtv: init at 0.0.37
+Date: Mon, 23 Dec 2019 13:26:41 +0000
+Message-ID: <76260.patch.084bfa52f9c3@nixpkgs.nixlore.dev>
 In-Reply-To: <76260@nixpkgs.nixlore.dev>
 References: <76260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76260/commits/7f01ec6a7967602cd17331e2237a55d26abeac88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76260/commits/084bfa52f9c35119511338489e606404f096d102
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pure-python-adb-homeassistant/default.nix | 24 ---------------
- .../pure-python-adb/default.nix               | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++-
- 3 files changed, 32 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
- create mode 100644 pkgs/development/python-modules/pure-python-adb/default.nix
+ .../python-modules/androidtv/default.nix      | 28 +++++++++++++++++++
+ .../python-modules/firetv/default.nix         |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/androidtv/default.nix
 
-diff --git a/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix b/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
-deleted file mode 100644
-index 51db97835553..000000000000
---- a/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--}:
--buildPythonPackage rec {
--  pname = "pure-python-adb-homeassistant";
--  version = "0.1.6.dev0";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "fe6d90220a6880649f6d6df4e707ce5034676710ee6146145ef995f7b769a482";
--  };
--
--  # Disable tests as they require docker, docker-compose and a dedicated
--  # android emulator
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Pure python implementation of the adb client";
--    homepage = https://github.com/JeffLIrion/pure-python-adb;
--    license = licenses.mit;
--    maintainers = [ maintainers.makefu ];
--  };
--}
-diff --git a/pkgs/development/python-modules/pure-python-adb/default.nix b/pkgs/development/python-modules/pure-python-adb/default.nix
+diff --git a/pkgs/development/python-modules/androidtv/default.nix b/pkgs/development/python-modules/androidtv/default.nix
 new file mode 100644
-index 000000000000..ceb5926a3e46
+index 000000000000..e73a2beb5aba
 --- /dev/null
-+++ b/pkgs/development/python-modules/pure-python-adb/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pytest}:
++++ b/pkgs/development/python-modules/androidtv/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pytest, adb-shell, pure-python-adb }:
 +
 +buildPythonPackage rec {
-+  pname = "pure-python-adb";
-+  version = "0.2.3-dev";
++  pname = "androidtv";
++  version = "0.0.37";
 +
 +  src = fetchFromGitHub {
-+    owner = "Swind";
-+    repo = pname;
++    owner = "JeffLIrion";
++    repo = "python-${pname}";
 +    rev = "v${version}";
-+    sha256 = "1xxn62q1qjywmvvnshilzmj139c2rrsa7sp2a4h3w2z0k6kjakhs";
++    sha256 = "0kxwn1p35wsqppc3lynd854nb31ffwb0khsc15c67jnk11l1fj0c";
 +  };
 +
-+  propagatedBuildInputs = [ ];
++  propagatedBuildInputs = [ adb-shell pure-python-adb ];
 +
 +  checkInputs = [ pytest ];
 +
-+  # Other tests require networking
 +  checkPhase = ''
-+    pytest test/test_logging.py
++    pytest tests/
 +    '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Swind/pure-python-adb";
-+    description = "This is pure-python implementation of the ADB client";
++    homepage = "https://github.com/JeffLIrion/androidtv";
++    description = "androidtv is a Python 3 package that provides state information and control of Android TV and Fire TV devices via ADB";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ Scriptkiddi ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/firetv/default.nix b/pkgs/development/python-modules/firetv/default.nix
+index 21e44bb45815..6e157d5c3697 100644
+--- a/pkgs/development/python-modules/firetv/default.nix
++++ b/pkgs/development/python-modules/firetv/default.nix
+@@ -3,7 +3,7 @@
+ , fetchPypi
+ , adb-homeassistant
+ , flask
+-, pure-python-adb-homeassistant
++, pure-python-adb
+ , pycryptodome
+ , pyyaml
+ , rsa
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87b0b7415843..828bd4c9fa43 100644
+index 828bd4c9fa43..877f91b350f9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -935,7 +935,9 @@ in {
+@@ -1424,6 +1424,8 @@ in {
  
-   proglog = callPackage ../development/python-modules/proglog { };
+   altair = callPackage ../development/python-modules/altair { };
  
--  pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
-+  pure-python-adb = callPackage ../development/python-modules/pure-python-adb { };
++  androidtv = callPackage ../development/python-modules/androidtv { };
 +
-+  pure-python-adb-homeassistant = self.pure-python-adb;
+   vega = callPackage ../development/python-modules/vega { };
  
-   purl = callPackage ../development/python-modules/purl { };
- 
+   accupy = callPackage ../development/python-modules/accupy { };
