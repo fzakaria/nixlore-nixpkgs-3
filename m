@@ -1,38 +1,45 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] modemmanager: 1.10.6 -> 1.12.2
-Date: Mon, 23 Dec 2019 03:11:13 +0000
-Message-ID: <76205.patch.4b332228ff4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3.pkgs.python-dbusmock: 0.18.3 -> 0.19
+Date: Mon, 23 Dec 2019 03:11:14 +0000
+Message-ID: <76205.patch.c17b04c48bce@nixpkgs.nixlore.dev>
 In-Reply-To: <76205@nixpkgs.nixlore.dev>
 References: <76205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76205/commits/4b332228ff4d4f23e016cd95751f1fd2ce943587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76205/commits/c17b04c48bce6a9d21d1e82a4321a48c68e85035
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/mobile-broadband/ModemManager/blob/1.12.2/NEWS
 ---
- pkgs/tools/networking/modem-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-dbusmock/default.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 221e873387f1..8d173997d712 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
+index 57f6fd7bf676..9cfc68dee465 100644
+--- a/pkgs/development/python-modules/python-dbusmock/default.nix
++++ b/pkgs/development/python-modules/python-dbusmock/default.nix
+@@ -1,15 +1,17 @@
+-{ lib, buildPythonPackage, fetchPypi, runtimeShell,
++{ lib, buildPythonPackage, fetchFromGitHub, runtimeShell,
+   nose, dbus, dbus-python, pygobject3,
+   which, pyflakes, pycodestyle, bluez, networkmanager
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "modem-manager";
--  version = "1.10.6";
-+  version = "1.12.2";
+ buildPythonPackage rec {
+   pname = "python-dbusmock";
+-  version = "0.18.3";
++  version = "0.19";
  
-   package = "ModemManager";
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
--    sha256 = "15n9sd6ymxvw7hidc9pw81j89acwi5cjfhj220a68mi1h8vsfb1w";
-+    sha256 = "1si5bnm0d3b5ccpgj7xakl7pgy9mypm8ds6xgj1q0rzds2yx4xjg";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "994a178268b6d74aeb158c0f155cd141e9a0cfae14226a764cd022c4949fe242";
++  src = fetchFromGitHub {
++    owner = "martinpitt";
++    repo = pname;
++    rev = version;
++    sha256 = "09j338lmrjabbd3fpajr4piz4r20sl33030szfsqfzlwrrmvkyi0";
    };
  
-   nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
+   prePatch = ''
