@@ -1,29 +1,27 @@
 From: "pschuprikov" <pschuprikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] blast: init at 2.10.0
-Date: Mon, 23 Dec 2019 12:14:04 +0000
-Message-ID: <61430.rc360867619@nixpkgs.nixlore.dev>
-In-Reply-To: <61430.rc288456600@nixpkgs.nixlore.dev>
-References: <61430@nixpkgs.nixlore.dev> <61430.rc288456600@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2019 12:23:47 +0000
+Message-ID: <61430.rc360870342@nixpkgs.nixlore.dev>
+In-Reply-To: <61430.patch.43f14e6e98bc@nixpkgs.nixlore.dev>
+References: <61430@nixpkgs.nixlore.dev> <61430.patch.43f14e6e98bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#discussion_r360867619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#discussion_r360870342
 X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/science/biology/blast/default.nix b/pkgs/applications/science/biology/blast/default.nix
-> @@ -0,0 +1,98 @@
+> @@ -0,0 +1,99 @@
 > [...]
-> +  '';
+> +  src = fetchurl {
+> +    url = "ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-src.tar.gz";
+> +    sha256 = "0my2rpd1bln05sxnp4c5wk5j5y6yx56vi38pzicjfhh9g8nwr453";
+> +  };
 > +
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  buildInputs = [ coreutils gawk zlib boost bzip2 cpio ];
-> +  hardeningDisable = [ "format" ];
-> +
-> +  patches = [ ./no_slash_bin.patch ];
+> +  sourceRoot = "ncbi-blast-${version}+-src/c++";
+> +  
+> +  configureFlags = [ "--without-makefile-auto-update" ];
 
-Few days before I noticed this PR I was trying to get blast compiling in my `nur-packages`, I used a very coarse-grained patching https://github.com/pschuprikov/nur-packages/blob/d15609f3442ed4dac23d9d782f78cd734221e5b4/pkgs/bioinf/ncbi_blast/generic.nix#L19-L38. (EDITED: essentially just like in #33961)
-
-@luispedro if you feel that could be a better way to go, I can create a PR against your branch to save your time.
+I think `--with-dll` is very much necessary here, otherwise, `$out/bin` gets some four times as huge.
