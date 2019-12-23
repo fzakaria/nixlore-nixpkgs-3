@@ -1,40 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: 1.6.0 -> 1.6.1
-Date: Mon, 23 Dec 2019 18:02:47 +0000
-Message-ID: <76290.patch.9e7c0922fdbc@nixpkgs.nixlore.dev>
-In-Reply-To: <76290@nixpkgs.nixlore.dev>
-References: <76290@nixpkgs.nixlore.dev>
+Subject: cannot download flash_player_npapi_linux.x86_64.tar.gz from any mirror
+Date: Mon, 23 Dec 2019 18:04:34 +0000
+Message-ID: <76291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76290/commits/9e7c0922fdbc38175e4d7f3d126d5ece59dc2a5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76291
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libheif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The current version of `nixos-unstable` cannot compile firefox with flash support because of this error:
 
-diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
-index 85174e9c3e69..a6e072ef76f7 100644
---- a/pkgs/development/libraries/libheif/default.nix
-+++ b/pkgs/development/libraries/libheif/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libheif";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   outputs = [ "bin" "out" "dev" "man" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${version}";
--    sha256 = "0im9k2pqghlsppj165kh3nc26c4wx1brckmncdmpy0mcj56jjmba";
-+    sha256 = "0l3mj11lp4974kaym3aidm4wriqzls13gz22s67l6341yhsc42n6";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+~~~
+error: cannot download flash_player_npapi_linux.x86_64.tar.gz from any mirror
+builder for '/nix/store/wg2z5x3vxmfr6c14nbyw39h98n444ppr-flash_player_npapi_linux.x86_64.tar.gz.drv' failed with exit code 1
+~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76291
