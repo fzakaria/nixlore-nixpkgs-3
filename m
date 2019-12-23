@@ -1,86 +1,53 @@
 From: "Salar Rahmanian" <code@softinio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vim plugin updates
-Date: Mon, 23 Dec 2019 20:27:52 +0000
-Message-ID: <76305.patch.5f66874b8f20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.coc-metals: init at 2019-12-23
+Date: Mon, 23 Dec 2019 20:27:53 +0000
+Message-ID: <76305.patch.3c8f226b33e3@nixpkgs.nixlore.dev>
 In-Reply-To: <76305@nixpkgs.nixlore.dev>
 References: <76305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76305/commits/5f66874b8f208c1f0380c70c8b56837576e37e14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76305/commits/3c8f226b33e35d42c4bc547bf72d740e2dd4bbbb
 X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index b83cc8145113..8b4c12e08c70 100644
+index 8b4c12e08c70..f8c1604d2a4f 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -911,12 +911,12 @@ let
- 
-   deoplete-jedi = buildVimPluginFrom2Nix {
-     pname = "deoplete-jedi";
--    version = "2019-12-13";
-+    version = "2019-12-22";
-     src = fetchFromGitHub {
-       owner = "deoplete-plugins";
-       repo = "deoplete-jedi";
--      rev = "7990447a308c6c5839ada856f31a7dd3e34f20a4";
--      sha256 = "1570k79ihz6kif85ichdgdnbipbdkqb5ks8izhqppb68lajyjvd2";
-+      rev = "63beb118c8d215bad4f8759b84608fd463abebc5";
-+      sha256 = "1rilqprq6fq01qj1idgvy38p827gjq2bsx93xfbim6yc4hkj10d9";
-       fetchSubmodules = true;
-     };
-   };
-@@ -1653,12 +1653,12 @@ let
- 
-   lightline-vim = buildVimPluginFrom2Nix {
-     pname = "lightline-vim";
--    version = "2019-12-20";
-+    version = "2019-12-23";
-     src = fetchFromGitHub {
-       owner = "itchyny";
-       repo = "lightline.vim";
--      rev = "6fb3ddd293cbd0614f6ed5e637a059c72de643f7";
--      sha256 = "1c0dsxqj5f3i2i3k6q7m1b2xlxz9mizmchydw1mz7s3rd0vs06sq";
-+      rev = "6daec38c1da2cbfae43d4d0d67f6a4fa7680c2b5";
-+      sha256 = "192adkzqqcvwz9jzh9klqkrldbnjmc2gbk5rvhgz2f0bq9hkkchg";
+@@ -422,6 +422,17 @@ let
      };
    };
  
-@@ -1917,12 +1917,12 @@ let
- 
-   neosnippet-vim = buildVimPluginFrom2Nix {
-     pname = "neosnippet-vim";
--    version = "2019-12-12";
-+    version = "2019-12-22";
-     src = fetchFromGitHub {
-       owner = "Shougo";
-       repo = "neosnippet.vim";
--      rev = "84057dd1dd28e1198d0b2777301ef6cafd8f2cef";
--      sha256 = "164077vmqf4kcj0kn5c027faa4fjzfdbl1cz4j45dxpbak36hy6w";
-+      rev = "e559f3060e512efe8d7795afce74119552dcd838";
-+      sha256 = "1gchpdvg19lv96j5cryvlbfmavmybrnjps1a4c7hz9ias34w12ji";
-     };
-   };
- 
-@@ -2930,12 +2930,12 @@ let
- 
-   vim = buildVimPluginFrom2Nix {
-     pname = "vim";
--    version = "2019-12-19";
-+    version = "2019-12-23";
-     src = fetchFromGitHub {
-       owner = "dracula";
-       repo = "vim";
--      rev = "a6f90e5691d8b80db024d8298b3fb461752e0248";
--      sha256 = "1g19lgjlqcyvs5x120sv5iwnggjyfzyl1k9w4b39yhhfmqi1vvf9";
-+      rev = "df624b570ff296b551e9c0125ffa7db2ae5844e2";
-+      sha256 = "1mqw8ybcq7cca1kaah8pbxzdra8l4qyf59v2rk4a8qj9nvkzbvgb";
-     };
-   };
- 
++  coc-metals = buildVimPluginFrom2Nix {
++    pname = "coc-metals";
++    version = "2019-12-21";
++    src = fetchFromGitHub {
++      owner = "ckipp01";
++      repo = "coc-metals";
++      rev = "d2c9395ac1456765a8979ed9e4e55cd1a1d55e16";
++      sha256 = "0yg9rk0374ijm87sd47grw74930dkqgkp4zmcg24qxigik8h9nha";
++    };
++  };
++
+   coc-neco = buildVimPluginFrom2Nix {
+     pname = "coc-neco";
+     version = "2019-09-23";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index c0768f028511..93e8f50e3d51 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -47,6 +47,7 @@ chriskempson/base16-vim
+ christoomey/vim-sort-motion
+ christoomey/vim-tmux-navigator
+ ckarnell/antonys-macro-repeater
++ckipp01/coc-metals
+ cloudhead/neovim-fuzzy
+ CoatiSoftware/vim-sourcetrail
+ cocopon/iceberg.vim
