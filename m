@@ -1,15 +1,17 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia building failure for linux 5
-Date: Sat, 21 Dec 2019 07:29:03 +0000
-Message-ID: <57062.c568160128@nixpkgs.nixlore.dev>
-In-Reply-To: <57062@nixpkgs.nixlore.dev>
-References: <57062@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild --switch` too slow, tracking issue
+Date: Mon, 23 Dec 2019 09:58:32 +0000
+Message-ID: <57477.c568426160@nixpkgs.nixlore.dev>
+In-Reply-To: <57477@nixpkgs.nixlore.dev>
+References: <57477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-568160128
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57477#issuecomment-568426160
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@haslersn yes
+If `nix-instantiate` is slow for your system, maybe `nixos-rebuild switch --fast` can help here, as it removes extra module evaluation.
+
+Also, it may be that switching nixos-rebuild to Nix 2 can speedup in build-phase (where many small files are built). At least it doesn't block on stdout buffering.
