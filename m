@@ -1,38 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] klaus: 1.5.0 -> 1.5.1
-Date: Mon, 23 Dec 2019 17:49:34 +0000
-Message-ID: <76287.patch.6a99b4646314@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.klaus: do not use python.pkgs
+Date: Mon, 23 Dec 2019 17:49:35 +0000
+Message-ID: <76287.patch.21956ab8b13d@nixpkgs.nixlore.dev>
 In-Reply-To: <76287@nixpkgs.nixlore.dev>
 References: <76287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76287/commits/6a99b4646314c08a8b869e0f81a9ec888789e708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76287/commits/21956ab8b13ded5bd27d22687a3afbd5645376de
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/klaus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/klaus/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/klaus/default.nix b/pkgs/development/python-modules/klaus/default.nix
-index c9c98cc97012..064155485ef6 100644
+index 064155485ef6..d1218ab49b74 100644
 --- a/pkgs/development/python-modules/klaus/default.nix
 +++ b/pkgs/development/python-modules/klaus/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,6 +1,6 @@
+-{ lib, python, fetchFromGitHub }:
++{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, six, flask, pygments, dulwich, httpauth, humanize, pytest, requests, python-ctags3, mock }:
  
- python.pkgs.buildPythonPackage rec {
+-python.pkgs.buildPythonPackage rec {
++buildPythonPackage rec {
    pname = "klaus";
--  version = "1.5.0";
-+  version = "1.5.1";
+   version = "1.5.1";
  
-   src = fetchFromGitHub {
-     owner = "jonashaag";
-     repo = pname;
-     rev = version;
--    sha256 = "0pagyqfcj47ghd9m7b32hvi17hbl19f0wallkz6ncvmvvy919lfz";
-+    sha256 = "1432m3ki2g4ma10pfv310q1w4da46b0y2jklb8ajbz8a09ms6mfx";
-   };
+@@ -16,11 +16,11 @@ python.pkgs.buildPythonPackage rec {
+       --replace "mkdir -p \$builddir" "mkdir -p \$builddir && pwd"
+   '';
  
-   prePatch = ''
+-  propagatedBuildInputs = with python.pkgs; [
++  propagatedBuildInputs = [
+     six flask pygments dulwich httpauth humanize
+   ];
+ 
+-  checkInputs = with python.pkgs; [
++  checkInputs = [
+     pytest requests python-ctags3
+   ] ++ lib.optional (!isPy3k) mock;
+ 
