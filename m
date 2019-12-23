@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "wlhlm" <wlhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: OpenVPN not working inside container
-Date: Sun, 22 Dec 2019 08:24:43 +0000
-Message-ID: <18708.c568242051@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2019 11:52:23 +0000
+Message-ID: <18708.c568454595@nixpkgs.nixlore.dev>
 In-Reply-To: <18708@nixpkgs.nixlore.dev>
 References: <18708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18708#issuecomment-568242051
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18708#issuecomment-568454595
+X-GitHub-Login: wlhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still relevant? Backporting to 16.09 is probably no longer interesting, but is there anything else to do here?
+/dev/tun access was backported in #19523, but I'm unclear whether it works in imperative containers as @cillianderoiste and @nh2 mention above.
