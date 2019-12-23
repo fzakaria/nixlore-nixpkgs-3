@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-machete: 2.12.2 -> 2.12.5
-Date: Mon, 23 Dec 2019 14:48:54 +0000
-Message-ID: <76271.patch.e7ea379eb241@nixpkgs.nixlore.dev>
-In-Reply-To: <76271@nixpkgs.nixlore.dev>
-References: <76271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Fix build and update dpdk and dependent packages
+Date: Mon, 23 Dec 2019 14:49:54 +0000
+Message-ID: <76272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76271/commits/e7ea379eb2412fd3558e57665ccedb2d62d2fe73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76272
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-machete/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-index 32d3465016c8..92c54dcac6b3 100644
---- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonApplication rec {
-   pname = "git-machete";
--  version = "2.12.2";
-+  version = "2.12.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0kmwm9rwngxm2qdlv6nvxyhwpfa0i95kbrmasrj1qqdz7rmyyzmi";
-+    sha256 = "1m4j8nhdkr28xs2xbnyy3ric9i99swb4d5drj4wpkqd2xqln5wlq";
-   };
- 
-   nativeBuildInputs = [ installShellFiles pbr ];
+Fix building everything that depends on dpdk after it was switched to the meson build system in #73186:
+
+1. spdk does not expect the meson-only-generated rte_build_config.h.
+2. spdk does not expect that dpdk can depend on libbsd.
+3. dpdk with meson does not support customizing kernel modules install directory.
+4. odp-dpdk .nix did not specify the overridden dpdk source hash.
+5. pktgen does not support meson-built dpdk unless it is also built with meson, which did not work at all before 19.12.0, but now requires only minor patching.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76272
+base-commit: 93470276f953d162d53d2594927884fce17ff0a6
