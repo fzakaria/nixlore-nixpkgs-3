@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.irmin: init at 1.4.0
-Date: Mon, 23 Dec 2019 15:07:27 +0000
-Message-ID: <74818.r335897183@nixpkgs.nixlore.dev>
-In-Reply-To: <74818@nixpkgs.nixlore.dev>
-References: <74818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restya-board: Restya board config fix
+Date: Mon, 23 Dec 2019 16:29:38 +0000
+Message-ID: <74763.c568519330@nixpkgs.nixlore.dev>
+In-Reply-To: <74763@nixpkgs.nixlore.dev>
+References: <74763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74818#pullrequestreview-335897183
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74763#issuecomment-568519330
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+I'm sorry, but it seems I made a mistake in the configuration file. I'm working on a fix right now.
