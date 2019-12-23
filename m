@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.gnome3-xorg: port to python/rewrite
-Date: Sun, 22 Dec 2019 01:33:26 +0000
-Message-ID: <73938.c568225211@nixpkgs.nixlore.dev>
-In-Reply-To: <73938@nixpkgs.nixlore.dev>
-References: <73938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lxd: add package options for LXC, LXD and ZFS
+Date: Mon, 23 Dec 2019 00:21:48 +0000
+Message-ID: <73902.c568316249@nixpkgs.nixlore.dev>
+In-Reply-To: <73902@nixpkgs.nixlore.dev>
+References: <73902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73938#issuecomment-568225211
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73902#issuecomment-568316249
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a followup I'd like to try testing `gnome-inital-setup`. Mostly closing it and yelp that gets spawned afterwards.
+rebased and adapted to #71978
+
+cc @Lassulus @wucke13
