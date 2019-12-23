@@ -1,36 +1,24 @@
-From: "redfish64" <redfish64@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anki no longer starts
-Date: Mon, 23 Dec 2019 12:06:33 +0000
-Message-ID: <76252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 9.800.2 -> 9.800.3
+Date: Mon, 23 Dec 2019 12:08:53 +0000
+Message-ID: <76214.r335834535@nixpkgs.nixlore.dev>
+In-Reply-To: <76214@nixpkgs.nixlore.dev>
+References: <76214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76252
-X-GitHub-Login: redfish64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76214#pullrequestreview-335834535
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-anki-2.15 fails with:
+Approved.
 
-qt: Could not find the Qt platform plugin "xcb" in ""
-qt: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+Result of `nix-review pr 76214` [1](https://github.com/Mic92/nix-review)
 
-Aborted (core dumped)
+  3 package were build:
+- armadillo
+  - gnss-sdr
+  - openmolcas
 
-**To Reproduce**
-Run anki
-
-**Additional context**
-I was able to fix this by reverting the change to ./pkgs/games/anki/default.nix made in the following commit:
-
-commit abe3475df8fd133045cd01fb14e0d7013cecf66e
-Author: worldofpeace <worldofpeace@protonmail.ch>
-Date:   Tue Dec 10 18:23:57 2019 -0500
-
-    treewide: remove bash snippets in flags
-
-    Co-Authored-By: Jan Tojnar <jtojnar@gmail.com>
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76252
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
