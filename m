@@ -1,13 +1,13 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fail2ban: 0.10.5 -> 0.11.1
-Date: Mon, 23 Dec 2019 10:34:19 +0000
-Message-ID: <67931.rc360842375@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2019 12:00:22 +0000
+Message-ID: <67931.rc360864636@nixpkgs.nixlore.dev>
 In-Reply-To: <67931.rc353579834@nixpkgs.nixlore.dev>
 References: <67931@nixpkgs.nixlore.dev> <67931.rc353579834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67931#discussion_r360842375
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67931#discussion_r360864636
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        PrivateTmp = "yes";
 > +        ProtectHome = "read-only";
 
-:confused:
+Changed to `ProtectHome = true;`
