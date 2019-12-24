@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.33.1 -> 1.34.0
-Date: Tue, 24 Dec 2019 23:37:58 +0000
-Message-ID: <76307.c568811085@nixpkgs.nixlore.dev>
-In-Reply-To: <76307@nixpkgs.nixlore.dev>
-References: <76307@nixpkgs.nixlore.dev>
+Subject: Re: remmina RDP plugin does not load
+Date: Tue, 24 Dec 2019 23:38:24 +0000
+Message-ID: <76350.c568811124@nixpkgs.nixlore.dev>
+In-Reply-To: <76350@nixpkgs.nixlore.dev>
+References: <76350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76307#issuecomment-568811085
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76350#issuecomment-568811124
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm.. maybe should upgrade to `1.33.2` instead... @redvers seeing as `1.33.2` is a security release can you please create a PR and backport?
+Looks like this was fixed in Remmina 1.3.8: https://gitlab.com/Remmina/Remmina/issues/2024
