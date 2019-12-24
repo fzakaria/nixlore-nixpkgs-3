@@ -1,40 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renoise: 3.2.0 -> 3.2.1
-Date: Tue, 24 Dec 2019 14:43:37 +0000
-Message-ID: <76405.patch.e227067eb142@nixpkgs.nixlore.dev>
-In-Reply-To: <76405@nixpkgs.nixlore.dev>
-References: <76405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add NVIDIA licenses
+Date: Tue, 24 Dec 2019 14:48:27 +0000
+Message-ID: <76233.rc361179847@nixpkgs.nixlore.dev>
+In-Reply-To: <76233.rc360863426@nixpkgs.nixlore.dev>
+References: <76233@nixpkgs.nixlore.dev> <76233.rc360863426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76405/commits/e227067eb14234152ba55c6485045ef723edb8d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r361179847
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/renoise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -52,7 +52,7 @@ stdenv.mkDerivation {
+>    meta = with stdenv.lib; {
+>      description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
+>      homepage = "https://developer.nvidia.com/cudnn";
+> -    license = licenses.unfree;
 
-diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
-index 7b2d92ad59d3..2fb1943e0e57 100644
---- a/pkgs/applications/audio/renoise/default.nix
-+++ b/pkgs/applications/audio/renoise/default.nix
-@@ -14,7 +14,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "renoise";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src =
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 		          "https://files.renoise.com/demo/Renoise_${urlVersion version}_Demo_Linux.tar.gz"
- 		          "https://web.archive.org/web/https://files.renoise.com/demo/Renoise_${urlVersion version}_Demo_Linux.tar.gz"
- 		      ];
--		      sha256 = "0cfczzpk1ddz61nk4d72fydbm5nbgxqp95v81by2n87s1wffjjhi";
-+		      sha256 = "0dhcidgnjzd4abw0xw1waj9mazp03nbvjcr2xx09l8gnfrkvny46";
- 		    }
-         else
-         	releasePath
+@markuskowa is it preventing from distributing compiled versions of applications like PyTorch with CUDA? As of today, it does not seem to me like CUDA SDK is the issue, but compilation of applications with CUDA... or am I missing the point?
