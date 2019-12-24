@@ -1,24 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio2: 2.0.12 -> 2.1.9.0
-Date: Tue, 24 Dec 2019 23:50:53 +0000
-Message-ID: <76358.r336278981@nixpkgs.nixlore.dev>
-In-Reply-To: <76358@nixpkgs.nixlore.dev>
-References: <76358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.pod-mode: init at 1.04
+Date: Tue, 24 Dec 2019 23:52:17 +0000
+Message-ID: <76470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76358#pullrequestreview-336278981
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76470
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Changes look okay: https://github.com/OpenImageIO/oiio/compare/Release-2.0.12...Release-2.1.9.0#diff-8b1c3fd0d4a6765c16dfd18509182f9d
-- There are some new dependencies (e.g. HEIF/HEIC support) but I guess we can add them when somebody needs them.
-- They revamped their CMake build system
-    - Checked that `.pc` file contains correct multi-output paths. Looks okay.
-        - Version field is broken though. Upstream issue: https://github.com/OpenImageIO/oiio/issues/2440
-    - Tried to check that cmake modules contain correct paths. Does not look like it since the newly added `$dev/lib/cmake` does not contain any reference to `$out`. But we would need to try to link to it using CMake to be sure :nauseated_face: And I doubt it worked before since there was only `$out/share/cmake/Modules/FindOpenImageIO.cmake`, which did not contain `$dev` refs.
+###### Things done
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76470
+base-commit: 088224843ac673dbc62e436e72873290478185d0
