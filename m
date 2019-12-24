@@ -1,19 +1,15 @@
-From: "david-sawatzke" <david-sawatzke@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r128gain: init at 0.9.3
-Date: Sat, 21 Dec 2019 17:10:02 +0000
-Message-ID: <66845.r335613485@nixpkgs.nixlore.dev>
-In-Reply-To: <66845@nixpkgs.nixlore.dev>
-References: <66845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] minikube: 1.2.0 -> 1.6.2
+Date: Tue, 24 Dec 2019 21:00:19 +0000
+Message-ID: <66578.c568801771@nixpkgs.nixlore.dev>
+In-Reply-To: <66578@nixpkgs.nixlore.dev>
+References: <66578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66845#pullrequestreview-335613485
-X-GitHub-Login: david-sawatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66578#issuecomment-568801771
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works great
-
-Reviewed-by: david-sawatzke <david-sawatzke@users.noreply.github.com>
+Can we drop the minikube-beta commit? There has been some new releases already, and it might make sense to just bump to the latest minikube release in a followup PR.
