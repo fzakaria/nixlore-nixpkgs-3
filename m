@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.33.0 -> 0.33.1
-Date: Tue, 24 Dec 2019 07:49:37 +0000
-Message-ID: <76368.patch.f5076c438aec@nixpkgs.nixlore.dev>
-In-Reply-To: <76368@nixpkgs.nixlore.dev>
-References: <76368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 6.3.0 -> 6.3.1
+Date: Tue, 24 Dec 2019 07:54:32 +0000
+Message-ID: <76369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76368/commits/f5076c438aec8f24dd6c283c030ca0eb17a21e27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76369
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ponyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 33a3a1216dd2..c21bcfb2ecc8 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation ( rec {
-   pname = "ponyc";
--  version = "0.33.0";
-+  version = "0.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = pname;
-     rev = version;
--    sha256 = "0a0sw902nrayg0s1zrkhfpvrmdqw19nif67hsv0ijrckcq37bjcz";
-+    sha256 = "0wqbnvxdzzwr9q4v9ha9r9jjymr6y8ba1rb2lkzrng4g9p6xqbxy";
-   };
- 
-   buildInputs = [ llvm makeWrapper which libxml2 ];
+https://dbeaver.io/2019/12/22/dbeaver-6-3-1/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/qvxic859jwzahphi9scznyv4qgg78p39-dbeaver-ce-6.3.0	 1183968432
+/nix/store/x0x6k4s7b8nbjynhba91cfyk85ln10h8-dbeaver-ce-6.3.1	 1184335952
+```
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76369
+base-commit: 6fc0d88cfae7193d9f7b5fdde79135ab58a96ebe
