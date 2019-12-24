@@ -1,41 +1,35 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix: offlineimap add pysocks, take adive from https://github.com/NixOS/nixpkgs/pull/76347#issuecomment-569022837, add pysocks without option.
-Date: Tue, 24 Dec 2019 02:50:15 +0000
-Message-ID: <76347.patch.df62a54d0d67@nixpkgs.nixlore.dev>
-In-Reply-To: <76347@nixpkgs.nixlore.dev>
-References: <76347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.caja: 1.22.2 -> 1.22.3
+Date: Tue, 24 Dec 2019 02:59:52 +0000
+Message-ID: <76348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76347/commits/df62a54d0d675cbc110c780bc1dcdcd211aa55c0
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76348
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/offlineimap/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/offlineimap/default.nix b/pkgs/tools/networking/offlineimap/default.nix
-index 07dcea5a4c61..f0e0bb805de3 100644
---- a/pkgs/tools/networking/offlineimap/default.nix
-+++ b/pkgs/tools/networking/offlineimap/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, python2Packages,
--  asciidoc, cacert, libxml2, libxslt, docbook_xsl, enableProxy ? false }:
-+  asciidoc, cacert, libxml2, libxslt, docbook_xsl }:
- 
- python2Packages.buildPythonApplication rec {
-   version = "7.3.0";
-@@ -23,10 +23,7 @@ python2Packages.buildPythonApplication rec {
-   doCheck = false;
- 
-   nativeBuildInputs = [ asciidoc libxml2 libxslt docbook_xsl ];
--  propagatedBuildInputs = with python2Packages; [ six kerberos rfc6555 ]
--                                             ++ (if enableProxy
--                                                   then [ pysocks ]
--                                                   else [  ]);
-+  propagatedBuildInputs = with python2Packages; [ six kerberos rfc6555 pysocks ];
- 
-   postInstall = ''
-     make -C docs man
+Update to version [1.22.3](https://github.com/mate-desktop/caja/releases/tag/v1.22.3).
+
+Tested on a virtual machine.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76348
+base-commit: 0afebfeb5a6ab380d56bb2f6e38a362a02f8d4b8
