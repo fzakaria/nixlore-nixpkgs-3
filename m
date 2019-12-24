@@ -1,15 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kbfs, nixos/keybase, nixos/kbfs: fix KBFS, add enableRedirector option
-Date: Tue, 24 Dec 2019 06:56:35 +0000
-Message-ID: <75922.c568673829@nixpkgs.nixlore.dev>
-In-Reply-To: <75922@nixpkgs.nixlore.dev>
-References: <75922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Set of redwax modules (modular/federated PKI Tooling)
+Date: Tue, 24 Dec 2019 16:21:32 +0000
+Message-ID: <75620.c568774179@nixpkgs.nixlore.dev>
+In-Reply-To: <75620@nixpkgs.nixlore.dev>
+References: <75620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75922#issuecomment-568673829
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75620#issuecomment-568774179
+X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed feedback. I was also able to remove the `NotifyAccess` attrs by using `serviceConfig.ExecStart` instead of `script`.
+Closing this pull request - will move & squash the commits onto a new branch - and resubmit a pull request (See #76417).
