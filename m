@@ -1,35 +1,68 @@
-From: "Beowulf0" <Beowulf0@users.noreply.github.com>
+From: "Florian Franzmann" <bwlf@bandrate.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] safeclib: init at 08112019
-Date: Tue, 24 Dec 2019 21:10:25 +0000
-Message-ID: <76451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] safeclib: init at 08112019
+Date: Tue, 24 Dec 2019 21:10:26 +0000
+Message-ID: <76451.patch.e3af18a6cdba@nixpkgs.nixlore.dev>
+In-Reply-To: <76451@nixpkgs.nixlore.dev>
+References: <76451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76451/commits/e3af18a6cdbab68eec5f20d1e4d2dfc2ce36de60
 X-GitHub-Login: Beowulf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76451
-base-commit: a8fc904c7c0d66f07d22bcb59a46d2bd72f8ddae
+ .../libraries/safeclib/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/safeclib/default.nix
+
+diff --git a/pkgs/development/libraries/safeclib/default.nix b/pkgs/development/libraries/safeclib/default.nix
+new file mode 100644
+index 000000000000..087dc2504a96
+--- /dev/null
++++ b/pkgs/development/libraries/safeclib/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, perl }:
++
++stdenv.mkDerivation rec {
++  pname = "safeclib";
++  version = "08112019";
++
++  src = fetchFromGitHub {
++    owner = "rurban";
++    repo = "${pname}";
++    rev = "v${version}";
++    sha256 = "1wlr3w65q0hlisg4xkhirva0bp63y7sxg03vkvwz4vymk0xmxkgn";
++  };
++
++  buildInputs = [
++    perl
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/rurban/safeclib";
++    description = "An implementation of the secure C11 Annex K functions";
++    license = licenses.mit;
++    maintainers = with stdenv.lib.maintainers; [ ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8986a98f8069..0180aa129f30 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13935,6 +13935,8 @@ in
+ 
+   sad = callPackage ../applications/science/logic/sad { };
+ 
++  safeclib = callPackage ../development/libraries/safeclib {};
++
+   safefile = callPackage ../development/libraries/safefile {};
+ 
+   sbc = callPackage ../development/libraries/sbc { };
