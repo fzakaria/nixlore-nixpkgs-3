@@ -1,31 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/slurm: fix perl->python conversion bug
-Date: Tue, 24 Dec 2019 18:06:31 +0000
-Message-ID: <76425.patch.5041e1d84880@nixpkgs.nixlore.dev>
-In-Reply-To: <76425@nixpkgs.nixlore.dev>
-References: <76425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shellFor: Refactor for consistency and cross
+Date: Tue, 24 Dec 2019 18:13:51 +0000
+Message-ID: <76349.rc361209471@nixpkgs.nixlore.dev>
+In-Reply-To: <76349.rc361070667@nixpkgs.nixlore.dev>
+References: <76349@nixpkgs.nixlore.dev> <76349.rc361070667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76425/commits/5041e1d8488015b2875ee8ae322563c1b7da5822
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76349#discussion_r361209471
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/slurm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -281,46 +281,28 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+> [...]
+> -        packageInputs = map getBuildInputs selected;
+> -
+> -        name = if pkgs.lib.length selected == 1
+> -          then "ghc-shell-for-${(pkgs.lib.head selected).name}"
+> -          else "ghc-shell-for-packages";
+> +        pname = if pkgs.lib.length selected == 1
+> +          then (pkgs.lib.head selected).name
+> +          else "packages";
 
-diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
-index 17527378cf0a..d0e62d15437c 100644
---- a/nixos/tests/slurm.nix
-+++ b/nixos/tests/slurm.nix
-@@ -119,7 +119,7 @@ in {
- 
-   with subtest("can_start_slurmctld"):
-       control.succeed("systemctl restart slurmctld")
--      control.waitForUnit("slurmctld.service")
-+      control.wait_for_unit("slurmctld.service")
- 
-   with subtest("can_start_slurmd"):
-       for node in [node1, node2, node3]:
+I agree, and it's still there! The `ghc-shell-for-` is always added by the `env` now, so this is just a sneaky way to end up with the same result.
