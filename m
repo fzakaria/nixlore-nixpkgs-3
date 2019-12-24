@@ -1,15 +1,22 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add rubyMinimal
-Date: Tue, 24 Dec 2019 23:01:02 +0000
-Message-ID: <75566.c568809239@nixpkgs.nixlore.dev>
-In-Reply-To: <75566@nixpkgs.nixlore.dev>
-References: <75566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libspnav: init at 2.3.0
+Date: Tue, 24 Dec 2019 23:08:47 +0000
+Message-ID: <75866.rc361231110@nixpkgs.nixlore.dev>
+In-Reply-To: <75866.patch.ea15465201a3@nixpkgs.nixlore.dev>
+References: <75866@nixpkgs.nixlore.dev> <75866.patch.ea15465201a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75566#issuecomment-568809239
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75866#discussion_r361231110
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, once I figure out the build failure …
+> diff --git a/pkgs/applications/misc/spacenav-cube-example/default.nix b/pkgs/applications/misc/spacenav-cube-example/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, libspnav, libX11, mesa_glu}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "spacenav-cube-example";
+
+I think it would make a lot of sense to put the binary from this example package into the library. It's not really a package anybody would want to depend on, it's just like an add-on.
