@@ -1,40 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tautulli: 2.1.38 -> 2.1.39
-Date: Tue, 24 Dec 2019 18:27:53 +0000
-Message-ID: <76429.patch.a0d1a7fbee2a@nixpkgs.nixlore.dev>
-In-Reply-To: <76429@nixpkgs.nixlore.dev>
-References: <76429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-telegram: fix build
+Date: Tue, 24 Dec 2019 18:29:01 +0000
+Message-ID: <76430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76429/commits/a0d1a7fbee2a496102a07434f1250d36936b5393
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76430
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tautulli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+follow-up to #76395
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index cbcd3c354cb4..36b561cca627 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -1,7 +1,7 @@
- {stdenv, fetchFromGitHub, python }:
- 
- stdenv.mkDerivation rec {
--  version = "2.1.38";
-+  version = "2.1.39";
-   pname = "Tautulli";
- 
-   pythonPath = [ python.pkgs.setuptools ];
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     owner = "Tautulli";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "00kxz4i97lk3cb11vcpj894xdi7q9f1jcy29yglya8rcvsqmddwd";
-+    sha256 = "1lr0pf01fxay4wppzgwp9kz2vlnnb9f8lvgfic0zgwwil2ky6b1w";
-   };
- 
-   buildPhase = ":";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+https://github.com/NixOS/nixpkgs/pull/76430
+1 package were built:
+mautrix-telegram
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76430
+base-commit: e560c41566b27abbf37849a3411f3852c715fa1f
