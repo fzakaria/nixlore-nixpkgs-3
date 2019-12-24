@@ -1,17 +1,24 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM (Wayland) falls back to X if GNOME3 is not enabled
-Date: Tue, 24 Dec 2019 10:01:23 +0000
-Message-ID: <76169.c568712547@nixpkgs.nixlore.dev>
-In-Reply-To: <76169@nixpkgs.nixlore.dev>
-References: <76169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add NVIDIA licenses
+Date: Tue, 24 Dec 2019 10:03:24 +0000
+Message-ID: <76233.rc361124569@nixpkgs.nixlore.dev>
+In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
+References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76169#issuecomment-568712547
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r361124569
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth here's how I get gdm to work without enabling all of gnome: https://github.com/lovesegfault/nix-config/blob/master/system/modules/gdm.nix
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
+>      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
+>      homepage = "https://developer.nvidia.com/cuda-toolkit";
+>      platforms = [ "x86_64-linux" ];
+> -    license = licenses.unfree;
 
-(Courtesy or @andir who showed me this)
+> provided that the object code files are not modified in any way
+
+So patching the RPATHs doesn't sound possible under this agreement.
