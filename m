@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verilator: 4.022 -> 4.024
-Date: Tue, 24 Dec 2019 23:47:26 +0000
-Message-ID: <76468.patch.6c543a0febc5@nixpkgs.nixlore.dev>
-In-Reply-To: <76468@nixpkgs.nixlore.dev>
-References: <76468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/spamassassin: allow initPreConf to be a path
+Date: Tue, 24 Dec 2019 23:48:08 +0000
+Message-ID: <76469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76468/commits/6c543a0febc59d7ff83fdc51b739370b03faa289
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76469
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/verilator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-index 98deda0ae6b2..c940fd4ac342 100644
---- a/pkgs/applications/science/electronics/verilator/default.nix
-+++ b/pkgs/applications/science/electronics/verilator/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "verilator";
--  version = "4.022";
-+  version = "4.024";
- 
-   src = fetchurl {
-     url    = "https://www.veripool.org/ftp/${pname}-${version}.tgz";
--    sha256 = "1sj0qzl387pl2ygii3ssx35c3m601nb07j16lqj5zcxzhcg62i9p";
-+    sha256 = "0nmjazdv36ksjp8ys48c1grlzkd6yx3zhcd9y165d4sjm3m1pffs";
-   };
- 
-   enableParallelBuilding = true;
+Supporting a path here is important because it allows e.g. fetching a
+configuration from a URL.  To do this and provide the configuration as
+a string, IFD would be necessary.  It's just written into a path
+anyway.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76469
+base-commit: 088224843ac673dbc62e436e72873290478185d0
