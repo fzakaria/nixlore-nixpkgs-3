@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add support for tuxedo-keyboard LED backlighting.
-Date: Tue, 24 Dec 2019 23:46:57 +0000
-Message-ID: <73885.r336278827@nixpkgs.nixlore.dev>
-In-Reply-To: <73885@nixpkgs.nixlore.dev>
-References: <73885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/awstats: refactor module
+Date: Tue, 24 Dec 2019 23:57:01 +0000
+Message-ID: <73959.merged.1577231821@nixpkgs.nixlore.dev>
+In-Reply-To: <73959@nixpkgs.nixlore.dev>
+References: <73959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73885#pullrequestreview-336278827
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73959
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 08bd639a9258bae44fba182f5e9f8e632dddb64a.
