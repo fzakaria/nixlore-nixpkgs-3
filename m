@@ -1,25 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] restya-board: further fix for functionality
-Date: Tue, 24 Dec 2019 01:26:23 +0000
-Message-ID: <76315.rc361039320@nixpkgs.nixlore.dev>
-In-Reply-To: <76315.patch.ca88e5a03aeb@nixpkgs.nixlore.dev>
-References: <76315@nixpkgs.nixlore.dev> <76315.patch.ca88e5a03aeb@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2019 01:26:30 +0000
+Message-ID: <76315.r336053389@nixpkgs.nixlore.dev>
+In-Reply-To: <76315@nixpkgs.nixlore.dev>
+References: <76315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315#discussion_r361039320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315#pullrequestreview-336053389
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
-> @@ -305,9 +305,9 @@ in
->          mkdir -m 0750 -p "${cfg.dataDir}/client/img"
->          cp -r "${pkgs.restya-board}/media/"* "${cfg.dataDir}/media"
->          cp -r "${pkgs.restya-board}/client/img/"* "${cfg.dataDir}/client/img"
-> -        chown "${cfg.user}"."${cfg.group}" "${cfg.dataDir}"
-> -        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/media"
-> -        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/client/img"
-> +        chown "${cfg.user}":"${cfg.group}" "${cfg.dataDir}"
-
-What is the purpose of `.` -> `:`?
+Changes requested.
