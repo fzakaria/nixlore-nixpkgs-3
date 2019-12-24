@@ -1,32 +1,22 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.internetarchive: make backports_csv universal dep
-Date: Tue, 24 Dec 2019 23:20:27 +0000
-Message-ID: <76463.patch.ef5b23f36efe@nixpkgs.nixlore.dev>
-In-Reply-To: <76463@nixpkgs.nixlore.dev>
-References: <76463@nixpkgs.nixlore.dev>
+Subject: geckodriver update to 0.26
+Date: Tue, 24 Dec 2019 23:21:54 +0000
+Message-ID: <76464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76463/commits/ef5b23f36efed3124d51c29727a8be082c2e34a9
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76464
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/internetarchive/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+geckodriver is currently stuck at 0.22 because the packaging changed to remove the Cargo.lock file. The recommended way to get the source now is to checkout the mozilla-central megarepo and build the testing/geckodriver folder. 
 
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index afd60daf035f..6b393aea1e79 100644
---- a/pkgs/development/python-modules/internetarchive/default.nix
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -24,7 +24,8 @@ buildPythonPackage rec {
-     args
-     schema
-     setuptools
--  ] ++ lib.optional (!isPy3k) backports_csv;
-+    backports_csv
-+  ];
- 
-   checkInputs = [ pytest responses glibcLocales ];
- 
+It doesn't seem like a good idea to clone the whole mozilla megarepo to get the source so perhaps the only way to unstick this issue is to package the binary instead.
+
+See #35301 for some discussion about this already.
+
+Any opinion @das-g ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76464
