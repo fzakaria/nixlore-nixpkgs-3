@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pyutilib: 5.7.1 -> 5.7.2
-Date: Tue, 24 Dec 2019 11:02:04 +0000
-Message-ID: <76383.patch.4b40c54061f2@nixpkgs.nixlore.dev>
-In-Reply-To: <76383@nixpkgs.nixlore.dev>
-References: <76383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
+Date: Tue, 24 Dec 2019 11:08:13 +0000
+Message-ID: <76317.rc361139435@nixpkgs.nixlore.dev>
+In-Reply-To: <76317.rc361043888@nixpkgs.nixlore.dev>
+References: <76317@nixpkgs.nixlore.dev> <76317.rc361043888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76383/commits/4b40c54061f242fa9f63ac0b320220e5a3abc137
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361139435
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyutilib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+> @@ -5,36 +5,24 @@
+> [...]
+>      owner = "sadko4u";
+>      repo = pname;
+>      rev = "${pname}-${version}";
+> -    sha256 = "09gmwzh1gq1q2lxn8fc1bpdh02h8vr7r0i040c1nx256wgfsarqb";
+> +    sha256 = "00mhrr873kgcnqy3q0yi1r5zacfcvz7fqpzsmfhw5d095jm970al";
+>    };
+>  
+>    nativeBuildInputs = [ pkgconfig php expat ];
 
-diff --git a/pkgs/development/python-modules/pyutilib/default.nix b/pkgs/development/python-modules/pyutilib/default.nix
-index 8d9157fd7fba..e9397ad6fa8b 100644
---- a/pkgs/development/python-modules/pyutilib/default.nix
-+++ b/pkgs/development/python-modules/pyutilib/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyutilib";
--  version = "5.7.1";
-+  version = "5.7.2";
- 
-   src = fetchPypi {
-     pname = "PyUtilib";
-     inherit version;
--    sha256 = "1m5ijc5qmv8hg4yj496ix77hbcf7ylk4sa98ym53sfsyz0mg3kxr";
-+    sha256 = "0bdb5hlj6kyb9m3xnpxzasfv5psnxfj21qx6md8ym8zkcqyq1qs5";
-   };
- 
-   propagatedBuildInputs = [
+Good catch!
