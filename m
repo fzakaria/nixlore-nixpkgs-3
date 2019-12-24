@@ -1,15 +1,39 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: 1.3.7 -> 1.3.8
-Date: Tue, 24 Dec 2019 23:41:34 +0000
-Message-ID: <76406.c568811274@nixpkgs.nixlore.dev>
-In-Reply-To: <76406@nixpkgs.nixlore.dev>
-References: <76406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spamassassin: use /etc/mail/spamassassin for config
+Date: Tue, 24 Dec 2019 23:41:59 +0000
+Message-ID: <76466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76406#issuecomment-568811274
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76466
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, tested VNC and RDP. Fixes #76350.
+###### Motivation for this change
+
+Using a custom path in the Nix store meant that users of the module
+couldn't add their own config files, which is a desirable feature.  I
+don't think avoiding /etc buys us anything.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76466
+base-commit: 0129b95b13e2cb9a5c304915712692c212f3dec5
