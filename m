@@ -1,29 +1,27 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shellFor: Refactor for consistency and cross
-Date: Tue, 24 Dec 2019 05:44:25 +0000
-Message-ID: <76349.rc361070937@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2019 05:46:34 +0000
+Message-ID: <76349.rc361071226@nixpkgs.nixlore.dev>
 In-Reply-To: <76349.patch.7d67db391991@nixpkgs.nixlore.dev>
 References: <76349@nixpkgs.nixlore.dev> <76349.patch.7d67db391991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76349#discussion_r361070937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76349#discussion_r361071226
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -477,13 +516,47 @@ stdenv.mkDerivation ({
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -281,46 +281,28 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
 > [...]
-> +          mkDrvArgs.nativeBuildInputs or [];
-> +        buildInputs =
-> +          otherBuildInputsSystem ++
-> +          mkDrvArgs.buildInputs or [];
-> +        phases = ["installPhase"];
-> +        installPhase = "echo $nativeBuildInputs $buildInputs > $out";
-> +        LANG = "en_US.UTF-8";
-> +        LOCALE_ARCHIVE = stdenv.lib.optionalString (stdenv.hostPlatform.libc == "glibc") "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+> -          else "${ghcEnv}/lib/${ghcCommand}-${ghc.version}";
+> -      });
+> +        combinedPackages = pkgs.lib.filter
+> +          (input: pkgs.lib.all (p: input.outPath or null != p.outPath) selected);
+> +
+> +        packageInputs = pkgs.lib.zipAttrsWith
+> +          (_: pkgs.lib.concatMap combinedPackages)
+> +          (map getBuildInputs selected);
 
-As far as I understand, if we're cross compiling, this shell derivation is meant to be run on the host system.
-
-In that case, doesn't it make more sense to pull `glibcLocales` from normal `pkgs` instead of `buildPackages`?
+Could you add a comment on `combinedPackages` and `packageInputs` that explains exactly what they contain?
