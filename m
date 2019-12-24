@@ -1,17 +1,37 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.GLUT: Fix freeglut.pc -> glut.pc
-Date: Tue, 24 Dec 2019 00:44:13 +0000
-Message-ID: <76073.c568615215@nixpkgs.nixlore.dev>
-In-Reply-To: <76073@nixpkgs.nixlore.dev>
-References: <76073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gr-osmosdr: 2018-08-15 -> 0.1.5
+Date: Tue, 24 Dec 2019 00:46:11 +0000
+Message-ID: <76335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76073#issuecomment-568615215
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76335
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought that the above should be documented, but found that it is already documented here:
+###### Motivation for this change
+Switch back to release. This is merely a cosmetic change as the sources only add a single commit setting a version number.
 
-https://github.com/NixOS/nixpkgs/blob/30871438708dacd3e912915905d259d98a4724d6/pkgs/development/haskell-modules/configuration-nix.nix#L467-L477
+See http://git.osmocom.org/gr-osmosdr/log/?h=gr3.7
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @betaboon @bjornfor @greydot
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76335
+base-commit: 30871438708dacd3e912915905d259d98a4724d6
