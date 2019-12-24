@@ -1,50 +1,27 @@
-From: "jamescostian" <jamescostian@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE Partition Manager not running with sudo
-Date: Tue, 24 Dec 2019 15:43:14 +0000
-Message-ID: <76415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
+Date: Tue, 24 Dec 2019 15:51:14 +0000
+Message-ID: <76317.rc361191003@nixpkgs.nixlore.dev>
+In-Reply-To: <76317.patch.5aa18d71ff97@nixpkgs.nixlore.dev>
+References: <76317@nixpkgs.nixlore.dev> <76317.patch.5aa18d71ff97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76415
-X-GitHub-Login: jamescostian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361191003
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If you open KDE Partition Manager using its ```.desktop``` file, it tells you that you aren't running it as root, and you won't be able to make any changes with it (rendering the program useless). The only workaround is running ```sudo partitionmanager``` (which is probably unintuitive to people with less linux experience) or changing the ```.desktop``` file (a bad idea when you want Nix to manage your system)
+> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+> @@ -1,40 +1,28 @@
+> [...]
+>      rev = "${pname}-${version}";
+> -    sha256 = "09gmwzh1gq1q2lxn8fc1bpdh02h8vr7r0i040c1nx256wgfsarqb";
+> +    sha256 = "00mhrr873kgcnqy3q0yi1r5zacfcvz7fqpzsmfhw5d095jm970al";
+>    };
+>  
+> -  nativeBuildInputs = [ pkgconfig php expat ];
+> +  nativeBuildInputs = [ pkgconfig php ];
+>    buildInputs = [ jack2Full libsndfile libGLU libGL lv2 cairo ladspaH makeWrapper ];
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install ```partition-manager``` by adding it to your ```environment.systemPackages```
-2. Run the ```.desktop``` file (e.g. in KDE, click on the start menu in the bottom left, type in partition manager, and click on the program)
-
-**Expected behavior**
-Use ```pkexec``` when clicking the ```.destop``` file for a seamless experience
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/1456118/71418739-b4fdb400-2631-11ea-94a4-9a10f7400cbe.png)
-
-**Additional context**
-The message mentions ```kdesu``` so I tried adding it to ```environment.systemPackages``` by hand, but that did not work.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.90, NixOS, 19.09.1682.bfdae0860e4 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1682.bfdae0860e4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76415
+Could you also move `makeWrapper` to `nativeBuildInputs`.
