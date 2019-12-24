@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.21.16 -> 0.21.17
-Date: Tue, 24 Dec 2019 04:44:30 +0000
-Message-ID: <76330.r336081319@nixpkgs.nixlore.dev>
-In-Reply-To: <76330@nixpkgs.nixlore.dev>
-References: <76330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-annex: fix darwin build
+Date: Tue, 24 Dec 2019 04:46:58 +0000
+Message-ID: <76342.c568651562@nixpkgs.nixlore.dev>
+In-Reply-To: <76342@nixpkgs.nixlore.dev>
+References: <76342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76330#pullrequestreview-336081319
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76342#issuecomment-568651562
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@veprbl Since it only affects Darwin, it is probably fine to merge into master, but we usually merge Haskell-related changes into `haskell-updates`.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+----------------------------------------------------------------------------------------
+
+This looks good to me, and it builds on darwin, so I think it is good to merge in.
