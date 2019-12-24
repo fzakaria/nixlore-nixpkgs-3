@@ -1,40 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdma-core: 26.1 -> 27.0
-Date: Tue, 24 Dec 2019 15:34:42 +0000
-Message-ID: <76413.patch.3923fbd34b96@nixpkgs.nixlore.dev>
-In-Reply-To: <76413@nixpkgs.nixlore.dev>
-References: <76413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 4.6 -> 4.7
+Date: Tue, 24 Dec 2019 15:37:55 +0000
+Message-ID: <76414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76413/commits/3923fbd34b96acfa0ae32a06f111224e0a1ff618
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76414
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rdma-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://lists.gnu.org/archive/html/info-gnu/2019-12/msg00005.html
+for release information.
 
-diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
-index 2162db25c86e..b16b230ce27d 100644
---- a/pkgs/os-specific/linux/rdma-core/default.nix
-+++ b/pkgs/os-specific/linux/rdma-core/default.nix
-@@ -4,7 +4,7 @@
- } :
- 
- let
--  version = "26.1";
-+  version = "27.0";
- 
- in stdenv.mkDerivation {
-   pname = "rdma-core";
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation {
-     owner = "linux-rdma";
-     repo = "rdma-core";
-     rev = "v${version}";
--    sha256 = "1zb1y70ff8yy7rdl4gh2jx1gpja5hrbsh8gfi9fsxkz2rv1234r0";
-+    sha256 = "04mhcrcmbwxcjhswlkhnr6m5nl2389jgjv6aqhd4v0x555cwnfvw";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig pandoc docutils makeWrapper ];
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X} Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76414
+base-commit: 826d61e5d9602969092fb129c7e0944a2a91249a
