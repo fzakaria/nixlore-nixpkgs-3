@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] slurm: 19.05.4.1 -> 19.05.5.1
-Date: Tue, 24 Dec 2019 18:06:30 +0000
-Message-ID: <76425.patch.f0f714d0fb17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/slurm: fix perl->python conversion bug
+Date: Tue, 24 Dec 2019 18:06:31 +0000
+Message-ID: <76425.patch.5041e1d84880@nixpkgs.nixlore.dev>
 In-Reply-To: <76425@nixpkgs.nixlore.dev>
 References: <76425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76425/commits/f0f714d0fb17adc669fb19d9c7a5a680b1afb5f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76425/commits/5041e1d8488015b2875ee8ae322563c1b7da5822
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/slurm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 8eb8437b0d51..637ac0607db1 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
+index 17527378cf0a..d0e62d15437c 100644
+--- a/nixos/tests/slurm.nix
++++ b/nixos/tests/slurm.nix
+@@ -119,7 +119,7 @@ in {
  
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "19.05.4.1";
-+  version = "19.05.5.1";
+   with subtest("can_start_slurmctld"):
+       control.succeed("systemctl restart slurmctld")
+-      control.waitForUnit("slurmctld.service")
++      control.wait_for_unit("slurmctld.service")
  
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "07ydjda2dl9casz8hh91jlxdyc67mj4af1l2gq3gkzi4397azzz6";
-+    sha256 = "0f0gv3sirp6sxdrbwydsbcqicjbmrpm58yhgbsar8v6nx3g6y3hx";
-   };
- 
-   outputs = [ "out" "dev" ];
+   with subtest("can_start_slurmd"):
+       for node in [node1, node2, node3]:
