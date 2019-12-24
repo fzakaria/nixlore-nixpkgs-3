@@ -1,27 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
-Date: Tue, 24 Dec 2019 11:08:13 +0000
-Message-ID: <76317.rc361139435@nixpkgs.nixlore.dev>
-In-Reply-To: <76317.rc361043888@nixpkgs.nixlore.dev>
-References: <76317@nixpkgs.nixlore.dev> <76317.rc361043888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add NVIDIA licenses
+Date: Tue, 24 Dec 2019 11:08:44 +0000
+Message-ID: <76233.rc361139543@nixpkgs.nixlore.dev>
+In-Reply-To: <76233.rc360863426@nixpkgs.nixlore.dev>
+References: <76233@nixpkgs.nixlore.dev> <76233.rc360863426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361139435
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r361139543
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-> @@ -5,36 +5,24 @@
-> [...]
->      owner = "sadko4u";
->      repo = pname;
->      rev = "${pname}-${version}";
-> -    sha256 = "09gmwzh1gq1q2lxn8fc1bpdh02h8vr7r0i040c1nx256wgfsarqb";
-> +    sha256 = "00mhrr873kgcnqy3q0yi1r5zacfcvz7fqpzsmfhw5d095jm970al";
->    };
->  
->    nativeBuildInputs = [ pkgconfig php expat ];
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -52,7 +52,7 @@ stdenv.mkDerivation {
+>    meta = with stdenv.lib; {
+>      description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
+>      homepage = "https://developer.nvidia.com/cudnn";
+> -    license = licenses.unfree;
 
-Good catch!
+Point 1 seems to be a show stopper. A derivation that only contains the redistributable parts of the SDK  would not satisfy 1. The whole closure might though fulfill 1(?) 
+
+Maybe @bhipple or @matthewbauer have an idea here?
