@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.xmlschema: 1.0.16 -> 1.0.17
-Date: Tue, 24 Dec 2019 10:46:05 +0000
-Message-ID: <76381.patch.aef555624a49@nixpkgs.nixlore.dev>
-In-Reply-To: <76381@nixpkgs.nixlore.dev>
-References: <76381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
+Date: Tue, 24 Dec 2019 10:46:07 +0000
+Message-ID: <76321.rc361135060@nixpkgs.nixlore.dev>
+In-Reply-To: <76321.patch.11a2d3925b9a@nixpkgs.nixlore.dev>
+References: <76321@nixpkgs.nixlore.dev> <76321.patch.11a2d3925b9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76381/commits/aef555624a4935a7e982924c3ce0141a63ef5748
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361135060
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/pulseaudio/qpaeq.nix b/pkgs/servers/pulseaudio/qpaeq.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  version = "13.0";
+> +
+> +  /* src = fetchurl {
+> +    url = "http://freedesktop.org/software/pulseaudio/releases/pulseaudio-${version}.tar.xz";
+> +    sha256 = "0mw0ybrqj7hvf8lqs5gjzip464hfnixw453lr0mqzlng3b5266wn";
+> +  }; */
+> +
+> +  src = ./.;
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index 19e2ed953288..81a5a94abf9e 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -4,14 +4,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.0.16";
-+  version = "1.0.17";
-   pname = "xmlschema";
- 
-   src = fetchFromGitHub {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "v${version}";
--    sha256 = "0mxvpafkaxib3qiz3zl7fbsgjaq9hbx4kb0w646azwhg7n7nxghj";
-+    sha256 = "0wbz243q8028ljnh6nq3kxawiwpg5p2bwg1b23ibf7zbrhazcj4k";
-   };
- 
-   propagatedBuildInputs = [ elementpath ];
+This sounds wrong to me... :confused: ... reasoning?
