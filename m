@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pangox_compat: drop
-Date: Tue, 24 Dec 2019 19:32:26 +0000
-Message-ID: <76412.c568794709@nixpkgs.nixlore.dev>
-In-Reply-To: <76412@nixpkgs.nixlore.dev>
-References: <76412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.tiledb: 0.5.0 -> 0.5.2
+Date: Tue, 24 Dec 2019 19:37:30 +0000
+Message-ID: <76388.r336264638@nixpkgs.nixlore.dev>
+In-Reply-To: <76388@nixpkgs.nixlore.dev>
+References: <76388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76412#issuecomment-568794709
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76388#pullrequestreview-336264638
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixos-rebuild-failed-pango-compat-bug/5203/6
+LGTM
+
+```
+[4 built, 1 copied (5.4 MiB), 0.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/76388
+2 package were built:
+python37Packages.tiledb python38Packages.tiledb
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
