@@ -1,38 +1,78 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sway: add programs.sway.extraOptions
-Date: Tue, 24 Dec 2019 19:25:16 +0000
-Message-ID: <76437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sway: add programs.sway.extraOptions
+Date: Tue, 24 Dec 2019 19:25:17 +0000
+Message-ID: <76437.patch.ad8a430a3ae9@nixpkgs.nixlore.dev>
+In-Reply-To: <76437@nixpkgs.nixlore.dev>
+References: <76437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76437/commits/ad8a430a3ae9d12508b26825ff2286dfd228cbb2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Needed after Optimus PR #66601
-In fact sway runs on Intel card in such setup, but it detects nvidia drivers alongside and so refuses to start without magic argument
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @primeos
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76437
-base-commit: 75f9b2f91f721bf5a4be1928a033af2b901ac191
+ nixos/modules/programs/sway.nix                  | 16 ++++++++++++++++
+ .../window-managers/sway/wrapper.nix             |  7 ++++---
+ 2 files changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+index e2a4018e9023..33e252be45f8 100644
+--- a/nixos/modules/programs/sway.nix
++++ b/nixos/modules/programs/sway.nix
+@@ -28,6 +28,7 @@ let
+ 
+   swayPackage = pkgs.sway.override {
+     extraSessionCommands = cfg.extraSessionCommands;
++    extraOptions = cfg.extraOptions;
+     withBaseWrapper = cfg.wrapperFeatures.base;
+     withGtkWrapper = cfg.wrapperFeatures.gtk;
+   };
+@@ -67,6 +68,21 @@ in {
+       '';
+     };
+ 
++    extraOptions = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      example = [
++        "--verbose"
++        "--debug"
++        "--unsupported-gpu"
++        "--my-next-gpu-wont-be-nvidia"
++      ];
++      description = ''
++        Command line arguments passed to launch Sway. Please DO NOT report
++        issues if you use an unsupported GPU (proprietary drivers).
++      '';
++    };
++
+     extraPackages = mkOption {
+       type = with types; listOf package;
+       default = with pkgs; [
+diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+index bd59ac5fa459..7c59b8b7cde4 100644
+--- a/pkgs/applications/window-managers/sway/wrapper.nix
++++ b/pkgs/applications/window-managers/sway/wrapper.nix
+@@ -3,6 +3,7 @@
+ , makeWrapper, symlinkJoin, writeShellScriptBin
+ , withBaseWrapper ? true, extraSessionCommands ? "", dbus
+ , withGtkWrapper ? false, wrapGAppsHook, gdk-pixbuf
++, extraOptions ? [] # E.g.: [ "--verbose" ]
+ }:
+ 
+ assert extraSessionCommands != "" -> withBaseWrapper;
+@@ -39,9 +40,9 @@ in symlinkJoin {
+     export dontWrapGApps=true
+     ${optionalString withGtkWrapper "wrapGAppsHook"}
+     wrapProgram $out/bin/sway \
+-      --prefix PATH : "${swaybg}/bin" ${optionalString withGtkWrapper ''\
+-        "''${gappsWrapperArgs[@]}"
+-      ''}
++      --prefix PATH : "${swaybg}/bin" \
++      ${optionalString withGtkWrapper ''"''${gappsWrapperArgs[@]}"''} \
++      ${optionalString (extraOptions != []) "${concatMapStrings (x: " --add-flags " + x) extraOptions}"}
+   '';
+ 
+   passthru.providedSessions = [ "sway" ];
