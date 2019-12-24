@@ -1,25 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] restya-board: further fix for functionality
-Date: Tue, 24 Dec 2019 04:50:12 +0000
-Message-ID: <76315.rc361064314@nixpkgs.nixlore.dev>
-In-Reply-To: <76315.rc361039320@nixpkgs.nixlore.dev>
-References: <76315@nixpkgs.nixlore.dev> <76315.rc361039320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offlineimap: 7.3.0 -> 7.3.2
+Date: Tue, 24 Dec 2019 04:55:36 +0000
+Message-ID: <76353.c568652883@nixpkgs.nixlore.dev>
+In-Reply-To: <76353@nixpkgs.nixlore.dev>
+References: <76353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315#discussion_r361064314
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76353#issuecomment-568652883
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
-> @@ -305,9 +305,9 @@ in
->          mkdir -m 0750 -p "${cfg.dataDir}/client/img"
->          cp -r "${pkgs.restya-board}/media/"* "${cfg.dataDir}/media"
->          cp -r "${pkgs.restya-board}/client/img/"* "${cfg.dataDir}/client/img"
-> -        chown "${cfg.user}"."${cfg.group}" "${cfg.dataDir}"
-> -        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/media"
-> -        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/client/img"
-> +        chown "${cfg.user}":"${cfg.group}" "${cfg.dataDir}"
-
-Fair enough. `.` is legacy, so OK.
+Here is another pr for offlineimap, #76347, could someone test it?
