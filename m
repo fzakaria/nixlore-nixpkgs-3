@@ -1,26 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.twilio: 6.33.1 -> 6.35.1
-Date: Tue, 24 Dec 2019 19:47:15 +0000
-Message-ID: <76382.r336265482@nixpkgs.nixlore.dev>
-In-Reply-To: <76382@nixpkgs.nixlore.dev>
-References: <76382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
+Date: Tue, 24 Dec 2019 19:48:55 +0000
+Message-ID: <76317.rc361218449@nixpkgs.nixlore.dev>
+In-Reply-To: <76317.rc361191926@nixpkgs.nixlore.dev>
+References: <76317@nixpkgs.nixlore.dev> <76317.rc361191926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76382#pullrequestreview-336265482
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361218449
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+> @@ -154,6 +142,5 @@ stdenv.mkDerivation rec {
+>        homepage = https://lsp-plug.in;
+>        maintainers = with maintainers; [ magnetophon ];
+>        license = licenses.gpl2;
+> -      platforms = [ "x86_64-linux" ];
 
-LGTM
-
-```
-[5 built, 2 copied (0.4 MiB), 0.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/76382
-3 package were built:
-python27Packages.twilio python37Packages.twilio python38Packages.twilio
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Does not seem to build on Darwin https://logs.nix.ci/?key=nixos/nixpkgs.76317&attempt_id=39ed18c1-8ad6-47d2-a68b-e16a5fecab6d
