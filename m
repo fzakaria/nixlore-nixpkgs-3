@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moosefs: 3.0.107 -> 3.0.109
-Date: Tue, 24 Dec 2019 01:56:13 +0000
-Message-ID: <76341.patch.324a7ede05b7@nixpkgs.nixlore.dev>
-In-Reply-To: <76341@nixpkgs.nixlore.dev>
-References: <76341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
+Date: Tue, 24 Dec 2019 02:03:06 +0000
+Message-ID: <76317.rc361043888@nixpkgs.nixlore.dev>
+In-Reply-To: <76317.patch.5aa18d71ff97@nixpkgs.nixlore.dev>
+References: <76317@nixpkgs.nixlore.dev> <76317.patch.5aa18d71ff97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76341/commits/324a7ede05b7e8ff937783edc8c7126d2f0a0be5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361043888
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/moosefs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+> @@ -5,36 +5,24 @@
+> [...]
+>      owner = "sadko4u";
+>      repo = pname;
+>      rev = "${pname}-${version}";
+> -    sha256 = "09gmwzh1gq1q2lxn8fc1bpdh02h8vr7r0i040c1nx256wgfsarqb";
+> +    sha256 = "00mhrr873kgcnqy3q0yi1r5zacfcvz7fqpzsmfhw5d095jm970al";
+>    };
+>  
+>    nativeBuildInputs = [ pkgconfig php expat ];
 
-diff --git a/pkgs/tools/filesystems/moosefs/default.nix b/pkgs/tools/filesystems/moosefs/default.nix
-index e9dc2c1f37cd..5d3c2d15fb2d 100644
---- a/pkgs/tools/filesystems/moosefs/default.nix
-+++ b/pkgs/tools/filesystems/moosefs/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "moosefs";
--  version = "3.0.107";
-+  version = "3.0.109";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "18mw7a1by8l09fb2pan6zak29bcrgbf5zgfzrlw3c203yawqbx3k";
-+    sha256 = "1pwackc511fzx28w3an5qk738ykhpspvc1063w2hv901f213xjzw";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
+expat seems to be no longer used.
