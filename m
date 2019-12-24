@@ -1,15 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dablin: 1.11.0 -> 1.12.0
-Date: Tue, 24 Dec 2019 01:17:49 +0000
-Message-ID: <76337.merged.1577150269@nixpkgs.nixlore.dev>
-In-Reply-To: <76337@nixpkgs.nixlore.dev>
-References: <76337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] restya-board: further fix for functionality
+Date: Tue, 24 Dec 2019 01:26:03 +0000
+Message-ID: <76315.rc361039291@nixpkgs.nixlore.dev>
+In-Reply-To: <76315.patch.ca88e5a03aeb@nixpkgs.nixlore.dev>
+References: <76315@nixpkgs.nixlore.dev> <76315.patch.ca88e5a03aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76337
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315#discussion_r361039291
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0cd9a0e4c86d2dc8750683909a43e60abaa5a71.
+> diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
+> @@ -285,7 +285,7 @@ in
+>            sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', 'restya');/g" "${runDir}/server/php/config.inc.php"
+>          '' else ''
+>            sed -i "s/^.*'R_DB_HOST'.*$/define('R_DB_HOST', '${cfg.database.host}');/g" "${runDir}/server/php/config.inc.php"
+> -          sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', ${if cfg.database.passwordFile == null then "''" else "'file_get_contents(${cfg.database.passwordFile})'"});/g" "${runDir}/server/php/config.inc.php
+> +          sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', ${if cfg.database.passwordFile == null then "''" else "'${builtins.replaceStrings ["\n"] [""] (builtins.readFile cfg.database.passwordFile)}');/g"}" "${runDir}/server/php/config.inc.php"
+
+`builtins.readFile` would read the file into the nix store, making the `passwordFile` viewable by all users on the machine.
