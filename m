@@ -1,37 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 8.1.2407 -> 8.2.0033
-Date: Tue, 24 Dec 2019 23:08:01 +0000
-Message-ID: <76459.patch.3f8b2f1614aa@nixpkgs.nixlore.dev>
-In-Reply-To: <76459@nixpkgs.nixlore.dev>
-References: <76459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapper: 0.8.6 -> 0.8.7
+Date: Tue, 24 Dec 2019 23:08:46 +0000
+Message-ID: <76460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76459/commits/3f8b2f1614aa12422c312814d01a0f52381353ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76460
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Regular update
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index ceecfa73ce4c..86f877e7937d 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.1.2407";
-+  version = "8.2.0033";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "1h23lncm8py0ip8p61y8hivmnd8fzf8xpwpkd73d3a3fpiyd2yx8";
-+    sha256 = "07w1n01rgnbka8bf5f0brrk0hbvr1qpv4rwis3sp0v0x2xrcf4wk";
-   };
- 
-   enableParallelBuilding = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76460
+base-commit: d5bbb86bcb70cf3a5b252bd5d6d7d17b3e7921eb
