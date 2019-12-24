@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpgtk: 6.0.11 -> 6.0.12
-Date: Tue, 24 Dec 2019 21:59:14 +0000
-Message-ID: <76454.patch.8ce6eacbf345@nixpkgs.nixlore.dev>
-In-Reply-To: <76454@nixpkgs.nixlore.dev>
-References: <76454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sway: add programs.sway.extraOptions
+Date: Tue, 24 Dec 2019 22:02:43 +0000
+Message-ID: <76437.r336273626@nixpkgs.nixlore.dev>
+In-Reply-To: <76437@nixpkgs.nixlore.dev>
+References: <76437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76454/commits/8ce6eacbf345a8f65c298fa850111e1267bae6c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76437#pullrequestreview-336273626
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/wpgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hm, tbh I'm not sure what do think of this. I guess this is only/mainly relevant when using the session file with a login manager.
 
-diff --git a/pkgs/tools/X11/wpgtk/default.nix b/pkgs/tools/X11/wpgtk/default.nix
-index fce3df19718c..f85878528dbd 100644
---- a/pkgs/tools/X11/wpgtk/default.nix
-+++ b/pkgs/tools/X11/wpgtk/default.nix
-@@ -3,13 +3,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "wpgtk";
--  version = "6.0.11";
-+  version = "6.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "deviantfero";
-     repo = "wpgtk";
-     rev = version;
--    sha256 = "0da4gj54c361a0bicrjhhb9bp9yr5lx7p1knrsc4dykap1xn23vi";
-+    sha256 = "1wqdjq3pjgwb1da549izw3bzi1bk6q7d1hjw3i2zg5nhig1vvxw6";
-   };
- 
-   buildInputs = [
+It might be better to add an option like `extraOptions` (string or e.g. list of strings) to keep it more generic and add examples for `verbose`, `debug`, `unsupported-gpu` (proprietary AMD), and `my-next-gpu-wont-be-nvidia` ([Nvidia](https://itsfoss.com/wp-content/uploads/2012/09/Linus-Torvalds-Fuck-You-Nvidia.jpg)).
+
+> In fact sway runs on Intel card in such setup, but it detects nvidia drivers alongside and so refuses to start without magic argument
+
+If it does indeed run without proprietary drivers this could qualify for a bug report I guess (maybe one should ask very politely though, especially if the name of a certain company (it who must not be named) is mentioned, which might cause "discomfort" for some readers).
