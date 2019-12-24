@@ -1,37 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "yipengsun" <yipengsun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procps: 3.3.15 -> 3.3.16
-Date: Tue, 24 Dec 2019 07:08:41 +0000
-Message-ID: <76364.patch.ffce570457dc@nixpkgs.nixlore.dev>
-In-Reply-To: <76364@nixpkgs.nixlore.dev>
-References: <76364@nixpkgs.nixlore.dev>
+Subject: ROOT 6.18.04 requires clang++?
+Date: Tue, 24 Dec 2019 07:10:09 +0000
+Message-ID: <76365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76364/commits/ffce570457dcbc5781bd08282d24f65bf9c17785
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76365
+X-GitHub-Login: yipengsun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/procps-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+I just installed `root` on my macOS 10.15. when launching `root` from the command line, I got a pop-up window:
 
-diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index 1f39a99ea0bf..62a6b645c2c4 100644
---- a/pkgs/os-specific/linux/procps-ng/default.nix
-+++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -14,12 +14,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "procps";
--  version = "3.3.15";
-+  version = "3.3.16";
- 
-   # The project's releases are on SF, but git repo on gitlab.
-   src = fetchurl {
-     url = "mirror://sourceforge/procps-ng/procps-ng-${version}.tar.xz";
--    sha256 = "0r84kwa5fl0sjdashcn4vh7hgfm7ahdcysig3mcjvpmkzi7p9g8h";
-+    sha256 = "1br0g93ysqhlv13i1k4lfbimsgxnpy5rgs4lxfc9rkzdbpbaqplj";
-   };
- 
-   buildInputs = [ ncurses ]
+```
+The "clang++" command requires the command line developer tools. Would you like to install the tools now?
+```
+
+But `root` itself seems to be launching fine. I'm using `nixpkgs-unstable` channel.
+
+In my nix configuration, I listed `gcc` but not `clang` (they seems to be mutually exclusive). @veprbl any ideas?
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-env -i gcc root`
+2. `root -b`
+
+**Expected behavior**
+`root` launch properly without the pop-up window.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76365
