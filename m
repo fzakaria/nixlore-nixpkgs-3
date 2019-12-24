@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remmina RDP plugin does not load
-Date: Tue, 24 Dec 2019 23:38:24 +0000
-Message-ID: <76350.c568811124@nixpkgs.nixlore.dev>
-In-Reply-To: <76350@nixpkgs.nixlore.dev>
-References: <76350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unrar: 5.8.4 -> 5.8.5
+Date: Tue, 24 Dec 2019 23:40:54 +0000
+Message-ID: <76453.merged.1577230854@nixpkgs.nixlore.dev>
+In-Reply-To: <76453@nixpkgs.nixlore.dev>
+References: <76453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76350#issuecomment-568811124
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76453
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this was fixed in Remmina 1.3.8: https://gitlab.com/Remmina/Remmina/issues/2024
+Merged into master as e28074fe95094b068ba367d3565abccee2ea234c.
