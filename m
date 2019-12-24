@@ -1,22 +1,41 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
-Date: Tue, 24 Dec 2019 19:43:49 +0000
-Message-ID: <76317.rc361218035@nixpkgs.nixlore.dev>
-In-Reply-To: <76317.rc361191926@nixpkgs.nixlore.dev>
-References: <76317@nixpkgs.nixlore.dev> <76317.rc361191926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyomo: python2 no longer supported
+Date: Tue, 24 Dec 2019 19:44:43 +0000
+Message-ID: <76440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361218035
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76440
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-> @@ -154,6 +142,5 @@ stdenv.mkDerivation rec {
->        homepage = https://lsp-plug.in;
->        maintainers = with maintainers; [ magnetophon ];
->        license = licenses.gpl2;
-> -      platforms = [ "x86_64-linux" ];
+###### Motivation for this change
+follow up to #76383
 
-I don't know if it does. Let's find out!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+Nothing changed
+https://github.com/NixOS/nixpkgs/pull/76440
+$ nix-shell /home/jon/.cache/nix-review/pr-76440/shell.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76440
+base-commit: e587d64123cd9560173d180917c3d4d0c5140199
