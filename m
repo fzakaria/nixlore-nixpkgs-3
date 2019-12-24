@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quilter: 2.0.3 -> 2.0.4
-Date: Tue, 24 Dec 2019 11:21:29 +0000
-Message-ID: <76385.patch.a0b6ba597414@nixpkgs.nixlore.dev>
-In-Reply-To: <76385@nixpkgs.nixlore.dev>
-References: <76385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zsh-powerlevel10k: init at unstable-2019-12-19
+Date: Tue, 24 Dec 2019 11:26:29 +0000
+Message-ID: <76386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76385/commits/a0b6ba59741496d6e1e156d6d7aed680f7d1be3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76386
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/quilter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/quilter/default.nix b/pkgs/applications/editors/quilter/default.nix
-index d9c3bd0825de..02bfba9a8b39 100644
---- a/pkgs/applications/editors/quilter/default.nix
-+++ b/pkgs/applications/editors/quilter/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quilter";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "lainsce";
-     repo = pname;
-     rev = version;
--    sha256 = "13l8z3bchha4ax14s48pcqdxh8gnj4mlvv06lk9dwk9fplc93821";
-+    sha256 = "1vbckx4c2bklzxpqz332sjcyrx1xl1j0cp8778fvpl7x7mlnz460";
-   };
- 
-   nativeBuildInputs = [
+Powerlevel10k is a faster implementation of the popular powerlevel9k theme for zsh with fast git integration using gitstatusd, a custom implementation on top of it's own libgit2 fork. The latter two packages are already packaged and just needed bumping to work with the latest powerlevel10k theme.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mmlb (gitstatus maintainer)
+cc @flokli @andir @maralorn (p10k users)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76386
+base-commit: cc669a18fb75517a47604889ec9c275afc6dda1b
