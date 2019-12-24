@@ -1,26 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-powerlevel10k: init at unstable-2019-12-19
-Date: Tue, 24 Dec 2019 19:43:42 +0000
-Message-ID: <76386.c568795688@nixpkgs.nixlore.dev>
-In-Reply-To: <76386@nixpkgs.nixlore.dev>
-References: <76386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
+Date: Tue, 24 Dec 2019 19:43:49 +0000
+Message-ID: <76317.rc361218035@nixpkgs.nixlore.dev>
+In-Reply-To: <76317.rc361191926@nixpkgs.nixlore.dev>
+References: <76317@nixpkgs.nixlore.dev> <76317.rc361191926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76386#issuecomment-568795688
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361218035
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to enable this as suggested in the comment, but I get a big fat warning gitstatusd failed to initialize:
+> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+> @@ -154,6 +142,5 @@ stdenv.mkDerivation rec {
+>        homepage = https://lsp-plug.in;
+>        maintainers = with maintainers; [ magnetophon ];
+>        license = licenses.gpl2;
+> -      platforms = [ "x86_64-linux" ];
 
-```[ERROR]: gitstatus failed to initialize.
-
-  Your git prompt may disappear or become slow.
-
-  Run the following command to retry with extra diagnostics:
-
-    GITSTATUS_LOG_LEVEL=DEBUG gitstatus_start -s 1 -u 1 -d 1 -c 1 -m -1 -a POWERLEVEL9K
-```
-
-Unfortunately, when running that command, I don't get any output.
+I don't know if it does. Let's find out!
