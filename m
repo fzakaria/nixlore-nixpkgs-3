@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.polari: 3.34.0 -> 3.34.1
-Date: Tue, 24 Dec 2019 06:26:55 +0000
-Message-ID: <76359.patch.4aeb0f0058fd@nixpkgs.nixlore.dev>
-In-Reply-To: <76359@nixpkgs.nixlore.dev>
-References: <76359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] croc: 6.4.7 -> 6.4.8
+Date: Tue, 24 Dec 2019 06:41:10 +0000
+Message-ID: <76360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76359/commits/4aeb0f0058fdabfa9721a0f40d31da91399f8eaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76360
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/apps/polari/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/apps/polari/default.nix b/pkgs/desktops/gnome-3/apps/polari/default.nix
-index 0202821f7d55..02b476c2eea1 100644
---- a/pkgs/desktops/gnome-3/apps/polari/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/polari/default.nix
-@@ -5,13 +5,13 @@
- 
- let
-   pname = "polari";
--  version = "3.34.0";
-+  version = "3.34.1";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "09g2ylx2fwm55h28w0c03fxkdvlwmr2yc033m93c4acz1h30rjns";
-+    sha256 = "0wcfkib673fpys7hcpi5cqc0zgqzqmqvpzjzx4wwmim8lb121x5w";
-   };
- 
-   propagatedUserEnvPkgs = [ telepathy-idle telepathy-logger ];
+New version released, updates some dependencies.
+https://github.com/schollz/croc/releases/tag/v6.4.8
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76360
+base-commit: c7773d7dd68924a9ec1e75a7dc39e46e23f37cc5
