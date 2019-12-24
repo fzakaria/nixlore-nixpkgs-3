@@ -1,19 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-annex: fix darwin build
-Date: Tue, 24 Dec 2019 04:46:58 +0000
-Message-ID: <76342.c568651562@nixpkgs.nixlore.dev>
-In-Reply-To: <76342@nixpkgs.nixlore.dev>
-References: <76342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] restya-board: further fix for functionality
+Date: Tue, 24 Dec 2019 04:50:12 +0000
+Message-ID: <76315.rc361064314@nixpkgs.nixlore.dev>
+In-Reply-To: <76315.rc361039320@nixpkgs.nixlore.dev>
+References: <76315@nixpkgs.nixlore.dev> <76315.rc361039320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76342#issuecomment-568651562
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315#discussion_r361064314
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Since it only affects Darwin, it is probably fine to merge into master, but we usually merge Haskell-related changes into `haskell-updates`.
+> diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
+> @@ -305,9 +305,9 @@ in
+>          mkdir -m 0750 -p "${cfg.dataDir}/client/img"
+>          cp -r "${pkgs.restya-board}/media/"* "${cfg.dataDir}/media"
+>          cp -r "${pkgs.restya-board}/client/img/"* "${cfg.dataDir}/client/img"
+> -        chown "${cfg.user}"."${cfg.group}" "${cfg.dataDir}"
+> -        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/media"
+> -        chown -R "${cfg.user}"."${cfg.group}" "${cfg.dataDir}/client/img"
+> +        chown "${cfg.user}":"${cfg.group}" "${cfg.dataDir}"
 
-----------------------------------------------------------------------------------------
-
-This looks good to me, and it builds on darwin, so I think it is good to merge in.
+Fair enough. `.` is legacy, so OK.
