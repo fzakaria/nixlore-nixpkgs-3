@@ -1,22 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.10 -> 1.1.13
-Date: Tue, 24 Dec 2019 20:10:59 +0000
-Message-ID: <76317.rc361220253@nixpkgs.nixlore.dev>
-In-Reply-To: <76317.rc361191926@nixpkgs.nixlore.dev>
-References: <76317@nixpkgs.nixlore.dev> <76317.rc361191926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pangox_compat: drop
+Date: Tue, 24 Dec 2019 20:11:54 +0000
+Message-ID: <76412.c568798074@nixpkgs.nixlore.dev>
+In-Reply-To: <76412@nixpkgs.nixlore.dev>
+References: <76412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76317#discussion_r361220253
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76412#issuecomment-568798074
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-> @@ -154,6 +142,5 @@ stdenv.mkDerivation rec {
->        homepage = https://lsp-plug.in;
->        maintainers = with maintainers; [ magnetophon ];
->        license = licenses.gpl2;
-> -      platforms = [ "x86_64-linux" ];
-
-OK, changed it to linux.
+I think we're missing a throw in `aliases.nix` here.
