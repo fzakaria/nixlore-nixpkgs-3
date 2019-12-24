@@ -1,43 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openmodelica: remove pangox dependency
-Date: Tue, 24 Dec 2019 15:14:52 +0000
-Message-ID: <76412.patch.aee453e5c963@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pangox_compat: drop
+Date: Tue, 24 Dec 2019 15:14:53 +0000
+Message-ID: <76412.patch.88ec0a05e1bb@nixpkgs.nixlore.dev>
 In-Reply-To: <76412@nixpkgs.nixlore.dev>
 References: <76412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76412/commits/aee453e5c96338a7c9af720d027cd4d476b80945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76412/commits/88ec0a05e1bbce17940dd5ced8b45c9559f0a519
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was probably just a dependency of `gtkglext` since I cannot find any reference to `pangox` in the repo.
-
-But cannot verify build since it is broken.
 ---
- pkgs/applications/science/misc/openmodelica/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/pangox-compat/default.nix       | 21 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/libraries/pangox-compat/default.nix
 
-diff --git a/pkgs/applications/science/misc/openmodelica/default.nix b/pkgs/applications/science/misc/openmodelica/default.nix
-index 1a1ae3df9425..ed4101bdb47c 100644
---- a/pkgs/applications/science/misc/openmodelica/default.nix
-+++ b/pkgs/applications/science/misc/openmodelica/default.nix
-@@ -1,7 +1,7 @@
- {stdenv, fetchgit, fetchsvn, autoconf, automake, libtool, gfortran, clang, cmake, gnumake,
- hwloc, jre, liblapack, blas, hdf5, expat, ncurses, readline, qt4, webkitgtk, which,
- lp_solve, omniorb, sqlite, libatomic_ops, pkgconfig, file, gettext, flex, bison,
--doxygen, boost, openscenegraph, gnome2, pangox_compat, xorg, git, bash, gtk2, makeWrapper }:
-+doxygen, boost, openscenegraph, gnome2, xorg, git, bash, gtk2, makeWrapper }:
+diff --git a/pkgs/development/libraries/pangox-compat/default.nix b/pkgs/development/libraries/pangox-compat/default.nix
+deleted file mode 100644
+index 1ae2f1b81321..000000000000
+--- a/pkgs/development/libraries/pangox-compat/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, glib, pango, libX11 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "pangox-compat";
+-  version = "0.0.2";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0ip0ziys6mrqqmz4n71ays0kf5cs1xflj1gfpvs4fgy2nsrr482m";
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ glib pango libX11 ];
+-
+-  meta = {
+-    description = "A compatibility library for pango>1.30.*";
+-    homepage = "https://gitlab.gnome.org/Archive/pangox-compat";
+-    license = stdenv.lib.licenses.lgpl2Plus;
+-    platforms = stdenv.lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a460c520cf9d..503d7b46b956 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11671,8 +11671,6 @@ in
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   };
  
- let
+-  pangox_compat = callPackage ../development/libraries/pangox-compat { };
+-
+   gdata-sharp = callPackage ../development/libraries/gdata-sharp { };
  
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-   buildInputs = [autoconf cmake automake libtool gfortran clang gnumake
-     hwloc jre liblapack blas hdf5 expat ncurses readline qt4 webkitgtk which
-     lp_solve omniorb sqlite libatomic_ops pkgconfig file gettext flex bison
--    doxygen boost openscenegraph gnome2.gtkglext pangox_compat xorg.libXmu
-+    doxygen boost openscenegraph gnome2.gtkglext xorg.libXmu
-     git gtk2 makeWrapper];
- 
-   hardeningDisable = [ "format" ];
+   gdk-pixbuf = callPackage ../development/libraries/gdk-pixbuf { };
