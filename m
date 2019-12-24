@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] knock: init at 0.7.8
-Date: Tue, 24 Dec 2019 23:30:16 +0000
-Message-ID: <74793.rc361232157@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2019 23:30:30 +0000
+Message-ID: <74793.rc361232175@nixpkgs.nixlore.dev>
 In-Reply-To: <74793.patch.51a483525028@nixpkgs.nixlore.dev>
 References: <74793@nixpkgs.nixlore.dev> <74793.patch.51a483525028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74793#discussion_r361232157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74793#discussion_r361232175
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/security/knockd.nix b/nixos/modules/services/security/knockd.nix
 > @@ -0,0 +1,142 @@
 > [...]
-> +    options = with types; {
-> +      sequence = mkOption {
-> +        type = str;
-> +        description = "Specify the sequence of ports in the special knock.";
-> +        example = "7000,8000,9000";
+> +
+> +      seq_timeout = mkOption {
+> +        type = int;
+> +        description = "Time to wait for a sequence to complete in seconds.";
+> +        example = 10;
 > +      };
 > +
-> +      one_time_sequences = mkOption {
+> +      tcpflags = mkOption {
 
-Use camelCase for option names. Same for the others
+`tcpFlags`
