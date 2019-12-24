@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skrooge: 2.21.0 -> 2.21.1
-Date: Tue, 24 Dec 2019 17:26:28 +0000
-Message-ID: <76422.patch.c1e301b75510@nixpkgs.nixlore.dev>
-In-Reply-To: <76422@nixpkgs.nixlore.dev>
-References: <76422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
+Date: Tue, 24 Dec 2019 17:34:13 +0000
+Message-ID: <76321.rc361205236@nixpkgs.nixlore.dev>
+In-Reply-To: <76321.rc361134841@nixpkgs.nixlore.dev>
+References: <76321@nixpkgs.nixlore.dev> <76321.rc361134841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76422/commits/c1e301b75510491ecb10f22c16b4a89704517229
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361205236
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/skrooge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/pulseaudio/qpaeq.nix b/pkgs/servers/pulseaudio/qpaeq.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    '';
+> +
+> +  preFixup = ''
+> +    wrapQtApp $out/bin/qpaeq
+> +    '';
+> +
+> +  meta = {
+> +    description = "Sound server for POSIX and Win32 systems";
 
-diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
-index f1148f665241..1db5ce16fe53 100644
---- a/pkgs/applications/office/skrooge/default.nix
-+++ b/pkgs/applications/office/skrooge/default.nix
-@@ -7,11 +7,11 @@
- 
- mkDerivation rec {
-   pname = "skrooge";
--  version = "2.21.0";
-+  version = "2.21.1";
- 
-   src = fetchurl {
-     url = "http://download.kde.org/stable/skrooge/${pname}-${version}.tar.xz";
--    sha256 = "1aqn0367q7mdg728r5085aqzc4mgfz1bgqqlhgdjjp7r192yq7r2";
-+    sha256 = "0lv953i7cybzbxr5gx6g4libdcjj086jf152mwrwvx1avrpjavb8";
-   };
- 
-   nativeBuildInputs = [
+This package was more of a "I have no clue which way to go forward with that, let's just make a PR to see if splitting qpaeq vs adding it to pulse via flag is a good idea"
+
+Therefore it's pretty broken
