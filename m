@@ -1,35 +1,57 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.pod-mode: init at 1.04
-Date: Tue, 24 Dec 2019 23:52:17 +0000
-Message-ID: <76470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.pod-mode: init at 1.04
+Date: Tue, 24 Dec 2019 23:52:18 +0000
+Message-ID: <76470.patch.fde5cae92c47@nixpkgs.nixlore.dev>
+In-Reply-To: <76470@nixpkgs.nixlore.dev>
+References: <76470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76470/commits/fde5cae92c470adb571bb8268790536ed2a48176
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76470
-base-commit: 088224843ac673dbc62e436e72873290478185d0
+ .../editors/emacs-modes/manual-packages.nix    |  2 ++
+ .../editors/emacs-modes/pod-mode/default.nix   | 18 ++++++++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs-modes/pod-mode/default.nix
+
+diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+index d773de4375cb..c3c21b40a659 100644
+--- a/pkgs/applications/editors/emacs-modes/manual-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+@@ -113,6 +113,8 @@
+   perl-completion =
+     callPackage ./perl-completion { };
+ 
++  pod-mode = callPackage ./pod-mode { };
++
+   railgun = callPackage ./railgun { };
+ 
+   structured-haskell-mode = self.shm;
+diff --git a/pkgs/applications/editors/emacs-modes/pod-mode/default.nix b/pkgs/applications/editors/emacs-modes/pod-mode/default.nix
+new file mode 100644
+index 000000000000..198adefc0163
+--- /dev/null
++++ b/pkgs/applications/editors/emacs-modes/pod-mode/default.nix
+@@ -0,0 +1,18 @@
++{ trivialBuild, lib, fetchurl }:
++
++trivialBuild rec {
++  pname = "pod-mode";
++  version = "1.04";
++
++  src = fetchurl {
++    url = "mirror://cpan/authors/id/F/FL/FLORA/pod-mode-${version}.tar.gz";
++    sha256 = "1wr0khymkaa65blrc5nya607c1a3sjsww49bbf8f0a6176as71sv";
++  };
++
++  meta = with lib; {
++    description = "Major mode for editing .pod-files";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ qyliss ];
++    platform = platforms.all;
++  };
++}
