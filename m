@@ -1,35 +1,15 @@
-From: "Moises Nessim" <moinessim@gmail.com>
+From: "countoren" <countoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] vscode-extensions: Find mutable extensions by version in order not to delete them Do not use sudo.
-Date: Tue, 24 Dec 2019 18:19:04 +0000
-Message-ID: <76427.patch.97df56158e8f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_18/18]_Merge_branch_'vscode-utils/vscodeEnv'_of_https://?= =?utf-8?q?github.com/countoren=E2=80=A6?=
+Date: Tue, 24 Dec 2019 18:19:05 +0000
+Message-ID: <76427.patch.f9d28ed7db35@nixpkgs.nixlore.dev>
 In-Reply-To: <76427@nixpkgs.nixlore.dev>
 References: <76427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76427/commits/97df56158e8f788e118d1102814c625bc143f92f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76427/commits/f9d28ed7db351f4bd0079590764a8cbebd7cfee5
 X-GitHub-Login: countoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix b/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix
-index 0ad323921928..db710ac85d0f 100644
---- a/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix
-+++ b/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix
-@@ -18,7 +18,11 @@ let
- 
-   #removed not defined extensions
-   rmExtensions =  lib.optionalString (nixExtensions++mutableExtensions != []) ''
--    find ${vscodeExtsFolderName} -mindepth 1 -maxdepth 1 ${lib.concatMapStringsSep " " (e : ''! -iname ${e.publisher}.${e.name}'') (nixExtensions++mutableExtensions)} -exec sudo rm -rf {} \;
-+    find ${vscodeExtsFolderName} -mindepth 1 -maxdepth 1 ${
-+        lib.concatMapStringsSep " " (e : ''! -iname ${e.publisher}.${e.name} '') nixExtensions
-+        +
-+        lib.concatMapStringsSep " " (e : ''! -iname ${e.publisher}.${e.name}-${e.version} '') mutableExtensions
-+      } -exec rm -rf {} \;
-   '';
-   #copy mutable extension out of the nix store
-   cpExtensions = ''
+[nixlore: commit f9d28ed7db351f4bd0079590764a8cbebd7cfee5 is a merge and has no patch of its own.]
