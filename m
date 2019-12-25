@@ -1,16 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 26.1 -> 27.0
-Date: Wed, 25 Dec 2019 17:36:19 +0000
-Message-ID: <76413.c568918267@nixpkgs.nixlore.dev>
-In-Reply-To: <76413@nixpkgs.nixlore.dev>
-References: <76413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmahjongg: init at 19.08.3
+Date: Wed, 25 Dec 2019 17:47:35 +0000
+Message-ID: <76508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76413#issuecomment-568918267
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76508
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test rxe
-@GrahamcOfBorg build openmpi opensm
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+see #62168
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76508
+base-commit: 24660a14a29bbdcf71fc4ab6f6d33f3f66c4e383
