@@ -1,38 +1,23 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/docker: explicitly load kernel modules
-Date: Wed, 25 Dec 2019 06:57:23 +0000
-Message-ID: <76487.patch.f12581a7a337@nixpkgs.nixlore.dev>
-In-Reply-To: <76487@nixpkgs.nixlore.dev>
-References: <76487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] restya-board: further fix for functionality
+Date: Wed, 25 Dec 2019 07:12:07 +0000
+Message-ID: <76315.rc361269494@nixpkgs.nixlore.dev>
+In-Reply-To: <76315.rc361039291@nixpkgs.nixlore.dev>
+References: <76315@nixpkgs.nixlore.dev> <76315.rc361039291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76487/commits/f12581a7a3378a4becd3ae04dba785c777695dcd
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76315#discussion_r361269494
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is analogous to #70447.
+> diff --git a/nixos/modules/services/web-apps/restya-board.nix b/nixos/modules/services/web-apps/restya-board.nix
+> @@ -285,7 +285,7 @@ in
+>            sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', 'restya');/g" "${runDir}/server/php/config.inc.php"
+>          '' else ''
+>            sed -i "s/^.*'R_DB_HOST'.*$/define('R_DB_HOST', '${cfg.database.host}');/g" "${runDir}/server/php/config.inc.php"
+> -          sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', ${if cfg.database.passwordFile == null then "''" else "'file_get_contents(${cfg.database.passwordFile})'"});/g" "${runDir}/server/php/config.inc.php
+> +          sed -i "s/^.*'R_DB_PASSWORD'.*$/define('R_DB_PASSWORD', ${if cfg.database.passwordFile == null then "''" else "'${builtins.replaceStrings ["\n"] [""] (builtins.readFile cfg.database.passwordFile)}');/g"}" "${runDir}/server/php/config.inc.php"
 
-With security.lockKernelModules=true, docker commands result in the following
-error without at least loading veth:
-
-$ docker run hello-world
-/nix/store/mr50kaan2vs4gc40ymwncb2vci25aq7z-docker-19.03.2/libexec/docker/docker: Error response from daemon: failed to create endpoint epic_kare on network bridge: failed to add the host (veth8b381f3) <=> sandbox (veth348e197) pair interfaces: operation not supported.
-ERRO[0003] error waiting for container: context canceled
----
- nixos/modules/virtualisation/docker.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index 7d196a46276a..d87ada35a0ae 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -149,6 +149,7 @@ in
-   ###### implementation
- 
-   config = mkIf cfg.enable (mkMerge [{
-+      boot.kernelModules = [ "bridge" "veth" ];
-       environment.systemPackages = [ cfg.package ]
-         ++ optional cfg.enableNvidia pkgs.nvidia-docker;
-       users.groups.docker.gid = config.ids.gids.docker;
+ok. a simple `cat` does the trick.
