@@ -1,15 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yadm: 2.0.1 -> 2.3.0
-Date: Wed, 25 Dec 2019 15:18:10 +0000
-Message-ID: <76472.merged.1577287090@nixpkgs.nixlore.dev>
-In-Reply-To: <76472@nixpkgs.nixlore.dev>
-References: <76472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual: fixing links for awstats release note
+Date: Wed, 25 Dec 2019 15:20:54 +0000
+Message-ID: <76500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76472
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76500
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09fcb165421572cd76d4e44077a3ae6793fb7d21.
+###### Motivation for this change
+
+`linkend` attribute needs to point to an option.
+Addresses: https://github.com/NixOS/nixpkgs/issues/76493
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76500
+base-commit: 09fcb165421572cd76d4e44077a3ae6793fb7d21
