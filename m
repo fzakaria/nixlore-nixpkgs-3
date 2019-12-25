@@ -1,36 +1,37 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruby_2_7: init at 2.7.0
-Date: Wed, 25 Dec 2019 13:38:00 +0000
-Message-ID: <76495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby: rubygems 3.0.6 -> 3.1.2
+Date: Wed, 25 Dec 2019 13:38:01 +0000
+Message-ID: <76495.patch.37d0b69acff9@nixpkgs.nixlore.dev>
+In-Reply-To: <76495@nixpkgs.nixlore.dev>
+References: <76495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76495/commits/37d0b69acff934287122799fd9b4fc216466c231
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Release notes: https://www.ruby-lang.org/en/news/2019/12/25/ruby-2-7-0-released/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Changelog: https://blog.rubygems.org/2019/12/20/3.1.2-released.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76495
-base-commit: 7f449f04b9459717d382bfb3c01fbc5ac71f0da6
+ pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
+index 1042caa41ac5..dd1db5a84508 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/default.nix
++++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rubygems";
+-  version = "3.0.6";
++  version = "3.1.2";
+ 
+   src = fetchurl {
+     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
+-    sha256 = "1ca1i4xmggizr59m6p28gprlvshczsbx30q8iyzxb2vj4jn8arzx";
++    sha256 = "0h7ij4jpj8rgnpkl63cwh2lnav73pw5wpfqra3va7077lsyadlgd";
+   };
+ 
+   patches = [
