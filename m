@@ -1,15 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "dongcarl" <dongcarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot enable GeoIP2 within Matomo
-Date: Mon, 23 Dec 2019 02:31:11 +0000
-Message-ID: <64759.c568332761@nixpkgs.nixlore.dev>
-In-Reply-To: <64759@nixpkgs.nixlore.dev>
-References: <64759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writefreely: init at 0.10.0
+Date: Wed, 25 Dec 2019 07:40:27 +0000
+Message-ID: <64564.c568858328@nixpkgs.nixlore.dev>
+In-Reply-To: <64564@nixpkgs.nixlore.dev>
+References: <64564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64759#issuecomment-568332761
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64564#issuecomment-568858328
+X-GitHub-Login: dongcarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~NixOS seems to have support for managing GeoIP2 databases. Would you be interested in testing #76200 which attempts to make it work with Matomo?~~
+Hi @kalbasit @matthiasbeyer, I'd like to take a stab at this but am not sure how to create a separate drv for the go-bindata executable in the preBuild hook, any pointers would be appreciated.
