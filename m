@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bundlerEnv: fix for Ruby 2.7
-Date: Wed, 25 Dec 2019 18:35:23 +0000
-Message-ID: <76509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bundlerEnv: fix for Ruby 2.7
+Date: Wed, 25 Dec 2019 18:35:24 +0000
+Message-ID: <76509.patch.77a3f636ec18@nixpkgs.nixlore.dev>
+In-Reply-To: <76509@nixpkgs.nixlore.dev>
+References: <76509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76509/commits/77a3f636ec185055db1b604534c6d54fe994c1ba
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Setting a Bundler version with GEM_PATH doesn't seem to work in Ruby
 2.7, so we need to use the LOAD_PATH instead.  Without this,
@@ -21,25 +21,43 @@ version that was used to generate the bundle.
 For example, building ronn with Ruby 2.7 without this change results
 in a broken executable, but it works (when built with all packaged
 Ruby versions) after this change.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76509
-base-commit: b3e3daeeba30861f0dffa8ea2da1c92c8c71f988
+ pkgs/development/ruby-modules/bundled-common/functions.nix    | 2 +-
+ pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundled-common/functions.nix b/pkgs/development/ruby-modules/bundled-common/functions.nix
+index a093cc4dc95c..35307a3fbd93 100644
+--- a/pkgs/development/ruby-modules/bundled-common/functions.nix
++++ b/pkgs/development/ruby-modules/bundled-common/functions.nix
+@@ -64,7 +64,7 @@ in rec {
+         "${ruby}/bin/ruby" \
+         "${confFiles}/Gemfile" \
+         "$out/${ruby.gemPath}" \
+-        "${bundler}/${ruby.gemPath}" \
++        "${bundler}/${ruby.gemPath}/gems/bundler-${bundler.version}" \
+         ${lib.escapeShellArg binPaths} \
+         ${lib.escapeShellArg groups}
+     '';
+diff --git a/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb b/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb
+index fe8c43f55ed1..add5db56d1d0 100644
+--- a/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb
++++ b/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb
+@@ -8,7 +8,7 @@ out = ENV["out"]
+ ruby = ARGV[0]
+ gemfile = ARGV[1]
+ bundle_path = ARGV[2]
+-bundler_gem_path = ARGV[3]
++bundler_path = ARGV[3]
+ paths = ARGV[4].split
+ groups = ARGV[5].split
+ 
+@@ -35,7 +35,7 @@ ENV["BUNDLE_GEMFILE"] = #{gemfile.dump}
+ ENV["BUNDLE_PATH"] = #{bundle_path.dump}
+ ENV['BUNDLE_FROZEN'] = '1'
+ 
+-Gem.use_paths(#{bundler_gem_path.dump}, ENV["GEM_PATH"])
++$LOAD_PATH.unshift #{bundler_path.dump} + "/lib"
+ 
+ require 'bundler'
+ Bundler.setup(#{groups.map(&:dump).join(', ')})
