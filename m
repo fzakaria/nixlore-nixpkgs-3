@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xow: init at 0.2
-Date: Wed, 25 Dec 2019 22:54:17 +0000
-Message-ID: <76185.r336388113@nixpkgs.nixlore.dev>
-In-Reply-To: <76185@nixpkgs.nixlore.dev>
-References: <76185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
+Date: Wed, 25 Dec 2019 22:54:25 +0000
+Message-ID: <76420.r336388162@nixpkgs.nixlore.dev>
+In-Reply-To: <76420@nixpkgs.nixlore.dev>
+References: <76420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#pullrequestreview-336388113
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#pullrequestreview-336388162
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+![image](https://user-images.githubusercontent.com/7820865/71451231-4d8a5600-2750-11ea-85bd-d0a91b8021d8.png)
+
+I tried both on `nixos-rebuild` and `nix-env`
