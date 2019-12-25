@@ -1,17 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox is slower than firefox-bin
-Date: Wed, 25 Dec 2019 17:52:54 +0000
-Message-ID: <76484.c568919114@nixpkgs.nixlore.dev>
-In-Reply-To: <76484@nixpkgs.nixlore.dev>
-References: <76484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libngspice: 30 -> 31
+Date: Wed, 25 Dec 2019 17:56:22 +0000
+Message-ID: <76334.r336380482@nixpkgs.nixlore.dev>
+In-Reply-To: <76334@nixpkgs.nixlore.dev>
+References: <76334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76484#issuecomment-568919114
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76334#pullrequestreview-336380482
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c.f. https://gitweb.gentoo.org/repo/gentoo.git/tree/www-client/firefox/firefox-71.0-r1.ebuild
+Approved.
 
-Grep for `pgo` and `lto`
+Reviewed-by: bgamari <bgamari@users.noreply.github.com>
