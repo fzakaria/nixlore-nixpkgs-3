@@ -1,17 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox is slower than firefox-bin
-Date: Wed, 25 Dec 2019 12:29:06 +0000
-Message-ID: <76484.c568894199@nixpkgs.nixlore.dev>
-In-Reply-To: <76484@nixpkgs.nixlore.dev>
-References: <76484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: init at 0.2
+Date: Wed, 25 Dec 2019 12:38:16 +0000
+Message-ID: <76185.rc361308327@nixpkgs.nixlore.dev>
+In-Reply-To: <76185.rc361231305@nixpkgs.nixlore.dev>
+References: <76185@nixpkgs.nixlore.dev> <76185.rc361231305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76484#issuecomment-568894199
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361308327
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC they are also doing some profile based optimizations and not just LTO. We can probably dig that out of their source trees or the build logs..
+> diff --git a/nixos/modules/services/hardware/xow.nix b/nixos/modules/services/hardware/xow.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    environment.systemPackages = [ pkgs.xow ];
+> +
+> +    systemd.services.xow = {
+> +      wantedBy = [ "multi-user.target" ];
+> +      description = "Xbox One Wireless Dongle Driver";
+> +      serviceConfig = {
+> +        ExecStart = ''
+> +          ${pkgs.xow}/bin/xow
 
-e.g. here is a log of an x86_64-linux optimized build: https://firefox-ci-tc.services.mozilla.com/tasks/X7r7t9OyTBWrJZ31Kg3itg/runs/0/logs/https%3A%2F%2Ffirefox-ci-tc.services.mozilla.com%2Fapi%2Fqueue%2Fv1%2Ftask%2FX7r7t9OyTBWrJZ31Kg3itg%2Fruns%2F0%2Fartifacts%2Fpublic%2Flogs%2Flive.log
+Okay, I've rewritten the service to add a udev rule and a new user/group for uinput. It seems to work. Do you think it's okay this way?
