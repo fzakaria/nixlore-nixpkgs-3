@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "spearman" <spearman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 26.1 -> 27.0
-Date: Wed, 25 Dec 2019 21:46:52 +0000
-Message-ID: <76413.merged.1577310412@nixpkgs.nixlore.dev>
-In-Reply-To: <76413@nixpkgs.nixlore.dev>
-References: <76413@nixpkgs.nixlore.dev>
+Subject: Re: Listing clang before or after clang-tools in buildInputs results in a different clangd version.
+Date: Wed, 25 Dec 2019 22:18:58 +0000
+Message-ID: <76486.c568934973@nixpkgs.nixlore.dev>
+In-Reply-To: <76486@nixpkgs.nixlore.dev>
+References: <76486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76413
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76486#issuecomment-568934973
+X-GitHub-Login: spearman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 42b5c7e994c827b90e1a5432314e9c7513c99926.
+So the latest clang-tools/wrapper does fix the version mismatch (now it is clangd 7.1.0 in both cases), but whether or not clangd can find stdio.h still seems to depend on the order. Here are the logs using vim-lsp:
+
+[`buildInputs = [ clang clang-tools ];`](https://gist.github.com/spearman/2ef5594309bf0ac28849918630a0a93e)
+
+[`buildInputs = [ clang-tools clang ];`](https://gist.github.com/spearman/7e0521b9bce666b824e869bdcc8ab21a)
