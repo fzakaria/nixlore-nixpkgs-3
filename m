@@ -1,35 +1,37 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox is slower than firefox-bin
-Date: Wed, 25 Dec 2019 04:40:08 +0000
-Message-ID: <76484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agda-stdlib: list as not broken on Darwin
+Date: Wed, 25 Dec 2019 05:17:58 +0000
+Message-ID: <76485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76484
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76485
+X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Repeated test runs of https://browserbench.org/Speedometer2.0/ in a clean Firefox profile show that nixpkgs firefox scores about 68.5, while Mozilla's firefox-bin scores 82 (both tested on Intel 4790K).
+The Agda standard library builds on Darwin (Catalina). Remove the broken flag in the meta data of agda-stdlib to reflect this.
 
-Mozilla builds Firefox with [Clang and LTO](https://glandium.org/blog/?p=3888), maybe should do that too?
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install firefox and firefox-bin on NixOS master.
-2. Run https://browserbench.org/Speedometer2.0/ a few times using both
-3. Observe firefox result is ~83% of the firefox-bin result
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) (no tests available)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`. Passed
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date (didn't find any about this issue).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.5-hardened, NixOS, 20.03.git.14e375c (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
+###### Notify maintainers
 
-cc maintainers @edolstra @andir
+cc @jwiegley  @laMudri
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76484
+GitHub: https://github.com/NixOS/nixpkgs/pull/76485
+base-commit: 87979bb0a364073dbde058c6f14216b8abf7c84e
