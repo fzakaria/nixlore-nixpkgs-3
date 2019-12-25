@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] mediawiki: 1.33.1 -> 1.33.2
-Date: Wed, 25 Dec 2019 19:45:12 +0000
-Message-ID: <76503.merged.1577303112@nixpkgs.nixlore.dev>
-In-Reply-To: <76503@nixpkgs.nixlore.dev>
-References: <76503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] out-of-tree: 1.1.1 -> 1.2.1
+Date: Wed, 25 Dec 2019 19:45:59 +0000
+Message-ID: <76501.merged.1577303159@nixpkgs.nixlore.dev>
+In-Reply-To: <76501@nixpkgs.nixlore.dev>
+References: <76501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76501
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 69ed29f5f41107aca5fb674218a4f75619c22207.
+Merged into master as f8dec92f0456adc32f12121963d6fc794c82e771.
