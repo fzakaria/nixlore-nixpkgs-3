@@ -1,39 +1,48 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-containers: Add enableOnBoot option
-Date: Wed, 25 Dec 2019 02:34:48 +0000
-Message-ID: <76480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-containers: Add autoStart option
+Date: Wed, 25 Dec 2019 02:34:49 +0000
+Message-ID: <76480.patch.5399f9bb34ca@nixpkgs.nixlore.dev>
+In-Reply-To: <76480@nixpkgs.nixlore.dev>
+References: <76480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76480/commits/5399f9bb34ca1874fae137044aec59b4e2669993
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A user might want to declare a docker container that can be run on-demand but does not get started automatically on boot.
-
-Resolves #73111.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+This option allows the user to control whether or not the docker container is
+automatically started on boot. The previous default behavior (true) is preserved
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76480
-base-commit: c55554c1676d262d2d61808a1095fea9308aeb87
+ nixos/modules/virtualisation/docker-containers.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
+index 216ba2c733fc..cae39a56f52f 100644
+--- a/nixos/modules/virtualisation/docker-containers.nix
++++ b/nixos/modules/virtualisation/docker-containers.nix
+@@ -192,13 +192,22 @@ let
+             ["--network=host"]
+           '';
+         };
++
++        autoStart = mkOption {
++          type = types.bool;
++          default = true;
++          description = ''
++            When enabled, the container is automatically started on boot.
++            If this option is set to false, the container has to be started on-demand via its service.
++          '';
++        };
+       };
+     };
+ 
+   mkService = name: container: let
+     mkAfter = map (x: "docker-${x}.service") container.dependsOn;
+   in rec {
+-    wantedBy = [ "multi-user.target" ];
++    wantedBy = [] ++ optional (container.autoStart) "multi-user.target";
+     after = [ "docker.service" "docker.socket" ] ++ mkAfter;
+     requires = after;
+ 
