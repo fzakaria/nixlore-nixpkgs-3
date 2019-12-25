@@ -1,15 +1,36 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplenote: 1.11.0 -> 1.12.0
-Date: Wed, 25 Dec 2019 13:35:24 +0000
-Message-ID: <76421.merged.1577280924@nixpkgs.nixlore.dev>
-In-Reply-To: <76421@nixpkgs.nixlore.dev>
-References: <76421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ruby_2_7: init at 2.7.0
+Date: Wed, 25 Dec 2019 13:38:00 +0000
+Message-ID: <76495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76421
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76495
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f449f04b9459717d382bfb3c01fbc5ac71f0da6.
+###### Motivation for this change
+Release notes: https://www.ruby-lang.org/en/news/2019/12/25/ruby-2-7-0-released/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76495
+base-commit: 7f449f04b9459717d382bfb3c01fbc5ac71f0da6
