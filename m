@@ -1,24 +1,22 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Docker-containers: Consider the exit status of docker run in ExecStop
-Date: Wed, 25 Dec 2019 18:54:05 +0000
-Message-ID: <76444.c568922236@nixpkgs.nixlore.dev>
-In-Reply-To: <76444@nixpkgs.nixlore.dev>
-References: <76444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add NVIDIA licenses
+Date: Wed, 25 Dec 2019 18:57:08 +0000
+Message-ID: <76233.rc361332869@nixpkgs.nixlore.dev>
+In-Reply-To: <76233.rc360863426@nixpkgs.nixlore.dev>
+References: <76233@nixpkgs.nixlore.dev> <76233.rc360863426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76444#issuecomment-568922236
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r361332869
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://www.freedesktop.org/software/systemd/man/systemd.service.html#Type=
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -52,7 +52,7 @@ stdenv.mkDerivation {
+>    meta = with stdenv.lib; {
+>      description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
+>      homepage = "https://developer.nvidia.com/cudnn";
+> -    license = licenses.unfree;
 
-It is unset currently for declarative docker containers, which means it has type `simple`. It also seems like you want behavior of type `oneshot`.
-
-You may set it with:
-```
-systemd.services.docker-mycontainer.serviceConfig.Type = "oneshot";
-```
-
-Also, you may use `preStop` option (https://nixos.org/nixos/options.html#systemd.services.%3Cname%3E.prestop) instead of ExecStop, which already is bash script.
+I reached out to nvidia to clarify if we can distribute the .so only as a nvidia package—this is what conda does. Will post an update when I hear back, but my understanding is this is ok under 2.3 for CUDA, and its unequivocally ok for cuDNN per 4.2.
