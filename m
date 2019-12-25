@@ -1,37 +1,32 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-generate-config: i18n.consoleFont has been renamed to console.font
-Date: Wed, 25 Dec 2019 14:03:31 +0000
-Message-ID: <76497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-generate-config: i18n.consoleFont has been renamed to console.font
+Date: Wed, 25 Dec 2019 14:03:32 +0000
+Message-ID: <76497.patch.4899c6992c5b@nixpkgs.nixlore.dev>
+In-Reply-To: <76497@nixpkgs.nixlore.dev>
+References: <76497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76497/commits/4899c6992c5bdc4644d795065d0fabea419a828c
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 fixes #76391
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76497
-base-commit: 788473c6db9c15e2ff6f89287eeee377f2a58a77
+ nixos/modules/installer/tools/nixos-generate-config.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 7f98756a7d9f..629c56814a16 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -501,7 +501,7 @@ if (-f $fb_modes_file && -r $fb_modes_file) {
+     my $console_width = $1, my $console_height = $2;
+     if ($console_width > 1920) {
+         push @attrs, "# High-DPI console";
+-        push @attrs, 'i18n.consoleFont = lib.mkDefault "${pkgs.terminus_font}/share/consolefonts/ter-u28n.psf.gz";';
++        push @attrs, 'console.font = lib.mkDefault "${pkgs.terminus_font}/share/consolefonts/ter-u28n.psf.gz";';
+     }
+ }
+ 
