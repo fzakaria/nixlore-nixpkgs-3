@@ -1,35 +1,36 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Deprecate the boot.vesa option
-Date: Wed, 25 Dec 2019 02:40:28 +0000
-Message-ID: <76481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Deprecate the boot.vesa option
+Date: Wed, 25 Dec 2019 02:40:29 +0000
+Message-ID: <76481.patch.eaffc7d0a5f8@nixpkgs.nixlore.dev>
+In-Reply-To: <76481@nixpkgs.nixlore.dev>
+References: <76481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76481/commits/eaffc7d0a5f85d3c0ff0b6405de712eebc4b337d
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76481
-base-commit: 4ed50bdd93aaa385184e5d05852e4a233348c831
+ nixos/modules/system/boot/kernel.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index ee43fe100238..da6c322ae1d5 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -100,7 +100,12 @@ in
+       type = types.bool;
+       default = false;
+       description = ''
+-        Whether to activate VESA video mode on boot.
++        (Deprecated) This option, if set, activates the VESA 800x600 video
++        mode on boot and disables kernel modesetting. It is equivalent to
++        specifying <literal>[ "vga=0x317" "nomodeset" ]</literal> in the
++        <option>boot.kernelParams</option> option. This option is
++        deprecated as of 2020: Xorg now works better with modesetting, and
++        you might want a different VESA vga setting, anyway.
+       '';
+     };
+ 
