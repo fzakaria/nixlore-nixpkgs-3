@@ -1,22 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Wed, 25 Dec 2019 13:48:06 +0000
-Message-ID: <76233.rc361314187@nixpkgs.nixlore.dev>
-In-Reply-To: <76233.rc360863426@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev> <76233.rc360863426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.2.7 -> 19.3.1
+Date: Wed, 25 Dec 2019 13:51:29 +0000
+Message-ID: <76496.c568901948@nixpkgs.nixlore.dev>
+In-Reply-To: <76496@nixpkgs.nixlore.dev>
+References: <76496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r361314187
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76496#issuecomment-568901948
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -52,7 +52,7 @@ stdenv.mkDerivation {
->    meta = with stdenv.lib; {
->      description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
->      homepage = "https://developer.nvidia.com/cudnn";
-> -    license = licenses.unfree;
-
-No, everything that is build by hydra, including the sources, ends up in the cache and is distributed.
+@GrahamcOfBorg build mesa
