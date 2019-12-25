@@ -1,19 +1,39 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Additional redwax modules
-Date: Wed, 25 Dec 2019 16:51:58 +0000
-Message-ID: <76417.c568915578@nixpkgs.nixlore.dev>
-In-Reply-To: <76417@nixpkgs.nixlore.dev>
-References: <76417@nixpkgs.nixlore.dev>
+Subject: Incomplete dependencies for nuitka
+Date: Wed, 25 Dec 2019 16:54:50 +0000
+Message-ID: <76505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76417#issuecomment-568915578
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76505
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok - got a bunch of example files liberated and working in our end to end test.
+**Describe the bug**
+Nuitka requires binutils and chrpath as well.
 
-E.g. for the time stamping: https://pastebin.com/GsSHj3DB
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install nuitka
+2. compile this python file:
+```
+import os
+import re
+```
 
-What is the proper way to add an example to a pull request ? Or make it part of the overal body of examples ?
+nuitka3 t.py --standalone --follow-imports
+3. This throws an error
+
+The compilation works if `binutils` and `chrpath` are installed as well
+
+**Metadata**
+ - system: `0`
+ - host os: `Linux 4.19.80, NixOS, 19.09.976.c75de8bc12c (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76505
