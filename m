@@ -1,27 +1,29 @@
 From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: enrich systemd.nspawn.* options
-Date: Wed, 25 Dec 2019 08:17:46 +0000
-Message-ID: <74316.rc361278165@nixpkgs.nixlore.dev>
-In-Reply-To: <74316.rc357924002@nixpkgs.nixlore.dev>
-References: <74316@nixpkgs.nixlore.dev> <74316.rc357924002@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2019 08:29:39 +0000
+Message-ID: <74316.rc361279818@nixpkgs.nixlore.dev>
+In-Reply-To: <74316.rc357924183@nixpkgs.nixlore.dev>
+References: <74316@nixpkgs.nixlore.dev> <74316.rc357924183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74316#discussion_r361278165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74316#discussion_r361279818
 X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
-> @@ -42,8 +42,61 @@ let
+> @@ -105,29 +171,40 @@ in {
 > [...]
-> +      options = {
-> +        source = mkOption {
-> +          type = types.str;
-> +          default = "";
-> +          description = "mount source path";
-> +        };
-> +        mountOption = mkOption {
-> +          type = types.str;
+> -      description = "Definition of systemd-nspawn configurations.";
+> +      description = ''
+> +        Definition of <citerefentry><refentrytitle>systemd.nspawn</refentrytitle>
+> +        <manvolnum>5</manvolnum></citerefentry> configurations.
+> +      '';
+> +    };
+> +
+> +    systemd.customContainers = mkOption {
 
-I came back. we may specify like 'mount=700,uid=0,gid=0' as a mount options of tmpfs, so enum types would not fit here.
+> Also, I'm not even sure if we should add a toggle for this 
+
+Exactly, it is not a toggle but just a comment out in my fork. If this breaking change is acceptable, removing this toggle is an option (I'm not sure right direction though).
