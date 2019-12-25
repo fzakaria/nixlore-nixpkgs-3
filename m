@@ -1,38 +1,40 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manual: fixing links for awstats release note
-Date: Wed, 25 Dec 2019 15:20:54 +0000
-Message-ID: <76500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manual: fixing links for awstats release note
+Date: Wed, 25 Dec 2019 15:20:55 +0000
+Message-ID: <76500.patch.64dcbba9229e@nixpkgs.nixlore.dev>
+In-Reply-To: <76500@nixpkgs.nixlore.dev>
+References: <76500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76500/commits/64dcbba9229eecc937510ca597bbc412845c77de
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 `linkend` attribute needs to point to an option.
-Addresses: https://github.com/NixOS/nixpkgs/issues/76493
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76500
-base-commit: 09fcb165421572cd76d4e44077a3ae6793fb7d21
+ nixos/doc/manual/release-notes/rl-2003.xml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index 10ba1c180f6f..d54d2cd87aee 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -317,13 +317,13 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
+    </listitem>
+    <listitem>
+     <para>
+-     The <link linkend="opt-services.awstats">awstats</link> module has been rewritten
++     The <link linkend="opt-services.awstats.enable">awstats</link> module has been rewritten
+      to serve stats via static html pages, updated on a timer, over <link linkend="opt-services.nginx.virtualHosts">nginx</link>,
+-     instead of dynamic cgi pages over <link linkend="opt-services.httpd">apache</link>.
++     instead of dynamic cgi pages over <link linkend="opt-services.httpd.enable">apache</link>.
+     </para>
+     <para>
+      Minor changes will be required to migrate existing configurations. Details of the
+-     required changes can seen by looking through the <link linkend="opt-services.awstats">awstats</link>
++     required changes can seen by looking through the <link linkend="opt-services.awstats.enable">awstats</link>
+      module.
+     </para>
+    </listitem>
