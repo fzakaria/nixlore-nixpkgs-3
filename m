@@ -1,31 +1,38 @@
-From: "AmineChikhaoui" <amine@chikhaoui.org>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] darktable: remove darwin from the supported platforms
-Date: Wed, 25 Dec 2019 10:35:23 +0000
-Message-ID: <76491.patch.db14939ea3a2@nixpkgs.nixlore.dev>
-In-Reply-To: <76491@nixpkgs.nixlore.dev>
-References: <76491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode-remote.remote-ssh: fix patch for 0.48.0
+Date: Wed, 25 Dec 2019 10:35:58 +0000
+Message-ID: <76492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76491/commits/db14939ea3a29882c9ae61391d5daecb206312f1
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76492
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/darktable/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+I neglected to escape `${` which is a javascript template literal. Fixed here + changed variable names to reduce chance of future collision + fixed `useLocalExtensions` to `mkdir -p`.
 
-diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
-index 472392f54a41..1abde3ddafce 100644
---- a/pkgs/applications/graphics/darktable/default.nix
-+++ b/pkgs/applications/graphics/darktable/default.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-     description = "Virtual lighttable and darkroom for photographers";
-     homepage = https://www.darktable.org;
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ goibhniu flosse mrVanDalo ];
-   };
- }
+Continuation of https://github.com/NixOS/nixpkgs/pull/76202
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76492
+base-commit: d5a81030ec5189139665d0dce913e896987ce382
