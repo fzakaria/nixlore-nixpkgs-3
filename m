@@ -1,25 +1,27 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Docker-containers: Consider the exit status of docker run in ExecStop
-Date: Thu, 26 Dec 2019 07:58:04 +0000
-Message-ID: <76444.c569004599@nixpkgs.nixlore.dev>
-In-Reply-To: <76444@nixpkgs.nixlore.dev>
-References: <76444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: init at 0.2
+Date: Thu, 26 Dec 2019 08:25:33 +0000
+Message-ID: <76185.rc361399464@nixpkgs.nixlore.dev>
+In-Reply-To: <76185.rc361368877@nixpkgs.nixlore.dev>
+References: <76185@nixpkgs.nixlore.dev> <76185.rc361368877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76444#issuecomment-569004599
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361399464
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay, this sounds reasonable.
+> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "medusalix";
+> +    repo = "xow";
+> +    rev = "v${version}";
+> +    sha256 = "03ajal91xi52svzy621aa4jcdf0vj4pqd52kljam0wryrlmcpbr3";
+> +  };
+> +
 
-What about removing ExecStop entirely? Looking at https://docs.docker.com/engine/reference/commandline/stop/:
-
-> The main process inside the container will receive SIGTERM, and after a grace period, SIGKILL.
-
-But this is almost systemd behavior when no ExecStop present (https://www.freedesktop.org/software/systemd/man/systemd.service.html):
-
-> Since no ExecStop= was specified, systemd will send SIGTERM to all processes started from this service, and after a timeout also SIGKILL. 
-
-The last bit (kill only main process instead of all subprocesses) can be achieved with KillMode=mixed (https://www.freedesktop.org/software/systemd/man/systemd.kill.html#KillMode=)
+What's a better path for the executable in the service file in this case?
