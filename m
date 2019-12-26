@@ -1,120 +1,28 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.mate-control-center: look for system themes in system data dirs
-Date: Thu, 26 Dec 2019 01:43:34 +0000
-Message-ID: <76521.patch.6f42bf8aa0ef@nixpkgs.nixlore.dev>
-In-Reply-To: <76521@nixpkgs.nixlore.dev>
-References: <76521@nixpkgs.nixlore.dev>
+Subject: Re: ROOT 6.18.04 requires clang++?
+Date: Thu, 26 Dec 2019 02:01:10 +0000
+Message-ID: <76365.c568948349@nixpkgs.nixlore.dev>
+In-Reply-To: <76365@nixpkgs.nixlore.dev>
+References: <76365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76521/commits/6f42bf8aa0ef2a45d19a59afbbdb3922732b9350
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76365#issuecomment-568948349
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...ch-system-themes-in-system-data-dirs.patch | 81 +++++++++++++++++++
- .../mate/mate-control-center/default.nix      |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch
+> I'm having a similar problem with one of my editor's plugins: `coc.nvim`. It has a python language server plugin, which uses `jedi` for auto-completion. When I use my editor, neovim, to edit any python file, a pop-up window would appear, asking me to install Python 3. But then auto-complete feature works without problem.
 
-diff --git a/pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch b/pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch
-new file mode 100644
-index 000000000000..fb2917b36bb5
---- /dev/null
-+++ b/pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch
-@@ -0,0 +1,81 @@
-+From 74fb65a2574c93a2b20a51875a5e336f727ff4bc Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Jos=C3=A9=20Romildo=20Malaquias?= <malaquias@gmail.com>
-+Date: Wed, 25 Dec 2019 18:48:38 -0300
-+Subject: [PATCH] Search system themes in system data dirs
-+
-+---
-+ capplets/common/gtkrc-utils.c     | 20 ++++++++++++--------
-+ capplets/common/mate-theme-info.c | 18 +++++++++++-------
-+ 2 files changed, 23 insertions(+), 15 deletions(-)
-+
-+diff --git a/capplets/common/gtkrc-utils.c b/capplets/common/gtkrc-utils.c
-+index 011c8a1..27e01da 100644
-+--- a/capplets/common/gtkrc-utils.c
-++++ b/capplets/common/gtkrc-utils.c
-+@@ -60,15 +60,19 @@ gchar* gtkrc_find_named(const gchar* name)
-+ 
-+ 	if (!path)
-+ 	{
-+-		gchar* theme_dir = gtk_rc_get_theme_dir();
-+-		path = g_build_filename(theme_dir, name, subpath, NULL);
-+-		g_free(theme_dir);
-++		const gchar * const * dirs = g_get_system_data_dirs();
-+ 
-+-		if (!g_file_test(path, G_FILE_TEST_EXISTS))
-+-		{
-+-			g_free (path);
-+-			path = NULL;
-+-		}
-++		if (dirs != NULL)
-++			for (; !path && *dirs != NULL; ++dirs)
-++			{
-++				path = g_build_filename(*dirs, "themes", name, subpath, NULL);
-++
-++				if (!g_file_test(path, G_FILE_TEST_EXISTS))
-++				{
-++					g_free (path);
-++					path = NULL;
-++				}
-++			}
-+ 	}
-+ 
-+ 	return path;
-+diff --git a/capplets/common/mate-theme-info.c b/capplets/common/mate-theme-info.c
-+index 54ae3ae..a738f0b 100644
-+--- a/capplets/common/mate-theme-info.c
-++++ b/capplets/common/mate-theme-info.c
-+@@ -1763,6 +1763,7 @@ mate_theme_color_scheme_equal (const gchar *s1, const gchar *s2)
-+ void
-+ mate_theme_init ()
-+ {
-++  const gchar * const * dirs;
-+   GFile *top_theme_dir;
-+   gchar *top_theme_dir_string;
-+   static gboolean initted = FALSE;
-+@@ -1783,13 +1784,16 @@ mate_theme_init ()
-+   theme_hash_by_uri = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
-+   theme_hash_by_name = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
-+ 
-+-  /* Add all the toplevel theme dirs. */
-+-  /* $datadir/themes */
-+-  top_theme_dir_string = gtk_rc_get_theme_dir ();
-+-  top_theme_dir = g_file_new_for_path (top_theme_dir_string);
-+-  g_free (top_theme_dir_string);
-+-  add_top_theme_dir_monitor (top_theme_dir, 1, NULL);
-+-  g_object_unref (top_theme_dir);
-++  /* Add all the toplevel theme dirs following the XDG Base Directory Specification */
-++  dirs = g_get_system_data_dirs ();
-++  if (dirs != NULL)
-++    for (; *dirs != NULL; ++dirs) {
-++      top_theme_dir_string = g_build_filename (*dirs, "themes", NULL);
-++      top_theme_dir = g_file_new_for_path (top_theme_dir_string);
-++      g_free (top_theme_dir_string);
-++      add_top_theme_dir_monitor (top_theme_dir, 1, NULL);
-++      g_object_unref (top_theme_dir);
-++    }
-+ 
-+   /* ~/.themes */
-+   top_theme_dir_string  = g_build_filename (g_get_home_dir (), ".themes", NULL);
-+-- 
-+2.24.1
-+
-diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
-index d5c39a67d208..2451c403c82d 100644
---- a/pkgs/desktops/mate/mate-control-center/default.nix
-+++ b/pkgs/desktops/mate/mate-control-center/default.nix
-@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   patches = [
-+    # see https://github.com/mate-desktop/mate-control-center/pull/528
-+    ./0001-Search-system-themes-in-system-data-dirs.patch
-     # look up keyboard shortcuts in system data dirs
-     ./mate-control-center.keybindings-dir.patch
-   ];
+I think you need to file a separate issue for this. We are usually hardcoding paths where it makes sense. For example, we would replace `#!/usr/bin/env python3` with a full path to the interpreter like `/nix/store/<hash>-python3.7/bin/python3`, so that executable written in python3 still works. But if there are cases where we would prefer to have late-binding. For example, we would not hardcode a path to "python3" into a build tool (like pip) if we expect a user to be able to chose their interpreter without rebuilding the said tool. In this case the late binding is controlled by the value of the `PATH` variable, which for you contains a broken python3 that is shipped by Apple.
+
+I studied the ROOT case and confirmed that it runs clang++:
+```
+\-+= bin/root -l -b -q
+  \-+- bin/root.exe -splash -l -b -q
+    \-+- sh -c LC_ALL=C clang++  -O2 -DNDEBUG -xc++ -E -v /dev/null 2>&1 >/dev/null | awk '/^#include </,/^End of search/{if (!/^#include </ && !/^End of search/){ print }}' | GREP_OPTIONS= grep -E "(c|g)\+\+"
+      \-+- /bin/sh clang++ -O2 -DNDEBUG -xc++ -E -v /dev/null
+```
+This one is used to get defined macros for the current compiler. Probably is called from here: https://github.com/root-project/root/blob/8e35e6f98af39b80e630fb6cc4a50dcf5d742443/interpreter/cling/lib/Interpreter/CIFactory.cpp#L109
+
+Overall, in this case I don't think it makes sense to hardcode the path to a compiler into the ROOT. I can't say anything about your issue with jedi, that might be a bug.
