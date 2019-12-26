@@ -1,50 +1,45 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] haskell genenric-builder: Make the C compiler optional
-Date: Thu, 26 Dec 2019 17:38:13 +0000
-Message-ID: <76545.patch.ea9a2c5ec21b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] Fix lib tests
+Date: Thu, 26 Dec 2019 17:38:14 +0000
+Message-ID: <76545.patch.765d2608b694@nixpkgs.nixlore.dev>
 In-Reply-To: <76545@nixpkgs.nixlore.dev>
 References: <76545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76545/commits/ea9a2c5ec21bf088bbdef036238fa67cdc85b073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76545/commits/765d2608b694e425743b8030570ea8c99e167558
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is GHCJS, and perhaps other obscure targets.
+js-ghcjs didn't fit in an existing categor.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ lib/systems/doubles.nix | 1 +
+ lib/tests/systems.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 87d3b5ae496c..d6966d691363 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -40,7 +40,7 @@ in
- # They must be propagated to the environment of any executable linking with the library
- , libraryFrameworkDepends ? [], executableFrameworkDepends ? []
- , homepage ? "https://hackage.haskell.org/package/${pname}"
--, platforms ? with stdenv.lib.platforms; unix ++ windows # GHC can cross-compile
-+, platforms ? with stdenv.lib.platforms; all # GHC can cross-compile
- , hydraPlatforms ? null
- , hyperlinkSource ? true
- , isExecutable ? false, isLibrary ? !isExecutable
-@@ -133,6 +133,7 @@ let
-   crossCabalFlags = [
-     "--with-ghc=${ghc.targetPrefix}ghc"
-     "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
-+  ] ++ optionals stdenv.hasCC [
-     "--with-gcc=${stdenv.cc.targetPrefix}cc"
-     "--with-ld=${stdenv.cc.bintools.targetPrefix}ld"
-     "--with-ar=${stdenv.cc.bintools.targetPrefix}ar"
-@@ -156,7 +157,9 @@ let
-     "--libsubdir=\\$abi/\\$libname"
-     (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
-     (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
-+  ] ++ optionals stdenv.hasCC [
-     "--with-gcc=$CC" # Clang won't work without that extra information.
-+  ] ++ [
-     "--package-db=$packageConfDir"
-     (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.name}/${pname}-${version}")
-     (optionalString (enableSharedExecutables && stdenv.isDarwin) "--ghc-option=-optl=-Wl,-headerpad_max_install_names")
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index f07e9da33bcb..2e3e3b9223f9 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -47,6 +47,7 @@ in {
+   x86_64  = filterDoubles predicates.isx86_64;
+   mips    = filterDoubles predicates.isMips;
+   riscv   = filterDoubles predicates.isRiscV;
++  js      = filterDoubles predicates.isJavaScript;
+ 
+   cygwin  = filterDoubles predicates.isCygwin;
+   darwin  = filterDoubles predicates.isDarwin;
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index 818749442f9f..6f52912994df 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -12,7 +12,7 @@ let
+     expected = lib.sort lib.lessThan y;
+   };
+ in with lib.systems.doubles; lib.runTests {
+-  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded);
++  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ js);
+ 
+   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "arm-none" "armv7a-darwin" ];
+   testi686 = mseteq i686 [ "i686-linux" "i686-freebsd" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
