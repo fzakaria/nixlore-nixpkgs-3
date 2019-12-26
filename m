@@ -1,29 +1,22 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
-Date: Thu, 26 Dec 2019 06:55:06 +0000
-Message-ID: <76321.rc361383218@nixpkgs.nixlore.dev>
-In-Reply-To: <76321.rc361382787@nixpkgs.nixlore.dev>
-References: <76321@nixpkgs.nixlore.dev> <76321.rc361382787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add NVIDIA licenses
+Date: Thu, 26 Dec 2019 06:59:20 +0000
+Message-ID: <76233.rc361383883@nixpkgs.nixlore.dev>
+In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
+References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361383218
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r361383883
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/qpaeq.nix b/pkgs/servers/pulseaudio/qpaeq.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    install -D ${qp} $out/bin/qpaeq
-> +    '';
-> +
-> +  postPatch = ''
-> +    sed 's|dbus.mainloop.pyqt5|dbus.mainloop.glib|g' -i ${qp}
-> +    sed 's|DBusQtMainLoop|DBusGMainLoop|g' -i ${qp}
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
+>      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
+>      homepage = "https://developer.nvidia.com/cuda-toolkit";
+>      platforms = [ "x86_64-linux" ];
+> -    license = licenses.unfree;
 
-A patch file => something I need to maintain
-
-A sed command => usually does it's job across even bigger changes
+I think it’s possible to get working without modifying binary by wrapping LD_LIBRARY_PATH: https://github.com/NixOS/nixpkgs/issues/76512
