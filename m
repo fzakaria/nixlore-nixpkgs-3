@@ -1,17 +1,20 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: fix missing lensfun files
-Date: Thu, 26 Dec 2019 23:00:40 +0000
-Message-ID: <76529.r336630646@nixpkgs.nixlore.dev>
-In-Reply-To: <76529@nixpkgs.nixlore.dev>
-References: <76529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu: 4.1.0 -> 4.2.0, including patch for minor CVE-2019-15890
+Date: Thu, 26 Dec 2019 23:07:31 +0000
+Message-ID: <76065.c569147543@nixpkgs.nixlore.dev>
+In-Reply-To: <76065@nixpkgs.nixlore.dev>
+References: <76065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76529#pullrequestreview-336630646
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76065#issuecomment-569147543
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I gave this a quick shot. Looks good.
 
-Reviewed-by: mrVanDalo <mrVanDalo@users.noreply.github.com>
+## Testing done
+
+- [x] Booting grml LiveCD with qemu-system-x86_64
+- [x] Booting RISC-V kernel in qemu-system-riscv64
