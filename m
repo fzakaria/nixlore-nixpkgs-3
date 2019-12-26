@@ -1,15 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xow: init at 0.2
-Date: Thu, 26 Dec 2019 05:20:02 +0000
-Message-ID: <76185.r336417079@nixpkgs.nixlore.dev>
-In-Reply-To: <76185@nixpkgs.nixlore.dev>
-References: <76185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navilu-font: init at 1.2
+Date: Thu, 26 Dec 2019 05:36:38 +0000
+Message-ID: <76525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#pullrequestreview-336417079
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76525
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+##### Motivation for this change
+
+NixOS lacks good [Kannada](https://en.wikipedia.org/wiki/Kannada) fonts.
+
+This font:
+![This font](https://aravindavk.in/images/navilu-showcase/m.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76525
+base-commit: aa1a41b60b22c655fa47ddecff1514c772b995e1
