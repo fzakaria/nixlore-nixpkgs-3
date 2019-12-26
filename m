@@ -1,22 +1,39 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Thu, 26 Dec 2019 06:59:20 +0000
-Message-ID: <76233.rc361383883@nixpkgs.nixlore.dev>
-In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darktable: Add openmp when cc.isClang to fix macos
+Date: Thu, 26 Dec 2019 07:32:39 +0000
+Message-ID: <76528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r361383883
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76528
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
->      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
->      homepage = "https://developer.nvidia.com/cuda-toolkit";
->      platforms = [ "x86_64-linux" ];
-> -    license = licenses.unfree;
+###### Motivation for this change
 
-I think it’s possible to get working without modifying binary by wrapping LD_LIBRARY_PATH: https://github.com/NixOS/nixpkgs/issues/76512
+darktable currently fails to build on macos
+
+###### Things done
+
+This fix is based on similar code [here](https://github.com/NixOS/nixpkgs/blob/69d58ee24506e2b3b5aff347ae3b0791110340ec/pkgs/development/libraries/xgboost/default.nix#L22).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76528
+base-commit: c5aacb235067a2303afc56b7e214cc4594946ae1
