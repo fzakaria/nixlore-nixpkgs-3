@@ -1,25 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: init at 0.26.2
-Date: Wed, 25 Dec 2019 20:29:40 +0000
-Message-ID: <73941.rc361336225@nixpkgs.nixlore.dev>
-In-Reply-To: <73941.rc349901440@nixpkgs.nixlore.dev>
-References: <73941@nixpkgs.nixlore.dev> <73941.rc349901440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] nixos/libinput: apply options to all device types
+Date: Thu, 26 Dec 2019 02:35:01 +0000
+Message-ID: <73785.c568952509@nixpkgs.nixlore.dev>
+In-Reply-To: <73785@nixpkgs.nixlore.dev>
+References: <73785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73941#discussion_r361336225
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73785#issuecomment-568952509
+X-GitHub-Login: bakhtiyarneyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
-> @@ -0,0 +1,63 @@
-> +{ lib, mkDerivation, fetchFromGitHub, fetchpatch
-> +, python, ruby, qtbase, qtmultimedia, qttools, qtxmlpatterns
-> +, which, perl, makeWrapper, fixDarwinDylibNames
-> +}:
-> +
-> +mkDerivation rec {
-> +  name = "klayout-${version}";
-
-Did apply that.
+For what it's worth, I liked the new behavior so much that after the rollback I had to bring it back via `inputClassSections`. :)
