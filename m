@@ -1,46 +1,36 @@
-From: "neirenoir" <neirenoir@users.noreply.github.com>
+From: "tgys" <tgys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: "Halo: The Master Chief Collection" fails to run on Proton
-Date: Wed, 25 Dec 2019 23:45:48 +0000
-Message-ID: <76516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.jupyterhub: 0.9.4 -> 1.0.0
+Date: Thu, 26 Dec 2019 00:07:40 +0000
+Message-ID: <76517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76516
-X-GitHub-Login: neirenoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76517
+X-GitHub-Login: tgys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-While Steam and Proton can launch and execute "Halo: The Master Chief Collection", the game can't get past the title screen due to a nondescriptive Xbox Live sign in error textbox.
+###### Motivation for this change
+update jupyterhub to the latest version.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Launch "Halo: The Master Chief Collection" with Proton 4.11-10 or newer
-2. Wait for the title screen
+###### Things done
 
-**Expected behavior**
-While the game still has some problems similar to this one even in Windows, it should be able to log into Xbox Live and get past the title screen.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-I suspect this may have to do with GnuTLS and chrootenv/Steam Runtime: the Proton patch notes specify you need gnutls newer than 3.5.4 or the Steam Beta client (which I have), and the console logs spews a "GnuTLS error: GnuTLS internal error" message. I think this issue may be due to the fact that the chrootenv script doesn't include GnuTLS, so it may be depending on the gnutls version included in the Steam Runtime, which may have been updated for the Steam Beta client, but not in our repos. The solution would be to update the Steam Runtime libraries to the Steam Beta runtime, or include gnutls into the environment.
+###### Notify maintainers
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.6, NixOS, 20.03pre206438.a06925d8c60 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre206438.a06925d8c60"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @jonringer @FRidh
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76516
+GitHub: https://github.com/NixOS/nixpkgs/pull/76517
+base-commit: 9842c4b1076a2f54de5e9a81fd91b2b91b1d051e
