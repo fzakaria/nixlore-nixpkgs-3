@@ -1,37 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: 2.6.1 -> 2.6.2
-Date: Thu, 26 Dec 2019 13:12:09 +0000
-Message-ID: <76535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 2.6.1 -> 2.6.2
+Date: Thu, 26 Dec 2019 13:12:10 +0000
+Message-ID: <76535.patch.8482e7c7ce8d@nixpkgs.nixlore.dev>
+In-Reply-To: <76535@nixpkgs.nixlore.dev>
+References: <76535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76535/commits/8482e7c7ce8df975409cf76953cc5dda738b5fdc
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/nextcloud/desktop/releases/tag/v2.6.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @caugner
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76535
-base-commit: 4d2dd1554618831f0a5b159b8a4dff86612c02a9
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 71fce57504c0..c362de2daa35 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -17,13 +17,13 @@
+ 
+ mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "2.6.1";
++  version = "2.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nextcloud";
+     repo = "desktop";
+     rev = "v${version}";
+-    sha256 = "18318j488pxksf4zc6zag8pdpyaks55yivn91nx3x458ax6albkz";
++    sha256 = "1adicl0msjwbvvi0nxqb1zmka51nn2b88plsynrap5fm0xp40j39";
+   };
+ 
+   patches = [
