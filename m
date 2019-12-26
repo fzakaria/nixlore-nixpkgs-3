@@ -1,35 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kontact: fix build
-Date: Thu, 26 Dec 2019 04:35:40 +0000
-Message-ID: <76523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kontact: fix build
+Date: Thu, 26 Dec 2019 04:35:41 +0000
+Message-ID: <76523.patch.ebc8dd065248@nixpkgs.nixlore.dev>
+In-Reply-To: <76523@nixpkgs.nixlore.dev>
+References: <76523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76523/commits/ebc8dd06524892900eedb5f7f32fadd66d7962f3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76523
-base-commit: aa1a41b60b22c655fa47ddecff1514c772b995e1
+ pkgs/applications/kde/kontact.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/kontact.nix b/pkgs/applications/kde/kontact.nix
+index bb44762e65c5..978baa925e5a 100644
+--- a/pkgs/applications/kde/kontact.nix
++++ b/pkgs/applications/kde/kontact.nix
+@@ -2,7 +2,7 @@
+   mkDerivation, lib, kdepimTeam,
+   extra-cmake-modules, kdoctools,
+   qtwebengine,
+-  kcmutils, kcrash, kdbusaddons, kwindowsystem,
++  kcmutils, kcrash, kdbusaddons, kparts, kwindowsystem,
+   akonadi, grantleetheme, kdepim-apps-libs, kontactinterface, kpimtextedit,
+   mailcommon, libkdepim
+ }:
+@@ -16,7 +16,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     qtwebengine
+-    kcmutils kcrash kdbusaddons kwindowsystem
++    kcmutils kcrash kdbusaddons kparts kwindowsystem
+     akonadi grantleetheme kdepim-apps-libs kontactinterface kpimtextedit
+     mailcommon libkdepim
+   ];
