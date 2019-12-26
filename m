@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package Request] btpd
-Date: Thu, 26 Dec 2019 06:14:35 +0000
-Message-ID: <75636.c568982769@nixpkgs.nixlore.dev>
-In-Reply-To: <75636@nixpkgs.nixlore.dev>
-References: <75636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Update Haskell Package Set
+Date: Thu, 26 Dec 2019 11:28:52 +0000
+Message-ID: <75857.c569042227@nixpkgs.nixlore.dev>
+In-Reply-To: <75857@nixpkgs.nixlore.dev>
+References: <75857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75636#issuecomment-568982769
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75857#issuecomment-569042227
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could test the binary but I'm not sure how to test a module yet.
+I'll make another attempt to merge this code to `master` on Friday, 2019-12-27 [20:00 CET](http://www.thetimezoneconverter.com/?t=20:00&tz=Berlin). Last Friday, we couldn't do it because Hydra was down. Please join in at https://www.twitch.tv/peti343 if you'd like to take part.
