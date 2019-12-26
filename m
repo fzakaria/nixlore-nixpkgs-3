@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] golden-cheetah: Add libusb (ANT+ sensors), 3.5-DEV1903 -> 3.5-RC2X
-Date: Thu, 26 Dec 2019 01:30:39 +0000
-Message-ID: <76172.merged.1577323839@nixpkgs.nixlore.dev>
-In-Reply-To: <76172@nixpkgs.nixlore.dev>
-References: <76172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.mumble: port to python
+Date: Thu, 26 Dec 2019 01:31:09 +0000
+Message-ID: <76410.c568945169@nixpkgs.nixlore.dev>
+In-Reply-To: <76410@nixpkgs.nixlore.dev>
+References: <76410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76172
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76410#issuecomment-568945169
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25ce30d6a2752a195c31bc6c70376492c8b42cba.
+@GrahamcOfBorg test mumble
