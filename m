@@ -1,33 +1,120 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-control-center: look for system themes in system data dirs
-Date: Thu, 26 Dec 2019 01:43:33 +0000
-Message-ID: <76521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-control-center: look for system themes in system data dirs
+Date: Thu, 26 Dec 2019 01:43:34 +0000
+Message-ID: <76521.patch.6f42bf8aa0ef@nixpkgs.nixlore.dev>
+In-Reply-To: <76521@nixpkgs.nixlore.dev>
+References: <76521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76521/commits/6f42bf8aa0ef2a45d19a59afbbdb3922732b9350
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/75445
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76521
-base-commit: b574b94e205509e5017bd05862ef7ff30e160672
+ ...ch-system-themes-in-system-data-dirs.patch | 81 +++++++++++++++++++
+ .../mate/mate-control-center/default.nix      |  2 +
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch
+
+diff --git a/pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch b/pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch
+new file mode 100644
+index 000000000000..fb2917b36bb5
+--- /dev/null
++++ b/pkgs/desktops/mate/mate-control-center/0001-Search-system-themes-in-system-data-dirs.patch
+@@ -0,0 +1,81 @@
++From 74fb65a2574c93a2b20a51875a5e336f727ff4bc Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Jos=C3=A9=20Romildo=20Malaquias?= <malaquias@gmail.com>
++Date: Wed, 25 Dec 2019 18:48:38 -0300
++Subject: [PATCH] Search system themes in system data dirs
++
++---
++ capplets/common/gtkrc-utils.c     | 20 ++++++++++++--------
++ capplets/common/mate-theme-info.c | 18 +++++++++++-------
++ 2 files changed, 23 insertions(+), 15 deletions(-)
++
++diff --git a/capplets/common/gtkrc-utils.c b/capplets/common/gtkrc-utils.c
++index 011c8a1..27e01da 100644
++--- a/capplets/common/gtkrc-utils.c
+++++ b/capplets/common/gtkrc-utils.c
++@@ -60,15 +60,19 @@ gchar* gtkrc_find_named(const gchar* name)
++ 
++ 	if (!path)
++ 	{
++-		gchar* theme_dir = gtk_rc_get_theme_dir();
++-		path = g_build_filename(theme_dir, name, subpath, NULL);
++-		g_free(theme_dir);
+++		const gchar * const * dirs = g_get_system_data_dirs();
++ 
++-		if (!g_file_test(path, G_FILE_TEST_EXISTS))
++-		{
++-			g_free (path);
++-			path = NULL;
++-		}
+++		if (dirs != NULL)
+++			for (; !path && *dirs != NULL; ++dirs)
+++			{
+++				path = g_build_filename(*dirs, "themes", name, subpath, NULL);
+++
+++				if (!g_file_test(path, G_FILE_TEST_EXISTS))
+++				{
+++					g_free (path);
+++					path = NULL;
+++				}
+++			}
++ 	}
++ 
++ 	return path;
++diff --git a/capplets/common/mate-theme-info.c b/capplets/common/mate-theme-info.c
++index 54ae3ae..a738f0b 100644
++--- a/capplets/common/mate-theme-info.c
+++++ b/capplets/common/mate-theme-info.c
++@@ -1763,6 +1763,7 @@ mate_theme_color_scheme_equal (const gchar *s1, const gchar *s2)
++ void
++ mate_theme_init ()
++ {
+++  const gchar * const * dirs;
++   GFile *top_theme_dir;
++   gchar *top_theme_dir_string;
++   static gboolean initted = FALSE;
++@@ -1783,13 +1784,16 @@ mate_theme_init ()
++   theme_hash_by_uri = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
++   theme_hash_by_name = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
++ 
++-  /* Add all the toplevel theme dirs. */
++-  /* $datadir/themes */
++-  top_theme_dir_string = gtk_rc_get_theme_dir ();
++-  top_theme_dir = g_file_new_for_path (top_theme_dir_string);
++-  g_free (top_theme_dir_string);
++-  add_top_theme_dir_monitor (top_theme_dir, 1, NULL);
++-  g_object_unref (top_theme_dir);
+++  /* Add all the toplevel theme dirs following the XDG Base Directory Specification */
+++  dirs = g_get_system_data_dirs ();
+++  if (dirs != NULL)
+++    for (; *dirs != NULL; ++dirs) {
+++      top_theme_dir_string = g_build_filename (*dirs, "themes", NULL);
+++      top_theme_dir = g_file_new_for_path (top_theme_dir_string);
+++      g_free (top_theme_dir_string);
+++      add_top_theme_dir_monitor (top_theme_dir, 1, NULL);
+++      g_object_unref (top_theme_dir);
+++    }
++ 
++   /* ~/.themes */
++   top_theme_dir_string  = g_build_filename (g_get_home_dir (), ".themes", NULL);
++-- 
++2.24.1
++
+diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
+index d5c39a67d208..2451c403c82d 100644
+--- a/pkgs/desktops/mate/mate-control-center/default.nix
++++ b/pkgs/desktops/mate/mate-control-center/default.nix
+@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   patches = [
++    # see https://github.com/mate-desktop/mate-control-center/pull/528
++    ./0001-Search-system-themes-in-system-data-dirs.patch
+     # look up keyboard shortcuts in system data dirs
+     ./mate-control-center.keybindings-dir.patch
+   ];
