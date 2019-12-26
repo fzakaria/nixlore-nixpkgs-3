@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jupyterhub: 0.9.4 -> 1.0.0
-Date: Thu, 26 Dec 2019 20:03:18 +0000
-Message-ID: <76517.c569125058@nixpkgs.nixlore.dev>
-In-Reply-To: <76517@nixpkgs.nixlore.dev>
-References: <76517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meli: init at alpha-0.5.1
+Date: Thu, 26 Dec 2019 20:07:44 +0000
+Message-ID: <76519.c569125639@nixpkgs.nixlore.dev>
+In-Reply-To: <76519@nixpkgs.nixlore.dev>
+References: <76519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76517#issuecomment-569125058
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76519#issuecomment-569125639
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.jupyterhub
+@0x4A6F sure
