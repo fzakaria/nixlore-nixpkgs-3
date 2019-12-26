@@ -1,17 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildGoModule: support impure modules
-Date: Thu, 26 Dec 2019 12:25:51 +0000
-Message-ID: <76532.c569050038@nixpkgs.nixlore.dev>
-In-Reply-To: <76532@nixpkgs.nixlore.dev>
-References: <76532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Enable OCR for ccextractor
+Date: Thu, 26 Dec 2019 12:27:49 +0000
+Message-ID: <76534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76532#issuecomment-569050038
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76534
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if I like this being in nixpkgs in at, but I see there might be usecases.
+###### Motivation for this change
 
-If this gets merged, we should at least print a big warning with `lib.warn`, so people don't accidentially use this when filing PRs.
+Although tesseract and leptonica are included as buildInputs, they are unused as OCR is disabled. Enabling it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @titanous
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76534
+base-commit: eba16531941890e5b26c143e456def43f8f60b6a
