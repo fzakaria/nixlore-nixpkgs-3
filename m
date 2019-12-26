@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: support overridable virtual hosts
-Date: Thu, 26 Dec 2019 13:09:09 +0000
-Message-ID: <73113.merged.1577365749@nixpkgs.nixlore.dev>
-In-Reply-To: <73113@nixpkgs.nixlore.dev>
-References: <73113@nixpkgs.nixlore.dev>
+Subject: Re: lutris: TLS not working because 'gnutls' cannot be loaded
+Date: Thu, 26 Dec 2019 14:42:10 +0000
+Message-ID: <73205.closed.1577371330@nixpkgs.nixlore.dev>
+In-Reply-To: <73205@nixpkgs.nixlore.dev>
+References: <73205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73113
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73205
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d2dd1554618831f0a5b159b8a4dff86612c02a9.
+Closed.
