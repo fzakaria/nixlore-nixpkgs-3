@@ -1,53 +1,53 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] buildGoModule: support impure modules
-Date: Thu, 26 Dec 2019 11:55:36 +0000
-Message-ID: <76532.patch.c055b2347663@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] add doc
+Date: Thu, 26 Dec 2019 11:55:37 +0000
+Message-ID: <76532.patch.c65cb74579c0@nixpkgs.nixlore.dev>
 In-Reply-To: <76532@nixpkgs.nixlore.dev>
 References: <76532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76532/commits/c055b234766306e70dc5f6eaa0136304cc58b116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76532/commits/c65cb74579c0ff2b3906e5fd0a639df740d81fc2
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When modSha256 is null, disable the nix sandbox instead of using a
-fixed-output derivation. This requires the nix-daemon to have
-`sandbox = relaxed` set in their config to work properly.
-
-Because the output is (hopefully) deterministic based on the inputs,
-this should give a reproducible output. This is useful for development
-outside of nixpkgs where re-generating the modSha256 on each mod.sum
-changes is cumbersome.
-
-Don't use this in nixpkgs! This is why null is not the default value.
 ---
- pkgs/development/go-modules/generic/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ doc/languages-frameworks/go.xml                 | 8 ++++++++
+ pkgs/development/go-modules/generic/default.nix | 4 ++++
+ 2 files changed, 12 insertions(+)
 
+diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+index bd1ee8eba275..df20739f35e1 100644
+--- a/doc/languages-frameworks/go.xml
++++ b/doc/languages-frameworks/go.xml
+@@ -66,6 +66,14 @@ pet = buildGoModule rec {
+     </callout>
+    </calloutlist>
+   </para>
++
++  <para>
++    <varname>modSha256</varname> can also take <varname>null</varname> as an input.
++
++    When `null` is used as a value, the derivation won't be a
++    fixed-output derivation but disable the build sandbox instead. Don't use
++    this in nixpkgs as Hydra won't build those packages.
++  </para>
+  </section>
+ 
+  <section xml:id="ssec-go-legacy">
 diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index b3c583da51e4..6de9f0915701 100644
+index 6de9f0915701..1bffb71e8f9d 100644
 --- a/pkgs/development/go-modules/generic/default.nix
 +++ b/pkgs/development/go-modules/generic/default.nix
-@@ -84,10 +84,16 @@ let
-     '';
+@@ -14,6 +14,10 @@
+ , modRoot ? "./"
  
-     dontFixup = true;
--    outputHashMode = "recursive";
--    outputHashAlgo = "sha256";
--    outputHash = modSha256;
--  }; in modArgs // overrideModAttrs modArgs);
-+  }; in modArgs // (
-+    if modSha256 == null then
-+      { __noChroot = true; }
-+    else
-+      {
-+        outputHashMode = "recursive";
-+        outputHashAlgo = "sha256";
-+        outputHash = modSha256;
-+      }
-+  ) // overrideModAttrs modArgs);
+ # modSha256 is the sha256 of the vendored dependencies
++#
++# CAUTION: if `null` is used as a value, the derivation won't be a
++# fixed-output derivation but disable the build sandbox instead. Don't use
++# this in nixpkgs as Hydra won't build those packages.
+ , modSha256
  
-   package = go.stdenv.mkDerivation (args // {
-     nativeBuildInputs = [ removeReferencesTo go ] ++ nativeBuildInputs;
+ # We want parallel builds by default
