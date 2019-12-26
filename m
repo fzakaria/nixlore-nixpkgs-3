@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
-Date: Thu, 26 Dec 2019 11:55:49 +0000
-Message-ID: <76321.rc361440463@nixpkgs.nixlore.dev>
-In-Reply-To: <76321.patch.11a2d3925b9a@nixpkgs.nixlore.dev>
-References: <76321@nixpkgs.nixlore.dev> <76321.patch.11a2d3925b9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: forced change permissions
+Date: Thu, 26 Dec 2019 12:01:09 +0000
+Message-ID: <76174.c569046816@nixpkgs.nixlore.dev>
+In-Reply-To: <76174@nixpkgs.nixlore.dev>
+References: <76174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361440463
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76174#issuecomment-569046816
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/qpaeq.nix b/pkgs/servers/pulseaudio/qpaeq.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +in
-> +mkDerivation rec {
-> +  pname = "qpaeq";
-> +  inherit (pulseaudio) version src;
-> +
-> +  buildInputs = [
-> +    (
-> +      (python3.withPackages(ps: with ps; [ pyqt5 dbus-python sip ]))
+@danbst: the tmpfiles rule is still wrong - it should be a lowercase `z`, and a `glob` pattern matching files - please see https://github.com/NixOS/nixpkgs/pull/76174#issuecomment-568287028
 
-Does not `pyqt5` already propagate compatible `sip`?
+We're now making log files executable.
+
+Can you post a fixup PR which does that?
