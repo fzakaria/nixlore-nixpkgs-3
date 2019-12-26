@@ -1,31 +1,32 @@
-From: "John Cotton Ericson" <jcericson@macos-ny-2.office.obsidian.systems>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] arrow-cpp: Check stdenv.isi686 before stdenv.cc.isGNU
-Date: Thu, 26 Dec 2019 17:38:24 +0000
-Message-ID: <76545.patch.37290dd0449a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] symlinkJoin: fix cross
+Date: Thu, 26 Dec 2019 17:38:25 +0000
+Message-ID: <76545.patch.ed6c877f143d@nixpkgs.nixlore.dev>
 In-Reply-To: <76545@nixpkgs.nixlore.dev>
 References: <76545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76545/commits/37290dd0449a871a4bfafed8a30b9d3306fce9df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76545/commits/ed6c877f143db3bbe3c17a71370a0b93b244d813
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 59dbb005556e5bdc0d342ddb1f3801ebcea02413)
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/top-level/stage.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03426a63b430..c9290e987dbf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10277,7 +10277,7 @@ in
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 4fe067694dcd..9e07d2bf0614 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -71,7 +71,7 @@ let
  
-   arrow-cpp = callPackage ../development/libraries/arrow-cpp ({
-     gtest = gtest.override { static = true; };
--  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-+  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
-     stdenv = overrideCC stdenv buildPackages.gcc6; # hidden symbol `__divmoddi4'
-   });
+   trivialBuilders = self: super:
+     import ../build-support/trivial-builders.nix {
+-      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.xorg) lndir;
++      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.pkgsBuildHost.xorg) lndir;
+       inherit (self) runtimeShell;
+     };
  
