@@ -1,37 +1,39 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Merge pull request #76537 from Izorkin/unit
-Date: Thu, 26 Dec 2019 14:56:52 +0000
-Message-ID: <76537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] unit: 1.13.0 -> 1.14.0
+Date: Thu, 26 Dec 2019 14:56:53 +0000
+Message-ID: <76537.patch.681dca1b6784@nixpkgs.nixlore.dev>
+In-Reply-To: <76537@nixpkgs.nixlore.dev>
+References: <76537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76537/commits/681dca1b67840a2c608f1c1480a72aba95665f8d
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update package to version 1.14.0
-Added this patch - https://github.com/nginx/unit/issues/357#issuecomment-563487042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76537
-base-commit: 1001790814c08a0cbfdfbc0f3ce649da004da3c6
+ pkgs/servers/http/unit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index 8711be4b5c00..deda9441b0d4 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -17,14 +17,14 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.13.0";
++  version = "1.14.0";
+   pname = "unit";
+ 
+   src = fetchFromGitHub {
+     owner = "nginx";
+     repo = "unit";
+     rev = version;
+-    sha256 = "1b5il05isq5yvnx2qpnihsrmj0jliacvhrm58i87d48anwpv1k8q";
++    sha256 = "01anczfcdwd22hb0y4zw647f86ivk5zq8lcd13xfxjvkmnsnbj9w";
+   };
+ 
+   nativeBuildInputs = [ which ];
