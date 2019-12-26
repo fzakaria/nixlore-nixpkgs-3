@@ -1,35 +1,17 @@
-From: "Nathan" <ndowens04@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] I no longer use NixOS or maintain packages
-Date: Thu, 26 Dec 2019 21:31:23 +0000
-Message-ID: <76554.patch.d5caecc983dd@nixpkgs.nixlore.dev>
-In-Reply-To: <76554@nixpkgs.nixlore.dev>
-References: <76554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nagios: various improvements
+Date: Thu, 26 Dec 2019 21:34:50 +0000
+Message-ID: <76551.c569137186@nixpkgs.nixlore.dev>
+In-Reply-To: <76551@nixpkgs.nixlore.dev>
+References: <76551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76554/commits/d5caecc983ddae2dfe2656c9ec04612fa4a0b54b
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76551#issuecomment-569137186
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+Nice! I was evaluating it for a while but ended up going with `zabbix`.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bcc492f9783c..4952972eb4de 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4903,12 +4903,6 @@
-     githubId = 364510;
-     name = "Tobias Geerinckx-Rice";
-   };
--  ndowens = {
--    email = "ndowens04@gmail.com";
--    github = "ndowens";
--    githubId = 117743;
--    name = "Nathan Owens";
--  };
-   neeasade = {
-     email = "nathanisom27@gmail.com";
-     github = "neeasade";
+The `nagios` module is pretty much abandoned at this point... would you be interested in becoming a maintainer for this module?
