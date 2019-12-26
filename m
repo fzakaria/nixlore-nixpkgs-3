@@ -1,19 +1,31 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] offlineimap: add proxy dependency
-Date: Thu, 26 Dec 2019 09:49:32 +0000
-Message-ID: <76347.c569026483@nixpkgs.nixlore.dev>
-In-Reply-To: <76347@nixpkgs.nixlore.dev>
-References: <76347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: allow using vscode extensions
+Date: Thu, 26 Dec 2019 09:55:13 +0000
+Message-ID: <76494.c569027480@nixpkgs.nixlore.dev>
+In-Reply-To: <76494@nixpkgs.nixlore.dev>
+References: <76494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76347#issuecomment-569026483
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76494#issuecomment-569027480
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A print by `nix path-info -S` before and after: 
+It seems to work for me. I have configured it in /etc/nixos/configuration.nix as:
 ```
-/nix/store/z891lj9c7fdgznnrgqnsmnjdmp4q6nmy-offlineimap-7.3.0	  102404368
-/nix/store/h1d7q8r65h2k8wd6vvhixv65q6yk49hw-offlineimap-7.3.0	  102517808
+(nixpkgs-vscode.vscode-with-extensions.override {
+      vscodeExtensions = with nixpkgs-vscode.vscode-extensions; [
+        scala-lang.scala
+        scalameta.metals
+      ];
+    })
+    (nixpkgs-vscode.vscode-with-extensions.override {
+      vscode = nixpkgs-vscode.vscodium;
+      vscodeExtensions = with nixpkgs-vscode.vscode-extensions; [
+        scala-lang.scala
+        scalameta.metals
+      ];
+    })
 ```
+Perhaps that's not the expected way to do it?
