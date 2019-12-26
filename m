@@ -1,70 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add the FQDN and hostname to /etc/hosts
-Date: Thu, 26 Dec 2019 17:07:22 +0000
-Message-ID: <76542.c569092900@nixpkgs.nixlore.dev>
-In-Reply-To: <76542@nixpkgs.nixlore.dev>
-References: <76542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlab: fix macOS build
+Date: Thu, 26 Dec 2019 17:08:17 +0000
+Message-ID: <76544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76542#issuecomment-569092900
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76544
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested/verified this with the following (very hacky) C program: [hostname-test.c](https://gist.github.com/primeos/8f7f8e1e95518076ef38924125a2f921)
+###### Motivation for this change
+Should fix #76520, but I don't have a mac machine to test on.
 
-Result:
-```console
-[root@nixos-unstable:~]# cat /etc/hosts 
-127.0.0.1 localhost
-::1 localhost
-127.0.0.1 nixos-unstable.test.tld nixos-unstable
-::1 nixos-unstable.test.tld nixos-unstable
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[root@nixos-unstable:~]# ./hostname-test 
-Hostname (IPv4): nixos-unstable
-- Canonical name: nixos-unstable.test.tld
-- Aliases: nixos-unstable nixos-unstable
-Hostname (IPv6): nixos-unstable
-- Canonical name: nixos-unstable.test.tld
-- Aliases: nixos-unstable
-Address: 127.0.0.1
-- Canonical name: localhost
-- Aliases:
-Address: ::1
-- Canonical name: localhost
-- Aliases:
+###### Notify maintainers
 
-[root@nixos-unstable:~]# hostname -f
-nixos-unstable.test.tld
-```
+cc @doronbehar
 
-Note: With `networking.enableIPv6 = false;` this will not print the FQDN for `hostname -f`:
-```console
-[root@nixos-unstable:~]# cat /etc/hosts
-127.0.0.1 localhost
-
-127.0.0.1 nixos-unstable.test.tld nixos-unstable
-
-
-[root@nixos-unstable:~]# ./hostname-test 
-Hostname (IPv4): nixos-unstable
-- Canonical name: nixos-unstable.test.tld
-- Aliases: nixos-unstable
-Hostname (IPv6): nixos-unstable
-- Canonical name: nixos-unstable
-- Aliases: localhost
-Address: 127.0.0.1
-- Canonical name: localhost
-- Aliases:
-Address: ::1
-- Canonical name: localhost
-- Aliases: nixos-unstable
-
-[root@nixos-unstable:~]# hostname -f
-nixos-unstable
-```
-
-But that could be fixed by adding the entry for `::1` unconditionally.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76544
+base-commit: 1ea4896ae9cb4cafdfc023bd57084200d685d829
