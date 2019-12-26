@@ -1,38 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pyslurm: change maintainer
-Date: Thu, 26 Dec 2019 19:42:22 +0000
-Message-ID: <76549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pyslurm: remove veprbl from maintainers
+Date: Thu, 26 Dec 2019 19:42:23 +0000
+Message-ID: <76549.patch.8e9741ed4937@nixpkgs.nixlore.dev>
+In-Reply-To: <76549@nixpkgs.nixlore.dev>
+References: <76549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76549/commits/8e9741ed4937ca020c7097257ef4aa1259776d98
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-I can't maintain this package anymore.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @markuskowa @jagajaga
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76549
-base-commit: 24a323b767e923507950ae7e856f5235db75f65b
+ pkgs/development/python-modules/pyslurm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
+index 974ac4499ac8..506aa7ac0dd7 100644
+--- a/pkgs/development/python-modules/pyslurm/default.nix
++++ b/pkgs/development/python-modules/pyslurm/default.nix
+@@ -21,6 +21,6 @@ buildPythonPackage rec {
+     homepage = https://github.com/PySlurm/pyslurm;
+     description = "Python bindings to Slurm";
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.veprbl ];
++    maintainers = [];
+   };
+ }
