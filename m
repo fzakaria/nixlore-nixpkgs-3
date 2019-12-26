@@ -1,34 +1,61 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grex: init at 1.0.0
-Date: Thu, 26 Dec 2019 15:41:41 +0000
-Message-ID: <76539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grex: init at 1.0.0
+Date: Thu, 26 Dec 2019 15:41:42 +0000
+Message-ID: <76539.patch.acf33a36fbc7@nixpkgs.nixlore.dev>
+In-Reply-To: <76539@nixpkgs.nixlore.dev>
+References: <76539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76539/commits/acf33a36fbc702997a6dc609e96e2600e84cc05e
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/pemistahl/grex/releases/tag/v1.0.0
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76539)
+ pkgs/tools/text/grex/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/text/grex/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/76539
-base-commit: 954d44f875c20069478c05b1c81c11da7669944e
+diff --git a/pkgs/tools/text/grex/default.nix b/pkgs/tools/text/grex/default.nix
+new file mode 100644
+index 000000000000..d4d293b43fe3
+--- /dev/null
++++ b/pkgs/tools/text/grex/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "grex";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "pemistahl";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "02v5ra8qa75k00wg33xz072i1vi39yw8dmdbji84m57c3k7chfyf";
++  };
++
++  cargoSha256 = "1b53b4k8ni6iikj444f4612wb73vrkmfyxk7k4akhhhrr1kjvzhx";
++
++  meta = with lib; {
++    description = "Generate regular expressions from user-provided test cases";
++    homepage = "https://github.com/pemistahl/grex";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ filalex77 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0ad721bb4a96..9317e7c1eb18 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3803,6 +3803,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   }).overrideAttrs(x: { configureFlags = x.configureFlags ++ ["--with-cgraph=no"];});
+ 
++  grex = callPackage ../tools/text/grex { };
++
+   grin = callPackage ../tools/text/grin { };
+ 
+   ripgrep = callPackage ../tools/text/ripgrep {
