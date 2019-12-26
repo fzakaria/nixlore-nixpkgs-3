@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glow: init at 0.1.3
-Date: Thu, 26 Dec 2019 09:21:46 +0000
-Message-ID: <76213.c569021401@nixpkgs.nixlore.dev>
-In-Reply-To: <76213@nixpkgs.nixlore.dev>
-References: <76213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] offlineimap: add proxy dependency
+Date: Thu, 26 Dec 2019 09:28:45 +0000
+Message-ID: <76347.c569022837@nixpkgs.nixlore.dev>
+In-Reply-To: <76347@nixpkgs.nixlore.dev>
+References: <76347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76213#issuecomment-569021401
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76347#issuecomment-569022837
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@filalex77 I've forced-pushed a v0.1.3 commit, and since its effectively the same as #76530 I added you as a maintainer.
+Since the proxy is a standard configuration option, I think this dependency should be added by default. Could you compare the closure size before and after adding it to the derivation (`nix path-info -S ./result`)?
