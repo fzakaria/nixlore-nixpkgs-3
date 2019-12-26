@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] root: wrap python executables
-Date: Thu, 26 Dec 2019 16:03:10 +0000
-Message-ID: <76541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] root: wrap python executables
+Date: Thu, 26 Dec 2019 16:03:11 +0000
+Message-ID: <76541.patch.0b28198f23fa@nixpkgs.nixlore.dev>
+In-Reply-To: <76541@nixpkgs.nixlore.dev>
+References: <76541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76541/commits/0b28198f23fab730a797e865e741d9fd8a50f1a3
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,43 @@ Content-Transfer-Encoding: 8bit
 In normal use of ROOT the PYTHONPATH is intended to be set when user
 sources the thisroot.{,s}sh. We do that in the setupHook. This covers
 the case when thisroot.sh was not sourced.
-
-###### Motivation for this change
-
-Closes: #76524
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @yipengsun
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76541
-base-commit: debc253bf3a1aa51a858e91cb93682bab1b434eb
+ pkgs/applications/science/misc/root/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 7a03369febeb..b901e40a194a 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -1,5 +1,6 @@
+-{ stdenv, fetchurl, cmake, gl2ps, gsl, libX11, libXpm, libXft, libXext
+-, libGLU, libGL, libxml2, lz4, lzma, pcre, pkgconfig, python, xxHash, zlib
++{ stdenv, fetchurl, makeWrapper, cmake, gl2ps, gsl, libX11, libXpm, libXft
++, libXext, libGLU, libGL, libxml2, lz4, lzma, pcre, pkgconfig, python, xxHash
++, zlib
+ , Cocoa, OpenGL, noSplash ? false }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "196ghma6g5a7sqz52wyjkgvmh4hj4vqwppm0zwdypy33hgy8anii";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ makeWrapper cmake pkgconfig ];
+   buildInputs = [ gl2ps pcre python zlib libxml2 lz4 lzma gsl xxHash ]
+     ++ stdenv.lib.optionals (!stdenv.isDarwin) [ libX11 libXpm libXft libXext libGLU libGL ]
+     ++ stdenv.lib.optionals (stdenv.isDarwin) [ Cocoa OpenGL ]
+@@ -73,6 +74,13 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    for prog in rootbrowse rootcp rooteventselector rootls rootmkdir rootmv rootprint rootrm rootslimtree; do
++      wrapProgram "$out/bin/$prog" \
++        --prefix PYTHONPATH : "$out/lib"
++    done
++  '';
++
+   setupHook = ./setup-hook.sh;
+ 
+   meta = with stdenv.lib; {
