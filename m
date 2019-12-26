@@ -1,10 +1,12 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] buildGoModule: support impure modules
-Date: Thu, 26 Dec 2019 11:55:35 +0000
-Message-ID: <76532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] buildGoModule: support impure modules
+Date: Thu, 26 Dec 2019 11:55:36 +0000
+Message-ID: <76532.patch.c055b2347663@nixpkgs.nixlore.dev>
+In-Reply-To: <76532@nixpkgs.nixlore.dev>
+References: <76532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76532/commits/c055b234766306e70dc5f6eaa0136304cc58b116
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,27 +22,32 @@ outside of nixpkgs where re-generating the modSha256 on each mod.sum
 changes is cumbersome.
 
 Don't use this in nixpkgs! This is why null is not the default value.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76532
-base-commit: b0bbacb52134a7e731e549f4c0a7a2a39ca6b481
+ pkgs/development/go-modules/generic/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index b3c583da51e4..6de9f0915701 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -84,10 +84,16 @@ let
+     '';
+ 
+     dontFixup = true;
+-    outputHashMode = "recursive";
+-    outputHashAlgo = "sha256";
+-    outputHash = modSha256;
+-  }; in modArgs // overrideModAttrs modArgs);
++  }; in modArgs // (
++    if modSha256 == null then
++      { __noChroot = true; }
++    else
++      {
++        outputHashMode = "recursive";
++        outputHashAlgo = "sha256";
++        outputHash = modSha256;
++      }
++  ) // overrideModAttrs modArgs);
+ 
+   package = go.stdenv.mkDerivation (args // {
+     nativeBuildInputs = [ removeReferencesTo go ] ++ nativeBuildInputs;
