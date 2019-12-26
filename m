@@ -1,17 +1,27 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] offlineimap: add proxy dependency
-Date: Thu, 26 Dec 2019 10:20:00 +0000
-Message-ID: <76347.c569031957@nixpkgs.nixlore.dev>
-In-Reply-To: <76347@nixpkgs.nixlore.dev>
-References: <76347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-flamegraph: fix runtime dep: linux-perf
+Date: Thu, 26 Dec 2019 10:27:26 +0000
+Message-ID: <76313.rc361425529@nixpkgs.nixlore.dev>
+In-Reply-To: <76313.patch.057840da6e14@nixpkgs.nixlore.dev>
+References: <76313@nixpkgs.nixlore.dev> <76313.patch.057840da6e14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76347#issuecomment-569031957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76313#discussion_r361425529
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A print by nix path-info -S before and after:
+> diff --git a/pkgs/development/tools/cargo-flamegraph/default.nix b/pkgs/development/tools/cargo-flamegraph/default.nix
+> @@ -15,11 +15,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +  nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+> +  buildInputs = lib.optionals stdenv.isDarwin [
+>      Security
+>    ];
+>  
+> -  meta = with stdenv.lib; {
+> +  postFixup = lib.optionalString stdenv.isLinux ''
+> +    wrapProgram $out/bin/cargo-flamegraph \
 
-While keeping an eye on the closure-size is a good thing to avoid a bloated system-closure, I don't think that an increase of 3MB for an end-user application are a bad thing.
+Should `$out/bin/flamegraph`  be wrapped as well?
