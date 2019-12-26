@@ -1,22 +1,38 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage can fail when other nix builds are in progress
-Date: Thu, 26 Dec 2019 20:13:31 +0000
-Message-ID: <75888.c569126427@nixpkgs.nixlore.dev>
-In-Reply-To: <75888@nixpkgs.nixlore.dev>
-References: <75888@nixpkgs.nixlore.dev>
+Subject: Re: fenics fails to install on current unstable as of Dec 18 2019
+Date: Thu, 26 Dec 2019 22:55:10 +0000
+Message-ID: <75886.c569146201@nixpkgs.nixlore.dev>
+In-Reply-To: <75886@nixpkgs.nixlore.dev>
+References: <75886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75888#issuecomment-569126427
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75886#issuecomment-569146201
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Do you have the Nix option `auto-optimise-store` set (not sure it's relevant)?
-> * Could you try without it (not sure it's relevant)?
+@rht @jamtrott Did try upgrading (and actually fixing stuff on Linux): https://github.com/NixOS/nixpkgs/compare/master...knedlsepp:bump-fenics. Got most of it building (some things are known issues, e.g. incompatibility with newer pytest versions). I'm however still having trouble running a simple example, which crashes with a segmentation fault:
+```python
+from fenics import *
 
-Yes, I do! I just tested with it turned off and was unable to reproduce the issue after several test runs, where before I couldn't even get it to succeed once. So I'm pretty confident that is the source of the problem.
+mesh = UnitSquareMesh(8, 8)
+V = FunctionSpace(mesh, 'P', 1)
 
-This means it won't be an issue on our build machines as I don't think we'll have that enabled there, but it will be an issue for any users trying to build docker images locally with `auto-optimise-store` turned on - like me. I'm hesitant to tell people to turn it off, or turn it off myself, because it does save me significant disk space savings.
+u_D = Expression('1 + x[0]*x[0] + 2*x[1]*x[1]', degree=2)
 
-This brings me back to my original approach of having tar and the script ignore these sorts of errors. We *know* that these files are in the nix store and are therefore immutable, other than having more hard links added. That means it should be safe to ignore such errors. In general I don't like ignoring errors, but in this case we can reasonably say there is only one way this error would present itself and we don't really care about that failure case. Is there another way we can make this work for users with this option enabled?
+def boundary(x, on_boundary):
+    return on_boundary
+
+bc = DirichletBC(V, u_D, boundary)
+
+u = TrialFunction(V)
+v = TestFunction(V)
+f = Constant(-6.0)
+a = dot(grad(u), grad(v))*dx
+L = f*v*dx
+
+u = Function(V)
+solve(a == L, u, bc)
+```
+Any help welcome. (Currently thinking that there different versions of openBLAS in the closure, openblasCompat from numpy and openblas from suitesparse)
