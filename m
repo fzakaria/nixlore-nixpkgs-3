@@ -1,25 +1,63 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yipengsun" <yipengsun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xow: init at 0.2
-Date: Thu, 26 Dec 2019 05:14:09 +0000
-Message-ID: <76185.rc361369498@nixpkgs.nixlore.dev>
-In-Reply-To: <76185.patch.0f642136c945@nixpkgs.nixlore.dev>
-References: <76185@nixpkgs.nixlore.dev> <76185.patch.0f642136c945@nixpkgs.nixlore.dev>
+Subject: rootbrowse in ROOT package cannot launch properly on macOS
+Date: Thu, 26 Dec 2019 05:15:31 +0000
+Message-ID: <76524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361369498
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76524
+X-GitHub-Login: yipengsun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/xow.nix b/nixos/modules/services/hardware/xow.nix
-> @@ -0,0 +1,31 @@
-> +{ config, pkgs, lib, ... }:
-> +
-> +let
-> +  cfg = config.services.hardware.xow;
-> +in {
-> +  options.services.hardware.xow = {
-> +    enable = lib.mkOption {
+**Describe the bug**
+I think this is another @veprbl problem:
 
-`lib.mkEnableOption` is convenient for this.
+After installing root (I'm using `nix-darwin`), when I launch `rootbrowse`, I got the following error:
+```
+Traceback (most recent call last):
+  File "/run/current-system/sw/bin/rootbrowse", line 10, in <module>
+    import cmdLineUtils
+ModuleNotFoundError: No module named 'cmdLineUtils'
+```
+I managed to find an _improper_ workaround: First I located the installation directory of `root`:
+```
+/nix/store/<hash>-root-6.18.04
+```
+Then I manually specify the location of the Python library `cmdLineUtils` that comes with `root`:
+```
+export PYTHONPATH=/nix/store/<hash>-root-6.18.04/lib
+```
+Now `rootbrowse` can launch properly.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. List `root` in `environment.systemPackages`
+2. `darwin-rebuild switch`
+3. Launch `rootbrowse` in terminal
+
+**Expected behavior**
+It should run without problem.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.2.0, macOS 10.15.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(syp): `""`
+ - channels(root): `"darwin, nixpkgs-20.03pre206486.a8fc904c7c0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76524
