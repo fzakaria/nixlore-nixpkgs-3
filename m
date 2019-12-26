@@ -1,17 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glow: init at 0.1.3
-Date: Thu, 26 Dec 2019 09:46:41 +0000
-Message-ID: <76213.r336474423@nixpkgs.nixlore.dev>
-In-Reply-To: <76213@nixpkgs.nixlore.dev>
-References: <76213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] offlineimap: add proxy dependency
+Date: Thu, 26 Dec 2019 09:49:32 +0000
+Message-ID: <76347.c569026483@nixpkgs.nixlore.dev>
+In-Reply-To: <76347@nixpkgs.nixlore.dev>
+References: <76347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76213#pullrequestreview-336474423
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76347#issuecomment-569026483
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+A print by `nix path-info -S` before and after: 
+```
+/nix/store/z891lj9c7fdgznnrgqnsmnjdmp4q6nmy-offlineimap-7.3.0	  102404368
+/nix/store/h1d7q8r65h2k8wd6vvhixv65q6yk49hw-offlineimap-7.3.0	  102517808
+```
