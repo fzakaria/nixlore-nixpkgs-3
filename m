@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-flashback: add option to replace gnome-screensaver with xscreensaver
-Date: Fri, 27 Dec 2019 16:50:53 +0000
-Message-ID: <76540.c569305389@nixpkgs.nixlore.dev>
-In-Reply-To: <76540@nixpkgs.nixlore.dev>
-References: <76540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/18]_vscode-utils/vscodeEnv:_add_vscodeWithConfigu?= =?utf-8?q?ration,_vscodeExts2nix_a=E2=80=A6?=
+Date: Fri, 27 Dec 2019 16:51:07 +0000
+Message-ID: <76427.rc361703839@nixpkgs.nixlore.dev>
+In-Reply-To: <76427.patch.e2c8033df4bb@nixpkgs.nixlore.dev>
+References: <76427@nixpkgs.nixlore.dev> <76427.patch.e2c8033df4bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76540#issuecomment-569305389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76427#discussion_r361703839
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/misc/vscode-extensions/mktplcExtRefToFetchArgs.nix b/pkgs/misc/vscode-extensions/mktplcExtRefToFetchArgs.nix
+> @@ -0,0 +1,8 @@
+> +ext:
 
-https://discourse.nixos.org/t/troubleshooting-a-custom-gdm-session/5230/7
+```suggestion
+{ publisher, name, version }: 
+```
+you can extract attributes
