@@ -1,42 +1,41 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard-tools 1.0.20191226 / wireguard 0.0.20191226
-Date: Fri, 27 Dec 2019 16:58:22 +0000
-Message-ID: <76578.c569306681@nixpkgs.nixlore.dev>
-In-Reply-To: <76578@nixpkgs.nixlore.dev>
-References: <76578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emplace: 0.2.8 -> 0.2.10
+Date: Fri, 27 Dec 2019 17:07:00 +0000
+Message-ID: <76581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76578#issuecomment-569306681
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76581
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Ma27 it would also be good to run the `wireguard-namespaces` and `systemd-networkd-wireguard` tests for this change.
+###### Motivation for this change
+https://github.com/tversteeg/emplace/releases/tag/v0.2.9
+https://github.com/tversteeg/emplace/releases/tag/v0.2.10
 
-At the source level, the only change to the wg(8) command is:
-```diff
-diff --git a/src/wg.c b/src/wg.c
-index 7b5d3af6..dc6dda4b 100644
---- a/src/wg.c
-+++ b/src/wg.c
-@@ -8,6 +8,7 @@
- #include <string.h>
- 
- #include "subcommands.h"
-+#include "version.h"
- 
- const char *PROG_NAME;
- 
-@@ -40,6 +41,10 @@ int main(int argc, char *argv[])
- {
- 	PROG_NAME = argv[0];
- 
-+	if (argc == 2 && (!strcmp(argv[1], "-v") || !strcmp(argv[1], "--version") || !strcmp(argv[1], "version"))) {
-+		printf("wireguard-tools v%s - https://git.zx2c4.com/wireguard-tools/\n", WIREGUARD_TOOLS_VERSION);
-+		return 0;
-+	}
- 	if (argc == 2 && (!strcmp(argv[1], "-h") || !strcmp(argv[1], "--help") || !strcmp(argv[1], "help"))) {
- 		show_usage(stdout);
- 		return 0;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
 ```
+/nix/store/gh4527ywcsiavricyb399dymsw5ph9m7-emplace-0.2.8	  29.8M
+/nix/store/zzd7227m0f6i0y6cln1mj8m68zq1w64a-emplace-0.2.9     30.1M
+/nix/store/4irn6v5iy6mp5sr4ci4r6lcrvpq3s133-emplace-0.2.10    30.1M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76581)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76581
+base-commit: c3d4998e416fd2704066d87461151bd2235471a8
