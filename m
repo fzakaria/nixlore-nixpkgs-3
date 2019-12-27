@@ -1,13 +1,13 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xow: init at 0.2
-Date: Fri, 27 Dec 2019 18:32:29 +0000
-Message-ID: <76185.rc361721608@nixpkgs.nixlore.dev>
+Date: Fri, 27 Dec 2019 18:34:21 +0000
+Message-ID: <76185.rc361721930@nixpkgs.nixlore.dev>
 In-Reply-To: <76185.rc361368877@nixpkgs.nixlore.dev>
 References: <76185@nixpkgs.nixlore.dev> <76185.rc361368877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361721608
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361721930
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-You mean `make` should change the service file to adapt the path and install that to the proper location?
+Yes. This is usually done by having `foo.service: foo.service.in` target and creating `foo.service` from `foo.service.in` by replacing the template values. Though, usually, the value to replace is set in configure step with Autotools.
