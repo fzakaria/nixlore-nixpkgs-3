@@ -1,42 +1,29 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emplace: 0.2.9 -> 0.2.10
-Date: Fri, 27 Dec 2019 17:07:02 +0000
-Message-ID: <76581.patch.aad1b09d75dd@nixpkgs.nixlore.dev>
-In-Reply-To: <76581@nixpkgs.nixlore.dev>
-References: <76581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darwin.cf-private: remove references
+Date: Fri, 27 Dec 2019 17:39:54 +0000
+Message-ID: <76582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76581/commits/aad1b09d75dd14828c9b7d206b814e7794a8fa89
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76582
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/emplace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
-index 1c6268c62c1f..bb361fd97c3a 100644
---- a/pkgs/tools/package-management/emplace/default.nix
-+++ b/pkgs/tools/package-management/emplace/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "emplace";
--  version = "0.2.9";
-+  version = "0.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "tversteeg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "01snlgpqa5khnnkv8idm6xdwr42pqg3bqp92vvggqxn17n3fd8kn";
-+    sha256 = "1y77cla6bgy8pjb21cawx7cb69hhri4r7gyjkhnjyiixkh945mwj";
-   };
- 
--  cargoSha256 = "0q7y9wa7fi0j71mxlcfxfijpccjfyazp5ipsnaj28r9mj1c6lkis";
-+  cargoSha256 = "119llsc8m7qda2cjnd45ndml148z8074f76xygkz6fp3m1c2z3pw";
- 
-   meta = with lib; {
-     description = "Mirror installed software on multiple machines";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] macOS
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76582
+base-commit: 49962a88aada17eb253e52b7599bc44265110fcd
