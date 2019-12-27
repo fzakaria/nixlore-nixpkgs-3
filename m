@@ -1,29 +1,53 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin.cf-private: remove references
-Date: Fri, 27 Dec 2019 17:39:54 +0000
-Message-ID: <76582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lorri: remove cf-private
+Date: Fri, 27 Dec 2019 17:39:55 +0000
+Message-ID: <76582.patch.7fafd45ad758@nixpkgs.nixlore.dev>
+In-Reply-To: <76582@nixpkgs.nixlore.dev>
+References: <76582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76582/commits/7fafd45ad758fcb3d24b1da38039c4e73d5d8902
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] macOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+No longer needded since #63381.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76582
-base-commit: 49962a88aada17eb253e52b7599bc44265110fcd
+ pkgs/tools/misc/lorri/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix   | 1 -
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+index 914578c47ec9..8be6cf5a8a3b 100644
+--- a/pkgs/tools/misc/lorri/default.nix
++++ b/pkgs/tools/misc/lorri/default.nix
+@@ -10,7 +10,6 @@
+   # Apple dependencies
+ , CoreServices
+ , Security
+-, cf-private
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -40,7 +39,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = with pkgs; [ nix direnv which ];
+   buildInputs =
+-    stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security cf-private ];
++    stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security ];
+ 
+   passthru = {
+     updater = with builtins; writeScript "copy-runtime-nix.sh" ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1ca9847cd87..cdfa2f2e92c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8522,7 +8522,6 @@ in
+   llvmPackages_latest = llvmPackages_9;
+ 
+   lorri = callPackage ../tools/misc/lorri {
+-    inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+ 
