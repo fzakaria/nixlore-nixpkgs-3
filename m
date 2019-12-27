@@ -1,15 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.wrapPython: fix makeWrapperArgs
-Date: Fri, 27 Dec 2019 00:21:37 +0000
-Message-ID: <76283.merged.1577406097@nixpkgs.nixlore.dev>
-In-Reply-To: <76283@nixpkgs.nixlore.dev>
-References: <76283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: fix missing lensfun files
+Date: Fri, 27 Dec 2019 00:42:50 +0000
+Message-ID: <76529.rc361555359@nixpkgs.nixlore.dev>
+In-Reply-To: <76529.rc361451216@nixpkgs.nixlore.dev>
+References: <76529@nixpkgs.nixlore.dev> <76529.rc361451216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76283
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76529#discussion_r361555359
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4a2621da53705b602bcdd8460157517f23d14cff.
+> diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
+> @@ -37,14 +37,17 @@ stdenv.mkDerivation rec {
+> [...]
+>    preFixup = let
+>      libPathEnvVar = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+>      libPathPrefix = "$out/lib/darktable" + stdenv.lib.optionalString stdenv.isLinux ":${ocl-icd}/lib";
+>    in ''
+>      gappsWrapperArgs+=(
+>        --prefix ${libPathEnvVar} ":" "${libPathPrefix}"
+>      )
+> +    ln -s ${lensfun}/share/lensfun $out/share
+
+Would not it be preferable to patch the path here: https://github.com/darktable-org/darktable/blob/d9d279a1e1b38baaab07981dfa6bc87fe16238cf/src/iop/lens.cc#L1259
+
+Or open an issue to respect `XDG_DATA_DIRS`?
