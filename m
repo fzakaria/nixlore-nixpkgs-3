@@ -1,67 +1,52 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zkg: init at 2.0.7
-Date: Fri, 27 Dec 2019 22:01:03 +0000
-Message-ID: <76589.patch.20b94019d09f@nixpkgs.nixlore.dev>
-In-Reply-To: <76589@nixpkgs.nixlore.dev>
-References: <76589@nixpkgs.nixlore.dev>
+Subject: services.xserver.extraLayouts aren't honored by GNOME 3
+Date: Fri, 27 Dec 2019 22:08:54 +0000
+Message-ID: <76590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76589/commits/20b94019d09ffc0568487f50c18935d051714dd4
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76590
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A package manager for Zeek.
+**Describe the bug**
+Keyboard layouts added using `services.xserver.extraLayouts` do not show up in the GNOME 3 control center. Under Xorg they can still be activated with `setxkbmap`, but not under Wayland.
 
-Homepage: https://github.com/zeek/package-manager
+**To Reproduce**
+Steps to reproduce the behavior:
+1. add a custom layout in `<nixos-config>`
+2. rebuild nixos and switch to the new configuration (and relog)
+3. Go to the GNOME settings under country & language, click the plus and look for the new layout.
+
+**Expected behavior**
+The custom layout should be available and usable.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+The switch to Wayland is probably why GNOME is overriding the X11 defaults. The solution is to make `gsd-daemon` work for us rather than fight against it.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.91, NixOS, 19.09.1686.69ed29f5f41 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.1686.69ed29f5f41"`
+ - channels(louis): `"nixos-unstable-20.03pre206438.a06925d8c60"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/tools/package-management/zkg/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/package-management/zkg/default.nix
-
-diff --git a/pkgs/tools/package-management/zkg/default.nix b/pkgs/tools/package-management/zkg/default.nix
-new file mode 100644
-index 000000000000..31dc2db14654
---- /dev/null
-+++ b/pkgs/tools/package-management/zkg/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, python3Packages, btest }:
-+
-+with python3Packages;
-+buildPythonApplication rec {
-+  pname = "zkg";
-+  version = "2.0.7";
-+  format = "wheel";
-+
-+  src = fetchPypi {
-+    inherit pname version format;
-+    sha256 = "1z4xf650nsd74xs8yddqpj60wp92b2yyw9sp3qy07as98ppzgr2w";
-+  };
-+
-+  propagatedBuildInputs = [ GitPython semantic-version configparser btest ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "The Zeek package manager";
-+    homepage = "https://docs.zeek.org/projects/package-manager/";
-+    license = "University of Illinois/NCSA Open Source License";
-+    maintainers = [ maintainers.tobim ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f765490aebc..15a49d8c5faa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2975,6 +2975,8 @@ in
- 
-   zeek = callPackage ../applications/networking/ids/zeek { };
- 
-+  zkg = callPackage ../tools/package-management/zkg { };
-+
-   zzuf = callPackage ../tools/security/zzuf { };
- 
-   ### DEVELOPMENT / EMSCRIPTEN
+GitHub: https://github.com/NixOS/nixpkgs/issues/76590
