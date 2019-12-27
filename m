@@ -1,39 +1,44 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gleam: 0.5.0 -> 0.6.0
-Date: Fri, 27 Dec 2019 16:57:45 +0000
-Message-ID: <76580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gleam: 0.5.0 -> 0.6.0
+Date: Fri, 27 Dec 2019 16:57:46 +0000
+Message-ID: <76580.patch.dc0c4b94e9de@nixpkgs.nixlore.dev>
+In-Reply-To: <76580@nixpkgs.nixlore.dev>
+References: <76580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76580/commits/dc0c4b94e9de3dbd37ad50ff0332cd9b46e71162
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/gleam-lang/gleam/releases/tag/v0.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/h8hr1zqfawlnnqvf376gb4hkcvwvs8w4-gleam-0.5.0	  30.8M
-/nix/store/ykcg4jj3l2qwwkmlchwyxgdgnl0jnyc9-gleam-0.6.0   30.8M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76580)
+ pkgs/development/compilers/gleam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/76580
-base-commit: c3d4998e416fd2704066d87461151bd2235471a8
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+index 2080a643959d..1e5036a1b2f2 100644
+--- a/pkgs/development/compilers/gleam/default.nix
++++ b/pkgs/development/compilers/gleam/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gleam";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lpil";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "17h573fm5b1f71ivyipl76p0vw7injm7j3cbg6plkfizcb1j5m7f";
++    sha256 = "1fvy2j6pw1rwm0rg7555q3qg2069cx2b9lk0nsyc3jxsqp9hbn6i";
+   };
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "04v1gj5nmmcizyrsg6b87qsfzw2zqi57vf1zlnq8680yc54qdah9";
++  cargoSha256 = "0zfdsnrnxplvi4f92l7sqdp5yk5p738ra64m41izlcilkwj1j3vp";
+ 
+   meta = with stdenv.lib; {
+     description = "A statically typed language for the Erlang VM";
