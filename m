@@ -1,23 +1,45 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard-tools 1.0.20191226 / wireguard 0.0.20191226
-Date: Fri, 27 Dec 2019 19:19:20 +0000
-Message-ID: <76578.rc361729471@nixpkgs.nixlore.dev>
-In-Reply-To: <76578.rc361720894@nixpkgs.nixlore.dev>
-References: <76578@nixpkgs.nixlore.dev> <76578.rc361720894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualization/amazon-init: log multiple nix channels, fix nix path.
+Date: Fri, 27 Dec 2019 19:44:48 +0000
+Message-ID: <76585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76578#discussion_r361729471
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76585
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-> @@ -1,11 +1,16 @@
-> -{ stdenv, kernel, wireguard-tools, perl }:
-> +{ stdenv, fetchzip, kernel, perl, wireguard-tools }:
->  
->  # module requires Linux >= 3.10 https://www.wireguard.io/install/#kernel-requirements
->  assert stdenv.lib.versionAtLeast kernel.version "3.10";
+###### Motivation for this change
+The missing `\n` in the printf format string prevented multiple channels from
+being logged.
 
-I wasn't sure if it was appropriate since the 5.6 kernel isn't included in `nixpkgs` yet. Added assertion and rebased.
+The missing `nixpkgs=` in the `NIX_PATH` prevented `nixos-rebuild` from working
+if the system configuration has any reference to `nixpkgs`.
+
+###### Things done
+Add missing `\n`.
+
+Fix `NIX_PATH`.
+
+Additionally:
+
+* Use process substitution instead of piping printf to avoid creating a subshell.
+* Set an empty `IFS` to avoid word splitting.
+* Add the `-r` flag to `read` to avoid mangling backslashes.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76585
+base-commit: a86e5f8a378a6f0cfd5328de1c5e3e39dd50ac49
