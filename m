@@ -1,15 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trilium: has two desktop files
-Date: Fri, 27 Dec 2019 03:27:28 +0000
-Message-ID: <76567.c569177313@nixpkgs.nixlore.dev>
-In-Reply-To: <76567@nixpkgs.nixlore.dev>
-References: <76567@nixpkgs.nixlore.dev>
+Subject: [RFP] JDownloader2
+Date: Fri, 27 Dec 2019 03:31:59 +0000
+Message-ID: <76568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76567#issuecomment-569177313
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76568
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mkg20001 It's possible the program tries to install it based off some condition off FHS assumptions.
+**Project description**
+JDownloader is a free download-manager that makes downloading as easy, fast and automated as it should be.
+
+It's like your personal internet robot that does all the work for you. He will download whole photoalbums, playlists or just about anything else with just one click. Go ahead and try it!
+
+**Metadata**
+
+* homepage URL: http://www.jdownloader.org/ & http://beta.jdownloader.org/
+* source URL: svn://svn.jdownloader.org/jdownloader & https://svn.jdownloader.org/projects
+* license: gpl3
+* platforms: unix, linux, darwin, win32
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76568
