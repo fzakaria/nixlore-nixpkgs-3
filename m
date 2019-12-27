@@ -1,52 +1,44 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nvidia GTX 980 "(EE) No devices detected"
-Date: Fri, 27 Dec 2019 05:08:41 +0000
-Message-ID: <76569@nixpkgs.nixlore.dev>
+Subject: earlyoom: Option -k is ignored since earlyoom v1.2
+Date: Fri, 27 Dec 2019 08:22:24 +0000
+Message-ID: <76570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76569
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76570
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am unable to start Xorg due to a Nvidia problem on my desktop NixOS machine running the latest NixOS master with the latest kernel package.
+**Describe the bug**
+The option services.earlyoom.useKernelOOMKiller appends the -k flag, which has been deperacted upstream. The module should reflect this
 
-The main error in my X log is this:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `services.earlyoom = { enable = true; useKernelOOMKiller = true; }`
+2. Build config
 
+**Expected behavior**
+Module should tell option is deperacted
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.91, NixOS, 20.03pre-git (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(maciej): `"nixpkgs-20.03pre205792.fb1bc1b891f"`
+ - channels(root): `"nixos-20.03pre206438.a06925d8c60"`
+ - nixpkgs: `/home/maciej/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+ - services.earlyoom
 ```
-[   719.532] (EE) No devices detected.
-[   719.532] (EE) 
-Fatal server error:
-[   719.532] (EE) no screens found(EE) 
-```
-
-I have read many threads from other people having similar issues, most of which seemed to be resolved by enabling both "intel" and "nvidia" graphics drivers, but this did not work for me (maybe not surprising as this is not a laptop and has no Intel GPU.)
-
-Can someone please suggest a way to troubleshoot this?
-
-## Attempts
-
-I have had Xorg running with Nvidia drivers on this same machine using an only slightly different configuration and older NixOS version. However, alas, I have lost the details of this setup.
-
-I have tried using `[ "intel" "nvidia" ]` as Xorg drivers.
-
-I have tried several different recent NixOS releases.
-
-I have tried the latest kernel package and the default kernel package.
-
-## Hardware
-
-This is a Supermicro desktop dual-socket Xeon E5 with a GeForce GTX 980 card in a PCIe x16 slot.
-
-## Configuration and logs
-
-- [X.0.log](https://gist.github.com/lukego/1857d6921222fff787757c11a1a5a728)
-- [configuration.nix](https://gist.github.com/433eed569648adc13e9beda0cd0153dc)
-- [lsmod](https://gist.github.com/06c709b1be5696a685aa090b8ec9eae0)
-- [dmesg | grep -i nvidia](https://gist.github.com/ab7d41c4951ef6c1115e093262a3c5b0)
-- [lspci](https://gist.github.com/ff5c5fc21cdb1fb4759033cd5a490923)
-- [nvidia-smi](https://gist.github.com/0af0525c470d09d43a803382f124cb4b)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76569
+GitHub: https://github.com/NixOS/nixpkgs/issues/76570
