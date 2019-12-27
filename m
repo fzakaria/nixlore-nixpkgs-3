@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia: 0.11.0 -> 0.13.0
-Date: Fri, 27 Dec 2019 11:31:22 +0000
-Message-ID: <74290.c569251418@nixpkgs.nixlore.dev>
-In-Reply-To: <74290@nixpkgs.nixlore.dev>
-References: <74290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: v243.3 -> v243.4
+Date: Fri, 27 Dec 2019 14:44:24 +0000
+Message-ID: <74207.c569283500@nixpkgs.nixlore.dev>
+In-Reply-To: <74207@nixpkgs.nixlore.dev>
+References: <74207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74290#issuecomment-569251418
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74207#issuecomment-569283500
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've commented the `broken` flag, could you please test now?
+closing in favour of https://github.com/NixOS/nixpkgs/pull/76134.
