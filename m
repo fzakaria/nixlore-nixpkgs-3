@@ -1,30 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
-Date: Fri, 27 Dec 2019 14:45:35 +0000
-Message-ID: <75827.rc361678822@nixpkgs.nixlore.dev>
-In-Reply-To: <75827.rc360659400@nixpkgs.nixlore.dev>
-References: <75827@nixpkgs.nixlore.dev> <75827.rc360659400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Babel: Fix use of glibcLocales, skip musl tests
+Date: Fri, 27 Dec 2019 14:48:15 +0000
+Message-ID: <75676.c569284177@nixpkgs.nixlore.dev>
+In-Reply-To: <75676@nixpkgs.nixlore.dev>
+References: <75676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r361678822
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75676#issuecomment-569284177
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -122,18 +120,28 @@ in buildPythonPackage rec {
-> [...]
-> +  # Use pytorch's custom configurations
-> +  dontUseCmakeConfigure = true;
-> +
-> +  BUILD_NAMEDTENSOR = true;
-> +  BUILD_DOCS = buildDocs;
-> +  USE_MKLDNN = mklSupport;
-> +  preBuild = with lib.strings; concatStringsSep "\n" [
-> +    ''export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:${if mklSupport then mkl else openblas}"''
+I have checked manually and found that this `nix` commit https://github.com/NixOS/nix/commit/e84c26564507388f2e8b7c7f2b00eb2b57856da1 is the one that makes the Python test failure go away:
+```
+commit e84c26564507388f2e8b7c7f2b00eb2b57856da1
+Author: Eelco Dolstra <edolstra@gmail.com>
+Date:   Fri May 17 22:29:15 2019 +0200
 
-I am still not convinced. We do set the CMAKE_PREFIX_PATH:
-https://github.com/NixOS/nixpkgs/blob/bc555a24afbe0be95a90aee6cfccf626f4d6ac08/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L123
-https://github.com/NixOS/nixpkgs/blob/bc555a24afbe0be95a90aee6cfccf626f4d6ac08/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L1-L3
-You might need to move `(if mklSupport then mkl else openblas)` from `nativeBuildInputs` to `buildInputs` to make it work.
+    Run builds in a pseudo-terminal
+    
+    This allows many programs (e.g. gcc, clang, cmake) to print colorized
+    log output (assuming $TERM is set to a value like "xterm").
+    
+    There are other ways to get colors, in particular setting
+    CLICOLOR_FORCE, but they're less widely supported and can break
+    programs that parse tool output.
+```
+@grahamc confirmed on IRC that ofborg runs `nix-2.3pre6631_e58a7144` which is slightly too old to have the above commit, which is why ofborg fails here.
+
+---
+
+What I'm not sure on is: Is this now a nix bug, or a Python / Babel bug? Should the test work even when not in a pseudo-terminal? Should I set that locale?
