@@ -1,33 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iwd: 1.2 -> 1.4
-Date: Fri, 27 Dec 2019 15:45:35 +0000
-Message-ID: <76577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ell: 0.26 -> 0.27
+Date: Fri, 27 Dec 2019 15:45:36 +0000
+Message-ID: <76577.patch.eac7f001ad88@nixpkgs.nixlore.dev>
+In-Reply-To: <76577@nixpkgs.nixlore.dev>
+References: <76577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76577/commits/eac7f001ad889461abf732c74de9b221b89afe86
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://git.kernel.org/pub/scm/network/wireless/iwd.git/tag/?h=1.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76577
-base-commit: c3d4998e416fd2704066d87461151bd2235471a8
+ pkgs/os-specific/linux/ell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
+index bd0ddb4ce1df..5cbddac82f01 100644
+--- a/pkgs/os-specific/linux/ell/default.nix
++++ b/pkgs/os-specific/linux/ell/default.nix
+@@ -7,14 +7,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ell";
+-  version = "0.26";
++  version = "0.27";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchgit {
+      url = "https://git.kernel.org/pub/scm/libs/${pname}/${pname}.git";
+      rev = version;
+-     sha256 = "1gnqd7dghwkcn48f6fr9qvkkm976b3x4bn3l7l2k9pamzpng084i";
++     sha256 = "0pr9c4h535ggj54zfah9m3wziiwlig7r1hxpfx16s2s11ylrl9gd";
+   };
+ 
+   patches = [
