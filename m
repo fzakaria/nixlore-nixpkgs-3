@@ -1,52 +1,42 @@
 From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.xserver.extraLayouts aren't honored by GNOME 3
-Date: Fri, 27 Dec 2019 22:08:54 +0000
-Message-ID: <76590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix services.xserver.extraLayouts under GNOME 3
+Date: Fri, 27 Dec 2019 22:09:43 +0000
+Message-ID: <76591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76591
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Keyboard layouts added using `services.xserver.extraLayouts` do not show up in the GNOME 3 control center. Under Xorg they can still be activated with `setxkbmap`, but not under Wayland.
+##### Motivation for this change
+Fix #76590
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. add a custom layout in `<nixos-config>`
-2. rebuild nixos and switch to the new configuration (and relog)
-3. Go to the GNOME settings under country & language, click the plus and look for the new layout.
+###### Things done
+- Alter the extra-layouts module to set an existing conventional environment variable.
+- Forward-port a [patch](https://gitlab.gnome.org/GNOME/gnome-desktop/commit/450446b5353e8231edded4d5b5db90a67a9fa9b7) to libgnomedesktop to honor it. It will be in upstream 3.36 but I understand that Markhor will ship with 3.34.
 
-**Expected behavior**
-The custom layout should be available and usable.
+Targeting staging because it cascades through lots of GNOME derivations unfortunately.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+- [x] _Function-tested in 19.09 and unstable_
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS **inapplicable**
+   - [ ] other Linux distributions **inapplicable**
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) (gnome3 and gnome3-xorg passing)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`) **inapplicable**
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after) **inapplicable**
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-The switch to Wayland is probably why GNOME is overriding the X11 defaults. The solution is to make `gsd-daemon` work for us rather than fight against it.
+###### Notify maintainers
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.91, NixOS, 19.09.1686.69ed29f5f41 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1686.69ed29f5f41"`
- - channels(louis): `"nixos-unstable-20.03pre206438.a06925d8c60"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @lethalman @jtojnar @hedning @worldofpeace for GNOME 3
+cc @rnhmjoj for x11/extra-layouts
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76590
+GitHub: https://github.com/NixOS/nixpkgs/pull/76591
+base-commit: 5f6635144a27a4383cf97589a623cf9a671d7004
