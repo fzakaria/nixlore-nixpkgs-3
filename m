@@ -1,53 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-flashback: add option to replace gnome-screensaver with xscreensaver
-Date: Fri, 27 Dec 2019 06:32:01 +0000
-Message-ID: <76540.rc361592422@nixpkgs.nixlore.dev>
-In-Reply-To: <76540.patch.37636710ace9@nixpkgs.nixlore.dev>
-References: <76540@nixpkgs.nixlore.dev> <76540.patch.37636710ace9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
+Date: Fri, 27 Dec 2019 06:52:35 +0000
+Message-ID: <76321.rc361595317@nixpkgs.nixlore.dev>
+In-Reply-To: <76321.rc361584403@nixpkgs.nixlore.dev>
+References: <76321@nixpkgs.nixlore.dev> <76321.rc361584403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76540#discussion_r361592422
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361595317
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-> @@ -23,12 +23,14 @@
-> [...]
-> +, gnome-screensaver
->  }:
->  
->  let
->    pname = "gnome-flashback";
->    version = "3.34.2";
-> -  requiredComponents = wmName: "RequiredComponents=${wmName};gnome-flashback;gnome-panel;org.gnome.SettingsDaemon.A11ySettings;org.gnome.SettingsDaemon.Color;org.gnome.SettingsDaemon.Datetime;org.gnome.SettingsDaemon.Housekeeping;org.gnome.SettingsDaemon.Keyboard;org.gnome.SettingsDaemon.MediaKeys;org.gnome.SettingsDaemon.Power;org.gnome.SettingsDaemon.PrintNotifications;org.gnome.SettingsDaemon.Rfkill;org.gnome.SettingsDaemon.ScreensaverProxy;org.gnome.SettingsDaemon.Sharing;org.gnome.SettingsDaemon.Smartcard;org.gnome.SettingsDaemon.Sound;org.gnome.SettingsDaemon.Wacom;org.gnome.SettingsDaemon.XSettings;";
-> +  requiredComponents = wmName: withScreenSaverProxy: "RequiredComponents=${wmName};gnome-flashback;gnome-panel;org.gnome.SettingsDaemon.A11ySettings;org.gnome.SettingsDaemon.Color;org.gnome.SettingsDaemon.Datetime;org.gnome.SettingsDaemon.Housekeeping;org.gnome.SettingsDaemon.Keyboard;org.gnome.SettingsDaemon.MediaKeys;org.gnome.SettingsDaemon.Power;org.gnome.SettingsDaemon.PrintNotifications;org.gnome.SettingsDaemon.Rfkill${stdenv.lib.optionalString withScreenSaverProxy ";org.gnome.SettingsDaemon.ScreensaverProxy"};org.gnome.SettingsDaemon.Sharing;org.gnome.SettingsDaemon.Smartcard;org.gnome.SettingsDaemon.Sound;org.gnome.SettingsDaemon.Wacom;org.gnome.SettingsDaemon.XSettings;";
+> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+> @@ -108,7 +108,10 @@ stdenv.mkDerivation rec {
+>      rm -rf $out/{bin,share,etc,lib/{pulse-*,systemd}}
+>      sed 's|-lltdl|-L${libtool.lib}/lib -lltdl|' -i $out/lib/pulseaudio/libpulsecore-${version}.la
+>    ''
+> -    + ''moveToOutput lib/cmake "$dev" '';
+> +    + ''
+> +    moveToOutput lib/cmake "$dev"
+> +    rm -f $out/bin/qpaeq # this is packaged by the "qpaeq" package now, because of missing deps
 
-```suggestion
-  requiredComponents = wmName: withScreenSaverProxy:
-    let
-      components = [
-        wmName
-        "gnome-flashback"
-        "gnome-panel"
-        "org.gnome.SettingsDaemon.A11ySettings"
-        "org.gnome.SettingsDaemon.Color"
-        "org.gnome.SettingsDaemon.Datetime"
-        "org.gnome.SettingsDaemon.Housekeeping"
-        "org.gnome.SettingsDaemon.Keyboard"
-        "org.gnome.SettingsDaemon.MediaKeys"
-        "org.gnome.SettingsDaemon.Power"
-        "org.gnome.SettingsDaemon.PrintNotifications"
-        "org.gnome.SettingsDaemon.Rfkill"
-      ] ++ stdenv.lib.optionals withScreenSaverProxy [
-        "org.gnome.SettingsDaemon.ScreensaverProxy"
-      ] ++ [
-        "org.gnome.SettingsDaemon.Sharing"
-        "org.gnome.SettingsDaemon.Smartcard"
-        "org.gnome.SettingsDaemon.Sound"
-        "org.gnome.SettingsDaemon.Wacom"
-        "org.gnome.SettingsDaemon.XSettings"
-      ];
-    in "RequiredComponents=${stdenv.lib.concatStringSep ";" components};";
-```
+The problem is that if libSupport is enabled it removes all of bin first, so it will fail without -f
