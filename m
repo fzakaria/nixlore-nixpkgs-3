@@ -1,41 +1,34 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [WIP] zkg: init at 2.0.7
-Date: Fri, 27 Dec 2019 22:01:00 +0000
-Message-ID: <76589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zeek: set dist dir to store path
+Date: Fri, 27 Dec 2019 22:01:01 +0000
+Message-ID: <76589.patch.eb3ab58e3afa@nixpkgs.nixlore.dev>
+In-Reply-To: <76589@nixpkgs.nixlore.dev>
+References: <76589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76589/commits/eb3ab58e3afa05c2163397d8fe217ebdda062902
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In order to get a more idiomatic integration of the Zeek network monitor the accompanying package manager should be available.
-
-###### Things done
-This PR only concerns itself with making zkg itself available. The packages and wrapping can be added later (maybe even in a separate flake).
-
-###### Remaining Problems
-- [ ] The `ZEEK_DIST` variable needs to point to a source tree of zeek instead of the build output.
-- [ ] The configuration in `$HOME/.zkg/config` has to be edit manually to point plugin and script dirs to a writable location.
-
-###### Default Checkboxes
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @marsam, you might be interested?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76589
-base-commit: 435b8862c66833f0437ff14465489edc4c2152ee
+ pkgs/applications/networking/ids/zeek/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/networking/ids/zeek/default.nix b/pkgs/applications/networking/ids/zeek/default.nix
+index 947abc39c21a..e8befb8d3ad8 100644
+--- a/pkgs/applications/networking/ids/zeek/default.nix
++++ b/pkgs/applications/networking/ids/zeek/default.nix
+@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  ZEEK_DIST = "${placeholder "out"}";
++  preConfigure = ''
++    substituteInPlace zeek-config.in --subst-var ZEEK_DIST
++  '';
++
+   cmakeFlags = [
+     "-DPY_MOD_INSTALL_DIR=${placeholder "out"}/${python.sitePackages}"
+     "-DENABLE_PERFTOOLS=true"
