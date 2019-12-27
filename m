@@ -1,44 +1,43 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: earlyoom: Option -k is ignored since earlyoom v1.2
-Date: Fri, 27 Dec 2019 08:22:24 +0000
-Message-ID: <76570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP jdk: use `placeholder` for jdk.home
+Date: Fri, 27 Dec 2019 08:27:26 +0000
+Message-ID: <76571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76570
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76571
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The option services.earlyoom.useKernelOOMKiller appends the -k flag, which has been deperacted upstream. The module should reflect this
+Previously it used non-fixpointed derivation, which brought old derivation
+into closure during overrides.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `services.earlyoom = { enable = true; useKernelOOMKiller = true; }`
-2. Build config
+Fixes https://discourse.nixos.org/t/how-do-you-discover-the-override-attributes-for-a-derivation/5214
 
-**Expected behavior**
-Module should tell option is deperacted
+However doesn't fix this same problem for `oraclejdk` and `adoptopenjdk-bin`,
+because those use also self-link for `passthru.jre`.
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.91, NixOS, 20.03pre-git (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(maciej): `"nixpkgs-20.03pre205792.fb1bc1b891f"`
- - channels(root): `"nixos-20.03pre206438.a06925d8c60"`
- - nixpkgs: `/home/maciej/.nix-defexpr/channels/nixpkgs`
+I've also omitted this same change for `openjdk/bootstrap.nix`, because I don't quite understand what is this for, what for is `openjdk/make-boostrap.nix` and [the explanation](https://github.com/NixOS/nixpkgs/issues/9743#issuecomment-139657655).
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
- - services.earlyoom
-```
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76570
+GitHub: https://github.com/NixOS/nixpkgs/pull/76571
+base-commit: b38c2839917252989ab4f34cf9254c7e2939329b
