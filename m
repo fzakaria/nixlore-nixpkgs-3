@@ -1,27 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_vscode-utils/vscodeEnv:_add_vscodeWithConfigu?= =?utf-8?q?ration,_vscodeExts2nix_a=E2=80=A6?=
-Date: Fri, 27 Dec 2019 16:39:52 +0000
-Message-ID: <76427.rc361701727@nixpkgs.nixlore.dev>
-In-Reply-To: <76427.patch.673b12283613@nixpkgs.nixlore.dev>
-References: <76427@nixpkgs.nixlore.dev> <76427.patch.673b12283613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: init at 0.1.3
+Date: Fri, 27 Dec 2019 16:42:35 +0000
+Message-ID: <76536.c569304002@nixpkgs.nixlore.dev>
+In-Reply-To: <76536@nixpkgs.nixlore.dev>
+References: <76536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76427#discussion_r361701727
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76536#issuecomment-569304002
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/vscode-utils.nix b/pkgs/misc/vscode-extensions/vscode-utils.nix
-> @@ -80,10 +73,24 @@ let
-> [...]
-> +  
-> +  vscodeExts2nix = (userParams : import ./vscodeExts2nix.nix {
-> +    inherit lib vscode;
-> +  } // userParams);
-> +
-> +  vscodeEnv = (userParams : import ./vscodeEnv.nix {
-> +    inherit lib writeShellScriptBin extensionsFromVscodeMarketplace vscode;
-> +  } // userParams );
-
-same
+@novoxudonoser Thanks! Not sure on the subPackages and flags - what *are* they for? Nonetheless, I'll add you as a collaborator if @Lassulus can let us know whether these lines are beneficial.
