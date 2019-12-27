@@ -1,59 +1,48 @@
-From: "Alberto Berti" <alberto@metapensiero.it>
+From: "snglth" <snglth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squeezelite: Fix codec libraries loading by using a wrapper
-Date: Fri, 27 Dec 2019 21:12:27 +0000
-Message-ID: <76587.patch.562facfb8126@nixpkgs.nixlore.dev>
-In-Reply-To: <76587@nixpkgs.nixlore.dev>
-References: <76587@nixpkgs.nixlore.dev>
+Subject: Flacon fails to run under Wayland session
+Date: Fri, 27 Dec 2019 21:42:29 +0000
+Message-ID: <76588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76587/commits/562facfb81267f012bfa3301238bfdd970e6d233
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76588
+X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix args declaration
----
- pkgs/applications/audio/squeezelite/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+**Describe the bug**
+Flacon fails to start under wayland (sway) session with following message:
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland-egl" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Run flacon under sway session
+2. See it fails
 
-diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
-index 3184f89ced95..4648c9b5ab32 100644
---- a/pkgs/applications/audio/squeezelite/default.nix
-+++ b/pkgs/applications/audio/squeezelite/default.nix
-@@ -1,6 +1,9 @@
--{ stdenv, fetchFromGitHub, alsaLib, faad2, flac, libmad, libvorbis, mpg123 }:
-+{ stdenv, fetchFromGitHub, alsaLib, faad2, flac, libmad, libvorbis, makeWrapper, mpg123 }:
- 
--stdenv.mkDerivation {
-+let
-+  runtimeDeps  = [ faad2 flac libmad libvorbis mpg123 ];
-+  rpath = stdenv.lib.makeLibraryPath runtimeDeps;
-+in stdenv.mkDerivation {
-   name = "squeezelite-git-2018-08-14";
- 
-   src = fetchFromGitHub {
-@@ -10,7 +13,8 @@ stdenv.mkDerivation {
-     sha256 = "0di3d5qy8fhawijq6bxy524fgffvzl08dprrws0fs2j1a70fs0fh";
-   };
- 
--  buildInputs = [ alsaLib faad2 flac libmad libvorbis mpg123 ];
-+  buildInputs = [ alsaLib ] ++ runtimeDeps;
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   enableParallelBuilding = true;
- 
-@@ -20,6 +24,7 @@ stdenv.mkDerivation {
-     install -Dm755 -t $out/bin                   squeezelite
-     install -Dm644 -t $out/share/doc/squeezelite *.txt *.md
- 
-+    wrapProgram $out/bin/squeezelite --set LD_LIBRARY_PATH $RPATH
-     runHook postInstall
-   '';
- 
-@@ -29,4 +34,5 @@ stdenv.mkDerivation {
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-   };
-+  RPATH = rpath;
- }
+**Expected behavior**
+It should work like virtually any Qt5 application
+
+
+**Metadata**
+```
+> nix run nixpkgs.nix-info -c nix-info -m                                                                                                                                                                                                                                                           ~/.config/nixpkgs/overlays
+[1 copied, 0.0 MiB DL]
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.90, NixOS, 19.09.1654.dd26550fda5 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(ilsh): `"home-manager-19.09, nixpkgs-20.03pre206486.a8fc904c7c0"`
+ - nixpkgs: `/home/ilsh/.nix-defexpr/channels/nixpkgs
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: flacon
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76588
