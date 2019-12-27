@@ -1,10 +1,12 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyyaml: 5.1.2 -> 5.2.0
-Date: Fri, 27 Dec 2019 02:34:43 +0000
-Message-ID: <76566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyyaml: 5.1.2 -> 5.2.0
+Date: Fri, 27 Dec 2019 02:34:44 +0000
+Message-ID: <76566.patch.c465f761aa46@nixpkgs.nixlore.dev>
+In-Reply-To: <76566@nixpkgs.nixlore.dev>
+References: <76566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76566/commits/c465f761aa46e30efee525442aba5591b69f9081
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,25 @@ Content-Transfer-Encoding: 8bit
 - Tested in both python and python3
 
 Closes #76564
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76566
-base-commit: 8c01abd962736ee1655d755a9c996dba7995c038
+ pkgs/development/python-modules/pyyaml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index a5cf530a3003..bedd69eade0d 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "PyYAML";
+-  version = "5.1.2";
++  version = "5.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "01adf0b6c6f61bd11af6e10ca52b7d4057dd0be0343eb9283c878cf3af56aee4";
++    sha256 = "0v1lwxbn0x2s6lbj7iqbn4gpy6rxf17jqvpcqb1jjbaq5k58xvn0";
+   };
+ 
+   # force regeneration using Cython
