@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restya-board: 0.6 -> 0.6.6
-Date: Mon, 23 Dec 2019 01:30:48 +0000
-Message-ID: <49618.closed.1577064648@nixpkgs.nixlore.dev>
-In-Reply-To: <49618@nixpkgs.nixlore.dev>
-References: <49618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: extraConfig, allowing extra git configuration.
+Date: Fri, 27 Dec 2019 21:35:57 +0000
+Message-ID: <49569.c569349886@nixpkgs.nixlore.dev>
+In-Reply-To: <49569@nixpkgs.nixlore.dev>
+References: <49569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49618
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49569#issuecomment-569349886
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@TravisWhitaker Are you still interested in finishing this?
