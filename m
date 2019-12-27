@@ -1,56 +1,58 @@
 From: "David Terry" <me@xwvvvvwx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wireguard: 0.0.20191219 -> 0.0.20191226
-Date: Fri, 27 Dec 2019 16:40:05 +0000
-Message-ID: <76578.patch.9681bc7147ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wireguard-tools: 0.0.20191219 -> 1.0.20191226
+Date: Fri, 27 Dec 2019 16:40:06 +0000
+Message-ID: <76578.patch.d6be2529219b@nixpkgs.nixlore.dev>
 In-Reply-To: <76578@nixpkgs.nixlore.dev>
 References: <76578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76578/commits/9681bc7147efc87b8ba8a02141fb6ebc3ef4951a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76578/commits/d6be2529219b8905b85a71bc50c0423b695dae9b
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the wireguard kernel module has been pulled out into it's own repo as
+the userspace wireguard tools have been pulled out into their own repo as
 announced in this mailing list post:
 
-https://lists.zx2c4.com/pipermail/wireguard/2019-December/004796.html
+https://lists.zx2c4.com/pipermail/wireguard/2019-December/004787.html
 ---
- pkgs/os-specific/linux/wireguard/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/wireguard-tools/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index c2dca6696165..eefa03d91cd8 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -1,11 +1,18 @@
--{ stdenv, kernel, wireguard-tools, perl }:
-+{ stdenv, fetchzip, kernel, perl, wireguard-tools }:
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index 8133e2a5a54a..9b6304174dfc 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -14,14 +14,14 @@ with stdenv.lib;
  
- # module requires Linux >= 3.10 https://www.wireguard.io/install/#kernel-requirements
- assert stdenv.lib.versionAtLeast kernel.version "3.10";
-+# wireguard upstreamed since 5.6 https://lists.zx2c4.com/pipermail/wireguard/2019-December/004704.html
-+assert stdenv.lib.versionOlder kernel.version "5.6";
+ stdenv.mkDerivation rec {
+   pname = "wireguard-tools";
+-  version = "0.0.20191219";
++  version = "1.0.20191226";
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "wireguard";
--  inherit (wireguard-tools) src version;
-+  version = "0.0.20191226";
-+
-+  src = fetchzip {
-+    url = "https://git.zx2c4.com/wireguard-linux-compat/snapshot/wireguard-linux-compat-${version}.tar.xz";
-+    sha256 = "1q618h385kqnzxa8xswnw9i1yqrlnl3fglkhbzc8w1181qr4fhra";
-+  };
+   src = fetchzip {
+-    url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "1qxpjvj3927xdly022rp2sndbifmr0c2y6ik77v43k95ch94716d";
++    url = "https://git.zx2c4.com/wireguard-tools/snapshot/wireguard-tools-${version}.tar.xz";
++    sha256 = "14v5asdjazz0p3bhg8na9w6y66i3jhnn8imxhq8xlix1k4n93l4z";
+   };
  
-   preConfigure = ''
-     cd src
-@@ -27,6 +34,7 @@ stdenv.mkDerivation {
-   meta = with stdenv.lib; {
-     inherit (wireguard-tools.meta) homepage license maintainers;
-     description = "Kernel module for the WireGuard secure network tunnel";
-+    downloadPage = "https://git.zx2c4.com/wireguard-linux-compat/refs/";
-     platforms = platforms.linux;
+-  sourceRoot = "source/src/tools";
++  sourceRoot = "source/src";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = optional stdenv.isLinux libmnl;
+@@ -51,10 +51,10 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Tools for the WireGuard secure network tunnel";
+-    downloadPage = "https://git.zx2c4.com/WireGuard/refs/";
++    downloadPage = "https://git.zx2c4.com/wireguard-tools/refs/";
+     homepage = "https://www.wireguard.com/";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ elseym ericsagnes mic92 zx2c4 globin ma27 ];
++    maintainers = with maintainers; [ elseym ericsagnes mic92 zx2c4 globin ma27 xwvvvvwx ];
+     platforms = platforms.unix;
    };
  }
