@@ -1,23 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nagios: various improvements
-Date: Fri, 27 Dec 2019 13:33:52 +0000
-Message-ID: <76551.r336768888@nixpkgs.nixlore.dev>
+Date: Fri, 27 Dec 2019 13:40:54 +0000
+Message-ID: <76551.c569272739@nixpkgs.nixlore.dev>
 In-Reply-To: <76551@nixpkgs.nixlore.dev>
 References: <76551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76551#pullrequestreview-336768888
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76551#issuecomment-569272739
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for listing yourself as a maintainer! I was recently thinking we should remove the module because it is so unmaintained!
-
-This change looks good. Just one minor nitpick.
-
-Do you have any motivation either in this PR or a future PR to write a NixOS test? This has always been a sticky point for me when making changes to the `nagios` module or packages in NixOS, and I always thought a NixOS module would be really cool  for `nagios` as it could demonstrate a fair bit.
-
-Gosh now that I think about it... a `zabbix` test might be pretty cool too, right @mmahut :wink: (just razzing :smile:)
+A test that checks that alerts work might be easy to do, but not testing the web interface. I might try if I find the time and motivation, we'll see.
