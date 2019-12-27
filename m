@@ -1,10 +1,12 @@
-From: "snglth" <snglth@users.noreply.github.com>
+From: "Illia Shestakov" <illia@ishestakov.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flacon: improvements
-Date: Fri, 27 Dec 2019 22:40:28 +0000
-Message-ID: <76592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flacon: improvements
+Date: Fri, 27 Dec 2019 22:40:29 +0000
+Message-ID: <76592.patch.345b19227304@nixpkgs.nixlore.dev>
+In-Reply-To: <76592@nixpkgs.nixlore.dev>
+References: <76592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76592/commits/345b192273040ec63240a2ceff45294aee41d618
 X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,32 +17,50 @@ ability to import qtbase and qttools directly instead of importing whole
 qt5)
 2. Include wrapQtAppsHook in nativeBuildInputs
 
-Closes #76588
-
-###### Motivation for this change
-
 The major point of this changes is to provide support for running
-support of running flacon under wayland session, but it may help in some
-other use cases.
+support flacon under wayland session, but it may help in some other use
+cases
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @nico202
-
+Closes #76588
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76592
-base-commit: 0b960bccd730820afca51d6a9f8e1e2414575a47
+ pkgs/applications/audio/flacon/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/flacon/default.nix b/pkgs/applications/audio/flacon/default.nix
+index c1ccd6add78a..8c37f01c2a03 100644
+--- a/pkgs/applications/audio/flacon/default.nix
++++ b/pkgs/applications/audio/flacon/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, qt5, libuchardet, pkgconfig, makeWrapper
++{ stdenv, lib, fetchFromGitHub, cmake, libuchardet, pkgconfig
+ , shntool, flac, opusTools, vorbis-tools, mp3gain, lame, wavpack, vorbisgain
+ , gtk3
++, qtbase, qttools, wrapQtAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,8 +15,8 @@ stdenv.mkDerivation rec {
+     sha256 = "05pvg5xhc2azwzld08m81r4b2krqdbcbm5lmdvg2zkk67xq9pqyd";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
+-  buildInputs = [ qt5.qtbase qt5.qttools libuchardet ];
++  nativeBuildInputs = [ cmake pkgconfig wrapQtAppsHook ];
++  buildInputs = [ qtbase qttools libuchardet ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/flacon \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 84c3e3aef693..95d6ee78e30a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18761,7 +18761,7 @@ in
+ 
+   FIL-plugins = callPackage ../applications/audio/FIL-plugins { };
+ 
+-  flacon = callPackage ../applications/audio/flacon { };
++  flacon = libsForQt5.callPackage ../applications/audio/flacon { };
+ 
+   flexget = callPackage ../applications/networking/flexget { };
+ 
