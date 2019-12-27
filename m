@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: add missing gnutls dependency
-Date: Thu, 26 Dec 2019 14:42:10 +0000
-Message-ID: <73214.merged.1577371330@nixpkgs.nixlore.dev>
-In-Reply-To: <73214@nixpkgs.nixlore.dev>
-References: <73214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.measurement: now python3 only
+Date: Fri, 27 Dec 2019 17:52:54 +0000
+Message-ID: <73122.c569315954@nixpkgs.nixlore.dev>
+In-Reply-To: <73122@nixpkgs.nixlore.dev>
+References: <73122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73214
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73122#issuecomment-569315954
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 223f25bb5f242c180e424c06e3028879e3a0b684.
+CC @jonringer mind giving this one another look?  I've implemented all of your code review suggestions from the last round.
