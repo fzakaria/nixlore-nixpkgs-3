@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "novoxd" <novoxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.14.8 -> 9.14.9
-Date: Fri, 27 Dec 2019 11:17:37 +0000
-Message-ID: <76209.merged.1577445457@nixpkgs.nixlore.dev>
-In-Reply-To: <76209@nixpkgs.nixlore.dev>
-References: <76209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: init at 0.1.3
+Date: Fri, 27 Dec 2019 11:29:35 +0000
+Message-ID: <76536.r336745869@nixpkgs.nixlore.dev>
+In-Reply-To: <76536@nixpkgs.nixlore.dev>
+References: <76536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76209
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76536#pullrequestreview-336745869
+X-GitHub-Login: novoxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc555a24afbe0be95a90aee6cfccf626f4d6ac08.
+Approved.
+
+Reviewed-by: novoxd <novoxd@users.noreply.github.com>
