@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mindustry: init at 99 (and updates)
-Date: Sun, 22 Dec 2019 23:40:36 +0000
-Message-ID: <72306.c568313079@nixpkgs.nixlore.dev>
-In-Reply-To: <72306@nixpkgs.nixlore.dev>
-References: <72306@nixpkgs.nixlore.dev>
+Subject: Re: qt59.qtwebengine: failing build on master/unstable
+Date: Fri, 27 Dec 2019 22:13:56 +0000
+Message-ID: <72384.c569355068@nixpkgs.nixlore.dev>
+In-Reply-To: <72384@nixpkgs.nixlore.dev>
+References: <72384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72306#issuecomment-568313079
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72384#issuecomment-569355068
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 101.1
-
-...yes, I'll continue to ping everyone here at every release until this gets merged or rejected ;-)
+`qt59` was removed on master
