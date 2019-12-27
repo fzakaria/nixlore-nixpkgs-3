@@ -1,32 +1,35 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plan9port: remove cf-private
-Date: Fri, 27 Dec 2019 17:39:56 +0000
-Message-ID: <76582.patch.1de5065375f2@nixpkgs.nixlore.dev>
-In-Reply-To: <76582@nixpkgs.nixlore.dev>
-References: <76582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/httpd: add locations option to virtualHosts
+Date: Fri, 27 Dec 2019 18:14:02 +0000
+Message-ID: <76583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76582/commits/1de5065375f2b09a346087c06a8671f68c3cd025
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76583
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer needed since #63381.
----
- pkgs/tools/system/plan9port/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
-index 9776960327e1..9a4a22385584 100644
---- a/pkgs/tools/system/plan9port/default.nix
-+++ b/pkgs/tools/system/plan9port/default.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation {
-     xorgproto libX11 libXext libXt fontconfig
-     freetype # fontsrv wants ft2build.h provides system fonts for acme and sam.
-   ] ++ stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
--    darwin.cf-private Carbon Cocoa IOKit Metal QuartzCore
-+    Carbon Cocoa IOKit Metal QuartzCore
-   ]);
- 
-   builder = ./builder.sh;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76583
+base-commit: 385b9aee085b6c5af25f843eb577b14d2b029748
