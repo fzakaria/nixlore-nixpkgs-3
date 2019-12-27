@@ -1,39 +1,38 @@
-From: "btlvr" <btlvr@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `screenfetch` installed from nixpkgs gives error message
-Date: Fri, 27 Dec 2019 00:15:12 +0000
-Message-ID: <76561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.graphite: port to python and mark as broken
+Date: Fri, 27 Dec 2019 00:26:27 +0000
+Message-ID: <76562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76561
-X-GitHub-Login: btlvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76562
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I've installed the `screenfetch` package from nixpkgs. When I run `screenfetch`, the following is printed before the expected screenfetch output:
+###### Motivation for this change
 
-```
-awk: cmd. line:7: warning: regexp escape sequence `\"' is not a known regexp operator
-```
+The test did not succeed for me before this commit because
+the dependencies fail their tests (see added comment, `ImportError: No module named zope.interface` for Twisted).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. install `screenfetch`
-2. run `screenfetch`
+###### Things done
 
-**Expected behavior**
-There should not be an error message. 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.88, NixOS, 19.09.1548.3a1861fcabc (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
+###### Notify maintainers
+
+cc @basvandijk as main historic contributer
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76561
+GitHub: https://github.com/NixOS/nixpkgs/pull/76562
+base-commit: ab322bb4fcbc2579f260ec243bd6f441672ae57a
