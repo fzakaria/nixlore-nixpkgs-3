@@ -1,15 +1,27 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: 3.0.3 -> 3.1.1
-Date: Fri, 27 Dec 2019 21:43:07 +0000
-Message-ID: <76384.r336876531@nixpkgs.nixlore.dev>
-In-Reply-To: <76384@nixpkgs.nixlore.dev>
-References: <76384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] XP-PEN G430 Driver: init at 20190820
+Date: Fri, 27 Dec 2019 21:46:55 +0000
+Message-ID: <76180.rc361750986@nixpkgs.nixlore.dev>
+In-Reply-To: <76180.rc360721354@nixpkgs.nixlore.dev>
+References: <76180@nixpkgs.nixlore.dev> <76180.rc360721354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76384#pullrequestreview-336876531
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76180#discussion_r361750986
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be Ok. I'm not sure why you copied the dependencies for the buildInputs. Because this is an override of bitwig-studio1 you also depend on all its dependencies, so I don't see a benefit on putting them in there again.
+> diff --git a/pkgs/misc/drivers/xp-pen-g430/default.nix b/pkgs/misc/drivers/xp-pen-g430/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      libglvnd
+> +      stdenv.cc.cc.lib
+> +      ];
+> +  in ''
+> +    patchelf \
+> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+> +      --set-rpath "${libPath}" \
+> +      $out/bin/Pentablet_Driver
+
+Could you try?
