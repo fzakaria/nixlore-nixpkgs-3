@@ -1,49 +1,57 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] pythonPackages.javaobj-py3: init a 0.3.0
-Date: Sat, 28 Dec 2019 09:25:16 +0000
-Message-ID: <76597.patch.79358344d866@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] pythonPackages.azure-core: init at 1.1.1
+Date: Sat, 28 Dec 2019 09:25:17 +0000
+Message-ID: <76597.patch.711b7d052867@nixpkgs.nixlore.dev>
 In-Reply-To: <76597@nixpkgs.nixlore.dev>
 References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/79358344d8667020465ddd0edfb6be1618447050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/711b7d052867128ce33314c499a8295063004ac8
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/javaobj-py3/default.nix    | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/javaobj-py3/default.nix
+ .../python-modules/azure-core/default.nix     | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-core/default.nix
 
-diff --git a/pkgs/development/python-modules/javaobj-py3/default.nix b/pkgs/development/python-modules/javaobj-py3/default.nix
+diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
 new file mode 100644
-index 000000000000..bc4c5b438f95
+index 000000000000..4109d049ef97
 --- /dev/null
-+++ b/pkgs/development/python-modules/javaobj-py3/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/azure-core/default.nix
+@@ -0,0 +1,33 @@
 +{ buildPythonPackage
 +, fetchPypi
 +, lib
++
++# Python dependencies
++, pythonPackages
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "javaobj-py3";
-+  version = "0.3.0";
++  pname = "azure-core";
++  version = "1.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0j9532i7bnjd0v4a8c36mjj9rsdnbmckk65dh9sbmvnhy3j6jx55";
++    extension = "zip";
++    sha256 = "00jm43gw89n446zdm18qziwd85lsx1gandxpmw62dc1bdnsfakxl";
 +  };
++
++  propagatedBuildInputs = with pythonPackages; [
++    requests
++  ];
 +
 +  doCheck = false;
 +
-+  meta = {
-+    description = "Module for serializing and de-serializing Java objects.";
-+    homepage = "https://github.com/tcalmant/python-javaobj";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
++  meta = with lib; {
++    description = "Microsoft Azure Core Library for Python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [
 +      kamadorueda
 +    ];
 +  };
