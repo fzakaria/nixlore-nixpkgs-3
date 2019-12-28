@@ -1,26 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: init at 0.1.3
-Date: Sat, 28 Dec 2019 00:24:29 +0000
-Message-ID: <76536.r336892420@nixpkgs.nixlore.dev>
-In-Reply-To: <76536@nixpkgs.nixlore.dev>
-References: <76536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-flashback: add option to replace gnome-screensaver with xscreensaver
+Date: Sat, 28 Dec 2019 07:05:47 +0000
+Message-ID: <76540.rc361780857@nixpkgs.nixlore.dev>
+In-Reply-To: <76540.patch.7d99da93b038@nixpkgs.nixlore.dev>
+References: <76540@nixpkgs.nixlore.dev> <76540.patch.7d99da93b038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76536#pullrequestreview-336892420
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76540#discussion_r361780857
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/gnome-xscreensaver/setup.py b/pkgs/desktops/gnome-3/misc/gnome-screensaver/gnome-xscreensaver/setup.py
+> @@ -0,0 +1,12 @@
+> [...]
+> +setup(
+> +  name='gnome-xscreensaver',
+> +  version='0.1.0',
+> +  py_modules=['gnomexscreensaver'],
+> +  install_requires=['pygobject'],
+> +  entry_points='''
+> +      [console_scripts]
+> +      gnome-screensaver=gnomexscreensaver:main
 
-LGTM
-repo is a little stale, but not seriously so
-
+```suggestion
+      gnome-xscreensaver=gnomexscreensaver:main
 ```
-https://github.com/NixOS/nixpkgs/pull/76536
-1 package were built:
-act
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
