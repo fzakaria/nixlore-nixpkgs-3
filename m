@@ -1,18 +1,17 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: 3.0.3 -> 3.1.1
-Date: Sat, 28 Dec 2019 12:41:53 +0000
-Message-ID: <76384.c569413757@nixpkgs.nixlore.dev>
-In-Reply-To: <76384@nixpkgs.nixlore.dev>
-References: <76384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gitlab: 12.5.5 -> 12.6.2
+Date: Sat, 28 Dec 2019 14:31:51 +0000
+Message-ID: <76193.c569421979@nixpkgs.nixlore.dev>
+In-Reply-To: <76193@nixpkgs.nixlore.dev>
+References: <76193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76384#issuecomment-569413757
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76193#issuecomment-569421979
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should do the trick.
-```
-  buildInputs = oldAttrs.buildInputs ++ [ xorg.libXtst ];
-```
+Updated to latest security update.
+
+@GrahamcOfBorg test gitlab
