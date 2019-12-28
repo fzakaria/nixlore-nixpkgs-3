@@ -1,12 +1,12 @@
 From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xow: init at 0.2
-Date: Sat, 28 Dec 2019 09:09:56 +0000
-Message-ID: <76185.rc361785521@nixpkgs.nixlore.dev>
-In-Reply-To: <76185.rc361369771@nixpkgs.nixlore.dev>
-References: <76185@nixpkgs.nixlore.dev> <76185.rc361369771@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2019 09:11:22 +0000
+Message-ID: <76185.rc361785599@nixpkgs.nixlore.dev>
+In-Reply-To: <76185.rc361368877@nixpkgs.nixlore.dev>
+References: <76185@nixpkgs.nixlore.dev> <76185.rc361368877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361785521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361785599
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +    mkdir -p $out/bin
-> +    cp xow $out/bin
-> +  '';
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/medusalix/xow";
-> +    description = "Linux driver for the Xbox One wireless dongle";
-> +    license = licenses.gpl2;
+> +  src = fetchFromGitHub {
+> +    owner = "medusalix";
+> +    repo = "xow";
+> +    rev = "v${version}";
+> +    sha256 = "03ajal91xi52svzy621aa4jcdf0vj4pqd52kljam0wryrlmcpbr3";
+> +  };
+> +
 
-Oh, thanks! Fixed.
+Okay. Instead of patching this systemd and Makefile file in lots of places, I'd like to open an issue upstream and see if we can get the whole file + installation process fixed for the next xow release.
