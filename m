@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix services.xserver.extraLayouts under GNOME 3
-Date: Sat, 28 Dec 2019 16:19:42 +0000
-Message-ID: <76591.r336921543@nixpkgs.nixlore.dev>
-In-Reply-To: <76591@nixpkgs.nixlore.dev>
-References: <76591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_2_4: remove
+Date: Sat, 28 Dec 2019 16:26:27 +0000
+Message-ID: <76600.r336921790@nixpkgs.nixlore.dev>
+In-Reply-To: <76600@nixpkgs.nixlore.dev>
+References: <76600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76591#pullrequestreview-336921543
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76600#pullrequestreview-336921790
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Perfect. Amazing work.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I don’t have strong feelings about doing this now or in a few months.
