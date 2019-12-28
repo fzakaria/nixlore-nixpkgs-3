@@ -1,58 +1,33 @@
-From: "simon-weber" <simon-weber@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: docker-containers unit options could use lists
-Date: Sat, 28 Dec 2019 18:08:53 +0000
-Message-ID: <76620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Added micronucleus
+Date: Sat, 28 Dec 2019 18:15:54 +0000
+Message-ID: <76621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76620
-X-GitHub-Login: simon-weber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76621
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The docker-containers systemd services set strings for systemd options that can accept a list, like ExecStopPost and ExecStartPre: https://github.com/NixOS/nixpkgs/blob/59b0ab21e798647c97327a11e46715cc2734210f/nixos/modules/virtualisation/docker-containers.nix#L190
+###### Motivation for this change
 
-In my case I'd like to append an unrelated poststop task (a sqlite vacuum). If the options were set to lists I could just have my command merged, but because they're strings I need to mkForce and copy in the upstream commands.
+Micronucleus is a nice bootloader for ATTiny boards, and is used by Digispark. This is a command line tool to flash stuff into it.
 
-**To Reproduce**
-Create a config like:
-```
-    docker-containers.foo = {
-      ...
-    };
-    systemd.services.docker-foo = {
-      serviceConfig = {
-        ExecStopPost = [ "echo foo" ];
-      };
-    };
-```
+###### Things done
 
-This results in an error: "systemd.services.docker-foo.serviceConfig.ExecStopPost has conflicting definitions".
-
-**Expected behavior**
-Multiple poststop declarations in the resulting unit, like what happens with `ExecStopPost = [ "echo one" "echo two" ];`
-
-**Additional context**
-This is vaguely related to https://github.com/NixOS/nixpkgs/pull/76480, which also has to do with making `docker-containers` more flexible. 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.16.18-galliumos, GalliumOS, 3.1 (Bismuth)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(simon): `"nixpkgs-20.03pre206486.a8fc904c7c0"`
- - nixpkgs: `/home/simon/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - virtualisation
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76620
+GitHub: https://github.com/NixOS/nixpkgs/pull/76621
+base-commit: 3ebcd9a33865993effcd1c5398076ed078d0fe85
