@@ -1,27 +1,27 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] pythonPackages.names: init a 0.3.0
-Date: Sat, 28 Dec 2019 09:25:15 +0000
-Message-ID: <76597.patch.8352b3057d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] pythonPackages.javaobj-py3: init a 0.3.0
+Date: Sat, 28 Dec 2019 09:25:16 +0000
+Message-ID: <76597.patch.79358344d866@nixpkgs.nixlore.dev>
 In-Reply-To: <76597@nixpkgs.nixlore.dev>
 References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/8352b3057d602e5d3869ee8348e282cb64e80e39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/79358344d8667020465ddd0edfb6be1618447050
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/names/default.nix          | 25 +++++++++++++++++++
+ .../python-modules/javaobj-py3/default.nix    | 25 +++++++++++++++++++
  1 file changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/names/default.nix
+ create mode 100644 pkgs/development/python-modules/javaobj-py3/default.nix
 
-diff --git a/pkgs/development/python-modules/names/default.nix b/pkgs/development/python-modules/names/default.nix
+diff --git a/pkgs/development/python-modules/javaobj-py3/default.nix b/pkgs/development/python-modules/javaobj-py3/default.nix
 new file mode 100644
-index 000000000000..22ed1368cb3a
+index 000000000000..bc4c5b438f95
 --- /dev/null
-+++ b/pkgs/development/python-modules/names/default.nix
++++ b/pkgs/development/python-modules/javaobj-py3/default.nix
 @@ -0,0 +1,25 @@
 +{ buildPythonPackage
 +, fetchPypi
@@ -29,20 +29,20 @@ index 000000000000..22ed1368cb3a
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "names";
++  pname = "javaobj-py3";
 +  version = "0.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0wd6lb5d0j1ds3n9phj17493az667fp1v52xzcgkzl1f9wjlcvkj";
++    sha256 = "0j9532i7bnjd0v4a8c36mjj9rsdnbmckk65dh9sbmvnhy3j6jx55";
 +  };
 +
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Generate random names";
-+    homepage = "https://github.com/treyhunner/names";
-+    license = lib.licenses.mit;
++    description = "Module for serializing and de-serializing Java objects.";
++    homepage = "https://github.com/tcalmant/python-javaobj";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      kamadorueda
 +    ];
