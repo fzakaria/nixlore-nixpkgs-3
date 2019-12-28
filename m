@@ -1,154 +1,74 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/24] pythonPackages.mysql-connector: init at 2.2.9
-Date: Sat, 28 Dec 2019 09:25:27 +0000
-Message-ID: <76597.patch.76db3ad0cdd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/24] tools.admin.awscli: 1.16.266 -> 1.16.309
+Date: Sat, 28 Dec 2019 09:25:28 +0000
+Message-ID: <76597.patch.feb4f8c271c0@nixpkgs.nixlore.dev>
 In-Reply-To: <76597@nixpkgs.nixlore.dev>
 References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/76db3ad0cdd159bff1e9b7cbb73f1d716c4854a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/feb4f8c271c0b6af6f4386719ebe755c61a26c0d
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- There was another packages called mysql-connector-python that
-  was using the name 'mysql-connector', which is the package that
-  I'm adding.
-- I renamed the old mysql-connector to mysql-connector-python (real
-  name)
-- And I created a new mysql-connector (real name on PyPi)
-- Adjusted references accordingly
 ---
- .../mysql-connector-python/default.nix        | 33 ++++++++++++++++++
- .../mysql-connector/default.nix               | 34 +++++++------------
- .../python-modules/peewee/default.nix         |  4 +--
- pkgs/tools/networking/s3cmd/default.nix       |  2 +-
- 4 files changed, 49 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/mysql-connector-python/default.nix
+ pkgs/development/python-modules/boto3/default.nix    | 4 ++--
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ pkgs/tools/admin/awscli/default.nix                  | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mysql-connector-python/default.nix b/pkgs/development/python-modules/mysql-connector-python/default.nix
-new file mode 100644
-index 000000000000..72c26844a887
---- /dev/null
-+++ b/pkgs/development/python-modules/mysql-connector-python/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, protobuf
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mysql-connector-python";
-+  version = "8.0.18";
-+
-+  src = fetchFromGitHub {
-+    owner = "mysql";
-+    repo = "mysql-connector-python";
-+    rev = version;
-+    sha256 = "0pf91vbjigjv621dar47r741yvmdmapxh60wp20nzvlx0xchbmcm";
-+  };
-+
-+  propagatedBuildInputs = [ protobuf ];
-+
-+  # Tests are failing (TODO: unknown reason)
-+  # TypeError: __init__() missing 1 required positional argument: 'string'
-+  # But the library should be working as expected.
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A MySQL driver";
-+    longDescription = ''
-+      A MySQL driver that does not depend on MySQL C client libraries and
-+      implements the DB API v2.0 specification.
-+    '';
-+    homepage = https://github.com/mysql/mysql-connector-python;
-+    license = [ lib.licenses.gpl2 ];
-+    maintainers = with lib.maintainers; [ primeos ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/mysql-connector/default.nix b/pkgs/development/python-modules/mysql-connector/default.nix
-index 00d869cb3913..c3c5eb80110a 100644
---- a/pkgs/development/python-modules/mysql-connector/default.nix
-+++ b/pkgs/development/python-modules/mysql-connector/default.nix
-@@ -1,33 +1,25 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, protobuf
-+{ buildPythonPackage
-+, fetchPypi
-+, lib
- }:
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index 724fc80f141f..bdd714c906de 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "mysql-connector";
--  version = "8.0.18";
-+  version = "2.2.9";
+   pname =  "boto3";
+-  version = "1.10.1"; # N.B: if you change this, change botocore too
++  version = "1.10.17"; # N.B: if you change this, change botocore too
  
--  src = fetchFromGitHub {
--    owner = "mysql";
--    repo = "mysql-connector-python";
--    rev = version;
--    sha256 = "0pf91vbjigjv621dar47r741yvmdmapxh60wp20nzvlx0xchbmcm";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0cnzxy2r4648p8wxfjlc8lswnlm84ay1ykr6wcyj8jd0ab7fccqp";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2904bfb928116fea3a83247de6c3687eb9bf942d764e361f5574d5ac11be2ad3";
++    sha256 = "1552jfvmdjpsi3wvafbnvq3mzp28a3yz43p3dj34z7l4ys1xkxgg";
    };
  
--  propagatedBuildInputs = [ protobuf ];
--
--  # Tests are failing (TODO: unknown reason)
--  # TypeError: __init__() missing 1 required positional argument: 'string'
--  # But the library should be working as expected.
-   doCheck = false;
- 
-   meta = {
--    description = "A MySQL driver";
--    longDescription = ''
--      A MySQL driver that does not depend on MySQL C client libraries and
--      implements the DB API v2.0 specification.
--    '';
--    homepage = https://github.com/mysql/mysql-connector-python;
--    license = [ lib.licenses.gpl2 ];
--    maintainers = with lib.maintainers; [ primeos ];
-+    description = "MySQL driver written in Python";
-+    homepage = "https://dev.mysql.com/doc/connector-python/en/";
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [
-+      kamadorueda
-+    ];
-   };
- }
-diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
-index 2c7832f6ab4b..25744f3686a7 100644
---- a/pkgs/development/python-modules/peewee/default.nix
-+++ b/pkgs/development/python-modules/peewee/default.nix
-@@ -4,7 +4,7 @@
- , apsw
- , flask
- , withPostgres ? false, psycopg2
--, withMysql ? false, mysql-connector
-+, withMysql ? false, mysql-connector-python
- }:
+   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 50504257c64e..18c564d256d4 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     apsw # sqlite performance improvement
-   ] ++ (lib.optional withPostgres psycopg2)
--    ++ (lib.optional withMysql mysql-connector);
-+    ++ (lib.optional withMysql mysql-connector-python);
+   pname = "botocore";
+-  version = "1.13.2"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.13.45"; # N.B: if you change this, change boto3 and awscli to a matching version
  
-   meta = with stdenv.lib;{
-     description = "a small, expressive orm";
-diff --git a/pkgs/tools/networking/s3cmd/default.nix b/pkgs/tools/networking/s3cmd/default.nix
-index 31b111f2b83d..875afcb962bb 100644
---- a/pkgs/tools/networking/s3cmd/default.nix
-+++ b/pkgs/tools/networking/s3cmd/default.nix
-@@ -3,7 +3,7 @@
- python2Packages.buildPythonApplication rec {
-   pname = "s3cmd";
-   version = "2.0.2";
--  
-+
-   src = fetchFromGitHub {
-     owner  = "s3tools";
-     repo   = "s3cmd";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8223485841ef4731a5d4943a733295ba69d0005c4ae64c468308cc07f6960d39";
++    sha256 = "07qb8f4pz3w7qspc4j4w8gc27bhgb6d12vqwd0ca9rhgg9pn9vl8";
+   };
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index b3af7f9bd6e5..c848a768fa28 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -26,11 +26,11 @@ let
+ 
+ in py.pkgs.buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.16.266"; # N.B: if you change this, change botocore to a matching version too
++  version = "1.16.309"; # N.B: if you change this, change botocore to a matching version too
+ 
+   src = py.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "9c59a5ca805f467669d471b29550ecafafb9b380a4a6926a9f8866f71cd4f7be";
++    sha256 = "05x0gwdgqi583vvfj9816j8sa7rd9m9igj0zmwgs54q6va8cqyf5";
+   };
+ 
+   # No tests included
