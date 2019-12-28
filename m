@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Fri, 27 Dec 2019 21:23:21 +0000
-Message-ID: <64319.c569348165@nixpkgs.nixlore.dev>
-In-Reply-To: <64319@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea-community: add darwin support
+Date: Sat, 28 Dec 2019 07:09:30 +0000
+Message-ID: <64467.c569393774@nixpkgs.nixlore.dev>
+In-Reply-To: <64467@nixpkgs.nixlore.dev>
+References: <64467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-569348165
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64467#issuecomment-569393774
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anyone still interested in finishing this?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-do-you-discover-the-override-attributes-for-a-derivation/5214/23
