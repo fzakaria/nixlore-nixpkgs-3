@@ -1,65 +1,55 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/24] pythonPackages.mixpanel: 4.0.2 -> 4.5.0
-Date: Sat, 28 Dec 2019 09:25:25 +0000
-Message-ID: <76597.patch.3d6b2cb6367a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] pythonPackages.pywinrm: 0.3.0 -> 0.4.1
+Date: Sat, 28 Dec 2019 09:25:26 +0000
+Message-ID: <76597.patch.443c9a5e2e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <76597@nixpkgs.nixlore.dev>
 References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/3d6b2cb6367a3548a87435b5616179314cd7b956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/443c9a5e2e2cecc3631a2302136fb5525a87972e
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- It now works on python2 and python3
 ---
- .../python-modules/mixpanel/default.nix       | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/pywinrm/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mixpanel/default.nix b/pkgs/development/python-modules/mixpanel/default.nix
-index e770eedbfc31..5e22d1ef078d 100644
---- a/pkgs/development/python-modules/mixpanel/default.nix
-+++ b/pkgs/development/python-modules/mixpanel/default.nix
-@@ -1,30 +1,30 @@
- { stdenv
- , buildPythonPackage
--, fetchzip
--, pytest
--, mock
-+, fetchPypi
-+
-+# Python Dependencies
+diff --git a/pkgs/development/python-modules/pywinrm/default.nix b/pkgs/development/python-modules/pywinrm/default.nix
+index 3bdc5efaaa53..3ff6465b5b2e 100644
+--- a/pkgs/development/python-modules/pywinrm/default.nix
++++ b/pkgs/development/python-modules/pywinrm/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , mock
+ , pytest
++, kerberos
+ , requests
+ , requests_ntlm
  , six
--, isPy3k
- }:
+@@ -11,15 +12,21 @@
  
  buildPythonPackage rec {
--  version = "4.0.2";
-   pname = "mixpanel";
--  disabled = isPy3k;
-+  version = "4.5.0";
+   pname = "pywinrm";
+-  version = "0.3.0";
++  version = "0.4.1";
  
--  src = fetchzip {
--    url = "https://github.com/mixpanel/mixpanel-python/archive/${version}.zip";
--    sha256 = "0yq1bcsjzsz7yz4rp69izsdn47rvkld4wki2xmapp8gg2s9i8709";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0p446i5y70mm23qlqjnhayksxpwymji334brcv3vw3rrr6xmwfdb";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "799fc3e33fec8684443adf5778860388289102ea4fa1458f1bf307d167855573";
++    sha256 = "10gabhhg3rgacd5ahmi2r128z99fzbrbx6mz1nnq0dxmhmn5rpjf";
    };
  
--  checkInputs = [ pytest mock ];
-   propagatedBuildInputs = [ six ];
--  checkPhase = "py.test tests.py";
-+  doCheck = false;
+   checkInputs = [ mock pytest ];
+-  propagatedBuildInputs = [ requests requests_ntlm six xmltodict ];
++  propagatedBuildInputs = [
++    kerberos
++    requests
++    requests_ntlm
++    six
++    xmltodict
++  ];
  
-   meta = with stdenv.lib; {
-     homepage = https://github.com/mixpanel/mixpanel-python;
-     description = ''This is the official Mixpanel Python library'';
-     license = licenses.asl20;
-+    maintainers = with maintainers; [
-+      kamadorueda
-+    ];
-   };
- 
- }
+   meta = with lib; {
+     description = "Python library for Windows Remote Management";
