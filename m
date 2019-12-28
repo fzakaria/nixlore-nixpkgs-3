@@ -1,23 +1,27 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage can fail when other nix builds are in progress
-Date: Sat, 28 Dec 2019 09:56:59 +0000
-Message-ID: <75888.c569403216@nixpkgs.nixlore.dev>
-In-Reply-To: <75888@nixpkgs.nixlore.dev>
-References: <75888@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_when_building_a_layered_docker_image,_ignore_it?= =?utf-8?q?_if_tar_encounters_cha=E2=80=A6?=
+Date: Sat, 28 Dec 2019 09:58:30 +0000
+Message-ID: <75911.rc361787339@nixpkgs.nixlore.dev>
+In-Reply-To: <75911.rc361297746@nixpkgs.nixlore.dev>
+References: <75911@nixpkgs.nixlore.dev> <75911.rc361297746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75888#issuecomment-569403216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75911#discussion_r361787339
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIUC, we then have two issues here:
-1. tar fails because `/nix/store` is modified during tar process. This is because files can be added in the /nix/store directory during the tar process.
-2. tar fails because some files are transformed to hardlinks during the tar process. This happens when the Nix option `auto-optimize-option` is `true`.
+> diff --git a/pkgs/build-support/docker/store-path-to-layer.sh b/pkgs/build-support/docker/store-path-to-layer.sh
+> @@ -5,16 +5,29 @@ set -eu
+> [...]
+> +
+> +n=$(basename "$storePath")
+> +tar -C /nix/store -rpf "$layerPath/layer.tar" \
+> +    --hard-dereference --sort=name \
+>      --mtime="@$SOURCE_DATE_EPOCH" \
+> -    --owner=0 --group=0 "$@"
+> +    --owner=0 --group=0 \
+> +    --transform="s,$n,/nix/store/$n," \
 
-I think #75911 addresses the issue 1 without having to do the hack with the tar return code.
-
-So, I think it could be nice to open another PR to address 2. with your initial solution (by checking the tar return code).
-
-I don't think we can write regression tests for these issues because they are related the Nix environment itself, which we are not controlling in our test frameworks... This is also why I think it's nice to distinguish these two issues in our code base.
+Ok. Nice stress test and thx for your explanation.
