@@ -1,35 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmymoney: fix build
-Date: Sat, 28 Dec 2019 15:59:54 +0000
-Message-ID: <76613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmymoney: fix build
+Date: Sat, 28 Dec 2019 15:59:55 +0000
+Message-ID: <76613.patch.53c4668e7118@nixpkgs.nixlore.dev>
+In-Reply-To: <76613@nixpkgs.nixlore.dev>
+References: <76613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76613/commits/53c4668e7118e9d5f5957c53ce02bde4455c14df
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+python2 used to be propagated in here, until
+4e421aebfeba474ece5c77f421ce8ceb61704e0c.
 
-python2 used to be propagated in here, until 4e421aebfeba474ece5c77f421ce8ceb61704e0c (cc @grahamc).
-
-Upstream bug to stop using Python 2: https://bugs.kde.org/show_bug.cgi?id=405383
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Upstream bug to stop using Python 2:
+https://bugs.kde.org/show_bug.cgi?id=405383
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76613
-base-commit: 8bd736c7891899b5a4b7b1208e817fe11daf7ce2
+ pkgs/applications/office/kmymoney/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
+index 966c36f18233..c7b4377c3dcb 100644
+--- a/pkgs/applications/office/kmymoney/default.nix
++++ b/pkgs/applications/office/kmymoney/default.nix
+@@ -10,7 +10,7 @@
+ # Needed for running tests:
+ , qtbase, xvfb_run
+ 
+-, python3Packages
++, python2, python3Packages
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [
+-    doxygen extra-cmake-modules graphviz kdoctools python3Packages.wrapPython
+-    wrapQtAppsHook
++    doxygen extra-cmake-modules graphviz kdoctools python2
++    python3Packages.wrapPython wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
