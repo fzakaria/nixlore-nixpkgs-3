@@ -1,52 +1,55 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] pythonPackages.azure-identity: init at 1.1.0
-Date: Sat, 28 Dec 2019 09:25:18 +0000
-Message-ID: <76597.patch.ec6c3f871036@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] pythonPackages.azure-keyvault-keys: init at 4.0.0
+Date: Sat, 28 Dec 2019 09:25:19 +0000
+Message-ID: <76597.patch.1192edf1fd47@nixpkgs.nixlore.dev>
 In-Reply-To: <76597@nixpkgs.nixlore.dev>
 References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/ec6c3f871036cc5bcd126ea547c1f88272ea7f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/1192edf1fd475ac2c37a3404f0f0a887ce86b31e
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-identity/default.nix | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-identity/default.nix
+ .../azure-keyvault-keys/default.nix           | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-keyvault-keys/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-identity/default.nix b/pkgs/development/python-modules/azure-identity/default.nix
+diff --git a/pkgs/development/python-modules/azure-keyvault-keys/default.nix b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
 new file mode 100644
-index 000000000000..53289acfb515
+index 000000000000..99c2fa0cab5e
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-identity/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
+@@ -0,0 +1,43 @@
 +{ buildPythonPackage
 +, fetchPypi
 +, lib
 +
 +# Python dependencies
-+, pythonPackages
++, azure-core
++, azure-common
++, azure-nspkg
++, msrest
++, msrestazure
++, cryptography
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "azure-identity";
-+  version = "1.1.0";
++  pname = "azure-keyvault-keys";
++  version = "4.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "1xn4nwi4vly8n3mmphv0wbdg9k55gsgmk3fdwma8rm3m3c7593hc";
++    sha256 = "1l1fwm8plzr5zbv02nlvs0i8ssmd88cxm5lb19i54b3scci77hiq";
 +  };
 +
-+  propagatedBuildInputs = with pythonPackages; [
-+    azure-common
++  propagatedBuildInputs = [
 +    azure-core
++    azure-common
 +    azure-nspkg
-+    msal
-+    msal-extensions
 +    msrest
 +    msrestazure
 +    cryptography
@@ -55,7 +58,7 @@ index 000000000000..53289acfb515
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure Identity Library for Python";
++    description = "Microsoft Azure Key Vault Keys Client Library for Python";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [
