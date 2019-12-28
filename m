@@ -1,29 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gnome-flashback: add option to replace gnome-screensaver with xscreensaver
-Date: Sat, 28 Dec 2019 07:05:47 +0000
-Message-ID: <76540.rc361780857@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2019 07:07:40 +0000
+Message-ID: <76540.rc361780944@nixpkgs.nixlore.dev>
 In-Reply-To: <76540.patch.7d99da93b038@nixpkgs.nixlore.dev>
 References: <76540@nixpkgs.nixlore.dev> <76540.patch.7d99da93b038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76540#discussion_r361780857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76540#discussion_r361780944
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/gnome-xscreensaver/setup.py b/pkgs/desktops/gnome-3/misc/gnome-screensaver/gnome-xscreensaver/setup.py
-> @@ -0,0 +1,12 @@
-> [...]
-> +setup(
-> +  name='gnome-xscreensaver',
-> +  version='0.1.0',
-> +  py_modules=['gnomexscreensaver'],
-> +  install_requires=['pygobject'],
-> +  entry_points='''
-> +      [console_scripts]
-> +      gnome-screensaver=gnomexscreensaver:main
+> diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/gnome-xscreensaver/gnomexscreensaver.py b/pkgs/desktops/gnome-3/misc/gnome-screensaver/gnome-xscreensaver/gnomexscreensaver.py
+> @@ -0,0 +1,229 @@
+> +import subprocess
 
-```suggestion
-      gnome-xscreensaver=gnomexscreensaver:main
-```
+Python should use four space indentation. Also dbus-python is deprecated so maybe something like jeepney would work better.
