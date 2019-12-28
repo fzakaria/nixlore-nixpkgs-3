@@ -1,31 +1,30 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rambox: fix hash
-Date: Sat, 28 Dec 2019 17:34:58 +0000
-Message-ID: <76618.patch.220fac7f4973@nixpkgs.nixlore.dev>
-In-Reply-To: <76618@nixpkgs.nixlore.dev>
-References: <76618@nixpkgs.nixlore.dev>
+Subject: Graphical installer ISO drops into emergency shell during boot
+Date: Sat, 28 Dec 2019 18:04:13 +0000
+Message-ID: <76619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76618/commits/220fac7f4973c91836611075f8090ee002bd4beb
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76619
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/instant-messengers/rambox/bare.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ **Describe the bug / To Reproduce**
+Hi! QEMU does not provide proper networking to my VM but I was told that graphical install should boot fine without network and @arianvp asked me to open a bug...
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-index a0e91ab2f658..9542cdcebf48 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     inherit src;
- 
-     nodejs = nodejs-10_x;
--    sha256 = "0slzw4791nl7v6sca9xlhzx16p91m92ln2agbkbdx4zpgasg4gnq";
-+    sha256 = "1zw3pjj3z29n9s08xyid41yq765d4c16lgml79m24zw36qaji6h1";
-   };
- 
-   patches = [ ./isDev.patch ];
+So my case is:
+- `sudo qemu-system-x86_64 -m $((4 * 1024)) -hda /dev/loop2 -cdrom ~/Desktop/nixos-graphical-19.09.1686.69ed29f5f41-x86_64-linux.iso`
+- (20G space behind `/dev/loop2`)
+- (No effort to provide full network connectivity to the VM from the host)
+- Select first entry during boot
+- Be dropped into emergency shell, see screenshot — i.e. booting stops
+
+**Expected behavior**
+I was told that the graphical installer is supposed to work without network
+
+**Screenshots**
+![Screenshot_20191228_183030](https://user-images.githubusercontent.com/1577132/71547732-21ffa980-29a4-11ea-9ae9-e8707285624d.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76619
