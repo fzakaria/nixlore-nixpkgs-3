@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "snewell92" <snewell92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-annex: 5 out of 366 tests failed
-Date: Fri, 27 Dec 2019 19:59:24 +0000
-Message-ID: <73435.closed.1577476764@nixpkgs.nixlore.dev>
-In-Reply-To: <73435@nixpkgs.nixlore.dev>
-References: <73435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet-sdk: Allow multiple packages
+Date: Sat, 28 Dec 2019 23:27:50 +0000
+Message-ID: <73262.c569459060@nixpkgs.nixlore.dev>
+In-Reply-To: <73262@nixpkgs.nixlore.dev>
+References: <73262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73435
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#issuecomment-569459060
+X-GitHub-Login: snewell92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This change pleases me greatly.
+
+![Little girl with blue cotton candy being so excited at a sporting event.](https://media.giphy.com/media/xTiN0CNHgoRf1Ha7CM/giphy.gif)
