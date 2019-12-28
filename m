@@ -1,20 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rubyPackages: update
-Date: Sat, 28 Dec 2019 16:30:17 +0000
-Message-ID: <76595.c569430557@nixpkgs.nixlore.dev>
-In-Reply-To: <76595@nixpkgs.nixlore.dev>
-References: <76595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imgp: init at 2.7
+Date: Sat, 28 Dec 2019 16:31:51 +0000
+Message-ID: <76616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76595#issuecomment-569430557
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76616
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like they are ignoring the --with-system-v8=true option now...
+###### Motivation for this change
+[**imgp**](https://github.com/jarun/imgp) - :camera_flash: High-performance CLI batch image resizer & rotator 
 
-Sigh.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh /nix/store/b2plf5lq1hsc6n2dhmm92mvim9m4rp2c-imgp-2.7
+/nix/store/b2plf5lq1hsc6n2dhmm92mvim9m4rp2c-imgp-2.7	 110.4M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I guess we'll have to come up with a script to prefetch v8 for each
-version of the gem or something.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76616
+base-commit: 48f07787abc282a3a0c26da7582ceece6ae4aa85
