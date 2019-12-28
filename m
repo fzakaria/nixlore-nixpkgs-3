@@ -1,38 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.mysql: add more tests
-Date: Sat, 28 Dec 2019 14:33:24 +0000
-Message-ID: <76606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.mysql: add missing () to start_all()
+Date: Sat, 28 Dec 2019 14:33:25 +0000
+Message-ID: <76606.patch.7d64f7a53431@nixpkgs.nixlore.dev>
+In-Reply-To: <76606@nixpkgs.nixlore.dev>
+References: <76606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76606/commits/7d64f7a53431bd42ef97a63698a48d7179dce9c7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-This adds a second mysql user, to make sure `ensurePermissions` doesn't grant more than necessary.
-
-It also adds some missing `()` to the `start_all` command
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc
-
+Because mysql.wait_for_unit() starts the vm as well, we didn't notice
+that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76606
-base-commit: da32ab4405b16109fb624692285c32a5736eb868
+ nixos/tests/mysql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
+index 2c0d212c2f1d..b6b3625cc43a 100644
+--- a/nixos/tests/mysql.nix
++++ b/nixos/tests/mysql.nix
+@@ -47,7 +47,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+   };
+ 
+   testScript = ''
+-    start_all
++    start_all()
+ 
+     mysql.wait_for_unit("mysql")
+     mysql.succeed("echo 'use empty_testdb;' | mysql -u root")
