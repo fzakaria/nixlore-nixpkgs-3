@@ -1,15 +1,26 @@
-From: "neirenoir" <neirenoir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: "Halo: The Master Chief Collection" fails to run on Proton
-Date: Sat, 28 Dec 2019 20:42:57 +0000
-Message-ID: <76516.c569449705@nixpkgs.nixlore.dev>
-In-Reply-To: <76516@nixpkgs.nixlore.dev>
-References: <76516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.wrapPython: fix makeWrapperArgs
+Date: Sat, 28 Dec 2019 20:48:47 +0000
+Message-ID: <76283.c569450055@nixpkgs.nixlore.dev>
+In-Reply-To: <76283@nixpkgs.nixlore.dev>
+References: <76283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76516#issuecomment-569449705
-X-GitHub-Login: neirenoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76283#issuecomment-569450055
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gonna tag @abbradar since I think he is usually the one who fixes Steam Runtime related bugs.
+Aargh, turns out there is a difference between
+
+```bash
+local -a user_args="()"
+```
+
+and
+
+```bash
+local -a user_args
+user_args="()"
+```
