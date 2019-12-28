@@ -1,31 +1,30 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nix: fix build on armv5tel-linux
-Date: Sat, 28 Dec 2019 10:34:39 +0000
-Message-ID: <76598.patch.53965ca47274@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] libgpgerror: fix cross build on older 32-bit arm
+Date: Sat, 28 Dec 2019 10:34:40 +0000
+Message-ID: <76598.patch.7befa0fd4dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <76598@nixpkgs.nixlore.dev>
 References: <76598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76598/commits/53965ca47274206ded4cbaf399b79a88f5619439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76598/commits/7befa0fd4dcb0804cb3d85f931a736b6657d932d
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libgpg-error/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 5c55ac31588c..e2ec35d0ad0c 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -57,7 +57,7 @@ common =
-       propagatedBuildInputs = [ boehmgc ];
- 
-       # Seems to be required when using std::atomic with 64-bit types
--      NIX_LDFLAGS = lib.optionalString (stdenv.hostPlatform.system == "armv6l-linux") "-latomic";
-+      NIX_LDFLAGS = lib.optionalString (stdenv.hostPlatform.system == "armv5tel-linux" || stdenv.hostPlatform.system == "armv6l-linux") "-latomic";
- 
-       preConfigure =
-         # Copy libboost_context so we don't get all of Boost in our closure.
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index 69c236d72209..c02bc7f0ed3e 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -39,6 +39,7 @@ in stdenv.mkDerivation (rec {
+     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
+   '' + lib.optionalString (stdenv.hostPlatform.isAarch32 && stdenv.buildPlatform != stdenv.hostPlatform) ''
+     ln -s lock-obj-pub.arm-unknown-linux-gnueabi.h src/syscfg/lock-obj-pub.linux-gnueabihf.h
++    ln -s lock-obj-pub.arm-unknown-linux-gnueabi.h src/syscfg/lock-obj-pub.linux-gnueabi.h
+   '' + lib.optionalString (stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isMusl) ''
+     ln -s lock-obj-pub.x86_64-pc-linux-musl.h src/syscfg/lock-obj-pub.linux-musl.h
+   '' + lib.optionalString (stdenv.hostPlatform.isAarch32 && stdenv.hostPlatform.isMusl) ''
