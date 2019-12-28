@@ -1,19 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix services.xserver.extraLayouts under GNOME 3
-Date: Sat, 28 Dec 2019 01:07:53 +0000
-Message-ID: <76591.r336892073@nixpkgs.nixlore.dev>
-In-Reply-To: <76591@nixpkgs.nixlore.dev>
-References: <76591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] browsh: 1.5.2 -> 1.6.4
+Date: Sat, 28 Dec 2019 02:58:13 +0000
+Message-ID: <76596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76591#pullrequestreview-336892073
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76596
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
+###### Motivation for this change
+Noticed it was out of date
 
-Introduced [in 0.6.0](https://github.com/xkbcommon/libxkbcommon/blob/6d83838cc2e89a61d081e6f7f53aa9bccd0ddb34/NEWS#L215-L216), documented in https://xkbcommon.org/doc/current/group__include-path.html. Perhaps gnome-desktop should handle the [other paths](https://github.com/xkbcommon/libxkbcommon/blob/59d2a71383e38d0a1ef1811d25d5d5f7518d9090/xkbcommon/xkbcommon.h#L616-L625) as well.
+###### Things done
 
-Will libgnomekbd need patching as well? Or is this patch sufficient for previews to work in control center?
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kalbasit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76596
+base-commit: af57b17404ee4aa6c7ca868849153d465aee6dc7
