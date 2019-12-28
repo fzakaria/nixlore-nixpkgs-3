@@ -1,54 +1,47 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] pythonPackages.oyaml: init at 0.9
-Date: Sat, 28 Dec 2019 09:25:14 +0000
-Message-ID: <76597.patch.48a61b0d2584@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] pythonPackages.names: init a 0.3.0
+Date: Sat, 28 Dec 2019 09:25:15 +0000
+Message-ID: <76597.patch.8352b3057d60@nixpkgs.nixlore.dev>
 In-Reply-To: <76597@nixpkgs.nixlore.dev>
 References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/48a61b0d258489d9ab1642f23b1de5b402b2bb90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/8352b3057d602e5d3869ee8348e282cb64e80e39
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oyaml/default.nix          | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/oyaml/default.nix
+ .../python-modules/names/default.nix          | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/names/default.nix
 
-diff --git a/pkgs/development/python-modules/oyaml/default.nix b/pkgs/development/python-modules/oyaml/default.nix
+diff --git a/pkgs/development/python-modules/names/default.nix b/pkgs/development/python-modules/names/default.nix
 new file mode 100644
-index 000000000000..8cbba809b2cd
+index 000000000000..22ed1368cb3a
 --- /dev/null
-+++ b/pkgs/development/python-modules/oyaml/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/names/default.nix
+@@ -0,0 +1,25 @@
 +{ buildPythonPackage
-+, lib
 +, fetchPypi
-+
-+# Python Packages
-+, pyyaml
++, lib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "oyaml";
-+  version = "0.9";
++  pname = "names";
++  version = "0.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0rqx5cg94i4c6sj7w90g1nriiws52dffxhq554f06x0j09j09683";
++    sha256 = "0wd6lb5d0j1ds3n9phj17493az667fp1v52xzcgkzl1f9wjlcvkj";
 +  };
 +
 +  doCheck = false;
 +
-+  propagatedBuildInputs = [
-+    pyyaml
-+  ];
-+
 +  meta = {
-+    description = "Python tool to find and list requirements of a Python project.";
-+    homepage = "https://github.com/landscapeio/requirements-detector";
++    description = "Generate random names";
++    homepage = "https://github.com/treyhunner/names";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      kamadorueda
