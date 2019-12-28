@@ -1,47 +1,65 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/24] pythonPackages.cfn-flip: 1.1.0.post1 -> 1.2.2
-Date: Sat, 28 Dec 2019 09:25:24 +0000
-Message-ID: <76597.patch.8f90dfa623f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] pythonPackages.mixpanel: 4.0.2 -> 4.5.0
+Date: Sat, 28 Dec 2019 09:25:25 +0000
+Message-ID: <76597.patch.3d6b2cb6367a@nixpkgs.nixlore.dev>
 In-Reply-To: <76597@nixpkgs.nixlore.dev>
 References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/8f90dfa623f082c764c86cb2956f0be5417f26aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597/commits/3d6b2cb6367a3548a87435b5616179314cd7b956
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- It now works on python2 and python3
 ---
- pkgs/development/python-modules/beancount/default.nix | 1 -
- pkgs/development/python-modules/cfn-flip/default.nix  | 4 ++--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ .../python-modules/mixpanel/default.nix       | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
-index 9405e3489d4f..60c651afab06 100644
---- a/pkgs/development/python-modules/beancount/default.nix
-+++ b/pkgs/development/python-modules/beancount/default.nix
-@@ -45,4 +45,3 @@ buildPythonPackage rec {
-     maintainers = with stdenv.lib.maintainers; [ ];
-   };
- }
--
-diff --git a/pkgs/development/python-modules/cfn-flip/default.nix b/pkgs/development/python-modules/cfn-flip/default.nix
-index ab6abc4cd6f6..e000bd1425bf 100644
---- a/pkgs/development/python-modules/cfn-flip/default.nix
-+++ b/pkgs/development/python-modules/cfn-flip/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/mixpanel/default.nix b/pkgs/development/python-modules/mixpanel/default.nix
+index e770eedbfc31..5e22d1ef078d 100644
+--- a/pkgs/development/python-modules/mixpanel/default.nix
++++ b/pkgs/development/python-modules/mixpanel/default.nix
+@@ -1,30 +1,30 @@
+ { stdenv
+ , buildPythonPackage
+-, fetchzip
+-, pytest
+-, mock
++, fetchPypi
++
++# Python Dependencies
+ , six
+-, isPy3k
+ }:
  
  buildPythonPackage rec {
-   pname = "cfn-flip";
--  version = "1.1.0.post1";
-+  version = "1.2.2";
+-  version = "4.0.2";
+   pname = "mixpanel";
+-  disabled = isPy3k;
++  version = "4.5.0";
  
-   src = fetchPypi {
-     pname = "cfn_flip";
-     inherit version;
--    sha256 = "16r01ijjwnq06ax5xrv6mq9l00f6sgzw776kr43zjai09xsbwwck";
-+    sha256 = "05n5vvc5lqdzssgyb8kvb23byavs84ww4vbylaj13kakxxn05pcd";
+-  src = fetchzip {
+-    url = "https://github.com/mixpanel/mixpanel-python/archive/${version}.zip";
+-    sha256 = "0yq1bcsjzsz7yz4rp69izsdn47rvkld4wki2xmapp8gg2s9i8709";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0p446i5y70mm23qlqjnhayksxpwymji334brcv3vw3rrr6xmwfdb";
    };
  
-   propagatedBuildInputs = [ six pyyaml click ];
+-  checkInputs = [ pytest mock ];
+   propagatedBuildInputs = [ six ];
+-  checkPhase = "py.test tests.py";
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/mixpanel/mixpanel-python;
+     description = ''This is the official Mixpanel Python library'';
+     license = licenses.asl20;
++    maintainers = with maintainers; [
++      kamadorueda
++    ];
+   };
+ 
+ }
