@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/postfix: enable sandboxing
-Date: Sat, 28 Dec 2019 19:05:53 +0000
-Message-ID: <76604.c569443236@nixpkgs.nixlore.dev>
-In-Reply-To: <76604@nixpkgs.nixlore.dev>
-References: <76604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.17.1 -> 2.18
+Date: Sat, 28 Dec 2019 19:07:16 +0000
+Message-ID: <76557.merged.1577560036@nixpkgs.nixlore.dev>
+In-Reply-To: <76557@nixpkgs.nixlore.dev>
+References: <76557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76604#issuecomment-569443236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76557
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please `s/sanbox/sandbox/g` :-)
+Merged into master as 7efc1c8c50ea399923902934b8580ee405774a29.
