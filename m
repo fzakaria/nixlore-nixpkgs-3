@@ -1,19 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emplace: 0.2.8 -> 0.2.10
-Date: Sat, 28 Dec 2019 20:23:33 +0000
-Message-ID: <76581.r336929283@nixpkgs.nixlore.dev>
-In-Reply-To: <76581@nixpkgs.nixlore.dev>
-References: <76581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Python packages.fluidasserts
+Date: Sat, 28 Dec 2019 20:32:01 +0000
+Message-ID: <76597.c569448984@nixpkgs.nixlore.dev>
+In-Reply-To: <76597@nixpkgs.nixlore.dev>
+References: <76597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76581#pullrequestreview-336929283
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76597#issuecomment-569448984
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on NixOS. did not test. It would be great if the tool somehow supported Nix. But that's an upstream concern.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Just closing because this is a too big PR, let's bump version updates one-by-one
