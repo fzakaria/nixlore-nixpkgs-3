@@ -1,29 +1,42 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5+xmonad no longer works after nixos/displayManager: introduce defaultSession #53843
-Date: Sat, 28 Dec 2019 23:46:33 +0000
-Message-ID: <76625.c569460060@nixpkgs.nixlore.dev>
-In-Reply-To: <76625@nixpkgs.nixlore.dev>
-References: <76625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/displayManager: fix typo in legacy sessions
+Date: Sat, 28 Dec 2019 23:54:34 +0000
+Message-ID: <76626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76625#issuecomment-569460060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76626
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix it (will make a PR):
-```diff
-modified   nixos/modules/services/x11/display-managers/default.nix
-@@ -380,7 +380,7 @@ in
-         wms = filter (s: s.manage == "window") cfg.displayManager.session;
- 
-         # Script responsible for starting the window manager and the desktop manager.
--        xsession = wm: dm: pkgs.writeScript "xsession" ''
-+        xsession = dm: wm: pkgs.writeScript "xsession" ''
-           #! ${pkgs.bash}/bin/bash
- 
-           # Legacy session script used to construct .desktop files from
-```
 
-Sorry for the breakage, should've caught that in the review, but didn't.
+###### Motivation for this change
+
+###### Things done
+
+xsession gets passed `dm` `wm`, so the desktop manager would be launched
+before the window manager resulting in a regular desktop manager
+session.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/76625
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76626
+base-commit: f373ecec8f49b24c3070ab4f66a680bee06980a5
