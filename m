@@ -1,30 +1,58 @@
-From: "hartwork" <hartwork@users.noreply.github.com>
+From: "simon-weber" <simon-weber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Graphical installer ISO drops into emergency shell during boot
-Date: Sat, 28 Dec 2019 18:04:13 +0000
-Message-ID: <76619@nixpkgs.nixlore.dev>
+Subject: docker-containers unit options could use lists
+Date: Sat, 28 Dec 2019 18:08:53 +0000
+Message-ID: <76620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76619
-X-GitHub-Login: hartwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76620
+X-GitHub-Login: simon-weber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- **Describe the bug / To Reproduce**
-Hi! QEMU does not provide proper networking to my VM but I was told that graphical install should boot fine without network and @arianvp asked me to open a bug...
+**Describe the bug**
+The docker-containers systemd services set strings for systemd options that can accept a list, like ExecStopPost and ExecStartPre: https://github.com/NixOS/nixpkgs/blob/59b0ab21e798647c97327a11e46715cc2734210f/nixos/modules/virtualisation/docker-containers.nix#L190
 
-So my case is:
-- `sudo qemu-system-x86_64 -m $((4 * 1024)) -hda /dev/loop2 -cdrom ~/Desktop/nixos-graphical-19.09.1686.69ed29f5f41-x86_64-linux.iso`
-- (20G space behind `/dev/loop2`)
-- (No effort to provide full network connectivity to the VM from the host)
-- Select first entry during boot
-- Be dropped into emergency shell, see screenshot — i.e. booting stops
+In my case I'd like to append an unrelated poststop task (a sqlite vacuum). If the options were set to lists I could just have my command merged, but because they're strings I need to mkForce and copy in the upstream commands.
+
+**To Reproduce**
+Create a config like:
+```
+    docker-containers.foo = {
+      ...
+    };
+    systemd.services.docker-foo = {
+      serviceConfig = {
+        ExecStopPost = [ "echo foo" ];
+      };
+    };
+```
+
+This results in an error: "systemd.services.docker-foo.serviceConfig.ExecStopPost has conflicting definitions".
 
 **Expected behavior**
-I was told that the graphical installer is supposed to work without network
+Multiple poststop declarations in the resulting unit, like what happens with `ExecStopPost = [ "echo one" "echo two" ];`
 
-**Screenshots**
-![Screenshot_20191228_183030](https://user-images.githubusercontent.com/1577132/71547732-21ffa980-29a4-11ea-9ae9-e8707285624d.png)
+**Additional context**
+This is vaguely related to https://github.com/NixOS/nixpkgs/pull/76480, which also has to do with making `docker-containers` more flexible. 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.16.18-galliumos, GalliumOS, 3.1 (Bismuth)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(simon): `"nixpkgs-20.03pre206486.a8fc904c7c0"`
+ - nixpkgs: `/home/simon/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+  - virtualisation
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76619
+GitHub: https://github.com/NixOS/nixpkgs/issues/76620
