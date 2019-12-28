@@ -1,118 +1,35 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flashplayer: 32.0.0.293 -> 32.0.0.303
-Date: Sat, 28 Dec 2019 19:33:42 +0000
-Message-ID: <76622.patch.a52835507de0@nixpkgs.nixlore.dev>
-In-Reply-To: <76622@nixpkgs.nixlore.dev>
-References: <76622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix services.xserver.extraLayouts under GNOME 3
+Date: Sat, 28 Dec 2019 19:34:28 +0000
+Message-ID: <76591.r336927961@nixpkgs.nixlore.dev>
+In-Reply-To: <76591@nixpkgs.nixlore.dev>
+References: <76591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76622/commits/a52835507de0cda0ce146db66a03ad4cb6b0c482
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76591#pullrequestreview-336927961
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/common.nix            |  4 ++--
- .../networking/browsers/chromium/plugins.nix           |  4 ++--
- .../browsers/mozilla-plugins/flashplayer/default.nix   | 10 +++++-----
- .../mozilla-plugins/flashplayer/standalone.nix         |  6 +++---
- 4 files changed, 12 insertions(+), 12 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 959feae37826..94ae09e50eac 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -16,7 +16,7 @@
- , libXScrnSaver, libXcursor, libXtst, libGLU_combined, libGL
- , protobuf, speechd, libXdamage, cups
- , ffmpeg, libxslt, libxml2, at-spi2-core
--, jdk
-+, jre
- 
- # optional dependencies
- , libgcrypt ? null # gnomeSupport || cupsSupport
-@@ -116,7 +116,7 @@ let
-       glib gtk3 dbus-glib
-       libXScrnSaver libXcursor libXtst libGLU_combined
-       pciutils protobuf speechd libXdamage at-spi2-core
--      jdk.jre
-+      jre
-     ] ++ optional gnomeKeyringSupport libgnome-keyring3
-       ++ optionals gnomeSupport [ gnome.GConf libgcrypt ]
-       ++ optionals cupsSupport [ libgcrypt cups ]
-diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
-index 3abdef62eefc..ef0b5ac0eb67 100644
---- a/pkgs/applications/networking/browsers/chromium/plugins.nix
-+++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
-@@ -45,11 +45,11 @@ let
- 
-   flash = stdenv.mkDerivation rec {
-     pname = "flashplayer-ppapi";
--    version = "32.0.0.293";
-+    version = "32.0.0.303";
- 
-     src = fetchzip {
-       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/${version}/flash_player_ppapi_linux.x86_64.tar.gz";
--      sha256 = "0rgriqdbyrzpm1bcph35bhzd5dz21yim56z93hkmbpdqg7767dwm";
-+      sha256 = "0b2cw8y9rif2p0lyy2ir1v5lchxlsh543b9c743a2p85c9p7q62b";
-       stripRoot = false;
-     };
- 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-index 585b7426eb67..7e3705a3b0bd 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-@@ -74,7 +74,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "flashplayer";
--  version = "32.0.0.293";
-+  version = "32.0.0.303";
- 
-   src = fetchurl {
-     url =
-@@ -85,14 +85,14 @@ stdenv.mkDerivation rec {
-     sha256 =
-       if debug then
-         if arch == "x86_64" then
--          "0lz1na68gdi9n23hfj5c731dbskm9684cwar7ji8yjfhfryfg5yn"
-+          "05hfc5ywmcvp6zf8aqmzjp3qy3byp0zdl0ssrv9gvzcskdqkhsj2"
-         else
--          "10gm2ynndlyk66fndfbh7ah5ssqpyw8415i10n3lpw940x201dk0"
-+          "12hl8lvxz648ha70gi3v85mwf0nnayjiaslr669vjan3ww94jymv"
-       else
-         if arch == "x86_64" then
--          "0hmlv0v9lbgxrmz0n7czfnrbrwjwxhy99gsr5g1m0aqgw0y61clc"
-+          "0x0mabgswly2v8z13832pkbjsv404aq61pback6sgmp2lyycdg6w"
-         else
--          "0qdw4f48xhnkzdly3jz63v14nmzd0gg49az5wxb08ghs8laaqlik";
-+          "16kbpf1i3aqlrfbfh5ncg1n46ncl9hp6qdp36s5j3ivbc68pj81z";
-   };
- 
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index 0f7ded95f40f..28b4c8a36c93 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -50,7 +50,7 @@
- 
- stdenv.mkDerivation {
-   pname = "flashplayer-standalone";
--  version = "32.0.0.293";
-+  version = "32.0.0.303";
- 
-   src = fetchurl {
-     url =
-@@ -60,9 +60,9 @@ stdenv.mkDerivation {
-         "https://fpdownload.macromedia.com/pub/flashplayer/updaters/32/flash_player_sa_linux.x86_64.tar.gz";
-     sha256 =
-       if debug then
--        "13mrknvl3yd8vrcs7mp6szz6f9ssfs72apzvc60f9qfwkhiwlg87"
-+        "0xkzlv90lpyy54j6pllknrp1l9vjyh6dsl63l4c8cgh4i830gi14"
-       else
--        "0isvmzyi4isxvxxc5ksplcqc5cafpvbrln3dddpms8zps2dxpyzi";
-+        "0mi3ggv6zhzmdd1h68cgl87n6izhp0pbkhnidd2gl2cp95f23c2d";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Verified in VM that without this patch, the custom layout does not appear in gnome-control-center. With it, it does:
+
+![Screenshot from 2019-12-28 20-32-51](https://user-images.githubusercontent.com/705123/71548617-65ace000-29b1-11ea-8f41-b9ecf2e20564.png)
+
+
+Using the following config:
+
+```nix
+  services.xserver.extraLayouts.custom = {
+    description = "my own custom layout";
+    symbolsFile = pkgs.fetchurl {
+      url = "https://gitlab.epfl.ch/bettens/nixos-profiles/raw/6750def9e2b5f44276df9538c8cf9b88c0e385ba/segments/custom-layout/symbols/custom";
+      hash = "sha256-95VFh6t/jthUde5fuiY+zVFbCExJrWTxLcbBA8X3wv4=";
+    };
+    languages = [ "en" ];
+  };
+```
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
