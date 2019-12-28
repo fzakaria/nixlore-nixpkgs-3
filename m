@@ -1,19 +1,17 @@
-From: "aisamu" <aisamu@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide more assistance for users to find SSL certificates (the "unable to get local issuer certificate" problem)
-Date: Thu, 12 Dec 2019 11:50:18 +0000
-Message-ID: <3382.c564975143@nixpkgs.nixlore.dev>
-In-Reply-To: <3382@nixpkgs.nixlore.dev>
-References: <3382@nixpkgs.nixlore.dev>
+Subject: Re: "nix-collect-garbage -d" should also cleanup boot entries
+Date: Sat, 28 Dec 2019 11:46:20 +0000
+Message-ID: <3542.c569409662@nixpkgs.nixlore.dev>
+In-Reply-To: <3542@nixpkgs.nixlore.dev>
+References: <3542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-564975143
-X-GitHub-Login: aisamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3542#issuecomment-569409662
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this on OSX (10.14.6) as well, the fix was an adjustment of @mitchty's  https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-198990799
+How about a  `nixos-rebuild remove-old-entries` command ?  
 
-```
-git config --global http.sslcainfo ~/.nix-profile/etc/ssl/certs/ca-bundle.crt
-```
+I find the current UX a bit clunky; as you need to remember to run `nix-collect-garbage`  as root (to get the `system` profile) and then also run `nixos-rebuild` afterwards which I forget often.
