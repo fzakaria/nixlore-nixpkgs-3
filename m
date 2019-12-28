@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gnome-flashback: add option to replace gnome-screensaver with xscreensaver
-Date: Sat, 28 Dec 2019 07:23:40 +0000
-Message-ID: <76540.rc361781483@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2019 07:24:11 +0000
+Message-ID: <76540.rc361781524@nixpkgs.nixlore.dev>
 In-Reply-To: <76540.rc361781338@nixpkgs.nixlore.dev>
 References: <76540@nixpkgs.nixlore.dev> <76540.rc361781338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76540#discussion_r361781483
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76540#discussion_r361781524
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +def GetSessionIdle():
 > +  # TODO: is this possible to implement?
 
-Actually `-time` prints details `XScreenSaver 5.43: screen non-blanked since Sat Dec 28 08:22:48 2019 (hack #186)`
+It doesn't report idleness unfortunately.
