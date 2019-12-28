@@ -1,64 +1,49 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: 0.30.0 -> 0.31.0
-Date: Sat, 28 Dec 2019 16:12:44 +0000
-Message-ID: <76614.patch.85783b9eac44@nixpkgs.nixlore.dev>
-In-Reply-To: <76614@nixpkgs.nixlore.dev>
-References: <76614@nixpkgs.nixlore.dev>
+Subject: Can't install a new KDE theme
+Date: Sat, 28 Dec 2019 16:14:16 +0000
+Message-ID: <76615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76614/commits/85783b9eac44d82ac1635d3b748c2f392a622eec
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76615
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index a30da8c88f91..c333790d6a67 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -52,7 +52,7 @@
- , zimgSupport        ? true,           zimg          ? null
- , archiveSupport     ? false,          libarchive    ? null
- , jackaudioSupport   ? false,          libjack2      ? null
--, openalSupport      ? true,          openalSoft    ? null
-+, openalSupport      ? true,           openalSoft    ? null
- , vapoursynthSupport ? false,          vapoursynth   ? null
- }:
- 
-@@ -105,13 +105,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "mpv";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner  = "mpv-player";
-     repo   = "mpv";
-     rev    = "v${version}";
--    sha256 = "17mxjgcfljlv6h0ik3332xsqbs0ybvk6dkwflyl0cjh15vl1iv6f";
-+    sha256 = "138m09l4wi6ifbi15z76j578plmxkclhlzfryasfcdp8hswhs59r";
-   };
- 
-   postPatch = ''
-@@ -197,7 +197,6 @@ in stdenv.mkDerivation rec {
- 
-   # Ensure youtube-dl is available in $PATH for mpv
-   wrapperFlags =
--
-     ''--prefix PATH : "${luaEnv}/bin" \''
-   + optionalString youtubeSupport ''
-       --prefix PATH : "${youtube-dl}/bin" \
-@@ -235,7 +234,7 @@ in stdenv.mkDerivation rec {
-     description = "A media player that supports many video formats (MPlayer and mplayer2 fork)";
-     homepage = https://mpv.io;
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ AndersonTorres fpletz globin ivan ma27 ];
-+    maintainers = with maintainers; [ AndersonTorres fpletz globin ivan ma27 tadeokondrak ];
-     platforms = platforms.darwin ++ platforms.linux;
- 
-     longDescription = ''
+Downloading and installing KDE look-and-feel themes fails silently.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open System Settings -> Look and Feel
+2. Click "get new look and feel themes" 
+3. Click "install" on any theme. Wait for installation to finish.
+4. Notice that no new theme has actually been installed. 
+
+**Expected behavior**
+
+The theme would be installed.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.18, NixOS, 20.03pre206632.b0bbacb5213 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(jon): `"home-manager, nixpkgs-20.03pre203529.e8f2764fe8d"`
+ - channels(root): `"nixos-20.03pre206632.b0bbacb5213"`
+ - nixpkgs: `/home/jon/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76615
