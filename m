@@ -1,23 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix services.xserver.extraLayouts under GNOME 3
-Date: Sat, 28 Dec 2019 11:26:12 +0000
-Message-ID: <76591.rc361790557@nixpkgs.nixlore.dev>
-In-Reply-To: <76591.patch.636dabcf806e@nixpkgs.nixlore.dev>
-References: <76591@nixpkgs.nixlore.dev> <76591.patch.636dabcf806e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radarr: bump to v0.2.0.1450
+Date: Sat, 28 Dec 2019 11:28:18 +0000
+Message-ID: <76599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76591#discussion_r361790557
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76599
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/extra-layouts.nix b/nixos/modules/services/x11/extra-layouts.nix
-> @@ -158,6 +158,10 @@ in
->  
->      });
->  
-> +    environment.sessionVariables = {
-> +      XKB_CONFIG_ROOT = "${pkgs.xkb_patched}/etc/X11/xkb";
 
-Maybe we could add a link to the docs here.
+###### Motivation for this change
+
+Bump to https://github.com/Radarr/Radarr/releases/tag/v0.2.0.1450
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @edwtjo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76599
+base-commit: b9bf8460808e9eac33ec273d708b7586811a8b9e
