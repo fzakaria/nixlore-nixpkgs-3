@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "radraw" <radraw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: v243.3 -> v243.4
-Date: Fri, 27 Dec 2019 14:44:24 +0000
-Message-ID: <74207.closed.1577457864@nixpkgs.nixlore.dev>
-In-Reply-To: <74207@nixpkgs.nixlore.dev>
-References: <74207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qjoypad: 4.1.0 -> 4.3.0
+Date: Sat, 28 Dec 2019 10:13:24 +0000
+Message-ID: <74330.c569404202@nixpkgs.nixlore.dev>
+In-Reply-To: <74330@nixpkgs.nixlore.dev>
+References: <74330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74207
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74330#issuecomment-569404202
+X-GitHub-Login: radraw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Now when I run nix-build, I get this error:
+error: syntax error, unexpected '}', at /home/radek/proj/nixpkgs/pkgs/tools/misc/qjoypad/default.nix:40:1
