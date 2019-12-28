@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ocamlPackages.conduit: 1.0.0 -> 1.4.0 and dependencies
-Date: Sat, 28 Dec 2019 07:43:02 +0000
-Message-ID: <74821.rc361782188@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2019 07:45:26 +0000
+Message-ID: <74821.rc361782255@nixpkgs.nixlore.dev>
 In-Reply-To: <74821.patch.fa169a8f0522@nixpkgs.nixlore.dev>
 References: <74821@nixpkgs.nixlore.dev> <74821.patch.fa169a8f0522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74821#discussion_r361782188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74821#discussion_r361782255
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ ppx_sexp_conv sexplib ];
 > +  buildInputs = [ macaddr ounit sexplib ];
 
-`macaddr` should be propagated.
+Why is `sexplib` needed?
