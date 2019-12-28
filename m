@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-cli: init v3.2.0
-Date: Mon, 09 Dec 2019 07:53:46 +0000
-Message-ID: <48030.closed.1575878026@nixpkgs.nixlore.dev>
-In-Reply-To: <48030@nixpkgs.nixlore.dev>
-References: <48030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/xserver: add option to install custom xkb layouts
+Date: Sat, 28 Dec 2019 19:40:00 +0000
+Message-ID: <47764.c569445553@nixpkgs.nixlore.dev>
+In-Reply-To: <47764@nixpkgs.nixlore.dev>
+References: <47764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48030
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-569445553
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The GNOME issue was fixed in https://github.com/NixOS/nixpkgs/pull/76591.
