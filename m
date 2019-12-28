@@ -1,38 +1,36 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radarr: bump to v0.2.0.1450
-Date: Sat, 28 Dec 2019 11:28:18 +0000
-Message-ID: <76599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radarr: bump to v0.2.0.1450
+Date: Sat, 28 Dec 2019 11:28:19 +0000
+Message-ID: <76599.patch.4df6748078b0@nixpkgs.nixlore.dev>
+In-Reply-To: <76599@nixpkgs.nixlore.dev>
+References: <76599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76599/commits/4df6748078b0ab865f1a7248705245078724d2e6
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Bump to https://github.com/Radarr/Radarr/releases/tag/v0.2.0.1450
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edwtjo
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76599
-base-commit: b9bf8460808e9eac33ec273d708b7586811a8b9e
+ pkgs/servers/radarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
+index 854f73be1871..a9436aa7f99e 100644
+--- a/pkgs/servers/radarr/default.nix
++++ b/pkgs/servers/radarr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "radarr";
+-  version = "0.2.0.1358";
++  version = "0.2.0.1450";
+ 
+   src = fetchurl {
+     url = "https://github.com/Radarr/Radarr/releases/download/v${version}/Radarr.develop.${version}.linux.tar.gz";
+-    sha256 = "0lyd9gcrfdp7nc4myg22ardsig30lgkvma03zzdjrwvsngqclmv7";
++    sha256 = "00c09e64b985c75d4cfd98b5fec52e8274c155ccb61d907dfeaf5e179dc176ea";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
