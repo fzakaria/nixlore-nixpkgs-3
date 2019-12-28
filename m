@@ -1,33 +1,44 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Added micronucleus
-Date: Sat, 28 Dec 2019 18:15:54 +0000
-Message-ID: <76621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainer-list: added cab404
+Date: Sat, 28 Dec 2019 18:15:55 +0000
+Message-ID: <76621.patch.b8ccc3385de3@nixpkgs.nixlore.dev>
+In-Reply-To: <76621@nixpkgs.nixlore.dev>
+References: <76621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76621/commits/b8ccc3385de37a065529b5aca87e841cb0262bd8
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Micronucleus is a nice bootloader for ATTiny boards, and is used by Digispark. This is a command line tool to flash stuff into it.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76621
-base-commit: 3ebcd9a33865993effcd1c5398076ed078d0fe85
+ maintainers/maintainer-list.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4952972eb4de..ff387b5da832 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1075,6 +1075,21 @@
+     githubId = 510553;
+     name = "Jos van Bakel";
+   };
++  cab404 = {
++    email = "cab404@mailbox.org";
++    github = "cab404";
++    githubId = 6453661;
++    name = "Vladimir Serov";
++    keys = [
++      # compare with https://keybase.io/cab404
++      { longkeyid = "1BB96810926F4E715DEF567E6BA7C26C3FDF7BB3";
++        fingerprint = "rsa3072/0xCBDECF658C38079E";
++      }
++      { longkeyid = "1EBC648C64D6045463013B3EB7EFFC271D55DB8A";
++        fingerprint = "ed25519/0xB7EFFC271D55DB8A";
++      }
++    ];
++  };
+   calbrecht = {
+     email = "christian.albrecht@mayflower.de";
+     github = "calbrecht";
