@@ -1,97 +1,62 @@
 From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gtk-layer-shell: init at 0.1.0
-Date: Sat, 28 Dec 2019 15:10:52 +0000
-Message-ID: <76609.patch.1612cf3560cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waybar: 0.8.0 -> 0.9.0
+Date: Sat, 28 Dec 2019 15:10:53 +0000
+Message-ID: <76609.patch.a84185860cd1@nixpkgs.nixlore.dev>
 In-Reply-To: <76609@nixpkgs.nixlore.dev>
 References: <76609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76609/commits/1612cf3560cbb64790f18f23e174c1fa2619825f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76609/commits/a84185860cd1653e74d033b03e84f904b1e16cd0
 X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  6 +++
- .../libraries/gtk-layer-shell/default.nix     | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/libraries/gtk-layer-shell/default.nix
+ pkgs/applications/misc/waybar/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4952972eb4de..5337aa6d9120 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2123,6 +2123,12 @@
-     githubId = 10492681;
-     name = "Michael Hoang";
-   };
-+  eonpatapon = {
-+    email = "eon@patapon.info";
-+    github = "eonpatapon";
-+    githubId = 418227;
-+    name = "Jean-Philippe Braun";
-+  };
-   eperuffo = {
-     email = "info@emanueleperuffo.com";
-     github = "emanueleperuffo";
-diff --git a/pkgs/development/libraries/gtk-layer-shell/default.nix b/pkgs/development/libraries/gtk-layer-shell/default.nix
-new file mode 100644
-index 000000000000..c00e8035f18b
---- /dev/null
-+++ b/pkgs/development/libraries/gtk-layer-shell/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkgconfig
-+, wayland
-+, gtk3
-+, gobject-introspection
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gtk-layer-shell";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "wmww";
-+    repo = "gtk-layer-shell";
-+    rev = "v${version}";
-+    sha256 = "1fwvlbwp5w1zly6mksvlzbx18ikq4bh7pdj9q0k94qlj6x2zdwg8";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson ninja pkgconfig
-+  ];
-+
-+  buildInputs = [
-+    wayland gtk3 gobject-introspection
-+  ];
-+
-+  mesonFlags = [
-+    "-Dout=${placeholder "out"}"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A library to create panels and other desktop components for Wayland using the Layer Shell protocol";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ eonpatapon ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8ccb319ba54..968da87ce232 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11775,6 +11775,8 @@ in
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 002bdef7333e..84735feef21c 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, meson, pkgconfig, ninja
+-, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt, scdoc, spdlog
++, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt, scdoc, spdlog, gtk-layer-shell
+ , traySupport  ? true,  libdbusmenu-gtk3
+ , pulseSupport ? false, libpulseaudio
+ , nlSupport    ? true,  libnl
+@@ -9,13 +9,13 @@
+ }:
+   stdenv.mkDerivation rec {
+     pname = "waybar";
+-    version = "0.8.0";
++    version = "0.9.0";
  
-   gtkspellmm = callPackage ../development/libraries/gtkspellmm { };
+     src = fetchFromGitHub {
+       owner = "Alexays";
+       repo = "Waybar";
+       rev = version;
+-      sha256 = "0s8ck7qxka0l91ayma6amp9sc8cidi43byqgzcavi3a6id983r1z";
++      sha256 = "1w8a6jih872ry288k8ic6mjfi9ccf1jwc24wnh9p5c7w73247c2c";
+     };
  
-+  gtk-layer-shell = callPackage ../development/libraries/gtk-layer-shell { };
-+
-   gts = callPackage ../development/libraries/gts { };
+     nativeBuildInputs = [
+@@ -23,7 +23,7 @@
+     ];
  
-   gumbo = callPackage ../development/libraries/gumbo { };
+     buildInputs = with stdenv.lib;
+-      [ wayland wlroots gtkmm3 libinput libsigcxx jsoncpp fmt spdlog ]
++      [ wayland wlroots gtkmm3 libinput libsigcxx jsoncpp fmt spdlog gtk-layer-shell ]
+       ++ optional  traySupport  libdbusmenu-gtk3
+       ++ optional  pulseSupport libpulseaudio
+       ++ optional  nlSupport    libnl
+@@ -42,6 +42,7 @@
+       }
+     ) ++ [
+       "-Dout=${placeholder "out"}"
++      "-Dsystemd=disabled"
+     ];
+ 
+     meta = with stdenv.lib; {
