@@ -1,50 +1,68 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fmt: remove the enableShared option
-Date: Sun, 29 Dec 2019 20:45:17 +0000
-Message-ID: <76659.patch.7e5b4958519a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gtest: remove the "static" option
+Date: Sun, 29 Dec 2019 20:45:18 +0000
+Message-ID: <76659.patch.7e2c821e58b9@nixpkgs.nixlore.dev>
 In-Reply-To: <76659@nixpkgs.nixlore.dev>
 References: <76659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76659/commits/7e5b4958519ad796a1a74b507e16f989b4eaa305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76659/commits/7e2c821e58b974427cf9e3538d7ed3ed4a3a0db5
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Static libraries are to be provided by the pkgsStatic.fmt package.
+pkgsStatic.gtest already has CMAKE_BUILD_SHARED set to OFF.
 ---
- pkgs/development/libraries/fmt/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/gtest/default.nix | 5 ++---
+ pkgs/top-level/all-packages.nix              | 2 +-
+ pkgs/top-level/static.nix                    | 3 ---
+ 3 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
-index fd35b697d7c2..3e79ebe15cff 100644
---- a/pkgs/development/libraries/fmt/default.nix
-+++ b/pkgs/development/libraries/fmt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, enableShared ? true }:
-+{ stdenv, fetchFromGitHub, cmake }:
+diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
+index 4326be597246..bbc582f581c3 100644
+--- a/pkgs/development/libraries/gtest/default.nix
++++ b/pkgs/development/libraries/gtest/default.nix
+@@ -1,5 +1,4 @@
+-{ stdenv, cmake, ninja, fetchFromGitHub
+-, static ? false }:
++{ stdenv, cmake, ninja, fetchFromGitHub }:
  
  stdenv.mkDerivation rec {
-   version = "6.0.0";
-@@ -17,16 +17,16 @@ stdenv.mkDerivation rec {
+   pname = "gtest";
+@@ -20,7 +19,7 @@ stdenv.mkDerivation rec {
  
-   cmakeFlags = [
-     "-DFMT_TEST=TRUE"
--    "-DBUILD_SHARED_LIBS=${if enableShared then "TRUE" else "FALSE"}"
-+    "-DBUILD_SHARED_LIBS=TRUE"
-   ];
+   nativeBuildInputs = [ cmake ninja ];
  
-   enableParallelBuilding = true;
- 
-   doCheck = true;
-   # preCheckHook ensures the test binaries can find libfmt.so
--  preCheck = if enableShared
--             then "export LD_LIBRARY_PATH=\"$PWD\""
--             else "";
-+  preCheck = ''
-+    export LD_LIBRARY_PATH="$PWD"
-+  '';
+-  cmakeFlags = stdenv.lib.optional (!static) "-DBUILD_SHARED_LIBS=ON";
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
  
    meta = with stdenv.lib; {
-     description = "Small, safe and fast formatting library";
+     description = "Google's framework for writing C++ tests";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c4bfa4d9ccc..b58bd06f71ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10787,7 +10787,7 @@ in
+   arrayfire = callPackage ../development/libraries/arrayfire {};
+ 
+   arrow-cpp = callPackage ../development/libraries/arrow-cpp ({
+-    gtest = gtest.override { static = true; };
++    inherit (pkgsStatic) gtest;
+   } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+     stdenv = overrideCC stdenv buildPackages.gcc6; # hidden symbol `__divmoddi4'
+   });
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index ffb2d294437d..aa31996b8724 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -196,9 +196,6 @@ in {
+   glog = super.glog.override {
+     static = true;
+   };
+-  gtest = super.gtest.override {
+-    static = true;
+-  };
+   cdo = super.cdo.override {
+     enable_all_static = true;
+   };
