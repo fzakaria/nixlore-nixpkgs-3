@@ -1,65 +1,55 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.diskcache: refactor fix broken build
-Date: Sun, 29 Dec 2019 22:53:44 +0000
-Message-ID: <76664.patch.8bb4ccd1b5f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.imagecodecs-lite: 2019.4.20 -> 2019.12.3
+Date: Sun, 29 Dec 2019 22:53:45 +0000
+Message-ID: <76664.patch.e291a32cd447@nixpkgs.nixlore.dev>
 In-Reply-To: <76664@nixpkgs.nixlore.dev>
 References: <76664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76664/commits/8bb4ccd1b5f492cdd6b12c3eefc3d83a672df336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76664/commits/e291a32cd44767db8b43e5e74967130f757a407f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/diskcache/default.nix      | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ .../imagecodecs-lite/default.nix              | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diskcache/default.nix b/pkgs/development/python-modules/diskcache/default.nix
-index 6aec01ed7388..a420fc037bbe 100644
---- a/pkgs/development/python-modules/diskcache/default.nix
-+++ b/pkgs/development/python-modules/diskcache/default.nix
-@@ -1,22 +1,36 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, tox
-+, fetchFromGitHub
-+, pytest
-+, pytestcov
-+, pytest_xdist
-+, pytest-django
-+, mock
- }:
+diff --git a/pkgs/development/python-modules/imagecodecs-lite/default.nix b/pkgs/development/python-modules/imagecodecs-lite/default.nix
+index 6374b882718b..861a0ed0db3d 100644
+--- a/pkgs/development/python-modules/imagecodecs-lite/default.nix
++++ b/pkgs/development/python-modules/imagecodecs-lite/default.nix
+@@ -6,15 +6,28 @@
  
  buildPythonPackage rec {
-   pname = "diskcache";
-   version = "4.1.0";
+   pname = "imagecodecs-lite";
+-  version = "2019.4.20";
++  version = "2019.12.3";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "bcee5a59f9c264e2809e58d01be6569a3bbb1e36a1e0fb83f7ef9b2075f95ce0";
-+  src = fetchFromGitHub {
-+    owner = "grantjenks";
-+    repo = "python-diskcache";
-+    rev = "v${version}";
-+    sha256 = "0xy2vpk4hixb4gg871d9sx9wxdz8pi0pmnfdwg4bf8jqfjg022w8";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1cp88g7g91gdhjhaz6gvb4jzvi5ad817id9f2bnc5r95ag93bqb0";
++    sha256 = "0s4xb17qd7vimc46rafbjnibj4sf0lnv8cwl22k1h6zb7jhqmlcm";
    };
  
-   checkInputs = [
--    tox
+-  checkInputs = [ pytest ];
+-  propagatedBuildInputs = [ numpy cython ];
++  nativeBuildInputs = [
++    cython
++  ];
++
++  checkInputs = [
 +    pytest
-+    pytestcov
-+    pytest_xdist
-+    pytest-django
-+    mock
-   ];
- 
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
 +  checkPhase = ''
 +    pytest
 +  '';
-+
+ 
    meta = with lib; {
-     description = "Disk and file backed persistent cache";
-     homepage = "http://www.grantjenks.com/docs/diskcache/";
+     description = "Block-oriented, in-memory buffer transformation, compression, and decompression functions";
