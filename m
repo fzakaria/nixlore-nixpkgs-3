@@ -1,17 +1,15 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia GTX 980 "(EE) No devices detected"
-Date: Sun, 29 Dec 2019 12:52:03 +0000
-Message-ID: <76569.c569502597@nixpkgs.nixlore.dev>
-In-Reply-To: <76569@nixpkgs.nixlore.dev>
-References: <76569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trash-cli: fix listing files over mount points
+Date: Sun, 29 Dec 2019 12:58:50 +0000
+Message-ID: <76637.c569503155@nixpkgs.nixlore.dev>
+In-Reply-To: <76637@nixpkgs.nixlore.dev>
+References: <76637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76569#issuecomment-569502597
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76637#issuecomment-569503155
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using only `[ "nvidia" ]`. That's what in the config and the logs above. Any other ideas? (I have also tried running the latest `master` from today but no change.)
-
-I only mentioned having tried `[ "intel" "nvidia" ]` because that was the resolution for many other people who experienced problems with the same Xorg error message.
+Works for me, thanks! Rebased to master in f3cbe205fd85bb63d1fd9e2f86c687433acb7599.
