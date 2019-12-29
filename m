@@ -1,75 +1,57 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] pythonPackages.azure-identity: init at 1.1.0
-Date: Sun, 29 Dec 2019 02:16:52 +0000
-Message-ID: <76631.patch.b4f81b962857@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] pythonPackages.azure-keyvault-nspkg: init at 1.0.0
+Date: Sun, 29 Dec 2019 02:16:53 +0000
+Message-ID: <76631.patch.58717e6ccc36@nixpkgs.nixlore.dev>
 In-Reply-To: <76631@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/b4f81b96285783af49376d1c1a9c01cd4aadb3ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/58717e6ccc36cc34a9a28348d366253afb3c8ac3
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-identity/default.nix | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-identity/default.nix
+ .../azure-keyvault-nspkg/default.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++-
+ 2 files changed, 38 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/azure-keyvault-nspkg/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-identity/default.nix b/pkgs/development/python-modules/azure-identity/default.nix
+diff --git a/pkgs/development/python-modules/azure-keyvault-nspkg/default.nix b/pkgs/development/python-modules/azure-keyvault-nspkg/default.nix
 new file mode 100644
-index 000000000000..e4b894eca64b
+index 000000000000..fd3f3c0284f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-identity/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/azure-keyvault-nspkg/default.nix
+@@ -0,0 +1,35 @@
 +{ buildPythonPackage
 +, fetchPypi
-+, isPy38
 +, lib
 +
 +# pythonPackages
-+, azure-common
-+, azure-core
 +, azure-nspkg
-+, cryptography
-+, mock
-+, msal
-+, msal-extensions
-+, msrest
-+, msrestazure
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "azure-identity";
-+  version = "1.1.0";
-+  disabled = isPy38;
++  pname = "azure-keyvault-nspkg";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "1xn4nwi4vly8n3mmphv0wbdg9k55gsgmk3fdwma8rm3m3c7593hc";
++    sha256 = "0hdnd6124hx7s16z1pssmq5m5mqqqz8s38ixl9aayv4wmf5bhs5c";
 +  };
 +
 +  propagatedBuildInputs = [
-+    azure-common
-+    azure-core
 +    azure-nspkg
-+    cryptography
-+    mock
-+    msal
-+    msal-extensions
-+    msrest
-+    msrestazure
 +  ];
 +
-+  # Requires checkout from mono-repo and a mock account:
-+  #   https://github.com/Azure/azure-sdk-for-python/blob/master/sdk/identity/tests.yml
++  # Just a namespace package, no tests exist:
++  #   https://github.com/Azure/azure-sdk-for-python/blob/master/sdk/keyvault/tests.yml
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure Identity Library for Python";
++    description = "Microsoft Azure Key Vault Namespace Package [Internal]";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [
@@ -78,15 +60,24 @@ index 000000000000..e4b894eca64b
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a15a82b43ce..a8e2f5c15fdd 100644
+index a8e2f5c15fdd..85b56c2f88ec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -282,6 +282,8 @@ in {
- 
-   azure-graphrbac = callPackage ../development/python-modules/azure-graphrbac { };
- 
-+  azure-identity = callPackage ../development/python-modules/azure-identity { };
-+
-   azure-keyvault = callPackage ../development/python-modules/azure-keyvault { };
+@@ -288,6 +288,8 @@ in {
  
    azure-keyvault-keys = callPackage ../development/python-modules/azure-keyvault-keys { };
+ 
++  azure-keyvault-nspkg = callPackage ../development/python-modules/azure-keyvault-nspkg { };
++
+   azure-keyvault-secrets = callPackage ../development/python-modules/azure-keyvault-secrets { };
+ 
+   azure-loganalytics = callPackage ../development/python-modules/azure-loganalytics { };
+@@ -1969,7 +1971,7 @@ in {
+   certifi = callPackage ../development/python-modules/certifi { };
+ 
+   certipy = callPackage ../development/python-modules/certipy {};
+- 
++
+   characteristic = callPackage ../development/python-modules/characteristic { };
+ 
+   chart-studio = callPackage ../development/python-modules/chart-studio { };
