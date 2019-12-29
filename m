@@ -1,63 +1,62 @@
 From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] bitvector: remove broken package
-Date: Sun, 29 Dec 2019 18:29:49 +0000
-Message-ID: <76653.patch.a519f22c03d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] agda-base: remove broken package
+Date: Sun, 29 Dec 2019 18:29:50 +0000
+Message-ID: <76653.patch.6cbaa256fab7@nixpkgs.nixlore.dev>
 In-Reply-To: <76653@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653/commits/a519f22c03d65045996b77e89bb50c07728c85fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653/commits/6cbaa256fab7df0d213be5caa14a6a29c9a47ed0
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/agda/bitvector/default.nix      | 24 -------------------
+ .../libraries/agda/agda-base/default.nix      | 23 -------------------
  pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/development/libraries/agda/bitvector/default.nix
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/development/libraries/agda/agda-base/default.nix
 
-diff --git a/pkgs/development/libraries/agda/bitvector/default.nix b/pkgs/development/libraries/agda/bitvector/default.nix
+diff --git a/pkgs/development/libraries/agda/agda-base/default.nix b/pkgs/development/libraries/agda/agda-base/default.nix
 deleted file mode 100644
-index bf9798557b10..000000000000
---- a/pkgs/development/libraries/agda/bitvector/default.nix
+index 678b3a28dc7e..000000000000
+--- a/pkgs/development/libraries/agda/agda-base/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{ stdenv, agda, fetchgit, AgdaStdlib }:
+@@ -1,23 +0,0 @@
+-{ stdenv, agda, fetchurl }:
 -
 -agda.mkDerivation (self: rec {
--  version = "f1c173313f2a41d95a8dc6053f9365a24690e18d";
--  name = "bitvector-${version}";
+-  version = "0.1";
+-  name = "agda-base-${version}";
 -
--  src = fetchgit {
--    url = "https://github.com/copumpkin/bitvector.git";
--    rev = version;
--    sha256 = "0jb421lxvyxz26sxa81qjmn1gfcxfh0fmbq128f0kslqhiiaqfrh";
+-  src = fetchurl {
+-    url = "https://github.com/pcapriotti/agda-base/archive/v${version}.tar.gz";
+-    sha256 = "124h06p7jdiqr2x6r46sfab9r0cgb0fznr2qs5i1psl5yf3z74h8";
 -  };
 -
--  buildDepends = [ AgdaStdlib ];
--  sourceDirectories = [ "Data" ];
+-  sourceDirectories = [ "./." ];
+-  everythingFile = "README.agda";
 -
 -  meta = {
--    homepage = "https://github.com/copumpkin/bitvector";
--    description = "Sequences of bits and common operations on them";
+-    homepage = "https://github.com/pcapriotti/agda-base";
+-    description = "Base library for HoTT in Agda";
 -    license = stdenv.lib.licenses.bsd3;
 -    platforms = stdenv.lib.platforms.unix;
 -    maintainers = with stdenv.lib.maintainers; [ ];
--    broken = true;
+-    broken = true;  # largely replaced by HoTT-Agda
 -  };
 -})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 919c78bc00fd..f8dfe935f55e 100644
+index f8dfe935f55e..ea1a07917621 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15144,8 +15144,6 @@ in
-     inherit (haskellPackages) ghcWithPackages;
+@@ -15134,8 +15134,6 @@ in
+     inherit (haskellPackages) Agda;
    };
  
--  bitvector = callPackage ../development/libraries/agda/bitvector { };
+-  agdaBase = callPackage ../development/libraries/agda/agda-base { };
 -
-   ### DEVELOPMENT / LIBRARIES / JAVA
+   agdaIowaStdlib = callPackage ../development/libraries/agda/agda-iowa-stdlib { };
  
-   commonsBcel = callPackage ../development/libraries/java/commons/bcel { };
+   agdaPrelude = callPackage ../development/libraries/agda/agda-prelude { };
