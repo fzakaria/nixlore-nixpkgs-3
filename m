@@ -1,31 +1,35 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jaka@x-truder.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trash-cli: fix listing files over mount points
-Date: Sun, 29 Dec 2019 11:22:37 +0000
-Message-ID: <76637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trash-cli: fix listing files over mount points
+Date: Sun, 29 Dec 2019 11:22:38 +0000
+Message-ID: <76637.patch.8b652551e081@nixpkgs.nixlore.dev>
+In-Reply-To: <76637@nixpkgs.nixlore.dev>
+References: <76637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76637/commits/8b652551e081e782c25249b1fdab67bd6a16998c
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Added patch that fixes listing files over mount points
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76637
-base-commit: 0db351fddd1045634ea50c674ebe5e2b86c8f261
+ pkgs/tools/misc/trash-cli/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
+index fd818ca6f9b0..ac8feaef2758 100644
+--- a/pkgs/tools/misc/trash-cli/default.nix
++++ b/pkgs/tools/misc/trash-cli/default.nix
+@@ -26,6 +26,12 @@ python3Packages.buildPythonApplication rec {
+       url = "https://github.com/andreafrancia/trash-cli/commit/a21b80d1e69783bb09376c3f60dd2f2a10578805.patch";
+       sha256 = "0w49rjh433sjfc2cl5a9wlbr6kcn9f1qg905qsyv7ay3ar75wvyp";
+     })
++
++    # Fix listing trashed files over mount points, see https://github.com/andreafrancia/trash-cli/issues/95
++    (fetchpatch {
++      url = "https://github.com/andreafrancia/trash-cli/commit/436dfddb4c2932ba3ff696e4732750b7bdc58461.patch";
++      sha256 = "02pkcz7nj67jbnqpw1943nrv95m8xyjvab4j62fa64r73fagm8m4";
++    })
+   ];
+ 
+   checkInputs = with python3Packages; [
