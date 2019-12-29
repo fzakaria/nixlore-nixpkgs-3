@@ -1,87 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.aiocontextvars: init at 0.2.2
-Date: Sun, 29 Dec 2019 18:26:36 +0000
-Message-ID: <76652.patch.a3b99d4a5e1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.typesystem: init at 0.2.4
+Date: Sun, 29 Dec 2019 18:26:37 +0000
+Message-ID: <76652.patch.982d242ba5fa@nixpkgs.nixlore.dev>
 In-Reply-To: <76652@nixpkgs.nixlore.dev>
 References: <76652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/a3b99d4a5e1bd35745796435e3410f3420debe68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/982d242ba5fa377756f06ca6fc960c20d8990d4f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiocontextvars/default.nix | 48 +++++++++++++++++++
+ .../python-modules/typesystem/default.nix     | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiocontextvars/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typesystem/default.nix
 
-diff --git a/pkgs/development/python-modules/aiocontextvars/default.nix b/pkgs/development/python-modules/aiocontextvars/default.nix
+diff --git a/pkgs/development/python-modules/typesystem/default.nix b/pkgs/development/python-modules/typesystem/default.nix
 new file mode 100644
-index 000000000000..38fdf14164eb
+index 000000000000..8a66d6cbcc9f
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiocontextvars/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/typesystem/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytestrunner
-+, pytest
-+, pytest-asyncio
-+, contextvars
-+, sqlalchemy
 +, isPy27
-+, pythonOlder
++, pytest
++, pytestcov
++, jinja2
++, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiocontextvars";
-+  version = "0.2.2";
++  pname = "typesystem";
++  version = "0.2.4";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "fantix";
++    owner = "encode";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0a2gmrm9csiknc8n3si67sgzffkydplh9d7ga1k87ygk2aj22mmk";
++    rev = version;
++    sha256 = "1k0jwcky17zwaz2vx4x2zbsnp270g4mgn7kx5bpl8jgx76qmsnba";
 +  };
 +
-+  buildInputs = [
-+    pytestrunner
++  propagatedBuildInputs = [
++    jinja2
++    pyyaml
 +  ];
 +
 +  checkInputs = [
 +    pytest
-+    pytest-asyncio
++    pytestcov
 +  ];
 +
-+  propagatedBuildInputs = [
-+    sqlalchemy
-+  ] ++ lib.optionals (pythonOlder "3.7") [ contextvars ];
-+
++  # for some reason jinja2 not picking up forms directory (1% of tests)
 +  checkPhase = ''
-+    pytest
++    pytest --ignore=tests/test_forms.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "Asyncio support for PEP-567 contextvars backport";
-+    homepage = https://github.com/fantix/aiocontextvars;
++    description = "A type system library for Python";
++    homepage = https://github.com/encode/typesystem;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 273695af1363..8c69ce56044a 100644
+index 8c69ce56044a..1826773c7389 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4350,6 +4350,8 @@ in {
+@@ -5104,6 +5104,8 @@ in {
  
-   fasteners = callPackage ../development/python-modules/fasteners { };
+   typesentry = callPackage ../development/python-modules/typesentry { };
  
-+  aiocontextvars = callPackage ../development/python-modules/aiocontextvars { };
++  typesystem = callPackage ../development/python-modules/typesystem { };
 +
-   aioeventlet = callPackage ../development/python-modules/aioeventlet { };
+   s3transfer = callPackage ../development/python-modules/s3transfer { };
  
-   aiokafka = callPackage ../development/python-modules/aiokafka { };
+   seqdiag = callPackage ../development/python-modules/seqdiag { };
