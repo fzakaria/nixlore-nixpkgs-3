@@ -1,69 +1,65 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.fsspec: 0.5.2 -> 0.6.2 enable tests
-Date: Sun, 29 Dec 2019 22:53:43 +0000
-Message-ID: <76664.patch.b555997f312c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.diskcache: refactor fix broken build
+Date: Sun, 29 Dec 2019 22:53:44 +0000
+Message-ID: <76664.patch.8bb4ccd1b5f4@nixpkgs.nixlore.dev>
 In-Reply-To: <76664@nixpkgs.nixlore.dev>
 References: <76664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76664/commits/b555997f312cd691ac7efaaafa251dc5d4164481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76664/commits/8bb4ccd1b5f492cdd6b12c3eefc3d83a672df336
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fsspec/default.nix         | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ .../python-modules/diskcache/default.nix      | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
-index a94f847fc908..8c2f87c8a407 100644
---- a/pkgs/development/python-modules/fsspec/default.nix
-+++ b/pkgs/development/python-modules/fsspec/default.nix
-@@ -1,26 +1,34 @@
+diff --git a/pkgs/development/python-modules/diskcache/default.nix b/pkgs/development/python-modules/diskcache/default.nix
+index 6aec01ed7388..a420fc037bbe 100644
+--- a/pkgs/development/python-modules/diskcache/default.nix
++++ b/pkgs/development/python-modules/diskcache/default.nix
+@@ -1,22 +1,36 @@
  { lib
  , buildPythonPackage
 -, fetchPypi
--, pythonOlder
+-, tox
 +, fetchFromGitHub
-+, isPy27
 +, pytest
++, pytestcov
++, pytest_xdist
++, pytest-django
++, mock
  }:
  
  buildPythonPackage rec {
-   pname = "fsspec";
--  version = "0.5.2";
-+  version = "0.6.2";
-+  disabled = isPy27;
+   pname = "diskcache";
+   version = "4.1.0";
  
--  disabled = pythonOlder "3.5";
--
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "6531a5fa9ea6bf27a5180d225558a8a7aa5d7c3cbf7e8b146dd37ac699017937";
+-    sha256 = "bcee5a59f9c264e2809e58d01be6569a3bbb1e36a1e0fb83f7ef9b2075f95ce0";
 +  src = fetchFromGitHub {
-+    owner = "intake";
-+    repo = "filesystem_spec";
-+    rev = version;
-+    sha256 = "1y3d6xw14rcldz9779ir6mjaff4rk82ch6ahn4y9mya0qglpc31i";
++    owner = "grantjenks";
++    repo = "python-diskcache";
++    rev = "v${version}";
++    sha256 = "0xy2vpk4hixb4gg871d9sx9wxdz8pi0pmnfdwg4bf8jqfjg022w8";
    };
  
--  # no tests
--  doCheck = false;
-+  checkInputs = [
+   checkInputs = [
+-    tox
 +    pytest
-+  ];
-+
++    pytestcov
++    pytest_xdist
++    pytest-django
++    mock
+   ];
+ 
 +  checkPhase = ''
 +    pytest
 +  '';
- 
++
    meta = with lib; {
--    description = "A specification that python filesystems should adhere to.";
--    homepage = "https://github.com/intake/filesystem_spec";
-+    description = "A specification that python filesystems should adhere to";
-+    homepage = https://github.com/intake/filesystem_spec;
-     license = licenses.bsd3;
-+    maintainers = [ maintainers.costrouc ];
-   };
- }
+     description = "Disk and file backed persistent cache";
+     homepage = "http://www.grantjenks.com/docs/diskcache/";
