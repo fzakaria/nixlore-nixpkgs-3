@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "yupi2" <yupi2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
-Date: Fri, 27 Dec 2019 01:11:38 +0000
-Message-ID: <72828.c569159733@nixpkgs.nixlore.dev>
-In-Reply-To: <72828@nixpkgs.nixlore.dev>
-References: <72828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dnscrypt-proxy2 service: init
+Date: Sun, 29 Dec 2019 09:14:01 +0000
+Message-ID: <72815.c569487989@nixpkgs.nixlore.dev>
+In-Reply-To: <72815@nixpkgs.nixlore.dev>
+References: <72815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-569159733
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72815#issuecomment-569487989
+X-GitHub-Login: yupi2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gnome3-xorg` has had a PR for a while https://github.com/NixOS/nixpkgs/pull/73938
+I hate to be that guy, but can this be reviewed and/or merged?
