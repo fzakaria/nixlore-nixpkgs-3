@@ -1,21 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenSC is not reproducible
-Date: Sun, 29 Dec 2019 23:06:37 +0000
-Message-ID: <76665.c569550365@nixpkgs.nixlore.dev>
-In-Reply-To: <76665@nixpkgs.nixlore.dev>
-References: <76665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OpenSC: 0.19.0 -> 0.20.0
+Date: Sun, 29 Dec 2019 23:13:38 +0000
+Message-ID: <76666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76665#issuecomment-569550365
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76666
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I'm not sure how to reliably test that it also still works.
+###### Motivation for this change
 
-Well, it's impossible to prove that software builds reproducible anyway, but I guess the bump is a good step.
+Fixes: #76665
+Addresses #76013 on master
 
-Would you mind opening a PR with that changed (needs to be backported) und could I interest you in participating in maintainership of the package?
+###### Things done
 
-If you have no time to open a PR I'll do it later in the day.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @erictapen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76666
+base-commit: 51e91f0e8bb449b9025f6d2b6596c3a94f8d4932
