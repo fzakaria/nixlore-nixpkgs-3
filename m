@@ -1,63 +1,41 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <vn.mcsinyx@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alure2: init at unstable-2020-01-09
-Date: Sun, 29 Dec 2019 10:58:36 +0000
-Message-ID: <76635.patch.86c0e79add90@nixpkgs.nixlore.dev>
-In-Reply-To: <76635@nixpkgs.nixlore.dev>
-References: <76635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warsaw-bin: init at 2.21.1.13
+Date: Sun, 29 Dec 2019 11:00:57 +0000
+Message-ID: <76636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76635/commits/86c0e79add90cf54280a9f7f08e8c857f8d4882d
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76636
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/alure2/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/alure2/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/alure2/default.nix b/pkgs/development/libraries/alure2/default.nix
-new file mode 100644
-index 000000000000..91919873fa63
---- /dev/null
-+++ b/pkgs/development/libraries/alure2/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, cmake, openal, libvorbis, opusfile, libsndfile }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "alure2";
-+  version = "unstable-2020-01-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "kcat";
-+    repo = "alure";
-+    rev = "4b7b58d3f0de444d6f26aa705704deb59145f586";
-+    sha256 = "0ds18hhy2wpvx498z5hcpzfqz9i60ixsi0cjihyvk20rf4qy12vg";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ openal libvorbis opusfile libsndfile ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A utility library for OpenAL, providing a C++ API and managing common tasks that include file loading, caching, and streaming";
-+    homepage = "https://github.com/kcat/alure";
-+    license = licenses.zlib;
-+    platforms = platforms.linux;
-+    maintainers  = with maintainers; [ McSinyx ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87169b5296ce..b8611006fca8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10616,6 +10616,8 @@ in
- 
-   alure = callPackage ../development/libraries/alure { };
- 
-+  alure2 = callPackage ../development/libraries/alure2 { };
-+
-   agg = callPackage ../development/libraries/agg { };
- 
-   allegro = allegro4;
+Add `warsaw-bin` to nixpkgs.
+
+Warsaw is a security solution developed by GAS Software that is used by most banks (in Brazil) that do not use Java technology to authenticate Internet Banking users.
+
+[Como instalar o Warsaw para usar Internet Banking no Linux](https://www.edivaldobrito.com.br/warsaw-para-usar-internet-banking-no-linux/) (in Portuguese)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76636
+base-commit: 764c88feaca0b3768176ae907740a53f7ac42af6
