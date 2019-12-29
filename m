@@ -1,29 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenSC is not reproducible
-Date: Sun, 29 Dec 2019 22:58:45 +0000
-Message-ID: <76665@nixpkgs.nixlore.dev>
+Subject: Re: OpenSC is not reproducible
+Date: Sun, 29 Dec 2019 23:06:37 +0000
+Message-ID: <76665.c569550365@nixpkgs.nixlore.dev>
+In-Reply-To: <76665@nixpkgs.nixlore.dev>
+References: <76665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76665
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76665#issuecomment-569550365
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Building the same source code of OpenSC twice does not yield the same result
+> but I'm not sure how to reliably test that it also still works.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build '<nixpkgs>' -A opensc --check`
+Well, it's impossible to prove that software builds reproducible anyway, but I guess the bump is a good step.
 
-**Expected behavior**
-The check succeeds
+Would you mind opening a PR with that changed (needs to be backported) und could I interest you in participating in maintainership of the package?
 
-**Additional context**
-This was [fixed upstream](https://github.com/OpenSC/OpenSC/pull/1839) in 0.20.0, released today. I checked that with that version (https://github.com/NixOS/nixpkgs/compare/master...raboof:opensc-0.20.0) it indeed now builds successfully, but I'm not sure how to reliably test that it also still works.
-
-cc @erictapen
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76665
+If you have no time to open a PR I'll do it later in the day.
