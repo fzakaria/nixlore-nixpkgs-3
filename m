@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 79: unbound-1.9.0: 1 advisory
-Date: Sun, 29 Dec 2019 08:29:20 +0000
-Message-ID: <76038.c569485398@nixpkgs.nixlore.dev>
-In-Reply-To: <76038@nixpkgs.nixlore.dev>
-References: <76038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.1.2407 -> 8.2.0013
+Date: Sun, 29 Dec 2019 08:40:41 +0000
+Message-ID: <75777.c569486010@nixpkgs.nixlore.dev>
+In-Reply-To: <75777@nixpkgs.nixlore.dev>
+References: <75777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76038#issuecomment-569485398
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75777#issuecomment-569486010
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I'd think that 19.03 is not supported anymore, though I guess easy fixes with very high severity might still be in scope.
+Builds and runs on NixOS. No drastic failures during build or runtime.
