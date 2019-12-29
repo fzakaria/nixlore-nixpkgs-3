@@ -1,67 +1,86 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.hstspreload: init at 2019.12.25
-Date: Sun, 29 Dec 2019 18:26:41 +0000
-Message-ID: <76652.patch.16a6c127324c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.aiomysql: init at 0.0.20
+Date: Sun, 29 Dec 2019 18:26:42 +0000
+Message-ID: <76652.patch.f1a3393769d1@nixpkgs.nixlore.dev>
 In-Reply-To: <76652@nixpkgs.nixlore.dev>
 References: <76652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/16a6c127324c470592585e8f95746106f433e0e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/f1a3393769d18b277d31cb673fe4975410d9b23f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hstspreload/default.nix    | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/hstspreload/default.nix
+ .../python-modules/aiomysql/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiomysql/default.nix
 
-diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
+diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
 new file mode 100644
-index 000000000000..a276bd33b592
+index 000000000000..891e9f216ce8
 --- /dev/null
-+++ b/pkgs/development/python-modules/hstspreload/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/aiomysql/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, pymysql
++, pytest
 +, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hstspreload";
-+  version = "2019.12.25";
++  pname = "aiomysql";
++  version = "0.0.20";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "sethmlarson";
++    owner = "aio-libs";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "1aa7jccwldxw3s0z668qqb0i0plsark1q3jvkmqkyp645w5bfilk";
++    rev = "v${version}";
++    sha256 = "1mxih81zc2k64briirpp5wz4f72l8v05avfyfibaq9fr6lcbih9b";
 +  };
 +
-+  # tests require network connection
++  propagatedBuildInputs = [
++    pymysql
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "PyMySQL>=0.9,<=0.9.2" "PyMySQL"
++  '';
++
++  checkPhase = ''
++    pytest
++  '';
++
++  # tests require mysql database
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Chromium HSTS Preload list as a Python package and updated daily";
-+    homepage = https://github.com/sethmlarson/hstspreload;
-+    license = licenses.bsd3;
++    description = "MySQL driver for asyncio";
++    homepage = https://github.com/aio-libs/aiomysql;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc29f2d59b16..69ed76696a92 100644
+index 69ed76696a92..8e7c9cb4bc8c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2616,6 +2616,8 @@ in {
+@@ -1456,6 +1456,8 @@ in {
  
-   hsaudiotag3k = callPackage ../development/python-modules/hsaudiotag3k { };
+   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };
  
-+  hstspreload = callPackage ../development/python-modules/hstspreload { };
++  aiomysql = callPackage ../development/python-modules/aiomysql { };
 +
-   htmlmin = callPackage ../development/python-modules/htmlmin {};
+   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
  
-   httpauth = callPackage ../development/python-modules/httpauth { };
+   aioresponses = callPackage ../development/python-modules/aioresponses { };
