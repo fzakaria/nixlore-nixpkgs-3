@@ -1,86 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.pycapmp: 0.6.4 -> 1.0.0b1
-Date: Sun, 29 Dec 2019 21:46:40 +0000
-Message-ID: <76661.patch.88545a2c23ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.qutip: 2.2.0 -> 4.4.1 fix broken package
+Date: Sun, 29 Dec 2019 21:46:41 +0000
+Message-ID: <76661.patch.944943bce42f@nixpkgs.nixlore.dev>
 In-Reply-To: <76661@nixpkgs.nixlore.dev>
 References: <76661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76661/commits/88545a2c23ca4443d64c4b02050afef649e3185c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76661/commits/944943bce42f481922f47eaec59ea63486cd55f9
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using beta version since pypandoc requirement removed and enabled full tests.
 ---
- .../python-modules/pycapnp/default.nix        | 42 ++++++++++++-------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+ .../python-modules/qutip/default.nix          | 41 +++++++++++++------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
-index 629fdd0114d8..bd2f040d25b2 100644
---- a/pkgs/development/python-modules/pycapnp/default.nix
-+++ b/pkgs/development/python-modules/pycapnp/default.nix
-@@ -1,34 +1,48 @@
+diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
+index 2f609651c8e7..e0dedd04b6df 100644
+--- a/pkgs/development/python-modules/qutip/default.nix
++++ b/pkgs/development/python-modules/qutip/default.nix
+@@ -1,29 +1,47 @@
 -{ stdenv
 +{ lib
  , buildPythonPackage
--, fetchPypi
+-, fetchurl
 +, fetchFromGitHub
- , capnproto
+ , numpy
+ , scipy
+ , matplotlib
+-, pyqt4
  , cython
- , isPyPy
--, isPy3k
+-, pkgs
+ , nose
 +, isPy27
-+, pytest
  }:
  
  buildPythonPackage rec {
-   pname = "pycapnp";
--  version = "0.6.4";
--  disabled = isPyPy || isPy3k;
-+  version = "1.0.0b1";
-+  disabled = isPyPy || isPy27;
+   pname = "qutip";
+-  version = "2.2.0";
++  version = "4.4.1";
++  disabled = isPy27;
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "44e14a5ace399cf1753acb8bbce558b8c895c48fd2102d266c34eaff286824cf";
+-  src = fetchurl {
+-    url = "https://qutip.googlecode.com/files/QuTiP-${version}.tar.gz";
+-    sha256 = "a26a639d74b2754b3a1e329d91300e587e8c399d8a81d8f18a4a74c6d6f02ba3";
 +  src = fetchFromGitHub {
-+    owner = "capnproto";
++    owner = "qutip";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0m0ax6rfkpravc0sph1rmivvfps9kcqsc8va5bvabdwds6in7rsn";
++    sha256 = "0aa61q70hg3wk3k67zg4m095isclw49dlfl8kbakv0w698nhiazc";
    };
  
--  buildInputs = [ capnproto cython ];
+-  propagatedBuildInputs = [ numpy scipy matplotlib pyqt4 cython ];
 +  nativeBuildInputs = [
 +    cython
 +  ];
  
--  # import setuptools as soon as possible, to minimize monkeypatching mayhem.
--  postConfigure = ''
--    sed -i '3iimport setuptools' setup.py
-+  buildInputs = [
-+    capnproto
+-  buildInputs = [ pkgs.gcc pkgs.qt4 pkgs.blas nose ];
++  propagatedBuildInputs = [
++    numpy
++    scipy
++    matplotlib
 +  ];
-+
+ 
+-  meta = with stdenv.lib; {
 +  checkInputs = [
-+    pytest
++    nose
 +  ];
 +
 +  checkPhase = ''
 +    pushd dist
-+    pytest ../test --ignore ../test/test_examples.py
++    HOME=$TMPDIR nosetests qutip
 +    popd
-   '';
- 
--  meta = with stdenv.lib; {
++  '';
++
 +  meta = with lib; {
-     maintainers = with maintainers; [ cstrahan ];
-     license = licenses.bsd2;
-     homepage = "http://jparyani.github.io/pycapnp/index.html";
--    broken = true; # 2018-04-11
-+    description = "Cap'n Proto serialization/RPC system - Python bindings";
+     description = "QuTiP - Quantum Toolbox in Python";
+     longDescription = ''
+       QuTiP is open-source software for simulating the dynamics of
+@@ -39,7 +57,6 @@ buildPythonPackage rec {
+     '';
+     homepage = http://qutip.org/;
+     license = licenses.bsd0;
+-    broken = true;
    };
  
  }
