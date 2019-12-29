@@ -1,41 +1,87 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Packaging several async python web libraries / databases connectors
-Date: Sun, 29 Dec 2019 18:26:35 +0000
-Message-ID: <76652@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python3Packages.aiocontextvars: init at 0.2.2
+Date: Sun, 29 Dec 2019 18:26:36 +0000
+Message-ID: <76652.patch.a3b99d4a5e1b@nixpkgs.nixlore.dev>
+In-Reply-To: <76652@nixpkgs.nixlore.dev>
+References: <76652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/a3b99d4a5e1bd35745796435e3410f3420debe68
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Much work was done in this PR to ensure that fastapi,starlette,pydantic and all new packages have all tests enabled. Previously simple tests were performed (e.g. imports work). Also moved all new/refactored derivations to use github (in my opinion after submitting many many PRs to nixpkgs repositories are better than pypi) one but not all of the reasons is that authors typically exclude tests from the pypi release.
-
-All packages have full test suite enabled.  Thus going forward we should have great certainty that they are not broken. starlette was reverted from 0.12.13 -> 0.12.9 since it's only dependent package `fastapi` pins on this exact version (it is broken with newer versions). Hopefully we can remove this pin soon.
-
-###### Motivation for this change
-
-These are some great core async libraries to have available for web development.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76652
-base-commit: af2eaec41a18ca30c38512dd1e6de8fa8107f7e4
+ .../python-modules/aiocontextvars/default.nix | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiocontextvars/default.nix
+
+diff --git a/pkgs/development/python-modules/aiocontextvars/default.nix b/pkgs/development/python-modules/aiocontextvars/default.nix
+new file mode 100644
+index 000000000000..38fdf14164eb
+--- /dev/null
++++ b/pkgs/development/python-modules/aiocontextvars/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestrunner
++, pytest
++, pytest-asyncio
++, contextvars
++, sqlalchemy
++, isPy27
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "aiocontextvars";
++  version = "0.2.2";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "fantix";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0a2gmrm9csiknc8n3si67sgzffkydplh9d7ga1k87ygk2aj22mmk";
++  };
++
++  buildInputs = [
++    pytestrunner
++  ];
++
++  checkInputs = [
++    pytest
++    pytest-asyncio
++  ];
++
++  propagatedBuildInputs = [
++    sqlalchemy
++  ] ++ lib.optionals (pythonOlder "3.7") [ contextvars ];
++
++  checkPhase = ''
++    pytest
++  '';
++
++  meta = with lib; {
++    description = "Asyncio support for PEP-567 contextvars backport";
++    homepage = https://github.com/fantix/aiocontextvars;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 273695af1363..8c69ce56044a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4350,6 +4350,8 @@ in {
+ 
+   fasteners = callPackage ../development/python-modules/fasteners { };
+ 
++  aiocontextvars = callPackage ../development/python-modules/aiocontextvars { };
++
+   aioeventlet = callPackage ../development/python-modules/aioeventlet { };
+ 
+   aiokafka = callPackage ../development/python-modules/aiokafka { };
