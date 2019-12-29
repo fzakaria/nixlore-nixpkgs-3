@@ -1,15 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda-categories: init at 0.1
-Date: Sun, 29 Dec 2019 18:31:15 +0000
-Message-ID: <74773.closed.1577644275@nixpkgs.nixlore.dev>
-In-Reply-To: <74773@nixpkgs.nixlore.dev>
-References: <74773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.conduit: 1.0.0 -> 1.4.0 and dependencies
+Date: Sun, 29 Dec 2019 19:37:03 +0000
+Message-ID: <74821.r336972221@nixpkgs.nixlore.dev>
+In-Reply-To: <74821@nixpkgs.nixlore.dev>
+References: <74821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74773
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74821#pullrequestreview-336972221
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
