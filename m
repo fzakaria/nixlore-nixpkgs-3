@@ -1,36 +1,27 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 16.0.6 -> 16.0.7
-Date: Sun, 29 Dec 2019 21:33:25 +0000
-Message-ID: <76660.patch.f77ffbf36646@nixpkgs.nixlore.dev>
-In-Reply-To: <76660@nixpkgs.nixlore.dev>
-References: <76660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard-tools 1.0.20191226 / wireguard 0.0.20191226
+Date: Sun, 29 Dec 2019 21:38:47 +0000
+Message-ID: <76578.rc361873781@nixpkgs.nixlore.dev>
+In-Reply-To: <76578.patch.9681bc7147ef@nixpkgs.nixlore.dev>
+References: <76578@nixpkgs.nixlore.dev> <76578.patch.9681bc7147ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76660/commits/f77ffbf3664611243db0339864448395851b113b
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76578#discussion_r361873781
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+> @@ -1,11 +1,17 @@
+> [...]
+> +{ stdenv, fetchzip, kernel, perl, wireguard-tools }:
+>  
+>  # module requires Linux >= 3.10 https://www.wireguard.io/install/#kernel-requirements
+>  assert stdenv.lib.versionAtLeast kernel.version "3.10";
+>  
+> -stdenv.mkDerivation {
+> +# wireguard upstreamed since 5.6 https://lists.zx2c4.com/pipermail/wireguard/2019-December/004704.html
+> +mkIf (stdenv.lib.versionOlder kernel.version "5.6") stdenv.mkDerivation rec {
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 29f0b196f077..7299031d8f51 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nextcloud";
--  version = "16.0.6";
-+  version = "16.0.7";
- 
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${pname}-${version}.tar.bz2";
--    sha256 = "1hnbrvl77772rcl4kfzzwd1mlyl2f1f557gfn4hcnpl4a62q1rr3";
-+    sha256 = "1qwdkh3v3k6anacpsd0qbb11pva7ly1ig1hy9sqicp44yir2fqxr";
-   };
- 
-   installPhase = ''
+`mkIf` only applies for the module system, not our package set.
