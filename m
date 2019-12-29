@@ -1,25 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: `set -u` everywhere
-Date: Sun, 29 Dec 2019 18:04:59 +0000
-Message-ID: <72347.c569528527@nixpkgs.nixlore.dev>
-In-Reply-To: <72347@nixpkgs.nixlore.dev>
-References: <72347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
+Date: Sun, 29 Dec 2019 18:26:48 +0000
+Message-ID: <72074.c569530193@nixpkgs.nixlore.dev>
+In-Reply-To: <72074@nixpkgs.nixlore.dev>
+References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347#issuecomment-569528527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-569530193
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it appears this is not enough. For example `wrapPython` setup hook is running with `+o nounset`: https://github.com/NixOS/nixpkgs/commit/a6bb2ede232940a96150da7207a3ecd15eb6328c#commitcomment-36605469
+Would it make sense to cherry pick trivial fixes that work on master like https://github.com/NixOS/nixpkgs/commit/3cc957834bb4cd0626f2cf680e525eedbdf9e8f5 into master so that this easier to review?
 
-In fact, when I comment out
+Maybe even temporarily change `mkDerivation` on master to merge `env` into the derivation and cherry-pick the `env` fixes too.
 
-https://github.com/NixOS/nixpkgs/blob/4c7a9a0a88ea6e8efe43661f215e0c5d32504f2e/pkgs/stdenv/generic/setup.sh#L1307-L1308
-
-and try to build `python3.pkgs.setuptools`, it fails on trying to build `xz`:
-
-```
-/nix/store/aknix5zw9cj7hd1m3h1d6nnmncl1vkvn-multiple-outputs.sh: line 55: shareDocName: unbound variable
-```
+And then rebase this onto master.
