@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 75: ffmpeg-3.4.6: 2 advisories
-Date: Sun, 29 Dec 2019 09:46:44 +0000
-Message-ID: <68560.closed.1577612804@nixpkgs.nixlore.dev>
-In-Reply-To: <68560@nixpkgs.nixlore.dev>
-References: <68560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdbtools: init at 0.1.14
+Date: Sun, 29 Dec 2019 11:26:30 +0000
+Message-ID: <68631.merged.1577618790@nixpkgs.nixlore.dev>
+In-Reply-To: <68631@nixpkgs.nixlore.dev>
+References: <68631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68560
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68631
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3da80f0f7eac1e25b5a1cfc56870d5389486b162.
