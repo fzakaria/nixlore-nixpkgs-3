@@ -1,75 +1,76 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] pythonPackages.pysmb: init at 1.1.28
-Date: Sun, 29 Dec 2019 02:16:48 +0000
-Message-ID: <76631.patch.46a30458849d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] pythonPackages.pyjks: init a 19.0.0
+Date: Sun, 29 Dec 2019 02:16:49 +0000
+Message-ID: <76631.patch.8b2b1d125db6@nixpkgs.nixlore.dev>
 In-Reply-To: <76631@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/46a30458849d44e6bc1bd1e085dd62439f627bb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/8b2b1d125db6fb1f0193005023721ef59f6a1fd1
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysmb/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysmb/default.nix
+ .../python-modules/pyjks/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyjks/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmb/default.nix b/pkgs/development/python-modules/pysmb/default.nix
+diff --git a/pkgs/development/python-modules/pyjks/default.nix b/pkgs/development/python-modules/pyjks/default.nix
 new file mode 100644
-index 000000000000..07de522f7962
+index 000000000000..d9e2074fb28a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysmb/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pyjks/default.nix
+@@ -0,0 +1,37 @@
 +{ buildPythonPackage
 +, fetchPypi
 +, lib
 +
 +# pythonPackages
-+, pyasn1
++, pyasn1-modules
++, pycryptodomex
++, twofish
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysmb";
-+  version = "1.1.28";
++  pname = "pyjks";
++  version = "19.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    format = "setuptools";
-+    extension = "zip";
-+    sha256 = "0x44yq440c1j3xnl7qigz2fpfzhx68n9mbj7ps7rd0kj0plcmr2q";
++    sha256 = "06h1cybsdj2wi0jf7igbr722xfm87crqn4g7m3bgrpxwi41b9rcw";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pyasn1
++    pyasn1-modules
++    pycryptodomex
++    twofish
 +  ];
 +
-+  # Tests require Network Connectivity and a server up and running
-+  #   https://github.com/miketeo/pysmb/blob/master/python3/tests/README_1st.txt
++  # Tests assume network connectivity
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Experimental SMB/CIFS library written in Python to support file sharing between Windows and Linux machines";
-+    homepage = "https://miketeo.net/wp/index.php/projects/pysmb";
-+    license = lib.licenses.zlib;
++    description = "Pure-Python Java Keystore (JKS) library";
++    homepage = "https://github.com/kurtbrose/pyjks";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      kamadorueda
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee4451cd850e..54a689c95da2 100644
+index 54a689c95da2..3ebc2cc00e48 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1155,6 +1155,8 @@ in {
-     slurm = pkgs.slurm;
-   };
+@@ -2179,6 +2179,8 @@ in {
  
-+  pysmb = callPackage ../development/python-modules/pysmb { };
+   pyjet = callPackage ../development/python-modules/pyjet {};
+ 
++  pyjks = callPackage ../development/python-modules/pyjks {};
 +
-   pysmf = callPackage ../development/python-modules/pysmf { };
+   PyLD = callPackage ../development/python-modules/PyLD { };
  
-   pyspinel = callPackage ../development/python-modules/pyspinel {};
+   python-jose = callPackage ../development/python-modules/python-jose {};
