@@ -1,82 +1,86 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python3Packages.pydantic: 1.0 -> 1.3 enable tests move to github
-Date: Sun, 29 Dec 2019 18:26:47 +0000
-Message-ID: <76652.patch.470566c0c86d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] python3Packages.starlette: 0.12.13 -> 0.12.9 downgrade (fix fastapi), enable tests
+Date: Sun, 29 Dec 2019 18:26:48 +0000
+Message-ID: <76652.patch.708d34a5c5a4@nixpkgs.nixlore.dev>
 In-Reply-To: <76652@nixpkgs.nixlore.dev>
 References: <76652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/470566c0c86dc75ff8699c19ca311ad841771b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/708d34a5c5a420b8b539e5d400c2848f49438bbf
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fastapi is the only dependent package of starlette. Downgrading
+version and enabling full tests to fix fastapi.
 ---
- .../python-modules/pydantic/default.nix       | 35 ++++++++-----------
- 1 file changed, 15 insertions(+), 20 deletions(-)
+ .../python-modules/starlette/default.nix      | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index 3e8e5086eadd..088c6636fdca 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -1,21 +1,25 @@
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index 6580a87b2fee..9fd1d56ea1aa 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -1,7 +1,7 @@
  { lib
+ , stdenv
  , buildPythonPackage
 -, fetchPypi
 +, fetchFromGitHub
+ , aiofiles
+ , graphene
+ , itsdangerous
+@@ -9,21 +9,25 @@
+ , pyyaml
+ , requests
  , ujson
- , email_validator
- , typing-extensions
- , python
- , isPy3k
-+, pytest
-+, pytestcov
++, python-multipart
+ , pytest
+-, python
+ , uvicorn
+ , isPy27
+ , darwin
++, databases
++, aiosqlite
  }:
  
  buildPythonPackage rec {
-   pname = "pydantic";
--  version = "1.0";
-+  version = "1.3";
-   disabled = !isPy3k;
+   pname = "starlette";
+-  version = "0.12.13";
++  version = "0.12.9";
+   disabled = isPy27;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "bf474cebe007701806f5f8b076fb8508116606e5c721734bb855bfec4185263c";
+-    sha256 = "9597bc28e3c4659107c1c4a45ec32dc45e947d78fe56230222be673b2c36454a";
 +  src = fetchFromGitHub {
-+    owner = "samuelcolvin";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0s85nzlsyj97j54zsgv569hkzv617z0vqsifsxkkyiimgbvnx7g8";
++    owner = "encode";
++    repo = "starlette";
++    rev = version;
++    sha256 = "0w44s8ynzy8w8dgm755c8jina9i4dd87vqkcv7jc1kwkg384w9i5";
    };
  
    propagatedBuildInputs = [
-@@ -24,22 +28,13 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
+@@ -35,13 +39,17 @@ buildPythonPackage rec {
+     requests
+     ujson
+     uvicorn
++    python-multipart
++    databases
+   ] ++ stdenv.lib.optional stdenv.isDarwin [ darwin.apple_sdk.frameworks.ApplicationServices ];
  
--  checkPhase = ''
--    ${python.interpreter} -c """
--from datetime import datetime
--from typing import List
--from pydantic import BaseModel
--
--class User(BaseModel):
--    id: int
--    name = 'John Doe'
--    signup_ts: datetime = None
--    friends: List[int] = []
 +  checkInputs = [
 +    pytest
-+    pytestcov
++    aiosqlite
 +  ];
- 
--external_data = {'id': '123', 'signup_ts': '2017-06-01 12:22', 'friends': [1, '2', b'3']}
--user = User(**external_data)
--assert user.id is "123"
++
+   checkPhase = ''
+-    ${python.interpreter} -c """
+-from starlette.applications import Starlette
+-app = Starlette(debug=True)
 -"""
-+  checkPhase = ''
-+    pytest
++    pytest --ignore=tests/test_graphql.py
    '';
  
    meta = with lib; {
