@@ -1,96 +1,34 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <vn.mcsinyx@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-table-vietnamese: init at 20190825
-Date: Sun, 29 Dec 2019 08:36:52 +0000
-Message-ID: <76632.patch.4822cc68ee9e@nixpkgs.nixlore.dev>
-In-Reply-To: <76632@nixpkgs.nixlore.dev>
-References: <76632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ipykernel: fix build on darwin
+Date: Sun, 29 Dec 2019 09:25:17 +0000
+Message-ID: <76628.r336947265@nixpkgs.nixlore.dev>
+In-Reply-To: <76628@nixpkgs.nixlore.dev>
+References: <76628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76632/commits/4822cc68ee9ed4117f0051f3044f71cd83588fa5
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76628#pullrequestreview-336947265
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 +++
- .../ibus-table-vietnamese/default.nix         | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 3 files changed, 47 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-table-vietnamese/default.nix
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6751d00f451a..796fa932867e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4307,6 +4307,12 @@
-     githubId = 158568;
-     name = "Matthias C. M. Troffaes";
-   };
-+  McSinyx = {
-+    email = "vn.mcsinyx@gmail.com";
-+    github = "McSinyx";
-+    githubId = 13689192;
-+    name = "Nguyễn Gia Phong";
-+  };
-   mdaiter = {
-     email = "mdaiter8121@gmail.com";
-     github = "mdaiter";
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-vietnamese/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-vietnamese/default.nix
-new file mode 100644
-index 000000000000..294dd9857610
---- /dev/null
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table-vietnamese/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, ibus, ibus-table, python3 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ibus-table-vietnamese";
-+  version = "20190825";
-+
-+  src = fetchFromGitHub {
-+    owner = "McSinyx";
-+    repo = "ibus-table-vietnamese";
-+    rev = "32d577929a2f65c20287d773f112354a41aa52e6";
-+    sha256 = "0i86rbhrjxbvkkxib37hsvrm610qi2gi624an94plw243hffnz32";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ ibus ibus-table python3 ];
-+
-+  preBuild = ''
-+    export HOME=$(mktemp -d)/ibus-table-vietnamese
-+  '';
-+
-+  preInstall = ''
-+    export DATADIR=$out/share
-+  '';
-+
-+  postFixup = ''
-+    rm -rf $HOME
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    isIbusEngine = true;
-+    description  = "Telex and VNI IM for ibus-table";
-+    homepage     = https://github.com/McSinyx/ibus-table-vietnamese;
-+    license      = licenses.gpl3Plus;
-+    platforms    = platforms.linux;
-+    maintainers  = with maintainers; [ McSinyx ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87169b5296ce..f1e3169b9a7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2471,6 +2471,10 @@ in
-       ibus-table = ibus-engines.table;
-     };
- 
-+    table-vietnamese = callPackage ../tools/inputmethods/ibus-engines/ibus-table-vietnamese {
-+      ibus-table = ibus-engines.table;
-+    };
-+
-     uniemoji = callPackage ../tools/inputmethods/ibus-engines/ibus-uniemoji { };
- 
-     typing-booster-unwrapped = callPackage ../tools/inputmethods/ibus-engines/ibus-typing-booster { };
+LGTM
+
+failures don't seem to be from this bump
+```
+[60 built (9 failed), 535 copied (4020.9 MiB), 808.9 MiB DL]
+error: build of '/nix/store/8awji19rnc7k2mygdcfg1xw9y40piyag-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/76628
+2 package are marked as broken and were skipped:
+ihaskell python37Packages.starfish
+
+31 package failed to build:
+python37Packages.datashader python37Packages.papermill python37Packages.robotframework-tools python37Packages.runway-python python38Packages.Nikola python38Packages.Pweave python38Packages.ansible-kernel python38Packages.colorcet python38Packages.ipywidgets python38Packages.jupyter python38Packages.jupyterhub python38Packages.jupyterhub-ldapauthenticator python38Packages.jupyterlab python38Packages.jupyterlab_launcher python38Packages.jupyterlab_server python38Packages.kmapper python38Packages.modeled python38Packages.moretools python38Packages.nbconvert python38Packages.nbdime python38Packages.nbsmoke python38Packages.nbsphinx python38Packages.notebook python38Packages.oauthenticator python38Packages.papermill python38Packages.robotframework-tools python38Packages.runway-python python38Packages.scikit-tda python38Packages.spyder python38Packages.widgetsnbextension python38Packages.zetup
+
+50 package were built:
+cq-editor jupyter python37Packages.Nikola python37Packages.Pweave python37Packages.ansible-kernel python37Packages.bash_kernel python37Packages.colorcet python37Packages.cufflinks python37Packages.dftfit python37Packages.holoviews python37Packages.hvplot python37Packages.intake python37Packages.ipykernel python37Packages.ipyparallel python37Packages.ipywidgets python37Packages.jupyter python37Packages.jupyter_console python37Packages.jupyterhub python37Packages.jupyterhub-ldapauthenticator python37Packages.jupyterlab python37Packages.jupyterlab_launcher python37Packages.jupyterlab_server python37Packages.kmapper python37Packages.modeled python37Packages.moretools python37Packages.nbconvert python37Packages.nbdime python37Packages.nbsmoke python37Packages.nbsphinx python37Packages.nbval python37Packages.notebook python37Packages.oauthenticator python37Packages.phik python37Packages.pygmo python37Packages.qtconsole python37Packages.scikit-tda spyder python37Packages.spyder-kernels python37Packages.widgetsnbextension python37Packages.zetup python38Packages.bash_kernel python38Packages.ipykernel python38Packages.ipyparallel python38Packages.jupyter_console python38Packages.nbval python38Packages.pygmo python38Packages.qtconsole python38Packages.spyder-kernels sage sageWithDoc
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
