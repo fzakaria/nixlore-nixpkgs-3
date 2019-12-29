@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
-Date: Sun, 29 Dec 2019 18:26:48 +0000
-Message-ID: <72074.c569530193@nixpkgs.nixlore.dev>
-In-Reply-To: <72074@nixpkgs.nixlore.dev>
-References: <72074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: `set -u` everywhere
+Date: Sun, 29 Dec 2019 18:41:43 +0000
+Message-ID: <72347.c569531221@nixpkgs.nixlore.dev>
+In-Reply-To: <72347@nixpkgs.nixlore.dev>
+References: <72347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-569530193
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347#issuecomment-569531221
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to cherry pick trivial fixes that work on master like https://github.com/NixOS/nixpkgs/commit/3cc957834bb4cd0626f2cf680e525eedbdf9e8f5 into master so that this easier to review?
+Indeed the work isn't done! https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L1307-L1308 needs to be guarded by `IN_NIX_SHELL` so it doesn't mess up normal builds.
 
-Maybe even temporarily change `mkDerivation` on master to merge `env` into the derivation and cherry-pick the `env` fixes too.
-
-And then rebase this onto master.
+I should have made an issue earlier when I realized this, but didn't have the time to immediately start fixing it.
