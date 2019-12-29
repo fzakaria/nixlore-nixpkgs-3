@@ -1,37 +1,38 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib: Inherit type for doRename options
-Date: Sun, 29 Dec 2019 23:50:43 +0000
-Message-ID: <76670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib: Inherit type for doRename options
+Date: Sun, 29 Dec 2019 23:50:44 +0000
+Message-ID: <76670.patch.eaf06f50b45e@nixpkgs.nixlore.dev>
+In-Reply-To: <76670@nixpkgs.nixlore.dev>
+References: <76670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76670/commits/eaf06f50b45ee13ca157f002bbe112828edf01bf
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#76184
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Infinisil because you really know a lot about modules
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76670
-base-commit: 51e91f0e8bb449b9025f6d2b6596c3a94f8d4932
+ lib/modules.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 44db77b5d1c6..d3352959dbc7 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -717,12 +717,15 @@ rec {
+       fromOpt = getAttrFromPath from options;
+       toOf = attrByPath to
+         (abort "Renaming error: option `${showOption to}' does not exist.");
++      toType = let opt = attrByPath to {} options; in if opt ? "type" then opt.type else null;
+     in
+     {
+       options = setAttrByPath from (mkOption {
+         inherit visible;
+         description = "Alias of <option>${showOption to}</option>.";
+         apply = x: use (toOf config);
++      } // optionalAttrs (toType != null) {
++        type = toType;
+       });
+       config = mkMerge [
+         {
