@@ -1,35 +1,65 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aioamqp: refactor fix broken package
-Date: Sun, 29 Dec 2019 22:22:11 +0000
-Message-ID: <76663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pyrabbit2: init at 1.0.7
+Date: Sun, 29 Dec 2019 22:22:12 +0000
+Message-ID: <76663.patch.89c70e0abb86@nixpkgs.nixlore.dev>
+In-Reply-To: <76663@nixpkgs.nixlore.dev>
+References: <76663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76663/commits/89c70e0abb862dd725c233044ee164603321cbe7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76663
-base-commit: 1d2b23352853a147261cdec597d508d9318941b8
+ .../python-modules/pyrabbit2/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrabbit2/default.nix
+
+diff --git a/pkgs/development/python-modules/pyrabbit2/default.nix b/pkgs/development/python-modules/pyrabbit2/default.nix
+new file mode 100644
+index 000000000000..36182e9986be
+--- /dev/null
++++ b/pkgs/development/python-modules/pyrabbit2/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pyrabbit2";
++  version = "1.0.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "d27160cb35c096f0072df57307233d01b117a451236e136604a8e51be6f106c0";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  meta = with lib; {
++    description = "A Pythonic interface to the RabbitMQ Management HTTP API";
++    homepage = https://github.com/deslum/pyrabbit2;
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 256cb6ce5346..f7a9ab32cd3a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4713,6 +4713,8 @@ in {
+ 
+   pyqrcode = callPackage ../development/python-modules/pyqrcode { };
+ 
++  pyrabbit2 = callPackage ../development/python-modules/pyrabbit2 { };
++
+   pyrr = callPackage ../development/python-modules/pyrr { };
+ 
+   pysha3 = callPackage ../development/python-modules/pysha3 { };
