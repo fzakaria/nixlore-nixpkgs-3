@@ -1,27 +1,15 @@
 From: "medusalix" <medusalix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xow: init at 0.2
-Date: Sun, 29 Dec 2019 22:58:36 +0000
-Message-ID: <76185.rc361877414@nixpkgs.nixlore.dev>
-In-Reply-To: <76185.rc361368877@nixpkgs.nixlore.dev>
-References: <76185@nixpkgs.nixlore.dev> <76185.rc361368877@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2019 23:06:29 +0000
+Message-ID: <76185.c569550355@nixpkgs.nixlore.dev>
+In-Reply-To: <76185@nixpkgs.nixlore.dev>
+References: <76185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r361877414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#issuecomment-569550355
 X-GitHub-Login: medusalix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "medusalix";
-> +    repo = "xow";
-> +    rev = "v${version}";
-> +    sha256 = "03ajal91xi52svzy621aa4jcdf0vj4pqd52kljam0wryrlmcpbr3";
-> +  };
-> +
-
-Any improvements to the build process are welcome, though I'd like to keep the Makefile as simple as possible (part of the reason I didn't consider Autotools).
+Please put this issue on hold until I've figured out the licensing issues (medusalix/xow#15). I forgot to add the necessary disclaimer for Mediatek's firmware that's included with xow, so we'll have to wait and see if Mediatek approves its distribution. If they do, then this package will probably end up in the unfree section of nixpkgs.
