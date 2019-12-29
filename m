@@ -1,86 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.aiomysql: init at 0.0.20
-Date: Sun, 29 Dec 2019 18:26:42 +0000
-Message-ID: <76652.patch.f1a3393769d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.aiosqlite: init at 0.11.0
+Date: Sun, 29 Dec 2019 18:26:43 +0000
+Message-ID: <76652.patch.5d7fd25770a9@nixpkgs.nixlore.dev>
 In-Reply-To: <76652@nixpkgs.nixlore.dev>
 References: <76652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/f1a3393769d18b277d31cb673fe4975410d9b23f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/5d7fd25770a98863993125d53e49b7c2d99a46a2
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiomysql/default.nix       | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiomysql/default.nix
+ .../python-modules/aiosqlite/default.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiosqlite/default.nix
 
-diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
+diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
 new file mode 100644
-index 000000000000..891e9f216ce8
+index 000000000000..1032485e9801
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiomysql/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/aiosqlite/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pymysql
-+, pytest
++, setuptools
++, aiounittest
 +, isPy27
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiomysql";
-+  version = "0.0.20";
++  pname = "aiosqlite";
++  version = "0.11.0";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "aio-libs";
++    owner = "jreese";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1mxih81zc2k64briirpp5wz4f72l8v05avfyfibaq9fr6lcbih9b";
++    sha256 = "0pmkp4iy738yv2sl08kvhd0ma6wjqbmfnwid72gvg4zqsr1hnn0z";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pymysql
++  buildInputs = [
++    setuptools
 +  ];
 +
 +  checkInputs = [
-+    pytest
++    aiounittest
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "PyMySQL>=0.9,<=0.9.2" "PyMySQL"
-+  '';
-+
-+  checkPhase = ''
-+    pytest
-+  '';
-+
-+  # tests require mysql database
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "MySQL driver for asyncio";
-+    homepage = https://github.com/aio-libs/aiomysql;
++    description = "Asyncio bridge to the standard sqlite3 module";
++    homepage = https://github.com/jreese/aiosqlite;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69ed76696a92..8e7c9cb4bc8c 100644
+index 8e7c9cb4bc8c..449b4f90e412 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1456,6 +1456,8 @@ in {
- 
-   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };
- 
-+  aiomysql = callPackage ../development/python-modules/aiomysql { };
-+
-   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
+@@ -1462,6 +1462,8 @@ in {
  
    aioresponses = callPackage ../development/python-modules/aioresponses { };
+ 
++  aiosqlite = callPackage ../development/python-modules/aiosqlite { };
++
+   aiorpcx = callPackage ../development/python-modules/aiorpcx { };
+ 
+   aiosmtpd = callPackage ../development/python-modules/aiosmtpd { };
