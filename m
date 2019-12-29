@@ -1,66 +1,51 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gtest: remove the "static" option
-Date: Sun, 29 Dec 2019 20:45:18 +0000
-Message-ID: <76659.patch.7e2c821e58b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] glog: remove the "static" option
+Date: Sun, 29 Dec 2019 20:45:19 +0000
+Message-ID: <76659.patch.4541012bdbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <76659@nixpkgs.nixlore.dev>
 References: <76659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76659/commits/7e2c821e58b974427cf9e3538d7ed3ed4a3a0db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76659/commits/4541012bdbcb5da522e056b75808fa5fa263fc23
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsStatic.gtest already has CMAKE_BUILD_SHARED set to OFF.
+pkgsStatic.glog already has CMAKE_BUILD_SHARED set to OFF.
 ---
- pkgs/development/libraries/gtest/default.nix | 5 ++---
- pkgs/top-level/all-packages.nix              | 2 +-
- pkgs/top-level/static.nix                    | 3 ---
- 3 files changed, 3 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/glog/default.nix | 4 ++--
+ pkgs/top-level/static.nix                   | 3 ---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
-index 4326be597246..bbc582f581c3 100644
---- a/pkgs/development/libraries/gtest/default.nix
-+++ b/pkgs/development/libraries/gtest/default.nix
-@@ -1,5 +1,4 @@
--{ stdenv, cmake, ninja, fetchFromGitHub
--, static ? false }:
-+{ stdenv, cmake, ninja, fetchFromGitHub }:
+diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
+index 7809dc088427..04846c3ab427 100644
+--- a/pkgs/development/libraries/glog/default.nix
++++ b/pkgs/development/libraries/glog/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, perl, static ? false }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, perl }:
  
  stdenv.mkDerivation rec {
-   pname = "gtest";
-@@ -20,7 +19,7 @@ stdenv.mkDerivation rec {
+   pname = "glog";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ cmake ninja ];
+   nativeBuildInputs = [ cmake ];
  
--  cmakeFlags = stdenv.lib.optional (!static) "-DBUILD_SHARED_LIBS=ON";
+-  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ];
 +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
  
-   meta = with stdenv.lib; {
-     description = "Google's framework for writing C++ tests";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c4bfa4d9ccc..b58bd06f71ae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10787,7 +10787,7 @@ in
-   arrayfire = callPackage ../development/libraries/arrayfire {};
- 
-   arrow-cpp = callPackage ../development/libraries/arrow-cpp ({
--    gtest = gtest.override { static = true; };
-+    inherit (pkgsStatic) gtest;
-   } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
-     stdenv = overrideCC stdenv buildPackages.gcc6; # hidden symbol `__divmoddi4'
-   });
+   checkInputs = [ perl ];
+   doCheck = false; # fails with "Mangled symbols (28 out of 380) found in demangle.dm"
 diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index ffb2d294437d..aa31996b8724 100644
+index aa31996b8724..8886e6bb9b41 100644
 --- a/pkgs/top-level/static.nix
 +++ b/pkgs/top-level/static.nix
-@@ -196,9 +196,6 @@ in {
-   glog = super.glog.override {
-     static = true;
+@@ -193,9 +193,6 @@ in {
+   gflags = super.gflags.override {
+     enableShared = false;
    };
--  gtest = super.gtest.override {
+-  glog = super.glog.override {
 -    static = true;
 -  };
    cdo = super.cdo.override {
