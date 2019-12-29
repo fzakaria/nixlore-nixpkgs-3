@@ -1,83 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.typesystem: init at 0.2.4
-Date: Sun, 29 Dec 2019 18:26:37 +0000
-Message-ID: <76652.patch.982d242ba5fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python3Packages.databases: init at 0.2.6
+Date: Sun, 29 Dec 2019 18:26:38 +0000
+Message-ID: <76652.patch.f45eef8ff763@nixpkgs.nixlore.dev>
 In-Reply-To: <76652@nixpkgs.nixlore.dev>
 References: <76652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/982d242ba5fa377756f06ca6fc960c20d8990d4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652/commits/f45eef8ff763087dba350a6a936e5acacce22dd4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typesystem/default.nix     | 44 +++++++++++++++++++
+ .../python-modules/databases/default.nix      | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/typesystem/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/databases/default.nix
 
-diff --git a/pkgs/development/python-modules/typesystem/default.nix b/pkgs/development/python-modules/typesystem/default.nix
+diff --git a/pkgs/development/python-modules/databases/default.nix b/pkgs/development/python-modules/databases/default.nix
 new file mode 100644
-index 000000000000..8a66d6cbcc9f
+index 000000000000..e4129ed9bbf3
 --- /dev/null
-+++ b/pkgs/development/python-modules/typesystem/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/databases/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, sqlalchemy
++, aiocontextvars
 +, isPy27
 +, pytest
-+, pytestcov
-+, jinja2
-+, pyyaml
++, asyncpg
++, aiomysql
++, aiosqlite
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "typesystem";
-+  version = "0.2.4";
++  pname = "databases";
++  version = "0.2.6";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
 +    owner = "encode";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "1k0jwcky17zwaz2vx4x2zbsnp270g4mgn7kx5bpl8jgx76qmsnba";
++    sha256 = "0cdb4vln4zdmqbbcj7711b81b2l64jg1miihqcg8gpi35v404h2q";
 +  };
 +
 +  propagatedBuildInputs = [
-+    jinja2
-+    pyyaml
++    sqlalchemy
++    aiocontextvars
 +  ];
 +
 +  checkInputs = [
 +    pytest
-+    pytestcov
++    asyncpg
++    aiomysql
++    aiosqlite
 +  ];
 +
-+  # for some reason jinja2 not picking up forms directory (1% of tests)
++  # big chunk to tests depend on existing posgresql and mysql databases
++  # some tests are better than no tests
 +  checkPhase = ''
-+    pytest --ignore=tests/test_forms.py
++    pytest --ignore=tests/test_integration.py --ignore=tests/test_databases.py
 +  '';
 +
 +  meta = with lib; {
-+    description = "A type system library for Python";
-+    homepage = https://github.com/encode/typesystem;
++    description = "Async database support for Python";
++    homepage = https://github.com/encode/databases;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c69ce56044a..1826773c7389 100644
+index 1826773c7389..f82ab9229aab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5104,6 +5104,8 @@ in {
+@@ -550,6 +550,8 @@ in {
+     inherit (pkgs.llvmPackages) openmp libcxx libcxxabi;
+   };
  
-   typesentry = callPackage ../development/python-modules/typesentry { };
- 
-+  typesystem = callPackage ../development/python-modules/typesystem { };
++  databases = callPackage ../development/python-modules/databases { };
 +
-   s3transfer = callPackage ../development/python-modules/s3transfer { };
+   datamodeldict = callPackage ../development/python-modules/datamodeldict { };
  
-   seqdiag = callPackage ../development/python-modules/seqdiag { };
+   datasette = callPackage ../development/python-modules/datasette { };
