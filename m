@@ -1,15 +1,19 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-testing: 5.5-rc2 -> 5.5-rc3
-Date: Sun, 29 Dec 2019 02:56:02 +0000
-Message-ID: <76623.merged.1577588162@nixpkgs.nixlore.dev>
-In-Reply-To: <76623@nixpkgs.nixlore.dev>
-References: <76623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: 10.1.0 -> 10.1.1
+Date: Sun, 29 Dec 2019 04:07:16 +0000
+Message-ID: <76630.r336938976@nixpkgs.nixlore.dev>
+In-Reply-To: <76630@nixpkgs.nixlore.dev>
+References: <76630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76623
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76630#pullrequestreview-336938976
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0332bc2cd0fe485a87006e09043a77ba88f73597.
+Approved.
+
+A minor bugfix https://github.com/XAMPPRocky/tokei/compare/v10.1.0...v10.1.1
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
