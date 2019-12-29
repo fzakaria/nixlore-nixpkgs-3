@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] folly: support macOS
-Date: Fri, 27 Dec 2019 21:21:51 +0000
-Message-ID: <59846.c569347953@nixpkgs.nixlore.dev>
-In-Reply-To: <59846@nixpkgs.nixlore.dev>
-References: <59846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] xSDK initialize libraries for the exascale computing project
+Date: Sun, 29 Dec 2019 06:02:44 +0000
+Message-ID: <59714.c569477937@nixpkgs.nixlore.dev>
+In-Reply-To: <59714@nixpkgs.nixlore.dev>
+References: <59714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59846#issuecomment-569347953
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714#issuecomment-569477937
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@strager Are you still interested in contributing the tests?
+Likely not. This can be closed. I'd I were to move the PR forward I'll make a PR for each separate package
