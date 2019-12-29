@@ -1,27 +1,34 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add vscodeWithConfiguration, vscodeExts2nix, vscodeEnv
-Date: Sun, 29 Dec 2019 17:45:01 +0000
-Message-ID: <76624.rc361863700@nixpkgs.nixlore.dev>
-In-Reply-To: <76624.patch.7fc2b2ad7e30@nixpkgs.nixlore.dev>
-References: <76624@nixpkgs.nixlore.dev> <76624.patch.7fc2b2ad7e30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flacon: improvements
+Date: Sun, 29 Dec 2019 17:48:08 +0000
+Message-ID: <76592.c569527077@nixpkgs.nixlore.dev>
+In-Reply-To: <76592@nixpkgs.nixlore.dev>
+References: <76592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76624#discussion_r361863700
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76592#issuecomment-569527077
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix b/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +}:
-> +let
-> +  nixExtsDrvs = extensionsFromVscodeMarketplace nixExtensions;
-> +  mutExtsDrvs = extensionsFromVscodeMarketplace mutableExtensions;
-> +
-> +  #removed not defined extensions
-> +  rmExtensions =  lib.optionalString (nixExtensions++mutableExtensions != []) ''
-> +    find ${vscodeExtsFolderName} -mindepth 1 -maxdepth 1 ${lib.concatMapStringsSep " " (e : ''! -iname ${e.publisher}.${e.name}'') (nixExtensions++mutableExtensions)} -exec sudo rm -rf {} \;
+There are some minor problems with commits.
+The first one is authored with different email (might want to change that).
+The second commit message should read "flacon: change maintainer to snglth".
+```
+commit 8d808f1bf92165153367b25adae46e0a296e719f
+Author:     Illia Shestakov <illia@ishestakov.com>
+AuthorDate: Sat Dec 28 17:17:08 2019 +0200
+Commit:     Illia Shestakov <illia@ishestakov.com>
+CommitDate: Sat Dec 28 17:17:08 2019 +0200
 
-I don't really know how I feel about the fact `sudo` has to be used here.
+    Take over flacon maintainership
+
+commit 00d471dea60bc236d6f1b76d5d3fc8b0ba0c5647
+Author:     Illia Shestakov <ishestakov@airmail.cc>
+AuthorDate: Sat Dec 28 00:28:36 2019 +0200
+Commit:     Illia Shestakov <illia@ishestakov.com>
+CommitDate: Sat Dec 28 00:48:17 2019 +0200
+
+    flacon: improvements
+```
