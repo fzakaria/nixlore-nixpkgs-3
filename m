@@ -1,65 +1,77 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] pythonPackages.javaobj-py3: init a 0.3.0
-Date: Sun, 29 Dec 2019 02:16:46 +0000
-Message-ID: <76631.patch.0634484a53b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] pythonPackages.requirements-detector: init at 0.6
+Date: Sun, 29 Dec 2019 02:16:47 +0000
+Message-ID: <76631.patch.3af635e0438c@nixpkgs.nixlore.dev>
 In-Reply-To: <76631@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/0634484a53b548d4fc109a9f5e400e1d8fb2f55f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/3af635e0438cf1bc84828002c946fee4a8a4572b
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/javaobj-py3/default.nix    | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/javaobj-py3/default.nix
+ .../requirements-detector/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/requirements-detector/default.nix
 
-diff --git a/pkgs/development/python-modules/javaobj-py3/default.nix b/pkgs/development/python-modules/javaobj-py3/default.nix
+diff --git a/pkgs/development/python-modules/requirements-detector/default.nix b/pkgs/development/python-modules/requirements-detector/default.nix
 new file mode 100644
-index 000000000000..54656e1ea993
+index 000000000000..a0f312389f1a
 --- /dev/null
-+++ b/pkgs/development/python-modules/javaobj-py3/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/requirements-detector/default.nix
+@@ -0,0 +1,38 @@
 +{ buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, isPy27
 +, lib
++
++# pythonPackages
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "javaobj-py3";
-+  version = "0.3.0";
++  pname = "requirements-detector";
++  version = "0.6";
++  disabled = isPy27;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0j9532i7bnjd0v4a8c36mjj9rsdnbmckk65dh9sbmvnhy3j6jx55";
++  src = fetchFromGitHub {
++    owner = "yuvadm";
++    repo = pname;
++    rev = version;
++    sha256 = "15s0n1lhkz0zwi33waqkkjipal3f7s45rxsj1bw89xpr4dj87qx5";
 +  };
 +
-+  # Tests assume network connectivity
-+  doCheck = false;
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    pytest
++  '';
 +
 +  meta = {
-+    description = "Module for serializing and de-serializing Java objects";
-+    homepage = "https://github.com/tcalmant/python-javaobj";
-+    license = lib.licenses.asl20;
++    description = "Python tool to find and list requirements of a Python project";
++    homepage = "https://github.com/landscapeio/requirements-detector";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      kamadorueda
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 46914bf9c819..8c18bd4ef190 100644
+index 8c18bd4ef190..ee4451cd850e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6387,6 +6387,8 @@ in {
+@@ -5099,6 +5099,8 @@ in {
  
-   jaraco_stream = callPackage ../development/python-modules/jaraco_stream { };
+   requests-http-signature = callPackage ../development/python-modules/requests-http-signature { };
  
-+  javaobj-py3 = callPackage ../development/python-modules/javaobj-py3 { };
++  requirements-detector = callPackage ../development/python-modules/requirements-detector { };
 +
-   javaproperties = callPackage ../development/python-modules/javaproperties { };
+   resampy = callPackage ../development/python-modules/resampy { };
  
-   tempora= callPackage ../development/python-modules/tempora { };
+   restructuredtext_lint = callPackage ../development/python-modules/restructuredtext_lint { };
