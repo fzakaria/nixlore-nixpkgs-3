@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: glibc-2.27: 2 advisories
-Date: Fri, 27 Dec 2019 14:31:19 +0000
-Message-ID: <70093.closed.1577457079@nixpkgs.nixlore.dev>
-In-Reply-To: <70093@nixpkgs.nixlore.dev>
-References: <70093@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: ffmpeg-3.4.6: 2 advisories
+Date: Sun, 29 Dec 2019 10:14:39 +0000
+Message-ID: <70089.c569491795@nixpkgs.nixlore.dev>
+In-Reply-To: <70089@nixpkgs.nixlore.dev>
+References: <70089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70089#issuecomment-569491795
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Updated in 4351df6b0 (staging ATM, but should get into channel within days).
