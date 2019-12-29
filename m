@@ -1,53 +1,29 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] double-conversion: remove the "static" option
-Date: Sun, 29 Dec 2019 20:45:20 +0000
-Message-ID: <76659.patch.bb890c45612a@nixpkgs.nixlore.dev>
-In-Reply-To: <76659@nixpkgs.nixlore.dev>
-References: <76659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pynagsystemd: init at 1.2.0 and dependencies
+Date: Sun, 29 Dec 2019 20:47:28 +0000
+Message-ID: <76641.rc361871315@nixpkgs.nixlore.dev>
+In-Reply-To: <76641.patch.d22164b49a50@nixpkgs.nixlore.dev>
+References: <76641@nixpkgs.nixlore.dev> <76641.patch.d22164b49a50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76659/commits/bb890c45612a14e7f9fb8bc08d24e6d0a5d0402c
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76641#discussion_r361871315
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsStatic.double-conversion already has CMAKE_BUILD_SHARED set to OFF.
----
- pkgs/development/libraries/double-conversion/default.nix | 4 ++--
- pkgs/top-level/static.nix                                | 3 ---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/nagiosplugin/default.nix b/pkgs/development/python-modules/nagiosplugin/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  version = "1.3.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1vr3zy0zfvbrqc4nf81zxv4gs2q82sv5sjamdm4573ld529mk2nv";
+> +  };
+> +
+> +  buildInputs = [ twine ];
 
-diff --git a/pkgs/development/libraries/double-conversion/default.nix b/pkgs/development/libraries/double-conversion/default.nix
-index 4d8f623b36a4..ecd5ee67cf64 100644
---- a/pkgs/development/libraries/double-conversion/default.nix
-+++ b/pkgs/development/libraries/double-conversion/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, cmake, static ? false }:
-+{ stdenv, lib, fetchFromGitHub, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "double-conversion";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ];
-+  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
- 
-   # Case sensitivity issue
-   preConfigure = lib.optionalString stdenv.isDarwin ''
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 8886e6bb9b41..bcf68b17a66f 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -184,9 +184,6 @@ in {
-     static = true;
-     twisted = null;
-   };
--  double-conversion = super.double-conversion.override {
--    static = true;
--  };
-   gmp = super.gmp.override {
-     withStatic = true;
-   };
+```suggestion
+  nativeBuildInputs = [ twine ];
+```
