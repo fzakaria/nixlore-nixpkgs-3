@@ -1,12 +1,12 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: 1.14.1 -> 1.15.0
-Date: Sun, 29 Dec 2019 04:21:23 +0000
-Message-ID: <76396.r336939194@nixpkgs.nixlore.dev>
-In-Reply-To: <76396@nixpkgs.nixlore.dev>
-References: <76396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.2.0 -> 4.2.1
+Date: Sun, 29 Dec 2019 04:23:26 +0000
+Message-ID: <76387.r336939223@nixpkgs.nixlore.dev>
+In-Reply-To: <76387@nixpkgs.nixlore.dev>
+References: <76387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76396#pullrequestreview-336939194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76387#pullrequestreview-336939223
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Version bump. Builds on NixOS. Seems to run. No idea about function.
+Version bump. Builds and runs on NixOS. Seems to function fine.
 
 Reviewed-by: tomberek <tomberek@users.noreply.github.com>
