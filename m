@@ -1,22 +1,27 @@
 From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.compiledb: init at 0.10.1 + dependencies
-Date: Sun, 29 Dec 2019 19:54:18 +0000
-Message-ID: <76654.rc361869100@nixpkgs.nixlore.dev>
-In-Reply-To: <76654.rc361867648@nixpkgs.nixlore.dev>
-References: <76654@nixpkgs.nixlore.dev> <76654.rc361867648@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2019 19:54:39 +0000
+Message-ID: <76654.rc361869114@nixpkgs.nixlore.dev>
+In-Reply-To: <76654.rc361867430@nixpkgs.nixlore.dev>
+References: <76654@nixpkgs.nixlore.dev> <76654.rc361867430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76654#discussion_r361869100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76654#discussion_r361869114
 X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6636,6 +6636,12 @@ in {
->  
->    uvicorn = callPackage ../development/python-modules/uvicorn { };
->  
-> +  compiledb = callPackage ../development/python-modules/compiledb { };
+> diff --git a/pkgs/development/python-modules/compiledb/default.nix b/pkgs/development/python-modules/compiledb/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +                      --replace /bin/echo ${coreutils}/bin/echo
+> +  '';
+> +
+> +  checkInputs = [ pytest gcc coreutils ];
+> +  propagatedBuildInputs = [ click bashlex shutilwhich ];
+> +
+> +  checkPhase = ''
+> +    py.test
 
-it cannot be done, the file isn't sorted
+nice, I didn't know !
