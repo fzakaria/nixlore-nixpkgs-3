@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
-Date: Sun, 29 Dec 2019 17:32:47 +0000
-Message-ID: <75798.r336967287@nixpkgs.nixlore.dev>
-In-Reply-To: <75798@nixpkgs.nixlore.dev>
-References: <75798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] certbot: 0.39.0 -> 1.0.0
+Date: Sun, 29 Dec 2019 18:39:51 +0000
+Message-ID: <75663.rc361865930@nixpkgs.nixlore.dev>
+In-Reply-To: <75663.rc361823663@nixpkgs.nixlore.dev>
+References: <75663@nixpkgs.nixlore.dev> <75663.rc361823663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#pullrequestreview-336967287
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75663#discussion_r361865930
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some comments on `woff2` patches. In general, we are looking to upstream all patches to reduce maintenance burden. This should apply to pkgsStatic even more because it's not widely used at the moment.
+> diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
+> @@ -55,15 +53,7 @@ python37Packages.buildPythonApplication rec {
+> [...]
+> -  doCheck = false;
+> -
+> -  checkPhase = ''
+> -    PATH="$out/bin:${nginx}/bin:$PATH" pytest certbot-ci/certbot_integration_tests
+> -  '';
+> -
+> -  dontUseSetuptoolsCheck = true;
+> +  doCheck = true;
+
+Yes, I'm also feeling much more confident with tests being enabled.
