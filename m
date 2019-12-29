@@ -1,64 +1,59 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] pythonPackages.oyaml: init at 0.9
-Date: Sun, 29 Dec 2019 02:16:50 +0000
-Message-ID: <76631.patch.4f8eba122ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] pythonPackages.names: init a 0.3.0
+Date: Sun, 29 Dec 2019 02:16:51 +0000
+Message-ID: <76631.patch.8f08c1baee5f@nixpkgs.nixlore.dev>
 In-Reply-To: <76631@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/4f8eba122ad4677884be3dd02e41e480d5849546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/8f08c1baee5f3521a500c45ebfe45f292f5da019
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oyaml/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/oyaml/default.nix
+ .../python-modules/names/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/names/default.nix
 
-diff --git a/pkgs/development/python-modules/oyaml/default.nix b/pkgs/development/python-modules/oyaml/default.nix
+diff --git a/pkgs/development/python-modules/names/default.nix b/pkgs/development/python-modules/names/default.nix
 new file mode 100644
-index 000000000000..e445086d0c76
+index 000000000000..b65bb463475b
 --- /dev/null
-+++ b/pkgs/development/python-modules/oyaml/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/names/default.nix
+@@ -0,0 +1,36 @@
 +{ buildPythonPackage
 +, fetchFromGitHub
 +, lib
 +
 +# pythonPackages
 +, pytest
-+, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "oyaml";
-+  version = "0.9";
++  pname = "names";
++  version = "0.3.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "wimglenn";
-+    repo = "oyaml";
-+    rev = "v${version}";
-+    sha256 = "13xjdym0p0jh9bvyjsbhi4yznlp68bamy3xi4w5wpcrzlcq6cfh9";
++    owner = "treyhunner";
++    repo = pname;
++    rev = version;
++    sha256 = "0jfn11bl05k3qkqw0f4vi2i2lhllxdrbb1732qiisdy9fbvv8611";
 +  };
-+
-+  propagatedBuildInputs = [
-+    pyyaml
-+  ];
 +
 +  checkInputs = [
 +    pytest
 +  ];
 +
 +  checkPhase = ''
-+    pytest test_oyaml.py
++    pytest
 +  '';
 +
 +  meta = {
-+    description = "Ordered YAML: drop-in replacement for PyYAML which preserves dict ordering";
-+    homepage = "https://github.com/wimglenn/oyaml";
++    description = "Generate random names";
++    homepage = "https://github.com/treyhunner/names";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      kamadorueda
@@ -66,15 +61,15 @@ index 000000000000..e445086d0c76
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3ebc2cc00e48..c6212ec6fb24 100644
+index c6212ec6fb24..6a15a82b43ce 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2839,6 +2839,8 @@ in {
+@@ -4196,6 +4196,8 @@ in {
  
-   oset = callPackage ../development/python-modules/oset { };
+   nameparser = callPackage ../development/python-modules/nameparser { };
  
-+  oyaml = callPackage ../development/python-modules/oyaml { };
++  names = callPackage ../development/python-modules/names { };
 +
-   pamela = callPackage ../development/python-modules/pamela { };
+   nbconvert = callPackage ../development/python-modules/nbconvert { };
  
-   paperspace = callPackage ../development/python-modules/paperspace { };
+   nbformat = callPackage ../development/python-modules/nbformat { };
