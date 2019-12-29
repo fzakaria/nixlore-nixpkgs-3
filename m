@@ -1,19 +1,32 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcpu: 0.3 -> 0.3.1
-Date: Sun, 29 Dec 2019 10:55:23 +0000
-Message-ID: <76556.r336950756@nixpkgs.nixlore.dev>
-In-Reply-To: <76556@nixpkgs.nixlore.dev>
-References: <76556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alure2: init at unstable-2019-09-21
+Date: Sun, 29 Dec 2019 10:58:34 +0000
+Message-ID: <76635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76556#pullrequestreview-336950756
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76635
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+I am trying to add the new major release of alure, which has C++11 API instead of the previous C API.  This should not replace alure 1 since the two are incompatible.
 
-Version bump. Builds on NixOS. Runs. Minimal functions checked.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Tested compilation and usage of examples
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76635
+base-commit: fda97757a0f0415b7e273908bb8c95d243264807
