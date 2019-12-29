@@ -1,29 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pynagsystemd: init at 1.2.0 and dependencies
-Date: Sun, 29 Dec 2019 20:48:40 +0000
-Message-ID: <76641.rc361871377@nixpkgs.nixlore.dev>
-In-Reply-To: <76641.patch.d22164b49a50@nixpkgs.nixlore.dev>
-References: <76641@nixpkgs.nixlore.dev> <76641.patch.d22164b49a50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.junitparser: init at 1.4.1
+Date: Sun, 29 Dec 2019 20:50:17 +0000
+Message-ID: <76658.rc361871432@nixpkgs.nixlore.dev>
+In-Reply-To: <76658.patch.9e043bd4cbd1@nixpkgs.nixlore.dev>
+References: <76658@nixpkgs.nixlore.dev> <76658.patch.9e043bd4cbd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76641#discussion_r361871377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76658#discussion_r361871432
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nagiosplugin/default.nix b/pkgs/development/python-modules/nagiosplugin/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/python-modules/junitparser/default.nix b/pkgs/development/python-modules/junitparser/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    inherit pname version;
-> +    sha256 = "1vr3zy0zfvbrqc4nf81zxv4gs2q82sv5sjamdm4573ld529mk2nv";
+> +    rev = version;
+> +    sha256 = "16xwayr0rbp7xdg7bzmyf8s7al0dhkbmkcnil66ax7r8bznp5lmp";
 > +  };
 > +
-> +  buildInputs = [ twine ];
-> +  checkInputs = [ pytest numpy ];
+> +  propagatedBuildInputs = [ future ];
 > +
-> +  doCheck = true;
+> +  checkPhase = ''
+> +    python test.py
 
-this is the default with buildPythonPackage
+to support other interpreters such as pypy
 ```suggestion
+    ${python.interpreter} test.py
 ```
