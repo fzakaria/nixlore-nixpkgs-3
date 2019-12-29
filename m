@@ -1,58 +1,59 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] pythonPackages.azure-keyvault-nspkg: init at 1.0.0
-Date: Sun, 29 Dec 2019 02:16:53 +0000
-Message-ID: <76631.patch.58717e6ccc36@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] pythonPackages.msal: init at 1.0.0
+Date: Sun, 29 Dec 2019 02:16:54 +0000
+Message-ID: <76631.patch.37148a82b254@nixpkgs.nixlore.dev>
 In-Reply-To: <76631@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/58717e6ccc36cc34a9a28348d366253afb3c8ac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/37148a82b2541922094e451fa6819c17dcd75008
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-keyvault-nspkg/default.nix          | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++-
- 2 files changed, 38 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/azure-keyvault-nspkg/default.nix
+ .../python-modules/msal/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 ++-
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/msal/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-nspkg/default.nix b/pkgs/development/python-modules/azure-keyvault-nspkg/default.nix
+diff --git a/pkgs/development/python-modules/msal/default.nix b/pkgs/development/python-modules/msal/default.nix
 new file mode 100644
-index 000000000000..fd3f3c0284f9
+index 000000000000..6f2566c2c1c0
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-keyvault-nspkg/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/msal/default.nix
+@@ -0,0 +1,36 @@
 +{ buildPythonPackage
 +, fetchPypi
 +, lib
 +
 +# pythonPackages
-+, azure-nspkg
++, pyjwt
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "azure-keyvault-nspkg";
++  pname = "msal";
 +  version = "1.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "0hdnd6124hx7s16z1pssmq5m5mqqqz8s38ixl9aayv4wmf5bhs5c";
++    sha256 = "0h33wayvakggr684spdyhiqvrwraavcbk3phmcbavb3zqxd3zgpc";
 +  };
 +
 +  propagatedBuildInputs = [
-+    azure-nspkg
++    pyjwt
++    requests
 +  ];
 +
-+  # Just a namespace package, no tests exist:
-+  #   https://github.com/Azure/azure-sdk-for-python/blob/master/sdk/keyvault/tests.yml
++  # Tests assume Network Connectivity:
++  #   https://github.com/AzureAD/microsoft-authentication-library-for-python/blob/e2958961e8ec16d0af4199f60c36c3f913497e48/tests/test_authority.py#L73
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure Key Vault Namespace Package [Internal]";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    description = "The Microsoft Authentication Library (MSAL) for Python library enables your app to access the Microsoft Cloud by supporting authentication of users with Microsoft Azure Active Directory accounts (AAD) and Microsoft Accounts (MSA) using industry standard OAuth2 and OpenID Connect";
++    homepage = "https://github.com/AzureAD/microsoft-authentication-library-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [
 +      kamadorueda
@@ -60,24 +61,20 @@ index 000000000000..fd3f3c0284f9
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a8e2f5c15fdd..85b56c2f88ec 100644
+index 85b56c2f88ec..d3f2922b2879 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -288,6 +288,8 @@ in {
+@@ -837,9 +837,12 @@ in {
+     mpi = pkgs.openmpi;
+   };
  
-   azure-keyvault-keys = callPackage ../development/python-modules/azure-keyvault-keys { };
- 
-+  azure-keyvault-nspkg = callPackage ../development/python-modules/azure-keyvault-nspkg { };
+-  msrestazure = callPackage ../development/python-modules/msrestazure { };
++  msal = callPackage ../development/python-modules/msal { };
 +
-   azure-keyvault-secrets = callPackage ../development/python-modules/azure-keyvault-secrets { };
+   msrest = callPackage ../development/python-modules/msrest { };
  
-   azure-loganalytics = callPackage ../development/python-modules/azure-loganalytics { };
-@@ -1969,7 +1971,7 @@ in {
-   certifi = callPackage ../development/python-modules/certifi { };
- 
-   certipy = callPackage ../development/python-modules/certipy {};
-- 
++  msrestazure = callPackage ../development/python-modules/msrestazure { };
 +
-   characteristic = callPackage ../development/python-modules/characteristic { };
+   multiset = callPackage ../development/python-modules/multiset { };
  
-   chart-studio = callPackage ../development/python-modules/chart-studio { };
+   mwclient = callPackage ../development/python-modules/mwclient { };
