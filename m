@@ -1,89 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.qutip: 2.2.0 -> 4.4.1 fix broken package
-Date: Sun, 29 Dec 2019 21:46:41 +0000
-Message-ID: <76661.patch.944943bce42f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.discordpy: 1.2.4 -> 1.2.5 fixed broken websocket issue
+Date: Sun, 29 Dec 2019 21:46:42 +0000
+Message-ID: <76661.patch.2b3f29ca8b97@nixpkgs.nixlore.dev>
 In-Reply-To: <76661@nixpkgs.nixlore.dev>
 References: <76661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76661/commits/944943bce42f481922f47eaec59ea63486cd55f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76661/commits/2b3f29ca8b97fd11d3d40b0349c7b9e057d30e52
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qutip/default.nix          | 41 +++++++++++++------
- 1 file changed, 29 insertions(+), 12 deletions(-)
+ .../python-modules/discordpy/default.nix      | 37 ++++++++++---------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
-index 2f609651c8e7..e0dedd04b6df 100644
---- a/pkgs/development/python-modules/qutip/default.nix
-+++ b/pkgs/development/python-modules/qutip/default.nix
-@@ -1,29 +1,47 @@
--{ stdenv
-+{ lib
- , buildPythonPackage
--, fetchurl
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index b25f0b121567..03c6ad803cd2 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, fetchPypi
 +, fetchFromGitHub
- , numpy
- , scipy
- , matplotlib
--, pyqt4
- , cython
--, pkgs
- , nose
-+, isPy27
- }:
+ , buildPythonPackage
+ , pythonOlder
+ , withVoice ? true, libopus
+@@ -10,34 +10,37 @@
  
  buildPythonPackage rec {
-   pname = "qutip";
--  version = "2.2.0";
-+  version = "4.4.1";
-+  disabled = isPy27;
+   pname = "discord.py";
+-  version = "1.2.4";
++  version = "1.2.5";
++  disabled = pythonOlder "3.5";
  
--  src = fetchurl {
--    url = "https://qutip.googlecode.com/files/QuTiP-${version}.tar.gz";
--    sha256 = "a26a639d74b2754b3a1e329d91300e587e8c399d8a81d8f18a4a74c6d6f02ba3";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3e044d84f0bb275d173e2d958cb4a579e525707f90e3e8a15c59901f79e80663";
 +  src = fetchFromGitHub {
-+    owner = "qutip";
++    owner = "Rapptz";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0aa61q70hg3wk3k67zg4m095isclw49dlfl8kbakv0w698nhiazc";
++    sha256 = "17l6mlfi9ikqndpmi4pwlvb53g132cycyfm9nzdyiqr96k8ly4ig";
    };
  
--  propagatedBuildInputs = [ numpy scipy matplotlib pyqt4 cython ];
-+  nativeBuildInputs = [
-+    cython
-+  ];
- 
--  buildInputs = [ pkgs.gcc pkgs.qt4 pkgs.blas nose ];
+-  propagatedBuildInputs = [ aiohttp websockets pynacl ];
 +  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    matplotlib
-+  ];
++    aiohttp
++    websockets
++  ] ++ lib.optionals withVoice [ pynacl ];
++
+   patchPhase = ''
+     substituteInPlace "requirements.txt" \
+-      --replace "aiohttp>=1.0.0,<1.1.0" "aiohttp"
++      --replace "aiohttp>=3.3.0,<3.6.0" "aiohttp" \
++      --replace "websockets>=6.0,<7.0" "websockets"
+   '' + lib.optionalString withVoice ''
+     substituteInPlace "discord/opus.py" \
+       --replace "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus.so.0'"
+   '';
  
--  meta = with stdenv.lib; {
-+  checkInputs = [
-+    nose
-+  ];
-+
-+  checkPhase = ''
-+    pushd dist
-+    HOME=$TMPDIR nosetests qutip
-+    popd
-+  '';
-+
+-  disabled = pythonOlder "3.5";
+-
+-  # No tests in archive
++  # no tests for package...
+   doCheck = false;
+ 
+-  meta = {
 +  meta = with lib; {
-     description = "QuTiP - Quantum Toolbox in Python";
-     longDescription = ''
-       QuTiP is open-source software for simulating the dynamics of
-@@ -39,7 +57,6 @@ buildPythonPackage rec {
-     '';
-     homepage = http://qutip.org/;
-     license = licenses.bsd0;
+     description = "A python wrapper for the Discord API";
+-    homepage    = "https://discordpy.rtfd.org/";
+-    license     = lib.licenses.mit;
+-
+-    # discord.py requires websockets<4.0
+-    # See https://github.com/Rapptz/discord.py/issues/973
 -    broken = true;
++    homepage = https://discordpy.rtfd.org/;
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
    };
- 
  }
