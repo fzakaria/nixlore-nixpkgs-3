@@ -1,100 +1,81 @@
-From: "wedens" <kirill.wedens@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenpower: init at 0.1.5
-Date: Sun, 29 Dec 2019 09:53:34 +0000
-Message-ID: <76634.patch.c9d4c78fa98c@nixpkgs.nixlore.dev>
-In-Reply-To: <76634@nixpkgs.nixlore.dev>
-References: <76634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Add many new pythonPackages
+Date: Sun, 29 Dec 2019 10:01:20 +0000
+Message-ID: <76631.c569490909@nixpkgs.nixlore.dev>
+In-Reply-To: <76631@nixpkgs.nixlore.dev>
+References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76634/commits/c9d4c78fa98cd7b7d3644810f96703266323e5d2
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#issuecomment-569490909
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/sensor/zenpower.nix  | 16 +++++++++
- pkgs/os-specific/linux/zenpower/default.nix | 37 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 3 files changed, 55 insertions(+)
- create mode 100644 nixos/modules/hardware/sensor/zenpower.nix
- create mode 100644 pkgs/os-specific/linux/zenpower/default.nix
+@FRidh @jonringer sure, I just force-updated the PR with your suggestions
 
-diff --git a/nixos/modules/hardware/sensor/zenpower.nix b/nixos/modules/hardware/sensor/zenpower.nix
-new file mode 100644
-index 000000000000..6e36fabfffe7
---- /dev/null
-+++ b/nixos/modules/hardware/sensor/zenpower.nix
-@@ -0,0 +1,16 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+{
-+  options = {
-+    hardware.sensor.zenpower = {
-+      enable = mkEnableOption "additional sensors for AMD Zen family CPUs";
-+    };
-+  };
-+
-+  config = mkIf config.hardware.sensor.zenpower.enable {
-+    boot.kernelModules = [ "zenpower" ];
-+    boot.blacklistedKernelModules = [ "k10temp" ];
-+    boot.extraModulePackages = [ config.boot.kernelPackages.zenpower ];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/zenpower/default.nix b/pkgs/os-specific/linux/zenpower/default.nix
-new file mode 100644
-index 000000000000..5036e2509c4c
---- /dev/null
-+++ b/pkgs/os-specific/linux/zenpower/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, kernel }:
-+
-+stdenv.mkDerivation rec {
-+  name = "zenpower-${version}";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "ocerman";
-+    repo = "zenpower";
-+    rev = "3406cda35c44013a181a535e852c65985f45e242";
-+    sha256 = "1ay1q666bc7czgc95invw523c0ds2gj85wxypc3wi418vfaha5vy";
-+  };
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  makeFlags = "KERNEL_MODULES=${kernel.dev}/lib/modules/${kernel.modDirVersion}/";
-+
-+  installPhase = let
-+    modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon/zenpower";
-+  in ''
-+    mkdir -p ${modDestDir}
-+    cp zenpower.ko ${modDestDir}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Driver for reading sensors data for AMD Zen family CPUs.";
-+    homepage = https://github.com/ocerman/zenpower;
-+    license = licenses.unfree; # actually, not specified
-+    maintainers = with maintainers; [ wedens ];
-+    platforms = platforms.linux;
-+    longDescription = ''
-+      Zenpower is Linux kernel driver for reading temperature, voltage(SVI2), current(SVI2) and power(SVI2) for AMD Zen family CPUs.
-+    '';
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd7ab8885acc..e4989193b447 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16497,6 +16497,8 @@ in
- 
-      zfs = zfsStable;
- 
-+     zenpower = callPackage ../os-specific/linux/zenpower { };
-+
-      can-isotp = callPackage ../os-specific/linux/can-isotp { };
-   });
- 
+```
+kamado:~/Documents/nixpkgs$ nix-review rev HEAD
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nix-review/0
+From https://github.com/NixOS/nixpkgs
+   3d70d4ba0b6..37e1da28748  master     -> refs/nix-review/0
+$ git worktree add /home/kamado/.cache/nix-review/rev-bc69cd167bb3d1a3e2a97f6ff15c82b7a5241e8f/nixpkgs 37e1da287483eac4a62597c73f31708389bfad19
+Preparing worktree (detached HEAD 37e1da28748)
+HEAD is now at 37e1da28748 ffmpeg: 3.4.6 -> 3.4.7 (security)
+$ nix-env -f /home/kamado/.cache/nix-review/rev-bc69cd167bb3d1a3e2a97f6ff15c82b7a5241e8f/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit bc69cd167bb3d1a3e2a97f6ff15c82b7a5241e8f
+Updating 37e1da28748..bc69cd167bb
+Fast-forward
+ maintainers/maintainer-list.nix                                    | 10 +++++++++
+ pkgs/development/python-modules/azure-core/default.nix             | 37 ++++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/azure-identity/default.nix         | 51 +++++++++++++++++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/azure-keyvault-keys/default.nix    | 47 +++++++++++++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/azure-keyvault-nspkg/default.nix   | 33 +++++++++++++++++++++++++++++
+ pkgs/development/python-modules/azure-keyvault-secrets/default.nix | 47 +++++++++++++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/bandit/default.nix                 | 42 +++++++++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/javaobj-py3/default.nix            | 25 ++++++++++++++++++++++
+ pkgs/development/python-modules/msal-extensions/default.nix        | 34 ++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/msal/default.nix                   | 34 ++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/mysql-connector-python/default.nix | 41 ++++++++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/mysql-connector/default.nix        | 34 ++++++++++++------------------
+ pkgs/development/python-modules/names/default.nix                  | 25 ++++++++++++++++++++++
+ pkgs/development/python-modules/oyaml/default.nix                  | 32 ++++++++++++++++++++++++++++
+ pkgs/development/python-modules/peewee/default.nix                 |  4 ++--
+ pkgs/development/python-modules/pyjks/default.nix                  | 36 ++++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/pysmb/default.nix                  | 34 ++++++++++++++++++++++++++++++
+ pkgs/development/python-modules/requirements-detector/default.nix  | 32 ++++++++++++++++++++++++++++
+ pkgs/development/python-modules/twofish/default.nix                | 32 ++++++++++++++++++++++++++++
+ pkgs/development/python-modules/viewstate/default.nix              | 27 ++++++++++++++++++++++++
+ pkgs/tools/networking/s3cmd/default.nix                            |  2 +-
+ pkgs/top-level/python-packages.nix                                 | 37 +++++++++++++++++++++++++++++++-
+ 22 files changed, 671 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/azure-core/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-identity/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-keyvault-keys/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-keyvault-nspkg/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-keyvault-secrets/default.nix
+ create mode 100644 pkgs/development/python-modules/bandit/default.nix
+ create mode 100644 pkgs/development/python-modules/javaobj-py3/default.nix
+ create mode 100644 pkgs/development/python-modules/msal-extensions/default.nix
+ create mode 100644 pkgs/development/python-modules/msal/default.nix
+ create mode 100644 pkgs/development/python-modules/mysql-connector-python/default.nix
+ create mode 100644 pkgs/development/python-modules/names/default.nix
+ create mode 100644 pkgs/development/python-modules/oyaml/default.nix
+ create mode 100644 pkgs/development/python-modules/pyjks/default.nix
+ create mode 100644 pkgs/development/python-modules/pysmb/default.nix
+ create mode 100644 pkgs/development/python-modules/requirements-detector/default.nix
+ create mode 100644 pkgs/development/python-modules/twofish/default.nix
+ create mode 100644 pkgs/development/python-modules/viewstate/default.nix
+$ nix-env -f /home/kamado/.cache/nix-review/rev-bc69cd167bb3d1a3e2a97f6ff15c82b7a5241e8f/nixpkgs -qaP --xml --out-path --show-trace --meta
+$ nix build --no-link --keep-going --max-jobs 4 --option build-use-sandbox true -f /home/kamado/.cache/nix-review/rev-bc69cd167bb3d1a3e2a97f6ff15c82b7a5241e8f/build.nix
+[1 built, 0.0 MiB DL]
+49 package were built:
+python27Packages.azure-core python27Packages.azure-identity python27Packages.azure-keyvault-keys python27Packages.azure-keyvault-nspkg python27Packages.azure-keyvault-secrets python27Packages.javaobj-py3 python27Packages.msal python27Packages.msal-extensions python27Packages.mysql-connector python27Packages.mysql-connector-python python27Packages.names python27Packages.oyaml python27Packages.pyjks python27Packages.pysmb python27Packages.requirements-detector python27Packages.twofish python37Packages.azure-core python37Packages.azure-identity python37Packages.azure-keyvault-keys python37Packages.azure-keyvault-nspkg python37Packages.azure-keyvault-secrets python37Packages.bandit python37Packages.javaobj-py3 python37Packages.msal python37Packages.msal-extensions python37Packages.mysql-connector python37Packages.mysql-connector-python python37Packages.names python37Packages.oyaml python37Packages.pyjks python37Packages.pysmb python37Packages.requirements-detector python37Packages.twofish python37Packages.viewstate python38Packages.azure-core python38Packages.azure-keyvault-nspkg python38Packages.bandit python38Packages.javaobj-py3 python38Packages.msal python38Packages.msal-extensions python38Packages.mysql-connector python38Packages.mysql-connector-python python38Packages.names python38Packages.oyaml python38Packages.pyjks python38Packages.pysmb python38Packages.requirements-detector python38Packages.twofish python38Packages.viewstate
+
+$ nix-shell /home/kamado/.cache/nix-review/rev-bc69cd167bb3d1a3e2a97f6ff15c82b7a5241e8f/shell.nix
+innovation
+
+[nix-shell:~/.cache/nix-review/rev-bc69cd167bb3d1a3e2a97f6ff15c82b7a5241e8f]$ exit
+$ git worktree prune
+kamado:~/Documents/nixpkgs$
+```
