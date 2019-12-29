@@ -1,60 +1,66 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/firebird: Type all options
-Date: Sun, 29 Dec 2019 23:14:22 +0000
-Message-ID: <76667.patch.15db1e30dfaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/virtuoso: Type all options
+Date: Sun, 29 Dec 2019 23:14:23 +0000
+Message-ID: <76667.patch.ae533c2d8713@nixpkgs.nixlore.dev>
 In-Reply-To: <76667@nixpkgs.nixlore.dev>
 References: <76667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76667/commits/15db1e30dfaa266028379c2efcffc739e9b98242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76667/commits/ae533c2d8713737cb334c4d272cedae46263189f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/firebird.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/services/databases/virtuoso.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
-index 042c9841df54..36dbb87f7303 100644
---- a/nixos/modules/services/databases/firebird.nix
-+++ b/nixos/modules/services/databases/firebird.nix
-@@ -40,12 +40,7 @@ in
+diff --git a/nixos/modules/services/databases/virtuoso.nix b/nixos/modules/services/databases/virtuoso.nix
+index 6ffc44a5274e..89736ffa58f8 100644
+--- a/nixos/modules/services/databases/virtuoso.nix
++++ b/nixos/modules/services/databases/virtuoso.nix
+@@ -11,36 +11,38 @@ with lib;
  
-     services.firebird = {
+   options = {
+ 
+-    services.virtuoso = {
++    services.virtuoso = with types; {
  
 -      enable = mkOption {
 -        default = false;
--        description = ''
--          Whether to enable the Firebird super server.
--        '';
+-        description = "Whether to enable Virtuoso Opensource database server.";
 -      };
-+      enable = mkEnableOption "the Firebird super server";
++      enable = mkEnableOption "Virtuoso Opensource database server";
  
-       package = mkOption {
-         default = pkgs.firebirdSuper;
-@@ -64,6 +59,7 @@ in
+       config = mkOption {
++        type = lines;
+         default = "";
+         description = "Extra options to put into Virtuoso configuration file.";
+       };
  
-       port = mkOption {
-         default = "3050";
-+        type = types.port;
-         description = ''
-           Port Firebird uses.
-         '';
-@@ -71,6 +67,7 @@ in
+       parameters = mkOption {
++        type = lines;
+         default = "";
+         description = "Extra options to put into [Parameters] section of Virtuoso configuration file.";
+       };
  
-       user = mkOption {
-         default = "firebird";
-+        type = types.str;
-         description = ''
-           User account under which firebird runs.
-         '';
-@@ -78,6 +75,7 @@ in
+       listenAddress = mkOption {
++        type = str;
+         default = "1111";
+         example = "myserver:1323";
+         description = "ip:port or port to listen on.";
+       };
  
-       baseDir = mkOption {
-         default = "/var/db/firebird"; # ubuntu is using /var/lib/firebird/2.1/data/.. ?
-+        type = types.str;
-         description = ''
-           Location containing data/ and system/ directories.
-           data/ stores the databases, system/ stores the password database security2.fdb.
+       httpListenAddress = mkOption {
++        type = nullOr str;
+         default = null;
+         example = "myserver:8080";
+         description = "ip:port or port for Virtuoso HTTP server to listen on.";
+       };
+ 
+       dirsAllowed = mkOption {
++        type = nullOr str; # XXX Maybe use a list in the future?
+         default = null;
+         example = "/www, /home/";
+         description = "A list of directories Virtuoso is allowed to access";
