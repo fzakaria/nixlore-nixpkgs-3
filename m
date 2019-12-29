@@ -1,27 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.prox-tv: init at 3.3.0
-Date: Sun, 29 Dec 2019 20:53:55 +0000
-Message-ID: <76640.rc361871626@nixpkgs.nixlore.dev>
-In-Reply-To: <76640.r336974681@nixpkgs.nixlore.dev>
-References: <76640@nixpkgs.nixlore.dev> <76640.r336974681@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2019 20:55:18 +0000
+Message-ID: <76640.r336974681@nixpkgs.nixlore.dev>
+In-Reply-To: <76640@nixpkgs.nixlore.dev>
+References: <76640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76640#discussion_r361871626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76640#pullrequestreview-336974681
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prox-tv/dependencies.patch b/pkgs/development/python-modules/prox-tv/dependencies.patch
-> @@ -0,0 +1,11 @@
-> [...]
-> +--- a/prox_tv/prox_tv_build.py
-> ++++ b/prox_tv/prox_tv_build.py
-> +@@ -109,6 +109,6 @@ ffi.set_source(
-> +     define_macros=[('NOMATLAB', 1)],
-> +     extra_compile_args=extra_compile_args,
-> +     extra_link_args=extra_link_args,
-> +-    libraries=['blas', 'lapack'],
-> ++    libraries=['openblas', 'blas', 'lapack', 'gfortran'],
-
-should this be upsteamed?
+otherwise LGTM
