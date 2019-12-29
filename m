@@ -1,77 +1,75 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] pythonPackages.requirements-detector: init at 0.6
-Date: Sun, 29 Dec 2019 02:16:47 +0000
-Message-ID: <76631.patch.3af635e0438c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] pythonPackages.pysmb: init at 1.1.28
+Date: Sun, 29 Dec 2019 02:16:48 +0000
+Message-ID: <76631.patch.46a30458849d@nixpkgs.nixlore.dev>
 In-Reply-To: <76631@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/3af635e0438cf1bc84828002c946fee4a8a4572b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/46a30458849d44e6bc1bd1e085dd62439f627bb2
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requirements-detector/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/requirements-detector/default.nix
+ .../python-modules/pysmb/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysmb/default.nix
 
-diff --git a/pkgs/development/python-modules/requirements-detector/default.nix b/pkgs/development/python-modules/requirements-detector/default.nix
+diff --git a/pkgs/development/python-modules/pysmb/default.nix b/pkgs/development/python-modules/pysmb/default.nix
 new file mode 100644
-index 000000000000..a0f312389f1a
+index 000000000000..07de522f7962
 --- /dev/null
-+++ b/pkgs/development/python-modules/requirements-detector/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/pysmb/default.nix
+@@ -0,0 +1,36 @@
 +{ buildPythonPackage
-+, fetchFromGitHub
-+, isPy27
++, fetchPypi
 +, lib
 +
 +# pythonPackages
-+, pytest
++, pyasn1
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "requirements-detector";
-+  version = "0.6";
-+  disabled = isPy27;
++  pname = "pysmb";
++  version = "1.1.28";
 +
-+  src = fetchFromGitHub {
-+    owner = "yuvadm";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "15s0n1lhkz0zwi33waqkkjipal3f7s45rxsj1bw89xpr4dj87qx5";
++  src = fetchPypi {
++    inherit pname version;
++    format = "setuptools";
++    extension = "zip";
++    sha256 = "0x44yq440c1j3xnl7qigz2fpfzhx68n9mbj7ps7rd0kj0plcmr2q";
 +  };
 +
-+  checkInputs = [
-+    pytest
++  propagatedBuildInputs = [
++    pyasn1
 +  ];
 +
-+  checkPhase = ''
-+    pytest
-+  '';
++  # Tests require Network Connectivity and a server up and running
++  #   https://github.com/miketeo/pysmb/blob/master/python3/tests/README_1st.txt
++  doCheck = false;
 +
 +  meta = {
-+    description = "Python tool to find and list requirements of a Python project";
-+    homepage = "https://github.com/landscapeio/requirements-detector";
-+    license = lib.licenses.mit;
++    description = "Experimental SMB/CIFS library written in Python to support file sharing between Windows and Linux machines";
++    homepage = "https://miketeo.net/wp/index.php/projects/pysmb";
++    license = lib.licenses.zlib;
 +    maintainers = with lib.maintainers; [
 +      kamadorueda
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c18bd4ef190..ee4451cd850e 100644
+index ee4451cd850e..54a689c95da2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5099,6 +5099,8 @@ in {
+@@ -1155,6 +1155,8 @@ in {
+     slurm = pkgs.slurm;
+   };
  
-   requests-http-signature = callPackage ../development/python-modules/requests-http-signature { };
- 
-+  requirements-detector = callPackage ../development/python-modules/requirements-detector { };
++  pysmb = callPackage ../development/python-modules/pysmb { };
 +
-   resampy = callPackage ../development/python-modules/resampy { };
+   pysmf = callPackage ../development/python-modules/pysmf { };
  
-   restructuredtext_lint = callPackage ../development/python-modules/restructuredtext_lint { };
+   pyspinel = callPackage ../development/python-modules/pyspinel {};
