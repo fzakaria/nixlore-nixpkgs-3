@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-swagger-ui: init at 3.20.9
-Date: Mon, 16 Dec 2019 16:00:49 +0000
-Message-ID: <62664.r332675319@nixpkgs.nixlore.dev>
-In-Reply-To: <62664@nixpkgs.nixlore.dev>
-References: <62664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reredirect: init at 0.2
+Date: Sun, 29 Dec 2019 15:57:24 +0000
+Message-ID: <62868.c569517920@nixpkgs.nixlore.dev>
+In-Reply-To: <62868@nixpkgs.nixlore.dev>
+References: <62868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62664#pullrequestreview-332675319
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62868#issuecomment-569517920
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+@GrahamcOfBorg eval
