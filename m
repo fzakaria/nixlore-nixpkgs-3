@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Tebreak, minia, last, bx-python, python-lzo
-Date: Sun, 29 Dec 2019 07:44:35 +0000
-Message-ID: <75900.c569483010@nixpkgs.nixlore.dev>
-In-Reply-To: <75900@nixpkgs.nixlore.dev>
-References: <75900@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 79: unbound-1.9.0: 1 advisory
+Date: Sun, 29 Dec 2019 08:29:20 +0000
+Message-ID: <76038.c569485398@nixpkgs.nixlore.dev>
+In-Reply-To: <76038@nixpkgs.nixlore.dev>
+References: <76038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75900#issuecomment-569483010
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76038#issuecomment-569485398
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build last minia python27Packages.python-lzo python37Packages.bx-python python37Packages.python-lzo python38Packages.bx-python python38Packages.python-lzo tebreak
+Hmm, I'd think that 19.03 is not supported anymore, though I guess easy fixes with very high severity might still be in scope.
