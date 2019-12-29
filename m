@@ -1,27 +1,38 @@
 From: "happy-river" <happy-river@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Sun, 29 Dec 2019 21:43:04 +0000
-Message-ID: <60788.rc361873953@nixpkgs.nixlore.dev>
-In-Reply-To: <60788.rc346662522@nixpkgs.nixlore.dev>
-References: <60788@nixpkgs.nixlore.dev> <60788.rc346662522@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2019 22:28:03 +0000
+Message-ID: <60788.c569547573@nixpkgs.nixlore.dev>
+In-Reply-To: <60788@nixpkgs.nixlore.dev>
+References: <60788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#discussion_r361873953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-569547573
 X-GitHub-Login: happy-river
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -0,0 +1,467 @@
-> [...]
-> +          mkdir -p $(dirname ${cfg.otpSecretFile})
-> +          bin/rake secret > ${cfg.otpSecretFile}
-> +        fi
-> +        if ! test -f ${cfg.vapidPrivateKeyFile}; then
-> +          mkdir -p $(dirname ${cfg.vapidPrivateKeyFile}) $(dirname ${cfg.vapidPublicKeyFile})
-> +          keypair=$(bin/rake webpush:generate_keys)
-> +          echo $keypair | grep Private | sed 's/^Private -> //' > ${cfg.vapidPrivateKeyFile}
-> +          echo $keypair | grep Public | sed 's/^Public  -> //' > ${cfg.vapidPublicKeyFile}
-
-Yes, it's fixed.
+I've now successfully created a Mastodon instance using this module and NixOps and a configuration that looks like this:
+```
+  tooter = { config, pkgs, ... }: {
+    services.mastodon = {
+      enable = true;
+      configureNginx = true;
+      localDomain = "example.com";
+      smtp = {
+        host = "smtp.example.org";
+        port = 587;
+        user = "user@mail.example.com";
+        fromAddress = "Administrator <admin@mail.example.com>";
+      };
+    };
+    networking.firewall.allowedTCPPorts = [ 80 443 ];
+  };
+```
+I deployed it, copied my SMTP password over, restarted it, used its web interface to create an account, and then needed to use `tootctl` to promote the account to an administrator.  But `tootctl` needs Mastodon's environment variables to be set up correctly, or it won't work.  My solution to that problem can be found in my [60788-tootctl branch](https://github.com/happy-river/nixpkgs/tree/60788-tootctl). It creates a shell script `mastodon-env` which sets up the environment for another command.  With that done, making an administrator account became:
+```
+$ nixops ssh -d mastodon tooter
+[root@tooter:~]# su - mastodon -s /bin/sh
+[mastodon@tooter:~]$ mastodon-env tootctl accounts modify myaccount --role admin
+```
+This works, but I'm open to better solutions.  One feature that might be added to `mastodon-env` is to make it optionally `cd` to the Mastodon package directory, which would be helpful if you want to use it to run any `rake` tasks.
