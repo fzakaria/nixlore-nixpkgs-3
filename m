@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncplay: 1.6.4 -> 1.6.4a, and upgrade dependency from Qt4 to Qt5
-Date: Fri, 20 Dec 2019 07:07:59 +0000
-Message-ID: <63882.merged.1576825679@nixpkgs.nixlore.dev>
-In-Reply-To: <63882@nixpkgs.nixlore.dev>
-References: <63882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kdeconnect: Added programs.kdeconnect option
+Date: Sun, 29 Dec 2019 15:21:13 +0000
+Message-ID: <63899.rc361856347@nixpkgs.nixlore.dev>
+In-Reply-To: <63899.patch.42af3b3ab733@nixpkgs.nixlore.dev>
+References: <63899@nixpkgs.nixlore.dev> <63899.patch.42af3b3ab733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63882
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63899#discussion_r361856347
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5361b333b8b991c1033773be448247d80bf786f7.
+> diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +  config=
+> +    let
+> +      cfg = config.programs.kdeconnect;
+> +    in mkIf cfg.enable {
+> +      environment.systemPackages = [cfg.package];
+
+Perhaps also add gsconnect to systemPackages, if desktop is gnome 3?
