@@ -1,15 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] certbot: 0.39.0 -> 1.0.0
-Date: Sun, 29 Dec 2019 18:40:34 +0000
-Message-ID: <75663.c569531156@nixpkgs.nixlore.dev>
-In-Reply-To: <75663@nixpkgs.nixlore.dev>
-References: <75663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
+Date: Sun, 29 Dec 2019 20:46:08 +0000
+Message-ID: <75798.rc361871266@nixpkgs.nixlore.dev>
+In-Reply-To: <75798.patch.15fb93ac4f9f@nixpkgs.nixlore.dev>
+References: <75798@nixpkgs.nixlore.dev> <75798.patch.15fb93ac4f9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75663#issuecomment-569531156
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#discussion_r361871266
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@makefu relaxed the version bounds for hass-nabucasa, tests still pass. Also upstreamed to https://github.com/NabuCasa/hass-nabucasa/pull/119 , PTAL.
+> diff --git a/pkgs/development/libraries/double-conversion/default.nix b/pkgs/development/libraries/double-conversion/default.nix
+> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>  
+> -  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
+> +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ];
+
+I've opened #76659 to address this.
