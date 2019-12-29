@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.conduit: 1.0.0 -> 1.4.0 and dependencies
-Date: Sun, 29 Dec 2019 11:56:28 +0000
-Message-ID: <74821.r336952880@nixpkgs.nixlore.dev>
-In-Reply-To: <74821@nixpkgs.nixlore.dev>
-References: <74821@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox kernel driver fail to build
+Date: Sun, 29 Dec 2019 13:00:24 +0000
+Message-ID: <74916.c569503281@nixpkgs.nixlore.dev>
+In-Reply-To: <74916@nixpkgs.nixlore.dev>
+References: <74916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74821#pullrequestreview-336952880
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74916#issuecomment-569503281
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Finally in the 19.09 channel now so I'll close. Re-open if the issue remains after updating.
