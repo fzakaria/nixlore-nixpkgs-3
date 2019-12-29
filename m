@@ -1,83 +1,15 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] pythonPackages.bandit: init at 1.6.2
-Date: Sun, 29 Dec 2019 02:16:56 +0000
-Message-ID: <76631.patch.ff892ee1f063@nixpkgs.nixlore.dev>
-In-Reply-To: <76631@nixpkgs.nixlore.dev>
-References: <76631@nixpkgs.nixlore.dev>
+Subject: Re: Vagrant broken by rubygems 3.1.2 upgrade: uninitialized constant I18n::Config (NameError)
+Date: Sun, 29 Dec 2019 02:34:57 +0000
+Message-ID: <76629.c569468190@nixpkgs.nixlore.dev>
+In-Reply-To: <76629@nixpkgs.nixlore.dev>
+References: <76629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/ff892ee1f063b4696a6a94983e0e986509e3cbf3
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76629#issuecomment-569468190
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bandit/default.nix         | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/bandit/default.nix
-
-diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
-new file mode 100644
-index 000000000000..64ef8ec53fa5
---- /dev/null
-+++ b/pkgs/development/python-modules/bandit/default.nix
-@@ -0,0 +1,44 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, lib
-+, isPy3k
-+
-+# pythonPackages
-+, GitPython
-+, pbr
-+, pyyaml
-+, six
-+, stevedore
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "bandit";
-+  version = "1.6.2";
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0rb034c99pyhb4a60z7f2kz40cjydhm8m9v2blaal1rmhlam7rs1";
-+  };
-+
-+  propagatedBuildInputs = [
-+    GitPython
-+    pbr
-+    pyyaml
-+    six
-+    stevedore
-+  ];
-+
-+  # Framework is Tox, tox performs 'pip install' inside the virtual-env
-+  #   and this requires Network Connectivity
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Security oriented static analyser for python code";
-+    homepage = "https://bandit.readthedocs.io/en/latest/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      kamadorueda
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7e195673080..759d3ecf0e21 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1670,6 +1670,8 @@ in {
- 
-   babelfish = callPackage ../development/python-modules/babelfish {};
- 
-+  bandit = callPackage ../development/python-modules/bandit {};
-+
-   basiciw = callPackage ../development/python-modules/basiciw {
-     inherit (pkgs) gcc wirelesstools;
-   };
+I note that the `vagrant --version` “smoke test” in `installCheckPhase` was not sufficient to catch this problem, although `vagrant version` would have. Perhaps `HOME="$(mktemp -d)" vagrant init --output - > /dev/null` would be even better?
