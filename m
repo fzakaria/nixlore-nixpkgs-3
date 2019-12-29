@@ -1,15 +1,16 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resilio-sync: 2.6.3 -> 2.6.4
-Date: Sun, 29 Dec 2019 21:47:25 +0000
-Message-ID: <76643.c569544831@nixpkgs.nixlore.dev>
-In-Reply-To: <76643@nixpkgs.nixlore.dev>
-References: <76643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nextcloud: 16.0.6 -> 16.0.7 [19.09]
+Date: Sun, 29 Dec 2019 21:47:51 +0000
+Message-ID: <76660.c569544869@nixpkgs.nixlore.dev>
+In-Reply-To: <76660@nixpkgs.nixlore.dev>
+References: <76660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76643#issuecomment-569544831
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76660#issuecomment-569544869
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked to `release-19.09` in e04700a944005c60606a6461ec5b25c710420653
+@GrahamcOfBorg build nextcloud
+That's basically just a check of the checksum
