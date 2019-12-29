@@ -1,12 +1,12 @@
 From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
-Date: Sun, 29 Dec 2019 11:52:42 +0000
-Message-ID: <75798.rc361844815@nixpkgs.nixlore.dev>
-In-Reply-To: <75798.rc361811930@nixpkgs.nixlore.dev>
-References: <75798@nixpkgs.nixlore.dev> <75798.rc361811930@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2019 12:08:55 +0000
+Message-ID: <75798.rc361845851@nixpkgs.nixlore.dev>
+In-Reply-To: <75798.rc361816107@nixpkgs.nixlore.dev>
+References: <75798@nixpkgs.nixlore.dev> <75798.rc361816107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#discussion_r361844815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#discussion_r361845851
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +  outputs = [ "out" "lib" "dev" ];
 > +
 > +  buildInputs = stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+> +
+> +  nativeBuildInputs = [ cmake ]
 
-This was a leftover from testing, removed.
+I just tried that. `enableShared` is still required though because the `preInstall` hook fails if shared don't get built, so this does not seem like a big win.
