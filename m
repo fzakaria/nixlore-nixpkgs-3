@@ -1,39 +1,32 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: ecdsa: 0.13.2 -> 0.13.3
-Date: Sun, 29 Dec 2019 18:52:40 +0000
-Message-ID: <76655.patch.7552d6cc2767@nixpkgs.nixlore.dev>
-In-Reply-To: <76655@nixpkgs.nixlore.dev>
-References: <76655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Packaging several async python web libraries / databases connectors
+Date: Sun, 29 Dec 2019 19:07:13 +0000
+Message-ID: <76652.c569533136@nixpkgs.nixlore.dev>
+In-Reply-To: <76652@nixpkgs.nixlore.dev>
+References: <76652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76655/commits/7552d6cc27676a6f0f8ac76e117dd812dfd2e139
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76652#issuecomment-569533136
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolving CVE-2019-14853 & CVE-2019-14859
+I ran `nix-review pr --package-regex=python37Packages 76652` to limit it to only python 3.7. For some reason the build gets stuck on uvloop tests (not related to this PR).
 
-(cherry picked from commit 6b125ada801cd2c6ab5ad067726d3fcdc70e62d2)
----
- pkgs/development/python-modules/ecdsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nix-review pr 76652` [1](https://github.com/Mic92/nix-review)
 
-diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
-index 95e1835198e0..825cc0df56ca 100644
---- a/pkgs/development/python-modules/ecdsa/default.nix
-+++ b/pkgs/development/python-modules/ecdsa/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "ecdsa";
--  version = "0.13.2";
-+  version = "0.13.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5c034ffa23413ac923541ceb3ac14ec15a0d2530690413bff58c12b80e56d884";
-+    sha256 = "163c80b064a763ea733870feb96f9dd9b92216cfcacd374837af18e4e8ec3d4d";
-   };
- 
-   # Only needed for tests
+  13 package were built:
+- python37Packages.aiocontextvars
+  - python37Packages.aiomysql
+  - python37Packages.aiosqlite
+  - python37Packages.aiounittest
+  - python37Packages.databases
+  - python37Packages.fastapi
+  - python37Packages.hstspreload
+  - python37Packages.httpx
+  - python37Packages.orm
+  - python37Packages.pydantic
+  - python37Packages.python-multipart
+  - python37Packages.starlette
+  - python37Packages.typesystem
