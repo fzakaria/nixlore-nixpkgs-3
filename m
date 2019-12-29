@@ -1,60 +1,64 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] pythonPackages.pyjks: init a 19.0.0
-Date: Sun, 29 Dec 2019 02:16:49 +0000
-Message-ID: <76631.patch.8b2b1d125db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] pythonPackages.oyaml: init at 0.9
+Date: Sun, 29 Dec 2019 02:16:50 +0000
+Message-ID: <76631.patch.4f8eba122ad4@nixpkgs.nixlore.dev>
 In-Reply-To: <76631@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/8b2b1d125db6fb1f0193005023721ef59f6a1fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631/commits/4f8eba122ad4677884be3dd02e41e480d5849546
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyjks/default.nix          | 37 +++++++++++++++++++
+ .../python-modules/oyaml/default.nix          | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyjks/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oyaml/default.nix
 
-diff --git a/pkgs/development/python-modules/pyjks/default.nix b/pkgs/development/python-modules/pyjks/default.nix
+diff --git a/pkgs/development/python-modules/oyaml/default.nix b/pkgs/development/python-modules/oyaml/default.nix
 new file mode 100644
-index 000000000000..d9e2074fb28a
+index 000000000000..e445086d0c76
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyjks/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/oyaml/default.nix
+@@ -0,0 +1,41 @@
 +{ buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, lib
 +
 +# pythonPackages
-+, pyasn1-modules
-+, pycryptodomex
-+, twofish
++, pytest
++, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyjks";
-+  version = "19.0.0";
++  pname = "oyaml";
++  version = "0.9";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "06h1cybsdj2wi0jf7igbr722xfm87crqn4g7m3bgrpxwi41b9rcw";
++  src = fetchFromGitHub {
++    owner = "wimglenn";
++    repo = "oyaml";
++    rev = "v${version}";
++    sha256 = "13xjdym0p0jh9bvyjsbhi4yznlp68bamy3xi4w5wpcrzlcq6cfh9";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pyasn1-modules
-+    pycryptodomex
-+    twofish
++    pyyaml
 +  ];
 +
-+  # Tests assume network connectivity
-+  doCheck = false;
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    pytest test_oyaml.py
++  '';
 +
 +  meta = {
-+    description = "Pure-Python Java Keystore (JKS) library";
-+    homepage = "https://github.com/kurtbrose/pyjks";
++    description = "Ordered YAML: drop-in replacement for PyYAML which preserves dict ordering";
++    homepage = "https://github.com/wimglenn/oyaml";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      kamadorueda
@@ -62,15 +66,15 @@ index 000000000000..d9e2074fb28a
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54a689c95da2..3ebc2cc00e48 100644
+index 3ebc2cc00e48..c6212ec6fb24 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2179,6 +2179,8 @@ in {
+@@ -2839,6 +2839,8 @@ in {
  
-   pyjet = callPackage ../development/python-modules/pyjet {};
+   oset = callPackage ../development/python-modules/oset { };
  
-+  pyjks = callPackage ../development/python-modules/pyjks {};
++  oyaml = callPackage ../development/python-modules/oyaml { };
 +
-   PyLD = callPackage ../development/python-modules/PyLD { };
+   pamela = callPackage ../development/python-modules/pamela { };
  
-   python-jose = callPackage ../development/python-modules/python-jose {};
+   paperspace = callPackage ../development/python-modules/paperspace { };
