@@ -1,27 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
-Date: Sun, 29 Dec 2019 17:14:49 +0000
-Message-ID: <75798.rc361862353@nixpkgs.nixlore.dev>
-In-Reply-To: <75798.patch.0aeacdeaae6f@nixpkgs.nixlore.dev>
-References: <75798@nixpkgs.nixlore.dev> <75798.patch.0aeacdeaae6f@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2019 17:32:47 +0000
+Message-ID: <75798.r336967287@nixpkgs.nixlore.dev>
+In-Reply-To: <75798@nixpkgs.nixlore.dev>
+References: <75798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#discussion_r361862353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#pullrequestreview-336967287
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/woff2/default.nix b/pkgs/development/web/woff2/default.nix
-> @@ -13,18 +13,25 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    propagatedBuildInputs = [ brotli ];
->  
-> -  # without this binaries only get built if shared libs are disable
-> -  patchPhase = ''
-> +  postPatch = if static then ''
-> +    sed 's@NAMES brolidec@NAMES brolidec_static@' -i cmake/FindBrotliDec.cmake
-> +    sed 's@NAMES brolienc@NAMES brolienc_static@' -i cmake/FindBrotliEnc.cmake
-
-This can be also reported.
+Some comments on `woff2` patches. In general, we are looking to upstream all patches to reduce maintenance burden. This should apply to pkgsStatic even more because it's not widely used at the moment.
