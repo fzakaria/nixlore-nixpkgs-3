@@ -1,85 +1,71 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.azure-keyvault-keys: init at 4.0.0
-Date: Mon, 30 Dec 2019 15:45:28 +0000
-Message-ID: <76705.patch.9476c5a0b02b@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.azure-keyvault-secrets: init at 4.0.0
+Date: Mon, 30 Dec 2019 15:45:29 +0000
+Message-ID: <76705.patch.4596a70fc48f@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/9476c5a0b02be9e7c8713ef54404ad98dd89ade3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/4596a70fc48f3099c5540fe764fee98fe3884a80
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-keyvault-keys/default.nix           | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-keyvault-keys/default.nix
+ .../azure-keyvault-secrets/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-keyvault-secrets/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-keys/default.nix b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
+diff --git a/pkgs/development/python-modules/azure-keyvault-secrets/default.nix b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
 new file mode 100644
-index 000000000000..34629e6eb48d
+index 000000000000..e2b40c29d850
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
-@@ -0,0 +1,47 @@
-+{ lib, buildPythonPackage, isPy27, fetchPypi
-+, aiohttp
++++ b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
+@@ -0,0 +1,33 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27
 +, azure-common
 +, azure-core
-+, azure-nspkg
-+, cryptography
 +, msrest
-+, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "azure-keyvault-keys";
++  pname = "azure-keyvault-secrets";
 +  version = "4.0.0";
 +  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "1l1fwm8plzr5zbv02nlvs0i8ssmd88cxm5lb19i54b3scci77hiq";
++    sha256 = "066p4x2ixasz6qbxss2ilchl73w1kh2nc32lgh8qygl3d90059lp";
 +  };
 +
 +  propagatedBuildInputs = [
 +    azure-common
 +    azure-core
 +    msrest
-+    cryptography
 +  ];
 +
-+  # requires relative paths to utilities in the mono-repo
++  # requires checkout from mono-repo
 +  doCheck = false;
-+  checkInputs = [ aiohttp pytestCheckHook ];
-+
-+  pythonImportsCheck = [
-+    "azure"
-+    "azure.core"
-+    "azure.common"
-+    "azure.keyvault"
-+    "azure.keyvault.keys"
-+  ];
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure Key Vault Keys Client Library for Python";
++    description = "Microsoft Azure Key Vault Secrets Client Library for Python";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d09709ed0e40..d415010f2ae5 100644
+index d415010f2ae5..a4936330ce4e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -284,6 +284,8 @@ in {
+@@ -286,6 +286,8 @@ in {
  
-   azure-keyvault = callPackage ../development/python-modules/azure-keyvault { };
+   azure-keyvault-keys = callPackage ../development/python-modules/azure-keyvault-keys { };
  
-+  azure-keyvault-keys = callPackage ../development/python-modules/azure-keyvault-keys { };
++  azure-keyvault-secrets = callPackage ../development/python-modules/azure-keyvault-secrets { };
 +
    azure-loganalytics = callPackage ../development/python-modules/azure-loganalytics { };
  
