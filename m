@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
-Date: Mon, 30 Dec 2019 01:03:04 +0000
-Message-ID: <76321.rc361882763@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2019 01:15:00 +0000
+Message-ID: <76321.rc361883310@nixpkgs.nixlore.dev>
 In-Reply-To: <76321.rc361440463@nixpkgs.nixlore.dev>
 References: <76321@nixpkgs.nixlore.dev> <76321.rc361440463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361882763
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361883310
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (
 > +      (python3.withPackages(ps: with ps; [ pyqt5 dbus-python sip ]))
 
-If that's ok resolve conversation, otherwise comment
+How do other `pyqt5` packages solve this issue?
