@@ -1,19 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rx: 0.2.0 -> 0.3.0
-Date: Mon, 30 Dec 2019 17:36:17 +0000
-Message-ID: <76703.c569743355@nixpkgs.nixlore.dev>
-In-Reply-To: <76703@nixpkgs.nixlore.dev>
-References: <76703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 5.6.1 -> 5.6.4
+Date: Mon, 30 Dec 2019 17:41:29 +0000
+Message-ID: <76711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76703#issuecomment-569743355
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76711
+X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (also apparently, meowhash supports only x86_64?)
+###### Motivation for this change
+Update of gradle to it's latest 5.6.x version. sha256 copied from https://services.gradle.org/distributions/gradle-5.6.4-bin.zip.sha256
 
-AFAICS yes. Currently testing the package on a x86_64-darwin to ensure that this still works :) 
+###### Things done
 
-@GrahamcOfBorg build rx
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @NeQuissimus (the package has no declared maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76711
+base-commit: 97da2d22fed6b55d331c565a5817e97d74063397
