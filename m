@@ -1,21 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirtk: enable tbb support for multithreading
-Date: Mon, 30 Dec 2019 14:22:59 +0000
-Message-ID: <76672.r337120693@nixpkgs.nixlore.dev>
-In-Reply-To: <76672@nixpkgs.nixlore.dev>
-References: <76672@nixpkgs.nixlore.dev>
+Subject: Re: useOSProber fails to detect (LVM-installed) OSes
+Date: Mon, 30 Dec 2019 14:33:28 +0000
+Message-ID: <76690.c569694842@nixpkgs.nixlore.dev>
+In-Reply-To: <76690@nixpkgs.nixlore.dev>
+References: <76690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76672#pullrequestreview-337120693
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76690#issuecomment-569694842
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine to me.  Thanks!
-
-Builds on other Linux.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Can you also paste the output of `linux-boot-prober /dev/mapper/vgubuntu-root` ?
