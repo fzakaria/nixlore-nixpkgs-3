@@ -1,69 +1,67 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] what: init at 0.5.1
-Date: Mon, 30 Dec 2019 11:41:14 +0000
-Message-ID: <76689.patch.014ffad4086e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/what: init
+Date: Mon, 30 Dec 2019 11:41:15 +0000
+Message-ID: <76689.patch.bf1726257864@nixpkgs.nixlore.dev>
 In-Reply-To: <76689@nixpkgs.nixlore.dev>
 References: <76689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76689/commits/014ffad4086e44f2317361d748cdca34a31bd2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76689/commits/bf1726257864b7772e56467abfddf89540cbeb30
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/what/default.nix | 30 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/networking/what/default.nix
+ nixos/modules/module-list.nix   |  1 +
+ nixos/modules/programs/what.nix | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 nixos/modules/programs/what.nix
 
-diff --git a/pkgs/tools/networking/what/default.nix b/pkgs/tools/networking/what/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 914f9a878b0c..2dc3378bf005 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -159,6 +159,7 @@
+   ./programs/wavemon.nix
+   ./programs/way-cooler.nix
+   ./programs/waybar.nix
++  ./programs/what.nix
+   ./programs/wireshark.nix
+   ./programs/x2goserver.nix
+   ./programs/xfs_quota.nix
+diff --git a/nixos/modules/programs/what.nix b/nixos/modules/programs/what.nix
 new file mode 100644
-index 000000000000..943ee07fd421
+index 000000000000..02e4eaba723f
 --- /dev/null
-+++ b/pkgs/tools/networking/what/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, fetchFromGitHub, rustPlatform }:
++++ b/nixos/modules/programs/what.nix
+@@ -0,0 +1,29 @@
++{ config, lib, pkgs, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "what";
-+  version = "0.5.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "imsnif";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1q926w6c4hhf6gim6dn3jfcibgj5zbsgwnf5crmh8wv6a8fg6pxg";
++let cfg = config.programs.what;
++in {
++  meta.maintainers = with maintainers; [ filalex77 ];
++
++  options = {
++    programs.what = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to add what to the global environment and configure a
++          setcap wrapper for it.
++        '';
++      };
++    };
 +  };
 +
-+  cargoSha256 = "1rixpljqddwhryddzni5l6m4sjyn1krrj0ig0rzc701am7srhg3a";
-+
-+  meta = with lib; {
-+    description = "A CLI utility for displaying current network utilization";
-+    longDescription = ''
-+      what sniffs a given network interface and records IP packet size, cross
-+      referencing it with the /proc filesystem on linux or lsof on MacOS. It is
-+      responsive to the terminal window size, displaying less info if there is
-+      no room for it. It will also attempt to resolve ips to their host name in
-+      the background using reverse DNS on a best effort basis.
-+    '';
-+    homepage = "https://github.com/imsnif/what";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ filalex77 ];
-+    platforms = platforms.unix;
++  config = mkIf cfg.enable {
++    environment.systemPackages = with pkgs; [ what ];
++    security.wrappers.what = {
++      source = "${pkgs.what}/bin/what";
++      capabilities = "cap_net_raw,cap_net_admin+ep";
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 921557ecd9c6..ebe7ef61b77e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7307,6 +7307,8 @@ in
-     libpsl = null;
-   };
- 
-+  what = callPackage ../tools/networking/what { };
-+
-   which = callPackage ../tools/system/which { };
- 
-   woeusb = callPackage ../tools/misc/woeusb { };
