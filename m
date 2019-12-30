@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python: vega_datasets: 0.7.0 -> 0.8.0
-Date: Mon, 30 Dec 2019 15:44:59 +0000
-Message-ID: <76705.patch.e61ff423c901@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python: venusian: 1.2.0 -> 3.0.0
+Date: Mon, 30 Dec 2019 15:45:00 +0000
+Message-ID: <76705.patch.33f7172c0d8e@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/e61ff423c9010458f927e43de26d88c563ca5078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/33f7172c0d8e0577a7746cb8a57c91ee4eb2186b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vega_datasets/default.nix | 4 ++--
+ pkgs/development/python-modules/venusian/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vega_datasets/default.nix b/pkgs/development/python-modules/vega_datasets/default.nix
-index 2d3dda551fbc..f028f85f3ec5 100644
---- a/pkgs/development/python-modules/vega_datasets/default.nix
-+++ b/pkgs/development/python-modules/vega_datasets/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/venusian/default.nix b/pkgs/development/python-modules/venusian/default.nix
+index f420d88e816e..fe22b42716df 100644
+--- a/pkgs/development/python-modules/venusian/default.nix
++++ b/pkgs/development/python-modules/venusian/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "vega_datasets";
--  version = "0.7.0";
-+  version = "0.8.0";
+   pname = "venusian";
+-  version = "1.2.0";
++  version = "3.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "20d490b417f84607eb5079400f608f2e9c135b7092bee10f6857f6d23136e459";
-+    sha256 = "db8883dab72b6f414e1fafdbf1e8db7543bba6ed77912a4e0c197d74fcfa1c20";
+-    sha256 = "64ec8285b80b110d0ae5db4280e90e31848a59db98db1aba4d7d46f48ce91e3e";
++    sha256 = "f6842b7242b1039c0c28f6feef29016e7e7dd3caaeb476a193acf737db31ee38";
    };
  
-   propagatedBuildInputs = [ pandas ];
+   checkInputs = [ pytest ];
