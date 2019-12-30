@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 30 Dec 2019 18:17:02 +0000
-Message-ID: <76705.c569753893@nixpkgs.nixlore.dev>
-In-Reply-To: <76705@nixpkgs.nixlore.dev>
-References: <76705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bochs: quote homepage URL in order to suit the new standards
+Date: Mon, 30 Dec 2019 18:18:48 +0000
+Message-ID: <76712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705#issuecomment-569753893
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76712
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolved merge conflicts, the conflicted packages seem to be building fine locally
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76712
+base-commit: 3a644e30b99bde0e6140f2f06c6dbef0de549e53
