@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pipenv: remove uncessary dependencies
-Date: Mon, 28 Oct 2019 07:56:54 +0000
-Message-ID: <48403.closed.1572249414@nixpkgs.nixlore.dev>
-In-Reply-To: <48403@nixpkgs.nixlore.dev>
-References: <48403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
+Date: Mon, 30 Dec 2019 11:52:20 +0000
+Message-ID: <48337.c569657353@nixpkgs.nixlore.dev>
+In-Reply-To: <48337@nixpkgs.nixlore.dev>
+References: <48337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48403
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-569657353
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@juskrey: Mhm, I just could confirm exactly this. I think we also need to disable last-modified if we provide an ETag from the store.
