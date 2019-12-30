@@ -1,39 +1,33 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.venusian: add pytestcov test dependency
-Date: Mon, 30 Dec 2019 15:45:37 +0000
-Message-ID: <76705.patch.2b1370a353be@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pythonPackages.cachetools: disable py2, abandoned upstream
+Date: Mon, 30 Dec 2019 15:45:38 +0000
+Message-ID: <76705.patch.62094862af27@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/2b1370a353be3826d69daf71b5d25f43e9161aff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/62094862af271fd5299ad9c03c4d0cd3aa63be66
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/venusian/default.nix | 3 ++-
+ pkgs/development/python-modules/cachetools/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/venusian/default.nix b/pkgs/development/python-modules/venusian/default.nix
-index fe22b42716df..fb81a79f10e3 100644
---- a/pkgs/development/python-modules/venusian/default.nix
-+++ b/pkgs/development/python-modules/venusian/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytest
-+, pytestcov
- }:
+diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
+index aac67a109cb1..dabd5cee60e9 100644
+--- a/pkgs/development/python-modules/cachetools/default.nix
++++ b/pkgs/development/python-modules/cachetools/default.nix
+@@ -1,8 +1,9 @@
+-{ stdenv, buildPythonPackage, fetchPypi }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy27 }:
  
  buildPythonPackage rec {
-@@ -13,7 +14,7 @@ buildPythonPackage rec {
-     sha256 = "f6842b7242b1039c0c28f6feef29016e7e7dd3caaeb476a193acf737db31ee38";
-   };
+   pname = "cachetools";
+   version = "4.0.0";
++  disabled = isPy27;
  
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytest pytestcov ];
- 
-   checkPhase = ''
-     pytest
+   src = fetchPypi {
+     inherit pname version;
