@@ -1,27 +1,24 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "blanky0230" <blanky0230@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoipupdate: Init the module
-Date: Sun, 29 Dec 2019 23:29:23 +0000
-Message-ID: <73767.rc361878803@nixpkgs.nixlore.dev>
-In-Reply-To: <73767.rc361042422@nixpkgs.nixlore.dev>
-References: <73767@nixpkgs.nixlore.dev> <73767.rc361042422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add support for tuxedo-keyboard LED backlighting.
+Date: Mon, 30 Dec 2019 21:46:33 +0000
+Message-ID: <73885.rc362104001@nixpkgs.nixlore.dev>
+In-Reply-To: <73885.rc361703962@nixpkgs.nixlore.dev>
+References: <73885@nixpkgs.nixlore.dev> <73885.rc361703962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73767#discussion_r361878803
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73885#discussion_r362104001
+X-GitHub-Login: blanky0230
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/geoipupdate.nix b/nixos/modules/services/misc/geoipupdate.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      startAt = "weekly";
-> +
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        ExecStart = "${pkgs.geoipupdate}/bin/geoipupdate -d /var/lib/GeoIP -f ${configFile}";
-> +
-> +        ProtectHome = true;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -944,6 +944,11 @@
+>      githubId = 5718007;
+>      name = "Bastian Köcher";
+>    };
+> +  blanky0230 = {
+> +    email = "blanky0230@gmail.com";
+> +    github = "blanky0230";
 
-Oh yes I forgot that :( as well as PrivateTmp
+Thanks! I wasn't aware that it now is required :)
