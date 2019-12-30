@@ -1,15 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: useOSProber fails to detect (LVM-installed) OSes
-Date: Mon, 30 Dec 2019 15:44:10 +0000
-Message-ID: <76690.c569714232@nixpkgs.nixlore.dev>
-In-Reply-To: <76690@nixpkgs.nixlore.dev>
-References: <76690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages: toggl-cli fix pendulum version bounds
+Date: Mon, 30 Dec 2019 15:44:33 +0000
+Message-ID: <76700.c569714320@nixpkgs.nixlore.dev>
+In-Reply-To: <76700@nixpkgs.nixlore.dev>
+References: <76700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76690#issuecomment-569714232
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76700#issuecomment-569714320
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That does output something. I'll update the gist.
+@GrahamcOfBorg build python3Packages.toggl-cli
