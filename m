@@ -1,31 +1,39 @@
-From: "phi-gamma" <phi-gamma@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[bisected]_Locale_broken_with_nixpkgs_on_Fedora_{29?= =?utf-8?q?=E2=80=A631}?=
-Date: Mon, 30 Dec 2019 09:50:09 +0000
-Message-ID: <60414.c569629329@nixpkgs.nixlore.dev>
-In-Reply-To: <60414@nixpkgs.nixlore.dev>
-References: <60414@nixpkgs.nixlore.dev>
+Subject: Re: Package request: manim
+Date: Mon, 30 Dec 2019 16:53:48 +0000
+Message-ID: <60284.c569732463@nixpkgs.nixlore.dev>
+In-Reply-To: <60284@nixpkgs.nixlore.dev>
+References: <60284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60414#issuecomment-569629329
-X-GitHub-Login: phi-gamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60284#issuecomment-569732463
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fwiw the problem persists in 19.09. Mutt is practically unusable.
+I tried using this package and got this error message:
 
-> What does $LOCALE_ARCHIVE points to in your case?
+```
+sh: latex: команда не найдена
+Traceback (most recent call last):
+  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/extract_scene.py", line 150, in main
+    scene = SceneClass(**scene_kwargs)
+  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/scene/scene.py", line 52, in __init__
+    self.construct()
+  File "1.py", line 20, in construct
+    title = TextMobject("This is some \\LaTeX")
+  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/mobject/svg/tex_mobject.py", line 144, in __init__
+    self, self.arg_separator.join(tex_strings), **kwargs
+  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/mobject/svg/tex_mobject.py", line 44, in __init__
+    self.template_tex_file_body
+  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/utils/tex_file_writing.py", line 19, in tex_to_svg_file
+    dvi_file = tex_to_dvi(tex_file)
+  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/utils/tex_file_writing.py", line 67, in tex_to_dvi
+    "See log output above or the log file: %s" % log_file)
+Exception: Latex error converting to dvi. See log output above or the log file: Tex/081b5f87a6472151.log
+```
 
-It is empty / undefined.
+Apparently manim tries to execute command latex without specifying absolute path to /nix/store/.../bin/latex.
 
-As mentioned above, this happens using nixpkgs on Fedora where
-there is no ``/run/current-system``. There exists a system ``locale-archive``
-but
-
-    $ LOCALE_ARCHIVE=/usr/lib/locale/locale-archive mutt
-
-does not fix the issue nor does
-
-    $ LOCALE_ARCHIVE=/nix/store/0lyi1vqhccvglrn2byvk3qa46isc4vd0-glibc-locales-2.27/lib/locale/locale-archive
-
-with any of the glibc related paths in the nix store.
+Update: As I understand now texlive.combined.scheme-full is omitted from propagatedBuildInputs intentionally to reduce the size of the dependencies. Adding it fixed the problem. Do you think manim has many usages without tex? My understanding is that users of manim will have tex installed anyway.
