@@ -1,15 +1,15 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "ldeck" <ldeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom package version upgrade
-Date: Mon, 30 Dec 2019 19:34:06 +0000
-Message-ID: <75183.c569773603@nixpkgs.nixlore.dev>
-In-Reply-To: <75183@nixpkgs.nixlore.dev>
-References: <75183@nixpkgs.nixlore.dev>
+Subject: Re: idea-ultimate-2019.2.4 dependencies couldn't be built
+Date: Mon, 30 Dec 2019 22:44:20 +0000
+Message-ID: <75171.c569818216@nixpkgs.nixlore.dev>
+In-Reply-To: <75171@nixpkgs.nixlore.dev>
+References: <75171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75183#issuecomment-569773603
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75171#issuecomment-569818216
+X-GitHub-Login: ldeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a [PR](#76716)
+A workaround was found on discourse: https://discourse.nixos.org/t/how-do-you-discover-the-override-attributes-for-a-derivation/5214/22
