@@ -1,28 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] sourcehut/update-4
-Date: Mon, 30 Dec 2019 06:24:58 +0000
-Message-ID: <76677.r336987767@nixpkgs.nixlore.dev>
-In-Reply-To: <76677@nixpkgs.nixlore.dev>
-References: <76677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam.chroot: add at-spi2-core
+Date: Mon, 30 Dec 2019 06:28:47 +0000
+Message-ID: <76686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76677#pullrequestreview-336987767
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76686
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-review fails on NixOS:
-```
-builder for '/nix/store/p3kl7qfmzjc7s7plfr8pj5bh3cva2m9f-python3.7-srht-0.54.4.drv' failed with exit code 1; last 10 log lines:
-  adding 'srht-0.54.4.dist-info/RECORD'
-  removing build/bdist.linux-x86_64/wheel
-  Finished executing setuptoolsBuildPhase
-  installing
-  Executing pipInstallPhase
-  /build/core.sr.ht/dist /build/core.sr.ht
-  Processing ./srht-0.54.4-py3-none-any.whl
-  Requirement already satisfied: pgpy in /nix/store/plp8hjsrlrjs2ky2vz1qdj4sn0crxbh6-python3.7-pgpy-0.5.2/lib/python3.7/site-packages (from srht==0.54.4) (0.5.1)
-  ERROR: Could not find a version that satisfies the requirement flask-login (from srht==0.54.4) (from versions: none)
-  ERROR: No matching distribution found for flask-login (from srht==0.54.4)
-```
+###### Motivation for this change
+
+Needed by CrossCode
+
+closes #76685
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76686
+base-commit: e1ee43f514fa8b510d8d3d142dc1ae83dee7716d
