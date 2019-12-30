@@ -1,38 +1,35 @@
-From: "Markus Ankenbrand" <markus@ankenbrand.me>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbass: 2.4.14 -> 2.4.15
-Date: Mon, 30 Dec 2019 12:57:14 +0000
-Message-ID: <76692.patch.049968223252@nixpkgs.nixlore.dev>
-In-Reply-To: <76692@nixpkgs.nixlore.dev>
-References: <76692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] findomain: init at 0.9.3
+Date: Mon, 30 Dec 2019 13:07:29 +0000
+Message-ID: <76693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76692/commits/04996822325249a620d44e9b40937499def27c26
-X-GitHub-Login: iimog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76693
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/libbass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/Edu4rdSHL/findomain/releases/tag/0.9.3
 
-diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
-index 3552e335feda..705609736ffe 100644
---- a/pkgs/development/libraries/audio/libbass/default.nix
-+++ b/pkgs/development/libraries/audio/libbass/default.nix
-@@ -9,13 +9,13 @@ let
-   allBass = {
-     bass = {
-       h = "bass.h";
--      version = "2.4.14";
-+      version = "2.4.15";
-       so = {
-         i686_linux = "libbass.so";
-         x86_64-linux = "x64/libbass.so";
-       };
-       urlpath = "bass24-linux.zip";
--      sha256 = "1nyzs08z0djyvz6jx1y9y99y0ksp4sxz9l2x43k1c9irls24xpfy";
-+      sha256 = "098vazhm7shnjxglzdrbwj68bpp0simn25vyjjz7l1f6ymrmia35";
-     };
- 
-     bass_fx = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76693)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76693
+base-commit: 15b6bd41f66d4277f982bdc86be925e99d43c332
