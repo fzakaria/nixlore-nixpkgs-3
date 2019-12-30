@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade python package: PyYAML
-Date: Mon, 30 Dec 2019 17:27:35 +0000
-Message-ID: <76564.c569741034@nixpkgs.nixlore.dev>
-In-Reply-To: <76564@nixpkgs.nixlore.dev>
-References: <76564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rx: 0.2.0 -> 0.3.0
+Date: Mon, 30 Dec 2019 17:28:52 +0000
+Message-ID: <76703.r337180686@nixpkgs.nixlore.dev>
+In-Reply-To: <76703@nixpkgs.nixlore.dev>
+References: <76703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76564#issuecomment-569741034
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76703#pullrequestreview-337180686
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update is in staging-next (da5a7381609f82df8bf0fb477dc4a12f7028ba73)
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
