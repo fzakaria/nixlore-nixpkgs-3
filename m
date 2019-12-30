@@ -1,30 +1,22 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.home-assistant: port to python
-Date: Mon, 30 Dec 2019 22:58:17 +0000
-Message-ID: <74126.rc362116533@nixpkgs.nixlore.dev>
-In-Reply-To: <74126.patch.631cbc3c418a@nixpkgs.nixlore.dev>
-References: <74126@nixpkgs.nixlore.dev> <74126.patch.631cbc3c418a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] stdenv, haskell: bonafied GHCJS cross compilation without stdenv.cc
+Date: Mon, 30 Dec 2019 22:58:19 +0000
+Message-ID: <74090.rc362116540@nixpkgs.nixlore.dev>
+In-Reply-To: <74090.patch.d8dd3014120a@nixpkgs.nixlore.dev>
+References: <74090@nixpkgs.nixlore.dev> <74090.patch.d8dd3014120a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74126#discussion_r362116533
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090#discussion_r362116540
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-> @@ -69,36 +69,49 @@ in {
-> [...]
-> +    with subtest("Toggle a binary sensor using MQTT"):
-> +        assert '"state": "off"' in hass.succeed(
-> +            "curl http://localhost:8123/api/states/binary_sensor.mqtt_binary_sensor -H 'x-ha-access: ${apiPassword}'"
-> +        )
-> +        hass.wait_until_succeeds(
-> +            "mosquitto_pub -V mqttv311 -t home-assistant/test -u homeassistant -P '${mqttPassword}' -m let_there_be_light"
-> +        )
-> +        assert '"state": "off"' in hass.succeed(
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -156,7 +160,9 @@ let
+>      "--libsubdir=\\$abi/\\$libname"
+>      (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
+>      (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
+> +  ] ++ optionals stdenv.hasCC [
 
-should be :
-```suggestion
-        assert '"state": "on"' in hass.succeed(
-```
+This is a little weird considering https://github.com/haskell/cabal/issues/6466. Isn't --with-gcc always needed for GHC?
