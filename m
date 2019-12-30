@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xserver.{desktopManager,windowManager}.default configuration breaks after upgrade to master
-Date: Mon, 30 Dec 2019 22:03:28 +0000
-Message-ID: <76684.c569809515@nixpkgs.nixlore.dev>
-In-Reply-To: <76684@nixpkgs.nixlore.dev>
-References: <76684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bemenu: 0.1.0 -> 0.3.0
+Date: Mon, 30 Dec 2019 22:23:16 +0000
+Message-ID: <76676.r337255714@nixpkgs.nixlore.dev>
+In-Reply-To: <76676@nixpkgs.nixlore.dev>
+References: <76676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76684#issuecomment-569809515
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76676#pullrequestreview-337255714
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, release notes are included in the pull request:
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/53843/files#diff-9fb30f84bbdfa273940339fa157a012e
-
-Also the module system should give you upgrade instruction when we fix the oversight. Could you test the patch above?
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
