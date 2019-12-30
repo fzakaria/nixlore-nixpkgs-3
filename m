@@ -1,15 +1,17 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoupgrade allows to specify only dates (startAt)
-Date: Mon, 30 Dec 2019 17:46:24 +0000
-Message-ID: <75861.c569746068@nixpkgs.nixlore.dev>
-In-Reply-To: <75861@nixpkgs.nixlore.dev>
-References: <75861@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_when_building_a_layered_docker_image,_ignore_it?= =?utf-8?q?_if_tar_encounters_cha=E2=80=A6?=
+Date: Mon, 30 Dec 2019 21:27:53 +0000
+Message-ID: <75911.c569801323@nixpkgs.nixlore.dev>
+In-Reply-To: <75911@nixpkgs.nixlore.dev>
+References: <75911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75861#issuecomment-569746068
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75911#issuecomment-569801323
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh true, having persistent option would be good. Or be able to specify something like 15 min after boot and then every day. Basically to have access to the systemd timer setting.
+> Could you reformat your commit message?
+
+Reformat it how? It's formatted according to the CONTRIBUTING.md unless there is a detail I'm missing.
