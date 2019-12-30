@@ -1,23 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bemenu: 0.1.0 -> 0.3.0
-Date: Mon, 30 Dec 2019 02:54:13 +0000
-Message-ID: <76676.r336990301@nixpkgs.nixlore.dev>
-In-Reply-To: <76676@nixpkgs.nixlore.dev>
-References: <76676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] treewide: structured-attrs fixes
+Date: Mon, 30 Dec 2019 03:22:09 +0000
+Message-ID: <76674.r336992654@nixpkgs.nixlore.dev>
+In-Reply-To: <76674@nixpkgs.nixlore.dev>
+References: <76674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76676#pullrequestreview-336990301
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76674#pullrequestreview-336992654
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-:+1: 
+Thanks!!
 
-I tested on all three backends (including x11).
-
-Btw, I am not using this package anymore so if you want to adopt @NilsIrl, you're welcome, since it seems there is still some issues with this package like you reported here: https://github.com/NixOS/nixpkgs/pull/60661#issuecomment-569542225
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
