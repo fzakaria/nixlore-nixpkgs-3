@@ -1,55 +1,34 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.keyringer: add importlib-metadata dependency
-Date: Mon, 30 Dec 2019 15:45:34 +0000
-Message-ID: <76705.patch.599fa2754bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.pgcli: remove prompt_tookit version bounds
+Date: Mon, 30 Dec 2019 15:45:35 +0000
+Message-ID: <76705.patch.8b4996eac28a@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/599fa2754bdf68d7b23260f2a1ce661dcc408ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/8b4996eac28aef0d292481f148f32f10e634e157
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/keyring/default.nix         | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/development/tools/database/pgcli/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
-index 9e3ac1781caa..1694b01b75ae 100644
---- a/pkgs/development/python-modules/keyring/default.nix
-+++ b/pkgs/development/python-modules/keyring/default.nix
-@@ -1,6 +1,12 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPy27
--, dbus-python, setuptools_scm, entrypoints, secretstorage
--, pytest, pytest-flake8 }:
-+{ lib, stdenv, buildPythonPackage, fetchPypi, isPy27, pythonOlder
-+, dbus-python
-+, entrypoints
-+, importlib-metadata
-+, pytest
-+, pytest-flake8
-+, secretstorage
-+, setuptools_scm
-+}:
+diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
+index 03f0ae3c444f..4038ad7010f6 100644
+--- a/pkgs/development/tools/database/pgcli/default.nix
++++ b/pkgs/development/tools/database/pgcli/default.nix
+@@ -19,6 +19,11 @@ buildPythonApplication rec {
+     pygments sqlparse pgspecial setproctitle keyring
+   ];
  
- buildPythonPackage rec {
-   pname = "keyring";
-@@ -16,12 +22,14 @@ buildPythonPackage rec {
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "prompt_toolkit>=2.0.6,<3.0.0" "prompt_toolkit"
++  '';
++
+   checkInputs = [ pytest mock ];
  
-   checkInputs = [ pytest pytest-flake8 ];
- 
--  propagatedBuildInputs = [ dbus-python entrypoints ] ++ stdenv.lib.optional stdenv.isLinux secretstorage;
-+  propagatedBuildInputs = [ dbus-python entrypoints ]
-+  ++ lib.optional stdenv.isLinux secretstorage
-+  ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
- 
-   # checks try to access a darwin path on linux
-   doCheck = false;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Store and access your passwords safely";
-     homepage    = "https://pypi.python.org/pypi/keyring";
-     license     = licenses.psfl;
+   # `test_application_name_db_uri` fails: https://github.com/dbcli/pgcli/issues/1104
