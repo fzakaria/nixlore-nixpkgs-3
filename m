@@ -1,55 +1,32 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] pythonPackages.libcloud: fix build
-Date: Mon, 30 Dec 2019 15:45:52 +0000
-Message-ID: <76705.patch.7942341ac0b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.argon2_cffi: fix src pname
+Date: Mon, 30 Dec 2019 15:45:53 +0000
+Message-ID: <76705.patch.4e649e883adf@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/7942341ac0b3b85003728d345cac0557219f79d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/4e649e883adf277587789dcc0153f8b8432f234a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libcloud/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/argon2_cffi/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/libcloud/default.nix b/pkgs/development/python-modules/libcloud/default.nix
-index 0fd025e32d29..3d505166e4ac 100644
---- a/pkgs/development/python-modules/libcloud/default.nix
-+++ b/pkgs/development/python-modules/libcloud/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv
-+{ lib
- , buildPythonPackage
- , fetchPypi
-+, isPy27
- , mock
- , pycrypto
- , requests
- , pytestrunner
- , pytest
- , requests-mock
-+, typing
- }:
+diff --git a/pkgs/development/python-modules/argon2_cffi/default.nix b/pkgs/development/python-modules/argon2_cffi/default.nix
+index c6a3decaf278..130a2c189170 100644
+--- a/pkgs/development/python-modules/argon2_cffi/default.nix
++++ b/pkgs/development/python-modules/argon2_cffi/default.nix
+@@ -15,7 +15,8 @@ buildPythonPackage rec {
+   version = "19.2.0";
  
- buildPythonPackage rec {
-@@ -19,14 +21,14 @@ buildPythonPackage rec {
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "argon2-cffi";
++    inherit version;
+     sha256 = "ffaa623eea77b497ffbdd1a51e941b33d3bf552c60f14dbee274c4070677bda3";
    };
  
-   checkInputs = [ mock pytest pytestrunner requests-mock ];
--  propagatedBuildInputs = [ pycrypto requests ];
-+  propagatedBuildInputs = [ pycrypto requests ] ++ lib.optionals isPy27 [ typing ];
- 
-   preConfigure = "cp libcloud/test/secrets.py-dist libcloud/test/secrets.py";
- 
-   # requires a certificates file
-   doCheck = false;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A unified interface to many cloud providers";
-     homepage = http://incubator.apache.org/libcloud/;
-     license = licenses.asl20;
