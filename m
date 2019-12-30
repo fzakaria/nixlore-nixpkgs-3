@@ -1,45 +1,38 @@
-From: "Tyler Benster" <tbenst@gmail.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] pythonPackages.tifffile: add missing dependency
-Date: Mon, 30 Dec 2019 15:45:59 +0000
-Message-ID: <76705.patch.3294887b2b8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.nbsmoke: add missing holoviews dependency
+Date: Mon, 30 Dec 2019 15:46:00 +0000
+Message-ID: <76705.patch.8ad15f159ad6@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/3294887b2b8b0b80523a8f5ff46c9f73e43b046d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/8ad15f159ad6c116779e1cd0e2e348659aad6255
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ba31a6835df40677095ffa952d3a2e07c95555a0)
 ---
- pkgs/development/python-modules/tifffile/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nbsmoke/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
-index 8aafc39fc344..02ca26960d04 100644
---- a/pkgs/development/python-modules/tifffile/default.nix
-+++ b/pkgs/development/python-modules/tifffile/default.nix
-@@ -1,6 +1,7 @@
--{ lib, fetchPypi, buildPythonPackage, isPy27
-+{ lib, fetchPypi, buildPythonPackage, isPy27, isPy3k
- , numpy, enum34, futures, pathlib
+diff --git a/pkgs/development/python-modules/nbsmoke/default.nix b/pkgs/development/python-modules/nbsmoke/default.nix
+index 4af60ba9b9ed..6fff7857565d 100644
+--- a/pkgs/development/python-modules/nbsmoke/default.nix
++++ b/pkgs/development/python-modules/nbsmoke/default.nix
+@@ -4,6 +4,7 @@
  , pytest
-+, imagecodecs-lite
- }:
+ , jupyter_client
+ , ipykernel
++, holoviews
+ , nbformat
+ , nbconvert
+ , pyflakes
+@@ -22,6 +23,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -24,10 +25,11 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ numpy ]
-     ++ lib.optionals isPy27 [ futures enum34 pathlib ];
-+    ++ lib.optionals isPy3k [ imagecodecs-lite ];
- 
-   meta = with lib; {
-     description = "Read and write image data from and to TIFF files.";
--    homepage = https://www.lfd.uci.edu/~gohlke/;
-+    homepage = "https://www.lfd.uci.edu/~gohlke/";
-     maintainers = [ maintainers.lebastr ];
-     license = licenses.bsd3;
-   };
+   propagatedBuildInputs = [
+     pytest
++    holoviews
+     jupyter_client
+     ipykernel
+     nbformat
