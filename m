@@ -1,43 +1,121 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rx: 0.2.0 -> 0.3.0
-Date: Mon, 30 Dec 2019 15:29:25 +0000
-Message-ID: <76703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rx: 0.2.0 -> 0.3.0
+Date: Mon, 30 Dec 2019 15:29:26 +0000
+Message-ID: <76703.patch.98224979fb2b@nixpkgs.nixlore.dev>
+In-Reply-To: <76703@nixpkgs.nixlore.dev>
+References: <76703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76703/commits/98224979fb2b0f04d2687324392aff53274d869e
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/cloudhead/rx/releases/tag/v0.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/qhlgwhvc0wlb2pnl5al8492l48j6gr51-rx-0.2.0	  37.3M
-/nix/store/phr7fafv1vgg86gh43fqnc51b5fdcral-rx-0.3.0	  37.0M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @minijackson
-
+- Remove "--features" invocations
+- Refactor some meta attributes
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76703)
+ pkgs/applications/graphics/rx/default.nix | 93 ++++++++++-------------
+ 1 file changed, 40 insertions(+), 53 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/76703
-base-commit: 97da2d22fed6b55d331c565a5817e97d74063397
+diff --git a/pkgs/applications/graphics/rx/default.nix b/pkgs/applications/graphics/rx/default.nix
+index 4e8519d17b67..92dc8291b72e 100644
+--- a/pkgs/applications/graphics/rx/default.nix
++++ b/pkgs/applications/graphics/rx/default.nix
+@@ -3,56 +3,43 @@
+ , xorg ? null
+ , vulkan-loader ? null }:
+ 
+-assert stdenv.isLinux -> xorg != null;
+-assert stdenv.isLinux -> vulkan-loader != null;
+-
+-let
+-    graphicsBackend = if stdenv.isDarwin then "metal" else "vulkan";
+-in
+-  with stdenv.lib;
+-  rustPlatform.buildRustPackage rec {
+-    pname = "rx";
+-    version = "0.2.0";
+-
+-    src = fetchFromGitHub {
+-      owner = "cloudhead";
+-      repo = pname;
+-      rev = "v${version}";
+-      sha256 = "0f6cw8zqr45bprj8ibhp89bb2a077g4zinfrdn943csdmh47qzcl";
+-    };
+-
+-    cargoSha256 = "05bqsw0nw24xysq86qa3hx9b5ncf50wfxsgpy388yrs2dfnphwlx";
+-
+-    nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
+-
+-    buildInputs = optionals stdenv.isLinux
+-    (with xorg; [
+-      # glfw-sys dependencies:
+-      libX11 libXrandr libXinerama libXcursor libXi libXext
+-    ]);
+-
+-    cargoBuildFlags = [ "--features=${graphicsBackend}" ];
+-
+-    # TODO: better to factor that into the rust platform
+-    checkPhase = ''
+-      runHook preCheck
+-      echo "Running cargo test"
+-      cargo test --features=${graphicsBackend}
+-      runHook postCheck
+-    '';
+-
+-    postInstall = optional stdenv.isLinux ''
+-      mkdir -p $out/share/applications
+-      cp $src/rx.desktop $out/share/applications
+-      wrapProgram $out/bin/rx --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
+-    '';
+-
+-    meta = {
+-      description = "Modern and extensible pixel editor implemented in Rust";
+-      homepage = "https://cloudhead.io/rx/";
+-      license = licenses.gpl3;
+-      maintainers = with maintainers; [ minijackson ];
+-      platforms   = with platforms; (linux ++ darwin ++ windows);
+-      inherit version;
+-    };
+-  }
++with stdenv.lib;
++
++rustPlatform.buildRustPackage rec {
++  pname = "rx";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "cloudhead";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0mhpq9x54d884ydmfv1358sgc4jc7bghfx2y0k7p879hyyxr52v1";
++  };
++
++  cargoSha256 = "0fnrgijfkvapj1yyy9grnqh2vkciisf029af0gfwyzsxzdi62gg5";
++
++  nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
++
++  buildInputs = optionals stdenv.isLinux
++  (with xorg; [
++    # glfw-sys dependencies:
++    libX11 libXrandr libXinerama libXcursor libXi libXext
++  ]);
++
++  # FIXME: GLFW (X11) requires DISPLAY env variable for all tests
++  doCheck = false;
++
++  postInstall = optional stdenv.isLinux ''
++    mkdir -p $out/share/applications
++    cp $src/rx.desktop $out/share/applications
++    wrapProgram $out/bin/rx --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
++  '';
++
++  meta = {
++    description = "Modern and extensible pixel editor implemented in Rust";
++    homepage = "https://cloudhead.io/rx/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ minijackson ];
++    platforms = platforms.all;
++  };
++}
