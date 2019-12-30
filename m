@@ -1,32 +1,42 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffsend: 0.2.57 -> 0.2.58
-Date: Mon, 30 Dec 2019 01:00:23 +0000
-Message-ID: <76675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffsend: 0.2.57 -> 0.2.58
+Date: Mon, 30 Dec 2019 01:00:24 +0000
+Message-ID: <76675.patch.8e1c6841af87@nixpkgs.nixlore.dev>
+In-Reply-To: <76675@nixpkgs.nixlore.dev>
+References: <76675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76675/commits/8e1c6841af8715e3968a73657f2ae25891883f99
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-https://github.com/timvisee/ffsend/releases/tag/v0.2.58
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76675
-base-commit: 1a9fcf4f344cf50d490b97385213819800c34c87
+ pkgs/tools/misc/ffsend/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
+index d0c389f31f9f..bb10bfe2ec76 100644
+--- a/pkgs/tools/misc/ffsend/default.nix
++++ b/pkgs/tools/misc/ffsend/default.nix
+@@ -16,16 +16,16 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   pname = "ffsend";
+-  version = "0.2.57";
++  version = "0.2.58";
+ 
+   src = fetchFromGitLab {
+     owner = "timvisee";
+     repo = "ffsend";
+     rev = "v${version}";
+-    sha256 = "04y3mnh77g8mvcikp3m0a20vz180fzv847z8xjnz97ynhrbp3q94";
++    sha256 = "0yqigqh5vldzmp7wc1mxi5a4bxzm81xycx5h0ghak74vbjibps49";
+   };
+ 
+-  cargoSha256 = "19w1lwvp54fjl1ll5pay5grfgj4zs2idqiqppxhksf61az6knql9";
++  cargoSha256 = "1wwdnm6a5g4gpd1f89qii8v4f6mcfc1bif1v6mdlcbrpwax5skh4";
+ 
+   nativeBuildInputs = [ cmake pkgconfig installShellFiles ];
+   buildInputs = [ openssl ]
