@@ -1,27 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
-Date: Mon, 30 Dec 2019 03:13:17 +0000
-Message-ID: <76321.rc361890947@nixpkgs.nixlore.dev>
-In-Reply-To: <76321.rc361440463@nixpkgs.nixlore.dev>
-References: <76321@nixpkgs.nixlore.dev> <76321.rc361440463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.54.0.91 -> 8.55.0.123
+Date: Mon, 30 Dec 2019 04:40:40 +0000
+Message-ID: <76419.r336999047@nixpkgs.nixlore.dev>
+In-Reply-To: <76419@nixpkgs.nixlore.dev>
+References: <76419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361890947
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76419#pullrequestreview-336999047
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/qpaeq.nix b/pkgs/servers/pulseaudio/qpaeq.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +in
-> +mkDerivation rec {
-> +  pname = "qpaeq";
-> +  inherit (pulseaudio) version src;
-> +
-> +  buildInputs = [
-> +    (
-> +      (python3.withPackages(ps: with ps; [ pyqt5 dbus-python sip ]))
+Approved.
 
-Fixed
+Launch fine. Tested video, sound and call test. Everything still fine.
+
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
