@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python: transaction: 2.4.0 -> 3.0.0
-Date: Mon, 30 Dec 2019 15:44:46 +0000
-Message-ID: <76705.patch.f054f498400b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python: trio: 0.12.1 -> 0.13.0
+Date: Mon, 30 Dec 2019 15:44:47 +0000
+Message-ID: <76705.patch.47d5b8158973@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/f054f498400b285f0893727a2c039c802d771925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/47d5b8158973782a04c1e1c7f0bbfdaba6fc9827
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/transaction/default.nix | 4 ++--
+ pkgs/development/python-modules/trio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/transaction/default.nix b/pkgs/development/python-modules/transaction/default.nix
-index 20f124854354..0ed6f84ff302 100644
---- a/pkgs/development/python-modules/transaction/default.nix
-+++ b/pkgs/development/python-modules/transaction/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index 458a580a170b..11f3c94aece3 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -18,12 +18,12 @@
  
  buildPythonPackage rec {
-   pname = "transaction";
--  version = "2.4.0";
-+  version = "3.0.0";
+   pname = "trio";
+-  version = "0.12.1";
++  version = "0.13.0";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "17wz1y524ca07vr03yddy8dv0gbscs06dbdywmllxv5rc725jq3j";
-+    sha256 = "3b0ad400cb7fa25f95d1516756c4c4557bb78890510f69393ad0bd15869eaa2d";
+-    sha256 = "0wnnrs36arvimrfgrlbpjw3nx7lppx43yvk2b380ivv69h52i6hl";
++    sha256 = "f1cf00054ad974c86d9b7afa187a65d79fd5995340abe01e8e4784d86f4acb30";
    };
  
-   propagatedBuildInputs = [ zope_interface mock ];
+   checkInputs = [ astor pytest pyopenssl trustme jedi pylint yapf ];
