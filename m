@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system: socket unit restart logic
-Date: Tue, 26 Nov 2019 12:38:03 +0000
-Message-ID: <33661.closed.1574771883@nixpkgs.nixlore.dev>
-In-Reply-To: <33661@nixpkgs.nixlore.dev>
-References: <33661@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-pro no longer works on unstable
+Date: Mon, 30 Dec 2019 21:01:09 +0000
+Message-ID: <33619.c569795331@nixpkgs.nixlore.dev>
+In-Reply-To: <33619@nixpkgs.nixlore.dev>
+References: <33619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33661
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-569795331
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+in case anyone else ends up here
+https://github.com/nixos-rocm/nixos-rocm
