@@ -1,31 +1,79 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] buildsrht: fix build
-Date: Mon, 30 Dec 2019 02:09:57 +0000
-Message-ID: <76677.patch.9401dcc3607b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] srht: drop flask_login
+Date: Mon, 30 Dec 2019 02:09:58 +0000
+Message-ID: <76677.patch.1360a0303d28@nixpkgs.nixlore.dev>
 In-Reply-To: <76677@nixpkgs.nixlore.dev>
 References: <76677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76677/commits/9401dcc3607b0368553dee39921f2bee279d141c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76677/commits/1360a0303d28ba5f5531f83f2ebafdbfb5429e1e
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/builds.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../version-management/sourcehut/core.nix        | 16 +++-------------
+ .../version-management/sourcehut/dispatch.nix    |  3 +--
+ 2 files changed, 4 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
-index 0711dda52d26..07935336c1e2 100644
---- a/pkgs/applications/version-management/sourcehut/builds.nix
-+++ b/pkgs/applications/version-management/sourcehut/builds.nix
-@@ -11,7 +11,7 @@ let
-     pname = "builds-sr-ht-worker";
-     goPackagePath = "git.sr.ht/~sircmpwn/builds.sr.ht/worker";
+diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
+index 67486bd28f3a..9c1a04c1a961 100644
+--- a/pkgs/applications/version-management/sourcehut/core.nix
++++ b/pkgs/applications/version-management/sourcehut/core.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchgit, fetchNodeModules, buildPythonPackage
+ , pgpy, flask, bleach, misaka, humanize, markdown, psycopg2, pygments, requests
+-, sqlalchemy, flask_login, beautifulsoup4, sqlalchemy-utils, celery, alembic
++, sqlalchemy, cryptography, beautifulsoup4, sqlalchemy-utils, celery, alembic
+ , importlib-metadata
+ , sassc, nodejs
+ , writeText }:
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     pygments
+     requests
+     sqlalchemy
+-    flask_login
++    cryptography
+     beautifulsoup4
+     sqlalchemy-utils
  
--    modSha256 = "1jm259ncw8dgqp0fqbjn30c4y3v3vwqj41gfh99jx30bwlmpgfax";
-+    modSha256 = "1dwp87zsbh4a48q0pacssy329kchrd4sa47c5a1k8smbqn078424";
-   };
- in buildPythonPackage rec {
-   inherit version;
+@@ -57,17 +57,7 @@ buildPythonPackage rec {
+     cp -r ${node_modules} srht/node_modules
+   '';
+ 
+-  preCheck = let
+-    config = writeText "config.ini" ''
+-      [webhooks]
+-      private-key=K6JupPpnr0HnBjelKTQUSm3Ro9SgzEA2T2Zv472OvzI=
+-
+-      [meta.sr.ht]
+-      origin=http://meta.sr.ht.local
+-    '';
+-  in ''
+-    cp -f ${config} config.ini
+-  '';
++  dontUseSetuptoolsCheck = true;
+ 
+   meta = with stdenv.lib; {
+     homepage = https://git.sr.ht/~sircmpwn/srht;
+diff --git a/pkgs/applications/version-management/sourcehut/dispatch.nix b/pkgs/applications/version-management/sourcehut/dispatch.nix
+index ca9c2ac0074d..a078c5acb4f3 100644
+--- a/pkgs/applications/version-management/sourcehut/dispatch.nix
++++ b/pkgs/applications/version-management/sourcehut/dispatch.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchgit, buildPythonPackage
+ , python
+-, srht, pyyaml, PyGithub, cryptography }:
++, srht, pyyaml, PyGithub }:
+ 
+ buildPythonPackage rec {
+   pname = "dispatchsrht";
+@@ -22,7 +22,6 @@ buildPythonPackage rec {
+     srht
+     pyyaml
+     PyGithub
+-    cryptography
+   ];
+ 
+   preBuild = ''
