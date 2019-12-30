@@ -1,37 +1,33 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Revert "python: ase: 3.17.0 -> 3.18.1"
-Date: Mon, 30 Dec 2019 15:46:20 +0000
-Message-ID: <76705.patch.eafae36fa7ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] pythonPackages.breathe: python2 no longer supported
+Date: Mon, 30 Dec 2019 15:46:21 +0000
+Message-ID: <76705.patch.2efeffb97b8d@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/eafae36fa7ae06e3deb26bc73366ace215d618de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/2efeffb97b8d41457bc19ca74b03c43c816690fe
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was a frozen version, wasn't meant to be bumped
 ---
- pkgs/development/python-modules/ase/3.17.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/breathe/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ase/3.17.nix b/pkgs/development/python-modules/ase/3.17.nix
-index dc251ac2ab22..3a466170c77c 100644
---- a/pkgs/development/python-modules/ase/3.17.nix
-+++ b/pkgs/development/python-modules/ase/3.17.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/breathe/default.nix b/pkgs/development/python-modules/breathe/default.nix
+index cb049b659430..d2b19ae8650f 100644
+--- a/pkgs/development/python-modules/breathe/default.nix
++++ b/pkgs/development/python-modules/breathe/default.nix
+@@ -1,8 +1,9 @@
+-{ lib, fetchPypi, buildPythonPackage, docutils, six, sphinx, isPy3k }:
++{ lib, fetchPypi, buildPythonPackage, docutils, six, sphinx, isPy3k, isPy27 }:
  
  buildPythonPackage rec {
-   pname = "ase";
--  version = "3.18.1";
-+  version = "3.17.0";
+   version = "4.14.0";
+   pname = "breathe";
++  disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e21948dbf79011cc796d772885a8aafb255a6f365d112fe6a3bd26198c6cac7f";
-+    sha256 = "1d4gxypaahby45zcpl0rffcn2z7n55dg9lcd8sv6jjsmbbf9vr4g";
-   };
- 
-   propagatedBuildInputs = [ numpy scipy matplotlib flask pillow psycopg2 ];
