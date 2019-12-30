@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python: tld: 0.9.8 -> 0.11.9
-Date: Mon, 30 Dec 2019 15:44:45 +0000
-Message-ID: <76705.patch.99d664e2f841@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python: transaction: 2.4.0 -> 3.0.0
+Date: Mon, 30 Dec 2019 15:44:46 +0000
+Message-ID: <76705.patch.f054f498400b@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/99d664e2f841d505c3b45c34abf572a1a32150e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/f054f498400b285f0893727a2c039c802d771925
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tld/default.nix | 4 ++--
+ pkgs/development/python-modules/transaction/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
-index 719ea78b7324..5e7380f7bb3b 100644
---- a/pkgs/development/python-modules/tld/default.nix
-+++ b/pkgs/development/python-modules/tld/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/transaction/default.nix b/pkgs/development/python-modules/transaction/default.nix
+index 20f124854354..0ed6f84ff302 100644
+--- a/pkgs/development/python-modules/transaction/default.nix
++++ b/pkgs/development/python-modules/transaction/default.nix
+@@ -8,11 +8,11 @@
  
- python.pkgs.buildPythonPackage rec {
-   pname   = "tld";
--  version = "0.9.8";
-+  version = "0.11.9";
+ buildPythonPackage rec {
+   pname = "transaction";
+-  version = "2.4.0";
++  version = "3.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5963b22029e632a17bde87e35a19dc8c5b17266fb8c58e4d550d5593307e3a72";
-+    sha256 = "c5fe79df74b68ebc33406dfadc69f6484dee8005035a129fdb40b8fabfd06e9f";
+-    sha256 = "17wz1y524ca07vr03yddy8dv0gbscs06dbdywmllxv5rc725jq3j";
++    sha256 = "3b0ad400cb7fa25f95d1516756c4c4557bb78890510f69393ad0bd15869eaa2d";
    };
  
-   propagatedBuildInputs = with python.pkgs; [ six ];
+   propagatedBuildInputs = [ zope_interface mock ];
