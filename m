@@ -1,34 +1,35 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] smu: Do not use DESTDIR
-Date: Mon, 30 Dec 2019 00:35:47 +0000
-Message-ID: <76674.patch.db89a2ce38ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] libsForQt5.phonon-backend-gstreamer: remove DESTDIR
+Date: Mon, 30 Dec 2019 00:35:48 +0000
+Message-ID: <76674.patch.0ea38bd65a37@nixpkgs.nixlore.dev>
 In-Reply-To: <76674@nixpkgs.nixlore.dev>
 References: <76674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76674/commits/db89a2ce38ac85820c8e56d44faecd567279c3c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76674/commits/0ea38bd65a3742026d0ecd948ebd8e5c2f4107ae
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/65718
+Originally introduced in 128901e09fd7cdd8f1fd8af2753dba54bf86c0f1,
+it no longer appears to be necessary.
 ---
- pkgs/tools/text/smu/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/phonon/backends/gstreamer.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/tools/text/smu/default.nix b/pkgs/tools/text/smu/default.nix
-index a80a6d3d799b..50bceb4fcb34 100644
---- a/pkgs/tools/text/smu/default.nix
-+++ b/pkgs/tools/text/smu/default.nix
-@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
-   # _FORTIFY_SOURCE requires compiling with optimization (-O)
-   NIX_CFLAGS_COMPILE = "-O";
+diff --git a/pkgs/development/libraries/phonon/backends/gstreamer.nix b/pkgs/development/libraries/phonon/backends/gstreamer.nix
+index d9267827e779..20723322c1db 100644
+--- a/pkgs/development/libraries/phonon/backends/gstreamer.nix
++++ b/pkgs/development/libraries/phonon/backends/gstreamer.nix
+@@ -52,10 +52,6 @@ stdenv.mkDerivation rec {
+     qtx11extras
+   ];
  
--  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
- 
-   meta = with lib; {
-     description = "simple markup - markdown like syntax";
+-  # cleanup: the build system creates (empty) $out/$out/share/icons (double prefix)
+-  # if DESTDIR is unset
+-  DESTDIR="/";
+-
+   nativeBuildInputs = [
+     cmake
+     pkgconfig
