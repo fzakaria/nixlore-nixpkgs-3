@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Additional redwax modules
-Date: Mon, 30 Dec 2019 21:01:18 +0000
-Message-ID: <76417.c569795365@nixpkgs.nixlore.dev>
-In-Reply-To: <76417@nixpkgs.nixlore.dev>
-References: <76417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afl: 2.52b -> 2.56b
+Date: Mon, 30 Dec 2019 22:10:45 +0000
+Message-ID: <76138.c569810926@nixpkgs.nixlore.dev>
+In-Reply-To: <76138@nixpkgs.nixlore.dev>
+References: <76138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76417#issuecomment-569795365
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76138#issuecomment-569810926
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dirkx I threw together a nixos test. Generally we don't make nixos tests for packages, just modules, unless there is a pressing need. *Personally* I think we should have tests for packages which do cool things like this one... :sunglasses: but I'll leave that decision up to someone else. Take a look and see if my test makes sense based on your pastebin: https://github.com/NixOS/nixpkgs/compare/master...aanderse:redwax
+> Thanks for updating the README, etc too. Approved.
 
-**NOTE:** There have been some [changes](https://github.com/NixOS/nixpkgs/pull/73113) to the `httpd` module since you created your PR so the configuration I have is a little bit off what you had.
+Heh, note how I abandoned the whole thing entirely in the AFL++ PR #76645 in favour of a bruteforce blanket solution that shouldn't need continued manual tinkering. Might bring this back to AFL some day.
