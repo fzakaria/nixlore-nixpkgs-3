@@ -1,19 +1,39 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: useOSProber fails to detect (LVM-installed) OSes
-Date: Mon, 30 Dec 2019 15:48:32 +0000
-Message-ID: <76690.c569715174@nixpkgs.nixlore.dev>
-In-Reply-To: <76690@nixpkgs.nixlore.dev>
-References: <76690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.haka: port to python
+Date: Mon, 30 Dec 2019 15:59:06 +0000
+Message-ID: <76707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76690#issuecomment-569715174
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76707
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The offending code is here: 
+###### Motivation for this change
+#72828
 
-https://github.com/NixOS/nixpkgs/blob/release-19.09/nixos/modules/system/boot/loader/grub/install-grub.pl#L518-L522
+###### Things done
 
-I don't see why it wouldn't run.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tvestelind
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76707)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76707
+base-commit: 9bc8e546c9ff38ece6f178a88055e19d16f872c9
