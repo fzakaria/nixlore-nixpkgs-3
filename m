@@ -1,43 +1,59 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pythonPackages.jupyter_console: fix prompt_toolkit vers bounds
-Date: Mon, 30 Dec 2019 15:46:15 +0000
-Message-ID: <76705.patch.90dd23566639@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] awscli: fix build
+Date: Mon, 30 Dec 2019 15:46:16 +0000
+Message-ID: <76705.patch.fe058ee1ed7a@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/90dd23566639665410cfb7beec832035854b09ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/fe058ee1ed7aaaac30c54386bd2aa0b2994d6160
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/jupyter_console/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/tools/admin/awscli/default.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_console/default.nix b/pkgs/development/python-modules/jupyter_console/default.nix
-index f8cf8b3076a7..9200e004d0c6 100644
---- a/pkgs/development/python-modules/jupyter_console/default.nix
-+++ b/pkgs/development/python-modules/jupyter_console/default.nix
-@@ -20,7 +20,6 @@ buildPythonPackage rec {
-     sha256 = "308ce876354924fb6c540b41d5d6d08acfc946984bf0c97777c1ddcb42e0b2f5";
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index b3af7f9bd6e5..f38d4cd1a1d6 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -7,20 +7,30 @@
+ let
+   py = python3.override {
+     packageOverrides = self: super: {
+-      colorama = super.colorama.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.4.1";
++      rsa = super.rsa.overridePythonAttrs (oldAttrs: rec {
++        version = "3.4.2";
+         src = oldAttrs.src.override {
+           inherit version;
+-          sha256 = "05eed71e2e327246ad6b38c540c4a3117230b19679b875190486ddd2d721422d";
++          sha256 = "25df4e10c263fb88b5ace923dd84bf9aa7f5019687b5e55382ffcdb8bede9db5";
+         };
+       });
+-      rsa = super.rsa.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.4.2";
++
++      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
++        version = "5.1.2";
+         src = oldAttrs.src.override {
+           inherit version;
+-          sha256 = "25df4e10c263fb88b5ace923dd84bf9aa7f5019687b5e55382ffcdb8bede9db5";
++          sha256 = "1r5faspz73477hlbjgilw05xsms0glmsa371yqdd26znqsvg1b81";
+         };
+       });
++
++      colorama = super.colorama.overridePythonAttrs (oldAttrs: rec {
++        version = "0.4.1";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "0ba247bx5pc60hcpbf3rjsqk0whilg241i9qdfnlcwij5qgdgvh5";
++        };
++      });
++
+     };
    };
  
--  checkInputs = [ nose ];
-   propagatedBuildInputs = [
-     jupyter_client
-     ipython
-@@ -28,6 +27,12 @@ buildPythonPackage rec {
-     prompt_toolkit
-     pygments
-   ];
-+  checkInputs = [ nose ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "prompt_toolkit>=2.0.0,<2.1.0" "prompt_toolkit"
-+  '';
- 
-   # ValueError: underlying buffer has been detached
-   doCheck = false;
