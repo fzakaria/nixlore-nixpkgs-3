@@ -1,34 +1,46 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mirtk: enable tbb support for multithreading
-Date: Mon, 30 Dec 2019 00:17:59 +0000
-Message-ID: <76672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mirtk: enable tbb support for multithreading
+Date: Mon, 30 Dec 2019 00:18:00 +0000
+Message-ID: <76672.patch.2c197252025e@nixpkgs.nixlore.dev>
+In-Reply-To: <76672@nixpkgs.nixlore.dev>
+References: <76672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76672/commits/2c197252025eee786705730badca8877a7a00228
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Making better use of multicore systems!
-
-cc @soundray
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76672
-base-commit: 51e91f0e8bb449b9025f6d2b6596c3a94f8d4932
+ .../development/libraries/science/biology/mirtk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/biology/mirtk/default.nix b/pkgs/development/libraries/science/biology/mirtk/default.nix
+index e6c58b96e5c7..fb93961e1bc4 100644
+--- a/pkgs/development/libraries/science/biology/mirtk/default.nix
++++ b/pkgs/development/libraries/science/biology/mirtk/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, gtest, fetchFromGitHub, cmake, boost, eigen, python, vtk, zlib }:
++{ stdenv, gtest, fetchFromGitHub, cmake, boost, eigen, python, vtk, zlib, tbb }:
+ 
+ stdenv.mkDerivation rec {
+   version = "2.0.0";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  cmakeFlags = "-DWITH_VTK=ON -DBUILD_ALL_MODULES=ON";
++  cmakeFlags = "-DWITH_VTK=ON -DBUILD_ALL_MODULES=ON -DWITH_TBB=ON";
+ 
+   doCheck = true;
+ 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [ cmake gtest ];
+-  buildInputs = [ boost eigen python vtk zlib ];
++  buildInputs = [ boost eigen python vtk zlib tbb ];
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/BioMedIA/MIRTK";
