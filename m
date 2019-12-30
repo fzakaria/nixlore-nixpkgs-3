@@ -1,48 +1,24 @@
-From: "Pavel Chuprikov" <pschuprikov@gmail.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.toggl-cli: relax pendulum bounds
-Date: Mon, 30 Dec 2019 14:51:18 +0000
-Message-ID: <76700.patch.ced3381722e2@nixpkgs.nixlore.dev>
-In-Reply-To: <76700@nixpkgs.nixlore.dev>
-References: <76700@nixpkgs.nixlore.dev>
+Subject: Re: useOSProber fails to detect (LVM-installed) OSes
+Date: Mon, 30 Dec 2019 14:53:56 +0000
+Message-ID: <76690.c569700282@nixpkgs.nixlore.dev>
+In-Reply-To: <76690@nixpkgs.nixlore.dev>
+References: <76690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76700/commits/ced3381722e2c125c14b5f786f8ebb763e87a9bf
-X-GitHub-Login: pschuprikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76690#issuecomment-569700282
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    * toggl-cli fails to compile with pendulum 2.0.5
-    * toggl-cli needs `pkg_resources` from `setuptools`
----
- pkgs/development/python-modules/toggl-cli/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/toggl-cli/default.nix b/pkgs/development/python-modules/toggl-cli/default.nix
-index 2c43ebf2c7e7..6834876d8f81 100644
---- a/pkgs/development/python-modules/toggl-cli/default.nix
-+++ b/pkgs/development/python-modules/toggl-cli/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, buildPythonPackage, fetchPypi, twine, pbr, click, click-completion, validate-email,
--pendulum, ptable, requests, inquirer, pythonOlder, pytest, pytestcov, pytest-mock, faker, factory_boy }:
-+pendulum, ptable, requests, inquirer, pythonOlder, pytest, pytestcov, pytest-mock, faker, factory_boy,
-+setuptools }:
- 
- 
- buildPythonPackage rec {
-@@ -16,6 +17,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-    substituteInPlace requirements.txt \
-+     --replace "pendulum==2.0.4" "pendulum>=2.0.4" \
-      --replace "click-completion==0.5.0" "click-completion>=0.5.0" \
-      --replace "pbr==5.1.2" "pbr>=5.1.2" \
-      --replace "inquirer==2.5.1" "inquirer>=2.5.1"
-@@ -37,6 +39,7 @@ buildPythonPackage rec {
-   '';
- 
-   propagatedBuildInputs = [
-+    setuptools
-     click
-     click-completion
-     validate-email
+- Ubuntu is not mentioned in grub.cfg. GitHub doesn't let me attach the file, so [here](https://gist.github.com/jakobrs/538da12704ff5311f7c859cd9011b347) it is as a gist. There's nothing interesting in it though.
+- `journalctl`'s output is also in [the same gist](https://gist.github.com/jakobrs/538da12704ff5311f7c859cd9011b347).
+- Output of `linux-boot-prober`:
+  ```
+  /dev/mapper/vgubuntu-root:/dev/mapper/vgubuntu-root:Ubuntu:/boot/vmlinuz-5.3.0-24-generic:/boot/initrd.img-5.3.0-24-generic:root=/dev/mapper/vgubuntu-root ro quiet splash $vt_handoff
+  /dev/mapper/vgubuntu-root:/dev/mapper/vgubuntu-root:Ubuntu, with Linux 5.3.0-24-generic:/boot/vmlinuz-5.3.0-24-generic:/boot/initrd.img-5.3.0-24-generic:root=/dev/mapper/vgubuntu-root ro quiet splash $vt_handoff
+  /dev/mapper/vgubuntu-root:/dev/mapper/vgubuntu-root:Ubuntu, with Linux 5.3.0-24-generic (recovery mode):/boot/vmlinuz-5.3.0-24-generic:/boot/initrd.img-5.3.0-24-generic:root=/dev/mapper/vgubuntu-root ro recovery nomodeset
+  /dev/mapper/vgubuntu-root:/dev/mapper/vgubuntu-root:Ubuntu, with Linux 5.3.0-23-generic:/boot/vmlinuz-5.3.0-23-generic:/boot/initrd.img-5.3.0-23-generic:root=/dev/mapper/vgubuntu-root ro quiet splash $vt_handoff
+  /dev/mapper/vgubuntu-root:/dev/mapper/vgubuntu-root:Ubuntu, with Linux 5.3.0-23-generic (recovery mode):/boot/vmlinuz-5.3.0-23-generic:/boot/initrd.img-5.3.0-23-generic:root=/dev/mapper/vgubuntu-root ro recovery nomodeset
+  ```
