@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
-Date: Mon, 30 Dec 2019 01:15:00 +0000
-Message-ID: <76321.rc361883310@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2019 01:39:15 +0000
+Message-ID: <76321.rc361884547@nixpkgs.nixlore.dev>
 In-Reply-To: <76321.rc361440463@nixpkgs.nixlore.dev>
 References: <76321@nixpkgs.nixlore.dev> <76321.rc361440463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361883310
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#discussion_r361884547
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    (
 > +      (python3.withPackages(ps: with ps; [ pyqt5 dbus-python sip ]))
 
-How do other `pyqt5` packages solve this issue?
+I'm seeing lots of --pyqt-sipdir
+
+```
+./development/python-modules/qscintilla-qt5/default.nix:39:      --pyqt-sipdir=${pyqt5}/share/sip/PyQt5 \
+
+./development/python-modules/poppler-qt5/default.nix:26:    "--pyqt-sip-dir ${pyqt5}/share/sip/PyQt5"
+```
+
+Seems that they overwrite preConfigure
