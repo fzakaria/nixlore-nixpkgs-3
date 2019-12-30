@@ -1,38 +1,30 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] pythonPackages.ecdsa: add six dependency
-Date: Mon, 30 Dec 2019 15:45:20 +0000
-Message-ID: <76705.patch.e27bf33c25c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] pythonPackages.aiohttp: disable sandbox-incompatible test
+Date: Mon, 30 Dec 2019 15:45:21 +0000
+Message-ID: <76705.patch.6a2ad503c07d@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/e27bf33c25c83c6ba2841cd1612d6307e2e8b673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/6a2ad503c07d999edaed6014f8f87bc99c388cdb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ecdsa/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/aiohttp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
-index d6882b42e43f..aa69b7e2fcde 100644
---- a/pkgs/development/python-modules/ecdsa/default.nix
-+++ b/pkgs/development/python-modules/ecdsa/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pkgs
-+, six
- }:
- 
- buildPythonPackage rec {
-@@ -13,6 +14,7 @@ buildPythonPackage rec {
-     sha256 = "64c613005f13efec6541bb0a33290d0d03c27abab5f15fbab20fb0ee162bdd8e";
-   };
- 
-+  propagatedBuildInputs = [ six ];
-   # Only needed for tests
-   checkInputs = [ pkgs.openssl ];
- 
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 6ac46b744a52..40dec3e1c1ee 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -51,6 +51,7 @@ buildPythonPackage rec {
+                and not connector \
+                and not client_disconnect \
+                and not handle_keepalive_on_closed_connection \
++               and not proxy_https_bad_response \
+                and not partially_applied_handler \
+                and not middleware" \
+       --ignore=test_connector.py
