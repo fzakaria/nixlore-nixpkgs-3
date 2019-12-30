@@ -1,40 +1,56 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: =?utf-8?q?Daniel_L=C3=B8vbr=C3=B8tte_Olsen?= <daniel.olsen99+GitHub@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden_rs: 1.9.1 -> 1.13.0
-Date: Mon, 30 Dec 2019 00:25:34 +0000
-Message-ID: <76673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden_rs: 1.9.1 -> 1.13.0
+Date: Mon, 30 Dec 2019 00:25:35 +0000
+Message-ID: <76673.patch.a8a3a3baa3b4@nixpkgs.nixlore.dev>
+In-Reply-To: <76673@nixpkgs.nixlore.dev>
+References: <76673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76673/commits/a8a3a3baa3b4ce915a5edcf2995eb6a6cb196f4c
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I was running bitwarden_rs in docker, but as I'm switching over to NixOS I wanted to use the module instead.
-
-The old version in nixpkgs meant my db was not compatible. So I made a package and added it to nixpkgs.config.packageOverrides with callPackage.
-
-THE ABOVE IS THE ONLY WAY THIS WAS TESTED. But it seems to work fine with the module.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @msteen
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76673
-base-commit: 51e91f0e8bb449b9025f6d2b6596c3a94f8d4932
+ pkgs/tools/security/bitwarden_rs/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/security/bitwarden_rs/default.nix b/pkgs/tools/security/bitwarden_rs/default.nix
+index f04996f1b431..010e476924ba 100644
+--- a/pkgs/tools/security/bitwarden_rs/default.nix
++++ b/pkgs/tools/security/bitwarden_rs/default.nix
+@@ -2,26 +2,25 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bitwarden_rs";
+-  version = "1.9.1";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dani-garcia";
+     repo = pname;
+     rev = version;
+-    sha256 = "0jfb4b2lp2v01aw615lx0qj1qh73hyrbjn9kva7zqp74wcfw12gp";
++    sha256 = "1qhfm58x08q6sv9r5nqs0qryggcyrasjlxw3h1wb3j6aq474p6jf";
+   };
+ 
+-  cargoPatches = [
+-    # type annotations required: cannot resolve `std::string::String: std::convert::AsRef<_>`
+-    ./cargo-lock-lettre.patch
+-  ];
+-
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ openssl ] ++ stdenv.lib.optionals stdenv.isDarwin [ Security CoreServices ];
+ 
+   RUSTC_BOOTSTRAP = 1;
+ 
+-  cargoSha256 = "0p39gqrqdmgqhngp1qyh6jl0sp0ifj5n3bxfqafjbspb4zph3ls4";
++  cargoSha256 = "03szl83r9mjn08mqkwah8fmzpszci8ay7ki69yx1rgv3zx7npnxk";
++
++  cargoBuildFlags = [ "--features sqlite" ];
++
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "An unofficial lightweight implementation of the Bitwarden server API using Rust and SQLite";
