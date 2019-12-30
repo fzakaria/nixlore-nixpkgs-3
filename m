@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Default gcc to gcc9
-Date: Mon, 30 Dec 2019 15:44:56 +0000
-Message-ID: <68029.c569714400@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2019 15:45:28 +0000
+Message-ID: <68029.c569714522@nixpkgs.nixlore.dev>
 In-Reply-To: <68029@nixpkgs.nixlore.dev>
 References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029#issuecomment-569714400
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029#issuecomment-569714522
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes are now in `staging-next` (https://github.com/NixOS/nixpkgs/pull/76705).
+Great, thanks!
