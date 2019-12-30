@@ -1,36 +1,45 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] pytphon3Packages.sphinx: 2.2.0 -> 2.2.2
-Date: Mon, 30 Dec 2019 15:45:46 +0000
-Message-ID: <76705.patch.c9cafbf56e4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.cfn-lint: fix build
+Date: Mon, 30 Dec 2019 15:45:47 +0000
+Message-ID: <76705.patch.68f4f8804da4@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/c9cafbf56e4e3a260b64ecad92aed130a39cbcf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/68f4f8804da4ad5e3a6e76cf6d763dc82e81f439
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cfn-lint/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index 307232903e89..6f0290294bc7 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -33,11 +33,11 @@
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index d470dc7dea19..915ff85db11c 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -1,10 +1,13 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , pyyaml
+ , six
+ , requests
+ , aws-sam-translator
++, importlib-metadata
++, importlib-resources
+ , jsonpatch
+ , jsonschema
+ , pathlib2
+@@ -29,7 +32,7 @@ buildPythonPackage rec {
+     jsonschema
+     pathlib2
+     setuptools
+-  ];
++  ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata importlib-resources ];
  
- buildPythonPackage rec {
-   pname = "sphinx";
--  version = "2.2.0";
-+  version = "2.2.2";
-   src = fetchPypi {
-     pname = "Sphinx";
-     inherit version;
--    sha256 = "0d586b0f8c2fc3cc6559c5e8fd6124628110514fda0e5d7c82e682d749d2e845";
-+    sha256 = "1wjcm382824rq8ijls9mlqwl2h8l26s201v5fwprhnins671m72m";
-   };
-   LC_ALL = "en_US.UTF-8";
- 
+   # No tests included in archive
+   doCheck = false;
