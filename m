@@ -1,36 +1,63 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sysstat: provide a type for each module option
-Date: Mon, 30 Dec 2019 15:48:17 +0000
-Message-ID: <76706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sysstat: provide a type for each module option
+Date: Mon, 30 Dec 2019 15:48:18 +0000
+Message-ID: <76706.patch.f0e6c581f0b9@nixpkgs.nixlore.dev>
+In-Reply-To: <76706@nixpkgs.nixlore.dev>
+References: <76706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76706/commits/f0e6c581f0b985cbed5fcb954b7837cf6c267ea4
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/76184
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76706
-base-commit: 9bc8e546c9ff38ece6f178a88055e19d16f872c9
+ nixos/modules/services/monitoring/sysstat.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/sysstat.nix b/nixos/modules/services/monitoring/sysstat.nix
+index d668faa53cc3..ca2cff827232 100644
+--- a/nixos/modules/services/monitoring/sysstat.nix
++++ b/nixos/modules/services/monitoring/sysstat.nix
+@@ -5,15 +5,10 @@ let
+ in {
+   options = {
+     services.sysstat = {
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to enable sar system activity collection.
+-        '';
+-      };
++      enable = mkEnableOption "sar system activity collection";
+ 
+       collect-frequency = mkOption {
++        type = types.str;
+         default = "*:00/10";
+         description = ''
+           OnCalendar specification for sysstat-collect
+@@ -21,6 +16,7 @@ in {
+       };
+ 
+       collect-args = mkOption {
++        type = types.str;
+         default = "1 1";
+         description = ''
+           Arguments to pass sa1 when collecting statistics
+@@ -33,13 +29,13 @@ in {
+     systemd.services.sysstat = {
+       description = "Resets System Activity Logs";
+       wantedBy = [ "multi-user.target" ];
+-      preStart = "test -d /var/log/sa || mkdir -p /var/log/sa";
+ 
+       serviceConfig = {
+         User = "root";
+         RemainAfterExit = true;
+         Type = "oneshot";
+         ExecStart = "${pkgs.sysstat}/lib/sa/sa1 --boot";
++        LogsDirectory = "sa";
+       };
+     };
+ 
