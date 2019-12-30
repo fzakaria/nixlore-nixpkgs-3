@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python: virtualenv: 16.7.8 -> 16.7.9
-Date: Mon, 30 Dec 2019 15:45:02 +0000
-Message-ID: <76705.patch.b1aa99fdcc70@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python: vowpalwabbit: 8.7.0.post1 -> 8.8.0
+Date: Mon, 30 Dec 2019 15:45:03 +0000
+Message-ID: <76705.patch.ae3f44d7b39c@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/b1aa99fdcc701770c33542da7f201d3ca8bd4e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/ae3f44d7b39cc05cfe13c79069014bf561652f54
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
+ pkgs/development/python-modules/vowpalwabbit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-index cd434bb6e3b7..62c86567655b 100644
---- a/pkgs/development/python-modules/virtualenv/default.nix
-+++ b/pkgs/development/python-modules/virtualenv/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/vowpalwabbit/default.nix b/pkgs/development/python-modules/vowpalwabbit/default.nix
+index b9fae7830748..d23f45b122f5 100644
+--- a/pkgs/development/python-modules/vowpalwabbit/default.nix
++++ b/pkgs/development/python-modules/vowpalwabbit/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "virtualenv";
--  version = "16.7.8";
-+  version = "16.7.9";
+   pname = "vowpalwabbit";
+-  version = "8.7.0.post1";
++  version = "8.8.0";
  
-   src = fetchPypi {
+   src = fetchPypi{
      inherit pname version;
--    sha256 = "116655188441670978117d0ebb6451eb6a7526f9ae0796cc0dee6bd7356909b0";
-+    sha256 = "0d62c70883c0342d59c11d0ddac0d954d0431321a41ab20851facf2b222598f3";
+-    sha256 = "de9529660858b380127b2bea335b41a29e8f264551315042300022eb4e6524ea";
++    sha256 = "bd4c7e49a6ddaa1afedf97b22b822c7322328d686d45151b47a5127fc409c2af";
    };
  
-   # Doubt this is needed - FRidh 2017-07-07
+   # Should be fixed in next Python release after 8.5.0:
