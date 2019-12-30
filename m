@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: uproot-methods: 0.7.1 -> 0.7.2
-Date: Mon, 30 Dec 2019 15:44:54 +0000
-Message-ID: <76705.patch.eb98971bb04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python: uproot: 3.10.12 -> 3.11.0
+Date: Mon, 30 Dec 2019 15:44:55 +0000
+Message-ID: <76705.patch.c635c3efb71f@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/eb98971bb04ac99e42cd2a59559486329aa6adef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/c635c3efb71f09b09609cda2e9d7f1bf4e2e0918
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uproot-methods/default.nix | 4 ++--
+ pkgs/development/python-modules/uproot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot-methods/default.nix b/pkgs/development/python-modules/uproot-methods/default.nix
-index b0caaf3d96a7..7bb8d4a16ea2 100644
---- a/pkgs/development/python-modules/uproot-methods/default.nix
-+++ b/pkgs/development/python-modules/uproot-methods/default.nix
-@@ -6,12 +6,12 @@
- }:
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+index f98b34112427..e822e56aae6c 100644
+--- a/pkgs/development/python-modules/uproot/default.nix
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
--  version = "0.7.1";
-+  version = "0.7.2";
-   pname = "uproot-methods";
+   pname = "uproot";
+-  version = "3.10.12";
++  version = "3.11.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d7bfcc84c28a0b61669232ad43b86bbb944504f6bf4612fd395f4e5cc45d0ba5";
-+    sha256 = "4382983e4e6c5e1aeb3013d04334907f87f62b0d7c19a29968e5a0aac1653ae1";
+-    sha256 = "34953903abe09bbab3ec1a9a4843b05c75b218daa6132c8275d871e88b6e3447";
++    sha256 = "a9521786d0e16d00a457807e364229ba844ea5f8b0ac6653b00277351f12ab49";
    };
  
-   propagatedBuildInputs = [ numpy awkward ];
+   nativeBuildInputs = [ pytestrunner ];
