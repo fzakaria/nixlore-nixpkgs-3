@@ -1,33 +1,45 @@
-From: "Sean Haugh" <sean@lfo.team>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwebsockets: propagate openssl and libuv
-Date: Mon, 30 Dec 2019 20:21:59 +0000
-Message-ID: <76717.patch.6517ef04fe52@nixpkgs.nixlore.dev>
-In-Reply-To: <76717@nixpkgs.nixlore.dev>
-References: <76717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clarify error message of 'assigning to top-level attribute'
+Date: Mon, 30 Dec 2019 20:34:38 +0000
+Message-ID: <76702.c569788969@nixpkgs.nixlore.dev>
+In-Reply-To: <76702@nixpkgs.nixlore.dev>
+References: <76702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76717/commits/6517ef04fe521166a898e0822b7567dc922212aa
-X-GitHub-Login: sphaugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76702#issuecomment-569788969
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwebsockets/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@raboof did you get this error when you tried to add some `options.` to your module?
 
-diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
-index 732a529c21f4..c88003df8bab 100644
---- a/pkgs/development/libraries/libwebsockets/default.nix
-+++ b/pkgs/development/libraries/libwebsockets/default.nix
-@@ -12,7 +12,9 @@ let
-       inherit sha256;
-     };
+I think this is most common case. And perhaps we can solve it the other way round - support `options.` inside config. Something like
+```
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 44db77b5d1c..482cba3b4fb 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -120,7 +120,7 @@ rec {
+       then { meta = m.meta; }
+       else {};
+     in
+-    if m ? config || m ? options then
++    if m ? config then
+       let badAttrs = removeAttrs m ["_file" "key" "disabledModules" "imports" "options" "config" "meta"]; in
+       if badAttrs != {} then
+         throw "Module `${key}' has an unsupported attribute `${head (attrNames badAttrs)}'. This is caused by assignments to the top-level attr
+ibutes `config' or `options'."
+@@ -137,8 +137,8 @@ rec {
+         key = toString m.key or key;
+         disabledModules = m.disabledModules or [];
+         imports = m.require or [] ++ m.imports or [];
+-        options = {};
+-        config = mkMerge [ (removeAttrs m ["_file" "key" "disabledModules" "require" "imports"]) metaSet ];
++        options = m.options or {};
++        config = mkMerge [ (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "options" ]) metaSet ];
+       };
  
--    buildInputs = [ openssl zlib libuv ];
-+    buildInputs = [ zlib ];
-+
-+    propagatedBuildInputs = [ openssl libuv ];
- 
-     nativeBuildInputs = [ cmake ];
- 
+   applyIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
+```
+@nbp @Infinisil what do you think?
