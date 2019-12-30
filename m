@@ -1,39 +1,45 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] treewide: *Flags are lists
-Date: Mon, 30 Dec 2019 00:35:52 +0000
-Message-ID: <76674.patch.9970f295131c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] treewide: *Flags are lists, part 2
+Date: Mon, 30 Dec 2019 00:35:53 +0000
+Message-ID: <76674.patch.769dfc2beaeb@nixpkgs.nixlore.dev>
 In-Reply-To: <76674@nixpkgs.nixlore.dev>
 References: <76674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76674/commits/9970f295131cf8506110cb94525ed286ba0a597b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76674/commits/769dfc2beaeb840793141c43f34571065e62cf33
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/miniupnpc/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libdbusmenu-qt/default.nix | 2 +-
+ pkgs/development/libraries/libdbusmenu-qt/qt-5.5.nix  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
-index dc0a4457dde4..ebe6a60291a4 100644
---- a/pkgs/tools/networking/miniupnpc/default.nix
-+++ b/pkgs/tools/networking/miniupnpc/default.nix
-@@ -11,14 +11,13 @@ let
-         inherit sha256;
-       };
+diff --git a/pkgs/development/libraries/libdbusmenu-qt/default.nix b/pkgs/development/libraries/libdbusmenu-qt/default.nix
+index 72c3ca0e2b05..6b4be0db4144 100644
+--- a/pkgs/development/libraries/libdbusmenu-qt/default.nix
++++ b/pkgs/development/libraries/libdbusmenu-qt/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+   buildInputs = [ qt4 ];
+   nativeBuildInputs = [ cmake ];
  
--      nativeBuildInputs = [] ++
--        stdenv.lib.optionals stdenv.isDarwin [ which cctools ];
-+      nativeBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ which cctools ];
+-  cmakeFlags = "-DWITH_DOC=OFF";
++  cmakeFlags = [ "-DWITH_DOC=OFF" ];
  
-       patches = stdenv.lib.optional stdenv.isFreeBSD ./freebsd.patch;
+   meta = with stdenv.lib; {
+     description = "Provides a Qt implementation of the DBusMenu spec";
+diff --git a/pkgs/development/libraries/libdbusmenu-qt/qt-5.5.nix b/pkgs/development/libraries/libdbusmenu-qt/qt-5.5.nix
+index 2ae4eec99ecc..279dcb6bc834 100644
+--- a/pkgs/development/libraries/libdbusmenu-qt/qt-5.5.nix
++++ b/pkgs/development/libraries/libdbusmenu-qt/qt-5.5.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ qtbase ];
+   nativeBuildInputs = [ cmake ];
  
-       doCheck = !stdenv.isFreeBSD;
+-  cmakeFlags = "-DWITH_DOC=OFF";
++  cmakeFlags = [ "-DWITH_DOC=OFF" ];
  
--      makeFlags = "PREFIX=$(out) INSTALLPREFIX=$(out)";
-+      makeFlags = [ "PREFIX=$(out)" "INSTALLPREFIX=$(out)" ];
- 
-       meta = with stdenv.lib; {
-         homepage = http://miniupnp.free.fr/;
+   meta = with stdenv.lib; {
+     homepage = https://launchpad.net/libdbusmenu-qt;
