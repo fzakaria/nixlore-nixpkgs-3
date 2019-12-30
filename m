@@ -1,15 +1,21 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] sourcehut/update-4
-Date: Mon, 30 Dec 2019 15:38:06 +0000
-Message-ID: <76677.c569712922@nixpkgs.nixlore.dev>
-In-Reply-To: <76677@nixpkgs.nixlore.dev>
-References: <76677@nixpkgs.nixlore.dev>
+Subject: Re: useOSProber fails to detect (LVM-installed) OSes
+Date: Mon, 30 Dec 2019 15:39:06 +0000
+Message-ID: <76690.c569713146@nixpkgs.nixlore.dev>
+In-Reply-To: <76690@nixpkgs.nixlore.dev>
+References: <76690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76677#issuecomment-569712922
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76690#issuecomment-569713146
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-srht should build fine now (probably forgot to cherry-pick the commit), having problems with `python3.7-python-hglib-2.6.1` stalling on `installCheckPhase` now which is unrelated? Otherwise everything else is fine.
+Next possible culprit:
+```
+pkgdatadir=$(nix-build '<nixpkgs>' -A grub2 --no-out-link)/share/grub $(nix-build '<nixpkgs>' -A grub2 --no-out-link)/etc/grub.d/30_os-prober 
+```
+as root in a shell where os-prober is available.
+If this does not output anything, try debugging with bash -x.
+If this does output something, then the problem is that for some reason nixos-rebuild does not reinstall the bootloader.
