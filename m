@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luckybackup: init at 0.5.0
-Date: Mon, 30 Dec 2019 18:00:48 +0000
-Message-ID: <76682.rc362054993@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2019 18:03:18 +0000
+Message-ID: <76682.rc362055516@nixpkgs.nixlore.dev>
 In-Reply-To: <76682.rc361889011@nixpkgs.nixlore.dev>
 References: <76682@nixpkgs.nixlore.dev> <76682.rc361889011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76682#discussion_r362054993
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76682#discussion_r362055516
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    homepage = http://luckybackup.sourceforge.net/;
 
-Do you have a reference aboout that new issue? As far as I remember, the rationale was always unquote fully formed URLs (those without 'interpolation').
+https://github.com/NixOS/rfcs/pull/45
