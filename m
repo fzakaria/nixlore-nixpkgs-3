@@ -1,37 +1,37 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] pastesrht: 0.7.3 -> 0.9.2
-Date: Mon, 30 Dec 2019 02:09:54 +0000
-Message-ID: <76677.patch.9ec305a49372@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] todosrht: 0.51.13 -> 0.55.3
+Date: Mon, 30 Dec 2019 02:09:55 +0000
+Message-ID: <76677.patch.0282a909f74c@nixpkgs.nixlore.dev>
 In-Reply-To: <76677@nixpkgs.nixlore.dev>
 References: <76677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76677/commits/9ec305a493725bf54d0ba8b0c05ca02583301359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76677/commits/0282a909f74ccc7abb9ff7c07a8836d6ab47b8bb
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/paste.nix | 4 ++--
+ pkgs/applications/version-management/sourcehut/todo.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/paste.nix b/pkgs/applications/version-management/sourcehut/paste.nix
-index 4e397c649f90..b629ca9bca30 100644
---- a/pkgs/applications/version-management/sourcehut/paste.nix
-+++ b/pkgs/applications/version-management/sourcehut/paste.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
+index a7703bd07292..4955879eeb08 100644
+--- a/pkgs/applications/version-management/sourcehut/todo.nix
++++ b/pkgs/applications/version-management/sourcehut/todo.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "pastesrht";
--  version = "0.7.3";
-+  version = "0.9.2";
+   pname = "todosrht";
+-  version = "0.51.13";
++  version = "0.55.3";
  
    src = fetchgit {
-     url = "https://git.sr.ht/~sircmpwn/paste.sr.ht";
+     url = "https://git.sr.ht/~sircmpwn/todo.sr.ht";
      rev = version;
--    sha256 = "15689gk37djcwdjb636d97k0il2zpdpksb95l9l4d43wipd7x5qi";
-+    sha256 = "0hiv607a7446dba524kblmpswlcz0z4i1jr49ng7g90nhpsk8dy4";
+-    sha256 = "19gywq5j7wlpk7j2whm2ivz0z0i3j50n7k7bx29pghndl7l43c18";
++    sha256 = "1j82yxdnag0q6rp0rpiq3ccn5maa1k58j2f1ilcsxf1gr13pycf5";
    };
  
    patches = [
