@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python: twine: 2.0.0 -> 3.1.1
-Date: Mon, 30 Dec 2019 15:44:49 +0000
-Message-ID: <76705.patch.8f969f99da77@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python: Twisted: 19.7.0 -> 19.10.0
+Date: Mon, 30 Dec 2019 15:44:50 +0000
+Message-ID: <76705.patch.c25c1bd662ed@nixpkgs.nixlore.dev>
 In-Reply-To: <76705@nixpkgs.nixlore.dev>
 References: <76705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/8f969f99da778dbacf55d0bae26f1e8c841aa203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76705/commits/c25c1bd662ed9526b60b24c66185b93df72f9a98
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twine/default.nix | 4 ++--
+ pkgs/development/python-modules/twisted/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twine/default.nix b/pkgs/development/python-modules/twine/default.nix
-index 92288b6c774d..05febed4cb25 100644
---- a/pkgs/development/python-modules/twine/default.nix
-+++ b/pkgs/development/python-modules/twine/default.nix
-@@ -12,12 +12,12 @@
- 
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index a87cacdc29e2..5c4fea3f9b1b 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -16,12 +16,12 @@
+ }:
  buildPythonPackage rec {
-   pname = "twine";
--  version = "2.0.0";
-+  version = "3.1.1";
-   disabled = pythonOlder "3.6";
+   pname = "Twisted";
+-  version = "19.7.0";
++  version = "19.10.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9fe7091715c7576df166df8ef6654e61bada39571783f2fd415bdcba867c6993";
-+    sha256 = "d561a5e511f70275e5a485a6275ff61851c16ffcb3a95a602189161112d9f160";
+     extension = "tar.bz2";
+-    sha256 = "d5db93026568f60cacdc0615fcd21d46f694a6bfad0ef3ff53cde2b4bb85a39d";
++    sha256 = "7394ba7f272ae722a74f3d969dcf599bc4ef093bc392038748a490f1724a515d";
    };
  
-   propagatedBuildInputs = [ pkginfo requests requests_toolbelt tqdm pyblake2 readme_renderer ];
+   propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink pyhamcrest attrs setuptools ];
