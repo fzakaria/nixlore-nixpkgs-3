@@ -1,19 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: Clear Last-Modified if ETag is from store
-Date: Tue, 31 Dec 2019 10:57:50 +0000
-Message-ID: <76697.r337350968@nixpkgs.nixlore.dev>
-In-Reply-To: <76697@nixpkgs.nixlore.dev>
-References: <76697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] stdenv.mkDerivation: add support for env attrset
+Date: Tue, 31 Dec 2019 11:13:15 +0000
+Message-ID: <76732.c569911804@nixpkgs.nixlore.dev>
+In-Reply-To: <76732@nixpkgs.nixlore.dev>
+References: <76732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76697#pullrequestreview-337350968
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732#issuecomment-569911804
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm, it is not that backwards compatible after all. Derivations are both freely coercible into strings and attrsets and using it that way is pretty common in ruby land:
 
-Needs a backport for 19.09.
+https://github.com/NixOS/nixpkgs/blob/ced5f4fe34fe1ce9dc18541fd8c4d3ddc7d3b43e/pkgs/development/tools/ronn/default.nix#L7-L10
 
-Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
+Let’s try ignoring derivations for that.
