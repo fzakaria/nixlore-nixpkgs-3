@@ -1,39 +1,45 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: manim
-Date: Mon, 30 Dec 2019 16:53:48 +0000
-Message-ID: <60284.c569732463@nixpkgs.nixlore.dev>
-In-Reply-To: <60284@nixpkgs.nixlore.dev>
-References: <60284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
+Date: Tue, 31 Dec 2019 00:13:49 +0000
+Message-ID: <60228.rc362125614@nixpkgs.nixlore.dev>
+In-Reply-To: <60228.patch.afe5f9ad6a1c@nixpkgs.nixlore.dev>
+References: <60228@nixpkgs.nixlore.dev> <60228.patch.afe5f9ad6a1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60284#issuecomment-569732463
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#discussion_r362125614
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried using this package and got this error message:
+> diff --git a/pkgs/development/python-modules/python-toolbox/default.nix b/pkgs/development/python-modules/python-toolbox/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, fetchFromGitHub
+> +, nose
+> +, docutils
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  version = "0.9.4";
+> +  pname = "python_toolbox";
 
+```suggestion
+  pname = "python_toolbox";
+  disabled = isPy27;
 ```
-sh: latex: команда не найдена
-Traceback (most recent call last):
-  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/extract_scene.py", line 150, in main
-    scene = SceneClass(**scene_kwargs)
-  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/scene/scene.py", line 52, in __init__
-    self.construct()
-  File "1.py", line 20, in construct
-    title = TextMobject("This is some \\LaTeX")
-  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/mobject/svg/tex_mobject.py", line 144, in __init__
-    self, self.arg_separator.join(tex_strings), **kwargs
-  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/mobject/svg/tex_mobject.py", line 44, in __init__
-    self.template_tex_file_body
-  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/utils/tex_file_writing.py", line 19, in tex_to_svg_file
-    dvi_file = tex_to_dvi(tex_file)
-  File "/nix/store/z0y0vajvszj398n2i9vz6njzd73fim2i-manim-0.1.10/lib/python3.7/site-packages/manimlib/utils/tex_file_writing.py", line 67, in tex_to_dvi
-    "See log output above or the log file: %s" % log_file)
-Exception: Latex error converting to dvi. See log output above or the log file: Tex/081b5f87a6472151.log
+looks like they don't support it:
 ```
+builder for '/nix/store/cqj58n5ihgxkkmmk0qxr9rmjnqwph0z4-python2.7-python_toolbox-0.9.4.drv' failed with exit code 1; last 10 log lines:
+    File "/build/source/source_py2/test_python_toolbox/test_future_tools/test_future_tools.py", line 4, in <module>
+      import concurrent.futures
+  ImportError: No module named concurrent.futures
 
-Apparently manim tries to execute command latex without specifying absolute path to /nix/store/.../bin/latex.
+  ----------------------------------------------------------------------
+  Ran 522 tests in 199.426s
 
-Update: As I understand now texlive.combined.scheme-full is omitted from propagatedBuildInputs intentionally to reduce the size of the dependencies. Adding it fixed the problem. Do you think manim has many usages without tex? My understanding is that users of manim will have tex installed anyway.
+  FAILED (errors=1, skipped=7)
+  Test failed: <unittest.runner.TextTestResult run=522 errors=1 failures=0>
+  error: Test failed: <unittest.runner.TextTestResult run=522 errors=1 failures=0>
+cannot build derivation '/nix/store/pzk44l92xshsmzasq76vd6y1c4c72jqa-python2.7-pysnooper-0.3.0.drv': 1 dependencies couldn't be built
+```
