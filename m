@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galario: init at 1.2.1
-Date: Sun, 29 Dec 2019 18:37:25 +0000
-Message-ID: <63853.c569530924@nixpkgs.nixlore.dev>
-In-Reply-To: <63853@nixpkgs.nixlore.dev>
-References: <63853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add module
+Date: Tue, 31 Dec 2019 13:56:31 +0000
+Message-ID: <63589.c569932497@nixpkgs.nixlore.dev>
+In-Reply-To: <63589@nixpkgs.nixlore.dev>
+References: <63589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63853#issuecomment-569530924
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63589#issuecomment-569932497
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.galario python2Packages.galario galario
+Rebased and amended to remove a no-longer necessary workaround (https://github.com/tulir/mautrix-python/pull/11).
