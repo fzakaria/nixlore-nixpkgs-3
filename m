@@ -1,43 +1,47 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] treewide: structured-attrs fixes
-Date: Tue, 31 Dec 2019 07:29:58 +0000
-Message-ID: <76732.patch.07b1e6a89c82@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] fixup! stdenv.mkDerivation: add support for env attrset
+Date: Tue, 31 Dec 2019 07:29:59 +0000
+Message-ID: <76732.patch.ea3e01557f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <76732@nixpkgs.nixlore.dev>
 References: <76732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732/commits/07b1e6a89c82ad32af1ee4c055151366d7ffaa35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732/commits/ea3e01557f3c1bd12d3d7fc995e818bdc21b02ac
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/print-manager.nix | 2 +-
- pkgs/tools/text/smu/default.nix         | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/kde/print-manager.nix b/pkgs/applications/kde/print-manager.nix
-index f0501ffadee4..1f21ad8829e8 100644
---- a/pkgs/applications/kde/print-manager.nix
-+++ b/pkgs/applications/kde/print-manager.nix
-@@ -22,5 +22,5 @@ mkDerivation {
-   outputs = [ "out" "dev" ];
-   # Fix build with cups deprecations etc.
-   # See: https://github.com/NixOS/nixpkgs/issues/73334
--  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations -Wno-error=format-security";
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations -Wno-error=format-security";
- }
-diff --git a/pkgs/tools/text/smu/default.nix b/pkgs/tools/text/smu/default.nix
-index 50bceb4fcb34..0a36666ad5cc 100644
---- a/pkgs/tools/text/smu/default.nix
-+++ b/pkgs/tools/text/smu/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 0db49b34498d..87f8e54a601b 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -316,12 +316,11 @@ in rec {
+       checkedEnv = let
+         envNames = lib.attrNames env;
+         drvNames = lib.attrNames derivationArg;
+-        isInvalidName = n: let v = env.${n}; in !(lib.isString v || lib.isBool v || lib.isInt v);
+-        withType = n: let t = builtins.typeOf env.${n}; in "${n} (${t})";
+       in
+         assert lib.assertMsg (lib.mutuallyExclusive envNames drvNames) "The ‘env’ attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping: ${lib.concatStringsSep ", " (lib.intersectLists envNames drvNames)}";
+-        assert lib.assertMsg (!lib.any isInvalidName envNames) "The ‘env’ attribute set can only contain string, boolean or integer attributes. The following attributes are of different type: ${lib.concatStringsSep ", " (map withType (lib.filter isInvalidName envNames))}";
+-        env;
++        lib.mapAttrs
++          (n: v: assert lib.assertMsg (lib.isString v || lib.isBool v || lib.isInt v) "The ‘env’ attribute set can only contain string, boolean or integer attributes. The ‘${n}’ attribute is of type ${builtins.typeOf v}."; v)
++          env;
  
-   # _FORTIFY_SOURCE requires compiling with optimization (-O)
--  NIX_CFLAGS_COMPILE = "-O";
-+  env.NIX_CFLAGS_COMPILE = "-O";
+     in
  
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
+@@ -329,7 +328,7 @@ in rec {
+         validity.handled
+         ({
+            overrideAttrs = f: mkDerivation (attrs // (f attrs));
+-           inherit meta passthru;
++           inherit meta passthru env;
+          } //
+          # Pass through extra attributes that are not inputs, but
+          # should be made available to Nix expressions using the
