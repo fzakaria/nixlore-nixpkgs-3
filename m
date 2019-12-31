@@ -1,65 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.bokeh: 1.3.4 -> 1.4.0
-Date: Tue, 31 Dec 2019 14:52:23 +0000
-Message-ID: <76738.patch.786609bca9cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.cma: init at 2.7.0
+Date: Tue, 31 Dec 2019 14:52:24 +0000
+Message-ID: <76738.patch.959e7a42cee3@nixpkgs.nixlore.dev>
 In-Reply-To: <76738@nixpkgs.nixlore.dev>
 References: <76738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76738/commits/786609bca9cb506edbf95dfd8ee751686a55834e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76738/commits/959e7a42cee366abedb079a3e2a0752f320fc41e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bokeh/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../python-modules/cma/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cma/default.nix
 
-diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
-index a352fb0fbb07..18f59b052887 100644
---- a/pkgs/development/python-modules/bokeh/default.nix
-+++ b/pkgs/development/python-modules/bokeh/default.nix
-@@ -1,7 +1,7 @@
- { buildPythonPackage
- , fetchPypi
- , futures
--, isPy3k
-+, isPy27
- , isPyPy
- , jinja2
- , lib
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c60d38a41a777b8147ee4134e6142cea8026b5eebf48149e370c44689869dce7";
-+    sha256 = "1rywd6c6hi0c6yg18j5zxssjd07a5hafcd21xr3q2yvp3aj3h3f6";
-   };
- 
-   patches = [
-@@ -39,7 +39,12 @@ buildPythonPackage rec {
- 
-   disabled = isPyPy;
- 
--  checkInputs = [ mock pytest pillow selenium ];
-+  checkInputs = [
-+    mock
-+    pytest
-+    pillow
-+    selenium
+diff --git a/pkgs/development/python-modules/cma/default.nix b/pkgs/development/python-modules/cma/default.nix
+new file mode 100644
+index 000000000000..1743e23942fe
+--- /dev/null
++++ b/pkgs/development/python-modules/cma/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, numpy
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "cma";
++  version = "2.7.0";
++
++  src = fetchFromGitHub {
++    owner = "CMA-ES";
++    repo = "pycma";
++    rev = "r${version}";
++    sha256 = "0c26969pcqj047axksfffd9pj77n16k4r9h6pyid9q3ah5zk0xg3";
++  };
++
++  propagatedBuildInputs = [
++    numpy
 +  ];
++
++  checkPhase = ''
++    ${python.executable} -m cma.test
++  '';
++
++  meta = with lib; {
++    description = "CMA-ES, Covariance Matrix Adaptation Evolution Strategy for non-linear numerical optimization in Python";
++    homepage = https://github.com/CMA-ES/pycma;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8b6274ed4f71..a4893a19642c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4355,6 +4355,8 @@ in {
  
-   propagatedBuildInputs = [
-     pillow
-@@ -51,7 +56,9 @@ buildPythonPackage rec {
-     numpy
-     packaging
-   ]
--  ++ lib.optionals ( !isPy3k ) [ futures ];
-+  ++ lib.optionals ( isPy27 ) [
-+    futures
-+  ];
+   cachetools = callPackage ../development/python-modules/cachetools {};
  
-   checkPhase = ''
-     ${python.interpreter} -m unittest discover -s bokeh/tests
++  cma = callPackage ../development/python-modules/cma { };
++
+   cmd2 = callPackage ../development/python-modules/cmd2 {};
+ 
+   warlock = callPackage ../development/python-modules/warlock { };
