@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_when_building_a_layered_docker_image,_ignore_it?= =?utf-8?q?_if_tar_encounters_cha=E2=80=A6?=
-Date: Tue, 31 Dec 2019 08:48:56 +0000
-Message-ID: <75911.c569890568@nixpkgs.nixlore.dev>
-In-Reply-To: <75911@nixpkgs.nixlore.dev>
-References: <75911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/haskell: Added quickjump option to the haskell mkDerivation
+Date: Tue, 31 Dec 2019 09:33:54 +0000
+Message-ID: <75942.c569897079@nixpkgs.nixlore.dev>
+In-Reply-To: <75942@nixpkgs.nixlore.dev>
+References: <75942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75911#issuecomment-569890568
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75942#issuecomment-569897079
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test docker-tools
+@cdepillabout Done
