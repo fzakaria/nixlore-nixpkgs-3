@@ -1,32 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stm32loader: 0.5.0 -> 0.5.1
-Date: Tue, 31 Dec 2019 16:17:01 +0000
-Message-ID: <76747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stm32loader: 0.5.0 -> 0.5.1
+Date: Tue, 31 Dec 2019 16:17:02 +0000
+Message-ID: <76747.patch.d60bc3954e88@nixpkgs.nixlore.dev>
+In-Reply-To: <76747@nixpkgs.nixlore.dev>
+References: <76747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76747/commits/d60bc3954e88c93d6a2783490b5e0c2fcd4187d8
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76747
-base-commit: e4d0e33f36491a0e08a3b1a15db13366d7d0785f
+ pkgs/development/python-modules/stm32loader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stm32loader/default.nix b/pkgs/development/python-modules/stm32loader/default.nix
+index 13272a5a0b71..c7ea7804198d 100644
+--- a/pkgs/development/python-modules/stm32loader/default.nix
++++ b/pkgs/development/python-modules/stm32loader/default.nix
+@@ -10,11 +10,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "stm32loader";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1w6jg4dcyz6si6dcyx727sxi75wnl0j89xkiwqmsw286s1y8ijjw";
++    sha256 = "0135qzxlrivvkq6wgkw7shfz94n755qs2c1754p1hc2jk0nqayrg";
+   };
+ 
+   propagatedBuildInputs = [ progress pyserial ];
