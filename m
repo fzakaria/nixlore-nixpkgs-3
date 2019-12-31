@@ -1,37 +1,47 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: use gcc7, remove build notification
-Date: Tue, 31 Dec 2019 03:49:00 +0000
-Message-ID: <76728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: use gcc7, remove build notification
+Date: Tue, 31 Dec 2019 03:49:01 +0000
+Message-ID: <76728.patch.f7bd1742f18b@nixpkgs.nixlore.dev>
+In-Reply-To: <76728@nixpkgs.nixlore.dev>
+References: <76728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76728/commits/f7bd1742f18bfb9d6e996459b2da9a25dbb75385
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-My [original update PR](https://github.com/NixOS/nixpkgs/pull/69206) was obsoleted by an automatic one, just applying some of the changes that are still open from it.
-
-###### Things done
-Build is too large for me to test locally right now, but the changes were tested in the previous PR.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Changes as requested in https://github.com/NixOS/nixpkgs/pull/69206
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76728
-base-commit: 08dc289f05bbf35bff1785a178e25e10f7586635
+ pkgs/applications/networking/browsers/palemoon/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                            | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index ae3999e3cda6..21dd04610cda 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -55,6 +55,7 @@ in stdenv.mkDerivation rec {
+   configurePhase = ''
+     export MOZBUILD_STATE_PATH=$(pwd)/mozbuild
+     export MOZCONFIG=$(pwd)/mozconfig
++    export MOZ_NOSPAM=1
+     export builddir=$(pwd)/pmbuild
+ 
+     echo > $MOZCONFIG "
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d751d907aee8..d245c52b4b43 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20621,8 +20621,8 @@ in
+   osmo = callPackage ../applications/office/osmo { };
+ 
+   palemoon = callPackage ../applications/networking/browsers/palemoon {
+-    # https://forum.palemoon.org/viewtopic.php?f=57&t=15296#p111146
+-    stdenv = gcc49Stdenv;
++    # https://www.palemoon.org/sourcecode.shtml
++    stdenv = gcc7Stdenv;
+   };
+ 
+   pamix = callPackage ../applications/audio/pamix { };
