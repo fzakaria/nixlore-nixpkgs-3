@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] stdenv, haskell: bonafied GHCJS cross compilation without stdenv.cc for 19.09
-Date: Tue, 31 Dec 2019 00:41:37 +0000
-Message-ID: <76545.merged.1577752897@nixpkgs.nixlore.dev>
-In-Reply-To: <76545@nixpkgs.nixlore.dev>
-References: <76545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
+Date: Tue, 31 Dec 2019 01:11:49 +0000
+Message-ID: <76321.c569842038@nixpkgs.nixlore.dev>
+In-Reply-To: <76321@nixpkgs.nixlore.dev>
+References: <76321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76545
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#issuecomment-569842038
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as e3e26c9d3c9e11c4d00fbad10df943aa509374df.
+It seems the build failures are all releated to the staging branch itself
+
+Fixed the collision, don't see anything more to do.
