@@ -1,15 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Switch to systemd-networkd
-Date: Wed, 16 Oct 2019 07:09:10 +0000
-Message-ID: <10001.c542556296@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2019 03:08:27 +0000
+Message-ID: <10001.c569854475@nixpkgs.nixlore.dev>
 In-Reply-To: <10001@nixpkgs.nixlore.dev>
 References: <10001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-542556296
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-569854475
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a blocker: https://github.com/NixOS/nixpkgs/issues/62034
+For someone that wants to use networkd now, what is the best guide/resource to follow?
+
+I've tried 
+```nix
+networking = {
+  useDHCP = false;
+  useNetworkd = true;
+};
+```
+ and it doesn't work.
