@@ -1,49 +1,50 @@
 From: "saggzz" <paul.bajorat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] Update home-manager.md
-Date: Tue, 31 Dec 2019 13:06:23 +0000
-Message-ID: <76734.patch.c31edf7cb17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] Update python_gettingStarted.md
+Date: Tue, 31 Dec 2019 13:06:24 +0000
+Message-ID: <76734.patch.45f03af48350@nixpkgs.nixlore.dev>
 In-Reply-To: <76734@nixpkgs.nixlore.dev>
 References: <76734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76734/commits/c31edf7cb17af4f55a22c7cea3abf740f52724ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76734/commits/45f03af483507750b8428ae74b91890f031739e4
 X-GitHub-Login: joriatyBen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- home-manager.md | 24 +-----------------------
- 1 file changed, 1 insertion(+), 23 deletions(-)
+ .../python_gettingStarted.md                    | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/home-manager.md b/home-manager.md
-index 411c379c323e..446572fc1ad3 100644
---- a/home-manager.md
-+++ b/home-manager.md
-@@ -1,25 +1,3 @@
- Installed rycees home-manager in my user environment. 
- After installing `$ man home-configuration.nix` shows config options, while `$ home-manager news` shows some
--relevant or changed, available items. To edit the `home.nix` file kinda `configuration.nix` go to `/home/user/.config/nixpkgs/home.nix`
--
--1. Home Manager and (home.nix) files....
--2. Flameshot
--3. taschenrechner: node(.js) oder nix repl oder python
--für Hex etc. bc
--4. windowmanager i3
--5. for Home Manager autorandr repesents a fingerprint which reprsents your optional screen connections (VGA, HDMI, ...)
--6. bwm_ng systemmonitor
--7. graphviz decision tree
--8. gnupg
--9. jdk
--10. jetbrains.idea-ultimate
--11. jq json viewer
--12. libreoffice
--13. linphone
--14. maven
--15. ncdu where are your files stored and how big is their amount
--16. nmap
--17. tig shows git history
--18. xfce.thunar
--19. think about vagrant lxc
--20. push home manager to git (git init ...)
-+relevant or changed, available items. To edit the `home.nix` file kinda `configuration.nix` go to `/home/user/.config/nixpkgs/home.nix`.
+diff --git a/doc/languages-frameworks/python_gettingStarted.md b/doc/languages-frameworks/python_gettingStarted.md
+index bc4a6c5985c8..9e5cdccedd1c 100644
+--- a/doc/languages-frameworks/python_gettingStarted.md
++++ b/doc/languages-frameworks/python_gettingStarted.md
+@@ -10,8 +10,11 @@ with import <nixpkgs> {};
+ ```
+ 
+ 3. Set up temporary Python environment with nix-shell: `$ nix-shell python.nix`
+-4. Run/execute any python script in `nix-shell`: `$ nix-shell python.nix --run "python3 mypyscript.py" `
+-5. Use imperative pip in a virtualenv like in other OS: 
++4. Run/execute any python script in nix-shell: `$ nix-shell python.nix --run "python3 mypyscript.py" `
++
++Or try this as an alternative concept: 
++
++1. imperative pip in a virtualenv like in other OS: 
+ ```
+ with import <nixpkgs> {};
+ with python36Packages;
+@@ -52,8 +55,8 @@ stdenv.mkDerivation {
+   '';
+ }
+ ```
+-6. run it `$ nix-shell how_u_called_it.nix`
+-7. In `requirements.txt` list whatever python modules e.g. matplotlib, pandas
+-8. Therefore you could look for packages e.g. numpy `$ nix-env -qa '.*numpy.*'`
+-9. Exit `$ nix-shell` like Ctrl+D or type `$ exit`.
+-10. Now u should be ready to have an easy imperativ venv
++2. run it `$ nix-shell "how_u_called_it.nix"`
++3. In a`requirements.txt` file list whatever python modules e.g. matplotlib, pandas
++4. Therefore you could look for packages e.g. numpy `$ nix-env -qa '.*numpy.*'`
++5. Exit `$ nix-shell` like Ctrl+D or type `$ exit`.
++6. Now u should be ready to have an easy imperativ venv with pip
