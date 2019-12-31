@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
-Date: Tue, 31 Dec 2019 02:53:51 +0000
-Message-ID: <76321.c569852591@nixpkgs.nixlore.dev>
-In-Reply-To: <76321@nixpkgs.nixlore.dev>
-References: <76321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.2.0 -> 4.2.1
+Date: Tue, 31 Dec 2019 07:43:30 +0000
+Message-ID: <76387.r337314536@nixpkgs.nixlore.dev>
+In-Reply-To: <76387@nixpkgs.nixlore.dev>
+References: <76387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#issuecomment-569852591
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76387#pullrequestreview-337314536
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Approved.
+
+It builds fine and runs as expected on my machine as well.
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
