@@ -1,15 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fourdragons" <fourdragons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: use gcc7, remove build notification
-Date: Tue, 31 Dec 2019 21:01:11 +0000
-Message-ID: <76728.merged.1577826071@nixpkgs.nixlore.dev>
-In-Reply-To: <76728@nixpkgs.nixlore.dev>
-References: <76728@nixpkgs.nixlore.dev>
+Subject: Re: Can't install a new KDE theme
+Date: Tue, 31 Dec 2019 21:22:15 +0000
+Message-ID: <76615.c569992727@nixpkgs.nixlore.dev>
+In-Reply-To: <76615@nixpkgs.nixlore.dev>
+References: <76615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76728
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76615#issuecomment-569992727
+X-GitHub-Login: fourdragons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9fdecba34d52cb157a8da9992a9ea93c549fe8.
+Same. Seems it has trouble getting the dependencies. Here's my info, if it matters:
+
+nix run nixpkgs.nix-info -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.6, NixOS, 19.09.1686.69ed29f5f41 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
