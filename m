@@ -1,15 +1,17 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] xSDK initialize libraries for the exascale computing project
-Date: Sun, 29 Dec 2019 06:02:44 +0000
-Message-ID: <59714.closed.1577599364@nixpkgs.nixlore.dev>
-In-Reply-To: <59714@nixpkgs.nixlore.dev>
-References: <59714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] folly: support macOS
+Date: Tue, 31 Dec 2019 06:00:38 +0000
+Message-ID: <59846.c569870158@nixpkgs.nixlore.dev>
+In-Reply-To: <59846@nixpkgs.nixlore.dev>
+References: <59846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59714
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59846#issuecomment-569870158
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @strager Are you still interested in contributing the tests?
+
+I have no plans to work on this PR or on folly. You can take over my work if you want.
