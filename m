@@ -1,15 +1,41 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clarify error message of 'assigning to top-level attribute'
-Date: Tue, 31 Dec 2019 13:40:57 +0000
-Message-ID: <76702.c569930392@nixpkgs.nixlore.dev>
-In-Reply-To: <76702@nixpkgs.nixlore.dev>
-References: <76702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: 2.3 -> 2.3.1
+Date: Tue, 31 Dec 2019 13:41:00 +0000
+Message-ID: <76736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76702#issuecomment-569930392
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76736
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst Seems to be backwards compatible, I wouldn't be against that.
+(cherry picked from commit 3ab3614e2be95da22716cdc54b846b38a774efbb)
+
+back-port the point release to 19.09. These are all bug-fixes.
+
+###### Motivation for this change
+
+https://github.com/NixOS/nix/pull/3104
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76736
+base-commit: 2f3bbb55fc4f857f2d50a4fb042a23791a162365
