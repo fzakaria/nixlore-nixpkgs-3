@@ -1,24 +1,17 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackagesFor: wireguard: respect supported kernel versions
-Date: Tue, 31 Dec 2019 08:38:30 +0000
-Message-ID: <76722.rc362171133@nixpkgs.nixlore.dev>
-In-Reply-To: <76722.rc362126923@nixpkgs.nixlore.dev>
-References: <76722@nixpkgs.nixlore.dev> <76722.rc362126923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] stdenv.mkDerivation: add support for env attrset
+Date: Tue, 31 Dec 2019 09:04:53 +0000
+Message-ID: <76732.c569892742@nixpkgs.nixlore.dev>
+In-Reply-To: <76732@nixpkgs.nixlore.dev>
+References: <76732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76722#discussion_r362171133
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732#issuecomment-569892742
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16495,7 +16495,9 @@ in
->        virtualbox = pkgs.virtualboxHardened;
->      };
->  
-> -    wireguard = callPackage ../os-specific/linux/wireguard { };
-> +    wireguard = if (
-> +      (stdenv.lib.versionAtLeast kernel.version "3.10") && (stdenv.lib.versionOlder kernel.version "5.6")
+Looks like it crashes on infinite recursion in stage4 of darwin bootstrapping. Any idea how to reproduce the issue locally on NixOS?
 
-done. thx :slightly_smiling_face:
+**Edit:** Never mind the ofborg [checkMeta trick](https://github.com/NixOS/ofborg#running-meta-checks-locally) works.
