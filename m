@@ -1,15 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: Fix perl-substitution in rrsync
-Date: Tue, 31 Dec 2019 20:31:23 +0000
-Message-ID: <76721.c569986700@nixpkgs.nixlore.dev>
-In-Reply-To: <76721@nixpkgs.nixlore.dev>
-References: <76721@nixpkgs.nixlore.dev>
+Subject: package request: blocks/lvmify
+Date: Tue, 31 Dec 2019 20:35:08 +0000
+Message-ID: <76753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76721#issuecomment-569986700
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76753
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not exactly sure what the `nixos-19.09` branch is used for, tbh
+**Project description**
+Conversion tools for block devices.
+
+Convert between raw partitions, logical volumes, and bcache devices without moving data. blocks shuffles blocks and sprouts superblocks.
+
+I want this package for `lvmify` which converts an existing block device into LVM.
+
+**Metadata**
+
+* homepage URL: https://github.com/g2p/blocks
+* source URL: https://github.com/g2p/blocks
+* license: GPL3+
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76753
