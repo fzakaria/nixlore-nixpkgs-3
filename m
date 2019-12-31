@@ -1,27 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 1.7.0 -> 1.9.0
-Date: Tue, 31 Dec 2019 17:35:23 +0000
-Message-ID: <76730.rc362253563@nixpkgs.nixlore.dev>
-In-Reply-To: <76730.rc362210452@nixpkgs.nixlore.dev>
-References: <76730@nixpkgs.nixlore.dev> <76730.rc362210452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsync: Fix perl-substitution in rrsync
+Date: Tue, 31 Dec 2019 17:40:07 +0000
+Message-ID: <76749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76730#discussion_r362253563
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76749
+X-GitHub-Login: kampfschlaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-> @@ -3,32 +3,23 @@
-> [...]
->    buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
->  
-> -  preBuild = ''
-> -    rm build.rs
-> -    ln -s ${texlab-citeproc-build-deps}/lib/node_modules/citeproc/node_modules src/citeproc/js
-> -    (cd src/citeproc/js && npm run dist)
-> -  '';
-> -
+there is no (more) perl in /usr/bin
 
-Yep just testing the build right now :smile:
+###### Things done
+
+- [x] working with this on my server since 6 months
+
+you can use #76721 to spare you the back-porting work
+
+###### Notify maintainers
+
+cc @peti @ehmry
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76749
+base-commit: 1736affb91d60ca49952c68821d8f6f06078f4f5
