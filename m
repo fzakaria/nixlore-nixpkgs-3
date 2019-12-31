@@ -1,110 +1,54 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] treewide: fix types for mkDerivation params
-Date: Tue, 31 Dec 2019 07:29:49 +0000
-Message-ID: <76732.patch.00f0b2e7be1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/26] treewide: mv NIX_LDFLAGS to `env.`
+Date: Tue, 31 Dec 2019 07:29:50 +0000
+Message-ID: <76732.patch.145ec3c2c583@nixpkgs.nixlore.dev>
 In-Reply-To: <76732@nixpkgs.nixlore.dev>
 References: <76732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732/commits/00f0b2e7be1df3c879ca717a0e1b1e8a07c64121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732/commits/145ec3c2c58356eabdf8a509133a41b8ad483fce
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mumble/default.nix | 2 +-
- pkgs/development/lua-modules/overrides.nix      | 4 ++--
- pkgs/games/minetest/default.nix                 | 2 +-
- pkgs/servers/x11/xorg/overrides.nix             | 2 +-
- pkgs/tools/filesystems/irods/default.nix        | 2 +-
- pkgs/tools/misc/ldmtool/default.nix             | 2 +-
- 6 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/graphics/gimp/plugins/default.nix    | 4 ++--
+ pkgs/development/python-modules/tensorflow/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index dfb49e14133f..b92fa4b4741c 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -85,7 +85,7 @@ let
-       "CONFIG+=no-server"
-     ];
- 
--    NIX_CFLAGS_COMPILE = optional speechdSupport "-I${speechd}/include/speech-dispatcher";
-+    env.NIX_CFLAGS_COMPILE = optional speechdSupport "-I${speechd}/include/speech-dispatcher";
- 
-     installPhase = ''
-       # bin stuff
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index fd99a70de3a6..b4f1be6bc734 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -42,7 +42,7 @@ with super;
-     ];
- 
-     # https://github.com/wahern/cqueues/issues/227
--    NIX_CFLAGS_COMPILE = with pkgs.stdenv; lib.optionalString hostPlatform.isDarwin
-+    env.NIX_CFLAGS_COMPILE = with pkgs.stdenv; lib.optionalString hostPlatform.isDarwin
-       "-DCLOCK_MONOTONIC -DCLOCK_REALTIME";
- 
-     disabled = luaOlder "5.1" || luaAtLeast "5.4";
-@@ -288,7 +288,7 @@ with super;
-         nativeBuildInputs = [ pkgs.fixDarwinDylibNames ];
- 
-         # Fixup linking libluv.dylib, for some reason it's not linked against lua correctly.
--        NIX_LDFLAGS = pkgs.lib.optionalString pkgs.stdenv.isDarwin
-+        env.NIX_LDFLAGS = pkgs.lib.optionalString pkgs.stdenv.isDarwin
-           (if isLuaJIT then "-lluajit-${lua.luaversion}" else "-llua");
-       });
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index 0a06c42b5fc0..6a9b96d6d36c 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -48,7 +48,7 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
+       url = https://ftp.gimp.org/pub/gimp/plug-ins/v2.6/gap/gimp-gap-2.6.0.tar.bz2;
+       sha256 = "1jic7ixcmsn4kx2cn32nc5087rk6g8xsrz022xy11yfmgvhzb0ql";
      };
-diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-index f286c359e6fc..c896ac0c2665 100644
---- a/pkgs/games/minetest/default.nix
-+++ b/pkgs/games/minetest/default.nix
-@@ -40,7 +40,7 @@ let
-       "-DOpenGL_GL_PREFERENCE=GLVND"
-     ];
+-    NIX_LDFLAGS = "-lm";
++    env.NIX_LDFLAGS = "-lm";
+     patchPhase = ''
+       sed -e 's,^\(GIMP_PLUGIN_DIR=\).*,\1'"$out/${gimp.name}-plugins", \
+        -e 's,^\(GIMP_DATA_DIR=\).*,\1'"$out/share/${gimp.name}", -i configure
+@@ -141,7 +141,7 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
+       Filters/Enhance/Wavelet sharpen
+     */
+     name = "wavelet-sharpen-0.1.2";
+-    NIX_LDFLAGS = "-lm";
++    env.NIX_LDFLAGS = "-lm";
+     src = fetchurl {
+       url = http://registry.gimp.org/files/wavelet-sharpen-0.1.2.tar.gz;
+       sha256 = "0vql1k67i21g5ivaa1jh56rg427m0icrkpryrhg75nscpirfxxqw";
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 34282a5ec937..6687d0d03c1b 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -266,7 +266,7 @@ let
+     '';
  
--    NIX_CFLAGS_COMPILE = "-DluaL_reg=luaL_Reg"; # needed since luajit-2.1.0-beta3
-+    env.NIX_CFLAGS_COMPILE = "-DluaL_reg=luaL_Reg"; # needed since luajit-2.1.0-beta3
+     # FIXME: Tensorflow uses dlopen() for CUDA libraries.
+-    NIX_LDFLAGS = lib.optionalString cudaSupport "-lcudart -lcublas -lcufft -lcurand -lcusolver -lcusparse -lcudnn";
++    env.NIX_LDFLAGS = lib.optionalString cudaSupport "-lcudart -lcublas -lcufft -lcurand -lcusolver -lcusparse -lcudnn";
  
-     nativeBuildInputs = [ cmake doxygen graphviz ];
- 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index c01bca007dc8..58e04ce22c92 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -405,7 +405,7 @@ self: super:
-   });
- 
-   xf86videoati = super.xf86videoati.overrideAttrs (attrs: {
--    NIX_CFLAGS_COMPILE = "-I${self.xorgserver.dev or self.xorgserver}/include/xorg";
-+    env.NIX_CFLAGS_COMPILE = "-I${self.xorgserver.dev or self.xorgserver}/include/xorg";
-   });
- 
-   xf86videovmware = super.xf86videovmware.overrideAttrs (attrs: {
-diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
-index b6099c099f32..b82a4ad9521b 100644
---- a/pkgs/tools/filesystems/irods/default.nix
-+++ b/pkgs/tools/filesystems/irods/default.nix
-@@ -31,7 +31,7 @@ in rec {
-     patches = [ ./irods_root_path.patch ];
- 
-     # fix build with recent llvm versions
--    NIX_CFLAGS_COMPILE = "-Wno-deprecated-register -Wno-deprecated-declarations";
-+    env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-register -Wno-deprecated-declarations";
- 
-     preConfigure = common.preConfigure + ''
-       patchShebangs ./test
-diff --git a/pkgs/tools/misc/ldmtool/default.nix b/pkgs/tools/misc/ldmtool/default.nix
-index 2ec683484958..014e9c7d9bfb 100644
---- a/pkgs/tools/misc/ldmtool/default.nix
-+++ b/pkgs/tools/misc/ldmtool/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # glib-2.62 deprecations
--  NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
-+  env.NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
- 
-   configureScript = "sh autogen.sh";
+     hardeningDisable = [ "format" ];
  
