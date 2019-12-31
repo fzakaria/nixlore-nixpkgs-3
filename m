@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: propagate openssl and libuv
-Date: Tue, 31 Dec 2019 00:00:19 +0000
-Message-ID: <76717.c569831064@nixpkgs.nixlore.dev>
-In-Reply-To: <76717@nixpkgs.nixlore.dev>
-References: <76717@nixpkgs.nixlore.dev>
+Subject: Re: xserver.{desktopManager,windowManager}.default configuration breaks after upgrade to master
+Date: Tue, 31 Dec 2019 00:04:43 +0000
+Message-ID: <76684.c569831884@nixpkgs.nixlore.dev>
+In-Reply-To: <76684@nixpkgs.nixlore.dev>
+References: <76684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76717#issuecomment-569831064
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76684#issuecomment-569831884
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However, this doesn't mean that the package has an incorrect .pc, which it likely does.
-
-Personally, I'm against propagating libraries because it adds the dev closure (and transitively the dev closure of all dependencies) to package's runtime closure, see https://github.com/NixOS/nixpkgs/pull/71553 for an example bloat
+@jtojnar Your patch fixes the issue for me.
