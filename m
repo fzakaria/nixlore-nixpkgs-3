@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/containers: use machinectl poweroff
-Date: Tue, 31 Dec 2019 13:41:53 +0000
-Message-ID: <76719.c569930529@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2019 13:41:58 +0000
+Message-ID: <76719.merged.1577799718@nixpkgs.nixlore.dev>
 In-Reply-To: <76719@nixpkgs.nixlore.dev>
 References: <76719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76719#issuecomment-569930529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76719
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It now succeeded on ofborg aswell, merging.
+Merged into master as d6bbe6c0f5c27014801008280faaa0e50e00a50b.
