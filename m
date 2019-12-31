@@ -1,43 +1,80 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Traefik: 1.7.14 -> 2.2.0
-Date: Tue, 31 Dec 2019 01:00:53 +0000
-Message-ID: <76723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] traefik: 1.7.14 -> 2.2.0
+Date: Tue, 31 Dec 2019 01:00:54 +0000
+Message-ID: <76723.patch.07f1844c582e@nixpkgs.nixlore.dev>
+In-Reply-To: <76723@nixpkgs.nixlore.dev>
+References: <76723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723/commits/07f1844c582e80087bc721ea032ec3400d47bec3
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was experimenting with Traefik and thought to update the package to the latest v2 one.
-
-In the mean time, `buildGoPackage` was switched to `buildGoModule` and the respective NixOS module has been adapted to the new configuration requirements (static and dynamic, routers, middlewares, services and so on).
-
-Finally, I have removed `hamhut1066` from the maintainers list, as this user is no longer in GitHub.
-
-Fixes #76518.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vdemeester
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76723
-base-commit: 923dc61c9b555f4744b110afd20b43c1077fc55b
+ pkgs/servers/traefik/default.nix | 40 ++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
+index d2a784cdf131..cb3f01d77ee2 100644
+--- a/pkgs/servers/traefik/default.nix
++++ b/pkgs/servers/traefik/default.nix
+@@ -1,39 +1,35 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub, bash, go-bindata}:
++{ stdenv, buildGoModule, fetchFromGitHub, go-bindata }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "traefik";
+-  version = "1.7.14";
+-
+-  goPackagePath = "github.com/containous/traefik";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containous";
+     repo = "traefik";
+     rev = "v${version}";
+-    sha256 = "1j3p09j8rpdkp8v4d4mz224ddakkvhzchvccm9qryrqc2fq4022v";
++    sha256 = "1dcazssabqxr9wv3dds3z7ks3y628qa07vgnn3hpdwxzm2b2ma92";
+   };
+ 
+-  nativeBuildInputs = [ go-bindata bash ];
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    (
+-      cd go/src/github.com/containous/traefik
+-      bash ./script/make.sh generate
+-
+-      CODENAME=$(awk -F "=" '/CODENAME=/ { print $2}' script/binary)
+-      go build -ldflags "\
+-        -X github.com/containous/traefik/version.Version=${version} \
+-        -X github.com/containous/traefik/version.Codename=$CODENAME \
+-      " -a -o $bin/bin/traefik ./cmd/traefik
+-    )
+-    runHook postBuild
++  modSha256 = "0w3ssxvsmq8i6hbfmn4ig2x13i2nlqy5q1khcblf9pq5vhk202qx";
++  subPackages = [ "cmd/traefik" ];
++
++  nativeBuildInputs = [ go-bindata ];
++
++  preBuild = ''
++    go generate
++
++    CODENAME=$(awk -F "=" '/CODENAME=/ { print $2}' script/binary)
++
++    makeFlagsArray+=("-ldflags=\
++      -X github.com/containous/traefik/version.Version=${version} \
++      -X github.com/containous/traefik/version.Codename=$CODENAME")
+   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://traefik.io";
+     description = "A modern reverse proxy";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ hamhut1066 vdemeester ];
++    maintainers = with maintainers; [ vdemeester ];
+   };
+ }
