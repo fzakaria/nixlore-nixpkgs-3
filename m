@@ -1,28 +1,33 @@
 From: "saggzz" <paul.bajorat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] Update alternative_installation_guide.md
-Date: Tue, 31 Dec 2019 13:06:13 +0000
-Message-ID: <76734.patch.20bd9f6da281@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] Create python_gettingStarted.md
+Date: Tue, 31 Dec 2019 13:06:14 +0000
+Message-ID: <76734.patch.b6e647e08018@nixpkgs.nixlore.dev>
 In-Reply-To: <76734@nixpkgs.nixlore.dev>
 References: <76734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76734/commits/20bd9f6da281a1c2b535916ef0f8dfb7a0af7c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76734/commits/b6e647e0801876a86320d83425fffcba5c8be706
 X-GitHub-Login: joriatyBen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- alternative_installation_guide.md | 2 --
- 1 file changed, 2 deletions(-)
+ doc/languages-frameworks/python_gettingStarted.md | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+ create mode 100644 doc/languages-frameworks/python_gettingStarted.md
 
-diff --git a/alternative_installation_guide.md b/alternative_installation_guide.md
-index bb68f11b091f..da9b4fc04fab 100644
---- a/alternative_installation_guide.md
-+++ b/alternative_installation_guide.md
-@@ -1,5 +1,3 @@
--#NixOS manual help out
--
- This guide results from the official NixOS manual installation guide. 
- I tried to follow exactly the official manual and had to face some issues.
- I installed NixOs 19.03 from an bootable USB to Lenovo t420s (previous OS Win10) with UEFI.
+diff --git a/doc/languages-frameworks/python_gettingStarted.md b/doc/languages-frameworks/python_gettingStarted.md
+new file mode 100644
+index 000000000000..bcdf55dd328a
+--- /dev/null
++++ b/doc/languages-frameworks/python_gettingStarted.md
+@@ -0,0 +1,8 @@
++1. Global installation of Python in `configuration.nix` in `environment.systemPackages` with e.g. `(python36.withPackages(ps: with ps; [ numpy ]))`
++2. Create a nix expression like `python.nix` with all dependencies for Python: 
++```
++with import <nixpkgs> {};
++
++(python35.withPackages (ps: [ps.numpy ps.toolz])).env
++´´´
++3. Set up temporary Python environment with nix-shell: `$ nix-shell python.nix`
