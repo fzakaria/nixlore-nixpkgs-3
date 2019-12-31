@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Adding_passthru_to_ion_shell_to_allow_using_it_?= =?utf-8?q?as_a_login_shell_as_ad=E2=80=A6?=
-Date: Tue, 31 Dec 2019 18:24:19 +0000
-Message-ID: <76729.merged.1577816659@nixpkgs.nixlore.dev>
-In-Reply-To: <76729@nixpkgs.nixlore.dev>
-References: <76729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] stdenv.mkDerivation: add support for env attrset
+Date: Tue, 31 Dec 2019 18:27:54 +0000
+Message-ID: <76732.c569970577@nixpkgs.nixlore.dev>
+In-Reply-To: <76732@nixpkgs.nixlore.dev>
+References: <76732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76729
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732#issuecomment-569970577
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddce47c38e4415d3c6e8ca8c30f6477eed149066.
+@edolstra Maybe temporarily, but eval-time checks make refactoring easier and safer (analogous to types), and don't cause mass rebuilds if they need to be changed. I maintain hope we can cache evaluation better (especially with `--pure`) and free ourselves these eval time problems once and for all.
