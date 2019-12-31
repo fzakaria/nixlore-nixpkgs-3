@@ -1,27 +1,15 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
-Date: Tue, 31 Dec 2019 09:42:03 +0000
-Message-ID: <60228.rc362182174@nixpkgs.nixlore.dev>
-In-Reply-To: <60228.rc362125614@nixpkgs.nixlore.dev>
-References: <60228@nixpkgs.nixlore.dev> <60228.rc362125614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[bisected]_Locale_broken_with_nixpkgs_on_Fedora_{29?= =?utf-8?q?=E2=80=A631}?=
+Date: Tue, 31 Dec 2019 12:43:27 +0000
+Message-ID: <60414.c569923180@nixpkgs.nixlore.dev>
+In-Reply-To: <60414@nixpkgs.nixlore.dev>
+References: <60414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#discussion_r362182174
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60414#issuecomment-569923180
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-toolbox/default.nix b/pkgs/development/python-modules/python-toolbox/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +, fetchFromGitHub
-> +, nose
-> +, docutils
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  version = "0.9.4";
-> +  pname = "python_toolbox";
-
-Ah, thanks. I've also disabled tests on pysnooper with same condition :+1:
+I don't have a neomutt/mutt setup. Do you have a command/configuration that I could run to show the encoding problems on a non-NixOS machine?
