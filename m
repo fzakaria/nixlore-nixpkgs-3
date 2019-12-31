@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlab: 1.7.0 -> 1.9.0
-Date: Tue, 31 Dec 2019 17:34:42 +0000
-Message-ID: <76730.rc362253469@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2019 17:35:23 +0000
+Message-ID: <76730.rc362253563@nixpkgs.nixlore.dev>
 In-Reply-To: <76730.rc362210452@nixpkgs.nixlore.dev>
 References: <76730@nixpkgs.nixlore.dev> <76730.rc362210452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76730#discussion_r362253469
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76730#discussion_r362253563
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > -
 
-Right... I see! so all good then. Now that your upstream version bump PR was merged you'll update the source right?
+Yep just testing the build right now :smile:
