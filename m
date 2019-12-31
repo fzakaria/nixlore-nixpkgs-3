@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bandwhich: init at 0.6.0
-Date: Tue, 31 Dec 2019 08:20:56 +0000
-Message-ID: <76689.c569887011@nixpkgs.nixlore.dev>
-In-Reply-To: <76689@nixpkgs.nixlore.dev>
-References: <76689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyrus_sasl: add patch for CVE-2019-19906
+Date: Tue, 31 Dec 2019 08:31:41 +0000
+Message-ID: <76662.merged.1577781101@nixpkgs.nixlore.dev>
+In-Reply-To: <76662@nixpkgs.nixlore.dev>
+References: <76662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76689#issuecomment-569887011
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76662
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cust0dian @teto Thanks, updated!
+Merged into staging as 302a77a02cc75709bafa39953bfa84e03aa52e26.
