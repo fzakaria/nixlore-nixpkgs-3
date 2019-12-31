@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: init at 2.0.0
-Date: Tue, 31 Dec 2019 15:29:21 +0000
-Message-ID: <75524.merged.1577806161@nixpkgs.nixlore.dev>
-In-Reply-To: <75524@nixpkgs.nixlore.dev>
-References: <75524@nixpkgs.nixlore.dev>
+Subject: Re: With ibus enabled, some programs take 25 seconds to start, waiting on dbus
+Date: Tue, 31 Dec 2019 18:17:50 +0000
+Message-ID: <75120.c569969274@nixpkgs.nixlore.dev>
+In-Reply-To: <75120@nixpkgs.nixlore.dev>
+References: <75120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75524
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75120#issuecomment-569969274
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dad53fa08b3830179d68503760759c6a5fb45754.
+Still happening on master 08dc289f05bbf35bff1785a178e25e10f7586635 when ibus is enabled, I haven't investigated further yet.
