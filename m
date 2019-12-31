@@ -1,19 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] stdenv.mkDerivation: add support for env attrset
-Date: Tue, 31 Dec 2019 09:26:12 +0000
-Message-ID: <76732.c569895871@nixpkgs.nixlore.dev>
-In-Reply-To: <76732@nixpkgs.nixlore.dev>
-References: <76732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] java: set an additional JAVA_HOME per major version
+Date: Tue, 31 Dec 2019 09:34:54 +0000
+Message-ID: <76699.c569897229@nixpkgs.nixlore.dev>
+In-Reply-To: <76699@nixpkgs.nixlore.dev>
+References: <76699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76732#issuecomment-569895871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76699#issuecomment-569897229
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that the type checking in make-derivation.nix is at fault:
+> something non-standard you should set in your environment, not in the nixpkgs derivations
 
-https://github.com/NixOS/nixpkgs/blob/9b0cf4d57e7c62136a684f1b5ca9a9b9a601fede/pkgs/stdenv/generic/make-derivation.nix#L319
+It's definitely a niche use case, but a google search for `JAVA_8_HOME` shows it's not entirely unheard of
 
-In the original PR, it was solved by moving the assert inside `env`, which was lazy (f90ca1e0dabcd6acea84e31ef64d37bdcd07b2ac). Here we are checking it much sooner, since there is no nesting. Maybe mapping the asserts over the values themselves would work but it feels like a hack.
+> I go though different nix-shell invocations to build against multiple JDKs
+
+Yes, that is neater when possible. I have some builds that want to be able to find both JDK8 and JDK11 bootclasspaths during the same build (invocation/artifact), though, so that is where this would come in useful.
