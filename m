@@ -1,15 +1,19 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_when_building_a_layered_docker_image,_ignore_it?= =?utf-8?q?_if_tar_encounters_cha=E2=80=A6?=
-Date: Mon, 30 Dec 2019 21:51:31 +0000
-Message-ID: <75911.c569806643@nixpkgs.nixlore.dev>
-In-Reply-To: <75911@nixpkgs.nixlore.dev>
-References: <75911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/haskell: Added quickjump option to the haskell mkDerivation
+Date: Tue, 31 Dec 2019 00:48:51 +0000
+Message-ID: <75942.c569838586@nixpkgs.nixlore.dev>
+In-Reply-To: <75942@nixpkgs.nixlore.dev>
+References: <75942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75911#issuecomment-569806643
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75942#issuecomment-569838586
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo Changed the final image tar to ignore the file changes it detected, added comments, and reformatted git commit as per @jonringer's suggestion. Should be good to merge now. Let me know if there is anything else.
+@mgttlinger Could you instead add the condition on the `doHaddockQuickJump` function argument?
+
+That will make it easier for people to override (in case they are doing something tricky like using a recent version of haddock with an older compiler).  It is also similar to how a lot of the other arguments work.
+
+Once you make this change, I will test it out.
