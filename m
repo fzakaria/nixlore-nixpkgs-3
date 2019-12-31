@@ -1,37 +1,81 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.dask: 2.9.0 -> 2.9.1 enable tests, move to github src
-Date: Tue, 31 Dec 2019 14:52:21 +0000
-Message-ID: <76738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.dask: 2.9.0 -> 2.9.1 enable tests, use github src
+Date: Tue, 31 Dec 2019 14:52:22 +0000
+Message-ID: <76738.patch.5df916e2b5fd@nixpkgs.nixlore.dev>
+In-Reply-To: <76738@nixpkgs.nixlore.dev>
+References: <76738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76738/commits/5df916e2b5fdd09b32e5bca7af02847ff05d7266
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-My goal is to ensure that all the core numeric python packages in nixpkgs have all tests enabled and use github as a src. The motivation for this is that in the long run this will enable us to have value to the python community in being able to easily check current master of a given package vs all dependent packages. Which upon talking with numpy/numba/scipy/matplotlib communities is something they really need. This may need to go into staging.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76738
-base-commit: 555037a6670ba487ec23c3e819a6a2f24dc0a05f
+ .../python-modules/dask/default.nix           | 39 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 5a3302945967..beef26ec5beb 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , bokeh
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , fsspec
+ , pytest
+ , pythonOlder
+@@ -19,21 +19,40 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.5";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "eec200032922b2249f7f1061f8701eaf3e68488cfa78ff2b47c3262f442bede7";
++  src = fetchFromGitHub {
++    owner = "dask";
++    repo = pname;
++    rev = version;
++    sha256 = "1xayr4gkp4slvmh2ksdr0d196giz3yhknqjjg1vw2j0la9gwfwxs";
+   };
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [
++    pytest
++  ];
++
+   propagatedBuildInputs = [
+-    bokeh cloudpickle dill fsspec numpy pandas partd toolz ];
++    bokeh
++    cloudpickle
++    dill
++    fsspec
++    numpy
++    pandas
++    partd
++    toolz
++  ];
+ 
+-  checkPhase = ''
+-    py.test dask
++  postPatch = ''
++    # versioneer hack to set version of github package
++    echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
++
++    substituteInPlace setup.py \
++      --replace "version=versioneer.get_version()," "version='${version}'," \
++      --replace "cmdclass=versioneer.get_cmdclass()," ""
+   '';
+ 
+-  # URLError
+-  doCheck = false;
++  checkPhase = ''
++    pytest
++  '';
+ 
+   meta = {
+     description = "Minimal task scheduling abstraction";
