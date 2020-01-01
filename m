@@ -1,46 +1,54 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] swayidle: 1.5 -> 1.6
-Date: Wed, 01 Jan 2020 16:46:19 +0000
-Message-ID: <76787.patch.2a2f4ff93872@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] cage: 0.1.1 -> 2020-01-18
+Date: Wed, 01 Jan 2020 16:46:20 +0000
+Message-ID: <76787.patch.4eedf77818f4@nixpkgs.nixlore.dev>
 In-Reply-To: <76787@nixpkgs.nixlore.dev>
 References: <76787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787/commits/2a2f4ff9387258334c08bf2eae777784b9ad21b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787/commits/4eedf77818f48ff20f18dd14b2d9f719f1f6a573
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/swaywm/swayidle/releases/tag/1.6
 ---
- pkgs/applications/window-managers/sway/idle.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../window-managers/cage/default.nix           | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/sway/idle.nix b/pkgs/applications/window-managers/sway/idle.nix
-index bc917e76f974..486ab79598df 100644
---- a/pkgs/applications/window-managers/sway/idle.nix
-+++ b/pkgs/applications/window-managers/sway/idle.nix
-@@ -5,15 +5,20 @@
+diff --git a/pkgs/applications/window-managers/cage/default.nix b/pkgs/applications/window-managers/cage/default.nix
+index ce4031b92f56..fe5e9c4e2e34 100644
+--- a/pkgs/applications/window-managers/cage/default.nix
++++ b/pkgs/applications/window-managers/cage/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub
++{ stdenv, fetchFromGitHub, fetchpatch
+ , meson, ninja, pkgconfig, makeWrapper
+ , wlroots, wayland, wayland-protocols, pixman, libxkbcommon
+ , systemd, libGL, libX11
+@@ -6,14 +6,20 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "swayidle";
--  version = "1.5";
-+  version = "1.6";
+-  pname = "cage";
+-  version = "0.1.1";
++  pname = "cage-unstable";
++  version = "2020-01-18";
++  # The last stable release (0.1.1) would require at least the following 3 patches:
++  # - https://github.com/Hjdskes/cage/commit/33bb3c818c5971777b6f09d8821e7f078d38d262.patch
++  # - https://github.com/Hjdskes/cage/commit/51e6c760da51e2b885737d61a61cdc965bb9269d.patch
++  # - https://github.com/Hjdskes/cage/commit/84216ca2a417b237ad61c11e2f3ebbcb91681ece.patch
++  # Which need to be adapted due to other changes. At this point it seems
++  # better to use the current master version until the next stable release.
  
    src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "swayidle";
-     rev = version;
--    sha256 = "05qi96j58xqxjiighay1d39rfanxcpn6vlynj23mb5dymxvlaq9n";
-+    sha256 = "1nd3v8r9549lykdwh4krldfl59lzaspmmai5k1icy7dvi6kkr18r";
+     owner = "Hjdskes";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1vp4mfkflrjmlgyx5mkbzdi3iq58m76q7l9dfrsk85xn0642d6q1";
++    repo = "cage";
++    rev = "cc1f975c442ebd691b70196d76aa120ead717810";
++    sha256 = "1gkqx26pvlw00b3fgx6sh87yyjfzyj51jwxvbf9k117npkrf4b2g";
    };
  
-+  postPatch = ''
-+    substituteInPlace meson.build \
-+      --replace "version: '1.5'" "version: '${version}'"
-+  '';
-+
-   nativeBuildInputs = [ meson ninja pkgconfig scdoc ];
-   buildInputs = [ wayland wayland-protocols systemd ];
- 
+   nativeBuildInputs = [ meson ninja pkgconfig makeWrapper ];
