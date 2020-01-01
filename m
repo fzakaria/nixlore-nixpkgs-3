@@ -1,71 +1,31 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "cswank" <cswank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.svgwrite: refactor fix broken build
-Date: Wed, 01 Jan 2020 18:12:57 +0000
-Message-ID: <76790.patch.1d9f59c01752@nixpkgs.nixlore.dev>
-In-Reply-To: <76790@nixpkgs.nixlore.dev>
-References: <76790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kcli: init at 1.8.2
+Date: Wed, 01 Jan 2020 18:14:03 +0000
+Message-ID: <76791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76790/commits/1d9f59c01752ac8416781826d454cc788e21d502
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76791
+X-GitHub-Login: cswank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a single test in the build that tries to download a google
-font.
----
- .../python-modules/svgwrite/default.nix       | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/svgwrite/default.nix b/pkgs/development/python-modules/svgwrite/default.nix
-index 7af7a16e7fa7..186bf0a1ce2b 100644
---- a/pkgs/development/python-modules/svgwrite/default.nix
-+++ b/pkgs/development/python-modules/svgwrite/default.nix
-@@ -1,7 +1,6 @@
--{ stdenv
-+{ lib
- , buildPythonPackage
--, fetchPypi
--, setuptools
-+, fetchFromGitHub
- , pyparsing
- , pytest
- }:
-@@ -10,21 +9,27 @@ buildPythonPackage rec {
-   pname = "svgwrite";
-   version = "1.3.1";
- 
--  src = fetchPypi {
--    inherit pname version;
--    extension = "zip";
--    sha256 = "11e47749b159ed7004721e11d380b4642a26154b8cb2f7b0102fea9c71a3dfa1";
-+  src = fetchFromGitHub {
-+    owner = "mozman";
-+    repo = "svgwrite";
-+    rev = "v${version}";
-+    sha256 = "14wz0y118a5wwfzin6cirr9254p4y825lnrnackihdbpw22gcw11";
-   };
- 
--  buildInputs = [ setuptools ];
--  propagatedBuildInputs = [ pyparsing ];
--  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [
-+    pyparsing
-+  ];
- 
--  checkPhase = ''
-+  checkInputs = [
-     pytest
-+  ];
-+
-+  # embed_google_web_font test tried to pull font from internet
-+  checkPhase = ''
-+    pytest -k "not test_embed_google_web_font"
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A Python library to create SVG drawings";
-     homepage = https://github.com/mozman/svgwrite;
-     license = licenses.mit;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76791
+base-commit: 84c81a49294c2e60cc697899c1d1f7ff1da178fc
