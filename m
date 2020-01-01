@@ -1,15 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 1.0.167 -> 1.0.177
-Date: Wed, 01 Jan 2020 18:44:59 +0000
-Message-ID: <76773.merged.1577904299@nixpkgs.nixlore.dev>
-In-Reply-To: <76773@nixpkgs.nixlore.dev>
-References: <76773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ivan: add icon and desktop item
+Date: Wed, 01 Jan 2020 18:46:20 +0000
+Message-ID: <76792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76773
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76792
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c974c71cd221cb7a0435613e5208a98341ef4a6.
+###### Motivation for this change
+
+I added the application icon and the desktop item for better usability. :alien:
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@GrahamcOfBorg  build ivan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76792
+base-commit: b4615c3b6a3e9a30f447ca2ef6f4702261b0976c
