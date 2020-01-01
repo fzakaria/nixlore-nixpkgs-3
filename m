@@ -1,40 +1,15 @@
-From: "Sebastien Bourdeauducq" <sb@m-labs.hk>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbladerf: 2.2.0 -> 2.2.1
-Date: Wed, 01 Jan 2020 17:01:20 +0000
-Message-ID: <76788.patch.0a65d1c52d8c@nixpkgs.nixlore.dev>
-In-Reply-To: <76788@nixpkgs.nixlore.dev>
-References: <76788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victor-mono: 1.2.7 -> 1.3.0
+Date: Wed, 01 Jan 2020 17:18:30 +0000
+Message-ID: <76774.c570068839@nixpkgs.nixlore.dev>
+In-Reply-To: <76774@nixpkgs.nixlore.dev>
+References: <76774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76788/commits/0a65d1c52d8c828e783b647d7c47b16cc7a0c7e6
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76774#issuecomment-570068839
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbladeRF/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
-index c8c58315b648..043f3500b0c3 100644
---- a/pkgs/development/libraries/libbladeRF/default.nix
-+++ b/pkgs/development/libraries/libbladeRF/default.nix
-@@ -10,7 +10,7 @@ let
-     sha256 = "0is79dhsyp9xmlnfdr1i5s1c22ipjafk9d35jpn5dynpvj86m99c";
-   };
- 
--  version = "2.2.0";
-+  version = "2.2.1";
- 
- in stdenv.mkDerivation {
-   pname = "libbladeRF";
-@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
-     owner = "Nuand";
-     repo = "bladeRF";
-     rev = "libbladeRF_v${version}";
--    sha256 = "0mdj5dkqg69gp0xw6gkhp86nxnm9g7az5rplnncxkp4p1kr35rnl";
-+    sha256 = "0g89al4kwfbx1l3zjddgb9ay4mhr7zk0ndchca3sm1vq2j47nf4l";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Thanks!
