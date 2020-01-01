@@ -1,52 +1,131 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nix: 2.3 -> 2.3.1
-Date: Wed, 01 Jan 2020 15:48:36 +0000
-Message-ID: <76785.patch.88ed1af71433@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Don't create /nix/var/nix/{gcroots,per-user}/per-user with 1777 permission
+Date: Wed, 01 Jan 2020 15:48:37 +0000
+Message-ID: <76785.patch.487288f6bedf@nixpkgs.nixlore.dev>
 In-Reply-To: <76785@nixpkgs.nixlore.dev>
 References: <76785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76785/commits/88ed1af71433a8415f7c466e4d46da9764475dda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76785/commits/487288f6bedf648257963f56679583313868a794
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ab3614e2be95da22716cdc54b846b38a774efbb)
----
- nixos/modules/installer/tools/nix-fallback-paths.nix | 8 ++++----
- pkgs/tools/package-management/nix/default.nix        | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+In fact, don't create them at all because Nix does that automatically.
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 2673887d2b96..d7149b35d4c0 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,6 +1,6 @@
- {
--  x86_64-linux = "/nix/store/3ds3cgji9vjxdbgp10av6smyym1126d1-nix-2.3";
--  i686-linux = "/nix/store/ln1ndqvfpc9cdl03vqxi6kvlxm9wfv9g-nix-2.3";
--  aarch64-linux = "/nix/store/n8a1rwzrp20qcr2c4hvyn6c5q9zx8csw-nix-2.3";
--  x86_64-darwin = "/nix/store/jq6npmpld02sz4rgniz0qrsdfnm6j17a-nix-2.3";
-+  x86_64-linux = "/nix/store/6chjfy4j6hjwj5f8zcbbdg02i21x1qsi-nix-2.3.1";
-+  i686-linux = "/nix/store/xa8z7fwszjjm4kiwrxfc8xv9c1pzzm7a-nix-2.3.1";
-+  aarch64-linux = "/nix/store/8cac1ivcnchlpzmdjby2f71l1fwpnymr-nix-2.3.1";
-+  x86_64-darwin = "/nix/store/6639l9815ggdnb4aka22qcjy7p8w4hb9-nix-2.3.1";
- }
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 1101302cf1ea..0d3ce7a38560 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -174,10 +174,10 @@ in rec {
-   };
+Also remove modules/programs/shell.nix because everything it did is
+now done automatically by Nix.
+
+(cherry picked from commit 4e0d6a5ff8157e6aacb1ef0b948d0b7dca36341f)
+---
+ nixos/modules/module-list.nix              |  1 -
+ nixos/modules/programs/shell.nix           | 54 ----------------------
+ nixos/modules/services/misc/nix-daemon.nix | 19 +++-----
+ 3 files changed, 6 insertions(+), 68 deletions(-)
+ delete mode 100644 nixos/modules/programs/shell.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3d3232cc3786..a7fd5af89918 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -142,7 +142,6 @@
+   ./programs/seahorse.nix
+   ./programs/slock.nix
+   ./programs/shadow.nix
+-  ./programs/shell.nix
+   ./programs/spacefm.nix
+   ./programs/singularity.nix
+   ./programs/ssh.nix
+diff --git a/nixos/modules/programs/shell.nix b/nixos/modules/programs/shell.nix
+deleted file mode 100644
+index b7f7b91b5fbe..000000000000
+--- a/nixos/modules/programs/shell.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-# This module defines a standard configuration for NixOS shells.
+-
+-{ config, lib, ... }:
+-
+-with lib;
+-
+-{
+-
+-  config = {
+-
+-    environment.shellInit =
+-      ''
+-        # Set up the per-user profile.
+-        mkdir -m 0755 -p "$NIX_USER_PROFILE_DIR"
+-        if [ "$(stat -c '%u' "$NIX_USER_PROFILE_DIR")" != "$(id -u)" ]; then
+-            echo "WARNING: the per-user profile dir $NIX_USER_PROFILE_DIR should belong to user id $(id -u)" >&2
+-        fi
+-
+-        if [ -w "$HOME" ]; then
+-          if ! [ -L "$HOME/.nix-profile" ]; then
+-              if [ "$USER" != root ]; then
+-                  ln -s "$NIX_USER_PROFILE_DIR/profile" "$HOME/.nix-profile"
+-              else
+-                  # Root installs in the system-wide profile by default.
+-                  ln -s /nix/var/nix/profiles/default "$HOME/.nix-profile"
+-              fi
+-          fi
+-
+-          # Subscribe the root user to the NixOS channel by default.
+-          if [ "$USER" = root -a ! -e "$HOME/.nix-channels" ]; then
+-              echo "${config.system.defaultChannel} nixos" > "$HOME/.nix-channels"
+-          fi
+-
+-          # Create the per-user garbage collector roots directory.
+-          NIX_USER_GCROOTS_DIR="/nix/var/nix/gcroots/per-user/$USER"
+-          mkdir -m 0755 -p "$NIX_USER_GCROOTS_DIR"
+-          if [ "$(stat -c '%u' "$NIX_USER_GCROOTS_DIR")" != "$(id -u)" ]; then
+-              echo "WARNING: the per-user gcroots dir $NIX_USER_GCROOTS_DIR should belong to user id $(id -u)" >&2
+-          fi
+-
+-          # Set up a default Nix expression from which to install stuff.
+-          if [ ! -e "$HOME/.nix-defexpr" -o -L "$HOME/.nix-defexpr" ]; then
+-              rm -f "$HOME/.nix-defexpr"
+-              mkdir -p "$HOME/.nix-defexpr"
+-              if [ "$USER" != root ]; then
+-                  ln -s /nix/var/nix/profiles/per-user/root/channels "$HOME/.nix-defexpr/channels_root"
+-              fi
+-          fi
+-        fi
+-      '';
+-
+-  };
+-
+-}
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 171891c64854..c7fcc2f0510e 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -479,21 +479,14 @@ in
  
-   nixStable = callPackage common (rec {
--    name = "nix-2.3";
-+    name = "nix-2.3.1";
-     src = fetchurl {
-       url = "http://nixos.org/releases/nix/${name}/${name}.tar.xz";
--      sha256 = "b1d1b4d87390941fc64b19776f1ed9e3871231d38f5a1f295dd13925acd3a98d";
-+      sha256 = "bb6578e9f20eebab6d78469ecc59c450ac54f276e5a86a882015d98fecb1bc7b";
-     };
+     services.xserver.displayManager.hiddenUsers = map ({ name, ... }: name) nixbldUsers;
  
-     inherit storeDir stateDir confDir boehmgc;
+-    # FIXME: use systemd-tmpfiles to create Nix directories.
+     system.activationScripts.nix = stringAfter [ "etc" "users" ]
+       ''
+-        # Nix initialisation.
+-        install -m 0755 -d \
+-          /nix/var/nix/gcroots \
+-          /nix/var/nix/temproots \
+-          /nix/var/nix/userpool \
+-          /nix/var/nix/profiles \
+-          /nix/var/nix/db \
+-          /nix/var/log/nix/drvs
+-        install -m 1777 -d \
+-          /nix/var/nix/gcroots/per-user \
+-          /nix/var/nix/profiles/per-user \
+-          /nix/var/nix/gcroots/tmp
++        install -m 0755 -d /nix/var/nix/{gcroots,profiles}/per-user
++
++        # Subscribe the root user to the NixOS channel by default.
++        if [ ! -e "/root/.nix-channels" ]; then
++            echo "${config.system.defaultChannel} nixos" > "/root/.nix-channels"
++        fi
+       '';
+ 
+     nix.systemFeatures = mkDefault (
