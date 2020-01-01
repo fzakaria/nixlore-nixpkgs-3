@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-cli: move to nodePackages version
-Date: Wed, 01 Jan 2020 09:07:46 +0000
-Message-ID: <76489.merged.1577869666@nixpkgs.nixlore.dev>
-In-Reply-To: <76489@nixpkgs.nixlore.dev>
-References: <76489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Additional redwax modules
+Date: Wed, 01 Jan 2020 13:11:39 +0000
+Message-ID: <76417.c570052130@nixpkgs.nixlore.dev>
+In-Reply-To: <76417@nixpkgs.nixlore.dev>
+References: <76417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76489
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76417#issuecomment-570052130
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 060bd74d3f0adfdee2ec15ba5d50d9666b624542.
+@GrahamcOfBorg build mod_ca mod_crl mod_csr mod_ocsp mod_scep mod_pkcs12 mod_spkac mod_timestamp
