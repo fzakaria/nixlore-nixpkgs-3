@@ -1,15 +1,15 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
-Date: Wed, 01 Jan 2020 17:36:20 +0000
-Message-ID: <76420.c570070082@nixpkgs.nixlore.dev>
-In-Reply-To: <76420@nixpkgs.nixlore.dev>
-References: <76420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networking: Add the FQDN and hostname to /etc/hosts
+Date: Wed, 01 Jan 2020 18:07:18 +0000
+Message-ID: <76542.c570072005@nixpkgs.nixlore.dev>
+In-Reply-To: <76542@nixpkgs.nixlore.dev>
+References: <76542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-570070082
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76542#issuecomment-570072005
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a pushed a potential fix, can you try it ?
+cc @zimbatm https://github.com/NixOS/nixpkgs/pull/72077
