@@ -1,36 +1,41 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "Georg Haas" <hax404foogit@hax404.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20191123 -> 20191221; add support for chirp.drivers.tk8180
-Date: Wed, 01 Jan 2020 20:52:14 +0000
-Message-ID: <76801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20191123 -> 20191221; add support for chirp.drivers.tk8180
+Date: Wed, 01 Jan 2020 20:52:15 +0000
+Message-ID: <76801.patch.328030c9d698@nixpkgs.nixlore.dev>
+In-Reply-To: <76801@nixpkgs.nixlore.dev>
+References: <76801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76801/commits/328030c9d6986734ea30f312f0c2e0b41a1aa97f
 X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update to version 20191221 and add support for chirp.drivers.tk8180. The latter is done by adding the futures python module to dependencies
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @the-kenny
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76801
-base-commit: 427217ac1f569417a6313464f9a5acc8fa6ce151
+ pkgs/applications/radio/chirp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
+index 0c31a2006c7e..dcbf3522e392 100644
+--- a/pkgs/applications/radio/chirp/default.nix
++++ b/pkgs/applications/radio/chirp/default.nix
+@@ -4,15 +4,15 @@
+ }:
+ python2.pkgs.buildPythonApplication rec {
+   pname = "chirp-daily";
+-  version = "20191123";
++  version = "20191221";
+ 
+   src = fetchurl {
+     url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${pname}-${version}.tar.gz";
+-    sha256 = "11wzk0c9fa3gp185gyd47g3sh7gfallw7qapr6qp913q2zfmif8v";
++    sha256 = "1f4h45cbaq3rssl95xax8gn2bm1slnsbgds479db46czgq6y1qhy";
+   };
+ 
+   propagatedBuildInputs = with python2.pkgs; [
+-    pygtk pyserial libxml2
++    pygtk pyserial libxml2 future
+   ];
+ 
+   meta = with stdenv.lib; {
