@@ -1,35 +1,39 @@
 From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyperrogue: 10.5e -> 11.2d
-Date: Wed, 01 Jan 2020 00:03:04 +0000
-Message-ID: <76756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyperrogue: 10.5e -> 11.2d
+Date: Wed, 01 Jan 2020 00:03:05 +0000
+Message-ID: <76756.patch.c510bbf0114b@nixpkgs.nixlore.dev>
+In-Reply-To: <76756@nixpkgs.nixlore.dev>
+References: <76756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76756/commits/c510bbf0114bd6d4a74633a5cf48fef9cba49e4b
 X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rardiol
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76756
-base-commit: 7efeca1721994573434eda026eabd57435092c74
+ pkgs/games/hyperrogue/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
+index b4f5e4f7f630..09ecd4279e44 100644
+--- a/pkgs/games/hyperrogue/default.nix
++++ b/pkgs/games/hyperrogue/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hyperrogue";
+-  version = "10.5e";
++  version = "11.2d";
+ 
+   src = fetchFromGitHub {
+     owner = "zenorogue";
+     repo = "hyperrogue";
+-    rev = "v${version}";
+-    sha256 = "1sjr26if3xv8xv52app1hkxs0bbgbviagydm4mdwbxjpd6v3d1aa";
++    rev = stdenv.lib.strings.stringAsChars (x: if x == "." then "" else x) "v${version}";
++    sha256 = "0aj4xy5xjdj32l5mk8796ldh9d7h8rx35kgc1vr7acb4fhpppb0f";
+   };
+ 
+   CPPFLAGS = "-I${SDL.dev}/include/SDL";
