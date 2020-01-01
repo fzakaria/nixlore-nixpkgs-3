@@ -1,48 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 1.0.167 -> 1.0.177
-Date: Wed, 01 Jan 2020 08:01:42 +0000
-Message-ID: <76773.patch.12bf5c90c11e@nixpkgs.nixlore.dev>
-In-Reply-To: <76773@nixpkgs.nixlore.dev>
-References: <76773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victor-mono: 1.2.7 -> 1.3.0
+Date: Wed, 01 Jan 2020 08:04:05 +0000
+Message-ID: <76774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76773/commits/12bf5c90c11eaa5126055b70d1b666fe713e13ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76774
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/laurent22/joplin/releases/tag/v1.0.177
-https://github.com/laurent22/joplin/releases/tag/v1.0.176
-https://github.com/laurent22/joplin/releases/tag/v1.0.175
-https://github.com/laurent22/joplin/releases/tag/v1.0.174
-https://github.com/laurent22/joplin/releases/tag/v1.0.173
-https://github.com/laurent22/joplin/releases/tag/v1.0.172
-https://github.com/laurent22/joplin/releases/tag/v1.0.171
-https://github.com/laurent22/joplin/releases/tag/v1.0.170
-https://github.com/laurent22/joplin/releases/tag/v1.0.169
-https://github.com/laurent22/joplin/releases/tag/v1.0.168
----
- pkgs/applications/misc/joplin-desktop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index ff0332e1e5ff..c4b4fdfd42e6 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "joplin-desktop";
--  version = "1.0.167";
-+  version = "1.0.177";
- in appimageTools.wrapType2 rec {
-   name = "${pname}-${version}";
-   src = fetchurl {
--    url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}-x86_64.AppImage";
--    sha256 = "062f2av60490ffrml0q8zv68yir6zaqif0g3d32c985gcvmgn9lw";
-+    url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.AppImage";
-+    sha256 = "023q3yxqsv0vd76bvfhyhh0pnfia01rflfpyv0i6w6xnb5hm2jp7";
-   };
- 
- 
+https://github.com/rubjo/victor-mono/releases/tag/v1.3.0
+https://github.com/rubjo/victor-mono/releases/tag/v1.2.9
+https://github.com/rubjo/victor-mono/releases/tag/v1.2.8
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jpotier @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76774
+base-commit: 7e5334d6f2bf03888ffe88af015a39096293277b
