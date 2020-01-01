@@ -1,54 +1,39 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] wlroots: 0.9.0 -> 0.10.0
-Date: Wed, 01 Jan 2020 16:46:15 +0000
-Message-ID: <76787.patch.0c9428188c0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] sway: 1.2 -> 1.4
+Date: Wed, 01 Jan 2020 16:46:16 +0000
+Message-ID: <76787.patch.beca0911f429@nixpkgs.nixlore.dev>
 In-Reply-To: <76787@nixpkgs.nixlore.dev>
 References: <76787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787/commits/0c9428188c0b0c0fb319093eaabcf96f5cff7065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787/commits/beca0911f429d6182109c3bcd5f5917da5f21457
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/swaywm/wlroots/releases/tag/0.10.0
+Changelog: https://github.com/swaywm/sway/releases/tag/1.4
 ---
- pkgs/development/libraries/wlroots/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/window-managers/sway/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index 2e08ca6e90d3..9f9c4acb0d85 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, fetchFromGitHub, meson, ninja, pkgconfig, fetchpatch
- , wayland, libGL, wayland-protocols, libinput, libxkbcommon, pixman
- , xcbutilwm, libX11, libcap, xcbutilimage, xcbutilerrors, mesa
--, libpng, ffmpeg_4, freerdp
-+, libpng, ffmpeg_4
- }:
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index c9427fbf695c..a020c10a3485 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wlroots";
--  version = "0.9.1";
-+  version = "0.10.0";
+   pname = "sway-unwrapped";
+-  version = "1.2";
++  version = "1.4";
  
    src = fetchFromGitHub {
      owner = "swaywm";
-     repo = "wlroots";
+     repo = "sway";
      rev = version;
--    sha256 = "0lh0m5wmr5a73zgqnnrrcnrywy7wjsrs839agiq9hf1yrgav3m8z";
-+    sha256 = "0c0q1p9yss5kx4430ik3n89drqpmm2bvgl8fjlf6prac1a7xzqn8";
+-    sha256 = "0vch2zm5afc76ia78p3vg71zr2fyda67l9hd2h0x1jq3mnvfbxnd";
++    sha256 = "11qf89y3q92g696a6f4d23qb44gqixg6qxq740vwv2jw59ms34ja";
    };
  
-   # $out for the library and $examples for the example programs (in examples):
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     wayland libGL wayland-protocols libinput libxkbcommon pixman
-     xcbutilwm libX11 libcap xcbutilimage xcbutilerrors mesa
--    libpng ffmpeg_4 freerdp
-+    libpng ffmpeg_4
-   ];
- 
-   mesonFlags = [
+   patches = [
