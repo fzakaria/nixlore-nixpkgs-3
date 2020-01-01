@@ -1,36 +1,50 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golangci-lint: 1.21.0 -> 1.22.2
-Date: Wed, 01 Jan 2020 13:26:00 +0000
-Message-ID: <76782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golangci-lint: 1.21.0 -> 1.22.2
+Date: Wed, 01 Jan 2020 13:26:01 +0000
+Message-ID: <76782.patch.b72ac377a5ef@nixpkgs.nixlore.dev>
+In-Reply-To: <76782@nixpkgs.nixlore.dev>
+References: <76782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76782/commits/b72ac377a5efd69aee0f94836cb71fcc0287a3a0
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR updates `golangci-lint` to its latest release. It also replaces the legacy `buildGoPackage` with `buildGoModule`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @anpryl @manveru
-
+Also replace legacy `buildGoPackage` with `buildGoModule`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76782
-base-commit: a82f07cecfdd973bbd83b794440a4f8e64ea1048
+ pkgs/development/tools/golangci-lint/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+index 1ea734848867..8304d95d99f2 100644
+--- a/pkgs/development/tools/golangci-lint/default.nix
++++ b/pkgs/development/tools/golangci-lint/default.nix
+@@ -1,19 +1,19 @@
+-{ buildGoPackage, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, lib }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "golangci-lint";
+-  version = "1.21.0";
+-  goPackagePath = "github.com/golangci/golangci-lint";
+-
+-  subPackages = [ "cmd/golangci-lint" ];
++  version = "1.22.2";
+ 
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+     rev = "v${version}";
+-    sha256 = "0knvb59mg9jrzmfs5nzglz4nv047ayq1xz6dkis74wl1g9xi6yr5";
++    sha256 = "1wwp6ppm5p2cf7jbcgmqm6alzaj34sa079d98afw21yr81qxvvid";
+   };
+ 
++  modSha256 = "02j2cf5778ds0vwz0kkd9c1x5ap732vkq20bfg440spfajscvndm";
++  subPackages = [ "cmd/golangci-lint" ];
++
+   meta = with lib; {
+     description = "Linters Runner for Go. 5x faster than gometalinter. Nice colored output.";
+     homepage = https://golangci.com/;
