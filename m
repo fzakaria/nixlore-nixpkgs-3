@@ -1,27 +1,20 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperrogue: 10.5e -> 11.2d
-Date: Wed, 01 Jan 2020 00:04:22 +0000
-Message-ID: <76756.rc362293801@nixpkgs.nixlore.dev>
-In-Reply-To: <76756.patch.c510bbf0114b@nixpkgs.nixlore.dev>
-References: <76756@nixpkgs.nixlore.dev> <76756.patch.c510bbf0114b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_2_4: remove
+Date: Wed, 01 Jan 2020 00:17:50 +0000
+Message-ID: <76600.c570008509@nixpkgs.nixlore.dev>
+In-Reply-To: <76600@nixpkgs.nixlore.dev>
+References: <76600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76756#discussion_r362293801
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76600#issuecomment-570008509
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
-> @@ -3,13 +3,13 @@
-> [...]
-> +  version = "11.2d";
->  
->    src = fetchFromGitHub {
->      owner = "zenorogue";
->      repo = "hyperrogue";
-> -    rev = "v${version}";
-> -    sha256 = "1sjr26if3xv8xv52app1hkxs0bbgbviagydm4mdwbxjpd6v3d1aa";
-> +    rev = stdenv.lib.strings.stringAsChars (x: if x == "." then "" else x) "v${version}";
+> We also keep Python 2.7, despite it going EOL. It should however be
+> possible to disable the derivation if issues come up that we cannot
+> resolve.
 
-I added this because the URL previously ended in v10.5e but now ends in v112d so I had to delete the dot.
+I definitely want 2.4 gone by 20.03.  There's no good reason to keep it
+round past EOL, unlike with Python.
