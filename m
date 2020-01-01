@@ -1,74 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.lupa: init at 1.9
-Date: Wed, 01 Jan 2020 17:51:39 +0000
-Message-ID: <76789.patch.62d6a1b57132@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.fakeredis: init at 1.1.0
+Date: Wed, 01 Jan 2020 17:51:40 +0000
+Message-ID: <76789.patch.01d370db895d@nixpkgs.nixlore.dev>
 In-Reply-To: <76789@nixpkgs.nixlore.dev>
 References: <76789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76789/commits/62d6a1b571322433772623988ba1b9aac71923c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76789/commits/01d370db895dcc94d715bd04e6ce5798b6c29c13
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lupa/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/lupa/default.nix
+ .../python-modules/fakeredis/default.nix      | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fakeredis/default.nix
 
-diff --git a/pkgs/development/python-modules/lupa/default.nix b/pkgs/development/python-modules/lupa/default.nix
+diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
 new file mode 100644
-index 000000000000..da2ff8fc0e0e
+index 000000000000..ac8c7cf7e9c7
 --- /dev/null
-+++ b/pkgs/development/python-modules/lupa/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/fakeredis/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, luajit
-+, cython
-+, pkg-config
++, redis
++, six
++, sortedcontainers
++, lupa
++, pytest
++, hypothesis
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lupa";
-+  version = "1.9";
++  pname = "fakeredis";
++  version = "1.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "scoder";
-+    repo = pname;
-+    rev = "lupa-${version}";
-+    sha256 = "1k9q2lfw3gacmz1p15xpr3paxrsf69xjmdf4lhv7m0p67j16pmyc";
++    owner = "jamesls";
++    repo = "fakeredis";
++    rev = version;
++    sha256 = "0j2y7mxdp63ida5f5l9hc75sjz1rqdz2dm4zairg0aksqrz197qa";
 +  };
 +
-+  nativeBuildInputs = [
-+    cython
-+    pkg-config
++  propagatedBuildInputs = [
++    redis
++    six
++    sortedcontainers
++    lupa
 +  ];
 +
-+  buildInputs = [
-+    luajit
++  checkInputs = [
++    pytest
++    hypothesis
 +  ];
++
++  checkPhase = ''
++    pytest -x
++  '';
 +
 +  meta = with lib; {
-+    description = "Python wrapper around Lua and LuaJIT";
-+    homepage = https://github.com/scoder/lupa;
-+    license = licenses.mit;
++    description = "Fake implementation of redis API for testing purposes";
++    homepage = https://github.com/jamesls/fakeredis;
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4893a19642c..9bd50bd3f909 100644
+index 9bd50bd3f909..e13d7710f5d3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2772,6 +2772,8 @@ in {
+@@ -3277,6 +3277,8 @@ in {
  
-   lpod = callPackage ../development/python-modules/lpod { };
+   exifread = callPackage ../development/python-modules/exifread { };
  
-+  lupa = callPackage ../development/python-modules/lupa { };
++  fakeredis = callPackage ../development/python-modules/fakeredis { };
 +
-   ludios_wpull = callPackage ../development/python-modules/ludios_wpull { };
+   fastimport = callPackage ../development/python-modules/fastimport { };
  
-   luftdaten = callPackage ../development/python-modules/luftdaten { };
+   fastpair = callPackage ../development/python-modules/fastpair { };
