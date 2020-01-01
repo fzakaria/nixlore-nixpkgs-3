@@ -1,59 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.unicorn: redesign to become a wrapper package around unicorn-emu
-Date: Wed, 01 Jan 2020 01:57:38 +0000
-Message-ID: <76762.patch.d429ce7c1b84@nixpkgs.nixlore.dev>
-In-Reply-To: <76762@nixpkgs.nixlore.dev>
-References: <76762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codeowners: Add infinisil to some more paths
+Date: Wed, 01 Jan 2020 02:02:56 +0000
+Message-ID: <76763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76762/commits/d429ce7c1b84000095c0d14deccc4d29f9742cc2
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76763
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this allows us to easily keep the two in sync and gives a more flexible
-result, also add self as co-maintainer.
----
- .../python-modules/unicorn/default.nix        | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+###### Motivation for this change
+I know stuff about these
 
-diff --git a/pkgs/development/python-modules/unicorn/default.nix b/pkgs/development/python-modules/unicorn/default.nix
-index 725c73960f5d..86542439439e 100644
---- a/pkgs/development/python-modules/unicorn/default.nix
-+++ b/pkgs/development/python-modules/unicorn/default.nix
-@@ -1,23 +1,23 @@
--{ stdenv, buildPackages, buildPythonPackage, fetchPypi }:
-+{ stdenv, buildPythonPackage, setuptools, unicorn-emu }:
- 
- buildPythonPackage rec {
-   pname = "unicorn";
--  version = "1.0.1";
-+  version = stdenv.lib.getVersion unicorn-emu;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0a5b4vh734b3wfkgapzzf8x18rimpmzvwwkly56da84n27wfw9bg";
--  };
-+  src = unicorn-emu.src;
-+  sourceRoot = "unicorn-${version}/bindings/python";
- 
--  # needs python2 at build time
--  PYTHON=buildPackages.python2.interpreter;
-+  prePatch = ''
-+    ln -s ${unicorn-emu}/lib/libunicorn${stdenv.targetPlatform.extensions.sharedLibrary} prebuilt/
-+    ln -s ${unicorn-emu}/lib/libunicorn.a prebuilt/
-+  '';
- 
--  setupPyBuildFlags = [ "--plat-name" "linux" ];
-+  propagatedBuildInputs = [ setuptools ];
- 
-   meta = with stdenv.lib; {
--    description = "Unicorn CPU emulator engine";
-+    description = "Python bindings for Unicorn CPU emulator engine";
-     homepage = "http://www.unicorn-engine.org/";
-     license = [ licenses.gpl2 ];
--    maintainers = [ maintainers.bennofs ];
-+    maintainers = with maintainers; [ bennofs ris ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76763
+base-commit: 53553286b65db0ffe192fe46417919e396a167ba
