@@ -1,31 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clang_9: fix unpackPhase
-Date: Wed, 01 Jan 2020 07:54:33 +0000
-Message-ID: <76771.patch.dc0c28a7624f@nixpkgs.nixlore.dev>
-In-Reply-To: <76771@nixpkgs.nixlore.dev>
-References: <76771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.7.2 -> 1.7.3
+Date: Wed, 01 Jan 2020 07:57:47 +0000
+Message-ID: <76740.r337475588@nixpkgs.nixlore.dev>
+In-Reply-To: <76740@nixpkgs.nixlore.dev>
+References: <76740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76771/commits/dc0c28a7624f2897765c40a5a4dd46bd7b4eaf8c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76740#pullrequestreview-337475588
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/9/clang/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
-index 1cbeb76bb966..12fa33a7f8c4 100644
---- a/pkgs/development/compilers/llvm/9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/9/clang/default.nix
-@@ -13,7 +13,7 @@ let
- 
-     unpackPhase = ''
-       unpackFile $src
--      mv cfe-${version}* clang
-+      mv clang-${version}* clang
-       sourceRoot=$PWD/clang
-       unpackFile ${clang-tools-extra_src}
-       mv clang-tools-extra-* $sourceRoot/tools/extra
+Reviewed-by: pacien <pacien@users.noreply.github.com>
