@@ -1,37 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Some Ruby 2.7 updates and fixes
-Date: Wed, 01 Jan 2020 00:35:09 +0000
-Message-ID: <76758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rubyPackages_2_7: init at 2.7.0
+Date: Wed, 01 Jan 2020 00:35:10 +0000
+Message-ID: <76758.patch.9e6f0d5a7802@nixpkgs.nixlore.dev>
+In-Reply-To: <76758@nixpkgs.nixlore.dev>
+References: <76758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76758/commits/9e6f0d5a78024f19090d8d7c62ff665d39eca1ca
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These are the 2.7-related parts of #76600. I think that PR should wait a couple of months, but these things are good now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76758
-base-commit: 7efeca1721994573434eda026eabd57435092c74
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3eadd3b385a8..04f49f43ab46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9373,6 +9373,7 @@ in
+   rubyPackages_2_4 = recurseIntoAttrs ruby_2_4.gems;
+   rubyPackages_2_5 = recurseIntoAttrs ruby_2_5.gems;
+   rubyPackages_2_6 = recurseIntoAttrs ruby_2_6.gems;
++  rubyPackages_2_7 = recurseIntoAttrs ruby_2_7.gems;
+ 
+   mruby = callPackage ../development/compilers/mruby { };
+ 
