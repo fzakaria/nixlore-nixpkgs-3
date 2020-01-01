@@ -1,54 +1,38 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.JayDeBeApi: refactor formatting and metadata changes
-Date: Wed, 01 Jan 2020 15:25:17 +0000
-Message-ID: <76784.patch.ca07888ceb66@nixpkgs.nixlore.dev>
-In-Reply-To: <76784@nixpkgs.nixlore.dev>
-References: <76784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [19.09] nix: 2.3 -> 2.3.1
+Date: Wed, 01 Jan 2020 15:48:35 +0000
+Message-ID: <76785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76784/commits/ca07888ceb665b3becfca7a2206bf1e71f09e043
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76785
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/JayDeBeApi/default.nix     | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+###### Motivation for this change
+CVE-2019-17365, which wasn't backported to the stable release.
 
-diff --git a/pkgs/development/python-modules/JayDeBeApi/default.nix b/pkgs/development/python-modules/JayDeBeApi/default.nix
-index a423945b0ce8..dd1cc819ad66 100644
---- a/pkgs/development/python-modules/JayDeBeApi/default.nix
-+++ b/pkgs/development/python-modules/JayDeBeApi/default.nix
-@@ -1,16 +1,25 @@
--{ lib, buildPythonPackage, fetchPypi, JPype1 }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, JPype1
-+}:
- 
- buildPythonPackage rec {
-   pname = "JayDeBeApi";
-   version = "1.1.1";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0a189xs9zw81jvwwglvf2qyqnk6ra0biljssx9n4ffayqn9glbds";
-   };
--  propagatedBuildInputs = [ JPype1 ];
--  meta = {
--    homepage = "https://github.com/baztian/jaydebeapi";
--    license = lib.licenses.lgpl2;
--    description = "Use JDBC database drivers from Python 2/3 or Jython with a DB-API.";
-+
-+  propagatedBuildInputs = [
-+    JPype1
-+  ];
-+
-+  meta = with lib; {
-+    homepage = https://github.com/baztian/jaydebeapi;
-+    license = licenses.lgpl2;
-+    description = "Use JDBC database drivers from Python 2/3 or Jython with a DB-API";
-   };
- }
+This is the second attempt of https://github.com/NixOS/nixpkgs/pull/76736, including all the NixOS activation script changes mentioned by @edolstra.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @NixOS/backports
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76785
+base-commit: dce9dfaa9809b3e2d3a564b4b590b1e59a9a6103
