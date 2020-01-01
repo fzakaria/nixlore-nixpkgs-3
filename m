@@ -1,44 +1,67 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spectral: unstable 2019-08-30 -> 817, olm: cmake+clean
-Date: Wed, 01 Jan 2020 07:38:17 +0000
-Message-ID: <76767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spectral: unstable-2019-08-30 -> 817
+Date: Wed, 01 Jan 2020 07:38:18 +0000
+Message-ID: <76767.patch.1e3ac8909517@nixpkgs.nixlore.dev>
+In-Reply-To: <76767@nixpkgs.nixlore.dev>
+References: <76767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76767/commits/1e3ac890951728aba315f7d7a5204d551ede76d3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update!
-
-If crashes on launch, and you've previously used spectral,
-I've found sometimes nuking paths like
-`~/.cache/ENCOM/Spectral/qmlcache` or even
-`~/.cache/ENCOM/Spectral` seems to fix things.
-
-Not sure what is going on that would cause that, just a heads-up.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill (me :innocent:)
-
+* libsecret, now req'd
+* url updates
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76767
-base-commit: 9ed03f2103651846807aa0bcd5c4e980eda1d5c9
+ .../instant-messengers/spectral/default.nix    | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/spectral/default.nix b/pkgs/applications/networking/instant-messengers/spectral/default.nix
+index 314a3bb64571..23659e8a6c9c 100644
+--- a/pkgs/applications/networking/instant-messengers/spectral/default.nix
++++ b/pkgs/applications/networking/instant-messengers/spectral/default.nix
+@@ -7,34 +7,32 @@
+ , qtgraphicaleffects
+ , qtdeclarative
+ , qtmacextras
+-, olm, cmark
++, olm, libsecret, cmark
+ }:
+ 
+ let qtkeychain-qt5 = qtkeychain.override {
+   inherit qtbase qttools;
+   withQt5 = true;
+ };
+-in stdenv.mkDerivation {
++in stdenv.mkDerivation rec {
+   pname = "spectral";
+-  version = "unstable-2019-08-30";
++  version = "817";
+ 
+   src = fetchgit {
+-    url = "https://gitlab.com/b0/spectral.git";
+-    rev = "ee86c948aec5fe72979fc6df97f4a6ef711bdf94";
+-    sha256 = "1mqabdkvzq48wki92wm2r79kj8g8m7ganpl47sh60qfsk4bxa8b2";
++    url = "https://gitlab.com/spectral-im/spectral.git";
++    rev = version;
++    sha256 = "0lg0bkz621cmqb67kz1zmn4xwbspcqalz68byll5iszqz9y4gnp1";
+     fetchSubmodules = true;
+   };
+ 
+-  #qmakeFlags = [ "CONFIG+=qtquickcompiler" "BUNDLE_FONT=true" ];
+-
+   nativeBuildInputs = [ pkgconfig cmake wrapQtAppsHook ];
+-  buildInputs = [ qtbase qtkeychain-qt5 qtquickcontrols2 qtmultimedia qtgraphicaleffects qtdeclarative olm cmark ]
++  buildInputs = [ qtbase qtkeychain-qt5 qtquickcontrols2 qtmultimedia qtgraphicaleffects qtdeclarative olm libsecret cmark ]
+     ++ stdenv.lib.optional stdenv.hostPlatform.isLinux libpulseaudio
+     ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin qtmacextras;
+ 
+   meta = with stdenv.lib; {
+     description = "A glossy cross-platform Matrix client.";
+-    homepage = "https://gitlab.com/b0/spectral";
++    homepage = "https://spectral.im";
+     license = licenses.gpl3;
+     platforms = with platforms; linux ++ darwin;
+     maintainers = with maintainers; [ dtzWill ];
