@@ -1,15 +1,39 @@
 From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: Revert rubygems to 3.0.6 for ruby 2.6 and earlier
-Date: Wed, 01 Jan 2020 04:16:12 +0000
-Message-ID: <76757.c570019366@nixpkgs.nixlore.dev>
-In-Reply-To: <76757@nixpkgs.nixlore.dev>
-References: <76757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vagrant: Resolve crash by replacing gem symlinks with directories
+Date: Wed, 01 Jan 2020 04:27:59 +0000
+Message-ID: <76765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76757#issuecomment-570019366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76765
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. I thought it did, but my test must have been wrong. I tested `vagrant.override { ruby = ruby_2_7; }` on top of this patch, which works, but without this patch, it still fails in the same way. So Ruby 2.6 must have been leaking in to my test somewhere.
+###### Motivation for this change
+
+This workaround was discovered by painstakingly resolving the differences between a working installation and a non-working installation until a minimal change was found. I have no idea why it works.
+
+Fixes #76629.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aneeshusa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76765
+base-commit: 286450b33528d951959a7cc5d085c266e3a5b043
