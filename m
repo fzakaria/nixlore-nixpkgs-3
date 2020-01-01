@@ -1,48 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] olm: build w/cmake, simplify expression (somewhat optimistically)
-Date: Wed, 01 Jan 2020 07:38:19 +0000
-Message-ID: <76767.patch.7d52215f1498@nixpkgs.nixlore.dev>
-In-Reply-To: <76767@nixpkgs.nixlore.dev>
-References: <76767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] procps-ng: 3.3.{15 -> 16}
+Date: Wed, 01 Jan 2020 07:40:14 +0000
+Message-ID: <76768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76767/commits/7d52215f14986075477ce2052b690109b9116786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76768
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/olm/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
-index 8fbdf28965bf..f63d1d30f558 100644
---- a/pkgs/development/libraries/olm/default.nix
-+++ b/pkgs/development/libraries/olm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "olm";
-@@ -9,17 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "0f7azjxc77n4ib9nj3cwyk3vhk8r2dsyf7id6nvqyxqxwxn95a8w";
-   };
- 
--  doCheck = true;
--  checkTarget = "test";
--
--  # requires optimisation but memory operations are compiled with -O0
--  hardeningDisable = ["fortify"];
-+  nativeBuildInputs = [ cmake ];
- 
--  makeFlags = stdenv.lib.optional stdenv.cc.isClang "CC=cc";
--
--  installFlags = [
--    "PREFIX=${placeholder ''out''}"
--  ];
-+  doCheck = true;
- 
-   meta = {
-     description = "Implements double cryptographic ratchet and Megolm ratchet";
+https://gitlab.com/procps-ng/procps/-/releases#v3.3.16
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @typetetris
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76768
+base-commit: 7e5334d6f2bf03888ffe88af015a39096293277b
