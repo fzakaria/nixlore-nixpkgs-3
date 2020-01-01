@@ -1,15 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "cswank" <cswank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libarchive on darwin on staging-next can't find lzma.h
-Date: Wed, 01 Jan 2020 22:22:19 +0000
-Message-ID: <76775.c570088369@nixpkgs.nixlore.dev>
-In-Reply-To: <76775@nixpkgs.nixlore.dev>
-References: <76775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcli: init at 1.8.2
+Date: Wed, 01 Jan 2020 22:29:12 +0000
+Message-ID: <76791.rc362346611@nixpkgs.nixlore.dev>
+In-Reply-To: <76791.rc362345824@nixpkgs.nixlore.dev>
+References: <76791@nixpkgs.nixlore.dev> <76791.rc362345824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76775#issuecomment-570088369
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76791#discussion_r362346611
+X-GitHub-Login: cswank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, I can't reproduce this.
+> diff --git a/pkgs/development/tools/kcli/default.nix b/pkgs/development/tools/kcli/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  modSha256 = "1wcqh3306q9wxb6pnl8cpk73vmy36bjv2gil03j7j4pajs1f2lwn";
+> +
+> +  subPackages = [ "." ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A kafka command line browser.";
+
+fixed
