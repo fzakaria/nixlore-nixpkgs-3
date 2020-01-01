@@ -1,28 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.scipy: 1.3.3 -> 1.4.1 enable tests use github src
-Date: Wed, 01 Jan 2020 04:42:22 +0000
-Message-ID: <76755.rc362302528@nixpkgs.nixlore.dev>
-In-Reply-To: <76755.patch.2deef1594d9e@nixpkgs.nixlore.dev>
-References: <76755@nixpkgs.nixlore.dev> <76755.patch.2deef1594d9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.compiledb: init at 0.10.1 + dependencies
+Date: Wed, 01 Jan 2020 06:23:25 +0000
+Message-ID: <76654.c570027016@nixpkgs.nixlore.dev>
+In-Reply-To: <76654@nixpkgs.nixlore.dev>
+References: <76654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76755#discussion_r362302528
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76654#issuecomment-570027016
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -1,31 +1,48 @@
-> [...]
->    pname = "scipy";
-> -  version = "1.3.3";
-> +  version = "1.4.1";
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    sha256 = "64bf4e8ae0db2d42b58477817f648d81e77f0b381d0ea4427385bba3f959380a";
-> +  src = fetchFromGitHub {
+Neat, thanks for the PR!
 
-This breaks eval for `python2Packages.scipy`:
-https://github.com/NixOS/nixpkgs/blob/286450b33528d951959a7cc5d085c266e3a5b043/pkgs/top-level/python-packages.nix#L5161-L5164
+Kicking the tires a bit, noticed something that seems undesired:
+
+```console
+$ /nix/store/f0191y6jz8zqcx119yvy9xs2by9nd8xj-python3.7-compiledb-0.10.1/bin/compiledb --help
+Unable to create '/nix/store/3isgyj3nyp7zjsp4i6np1q1fxqyrsw49-python3.7-bashlex-0.14/lib/python3.7/site-packages/bashlex/parsetab.py'
+[Errno 30] Read-only file system: '/nix/store/3isgyj3nyp7zjsp4i6np1q1fxqyrsw49-python3.7-bashlex-0.14/lib/python3.7/site-packages/bashlex/parsetab.py'
+```
+
+Is this a problem, can it be fixed?
