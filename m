@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.21.0 -> 1.22.2
-Date: Wed, 01 Jan 2020 18:33:39 +0000
-Message-ID: <76782.merged.1577903619@nixpkgs.nixlore.dev>
-In-Reply-To: <76782@nixpkgs.nixlore.dev>
-References: <76782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minder: 1.5.1 -> 1.6.0, add new req'd deps
+Date: Wed, 01 Jan 2020 18:41:42 +0000
+Message-ID: <76766.merged.1577904102@nixpkgs.nixlore.dev>
+In-Reply-To: <76766@nixpkgs.nixlore.dev>
+References: <76766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76782
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76766
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a47ad014d5d197327576447cf92d16ed2da46a60.
+Merged into master as 5de090991111453bd31b46cc8088669f4ea6dea9.
