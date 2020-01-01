@@ -1,24 +1,40 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "Sebastien Bourdeauducq" <sb@m-labs.hk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbladerf: 2.2.0 -> 2.2.1
-Date: Wed, 01 Jan 2020 17:01:19 +0000
-Message-ID: <76788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbladerf: 2.2.0 -> 2.2.1
+Date: Wed, 01 Jan 2020 17:01:20 +0000
+Message-ID: <76788.patch.0a65d1c52d8c@nixpkgs.nixlore.dev>
+In-Reply-To: <76788@nixpkgs.nixlore.dev>
+References: <76788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76788/commits/0a65d1c52d8c828e783b647d7c47b16cc7a0c7e6
 X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update libbladeRF so that MIMO works correctly on my setup (via soapysdr and its Python bindings).
-
-Can this be included into release-19.09, since this fixes bugs?
-
-###### Notify maintainers
-
-cc @victoredwardocallaghan
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76788
-base-commit: 04cc65db619b1705c0e218972ffb04b84ba1b9c9
+ pkgs/development/libraries/libbladeRF/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
+index c8c58315b648..043f3500b0c3 100644
+--- a/pkgs/development/libraries/libbladeRF/default.nix
++++ b/pkgs/development/libraries/libbladeRF/default.nix
+@@ -10,7 +10,7 @@ let
+     sha256 = "0is79dhsyp9xmlnfdr1i5s1c22ipjafk9d35jpn5dynpvj86m99c";
+   };
+ 
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+ in stdenv.mkDerivation {
+   pname = "libbladeRF";
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
+     owner = "Nuand";
+     repo = "bladeRF";
+     rev = "libbladeRF_v${version}";
+-    sha256 = "0mdj5dkqg69gp0xw6gkhp86nxnm9g7az5rplnncxkp4p1kr35rnl";
++    sha256 = "0g89al4kwfbx1l3zjddgb9ay4mhr7zk0ndchca3sm1vq2j47nf4l";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
