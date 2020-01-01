@@ -1,39 +1,42 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] devilutionx: 0.5.0 -> 1.0.0
-Date: Wed, 01 Jan 2020 07:46:06 +0000
-Message-ID: <76770.patch.2f040f691b6d@nixpkgs.nixlore.dev>
-In-Reply-To: <76770@nixpkgs.nixlore.dev>
-References: <76770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvm_9: 9.0.0 -> 9.0.1
+Date: Wed, 01 Jan 2020 07:54:31 +0000
+Message-ID: <76771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76770/commits/2f040f691b6d89300bba6bd263574320cbf76b1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76771
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/diasurgical/devilutionX/releases/tag/1.0.0
----
- pkgs/games/devilutionx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
-index 58b77a16fb45..ac7d61b31c74 100644
---- a/pkgs/games/devilutionx/default.nix
-+++ b/pkgs/games/devilutionx/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, cmake, SDL2, SDL2_mixer, SDL2_ttf, libsodium, pkg-config }:
- stdenv.mkDerivation rec {
--  version = "0.5.0";
-+  version = "1.0.0";
-   pname = "devilutionx";
- 
-   src = fetchFromGitHub {
-     owner = "diasurgical";
-     repo = "devilutionX";
-     rev = version;
--    sha256 = "010hxj129zmsynvizk89vm2y29dcxsfi585czh3f03wfr38rxa6b";
-+    sha256 = "0lx903gchda4bgr71469yn63rx5ya6xv9j1azx18nrv3sskrphn4";
-   };
- 
-   NIX_CFLAGS_COMPILE = [
+Help testing any packages depending on llvm9 in-tree appreciated,
+as well as checking various platforms and patch files are still
+valid and appropriate/desired.
+
+###### Things done
+
+(Testing still underway, feedback / assistance appreciated/requested :))
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthewbauer
+cc @LnL7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76771
+base-commit: 302a77a02cc75709bafa39953bfa84e03aa52e26
