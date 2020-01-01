@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added micronucleus
-Date: Wed, 01 Jan 2020 23:24:52 +0000
-Message-ID: <76621.c570092254@nixpkgs.nixlore.dev>
-In-Reply-To: <76621@nixpkgs.nixlore.dev>
-References: <76621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: 1.8.7 -> 1.10.2
+Date: Wed, 01 Jan 2020 23:25:02 +0000
+Message-ID: <76803.merged.1577921102@nixpkgs.nixlore.dev>
+In-Reply-To: <76803@nixpkgs.nixlore.dev>
+References: <76803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76621#issuecomment-570092254
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76803
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails on darwin, because upstreams makefile hardcodes `CC` to `gcc`, which doesn't exist there.
-
-You could try setting `CC = if stdenv.isDarwin then "clang" else "cc";` if that's all to get it working, or add remove darwin from `meta.platforms`.
+Merged into master as f4375dd320cda42eae1d721653e673a7ed123317.
