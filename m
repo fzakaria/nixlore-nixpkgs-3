@@ -1,37 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procps-ng: 3.3.{15 -> 16}
-Date: Wed, 01 Jan 2020 07:40:14 +0000
-Message-ID: <76768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procps-ng: 3.3.{15 -> 16}
+Date: Wed, 01 Jan 2020 07:40:15 +0000
+Message-ID: <76768.patch.aad644871fed@nixpkgs.nixlore.dev>
+In-Reply-To: <76768@nixpkgs.nixlore.dev>
+References: <76768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76768/commits/aad644871fedbe00b3e5382e2c67bb1b21f9fa75
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://gitlab.com/procps-ng/procps/-/releases#v3.3.16
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @typetetris
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76768
-base-commit: 7e5334d6f2bf03888ffe88af015a39096293277b
+ pkgs/os-specific/linux/procps-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+index 1f39a99ea0bf..62a6b645c2c4 100644
+--- a/pkgs/os-specific/linux/procps-ng/default.nix
++++ b/pkgs/os-specific/linux/procps-ng/default.nix
+@@ -14,12 +14,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "procps";
+-  version = "3.3.15";
++  version = "3.3.16";
+ 
+   # The project's releases are on SF, but git repo on gitlab.
+   src = fetchurl {
+     url = "mirror://sourceforge/procps-ng/procps-ng-${version}.tar.xz";
+-    sha256 = "0r84kwa5fl0sjdashcn4vh7hgfm7ahdcysig3mcjvpmkzi7p9g8h";
++    sha256 = "1br0g93ysqhlv13i1k4lfbimsgxnpy5rgs4lxfc9rkzdbpbaqplj";
+   };
+ 
+   buildInputs = [ ncurses ]
