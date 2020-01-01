@@ -1,27 +1,15 @@
-From: "cswank" <cswank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kcli: init at 1.8.2
-Date: Wed, 01 Jan 2020 22:29:12 +0000
-Message-ID: <76791.rc362346611@nixpkgs.nixlore.dev>
-In-Reply-To: <76791.rc362345824@nixpkgs.nixlore.dev>
-References: <76791@nixpkgs.nixlore.dev> <76791.rc362345824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Added micronucleus
+Date: Wed, 01 Jan 2020 22:53:52 +0000
+Message-ID: <76621.c570090317@nixpkgs.nixlore.dev>
+In-Reply-To: <76621@nixpkgs.nixlore.dev>
+References: <76621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76791#discussion_r362346611
-X-GitHub-Login: cswank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76621#issuecomment-570090317
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kcli/default.nix b/pkgs/development/tools/kcli/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  modSha256 = "1wcqh3306q9wxb6pnl8cpk73vmy36bjv2gil03j7j4pajs1f2lwn";
-> +
-> +  subPackages = [ "." ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A kafka command line browser.";
-
-fixed
+No, the second commit should be `micronucleus: init at 2.04`.
