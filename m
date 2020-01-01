@@ -1,15 +1,20 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Listing clang before or after clang-tools in buildInputs results in a different clangd version.
-Date: Wed, 01 Jan 2020 19:03:00 +0000
-Message-ID: <76486.c570075677@nixpkgs.nixlore.dev>
-In-Reply-To: <76486@nixpkgs.nixlore.dev>
-References: <76486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
+Date: Wed, 01 Jan 2020 19:07:23 +0000
+Message-ID: <76420.c570075988@nixpkgs.nixlore.dev>
+In-Reply-To: <76420@nixpkgs.nixlore.dev>
+References: <76420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76486#issuecomment-570075677
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-570075988
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @aherrmann
+> flutter clean doesn't fix this ?
+> I didn't have this issue so far.
+
+`flutter clean` did not help, but it turned out I did not specify a build flavour in my android studio run configuration. It works now.
+
+Thanks for your help and patience!
