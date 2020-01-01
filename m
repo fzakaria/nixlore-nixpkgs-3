@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden_rs: 1.9.1 -> 1.13.0
-Date: Tue, 31 Dec 2019 15:43:44 +0000
-Message-ID: <74927.c569947856@nixpkgs.nixlore.dev>
-In-Reply-To: <74927@nixpkgs.nixlore.dev>
-References: <74927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
+Date: Wed, 01 Jan 2020 00:51:28 +0000
+Message-ID: <75031.c570010775@nixpkgs.nixlore.dev>
+In-Reply-To: <75031@nixpkgs.nixlore.dev>
+References: <75031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74927#issuecomment-569947856
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031#issuecomment-570010775
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This variant no longer needs nightly: 30c49ee7ba3c43b13f1e26ae8dc7ef6b03e3d13a
+Changes:
+- Added a bunch of tests for `submoduleWith`
+- Added a small mention in the docs that paths can be used as submodule values
+- Added a small note to the `coerce` paths explaining why they're necessary
+
+From my side this is ready to be merged now!
