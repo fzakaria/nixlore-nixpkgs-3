@@ -1,17 +1,39 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry2nix: init at 1.1.0
-Date: Wed, 01 Jan 2020 11:40:38 +0000
-Message-ID: <76646.c570046294@nixpkgs.nixlore.dev>
-In-Reply-To: <76646@nixpkgs.nixlore.dev>
-References: <76646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Telega voip support
+Date: Wed, 01 Jan 2020 11:41:46 +0000
+Message-ID: <76779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76646#issuecomment-570046294
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76779
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also use poetry2nix to maintain the current python packages set.
+###### Motivation for this change
+Add telega.el VoIP support.
 
-The more we can move towards pure data in nixpkgs, the more it will allow us to write higher-level tooling to automate all the grunt work. In the future, GitHub will be mostly used by bots talking to each-other while we sip margaritas at the beach (or do other more interesting things than manual dependency resolution).
+###### Things done
+Packaged libtgvoip
+Added libtgvoip to telega.el deps
+Added a flag to build with voip
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @adisbladis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76779
+base-commit: 9e88fefcfe29e18455b3fe85b8cd22b818884843
