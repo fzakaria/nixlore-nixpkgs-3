@@ -1,25 +1,37 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.compiledb: init at 0.10.1 + dependencies
-Date: Wed, 01 Jan 2020 06:23:25 +0000
-Message-ID: <76654.c570027016@nixpkgs.nixlore.dev>
-In-Reply-To: <76654@nixpkgs.nixlore.dev>
-References: <76654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minder: 1.5.1 -> 1.6.0, add new req'd deps
+Date: Wed, 01 Jan 2020 07:29:52 +0000
+Message-ID: <76766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76654#issuecomment-570027016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76766
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neat, thanks for the PR!
+###### Motivation for this change
 
-Kicking the tires a bit, noticed something that seems undesired:
+https://github.com/phase1geo/Minder/releases/tag/1.6.0
 
-```console
-$ /nix/store/f0191y6jz8zqcx119yvy9xs2by9nd8xj-python3.7-compiledb-0.10.1/bin/compiledb --help
-Unable to create '/nix/store/3isgyj3nyp7zjsp4i6np1q1fxqyrsw49-python3.7-bashlex-0.14/lib/python3.7/site-packages/bashlex/parsetab.py'
-[Errno 30] Read-only file system: '/nix/store/3isgyj3nyp7zjsp4i6np1q1fxqyrsw49-python3.7-bashlex-0.14/lib/python3.7/site-packages/bashlex/parsetab.py'
-```
+###### Things done
 
-Is this a problem, can it be fixed?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+(cc @dtzWill :innocent:)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76766
+base-commit: 7e5334d6f2bf03888ffe88af015a39096293277b
