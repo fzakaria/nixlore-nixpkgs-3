@@ -1,40 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.unicorn: redesign to become a wrapper package around unicorn-emu
-Date: Wed, 01 Jan 2020 01:57:36 +0000
-Message-ID: <76762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unicorn-emu: enable for darwin/unix
+Date: Wed, 01 Jan 2020 01:57:37 +0000
+Message-ID: <76762.patch.e7206f15e07b@nixpkgs.nixlore.dev>
+In-Reply-To: <76762@nixpkgs.nixlore.dev>
+References: <76762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76762/commits/e7206f15e07b5d34b987a63b31cf66d3082b56fa
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently the python package is totally separate from the `unicorn-emu` package ending up performing almost the same compilation, while actually the "bindings" are really just a subdirectory of the main `unicorn` source. Re-using the compilation result will allow us to keep the two in sync and should allow more flexibility in creating overridden versions (which I'll have to do when I add unicorn support to the `aflplusplus` package in #76645).
-
-At the same time I've fixed & enabled `unicorn-emu` on darwin.
-
-Only reverse dependency rebuilds that fail seem already broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @bennofs @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76762
-base-commit: a82f07cecfdd973bbd83b794440a4f8e64ea1048
+ pkgs/development/libraries/unicorn-emu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/unicorn-emu/default.nix b/pkgs/development/libraries/unicorn-emu/default.nix
+index 96f318ff0ef5..7917b6954064 100644
+--- a/pkgs/development/libraries/unicorn-emu/default.nix
++++ b/pkgs/development/libraries/unicorn-emu/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   configurePhase = '' patchShebangs make.sh '';
+-  buildPhase = '' ./make.sh '';
++  buildPhase = '' ./make.sh '' + stdenv.lib.optionalString stdenv.isDarwin "macos-universal-no";
+   installPhase = '' env PREFIX=$out ./make.sh install '';
+ 
+   nativeBuildInputs = [ pkgconfig python ];
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     description = "Lightweight multi-platform CPU emulator library";
+     homepage    = "http://www.unicorn-engine.org";
+     license     = stdenv.lib.licenses.bsd3;
+-    platforms   = stdenv.lib.platforms.linux;
++    platforms   = stdenv.lib.platforms.unix;
+     maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
+   };
+ }
