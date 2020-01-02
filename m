@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libarchive on darwin on staging-next can't find lzma.h
-Date: Thu, 02 Jan 2020 09:54:40 +0000
-Message-ID: <76775.closed.1577958880@nixpkgs.nixlore.dev>
-In-Reply-To: <76775@nixpkgs.nixlore.dev>
-References: <76775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.prox-tv: init at 3.3.0
+Date: Thu, 02 Jan 2020 10:18:14 +0000
+Message-ID: <76640.rc362424715@nixpkgs.nixlore.dev>
+In-Reply-To: <76640.rc361871626@nixpkgs.nixlore.dev>
+References: <76640@nixpkgs.nixlore.dev> <76640.rc361871626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76775
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76640#discussion_r362424715
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/prox-tv/dependencies.patch b/pkgs/development/python-modules/prox-tv/dependencies.patch
+> @@ -0,0 +1,11 @@
+> [...]
+> +--- a/prox_tv/prox_tv_build.py
+> ++++ b/prox_tv/prox_tv_build.py
+> +@@ -109,6 +109,6 @@ ffi.set_source(
+> +     define_macros=[('NOMATLAB', 1)],
+> +     extra_compile_args=extra_compile_args,
+> +     extra_link_args=extra_link_args,
+> +-    libraries=['blas', 'lapack'],
+> ++    libraries=['openblas', 'blas', 'lapack', 'gfortran'],
+
+i don't think it should be upstreamed, as the patch I submitted makes their build fail, but I have no idea why.
