@@ -1,10 +1,12 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyway: fix jarDirs option
-Date: Thu, 02 Jan 2020 18:36:00 +0000
-Message-ID: <76835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyway: fix jarDirs option
+Date: Thu, 02 Jan 2020 18:36:01 +0000
+Message-ID: <76835.patch.2867d1963aac@nixpkgs.nixlore.dev>
+In-Reply-To: <76835@nixpkgs.nixlore.dev>
+References: <76835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76835/commits/2867d1963aac8a5f587930644070b7d07e526db3
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,32 +20,22 @@ interpreted as an argument to the VM itself.)
 flyway also expects the option and value to be separated by '=', not ' '.
 
 follows on to #76094
-
-###### Motivation for this change
-
-was failing like this after #76094:
-```
-$ ./result/bin/flyway --help
-Error: Could not find or load main class .nix.store.mviaqav8f5c80sjxw4r31sqqyn69wb0w-flyway-6.1.2.share.flyway.jars
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Rakesh4G @CMCDragonkai @teto
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76835
-base-commit: 12fa2123ae40b952077d756385d9a83c666d435b
+ pkgs/development/tools/flyway/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
+index 047bbd171f3d..2c86cffeaab5 100644
+--- a/pkgs/development/tools/flyway/default.nix
++++ b/pkgs/development/tools/flyway/default.nix
+@@ -19,8 +19,8 @@
+         makeWrapper "${jre_headless}/bin/java" $out/bin/flyway \
+           --add-flags "-Djava.security.egd=file:/dev/../dev/urandom" \
+           --add-flags "-classpath '$out/share/flyway/lib/*:$out/share/flyway/drivers/*'" \
+-          --add-flags "-DjarDirs '$out/share/flyway/jars'" \
+-          --add-flags "org.flywaydb.commandline.Main"
++          --add-flags "org.flywaydb.commandline.Main" \
++          --add-flags "-jarDirs='$out/share/flyway/jars'"
+       '';
+       meta = with stdenv.lib; {
+         description = "Evolve your Database Schema easily and reliably across all your instances";
