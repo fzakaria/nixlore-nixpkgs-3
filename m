@@ -1,23 +1,37 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "ericnorris" <ericnorris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Thu, 02 Jan 2020 17:09:49 +0000
-Message-ID: <76653.c570273036@nixpkgs.nixlore.dev>
-In-Reply-To: <76653@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Disable NS in emacs-nox
+Date: Thu, 02 Jan 2020 17:15:34 +0000
+Message-ID: <76830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-570273036
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76830
+X-GitHub-Login: ericnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having thought about it a bit more, it makes sense to work on libraries in a non-Nixified state, so it's not too unreasonable to assume that this is what one should do to work with master-branch versions too.
+##### Motivation for this change
 
-Perhaps, though, it would be possible to do something cleverer. In cases where the Agda version stays the same, but the library changes, it should be the case that most .agdai files are still helpful. In particular, we may want to depend on an old, stable version of the library and copy its .agdai files over before building the new version. It feels like this could be done at a later time if it's really wanted, though, so I'll say that not doing it is fine.
+When installing `emacs-nox` on `darwin`, the `withNS` flag ends up installing a windowed version of `emacs`. This pull request passes through `withNS = false;` so that `emacs-nox` behaves as you'd expect it on `darwin`.
 
-> perhaps it would take less RAM to individually compile each file
+###### Things done
 
-I think this would be nice as an option in the generic builder, which we would hope to deprecate if/when Agda becomes better at building libraries. Do something like: build each file individually, so as to yield `.agdai` files, then do the usual steps to build the Everything file. This should ensure some level of equivalence.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-One more issue: how does this deal with compilation? If I remember correctly, compilation output can live in a different directory (`--compile-dir`?), and that's why it doesn't need to be done at package build time. If so, this should go in the documentation.
+###### Notify maintainers
+
+cc @lovek323 @peti @the-kenny @jwiegley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76830
+base-commit: c016cf0fce19d4dfe6803674b19ac7e7f673ae4f
