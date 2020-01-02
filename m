@@ -1,32 +1,40 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/freeswitch: init
-Date: Thu, 02 Jan 2020 13:02:37 +0000
-Message-ID: <76821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freeswitch: include configuration templates, enable parallel building
+Date: Thu, 02 Jan 2020 13:02:38 +0000
+Message-ID: <76821.patch.ed41104a3b39@nixpkgs.nixlore.dev>
+In-Reply-To: <76821@nixpkgs.nixlore.dev>
+References: <76821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76821/commits/ed41104a3b39be392a22f7cfb9808b4d9deb7710
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Basic FreeSWITCH module with configuration reload support.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76821
-base-commit: c179ec8a64902f8ae8ec7d751cb5130df1c99cc0
+ pkgs/servers/sip/freeswitch/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index aeedf8b30aee..f6791d010883 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -111,6 +111,8 @@ stdenv.mkDerivation rec {
+   ++ lib.unique (lib.concatMap (mod: mod.inputs) enabledModules)
+   ++ lib.optionals stdenv.isDarwin [ SystemConfiguration ];
+ 
++  enableParallelBuilding = true;
++
+   NIX_CFLAGS_COMPILE = "-Wno-error";
+ 
+   hardeningDisable = [ "format" ];
+@@ -123,6 +125,8 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     # helper for compiling modules... not generally useful; also pulls in perl dependency
+     rm "$out"/bin/fsxs
++    # include configuration templates
++    cp -r conf $out/share/freeswitch/
+   '';
+ 
+   meta = {
