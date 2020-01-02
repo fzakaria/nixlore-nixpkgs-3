@@ -1,95 +1,53 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rename patch to diff
-Date: Thu, 02 Jan 2020 16:28:06 +0000
-Message-ID: <76828.patch.5992faba2894@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] comby, hack_parallel: Use Dune2
+Date: Thu, 02 Jan 2020 16:28:07 +0000
+Message-ID: <76828.patch.b5bdc1dbaac7@nixpkgs.nixlore.dev>
 In-Reply-To: <76828@nixpkgs.nixlore.dev>
 References: <76828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76828/commits/5992faba289473e9058822e5db9c3807b420eb68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76828/commits/b5bdc1dbaac75dc80568d252f31568bc5c791b06
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+File "/nix/store/5j7s3mgkvx6l0cgk7wvrbzznfq4msbaw-ocaml4.10.0-core_kernel-0.14.0/lib/ocaml/4.10.0/site-lib/core_kernel/dune-package", line 1, characters 11-14:
+1 | (lang dune 2.8)
+               ^^^
+Error: Version 2.8 of dune is not supported.
+Supported versions:
+- 0.0
+- 1.0 to 1.11
+Done: 0/0 (jobs: 0)
 ---
- .../ocaml-modules/hack_parallel/default.nix   |  2 +-
- .../hack_parallel/dune-static-libs.diff       | 24 +++++++++++++++++++
- .../hack_parallel/dune-static-libs.patch      | 24 -------------------
- 3 files changed, 25 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.diff
- delete mode 100644 pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch
+ pkgs/development/ocaml-modules/hack_parallel/default.nix | 2 ++
+ pkgs/development/tools/ocaml/comby/default.nix           | 2 ++
+ 2 files changed, 4 insertions(+)
 
 diff --git a/pkgs/development/ocaml-modules/hack_parallel/default.nix b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-index c299be12581a..907dd940b57c 100644
+index 907dd940b57c..7fc6c9867383 100644
 --- a/pkgs/development/ocaml-modules/hack_parallel/default.nix
 +++ b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-@@ -21,7 +21,7 @@ buildDunePackage rec {
+@@ -19,6 +19,8 @@ buildDunePackage rec {
+     sha256 = "051hbnj4lvvfdb3vs14apl7kwpdn9rbalnllfdc4xnhv3rzzxsyk";
+   };
  
++  useDune2 = true;
++
    buildInputs = [ core ppx_deriving ppxlib sexplib ];
  
--  patches = [ ./dune-static-libs.patch ];
-+  patches = [ ./dune-static-libs.diff ];
+   patches = [ ./dune-static-libs.diff ];
+diff --git a/pkgs/development/tools/ocaml/comby/default.nix b/pkgs/development/tools/ocaml/comby/default.nix
+index bf794f6766f0..7c999f6ca37c 100644
+--- a/pkgs/development/tools/ocaml/comby/default.nix
++++ b/pkgs/development/tools/ocaml/comby/default.nix
+@@ -31,6 +31,8 @@ buildDunePackage rec {
+     sha256 = "15pyfal1y4djhq616s05f03ifwsh6l9l0wmh34jhhyks7zafvq3r";
+   };
  
-   meta = with lib; {
-     description = "The core parallel and shared memory library used by Hack, Flow, and Pyre";
-diff --git a/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.diff b/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.diff
-new file mode 100644
-index 000000000000..6dc7985db457
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.diff
-@@ -0,0 +1,24 @@
-+diff --git a/dune b/dune
-+index 4f35f18..721b171 100644
-+--- a/dune
-++++ b/dune
-+@@ -1,5 +1,3 @@
-+-(copy_files# static_libs/*)
-+-
-+ (env
-+  (dev
-+   (flags (:standard -w A-3-4-6-27-29-34-32-35-39-40-41-42-44-45-48-49-50-57))))
-+@@ -7,13 +5,8 @@
-+ (library
-+  (name hack_parallel)
-+  (public_name hack_parallel)
-+- (c_library_flags -L static_libs -l hp)
-+  (libraries
-+   str
-+   core
-+   hack_parallel.scheduler
-+   hack_parallel.memory))
-+-
-+-(install
-+-  (section lib)
-+-   (files static_libs/libhp.a))
-diff --git a/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch b/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch
-deleted file mode 100644
-index 6dc7985db457..000000000000
---- a/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/dune b/dune
--index 4f35f18..721b171 100644
----- a/dune
--+++ b/dune
--@@ -1,5 +1,3 @@
---(copy_files# static_libs/*)
---
-- (env
--  (dev
--   (flags (:standard -w A-3-4-6-27-29-34-32-35-39-40-41-42-44-45-48-49-50-57))))
--@@ -7,13 +5,8 @@
-- (library
--  (name hack_parallel)
--  (public_name hack_parallel)
--- (c_library_flags -L static_libs -l hp)
--  (libraries
--   str
--   core
--   hack_parallel.scheduler
--   hack_parallel.memory))
---
---(install
---  (section lib)
---   (files static_libs/libhp.a))
++  useDune2 = true;
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     pcre
