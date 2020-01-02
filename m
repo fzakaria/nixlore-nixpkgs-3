@@ -1,62 +1,27 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "mmequignon" <mmequignon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gflags: fix static musl build
-Date: Thu, 02 Jan 2020 18:01:50 +0000
-Message-ID: <76833.patch.70e4540d3b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <76833@nixpkgs.nixlore.dev>
-References: <76833@nixpkgs.nixlore.dev>
+Subject: next browser : next-gtk-webkit does not exists
+Date: Thu, 02 Jan 2020 18:02:50 +0000
+Message-ID: <76834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76833/commits/70e4540d3b4d742718dfb5d9747acd9077c7aab3
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76834
+X-GitHub-Login: mmequignon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gflags/default.nix | 11 ++++++++---
- pkgs/top-level/static.nix                     |  6 ++++++
- 2 files changed, 14 insertions(+), 3 deletions(-)
+"next" browser complains about not finding "next-gtk-webkit"
 
-diff --git a/pkgs/development/libraries/gflags/default.nix b/pkgs/development/libraries/gflags/default.nix
-index 2e818ea94ea5..8342bdc284fc 100644
---- a/pkgs/development/libraries/gflags/default.nix
-+++ b/pkgs/development/libraries/gflags/default.nix
-@@ -1,4 +1,9 @@
--{ stdenv, fetchFromGitHub, cmake }:
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, enableShared ? true
-+, enableStatic ? true
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "gflags";
-@@ -17,8 +22,8 @@ stdenv.mkDerivation rec {
-   preConfigure = "rm BUILD";
- 
-   cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
--    "-DBUILD_STATIC_LIBS=ON"
-+    "-DBUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}"
-+    "-DBUILD_STATIC_LIBS=${if enableStatic then "ON" else "OFF"}"
-   ];
- 
-   doCheck = false;
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 687086b6ed3b..7966b8f8c7ea 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -176,6 +176,12 @@ in {
-   cdo = super.cdo.override {
-     enable_all_static = true;
-   };
-+
-+  gflags = super.gflags.override {
-+    enableStatic = true;
-+    enableShared = false;
-+  };
-+
-   gsm = super.gsm.override {
-     staticSupport = true;
-   };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-env -i next # unstable channel
+2. next
+
+**Expected behavior**
+starts the browser
+
+**Screenshots**
+![2020-01-02_18-58](https://user-images.githubusercontent.com/13200247/71683202-26580800-2d92-11ea-996e-2b5495a79b9f.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76834
