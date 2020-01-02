@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clash: 0.16.0 -> 0.17.1
-Date: Thu, 02 Jan 2020 19:31:38 +0000
-Message-ID: <76815.merged.1577993498@nixpkgs.nixlore.dev>
-In-Reply-To: <76815@nixpkgs.nixlore.dev>
-References: <76815@nixpkgs.nixlore.dev>
+Subject: Re: Graphical installer ISO drops into emergency shell during boot
+Date: Thu, 02 Jan 2020 19:43:57 +0000
+Message-ID: <76619.c570320190@nixpkgs.nixlore.dev>
+In-Reply-To: <76619@nixpkgs.nixlore.dev>
+References: <76619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76815
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76619#issuecomment-570320190
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dad49d0b5ec032d32f7780d9853ea1cc28a91c37.
+Just tried this with nixos-minimal-19.09.1693.eab4ee0c27c-x86_64-linux.iso and not getting an error.
