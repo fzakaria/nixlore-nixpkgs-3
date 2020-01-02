@@ -1,18 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Thu, 02 Jan 2020 18:50:35 +0000
-Message-ID: <76653.c570303920@nixpkgs.nixlore.dev>
-In-Reply-To: <76653@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Added micronucleus
+Date: Thu, 02 Jan 2020 18:55:16 +0000
+Message-ID: <76621.c570305366@nixpkgs.nixlore.dev>
+In-Reply-To: <76621@nixpkgs.nixlore.dev>
+References: <76621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-570303920
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76621#issuecomment-570305366
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-awk '/import/{ gsub(/\./,"/",$2); cmd = "agda "$2".agda"; system(cmd) }' Everything.agda
-```
-perhaps this is better (though more cryptic)
+@GrahamcOfBorg build micronucleus
