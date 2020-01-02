@@ -1,41 +1,27 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: fix jarDirs option
-Date: Thu, 02 Jan 2020 18:36:01 +0000
-Message-ID: <76835.patch.2867d1963aac@nixpkgs.nixlore.dev>
-In-Reply-To: <76835@nixpkgs.nixlore.dev>
-References: <76835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.junitparser: init at 1.4.1
+Date: Thu, 02 Jan 2020 18:46:45 +0000
+Message-ID: <76658.r337798832@nixpkgs.nixlore.dev>
+In-Reply-To: <76658@nixpkgs.nixlore.dev>
+References: <76658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76835/commits/2867d1963aac8a5f587930644070b7d07e526db3
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76658#pullrequestreview-337798832
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is not a system property, but rather an argument to
-org.flaywaydb.commandline.Main.main().  therefore, it must come after,
-rather than before, the name of the main class.  (otherwise it's
-interpreted as an argument to the VM itself.)
+Approved.
 
-flyway also expects the option and value to be separated by '=', not ' '.
+LGTM
+executable shows usage
 
-follows on to #76094
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+[5 built, 4 copied (8.9 MiB), 1.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/76658
+3 package were built:
+python27Packages.junitparser python37Packages.junitparser python38Packages.junitparser
+```
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index 047bbd171f3d..2c86cffeaab5 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -19,8 +19,8 @@
-         makeWrapper "${jre_headless}/bin/java" $out/bin/flyway \
-           --add-flags "-Djava.security.egd=file:/dev/../dev/urandom" \
-           --add-flags "-classpath '$out/share/flyway/lib/*:$out/share/flyway/drivers/*'" \
--          --add-flags "-DjarDirs '$out/share/flyway/jars'" \
--          --add-flags "org.flywaydb.commandline.Main"
-+          --add-flags "org.flywaydb.commandline.Main" \
-+          --add-flags "-jarDirs='$out/share/flyway/jars'"
-       '';
-       meta = with stdenv.lib; {
-         description = "Evolve your Database Schema easily and reliably across all your instances";
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
