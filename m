@@ -1,43 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] clash: 0.16.0 -> 0.17.1
-Date: Thu, 02 Jan 2020 10:59:24 +0000
-Message-ID: <76815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] clash: 0.16.0 -> 0.17.1
+Date: Thu, 02 Jan 2020 10:59:25 +0000
+Message-ID: <76815.patch.939ee5022ead@nixpkgs.nixlore.dev>
+In-Reply-To: <76815@nixpkgs.nixlore.dev>
+References: <76815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76815/commits/939ee5022ead104146e07fffec27dac53d583d64
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Dreamacro/clash/releases/tag/v0.17.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/41p9119if7bljcy9mkvi14149a4i9pjz-clash-0.16.0	  38.9M
-/nix/store/agg2xvx5w983bdfa82ks1dhbwn4grspg-clash-0.17.1	  38.9M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @contrun
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76815)
+ pkgs/tools/networking/clash/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/76815
-base-commit: ff882242ea70502696b551c7c9bfb933a250c60f
+diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
+index 5829f5b5239b..39e59bc01604 100644
+--- a/pkgs/tools/networking/clash/default.nix
++++ b/pkgs/tools/networking/clash/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "clash";
+-  version = "0.16.0";
++  version = "0.17.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Dreamacro";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1k6afpazggpd7cabbw6ldv77bjj43083d5diy2w0iq5nw69gmwd3";
++    sha256 = "0zhbaw9jzl9wqc7yx8yxqlb6fwkss4pqkv26069qg6nsk584ndnf";
+   };
+ 
+-  modSha256 = "1fx53df67mq7p3ampr96x8hd99v2991alb16v8iq36f032raa32f";
++  modSha256 = "0vyd61bin7hmpdqrmrikc776mgif9v25627n8hzi65kiycv40kgx";
+ 
+   meta = with stdenv.lib; {
+     description = "A rule-based tunnel in Go";
