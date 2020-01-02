@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell/with-packages-wrapper.nix: install "doc" outputs
-Date: Thu, 02 Jan 2020 21:10:34 +0000
-Message-ID: <76842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell/with-packages-wrapper.nix: install "doc" outputs
+Date: Thu, 02 Jan 2020 21:10:35 +0000
+Message-ID: <76842.patch.e9156086187b@nixpkgs.nixlore.dev>
+In-Reply-To: <76842@nixpkgs.nixlore.dev>
+References: <76842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76842/commits/e9156086187b09970e5cdb5178450c73ae59ecd6
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,32 @@ We were previously just installing the "out" output which broke when
 we recently changed to generating multiple outputs.
 
 Fixes #76837
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76842
-base-commit: ac62ee848e24e2b94e1577211132b552a4248c42
+ pkgs/development/haskell-modules/with-packages-wrapper.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index 49beed8549db..eb8fad4af1bd 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
++{ lib, stdenv, ghc, llvmPackages, packages, buildEnv, makeWrapper
+ , withLLVM ? false
+ , postBuild ? ""
+ , ghcLibdir ? null # only used by ghcjs, when resolving plugins
+@@ -51,12 +51,13 @@ let
+                    ++ lib.optional stdenv.targetPlatform.isDarwin llvmPackages.clang);
+ in
+ if paths == [] && !withLLVM then ghc else
+-symlinkJoin {
++buildEnv {
+   # this makes computing paths from the name attribute impossible;
+   # if such a feature is needed, the real compiler name should be saved
+   # as a dedicated drv attribute, like `compiler-name`
+   name = ghc.name + "-with-packages";
+   paths = paths ++ [ghc];
++  extraOutputsToInstall = ["doc"];
+   postBuild = ''
+     . ${makeWrapper}/nix-support/setup-hook
+ 
