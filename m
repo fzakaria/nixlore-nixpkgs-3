@@ -1,12 +1,12 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmousepasteblock: init at 1.0
-Date: Thu, 02 Jan 2020 15:02:29 +0000
-Message-ID: <76374.rc362503121@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2020 15:02:55 +0000
+Message-ID: <76374.rc362503291@nixpkgs.nixlore.dev>
 In-Reply-To: <76374.r337695442@nixpkgs.nixlore.dev>
 References: <76374@nixpkgs.nixlore.dev> <76374.r337695442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76374#discussion_r362503121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76374#discussion_r362503291
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,8 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation {
 > +  name = "XMousePasteBlock-1.0";
 > +  src = fetchgit {
+> +    sha256 = "0vidckfp277cg2gsww8a8q5b18m10iy4ppyp2qipr89771nrcmns";
+> +    url = "https://github.com/milaq/XMousePasteBlock";
+> +    rev = "ef7887d75a38628b7c7990c426297beeb639b706";
 
-Could you use `fetchFromGitHub` instead?
+You can use the tag `1.0` instead.
