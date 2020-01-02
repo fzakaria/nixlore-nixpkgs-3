@@ -1,45 +1,74 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyrus_sasl: add patch for CVE-2019-19906
-Date: Thu, 02 Jan 2020 19:00:38 +0000
-Message-ID: <76836.patch.c3f2b7799a65@nixpkgs.nixlore.dev>
-In-Reply-To: <76836@nixpkgs.nixlore.dev>
-References: <76836@nixpkgs.nixlore.dev>
+Subject: NIX_GHC_DOCDIR not set properly
+Date: Thu, 02 Jan 2020 19:00:48 +0000
+Message-ID: <76837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76836/commits/c3f2b7799a65c13a3de074ed071aa68b431f6081
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76837
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sourced from debian as patch isn't even in upstream master yet.
+**Describe the bug**
+When creating a Haskell development environment like this:
+```
+# shell.nix
+{ pkgs ? import <nixpkgs> { } }:
 
-(cherry picked from commit 302a77a02cc75709bafa39953bfa84e03aa52e26)
+let
+  all-hies = import (fetchTarball "https://github.com/infinisil/all-hies/tarball/master") {};
+  hie = all-hies.selection { selector = p: { inherit (p) ghc865; }; };
+
+in
+  pkgs.haskellPackages.shellFor {
+    buildInputs = with pkgs; [
+      hie
+      cabal-install
+    ];
+
+    packages = (hp: with hp; [ gloss ]);
+    withHoogle = true;
+  }
+```
+with `withHoogle = true`, the doc is generated in `${ghcEnv}/share/doc/hoogle/html`, however the `NIX_GHC_DOCDIR` is set to `${ghcEnv}/share/doc/ghc/html`.
+The former does not even exist (no such file or directory error on `ls $NIX_GHC_DOCDIR`).
+
+See this line:
+
+https://github.com/NixOS/nixpkgs/blob/ff882242ea70502696b551c7c9bfb933a250c60f/pkgs/development/haskell-modules/make-package-set.nix#L322
+
+Note that I have seen https://github.com/NixOS/nixpkgs/issues/20730 and think that it is a different issue.
+
+This issue prevents from using HIE in a nix-shell. See https://discourse.nixos.org/t/cant-make-hie-work-on-vs-code-with-nix/5277/
+
+**To Reproduce**
+Use previous `shell.nix`
+```
+nix-shell --run "ls $NIX_GHC_DOCDIR"
+nix-shell --run "whateverfolderghcisin/share/doc/hoogle"
+```
+**Expected behavior**
+`nix-shell --run "ls $NIX_GHC_DOCDIR"` should point to `${ghcEnv}/share/doc/hoogle/html`
+
+**Metadata**
+```
+% nix run nixpkgs.nix-info -c nix-info -m                                                                                                                                                                                                  ~
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.91, NixOS, 19.09.1686.69ed29f5f41 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(arsleust): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/development/libraries/cyrus-sasl/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
-index a050dd8d9cac..68f6a7c5d8b8 100644
---- a/pkgs/development/libraries/cyrus-sasl/default.nix
-+++ b/pkgs/development/libraries/cyrus-sasl/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, openssl, openldap, kerberos, db, gettext
- , pam, fixDarwinDylibNames, autoreconfHook, enableLdap ? false
--, buildPackages, pruneLibtoolFiles }:
-+, buildPackages, pruneLibtoolFiles, fetchpatch }:
- 
- with stdenv.lib;
- stdenv.mkDerivation rec {
-@@ -27,6 +27,11 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./missing-size_t.patch # https://bugzilla.redhat.com/show_bug.cgi?id=906519
-     ./cyrus-sasl-ac-try-run-fix.patch
-+    (fetchpatch {
-+      name = "CVE-2019-19906.patch";
-+      url = "https://sources.debian.org/data/main/c/cyrus-sasl2/2.1.27+dfsg-1+deb10u1/debian/patches/0021-CVE-2019-19906.patch";
-+      sha256 = "1n4c5wg7l9j8rlbvx8i605j5d39xmj5wm618k8acxl4fmglcmfls";
-+    })
-   ];
- 
-   configureFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/76837
