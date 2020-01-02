@@ -1,47 +1,17 @@
-From: "Enno Lohmeier" <enno@nerdworks.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fints: 2.2.0 -> 3.0.0
-Date: Thu, 02 Jan 2020 09:24:13 +0000
-Message-ID: <76813.patch.20ac9ffccabc@nixpkgs.nixlore.dev>
-In-Reply-To: <76813@nixpkgs.nixlore.dev>
-References: <76813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sway: 1.2 -> 1.4, wlroots: 0.8.1 -> 0.10.0
+Date: Thu, 02 Jan 2020 09:39:26 +0000
+Message-ID: <76787.c570157333@nixpkgs.nixlore.dev>
+In-Reply-To: <76787@nixpkgs.nixlore.dev>
+References: <76787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76813/commits/20ac9ffccabc48e45b68955520df91285969f07d
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787#issuecomment-570157333
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fints/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+> Should we add grimshot like we've added swaybg in the wrapper ? Maybe add a flag specifically for enabling it ? Maybe we could add a flag also for swaybg, wdyt ?
 
-diff --git a/pkgs/development/python-modules/fints/default.nix b/pkgs/development/python-modules/fints/default.nix
-index f780c76fd6d5..d3f796ab9501 100644
---- a/pkgs/development/python-modules/fints/default.nix
-+++ b/pkgs/development/python-modules/fints/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.2.0";
-+  version = "3.0.0";
-   pname = "fints";
-   disabled = isPy27;
- 
-@@ -15,14 +15,9 @@ buildPythonPackage rec {
-     owner = "raphaelm";
-     repo = "python-fints";
-     rev = "v${version}";
--    sha256 = "1gx173dzdprf3jsc7dss0xax8s6l2hr02qg9m5c4rksb3dl5fl8w";
-+    sha256 = "00fqgnmv7z6d792ga4cyzn9lrfjf79jplkssm2jbyb0akfggfj7h";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'sepaxml==2.0.*' 'sepaxml~=2.0'
--  '';
--
-   propagatedBuildInputs = [ requests mt-940 sepaxml bleach ];
- 
-   checkInputs = [ pytest ];
+I think we should add those by default for convenience. I originally added `swaybg` to the module after I was fairly confused why `swaybg` didn't work. In case of a too bloated closure size we could add e.g. a `minimal` flag (or a `sway-minimal`).
