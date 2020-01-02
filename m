@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-slim: init at 1.26.1
-Date: Thu, 02 Jan 2020 12:41:44 +0000
-Message-ID: <75564.c570196742@nixpkgs.nixlore.dev>
-In-Reply-To: <75564@nixpkgs.nixlore.dev>
-References: <75564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Cleanup buildRustCrate expression
+Date: Thu, 02 Jan 2020 12:42:34 +0000
+Message-ID: <75563.merged.1577968954@nixpkgs.nixlore.dev>
+In-Reply-To: <75563@nixpkgs.nixlore.dev>
+References: <75563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75564#issuecomment-570196742
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75563
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mbrgm I ran into some issues with the proposed changes, and didn't have the time to figure it out. You're more than welcome to submit your PR, just let me know - and I'll close this one. Thanks!
+Merged into master as 9f03cb8562645cb1cd515b8553d1dc94c3402a2e.
