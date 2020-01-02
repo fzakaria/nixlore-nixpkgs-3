@@ -1,38 +1,57 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] theme-obsidian2: 2.9 -> 2.10
-Date: Thu, 02 Jan 2020 01:38:51 +0000
-Message-ID: <76806.patch.e18daa0785b6@nixpkgs.nixlore.dev>
-In-Reply-To: <76806@nixpkgs.nixlore.dev>
-References: <76806@nixpkgs.nixlore.dev>
+Subject: thunderbird: build fails if enableOfficialBranding = true
+Date: Thu, 02 Jan 2020 01:55:01 +0000
+Message-ID: <76807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76806/commits/e18daa0785b6be1a15d9d3f4b60b494f5b3c1f5e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76807
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/obsidian2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+`thunderbird` does not build with `enableOfficialBranding = true`.
 
-diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
-index 3a2dcea4b3a5..452ee0f8897d 100644
---- a/pkgs/data/themes/obsidian2/default.nix
-+++ b/pkgs/data/themes/obsidian2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "theme-obsidian2";
--  version = "2.9";
-+  version = "2.10";
- 
-   src = fetchFromGitHub {
-     owner = "madmaxms";
-     repo = "theme-obsidian-2";
-     rev = "v${version}";
--    sha256 = "1m89ws2a4nms4m8187d5cxi281b66i59xa5shlp3g1r2jc4312cy";
-+    sha256 = "123f6hpz0h5xfmas44xa1ci68w8f3lcjj54jpnrqhsww66c9vs0i";
-   };
- 
-   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+**To Reproduce**
+1. in `configuration.nix`, use 
+```
+environment.systemPackages = with pkgs; [
+  (thunderbird.override { enableOfficialBranding = true; })
+];
+``` 
+
+2. observe rebuild failing with:
+```
+$ nixos-rebuild switch                                               ~
+building Nix...
+building the system configuration...
+error: attribute 'proprietary' missing, at /nix/var/nix/profiles/per-user/root/channels/nixos/pkgs/applications/networking/mailreaders/thunderbird/default.nix:203:38
+(use '--show-trace' to show detailed location information)
+
+```
+
+**Expected behavior**
+The build should go through, producing a thunderbird with normal logos.
+
+**Additional context**
+Maybe related to #75904.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.6, NixOS, 19.09.1686.69ed29f5f41 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: thunderbird
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76807
