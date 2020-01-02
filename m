@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gegl: remove flaky test
-Date: Thu, 02 Jan 2020 23:05:24 +0000
-Message-ID: <76846.rc362662692@nixpkgs.nixlore.dev>
-In-Reply-To: <76846.patch.af292657cd09@nixpkgs.nixlore.dev>
-References: <76846@nixpkgs.nixlore.dev> <76846.patch.af292657cd09@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2020 23:11:04 +0000
+Message-ID: <76846.rc362664029@nixpkgs.nixlore.dev>
+In-Reply-To: <76846.rc362662692@nixpkgs.nixlore.dev>
+References: <76846@nixpkgs.nixlore.dev> <76846.rc362662692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76846#discussion_r362662692
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76846#discussion_r362664029
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "1prc1h1aipjd9db0i1j7nzga4zvk3vl8qsjpz1jzv1wwvz02isly";
 > -    })
 
-I think this patch is fixing a different, slower test? ie: we might want to keep both
+I suppose so, reverting that part.
