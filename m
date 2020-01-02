@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia: fix $ substitution in udev rules
-Date: Thu, 02 Jan 2020 20:04:34 +0000
-Message-ID: <76546.merged.1577995474@nixpkgs.nixlore.dev>
-In-Reply-To: <76546@nixpkgs.nixlore.dev>
-References: <76546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nginx: don't hide nginx config errors on nixos-rebuild --switch with reload enabled
+Date: Thu, 02 Jan 2020 20:32:42 +0000
+Message-ID: <76179.c570335773@nixpkgs.nixlore.dev>
+In-Reply-To: <76179@nixpkgs.nixlore.dev>
+References: <76179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76546
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76179#issuecomment-570335773
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81daa1e5dcea7d36b661be2bedd30dcc1c1678c2.
+@danbst Looks good to me. Please rebase to current master.
