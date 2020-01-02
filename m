@@ -1,15 +1,25 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/connman: optional iwd backend
-Date: Thu, 02 Jan 2020 20:35:54 +0000
-Message-ID: <76153.merged.1577997354@nixpkgs.nixlore.dev>
-In-Reply-To: <76153@nixpkgs.nixlore.dev>
-References: <76153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmousepasteblock: init at 1.0
+Date: Thu, 02 Jan 2020 20:43:13 +0000
+Message-ID: <76374.rc362622705@nixpkgs.nixlore.dev>
+In-Reply-To: <76374.r337849105@nixpkgs.nixlore.dev>
+References: <76374@nixpkgs.nixlore.dev> <76374.r337849105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76153
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76374#discussion_r362622705
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 129c73802fdddacb20cf194bd2968d73ebced590.
+> diff --git a/pkgs/tools/system/xmousepasteblock/default.nix b/pkgs/tools/system/xmousepasteblock/default.nix
+> @@ -0,0 +1,28 @@
+> +{ xorg, stdenv, libev, fetchFromGitHub, pkgconfig }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "XMousePasteBlock-1.0";
+
+```suggestion
+  pname = "xmousepasteblock";
+  version = "1.0";
+```
