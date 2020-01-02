@@ -1,19 +1,40 @@
-From: "boxofrox" <boxofrox@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] platformio: 4.0.3 -> 4.1.0
-Date: Thu, 02 Jan 2020 21:07:42 +0000
-Message-ID: <76742.c570349621@nixpkgs.nixlore.dev>
-In-Reply-To: <76742@nixpkgs.nixlore.dev>
-References: <76742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell/with-packages-wrapper.nix: install "doc" outputs
+Date: Thu, 02 Jan 2020 21:10:34 +0000
+Message-ID: <76842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76742#issuecomment-570349621
-X-GitHub-Login: boxofrox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76842
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found it.  python-tox v3.14.2 upgraded its dependency on `importlib-metadata` to v1.1.0 \[[1](https://github.com/tox-dev/tox/commit/b4c4625ff3d7474c409f0e756b479dcd1c30d4f0)\].
+We were previously just installing the "out" output which broke when
+we recently changed to generating multiple outputs.
 
-~I'm new to nixpkgs development.  Do we update the `python{27,37}Packages.importlib-metadata` from v0.23 to v1.1.0 to resolve the error?~  Appears to be resolved in staging-next by #76059.
+Fixes #76837
 
-\[1\]: https://github.com/tox-dev/tox/commit/b4c4625ff3d7474c409f0e756b479dcd1c30d4f0
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76842
+base-commit: ac62ee848e24e2b94e1577211132b552a4248c42
