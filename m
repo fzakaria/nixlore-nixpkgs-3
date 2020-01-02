@@ -1,36 +1,45 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] cyrus_sasl: add patch for CVE-2019-19906
-Date: Thu, 02 Jan 2020 19:00:37 +0000
-Message-ID: <76836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyrus_sasl: add patch for CVE-2019-19906
+Date: Thu, 02 Jan 2020 19:00:38 +0000
+Message-ID: <76836.patch.c3f2b7799a65@nixpkgs.nixlore.dev>
+In-Reply-To: <76836@nixpkgs.nixlore.dev>
+References: <76836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76836/commits/c3f2b7799a65c13a3de074ed071aa68b431f6081
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #76662
+sourced from debian as patch isn't even in upstream master yet.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 302a77a02cc75709bafa39953bfa84e03aa52e26)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76836
-base-commit: 4351df6b05c4acd7e2ad0b01ba8c2213d11df3dc
+ pkgs/development/libraries/cyrus-sasl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+index a050dd8d9cac..68f6a7c5d8b8 100644
+--- a/pkgs/development/libraries/cyrus-sasl/default.nix
++++ b/pkgs/development/libraries/cyrus-sasl/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, openssl, openldap, kerberos, db, gettext
+ , pam, fixDarwinDylibNames, autoreconfHook, enableLdap ? false
+-, buildPackages, pruneLibtoolFiles }:
++, buildPackages, pruneLibtoolFiles, fetchpatch }:
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+@@ -27,6 +27,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./missing-size_t.patch # https://bugzilla.redhat.com/show_bug.cgi?id=906519
+     ./cyrus-sasl-ac-try-run-fix.patch
++    (fetchpatch {
++      name = "CVE-2019-19906.patch";
++      url = "https://sources.debian.org/data/main/c/cyrus-sasl2/2.1.27+dfsg-1+deb10u1/debian/patches/0021-CVE-2019-19906.patch";
++      sha256 = "1n4c5wg7l9j8rlbvx8i605j5d39xmj5wm618k8acxl4fmglcmfls";
++    })
+   ];
+ 
+   configureFlags = [
