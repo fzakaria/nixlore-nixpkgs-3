@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fail2ban: fix work with python3
-Date: Thu, 02 Jan 2020 09:47:51 +0000
-Message-ID: <76814.rc362415789@nixpkgs.nixlore.dev>
-In-Reply-To: <76814.patch.5b6295c96941@nixpkgs.nixlore.dev>
-References: <76814@nixpkgs.nixlore.dev> <76814.patch.5b6295c96941@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2020 09:53:12 +0000
+Message-ID: <76814.rc362417371@nixpkgs.nixlore.dev>
+In-Reply-To: <76814.rc362415789@nixpkgs.nixlore.dev>
+References: <76814@nixpkgs.nixlore.dev> <76814.rc362415789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76814#discussion_r362415789
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76814#discussion_r362417371
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  propagatedBuildInputs = [ gamin ];
 
-Gamin does not support Python 3 and upstream does not recommend using it, hence the removal.
+Ok, removed.
