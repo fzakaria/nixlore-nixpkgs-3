@@ -1,103 +1,102 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.hack_parallel: init at 0.1.1
-Date: Thu, 02 Jan 2020 16:28:04 +0000
-Message-ID: <76828.patch.74e209d15c0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] comby: init at 0.12.1
+Date: Thu, 02 Jan 2020 16:28:05 +0000
+Message-ID: <76828.patch.6919a41d5e0a@nixpkgs.nixlore.dev>
 In-Reply-To: <76828@nixpkgs.nixlore.dev>
 References: <76828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76828/commits/74e209d15c0e7c63cac33d786b478ea4f66a9464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76828/commits/6919a41d5e0ae202549e13d96fe2c673a4ea149e
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/hack_parallel/default.nix   | 32 +++++++++++++++++++
- .../hack_parallel/dune-static-libs.patch      | 24 ++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 3 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/hack_parallel/default.nix
- create mode 100644 pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch
+ .../development/tools/ocaml/comby/default.nix | 59 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  6 ++
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/tools/ocaml/comby/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/hack_parallel/default.nix b/pkgs/development/ocaml-modules/hack_parallel/default.nix
+diff --git a/pkgs/development/tools/ocaml/comby/default.nix b/pkgs/development/tools/ocaml/comby/default.nix
 new file mode 100644
-index 000000000000..c299be12581a
+index 000000000000..bf794f6766f0
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/tools/ocaml/comby/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildDunePackage
 +, fetchFromGitHub
 +, ocaml
++, pkg-config
++, pcre
++, bisect_ppx
++, camlzip
 +, core
-+, ppx_deriving
-+, ppxlib
-+, sexplib
++, hack_parallel
++, ocaml_lwt
++, mparser
++, opium
++, patdiff
++, ppx_deriving_yojson
++, ppx_here
++, ppx_let
++, ppx_sexp_conv
++, ppx_sexp_message
++, ppx_tools_versioned
 +}:
 +
 +buildDunePackage rec {
-+  pname = "hack_parallel";
-+  version = "0.1.1";
++  pname = "comby";
++  version = "0.12.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "rvantonder";
-+    repo = "hack-parallel";
-+    rev = "v${version}";
-+    sha256 = "051hbnj4lvvfdb3vs14apl7kwpdn9rbalnllfdc4xnhv3rzzxsyk";
++    owner = "comby-tools";
++    repo = pname;
++    rev = version;
++    sha256 = "15pyfal1y4djhq616s05f03ifwsh6l9l0wmh34jhhyks7zafvq3r";
 +  };
 +
-+  buildInputs = [ core ppx_deriving ppxlib sexplib ];
-+
-+  patches = [ ./dune-static-libs.patch ];
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    pcre
++    bisect_ppx
++    camlzip
++    core
++    hack_parallel
++    ocaml_lwt
++    mparser
++    opium
++    patdiff
++    ppx_deriving_yojson
++    ppx_here
++    ppx_let
++    ppx_sexp_conv
++    ppx_sexp_message
++    ppx_tools_versioned
++  ];
 +
 +  meta = with lib; {
-+    description = "The core parallel and shared memory library used by Hack, Flow, and Pyre";
-+    homepage = "https://github.com/rvantonder/hack-parallel";
-+    license = licenses.mit;
++    description = "A tool for structural code search and replace that supports ~every language";
++    homepage = "https://github.com/comby-tools/comby";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ filalex77 ];
 +  };
 +}
-diff --git a/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch b/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch
-new file mode 100644
-index 000000000000..6dc7985db457
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/hack_parallel/dune-static-libs.patch
-@@ -0,0 +1,24 @@
-+diff --git a/dune b/dune
-+index 4f35f18..721b171 100644
-+--- a/dune
-++++ b/dune
-+@@ -1,5 +1,3 @@
-+-(copy_files# static_libs/*)
-+-
-+ (env
-+  (dev
-+   (flags (:standard -w A-3-4-6-27-29-34-32-35-39-40-41-42-44-45-48-49-50-57))))
-+@@ -7,13 +5,8 @@
-+ (library
-+  (name hack_parallel)
-+  (public_name hack_parallel)
-+- (c_library_flags -L static_libs -l hp)
-+  (libraries
-+   str
-+   core
-+   hack_parallel.scheduler
-+   hack_parallel.memory))
-+-
-+-(install
-+-  (section lib)
-+-   (files static_libs/libhp.a))
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c0faba640a26..93935a7d6906 100644
+index 93935a7d6906..ce6fc9962143 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -377,6 +377,8 @@ let
+@@ -166,6 +166,12 @@ let
  
-     hacl_x25519 = callPackage ../development/ocaml-modules/hacl_x25519 { };
+     cohttp-mirage = callPackage ../development/ocaml-modules/cohttp/mirage.nix { };
  
-+    hack_parallel = callPackage ../development/ocaml-modules/hack_parallel { };
++    comby = callPackage ../development/tools/ocaml/comby { };
 +
-     herelib = callPackage ../development/ocaml-modules/herelib { };
++    conduit_p4 = callPackage ../development/ocaml-modules/conduit/0.10.0.nix {
++       lwt = lwt2;
++    };
++
+     conduit = callPackage ../development/ocaml-modules/conduit { };
  
-     hidapi = callPackage ../development/ocaml-modules/hidapi { };
+     conduit-async = callPackage ../development/ocaml-modules/conduit/async.nix { };
