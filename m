@@ -1,43 +1,20 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apr: fix static musl build
-Date: Thu, 02 Jan 2020 16:09:14 +0000
-Message-ID: <76827.patch.63bd5e324f06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apr: fix static musl build
+Date: Thu, 02 Jan 2020 16:14:29 +0000
+Message-ID: <76827.c570256183@nixpkgs.nixlore.dev>
 In-Reply-To: <76827@nixpkgs.nixlore.dev>
 References: <76827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76827/commits/63bd5e324f060f7640378c1434de6140f3fa1f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76827#issuecomment-570256183
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/apr/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
-index d9409636bd0d..2ce4b77927f1 100644
---- a/pkgs/development/libraries/apr/default.nix
-+++ b/pkgs/development/libraries/apr/default.nix
-@@ -23,10 +23,18 @@ stdenv.mkDerivation rec {
-       configureFlagsArray+=("--with-installbuilddir=$dev/share/build")
-     '';
- 
--  configureFlags =
-+  configureFlags = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "ac_cv_file__dev_zero=yes"
-+    "ac_cv_func_setpgrp_void=0"
-+    "apr_cv_process_shared_works=1"
-+    "apr_cv_tcp_nodelay_with_cork=1"
-+  ] ++ stdenv.lib.optionals (stdenv.hostPlatform.system == "i686-cygwin") [
-     # Including the Windows headers breaks unistd.h.
-     # Based on ftp://sourceware.org/pub/cygwin/release/libapr1/libapr1-1.3.8-2-src.tar.bz2
--    stdenv.lib.optional (stdenv.hostPlatform.system == "i686-cygwin") "ac_cv_header_windows_h=no";
-+    "ac_cv_header_windows_h=no"
-+  ];
-+
-+  CPPFLAGS=stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-DAPR_IOVEC_DEFINED";
- 
-   enableParallelBuilding = true;
- 
+Actually, cross does not function yet but static build does.
+```
+tools/gen_test_char > include/private/apr_escape_test_char.h
+/nix/store/xb062l4b76zyhq6grqf4iyfdikkpg8fl-bash-4.4-p23/bin/bash: tools/gen_test_char: cannot execute binary file: Exec format error
+```
+Could try again with http://svn.apache.org/viewvc?view=revision&revision=1871998
