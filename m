@@ -1,15 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Default gcc to gcc9
-Date: Mon, 30 Dec 2019 17:22:38 +0000
-Message-ID: <68029.c569739881@nixpkgs.nixlore.dev>
-In-Reply-To: <68029@nixpkgs.nixlore.dev>
-References: <68029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fail2ban: 0.10.5 -> 0.11.1
+Date: Thu, 02 Jan 2020 09:45:40 +0000
+Message-ID: <67931.c570158802@nixpkgs.nixlore.dev>
+In-Reply-To: <67931@nixpkgs.nixlore.dev>
+References: <67931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029#issuecomment-569739881
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67931#issuecomment-570158802
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! Thanks! :tada:
+Updated and rebased.
+Need this fix - https://github.com/NixOS/nixpkgs/pull/76814
