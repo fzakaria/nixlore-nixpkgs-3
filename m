@@ -1,27 +1,43 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pkgsStatic: set BUILD_SHARED_LIBS=OFF for cmake
-Date: Thu, 02 Jan 2020 21:16:14 +0000
-Message-ID: <76659.c570352748@nixpkgs.nixlore.dev>
-In-Reply-To: <76659@nixpkgs.nixlore.dev>
-References: <76659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] os-prober: add missing dmraid, lvm2 dependencies
+Date: Thu, 02 Jan 2020 21:19:37 +0000
+Message-ID: <76843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76659#issuecomment-570352748
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76843
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See @orivej comments on this:
-> 
-> ```
-> CMake does not have BUILD_STATIC_LIBS option: its meaning is project-dependent and by default it's unset. I don't think we should disable it here.
-> 
-> My impression is that smaller (single library) projects indeed depend on BUILD_SHARED_LIBS to select between static and shared build, as the new variable dontDisableStatic implies, but the effect of BUILD_SHARED_LIBS on larger projects is completely different.
-> ```
-> 
-> from [#56391 (comment)](https://github.com/NixOS/nixpkgs/pull/56391#discussion_r264198732)
-> 
-> It may still be okay to just enable it in the static overlay though. The above PR was doing this for everything.
+###### Motivation for this change
 
-Yes, I was considering doing that. I've also seen other other custom options like `BUILD_STATIC_AND_SHARED`, `BUILD_BOTH_STATIC_SHARED_LIBS` and `BUILD_STATIC`, `BUILD_LIB_STATIC`. But it seems like the majority of custom options use an explicit prefix (like `foobar_BUILD_SHARED`), so those will need to be addressed individually anyway.
+Otherwise, `os-prober` may fail to see LVM and RAID partitions.
+
+###### Note
+
+~~One might want to add `dmraid` as well, but I don't know if this is actually necessary.~~ This has been done.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions: Ubuntu
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+   - adds 8 213 688 bytes (8 MiB) to os-prober
+   - adds 256 bytes (0.25 kiB) to /run/current-system
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @symphorien
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76843
+base-commit: ac62ee848e24e2b94e1577211132b552a4248c42
