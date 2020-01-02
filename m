@@ -1,43 +1,63 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-plugins: hashivim/vim-terraform: fix the filetypedetect autocmd
-Date: Thu, 02 Jan 2020 22:08:38 +0000
-Message-ID: <76845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-plugins: hashivim/vim-terraform: fix the filetypedetect autocmd
+Date: Thu, 02 Jan 2020 22:08:39 +0000
+Message-ID: <76845.patch.4c08af6e8016@nixpkgs.nixlore.dev>
+In-Reply-To: <76845@nixpkgs.nixlore.dev>
+References: <76845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76845/commits/4c08af6e8016b22d594a72d04d2d4c96e0e37c85
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm using this plugin, and I keep getting the following error at Vim startup
-```
-Error detected while processing /nix/store/37njws9gkfz3w5q1mm9kf3fcbd58lwqs-vimplugin-vim-terraform-2019-12-16/share/vim-plugins/vim-terraform/ftdetect/terraform.vim:                                                                                                           
-line    2:                                                                                                                                                                                                                                                                       
-E216: No such group or event: filetypedetect BufRead,BufNewFile *.tf
-```
-This issue used to block Vim's manifest generation, but that got fixed in https://github.com/NixOS/nixpkgs/pull/66536. That fix was a workaround though, this should fix that as well as Vim's startup.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76845
-base-commit: 40d02af8aab1ead903864011a9b0712aa0417472
+ pkgs/misc/vim-plugins/overrides.nix           |  3 +++
+ .../vim-plugins/vim-terraform-fix-event.patch | 23 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/misc/vim-plugins/vim-terraform-fix-event.patch
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index a885dc163a18..f3b9dfbc9740 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -402,6 +402,9 @@ self: super: {
+     dependencies = with super; [ vim-addon-mw-utils tlib_vim ];
+   });
+ 
++  vim-terraform = super.vim-terraform.overrideAttrs(oa: {
++    patches = (oa.patches or []) ++ lib.singleton ./vim-terraform-fix-event.patch;
++  });
+ 
+   vim-wakatime = super.vim-wakatime.overrideAttrs(old: {
+     buildInputs = [ python ];
+diff --git a/pkgs/misc/vim-plugins/vim-terraform-fix-event.patch b/pkgs/misc/vim-plugins/vim-terraform-fix-event.patch
+new file mode 100644
+index 000000000000..b36c4992c13f
+--- /dev/null
++++ b/pkgs/misc/vim-plugins/vim-terraform-fix-event.patch
+@@ -0,0 +1,23 @@
++From cad4661952ad7983ece6d6486f0f68d437037015 Mon Sep 17 00:00:00 2001
++From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
++Date: Thu, 2 Jan 2020 13:31:13 -0800
++Subject: [PATCH] Put the autocmd filetypedetect in an augroup
++
++---
++ ftdetect/terraform.vim | 5 ++++-
++ 1 file changed, 4 insertions(+), 1 deletion(-)
++
++diff --git a/ftdetect/terraform.vim b/ftdetect/terraform.vim
++index 5919422..24bc731 100644
++--- a/ftdetect/terraform.vim
+++++ b/ftdetect/terraform.vim
++@@ -1,5 +1,8 @@
++ " By default, Vim associates .tf files with TinyFugue - tell it not to.
++-autocmd! filetypedetect BufRead,BufNewFile *.tf
+++augroup filetypedetect
+++  au BufRead,BufNewFile *.tf set filetype=terraform
+++augroup END
+++
++ autocmd BufRead,BufNewFile *.tf set filetype=terraform
++ autocmd BufRead,BufNewFile *.tfvars set filetype=terraform
++ autocmd BufRead,BufNewFile *.tfstate set filetype=json
