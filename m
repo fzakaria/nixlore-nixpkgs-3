@@ -1,15 +1,15 @@
-From: "Miaourt" <Miaourt@users.noreply.github.com>
+From: "happy-river" <happy-river@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mastodon package and module
-Date: Wed, 01 Jan 2020 12:47:01 +0000
-Message-ID: <60788.c570050513@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2020 18:11:41 +0000
+Message-ID: <60788.c570291714@nixpkgs.nixlore.dev>
 In-Reply-To: <60788@nixpkgs.nixlore.dev>
 References: <60788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-570050513
-X-GitHub-Login: Miaourt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60788#issuecomment-570291714
+X-GitHub-Login: happy-river
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't worry, Take care of you @petabyteboy !
+Thanks for everything you've done on this @petabyteboy ! I will continue to work on this and will create a new PR in a few days.
