@@ -1,22 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fail2ban: fix work with python3
-Date: Thu, 02 Jan 2020 09:53:12 +0000
-Message-ID: <76814.rc362417371@nixpkgs.nixlore.dev>
-In-Reply-To: <76814.rc362415789@nixpkgs.nixlore.dev>
-References: <76814@nixpkgs.nixlore.dev> <76814.rc362415789@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2020 09:53:42 +0000
+Message-ID: <76814.r337588948@nixpkgs.nixlore.dev>
+In-Reply-To: <76814@nixpkgs.nixlore.dev>
+References: <76814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76814#discussion_r362417371
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76814#pullrequestreview-337588948
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
-> @@ -22,6 +22,8 @@ python3.pkgs.buildPythonApplication {
->      })
->    ];
->  
-> +  propagatedBuildInputs = [ gamin ];
+Approved.
 
-Ok, removed.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
