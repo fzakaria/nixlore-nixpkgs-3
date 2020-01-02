@@ -1,20 +1,37 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: soapysdr: Python binding cannot be used
-Date: Thu, 02 Jan 2020 02:58:35 +0000
-Message-ID: <76808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.TimeDate: fix tests that fail as of 2020
+Date: Thu, 02 Jan 2020 03:28:28 +0000
+Message-ID: <76809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76808
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76809
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The soapysdr package contains a Python binding, but it is not possible to use it normally (e.g. via ``nix-shell -p soapysdr`` or ``python3.withPackages(ps: [ps.soapysdr])``) because it is not registered as a Python package in nixpkgs.
+###### Motivation for this change
 
-I am not sure what is the proper way of handling this case, since soapysdr is both a regular library and a Python package, and nixpkgs makes a distinction between the two. A workaround is to add ``${pkgs.soapysdr}/lib/python3.7/site-packages`` to ``PYTHONPATH``.
+This package fails to build as of 2020, due to test failures.
 
-Cc @markuskowa @bennofs @FRidh
+Apply patch from upstream issue to resolve:
+
+https://rt.cpan.org/Public/Bug/Display.html?id=124509
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76808
+GitHub: https://github.com/NixOS/nixpkgs/pull/76809
+base-commit: 091ddf2650952a5eda3d8e1b8adbf960c8b492b4
