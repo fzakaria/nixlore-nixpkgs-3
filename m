@@ -1,22 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.compiledb: init at 0.10.1 + dependencies
-Date: Thu, 02 Jan 2020 18:50:14 +0000
-Message-ID: <76654.rc362584692@nixpkgs.nixlore.dev>
-In-Reply-To: <76654.patch.6269578030c7@nixpkgs.nixlore.dev>
-References: <76654@nixpkgs.nixlore.dev> <76654.patch.6269578030c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Agda rework
+Date: Thu, 02 Jan 2020 18:50:35 +0000
+Message-ID: <76653.c570303920@nixpkgs.nixlore.dev>
+In-Reply-To: <76653@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76654#discussion_r362584692
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-570303920
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5209,6 +5213,8 @@ in {
->  
->    shippai = callPackage ../development/python-modules/shippai {};
->  
-> +  shutilwhich = callPackage ../development/python-modules/shutilwhich { };
-
-python2 is officially EOL, and this is the only interpreter version in nix which benefits from it. Should this be included? @FRidh
+```
+awk '/import/{ gsub(/\./,"/",$2); cmd = "agda "$2".agda"; system(cmd) }' Everything.agda
+```
+perhaps this is better (though more cryptic)
