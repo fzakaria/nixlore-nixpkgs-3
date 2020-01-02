@@ -1,37 +1,43 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apr: fix static musl build
-Date: Thu, 02 Jan 2020 16:09:13 +0000
-Message-ID: <76827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apr: fix static musl build
+Date: Thu, 02 Jan 2020 16:09:14 +0000
+Message-ID: <76827.patch.63bd5e324f06@nixpkgs.nixlore.dev>
+In-Reply-To: <76827@nixpkgs.nixlore.dev>
+References: <76827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76827/commits/63bd5e324f060f7640378c1434de6140f3fa1f29
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need a static version of this library.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76827
-base-commit: 960c24a99604bab584ca111493d307875777952f
+ pkgs/development/libraries/apr/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
+index d9409636bd0d..2ce4b77927f1 100644
+--- a/pkgs/development/libraries/apr/default.nix
++++ b/pkgs/development/libraries/apr/default.nix
+@@ -23,10 +23,18 @@ stdenv.mkDerivation rec {
+       configureFlagsArray+=("--with-installbuilddir=$dev/share/build")
+     '';
+ 
+-  configureFlags =
++  configureFlags = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "ac_cv_file__dev_zero=yes"
++    "ac_cv_func_setpgrp_void=0"
++    "apr_cv_process_shared_works=1"
++    "apr_cv_tcp_nodelay_with_cork=1"
++  ] ++ stdenv.lib.optionals (stdenv.hostPlatform.system == "i686-cygwin") [
+     # Including the Windows headers breaks unistd.h.
+     # Based on ftp://sourceware.org/pub/cygwin/release/libapr1/libapr1-1.3.8-2-src.tar.bz2
+-    stdenv.lib.optional (stdenv.hostPlatform.system == "i686-cygwin") "ac_cv_header_windows_h=no";
++    "ac_cv_header_windows_h=no"
++  ];
++
++  CPPFLAGS=stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-DAPR_IOVEC_DEFINED";
+ 
+   enableParallelBuilding = true;
+ 
