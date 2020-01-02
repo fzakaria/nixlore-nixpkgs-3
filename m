@@ -1,21 +1,43 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] os-prober: add missing dmraid, lvm2 dependencies
-Date: Thu, 02 Jan 2020 22:03:34 +0000
-Message-ID: <76843.c570369678@nixpkgs.nixlore.dev>
-In-Reply-To: <76843@nixpkgs.nixlore.dev>
-References: <76843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: hashivim/vim-terraform: fix the filetypedetect autocmd
+Date: Thu, 02 Jan 2020 22:08:38 +0000
+Message-ID: <76845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76843#issuecomment-570369678
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76845
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-Can you also add dmraid as you mentionned ?
-Grepping "if type" in os-prober suggests we could also add lsblk.
-I don't know where log-output comes from, and it looks non-essential.
+###### Motivation for this change
 
-For people missing context:
-Fixes #76690
+I'm using this plugin, and I keep getting the following error at Vim startup
+```
+Error detected while processing /nix/store/37njws9gkfz3w5q1mm9kf3fcbd58lwqs-vimplugin-vim-terraform-2019-12-16/share/vim-plugins/vim-terraform/ftdetect/terraform.vim:                                                                                                           
+line    2:                                                                                                                                                                                                                                                                       
+E216: No such group or event: filetypedetect BufRead,BufNewFile *.tf
+```
+This issue used to block Vim's manifest generation, but that got fixed in https://github.com/NixOS/nixpkgs/pull/66536. That fix was a workaround though, this should fix that as well as Vim's startup.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76845
+base-commit: 40d02af8aab1ead903864011a9b0712aa0417472
