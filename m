@@ -1,40 +1,43 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: useOSProber fails to detect (LVM-installed) OSes
-Date: Thu, 02 Jan 2020 10:55:54 +0000
-Message-ID: <76690.c570175066@nixpkgs.nixlore.dev>
-In-Reply-To: <76690@nixpkgs.nixlore.dev>
-References: <76690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] clash: 0.16.0 -> 0.17.1
+Date: Thu, 02 Jan 2020 10:59:24 +0000
+Message-ID: <76815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76690#issuecomment-570175066
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76815
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that those lines *are* getting run, which I've verified using this patch:
-```diff
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index a09c5dc4761..c7540acaef7 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -518,6 +518,8 @@ my $efiTarget = getEfiTarget();
- # Append entries detected by os-prober
- if (get("useOSProber") eq "true") {
-     my $targetpackage = ($efiTarget eq "no") ? $grub : $grubEfi;
-+    print $targetpackage;
-+    system(get("shell"), "-c", "echo Hello from install-grub.pl");
-     system(get("shell"), "-c", "pkgdatadir=$targetpackage/share/grub $targetpackage/etc/grub.d/30_os-prober >> $tmpFile");
- }
-```
+###### Motivation for this change
+https://github.com/Dreamacro/clash/releases/tag/v0.17.1
 
-**Edit:** `30_os-prober` exits on line 41, because there's no os-prober output.
-```bash
-OSPROBED="`os-prober | tr ' ' '^' | paste -s -d ' '`"
-if [ -z "${OSPROBED}" ] ; then
-  # empty os-prober output, nothing doing
-  exit 0
-fi
-```
+###### Things done
 
-**Edit 2:** I've added part of the system journal to the gist.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/41p9119if7bljcy9mkvi14149a4i9pjz-clash-0.16.0	  38.9M
+/nix/store/agg2xvx5w983bdfa82ks1dhbwn4grspg-clash-0.17.1	  38.9M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @contrun
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76815)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76815
+base-commit: ff882242ea70502696b551c7c9bfb933a250c60f
