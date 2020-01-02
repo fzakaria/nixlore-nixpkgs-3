@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSettings override requires Gnome 3, despite usecases including most/all Gtk DEs
-Date: Sat, 14 Dec 2019 00:24:39 +0000
-Message-ID: <42770.c565658845@nixpkgs.nixlore.dev>
-In-Reply-To: <42770@nixpkgs.nixlore.dev>
-References: <42770@nixpkgs.nixlore.dev>
+Subject: Re: vault: add ui
+Date: Thu, 02 Jan 2020 19:47:51 +0000
+Message-ID: <42614.c570321306@nixpkgs.nixlore.dev>
+In-Reply-To: <42614@nixpkgs.nixlore.dev>
+References: <42614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42770#issuecomment-565658845
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42614#issuecomment-570321306
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is probably better to go straight to https://github.com/NixOS/nixpkgs/issues/54150
+@PsyanticY  thanks for the work!
+How can I get `services.vault` to use this `vault-binary`?
