@@ -1,27 +1,17 @@
-From: "mmequignon" <mmequignon@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: next browser : next-gtk-webkit does not exists
-Date: Thu, 02 Jan 2020 18:02:50 +0000
-Message-ID: <76834@nixpkgs.nixlore.dev>
+Subject: Re: trilium: has two desktop files
+Date: Thu, 02 Jan 2020 18:04:50 +0000
+Message-ID: <76567.c570289763@nixpkgs.nixlore.dev>
+In-Reply-To: <76567@nixpkgs.nixlore.dev>
+References: <76567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76834
-X-GitHub-Login: mmequignon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76567#issuecomment-570289763
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"next" browser complains about not finding "next-gtk-webkit"
+It looks like an upstream bug, maybe not even specific to NixOS:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-env -i next # unstable channel
-2. next
-
-**Expected behavior**
-starts the browser
-
-**Screenshots**
-![2020-01-02_18-58](https://user-images.githubusercontent.com/13200247/71683202-26580800-2d92-11ea-996e-2b5495a79b9f.png)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76834
+https://github.com/zadam/trilium/blob/62650a4545299f546f7b5f3bffb671103e2071b7/src/services/app_icon.js
