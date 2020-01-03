@@ -1,15 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.svgwrite: refactor fix broken build
-Date: Fri, 03 Jan 2020 17:13:03 +0000
-Message-ID: <76790.c570635896@nixpkgs.nixlore.dev>
-In-Reply-To: <76790@nixpkgs.nixlore.dev>
-References: <76790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: make updmap actually regenerate (#76826)
+Date: Fri, 03 Jan 2020 17:13:08 +0000
+Message-ID: <76867.c570635917@nixpkgs.nixlore.dev>
+In-Reply-To: <76867@nixpkgs.nixlore.dev>
+References: <76867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76790#issuecomment-570635896
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76867#issuecomment-570635917
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on master as https://github.com/NixOS/nixpkgs/commit/7c85d7db722bedbe46277ddc305cea10ff237d7f
+@GrahamcOfBorg build texlive.combined.scheme-small
+@GrahamcOfBorg build texlive.combined.scheme-full
