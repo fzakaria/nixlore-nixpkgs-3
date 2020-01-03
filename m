@@ -1,37 +1,31 @@
-From: "toonn" <toonn@toonn.io>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wire-desktop: linux 3.11.2912 -> 3.12.2916
-Date: Fri, 03 Jan 2020 10:52:48 +0000
-Message-ID: <76872.patch.fc8dbf0955c5@nixpkgs.nixlore.dev>
-In-Reply-To: <76872@nixpkgs.nixlore.dev>
-References: <76872@nixpkgs.nixlore.dev>
+Subject: pkgsStatic.protobuf fails to build
+Date: Fri, 03 Jan 2020 10:56:15 +0000
+Message-ID: <76873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76872/commits/fc8dbf0955c5b131d6aafab58f93b596693b23ab
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76873
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+```
+libtool: link: x86_64-unknown-linux-musl-ranlib .libs/libprotoc.a
+libtool: link: ( cd ".libs" && rm -f "libprotoc.la" && ln -s "../libprotoc.la" "libprotoc.la" )
+/nix/store/86ap9r7vjvcy44kskgms1yc1wxdsiq2z-bash-4.4-p23/bin/bash ../libtool  --tag=CXX   --mode=link x86_64-unknown-linux-musl-g++ -pthread -DHAVE_PTHREAD=1 -DHAVE_ZLIB=1 -Wall -Wno-sign-compare -O2 -g -std=c++>
+libtool: link: x86_64-unknown-linux-musl-g++ -pthread -DHAVE_PTHREAD=1 -DHAVE_ZLIB=1 -Wall -Wno-sign-compare -O2 -g -std=c++11 -DNDEBUG -pthread -o protoc google/protobuf/compiler/main.o  ./.libs/libprotobuf.a .>
+/nix/store/394p75bacqaiv0xvyna0kazf2lg16sjs-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: attempted static link of dynamic object `/nix/store/yqhy357p4spkggdnklsai99gby5z4515-x86_64>
+collect2: error: ld returned 1 exit status
+make[2]: *** [Makefile:3924: protoc] Error 1
+make[2]: Leaving directory '/build/source/src'
+make[1]: *** [Makefile:1597: all-recursive] Error 1
+make[1]: Leaving directory '/build/source'
+make: *** [Makefile:1504: all] Error 2
+```
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index ef61ef96681e..c04851d586b4 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -21,12 +21,12 @@ let
- 
-   version = {
-     x86_64-darwin = "3.12.3490";
--    x86_64-linux = "3.11.2912";
-+    x86_64-linux = "3.12.2916";
-   }.${system} or throwSystem;
- 
-   sha256 = {
-     x86_64-darwin = "0xvhx3r99fl1v1cdqj6sk46kzxv9qi7j754amkhv7knrpmgyp55z";
--    x86_64-linux = "1d2wa13d750dd2vslnvzf0ibwjmf5s299pxq0rs2x98y2sabw3sl";
-+    x86_64-linux = "0xx03cpy6kapbjpygwranxjg1a0p8s1xq3cpapvi55rnkbk0qvjw";
-   }.${system} or throwSystem;
- 
-   meta = with stdenv.lib; {
+Nixpkgs at 016111e839ec15e23c080da8ff955a548155202c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76873
