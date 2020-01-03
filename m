@@ -1,36 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/43] man: 2.8.7 -> 2.9.0
-Date: Fri, 03 Jan 2020 12:19:20 +0000
-Message-ID: <76875.patch.c93355bb4ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/43] cyrus_sasl: add patch for CVE-2019-19906
+Date: Fri, 03 Jan 2020 12:19:21 +0000
+Message-ID: <76875.patch.302a77a02cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <76875@nixpkgs.nixlore.dev>
 References: <76875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/c93355bb4ab67113478c680e535d3a37b4f263ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/302a77a02cc75709bafa39953bfa84e03aa52e26
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+sourced from debian as patch isn't even in upstream master yet.
 ---
- pkgs/tools/misc/man-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/cyrus-sasl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-index 49e4ab44836e..918e8372dcbb 100644
---- a/pkgs/tools/misc/man-db/default.nix
-+++ b/pkgs/tools/misc/man-db/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, libpipeline, db, groff, libiconv, makeWrapper, buildPackages }:
+diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+index a050dd8d9cac..68f6a7c5d8b8 100644
+--- a/pkgs/development/libraries/cyrus-sasl/default.nix
++++ b/pkgs/development/libraries/cyrus-sasl/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, openssl, openldap, kerberos, db, gettext
+ , pam, fixDarwinDylibNames, autoreconfHook, enableLdap ? false
+-, buildPackages, pruneLibtoolFiles }:
++, buildPackages, pruneLibtoolFiles, fetchpatch }:
  
+ with stdenv.lib;
  stdenv.mkDerivation rec {
--  name = "man-db-2.8.7";
-+  name = "man-db-2.9.0";
+@@ -27,6 +27,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./missing-size_t.patch # https://bugzilla.redhat.com/show_bug.cgi?id=906519
+     ./cyrus-sasl-ac-try-run-fix.patch
++    (fetchpatch {
++      name = "CVE-2019-19906.patch";
++      url = "https://sources.debian.org/data/main/c/cyrus-sasl2/2.1.27+dfsg-1+deb10u1/debian/patches/0021-CVE-2019-19906.patch";
++      sha256 = "1n4c5wg7l9j8rlbvx8i605j5d39xmj5wm618k8acxl4fmglcmfls";
++    })
+   ];
  
-   src = fetchurl {
-     url = "mirror://savannah/man-db/${name}.tar.xz";
--    sha256 = "09mkpvwirv9kh2pqhfq90zl7pjdl63f4w4g1x6zhhp9hjswmpkdr";
-+    sha256 = "0qg2sdn8mayya0ril484iz1r7hi46l68d2d80cr6lvc7x3csqjjx";
-   };
- 
-   outputs = [ "out" "doc" ];
+   configureFlags = [
