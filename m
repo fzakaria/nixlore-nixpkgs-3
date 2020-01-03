@@ -1,54 +1,15 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Google Play Music Desktop Player not loading, fixed in new release
-Date: Fri, 03 Jan 2020 07:19:22 +0000
-Message-ID: <76864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-slim: init at 1.26.1
+Date: Fri, 03 Jan 2020 08:45:05 +0000
+Message-ID: <76831.c570505156@nixpkgs.nixlore.dev>
+In-Reply-To: <76831@nixpkgs.nixlore.dev>
+References: <76831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76864
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76831#issuecomment-570505156
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-Google Play Music Desktop Player does not finish loading.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Start GPMDP
-2. Log in
-3. Attempt to load the music page
-
-**Expected behavior**
-Page loads
-
-**Screenshots**
-
-![image](https://user-images.githubusercontent.com/9790772/71711488-2d910d00-2db6-11ea-8f2b-fbf6b36cc136.png)
-
-**Additional context**
-
-This is fixed in new nightly builds of GPMDP.
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.6, NixOS, 20.03pre206693.b38c2839917 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre207243.be3f887ac40"`
- - channels(dmitry): `"nixos-20.03pre206486.a8fc904c7c0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: google-play-music-desktop-player
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76864
+@marsam I like your version better than mine, given you don't apply any patches. You'd still need to wrap the executable on installation; otherwise, docker-slim will try to create its state directory besides the binary (which will be in nix store). I'm going to integrate all of our changes in this PR. This should then also clarify the authorship question :D.
