@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.TimeDate: fix tests that fail as of 2020
-Date: Fri, 03 Jan 2020 17:11:45 +0000
-Message-ID: <76810.merged.1578071505@nixpkgs.nixlore.dev>
-In-Reply-To: <76810@nixpkgs.nixlore.dev>
-References: <76810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.svgwrite: refactor fix broken build
+Date: Fri, 03 Jan 2020 17:13:03 +0000
+Message-ID: <76790.c570635896@nixpkgs.nixlore.dev>
+In-Reply-To: <76790@nixpkgs.nixlore.dev>
+References: <76790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76810
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76790#issuecomment-570635896
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 336155cf3f88a80fe4a48d273eeaef43d5322cf6.
+on master as https://github.com/NixOS/nixpkgs/commit/7c85d7db722bedbe46277ddc305cea10ff237d7f
