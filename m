@@ -1,15 +1,44 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: make updmap actually regenerate (#76826)
-Date: Fri, 03 Jan 2020 15:46:34 +0000
-Message-ID: <76867.c570610101@nixpkgs.nixlore.dev>
-In-Reply-To: <76867@nixpkgs.nixlore.dev>
-References: <76867@nixpkgs.nixlore.dev>
+Subject: XFCE Display settings are crashing
+Date: Fri, 03 Jan 2020 15:47:55 +0000
+Message-ID: <76888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76867#issuecomment-570610101
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76888
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does "updmap --sys" include the operation of "updmap --sys −−syncwithtrees"? If not, this may break schemes smaller than scheme-full.
+**Describe the bug**
+fish: “xfce4-display-settings” terminated by signal SIGSEGV (Address boundary error)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install xfce
+
+**Expected behavior**
+Its just working
+
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.6, NixOS, 20.03pre206632.b0bbacb5213 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(shyim): `"nixos-20.03pre205780.d942688fc13"`
+ - channels(root): `"nixos-20.03pre206632.b0bbacb5213"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: xfce.xfce4-settings
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/76888
