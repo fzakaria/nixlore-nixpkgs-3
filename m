@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] package etesync-dav
-Date: Fri, 03 Jan 2020 17:21:18 +0000
-Message-ID: <76886.rc362890288@nixpkgs.nixlore.dev>
-In-Reply-To: <76886.patch.66ee18cbce30@nixpkgs.nixlore.dev>
-References: <76886@nixpkgs.nixlore.dev> <76886.patch.66ee18cbce30@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak TLS/SSL (gnutls) problem?
+Date: Fri, 03 Jan 2020 17:21:37 +0000
+Message-ID: <76884.c570638247@nixpkgs.nixlore.dev>
+In-Reply-To: <76884@nixpkgs.nixlore.dev>
+References: <76884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886#discussion_r362890288
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76884#issuecomment-570638247
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscrypt/default.nix b/pkgs/development/python-modules/pyscrypt/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, buildPythonPackage, fetchPypi }:
-
-```suggestion
-{ lib, buildPythonPackage, fetchPypi, python }:
-```
+Does the flatpak contain a libgiognutls.so?
