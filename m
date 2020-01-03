@@ -1,41 +1,37 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] graalvm8: use mercurial_4
-Date: Fri, 03 Jan 2020 21:48:16 +0000
-Message-ID: <76903.patch.c15f42a2cfc7@nixpkgs.nixlore.dev>
-In-Reply-To: <76903@nixpkgs.nixlore.dev>
-References: <76903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diesel-cli: unmaintain
+Date: Fri, 03 Jan 2020 22:04:01 +0000
+Message-ID: <76904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76903/commits/c15f42a2cfc710df32fc2b392de3f72fb63eace2
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76904
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 88a473fc upgraded mercurial, made it use python3, and removed
-support for hg-git, breaking graalvm8.  Since hg-git does not
-officially support python3 or the new version of mercurial, this
-patch uses mercurial_4.
+###### Motivation for this change
 
-Closes #76527.
+I no longer use Diesel. Feel free to take this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/development/compilers/graalvm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
-index 438c899f5168..ec81063e67e2 100644
---- a/pkgs/development/compilers/graalvm/default.nix
-+++ b/pkgs/development/compilers/graalvm/default.nix
-@@ -1,10 +1,11 @@
--{ stdenv, lib, fetchFromGitHub, fetchurl, fetchzip, fetchgit, mercurial, python27, setJavaClassPath,
-+{ stdenv, lib, fetchFromGitHub, fetchurl, fetchzip, fetchgit, mercurial_4, python27, setJavaClassPath,
-   zlib, makeWrapper, openjdk, unzip, git, clang, llvm, which, icu, ruby, bzip2, glibc
-   # gfortran, readline, bzip2, lzma, pcre, curl, ed, tree ## WIP: fastr deps
- }:
- 
- let
-   version = "19.1.1";
-+  mercurial = mercurial_4;
-   truffleMake = ./truffle.make;
-   makeMxGitCache = list: out: ''
-      mkdir ${out}
+GitHub: https://github.com/NixOS/nixpkgs/pull/76904
+base-commit: 45179675a9a231d457cbac98db92c192794af1b1
