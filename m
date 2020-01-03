@@ -1,51 +1,46 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/43] file: 5.37 -> 5.38
-Date: Fri, 03 Jan 2020 12:19:18 +0000
-Message-ID: <76875.patch.25fb1a02a35b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/43] vim: 8.1.2407 -> 8.2.0013
+Date: Fri, 03 Jan 2020 12:19:19 +0000
+Message-ID: <76875.patch.3e50d4a6f3e5@nixpkgs.nixlore.dev>
 In-Reply-To: <76875@nixpkgs.nixlore.dev>
 References: <76875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/25fb1a02a35bf024c9d909b7629d1ca653f6cfe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/3e50d4a6f3e50dfe57001f200050102830f24d22
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/file/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/applications/editors/vim/common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index 9dd3970bbb22..24a7143d8e11 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -1,25 +1,17 @@
--{ stdenv, fetchurl, fetchpatch, file, zlib, libgnurx }:
-+{ stdenv, fetchurl, file, zlib, libgnurx }:
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index ceecfa73ce4c..485f1d0dca3d 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "8.1.2407";
++  version = "8.2.0013";
  
- stdenv.mkDerivation rec {
-   pname = "file";
--  version = "5.37";
-+  version = "5.38";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.astron.com/pub/file/${pname}-${version}.tar.gz"
-       "https://distfiles.macports.org/file/${pname}-${version}.tar.gz"
-     ];
--    sha256 = "0zz0p9bqnswfx0c16j8k62ivjq1m16x10xqv4hy9lcyxyxkkkhg9";
-+    sha256 = "0d7s376b4xqymnrsjxi3nsv3f5v89pzfspzml2pcajdk5by2yg2r";
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    sha256 = "1h23lncm8py0ip8p61y8hivmnd8fzf8xpwpkd73d3a3fpiyd2yx8";
++    sha256 = "00sc9zdjdww6f3svwf0nxpx8q2zp1n1r978h7ijapgvn2ysx2z1f";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "CVE-2019-18218.patch";
--      url = "https://sources.debian.org/data/main/f/file/1:5.37-6/debian/patches/cherry-pick.FILE5_37-67-g46a8443f.limit-the-number-of-elements-in-a-vector-found-by-oss-fuzz.patch";
--      sha256 = "1i22y91yndc3n2p2ngczp1lwil8l05sp8ciicil74xrc5f91y6mj";
--    })
--  ];
--
-   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
-   buildInputs = [ zlib ]
-               ++ stdenv.lib.optional stdenv.hostPlatform.isWindows libgnurx;
+   enableParallelBuilding = true;
+@@ -24,7 +24,7 @@ rec {
+     description = "The most popular clone of the VI editor";
+     homepage    = http://www.vim.org;
+     license     = licenses.vim;
+-    maintainers = with maintainers; [ lovek323 ];
++    maintainers = with maintainers; [ lovek323 equirosa ];
+     platforms   = platforms.unix;
+   };
+ }
