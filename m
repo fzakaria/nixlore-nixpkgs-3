@@ -1,37 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/43] python: numpy: 1.17.5 -> 1.18.0
-Date: Fri, 03 Jan 2020 12:19:36 +0000
-Message-ID: <76875.patch.6ee60b37fcc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/43] fmt: fix static musl build
+Date: Fri, 03 Jan 2020 12:19:37 +0000
+Message-ID: <76875.patch.157ca8eb7526@nixpkgs.nixlore.dev>
 In-Reply-To: <76875@nixpkgs.nixlore.dev>
 References: <76875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/6ee60b37fcc58df8aff6c669c73e328a90c0b2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/157ca8eb752674dc9e15e50921462386b545ce19
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/static.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 21d4ff7937f6..d9ff919fe8fc 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -16,12 +16,12 @@ let
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index e52818379fa4..ffb2d294437d 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -143,6 +143,9 @@ in {
+     static = true;
+     shared = false;
    };
- in buildPythonPackage rec {
-   pname = "numpy";
--  version = "1.17.5";
-+  version = "1.18.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "16507ba6617f62ae3c6ab1725ae6f550331025d4d9a369b83f6d5a470446c342";
-+    sha256 = "a9d72d9abaf65628f0f31bbb573b7d9304e43b1e6bbae43149c17737a42764c4";
++  fmt = super.fmt.override {
++    enableShared = false;
++  };
+   gifsicle = super.gifsicle.override {
+     static = true;
    };
- 
-   nativeBuildInputs = [ gfortran pytest ];
