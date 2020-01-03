@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Add many new pythonPackages
-Date: Fri, 03 Jan 2020 19:33:12 +0000
-Message-ID: <76631.rc362933191@nixpkgs.nixlore.dev>
-In-Reply-To: <76631.rc362914557@nixpkgs.nixlore.dev>
-References: <76631@nixpkgs.nixlore.dev> <76631.rc362914557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.10.1 -> 1.10.2
+Date: Fri, 03 Jan 2020 19:36:19 +0000
+Message-ID: <76895.r338240145@nixpkgs.nixlore.dev>
+In-Reply-To: <76895@nixpkgs.nixlore.dev>
+References: <76895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#discussion_r362933191
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76895#pullrequestreview-338240145
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mysql-connector/default.nix b/pkgs/development/python-modules/mysql-connector/default.nix
-> @@ -1,33 +1,25 @@
-> [...]
-> +{ buildPythonPackage
-> +, fetchPypi
-> +, lib
->  }:
->  
->  buildPythonPackage rec {
->    pname = "mysql-connector";
-> -  version = "8.0.18";
+Approved.
 
-that's the version that is deprecated in favor of https://pypi.org/project/mysql-connector-python/
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
