@@ -1,43 +1,71 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/43] apr: fix static musl build
-Date: Fri, 03 Jan 2020 12:19:31 +0000
-Message-ID: <76875.patch.016111e839ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/43] pythonPackages.svgwrite: refactor fix broken build
+Date: Fri, 03 Jan 2020 12:19:32 +0000
+Message-ID: <76875.patch.6e02629a35ae@nixpkgs.nixlore.dev>
 In-Reply-To: <76875@nixpkgs.nixlore.dev>
 References: <76875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/016111e839ec15e23c080da8ff955a548155202c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/6e02629a35ae64bbf56d06eb0ea38d9de1ed6e71
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There was a single test in the build that tries to download a google
+font.
 ---
- pkgs/development/libraries/apr/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../python-modules/svgwrite/default.nix       | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
-index d9409636bd0d..2ce4b77927f1 100644
---- a/pkgs/development/libraries/apr/default.nix
-+++ b/pkgs/development/libraries/apr/default.nix
-@@ -23,10 +23,18 @@ stdenv.mkDerivation rec {
-       configureFlagsArray+=("--with-installbuilddir=$dev/share/build")
-     '';
+diff --git a/pkgs/development/python-modules/svgwrite/default.nix b/pkgs/development/python-modules/svgwrite/default.nix
+index 7af7a16e7fa7..186bf0a1ce2b 100644
+--- a/pkgs/development/python-modules/svgwrite/default.nix
++++ b/pkgs/development/python-modules/svgwrite/default.nix
+@@ -1,7 +1,6 @@
+-{ stdenv
++{ lib
+ , buildPythonPackage
+-, fetchPypi
+-, setuptools
++, fetchFromGitHub
+ , pyparsing
+ , pytest
+ }:
+@@ -10,21 +9,27 @@ buildPythonPackage rec {
+   pname = "svgwrite";
+   version = "1.3.1";
  
--  configureFlags =
-+  configureFlags = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "ac_cv_file__dev_zero=yes"
-+    "ac_cv_func_setpgrp_void=0"
-+    "apr_cv_process_shared_works=1"
-+    "apr_cv_tcp_nodelay_with_cork=1"
-+  ] ++ stdenv.lib.optionals (stdenv.hostPlatform.system == "i686-cygwin") [
-     # Including the Windows headers breaks unistd.h.
-     # Based on ftp://sourceware.org/pub/cygwin/release/libapr1/libapr1-1.3.8-2-src.tar.bz2
--    stdenv.lib.optional (stdenv.hostPlatform.system == "i686-cygwin") "ac_cv_header_windows_h=no";
-+    "ac_cv_header_windows_h=no"
+-  src = fetchPypi {
+-    inherit pname version;
+-    extension = "zip";
+-    sha256 = "11e47749b159ed7004721e11d380b4642a26154b8cb2f7b0102fea9c71a3dfa1";
++  src = fetchFromGitHub {
++    owner = "mozman";
++    repo = "svgwrite";
++    rev = "v${version}";
++    sha256 = "14wz0y118a5wwfzin6cirr9254p4y825lnrnackihdbpw22gcw11";
+   };
+ 
+-  buildInputs = [ setuptools ];
+-  propagatedBuildInputs = [ pyparsing ];
+-  checkInputs = [ pytest ];
++  propagatedBuildInputs = [
++    pyparsing
++  ];
+ 
+-  checkPhase = ''
++  checkInputs = [
+     pytest
 +  ];
 +
-+  CPPFLAGS=stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-DAPR_IOVEC_DEFINED";
++  # embed_google_web_font test tried to pull font from internet
++  checkPhase = ''
++    pytest -k "not test_embed_google_web_font"
+   '';
  
-   enableParallelBuilding = true;
- 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A Python library to create SVG drawings";
+     homepage = https://github.com/mozman/svgwrite;
+     license = licenses.mit;
