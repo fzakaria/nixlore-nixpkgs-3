@@ -1,41 +1,109 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] termius: init at 5.10.1
-Date: Fri, 03 Jan 2020 16:45:50 +0000
-Message-ID: <76891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] termius: init at 5.6.2
+Date: Fri, 03 Jan 2020 16:45:51 +0000
+Message-ID: <76891.patch.736bf3ed8423@nixpkgs.nixlore.dev>
+In-Reply-To: <76891@nixpkgs.nixlore.dev>
+References: <76891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76891/commits/736bf3ed8423dbb615aec720a8a972a1a64b9850
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #74777 and closes #76816.
-Mostly copied from https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/04p269sdm2hzzgsld4kdrc1x6jw6az3p-termius-5.2.3	 527.7M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @Th0rgal
-
+Co-authored-by: misuzu <bakalolka@gmail.com>
+Co-authored-by: Thomas Marhchand <thomas.marchand@tuta.io>
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/76891)
+ .../networking/termius/default.nix            | 68 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/applications/networking/termius/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/76891
-base-commit: dcb10552357beed51751b7474951aaee25999610
+diff --git a/pkgs/applications/networking/termius/default.nix b/pkgs/applications/networking/termius/default.nix
+new file mode 100644
+index 000000000000..3c2b2f50edf1
+--- /dev/null
++++ b/pkgs/applications/networking/termius/default.nix
+@@ -0,0 +1,68 @@
++{ atomEnv
++, autoPatchelfHook
++, dpkg
++, fetchurl
++, makeDesktopItem
++, makeWrapper
++, stdenv
++, udev
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "termius";
++  version = "5.6.2";
++
++  src = fetchurl {
++    url = "https://deb.termius.com/pool/main/t/termius-app/termius-app_${version}_amd64.deb";
++    sha256 = "0vgrkb4f9d47vr8dgl6rwjq0q5slxzhwlvrnafdjnxcx8vhy2g54";
++  };
++
++  desktopItem = makeDesktopItem {
++    categories = "Network;";
++    comment = "The SSH client that works on Desktop and Mobile";
++    desktopName = "Termius";
++    exec = "termius-app";
++    genericName = "Cross-platform SSH client";
++    icon = "termius-app";
++    name = "termius-app";
++  };
++
++  dontBuild = true;
++  dontConfigure = true;
++  dontPatchELF = true;
++  dontWrapGApps = true;
++
++  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper wrapGAppsHook ];
++
++  buildInputs = atomEnv.packages;
++
++  unpackPhase = "dpkg-deb -x $src .";
++
++  installPhase = ''
++    mkdir -p "$out/bin"
++    cp -R "opt" "$out"
++    cp -R "usr/share" "$out/share"
++    chmod -R g-w "$out"
++
++    # Desktop file
++    mkdir -p "$out/share/applications"
++    cp "${desktopItem}/share/applications/"* "$out/share/applications"
++  '';
++
++  runtimeDependencies = [ udev.lib ];
++
++  postFixup = ''
++    makeWrapper $out/opt/Termius/termius-app $out/bin/termius-app \
++      "''${gappsWrapperArgs[@]}"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A cross-platform SSH client with cloud data sync and more";
++    homepage = "https://termius.com/";
++    downloadPage = "https://termius.com/linux/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ filalex77 ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d1f57640d54..09165b2b51e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6945,6 +6945,8 @@ in
+     pythonPackages = python3Packages;
+   };
+ 
++  termius = callPackage ../applications/networking/termius { };
++
+   termplay = callPackage ../tools/misc/termplay { };
+ 
+   tewisay = callPackage ../tools/misc/tewisay { };
