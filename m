@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
-Date: Fri, 03 Jan 2020 22:28:52 +0000
-Message-ID: <75827.rc362982335@nixpkgs.nixlore.dev>
-In-Reply-To: <75827.rc362532780@nixpkgs.nixlore.dev>
-References: <75827@nixpkgs.nixlore.dev> <75827.rc362532780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: fix GLib-GIO-ERROR rg.gtk.Settings.FileChooser
+Date: Fri, 03 Jan 2020 23:40:26 +0000
+Message-ID: <75851.c570730764@nixpkgs.nixlore.dev>
+In-Reply-To: <75851@nixpkgs.nixlore.dev>
+References: <75851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r362982335
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75851#issuecomment-570730764
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -122,18 +120,28 @@ in buildPythonPackage rec {
-> [...]
-> +  dontUseCmakeConfigure = true;
-> +
-> +  BUILD_NAMEDTENSOR = true;
-> +  BUILD_DOCS = buildDocs;
-> +  USE_MKLDNN = mklSupport;
-> +  preBuild = with lib.strings; concatStringsSep "\n" [
-> +    ''export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:${if mklSupport then mkl else openblas}"''
-> +    "python setup.py build --cmake-only"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-oh, you mean `python setup.py build bdist_wheel`, xD
+https://discourse.nixos.org/t/firefox-crashes-when-opening-a-file-dialog-in-pantheon/5323/1
