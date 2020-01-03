@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.10.1 -> 1.10.2
-Date: Fri, 03 Jan 2020 19:10:59 +0000
-Message-ID: <76895.c570668643@nixpkgs.nixlore.dev>
-In-Reply-To: <76895@nixpkgs.nixlore.dev>
-References: <76895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Add many new pythonPackages
+Date: Fri, 03 Jan 2020 19:12:23 +0000
+Message-ID: <76631.rc362926288@nixpkgs.nixlore.dev>
+In-Reply-To: <76631.rc362914557@nixpkgs.nixlore.dev>
+References: <76631@nixpkgs.nixlore.dev> <76631.rc362914557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76895#issuecomment-570668643
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#discussion_r362926288
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gitea
+> diff --git a/pkgs/development/python-modules/mysql-connector/default.nix b/pkgs/development/python-modules/mysql-connector/default.nix
+> @@ -1,33 +1,25 @@
+> [...]
+> +{ buildPythonPackage
+> +, fetchPypi
+> +, lib
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "mysql-connector";
+> -  version = "8.0.18";
+
+no, `mysql-connector-python` should stay. But `mysql-connector`, who would be using it?
