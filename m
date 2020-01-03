@@ -1,21 +1,54 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: make updmap actually regenerate (#76826)
-Date: Fri, 03 Jan 2020 15:56:11 +0000
-Message-ID: <76867.c570613106@nixpkgs.nixlore.dev>
-In-Reply-To: <76867@nixpkgs.nixlore.dev>
-References: <76867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frescobaldi: 3.0.0 -> 3.1
+Date: Fri, 03 Jan 2020 16:05:03 +0000
+Message-ID: <76889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76867#issuecomment-570613106
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76889
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what that operation is: The effect I observed is that is causes no map file to be written, leaving the one from the distribution in place.
+###### Motivation for this change
 
-From the documentation, it seems that the effect *should* be that it removes entries in `pdftex.map` in place where the corresponding map file can't be found. But AFAICS, it doesn't remove (or add or change) anything, so the issue is moot: Either I'm misunderstanding what the flag is supposed to do, or there's a bug with `updmap`.
+Closes: #76847
 
-In any case, I don't see any harm leaving entries in the map file for fonts that are not in the package - after all, you can't create references to these entries if the corresponding package isn't there.
+3.0.0 does not work #76847 because it needs `wrapQtAppsHook`.
 
-PS: Thanks for looking into this!
+Also, [version 3.1](https://github.com/frescobaldi/frescobaldi/releases/tag/v3.1). is available, which replaces QtWebKit with QtWebEngine  #53079.
+
+###### Things done
+I modeled the changes after #66796, which fixed the same problem for anki. That change uses pyqtwebengine, so I decided to move frescobaldi to 3.1.
+
+I do not really understand these lines:
+```
+  dontWrapQtApps = true;
+  makeWrapperArgs = [
+      "\${qtWrapperArgs[@]}"
+  ];
+```
+Without `makeWrapperArgs ...`, startup fails with the same error as before,
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+```
+Without `dontWrapQtApps = true`, frescobaldi starts. But anki has this line, so, what is it needed for?
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc @sepi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76889
+base-commit: e0470e11c7a02f9e6e70f5ec5e1d9470c742b396
