@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pyopenssl fails to build
-Date: Fri, 03 Jan 2020 13:27:59 +0000
-Message-ID: <76879.c570571629@nixpkgs.nixlore.dev>
-In-Reply-To: <76879@nixpkgs.nixlore.dev>
-References: <76879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 19.03.4 -> 19.03.5
+Date: Fri, 03 Jan 2020 13:32:10 +0000
+Message-ID: <76858.c570572702@nixpkgs.nixlore.dev>
+In-Reply-To: <76858@nixpkgs.nixlore.dev>
+References: <76858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76879#issuecomment-570571629
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76858#issuecomment-570572702
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hydra failure https://hydra.nixos.org/build/109352116
+Thank you :)
