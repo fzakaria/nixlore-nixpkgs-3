@@ -1,15 +1,17 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: Fix installation location for cgi-bin
-Date: Fri, 03 Jan 2020 03:19:39 +0000
-Message-ID: <76855.c570446991@nixpkgs.nixlore.dev>
-In-Reply-To: <76855@nixpkgs.nixlore.dev>
-References: <76855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml rresult: Add the `result` compatibility package as a build input
+Date: Fri, 03 Jan 2020 03:30:04 +0000
+Message-ID: <76856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76855#issuecomment-570446991
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76856
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Reported upstream: https://github.com/ZoneMinder/zoneminder/issues/2792
+cc @vbgl seems like this is an oversight given that it's included in the upstream opam file: https://github.com/dbuenzli/rresult/blob/master/opam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76856
+base-commit: 804678f9ea5222bb8a6c011639b0735ca9b8d64c
