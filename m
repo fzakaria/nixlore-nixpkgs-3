@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `python3Packages.ckcc-protocol` package, and list it as a dependency for `electrum`.
-Date: Sat, 14 Dec 2019 18:28:35 +0000
-Message-ID: <66516.c565740714@nixpkgs.nixlore.dev>
-In-Reply-To: <66516@nixpkgs.nixlore.dev>
-References: <66516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
+Date: Fri, 03 Jan 2020 18:46:16 +0000
+Message-ID: <66528.c570661785@nixpkgs.nixlore.dev>
+In-Reply-To: <66528@nixpkgs.nixlore.dev>
+References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66516#issuecomment-565740714
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-570661785
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build electrum python37Packages.ckcc-protocol python38Packages.ckcc-protocol
+fpletz and I decided that we'd try to finish this. The changes above were needed to build `pkgs.hello` on the aarch64 community builder. We're creating a Hydra jobset now.
