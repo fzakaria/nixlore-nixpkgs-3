@@ -1,39 +1,38 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "laikq" <laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-container can't run on redhat7: Unit not found.
-Date: Fri, 03 Jan 2020 10:34:55 +0000
-Message-ID: <76870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-install: add documentation for --channel, --no-channel-copy
+Date: Fri, 03 Jan 2020 10:40:50 +0000
+Message-ID: <76871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76870
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76871
+X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-i want to run nixos service module on redhat7, so i install nixos-container for it.
-i can create it and show-ip for it, it fail with following information when i start it.
-```
-Failed to start container@foo.service: Unit not found.
-/home/op/.nix-profile/bin/nixos-container: failed to start container
-```
+###### Motivation for this change
+`--no-channel-copy` was listed in the argument list, and `--channel` was not mentioned in the documentation.
 
-**To Reproduce**
-```
-[root@my-200 ~]# nixos-container create foo --config '
-  services.openssh.enable = true;
-  users.users.root.openssh.authorizedKeys.keys = ["ssh-dss AAAAB3N…"];
-'
-host IP is 10.233.1.1, container IP is 10.233.1.2
+###### Things done
 
-[root@my-200 ~]# nixos-container show-ip foo
-10.233.1.2
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[root@my-200 ~]# nixos-container start foo
-Failed to start container@foo.service: Unit not found.
-/home/op/.nix-profile/bin/nixos-container: failed to start container
+`nix-build nixos/release.nix -A manpages.x86_64-linux` worked fine for me.
 
-```
+###### Notify maintainers
+
+cc @edolstra @Ma27
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76870
+GitHub: https://github.com/NixOS/nixpkgs/pull/76871
+base-commit: 72d4651b5969461a6380ec40018dd676723623a9
