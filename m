@@ -1,24 +1,22 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: frescobaldi fails to start
-Date: Fri, 03 Jan 2020 10:02:07 +0000
-Message-ID: <76847.c570525259@nixpkgs.nixlore.dev>
-In-Reply-To: <76847@nixpkgs.nixlore.dev>
-References: <76847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.compiledb: init at 0.10.1 + dependencies
+Date: Fri, 03 Jan 2020 10:04:49 +0000
+Message-ID: <76654.rc362756829@nixpkgs.nixlore.dev>
+In-Reply-To: <76654.rc362584692@nixpkgs.nixlore.dev>
+References: <76654@nixpkgs.nixlore.dev> <76654.rc362584692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76847#issuecomment-570525259
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76654#discussion_r362756829
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce on Sway (Wayland):
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5209,6 +5213,8 @@ in {
+>  
+>    shippai = callPackage ../development/python-modules/shippai {};
+>  
+> +  shutilwhich = callPackage ../development/python-modules/shutilwhich { };
 
-```
-$ nix run nixpkgs.frescobaldi
-[18 copied (130.4 MiB), 27.5 MiB DL]
-$ frescobaldi
-Using Wayland-EGL
-Using the 'xdg-shell' shell integration
-# executable runs fine
-```
+looking at their install_requires, it appears they have it for all version. Sad :(
