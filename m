@@ -1,41 +1,61 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "Vincent Breitmoser" <look@my.amazin.horse>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] package etesync-dav
-Date: Fri, 03 Jan 2020 15:26:51 +0000
-Message-ID: <76886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.pyscrypt: init at 1.6.2
+Date: Fri, 03 Jan 2020 15:26:52 +0000
+Message-ID: <76886.patch.66ee18cbce30@nixpkgs.nixlore.dev>
+In-Reply-To: <76886@nixpkgs.nixlore.dev>
+References: <76886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886/commits/66ee18cbce304ac556f66f1ed3797a59b4abf663
 X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Packaged the etesync-dav component of [etesync](https://www.etesync.com/) :)
-
-This PR includes python library dependencies pyscrypt, orderedmultidict, and furl.
-
-The furl package had a failing unit test, which I filed a bug report for: https://github.com/gruns/furl/issues/121
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tasn (etesync), @ricmoo (pyscrypt), @gruns (orderedmultidict, furl)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76886
-base-commit: 1ddb140d95c6a1ab914f1d9f3d5169b12074c333
+ .../python-modules/pyscrypt/default.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyscrypt/default.nix
+
+diff --git a/pkgs/development/python-modules/pyscrypt/default.nix b/pkgs/development/python-modules/pyscrypt/default.nix
+new file mode 100644
+index 000000000000..372f6db08324
+--- /dev/null
++++ b/pkgs/development/python-modules/pyscrypt/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, fetchPypi, python }:
++
++buildPythonPackage rec {
++  pname = "pyscrypt";
++  version = "1.6.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1sd5pd5fpcdnpp4h58kdnvkf0s3afh4ssfqky2ap6z0gy6ax3zds";
++  };
++
++  checkPhase = ''
++    ${python.interpreter} tests/run-tests-hash.py
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/ricmoo/pyscrypt/";
++    description = "Pure-Python implementation of Scrypt PBKDF and scrypt file format library";
++    license = licenses.mit;
++    maintainers = with maintainers; [ valodim ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 07afcd0a1546..5ec5135ec2df 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1203,6 +1203,8 @@ in {
+ 
+   simplefix = callPackage ../development/python-modules/simplefix { };
+ 
++  pyscrypt = callPackage ../development/python-modules/pyscrypt { };
++
+   pyside2-tools = toPythonModule (callPackage ../development/python-modules/pyside2-tools {
+     inherit (pkgs) cmake qt5;
+   });
