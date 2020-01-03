@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frescobaldi: 3.0.0 -> 3.1
-Date: Fri, 03 Jan 2020 16:15:31 +0000
-Message-ID: <76889.c570619150@nixpkgs.nixlore.dev>
-In-Reply-To: <76889@nixpkgs.nixlore.dev>
-References: <76889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: make updmap actually regenerate (#76826)
+Date: Fri, 03 Jan 2020 16:17:40 +0000
+Message-ID: <76867.c570619835@nixpkgs.nixlore.dev>
+In-Reply-To: <76867@nixpkgs.nixlore.dev>
+References: <76867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76889#issuecomment-570619150
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76867#issuecomment-570619835
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please fix the commit title and PR title according the contributing guidelines. Specifically, include the attribute name.
+@mikesperber It breaks `texlive.combined.scheme-small`.
