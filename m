@@ -1,71 +1,41 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "ersinakinci" <ersinakinci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LXC containers stop working after LXC upgrade due to hard-coded /nix/store paths
-Date: Fri, 03 Jan 2020 01:01:01 +0000
-Message-ID: <76853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.prl-tools: remove version assertion
+Date: Fri, 03 Jan 2020 01:14:05 +0000
+Message-ID: <76854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76853
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76854
+X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-When an LXC container is created, the path to `/nix/store/${hash}-lxc-3.2.1/share/config/common.conf` is hard-coded into `/var/lib/lxc/mycontainer/config`. After upgrading LXC and garbage-collecting the old version, that old `/nix/store` path no longer exists, so the container’s config file no longer parses, and the container can no longer be started or even destroyed.
+This PR removes an assertion in the derivation for linuxPackages.prl-tools that disallows the derivation if the Linux kernel version is >4.15. We should remove this assertion because:
 
-**To Reproduce**
+1. New versions of Parallels Tools are compatible with kernel versions >4.15, and I'm currently in the process of updating this derivation to use the new tools.
+2. There's already a redundant assertion performing this check inside of all-packages.nix.
+3. This assertion makes it very difficult to use overlays to install an updated version of Parallels Tools in cases where the user knows that the version of the tools they want to install is compatible with their kernel version.
 
-1. ```console
-   $ sudo lxc-create -n mycontainer -t download -- -d alpine -r 3.11 -a amd64
-   Setting up the GPG keyring
-   Downloading the image index
-   Downloading the rootfs
-   Downloading the metadata
-   The image cache is now ready
-   Unpacking the rootfs
-   
-   ---
-   You just created an Alpinelinux 3.11 x86_64 (20191230_13:00) container.
-   
-   $ sudo grep lxc.include /var/lib/lxc/mycontainer/config
-   #lxc.include = /nix/store/782g87gsnh54sr14x4bh3zyh7mcqzr8b-lxc-3.2.1/share/lxc/config/nesting.conf
-   lxc.include = /nix/store/782g87gsnh54sr14x4bh3zyh7mcqzr8b-lxc-3.2.1/share/lxc/config/common.conf
-   ```
-2. Upgrade LXC, and garbage-collect the old version.
-3. ```console
-   $ sudo lxc-start mycontainer
-   lxc-start: mycontainer: parse.c: lxc_file_for_each_line_mmap: 100 No such file or directory - Failed to open file "/nix/store/782g87gsnh54sr14x4bh3zyh7mcqzr8b-lxc-3.2.1/share/lxc/config/common.conf"
-   lxc-start: mycontainer: parse.c: lxc_file_for_each_line_mmap: 142 Failed to parse config file "/var/lib/lxc/mycontainer/config" at line "lxc.include = /nix/store/782g87gsnh54sr14x4bh3zyh7mcqzr8b-lxc-3.2.1/share/lxc/config/common.conf"
-   Failed to load config for mycontainer
-   lxc-start: mycontainer: tools/lxc_start.c: main: 263 Failed to create lxc_container
-   
-   $ sudo lxc-destroy mycontainer 
-   lxc-destroy: mycontainer: parse.c: lxc_file_for_each_line_mmap: 100 No such file or directory - Failed to open file "/nix/store/782g87gsnh54sr14x4bh3zyh7mcqzr8b-lxc-3.2.1/share/lxc/config/common.conf"
-   lxc-destroy: mycontainer: parse.c: lxc_file_for_each_line_mmap: 142 Failed to parse config file "/var/lib/lxc/mycontainer/config" at line "lxc.include = /nix/store/782g87gsnh54sr14x4bh3zyh7mcqzr8b-lxc-3.2.1/share/lxc/config/common.conf"
-   Failed to load config for mycontainer
-   lxc-destroy: mycontainer: tools/lxc_destroy.c: main: 231 System error loading container
-   ```
+###### Things done
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.6, NixOS, 20.03pre206632.b0bbacb5213 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre206632.b0bbacb5213"`
- - channels(anders): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [lxc]
-# a list of nixos modules affected by the problem
-module: [virtualisation.lxc]
-```
+###### Notify maintainers
 
-cc @fpletz
+cc @abbradar
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76853
+GitHub: https://github.com/NixOS/nixpkgs/pull/76854
+base-commit: ec29bb50bf45531b932670c9da743f044a546ed5
