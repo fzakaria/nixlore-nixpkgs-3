@@ -1,46 +1,36 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/43] vim: 8.1.2407 -> 8.2.0013
-Date: Fri, 03 Jan 2020 12:19:19 +0000
-Message-ID: <76875.patch.3e50d4a6f3e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/43] man: 2.8.7 -> 2.9.0
+Date: Fri, 03 Jan 2020 12:19:20 +0000
+Message-ID: <76875.patch.c93355bb4ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <76875@nixpkgs.nixlore.dev>
 References: <76875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/3e50d4a6f3e50dfe57001f200050102830f24d22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/c93355bb4ab67113478c680e535d3a37b4f263ad
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/man-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index ceecfa73ce4c..485f1d0dca3d 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.1.2407";
-+  version = "8.2.0013";
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index 49e4ab44836e..918e8372dcbb 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, libpipeline, db, groff, libiconv, makeWrapper, buildPackages }:
  
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "1h23lncm8py0ip8p61y8hivmnd8fzf8xpwpkd73d3a3fpiyd2yx8";
-+    sha256 = "00sc9zdjdww6f3svwf0nxpx8q2zp1n1r978h7ijapgvn2ysx2z1f";
+ stdenv.mkDerivation rec {
+-  name = "man-db-2.8.7";
++  name = "man-db-2.9.0";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/man-db/${name}.tar.xz";
+-    sha256 = "09mkpvwirv9kh2pqhfq90zl7pjdl63f4w4g1x6zhhp9hjswmpkdr";
++    sha256 = "0qg2sdn8mayya0ril484iz1r7hi46l68d2d80cr6lvc7x3csqjjx";
    };
  
-   enableParallelBuilding = true;
-@@ -24,7 +24,7 @@ rec {
-     description = "The most popular clone of the VI editor";
-     homepage    = http://www.vim.org;
-     license     = licenses.vim;
--    maintainers = with maintainers; [ lovek323 ];
-+    maintainers = with maintainers; [ lovek323 equirosa ];
-     platforms   = platforms.unix;
-   };
- }
+   outputs = [ "out" "doc" ];
