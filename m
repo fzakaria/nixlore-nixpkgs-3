@@ -1,44 +1,21 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: XFCE Display settings are crashing
-Date: Fri, 03 Jan 2020 15:47:55 +0000
-Message-ID: <76888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: make updmap actually regenerate (#76826)
+Date: Fri, 03 Jan 2020 15:56:11 +0000
+Message-ID: <76867.c570613106@nixpkgs.nixlore.dev>
+In-Reply-To: <76867@nixpkgs.nixlore.dev>
+References: <76867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76888
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76867#issuecomment-570613106
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-fish: “xfce4-display-settings” terminated by signal SIGSEGV (Address boundary error)
+I'm not sure what that operation is: The effect I observed is that is causes no map file to be written, leaving the one from the distribution in place.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install xfce
+From the documentation, it seems that the effect *should* be that it removes entries in `pdftex.map` in place where the corresponding map file can't be found. But AFAICS, it doesn't remove (or add or change) anything, so the issue is moot: Either I'm misunderstanding what the flag is supposed to do, or there's a bug with `updmap`.
 
-**Expected behavior**
-Its just working
+In any case, I don't see any harm leaving entries in the map file for fonts that are not in the package - after all, you can't create references to these entries if the corresponding package isn't there.
 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.6, NixOS, 20.03pre206632.b0bbacb5213 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(shyim): `"nixos-20.03pre205780.d942688fc13"`
- - channels(root): `"nixos-20.03pre206632.b0bbacb5213"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: xfce.xfce4-settings
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76888
+PS: Thanks for looking into this!
