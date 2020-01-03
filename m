@@ -1,38 +1,68 @@
-From: "laikq" <laikq@users.noreply.github.com>
+From: "Gwendolyn Quasebarth" <gwen@quasebarth.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install: add documentation for --channel, --no-channel-copy
-Date: Fri, 03 Jan 2020 10:40:50 +0000
-Message-ID: <76871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install: add documentation for --channel, --no-channel-copy
+Date: Fri, 03 Jan 2020 10:40:51 +0000
+Message-ID: <76871.patch.6dca2312cec4@nixpkgs.nixlore.dev>
+In-Reply-To: <76871@nixpkgs.nixlore.dev>
+References: <76871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76871/commits/6dca2312cec4521c39f03124b51c6ad08f3c034b
 X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`--no-channel-copy` was listed in the argument list, and `--channel` was not mentioned in the documentation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-`nix-build nixos/release.nix -A manpages.x86_64-linux` worked fine for me.
-
-###### Notify maintainers
-
-cc @edolstra @Ma27
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76871
-base-commit: 72d4651b5969461a6380ec40018dd676723623a9
+ nixos/doc/manual/man-nixos-install.xml | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
+index 93082f914bee..0752c397182f 100644
+--- a/nixos/doc/manual/man-nixos-install.xml
++++ b/nixos/doc/manual/man-nixos-install.xml
+@@ -55,6 +55,13 @@
+      <replaceable>path</replaceable>
+    </arg>
+ 
++   <arg>
++     <arg choice='plain'>
++       <option>--channel</option>
++     </arg>
++     <replaceable>channel</replaceable>
++   </arg>
++
+    <arg>
+     <arg choice='plain'>
+      <option>--no-channel-copy</option>
+@@ -126,6 +133,12 @@
+       specified in <filename>/mnt/etc/nixos/configuration.nix</filename>.
+      </para>
+     </listitem>
++    <listitem>
++      <para>
++        It installs the current channel <quote>nixos</quote> in the target channel
++        profile (unless <option>--no-channel-copy</option> is specified).
++      </para>
++    </listitem>
+     <listitem>
+      <para>
+       It installs the GRUB boot loader on the device specified in the option
+@@ -202,6 +215,18 @@
+      </para>
+     </listitem>
+    </varlistentry>
++   <varlistentry>
++     <term>
++       <option>--channel</option>
++     </term>
++     <listitem>
++       <para>
++         If this option is provided, do not copy the current
++         <quote>nixos</quote> channel to the target host. Instead, use the
++         specified derivation.
++       </para>
++     </listitem>
++   </varlistentry>
+    <varlistentry>
+     <term>
+      <option>-I</option>
