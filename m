@@ -1,15 +1,15 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma 5.16.5 notification area crash.
-Date: Fri, 03 Jan 2020 09:25:37 +0000
-Message-ID: <75674.c570515139@nixpkgs.nixlore.dev>
-In-Reply-To: <75674@nixpkgs.nixlore.dev>
-References: <75674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-slim: init at 1.26.1
+Date: Fri, 03 Jan 2020 10:27:09 +0000
+Message-ID: <75564.c570532038@nixpkgs.nixlore.dev>
+In-Reply-To: <75564@nixpkgs.nixlore.dev>
+References: <75564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75674#issuecomment-570515139
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75564#issuecomment-570532038
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this problem ..
+Closing in favor of #76831.
