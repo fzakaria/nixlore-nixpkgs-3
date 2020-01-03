@@ -1,51 +1,39 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: add shared-mime-info to pcmanfm-qt
-Date: Fri, 03 Jan 2020 21:34:33 +0000
-Message-ID: <76901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psi-plus: 1.4.904 -> 1.4.983
+Date: Fri, 03 Jan 2020 21:46:02 +0000
+Message-ID: <76902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76901
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76902
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-No default file associations are given in pcmanfm-qt, the default file manager in the lxqt desktop package, e.g. when i click on a USB drive in the status bar, its root folder is opened in VS Code instead of pcmanfm-qt.
 
-Adding `shared-mime-info`to https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/lxqt/pcmanfm-qt/default.nix like here https://github.com/NixOS/nixpkgs/pull/35458/files or here https://github.com/NixOS/nixpkgs/pull/14217/files might help as it did for https://github.com/NixOS/nixpkgs/issues/12280
+###### Motivation for this change
+New snapshot: https://github.com/psi-plus/psi-plus-snapshots/releases/tag/1.4.983
 
-Other related PRs:
-https://github.com/NixOS/nixpkgs/pull/58203  
+Also fix ```This application failed to start because no Qt platform plugin could be initialized``` error on startup by including ```wrapQtAppsHook``` in ```nativeBuildInputs```.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install NixOS 19.09 with SDDM and LXQT desktop
-2. add (unfree) VS Code to configuration.nix and rebuilt
-3. run `xdg-mime query default inode/directory`and observe output: `code.desktop`
+###### Things done
 
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-`xdg-mime query default inode/directory`should return `pcmanfm-qt.desktop` when defaults are used.
+###### Notify maintainers
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
- - host os: `Linux 4.19.92, NixOS, 19.09.1748.ad1e1af5ad3 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-19.09.1748.ad1e1af5ad3, unstable-20.03pre194293.2436c27541b"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pcmanfm-qt lxqt
-# a list of nixos modules affected by the problem
-module:
-```
+cc @orivej
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76901
+GitHub: https://github.com/NixOS/nixpkgs/pull/76902
+base-commit: 45179675a9a231d457cbac98db92c192794af1b1
