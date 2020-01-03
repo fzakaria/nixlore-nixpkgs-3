@@ -1,27 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckb-next: 0.3.2 -> 0.4.2
-Date: Fri, 03 Jan 2020 09:56:04 +0000
-Message-ID: <60262.r338010341@nixpkgs.nixlore.dev>
-In-Reply-To: <60262@nixpkgs.nixlore.dev>
-References: <60262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
+Date: Fri, 03 Jan 2020 11:14:46 +0000
+Message-ID: <60228.c570544404@nixpkgs.nixlore.dev>
+In-Reply-To: <60228@nixpkgs.nixlore.dev>
+References: <60228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60262#pullrequestreview-338010341
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#issuecomment-570544404
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff LGTM
-executable runs, shows GUI
-
-```
-[4 built, 230 copied (889.7 MiB), 193.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/60262
-1 package built:
-ckb-next
-```
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/81
