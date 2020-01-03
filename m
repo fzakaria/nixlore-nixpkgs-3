@@ -1,74 +1,45 @@
-From: "puzzlewolf" <mail@nora.pink>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frescobaldi: 3.0.0 -> 3.1
-Date: Fri, 03 Jan 2020 16:05:04 +0000
-Message-ID: <76889.patch.cfa2ceb3d680@nixpkgs.nixlore.dev>
-In-Reply-To: <76889@nixpkgs.nixlore.dev>
-References: <76889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: build using gcc8
+Date: Fri, 03 Jan 2020 16:07:04 +0000
+Message-ID: <76890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76889/commits/cfa2ceb3d68012783827195da3510aa2a0897e31
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76890
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/frescobaldi/default.nix | 18 +++++++++++++-----
- pkgs/top-level/all-packages.nix   |  2 +-
- 2 files changed, 14 insertions(+), 6 deletions(-)
+Workaround for https://github.com/NixOS/nix/issues/3300.
 
-diff --git a/pkgs/misc/frescobaldi/default.nix b/pkgs/misc/frescobaldi/default.nix
-index aae469f3005d..5487b6cdc2a7 100644
---- a/pkgs/misc/frescobaldi/default.nix
-+++ b/pkgs/misc/frescobaldi/default.nix
-@@ -1,24 +1,32 @@
--{ lib, fetchFromGitHub, python3Packages, lilypond }:
-+{ lib, buildPythonApplication, fetchFromGitHub, python3Packages, pyqtwebengine, lilypond }:
- 
--python3Packages.buildPythonApplication rec {
-+buildPythonApplication rec {
-   name = "frescobaldi-${version}";
--  version = "3.0.0";
-+  version = "3.1";
- 
-   src = fetchFromGitHub {
-     owner = "wbsoft";
-     repo = "frescobaldi";
-     rev = "v${version}";
--    sha256 = "1yn18pwsjxpxz5j3yfysmaif8k0vqahj5c7ays9cxsylpg9hl7jd";
-+    sha256 = "0sv6dc1l34rrhfbn1wqkl9zs9hiacmmbviw87d0d03987s1iirb1";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-     lilypond pygame python-ly sip
--    pyqt5_with_qtwebkit (poppler-qt5.override { pyqt5 = pyqt5_with_qtwebkit; })
-+    pyqt5 poppler-qt5
-+    pyqtwebengine
-   ];
- 
-+  nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
-+
-   # no tests in shipped with upstream
-   doCheck = false;
- 
-+  dontWrapQtApps = true;
-+  makeWrapperArgs = [
-+      "\${qtWrapperArgs[@]}"
-+  ];
-+
-   meta = with lib; {
-     homepage = http://frescobaldi.org/;
-     description = ''Frescobaldi is a LilyPond sheet music text editor'';
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe832c910287..a418bbd83d0f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3358,7 +3358,7 @@ in
- 
-   freetds = callPackage ../development/libraries/freetds { };
- 
--  frescobaldi = callPackage ../misc/frescobaldi {};
-+  frescobaldi = python3Packages.callPackage ../misc/frescobaldi {};
- 
-   frostwire = callPackage ../applications/networking/p2p/frostwire { };
-   frostwire-bin = callPackage ../applications/networking/p2p/frostwire/frostwire-bin.nix { };
+https://hydra.nixos.org/build/109304568
+
+    running tests
+    checking Nixpkgs on i686-linux
+    error: stack overflow (possible infinite recursion)
+    build time elapsed:  0m0.068s 0m0.029s 0m36.549s 0m6.187s
+    builder for '/nix/store/dr5kd28msqmqk3hkz0ayx10dww6s8dn9-nixpkgs-tarball-20.03pre207974.16c665911fb.drv' failed with exit code 1
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested tarball evaluation `nix-build pkgs/top-level/release.nix -A tarball`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @edolstra @grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76890
+base-commit: dfc27a84302db6a2d798b99a8e35dedf2690a82b
