@@ -1,68 +1,39 @@
-From: "Gwendolyn Quasebarth" <gwen@quasebarth.de>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-install: add documentation for --channel, --no-channel-copy
-Date: Fri, 03 Jan 2020 10:40:51 +0000
-Message-ID: <76871.patch.6dca2312cec4@nixpkgs.nixlore.dev>
-In-Reply-To: <76871@nixpkgs.nixlore.dev>
-References: <76871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 1.2.1 -> 2.0.0
+Date: Fri, 03 Jan 2020 10:46:52 +0000
+Message-ID: <76851.r338028352@nixpkgs.nixlore.dev>
+In-Reply-To: <76851@nixpkgs.nixlore.dev>
+References: <76851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76871/commits/6dca2312cec4521c39f03124b51c6ad08f3c034b
-X-GitHub-Login: laikq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76851#pullrequestreview-338028352
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/man-nixos-install.xml | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+Changes requested.
 
-diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
-index 93082f914bee..0752c397182f 100644
---- a/nixos/doc/manual/man-nixos-install.xml
-+++ b/nixos/doc/manual/man-nixos-install.xml
-@@ -55,6 +55,13 @@
-      <replaceable>path</replaceable>
-    </arg>
- 
-+   <arg>
-+     <arg choice='plain'>
-+       <option>--channel</option>
-+     </arg>
-+     <replaceable>channel</replaceable>
-+   </arg>
-+
-    <arg>
-     <arg choice='plain'>
-      <option>--no-channel-copy</option>
-@@ -126,6 +133,12 @@
-       specified in <filename>/mnt/etc/nixos/configuration.nix</filename>.
-      </para>
-     </listitem>
-+    <listitem>
-+      <para>
-+        It installs the current channel <quote>nixos</quote> in the target channel
-+        profile (unless <option>--no-channel-copy</option> is specified).
-+      </para>
-+    </listitem>
-     <listitem>
-      <para>
-       It installs the GRUB boot loader on the device specified in the option
-@@ -202,6 +215,18 @@
-      </para>
-     </listitem>
-    </varlistentry>
-+   <varlistentry>
-+     <term>
-+       <option>--channel</option>
-+     </term>
-+     <listitem>
-+       <para>
-+         If this option is provided, do not copy the current
-+         <quote>nixos</quote> channel to the target host. Instead, use the
-+         specified derivation.
-+       </para>
-+     </listitem>
-+   </varlistentry>
-    <varlistentry>
-     <term>
-      <option>-I</option>
+diff LGTM (did not check thoroughly)
+`bazel --help` works
+`nixpkgs-review` doesn't pass
+
+Missing dependencies:
+
+- `python3.7-annoy-1.16.3`: `h5py`
+- `python3.7-gym-0.15.4`, `python3.8-gym-0.15.4`: `opencv-python`
+
+Check failures:
+- `python3.7-minio-5.0.5`:
+```
+    File "/build/minio-5.0.5/minio/helpers.py", line 292, in is_valid_endpoint
+      raise InvalidEndpointError('Hostname cannot have a scheme.')
+  minio.error.InvalidEndpointError: InvalidEndpointError: message: Hostname cannot have a scheme.
+
+  ----------------------------------------------------------------------
+  Ran 133 tests in 0.037s
+
+  FAILED (errors=80)
+  Test failed: <unittest.runner.TextTestResult run=133 errors=80 failures=0>
+  error: Test failed: <unittest.runner.TextTestResult run=133 errors=80 failures=0>
+```
