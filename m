@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] arrow-cpp: add pkgsStatic support
-Date: Fri, 03 Jan 2020 09:14:25 +0000
-Message-ID: <75798.c570512066@nixpkgs.nixlore.dev>
-In-Reply-To: <75798@nixpkgs.nixlore.dev>
-References: <75798@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma 5.16.5 notification area crash.
+Date: Fri, 03 Jan 2020 09:25:37 +0000
+Message-ID: <75674.c570515139@nixpkgs.nixlore.dev>
+In-Reply-To: <75674@nixpkgs.nixlore.dev>
+References: <75674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75798#issuecomment-570512066
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75674#issuecomment-570515139
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me. In case of regressions we can always revert commits.
+I also have this problem ..
