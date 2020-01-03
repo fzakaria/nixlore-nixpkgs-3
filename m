@@ -1,18 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: keep using gcc8 to work-around failing rpi build
-Date: Fri, 03 Jan 2020 13:42:40 +0000
-Message-ID: <76880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: keep using gcc8 to work-around failing rpi build
+Date: Fri, 03 Jan 2020 13:42:41 +0000
+Message-ID: <76880.patch.4de18091fe38@nixpkgs.nixlore.dev>
+In-Reply-To: <76880@nixpkgs.nixlore.dev>
+References: <76880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76880/commits/4de18091fe38f5d3655c9cb88f852e2f0ac96d91
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless anyone knows how to solve this, keep using gcc8.
-
 https://hydra.nixos.org/build/109284638
+
 ```
 In file included from <command-line>:
 ./../include/libc-symbols.h:471:26: error: '__EI___errno_location'
@@ -38,26 +39,60 @@ errno-loc.c:24:1: note: '__EI___errno_location' target declared here
 cc1: all warnings being treated as errors
 make[2]: *** [../o-iterator.mk:9: /build/build/csu/errno-loc.os] Error 1
 ```
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76880
-base-commit: e41e1822a017ccde0fe234e8b2065ac774dc1f95
+ pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/top-level/static.nix       | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe832c910287..2d4cb1118126 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7831,7 +7831,7 @@ in
+   gerbil-unstable = callPackage ../development/compilers/gerbil/unstable.nix { stdenv = gccStdenv; };
+ 
+   gccFun = callPackage (if stdenv.targetPlatform.isVc4 then ../development/compilers/gcc/6 else ../development/compilers/gcc/9);
+-  gcc = if stdenv.targetPlatform.isVc4 then gcc6 else gcc9;
++  gcc = if stdenv.targetPlatform.isVc4 then gcc6 else if stdenv.targetPlatform.isAarch32 then gcc8 else gcc9;
+   gcc-unwrapped = gcc.cc;
+ 
+   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index 687086b6ed3b..49cef66c2dc4 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -55,7 +55,7 @@ self: super: let
+   removeUnknownConfigureFlags = f: with self.lib;
+     remove "--disable-shared"
+     (remove "--enable-static" f);
+-  
++
+   ocamlFixPackage = b:
+     b.overrideAttrs (o: {
+       configurePlatforms = [ ];
+@@ -63,7 +63,7 @@ self: super: let
+       buildInputs = o.buildInputs ++ o.nativeBuildInputs or [ ];
+       propagatedNativeBuildInputs = o.propagatedBuildInputs or [ ];
+     });
+-  
++
+   ocamlStaticAdapter = _: super:
+     self.lib.mapAttrs
+       (_: p: if p ? overrideAttrs then ocamlFixPackage p else p)
+@@ -209,7 +209,7 @@ in {
+   kmod = super.kmod.override {
+     withStatic = true;
+   };
+-  
++
+   curl = super.curl.override {
+     # a very sad story: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=439039
+     gssSupport = false;
+@@ -241,6 +241,6 @@ in {
+   ocaml-ng = self.lib.mapAttrs (_: set:
+     if set ? overrideScope' then set.overrideScope' ocamlStaticAdapter else set
+   ) super.ocaml-ng;
+-  
++
+   python27 = super.python27.override { static = true; };
+ }
