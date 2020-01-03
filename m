@@ -1,17 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garden-runc: init at 1.17.1
-Date: Fri, 03 Jan 2020 14:05:21 +0000
-Message-ID: <60071.r338089373@nixpkgs.nixlore.dev>
-In-Reply-To: <60071@nixpkgs.nixlore.dev>
-References: <60071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pysnooper: init at 0.3.0
+Date: Fri, 03 Jan 2020 17:27:23 +0000
+Message-ID: <60228.r338186908@nixpkgs.nixlore.dev>
+In-Reply-To: <60228@nixpkgs.nixlore.dev>
+References: <60228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60071#pullrequestreview-338089373
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60228#pullrequestreview-338186908
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Can you add something to all-packages.nix so this can be referenced in other derivations and installed?
+diff LGTM
+commits LGTM
+has tests :+1: 
+
+failures appear to be upstream issues
+```
+[5 built (1 failed), 0.0 MiB DL]
+error: build of '/nix/store/c07fmi7g9j9ggfy9jkwcddq53ycny9g0-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/60228
+2 package failed to build:
+python38Packages.pysnooper python38Packages.python-toolbox
+
+3 package built:
+python27Packages.pysnooper python37Packages.pysnooper python37Packages.python-toolbox
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
