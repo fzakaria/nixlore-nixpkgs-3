@@ -1,37 +1,43 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/pam: cleanup services
-Date: Fri, 03 Jan 2020 15:26:06 +0000
-Message-ID: <76885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] screen: move pam service to module
+Date: Fri, 03 Jan 2020 15:26:07 +0000
+Message-ID: <76885.patch.900aaa5a98b7@nixpkgs.nixlore.dev>
+In-Reply-To: <76885@nixpkgs.nixlore.dev>
+References: <76885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76885/commits/900aaa5a98b7cbe838018935fe222530a951af05
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Every unneeded pam service will create a file/build process.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76885
-base-commit: 0fb7ae83ade88abd3af3f6969796909499b2bc2a
+ nixos/modules/programs/screen.nix | 1 +
+ nixos/modules/security/pam.nix    | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/screen.nix b/nixos/modules/programs/screen.nix
+index 4fd800dbae79..728a0eb8cea5 100644
+--- a/nixos/modules/programs/screen.nix
++++ b/nixos/modules/programs/screen.nix
+@@ -27,6 +27,7 @@ in
+     environment.etc.screenrc.text = cfg.screenrc;
+ 
+     environment.systemPackages = [ pkgs.screen ];
++    security.pam.services.screen = {};
+   };
+ 
+ }
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 0adc27c47f02..1085501e8597 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -781,7 +781,6 @@ in
+         ftp = {};
+         i3lock = {};
+         i3lock-color = {};
+-        screen = {};
+         vlock = {};
+         xlock = {};
+         xscreensaver = {};
