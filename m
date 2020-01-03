@@ -1,15 +1,15 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: init at 1.0.0
-Date: Fri, 03 Jan 2020 18:31:10 +0000
-Message-ID: <75507.c570657691@nixpkgs.nixlore.dev>
-In-Reply-To: <75507@nixpkgs.nixlore.dev>
-References: <75507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add `pkgs.lib.encodeGNUCommandLine`
+Date: Fri, 03 Jan 2020 19:03:00 +0000
+Message-ID: <75539.c570666414@nixpkgs.nixlore.dev>
+In-Reply-To: <75539@nixpkgs.nixlore.dev>
+References: <75539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75507#issuecomment-570657691
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75539#issuecomment-570666414
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, also tested running this on NixOS. As you said, it's unfortunate that the upstream build process is as impure (downloading lots of stuff via curl).
+@roberth: I believe I addressed your feedback and this is ready for another review
