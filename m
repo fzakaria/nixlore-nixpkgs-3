@@ -1,39 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: 19.03.4 -> 19.03.5
-Date: Fri, 03 Jan 2020 04:03:21 +0000
-Message-ID: <76858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: 19.03.4 -> 19.03.5
+Date: Fri, 03 Jan 2020 04:03:22 +0000
+Message-ID: <76858.patch.2caa7a95876f@nixpkgs.nixlore.dev>
+In-Reply-To: <76858@nixpkgs.nixlore.dev>
+References: <76858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76858/commits/2caa7a95876f070435f7aeeb5c61adb86a9f4d9d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/docker/docker-ce/releases/tag/v19.03.5
-
-###### Things done
-
-https://github.com/docker/docker-ce/tree/v19.03.5/components/engine/hack/dockerfile/install/
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76858
-base-commit: 804678f9ea5222bb8a6c011639b0735ca9b8d64c
+ pkgs/applications/virtualization/docker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 7b4e7787985f..ec10d7e6174d 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -208,9 +208,9 @@ rec {
+   };
+ 
+   docker_19_03 = makeOverridable dockerGen {
+-    version = "19.03.4";
+-    rev = "9013bf583a215dc1488d941f9b6f7f11e1ea899f";
+-    sha256 = "094d6d93jd7g1vw362cqbv9qbyv8h6pb6dj750pgqvnf1bn1mffb";
++    version = "19.03.5";
++    rev = "633a0ea838f10e000b7c6d6eed1623e6e988b5bc";
++    sha256 = "1cs38ffh5xn8c40rln4pvd53iahvi4kys9an6kpclvvciqfc2cxs";
+     runcRev = "3e425f80a8c931f88e6d94a8c831b9d5aa481657";
+     runcSha256 = "18psc830b2rkwml1x6vxngam5b5wi3pj14mw817rshpzy87prspj";
+     containerdRev = "b34a5c8af56e510852c35414db4c1f4fa6172339";
