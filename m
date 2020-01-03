@@ -1,27 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Add many new pythonPackages
-Date: Fri, 03 Jan 2020 18:51:49 +0000
-Message-ID: <76631.rc362919785@nixpkgs.nixlore.dev>
-In-Reply-To: <76631.rc362914557@nixpkgs.nixlore.dev>
-References: <76631@nixpkgs.nixlore.dev> <76631.rc362914557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: build using gcc8
+Date: Fri, 03 Jan 2020 19:01:20 +0000
+Message-ID: <76890.c570665873@nixpkgs.nixlore.dev>
+In-Reply-To: <76890@nixpkgs.nixlore.dev>
+References: <76890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#discussion_r362919785
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76890#issuecomment-570665873
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mysql-connector/default.nix b/pkgs/development/python-modules/mysql-connector/default.nix
-> @@ -1,33 +1,25 @@
-> [...]
-> +{ buildPythonPackage
-> +, fetchPypi
-> +, lib
->  }:
->  
->  buildPythonPackage rec {
->    pname = "mysql-connector";
-> -  version = "8.0.18";
-
-Yeah, seems like 'mysql-connector-python' is only being used as optional dependency for 'peewee', should I remove it? (in this PR, in another PR?)
+Thanks! We didn't catch that one. Though I would prefer to do these overrides only on `i686-linux` if only that arch is indeed affected.
