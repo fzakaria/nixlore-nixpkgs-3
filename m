@@ -1,36 +1,38 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pivx: 3.4.0 -> 4.0.0
-Date: Fri, 03 Jan 2020 23:27:54 +0000
-Message-ID: <76907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pivx: 3.4.0 -> 4.0.0
+Date: Fri, 03 Jan 2020 23:27:55 +0000
+Message-ID: <76907.patch.048730a914cf@nixpkgs.nixlore.dev>
+In-Reply-To: <76907@nixpkgs.nixlore.dev>
+References: <76907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76907/commits/048730a914cf8006f9db2af85d365969d0da539b
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76907
-base-commit: 0b7b588de246397b6c5e717e68e7015e7a9a0766
+ pkgs/applications/blockchains/pivx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/pivx.nix b/pkgs/applications/blockchains/pivx.nix
+index 22fdc7f51c5c..cda342290a2c 100644
+--- a/pkgs/applications/blockchains/pivx.nix
++++ b/pkgs/applications/blockchains/pivx.nix
+@@ -10,13 +10,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "pivx-${version}";
+-  version = "3.4.0";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "PIVX-Project";
+     repo= "PIVX";
+     rev = "v${version}";
+-    sha256 = "1fqccdqhbwyvix0ihhbgg2w048i6bhfmazr36h2cn4j65n1fgmi2";
++    sha256 = "0m85nc7c8cppdysqz4m12rgmzacrcbwnvf7wy90wzfvfr3xkbapd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ] ++ optionals withGui [ wrapQtAppsHook ];
