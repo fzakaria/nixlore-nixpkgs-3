@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Termius ssh client
-Date: Fri, 03 Jan 2020 11:13:16 +0000
-Message-ID: <76816.c570544047@nixpkgs.nixlore.dev>
-In-Reply-To: <76816@nixpkgs.nixlore.dev>
-References: <76816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: fix static musl build
+Date: Fri, 03 Jan 2020 11:50:48 +0000
+Message-ID: <76832.merged.1578052248@nixpkgs.nixlore.dev>
+In-Reply-To: <76832@nixpkgs.nixlore.dev>
+References: <76832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76816#issuecomment-570544047
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76832
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #74777.
+Merged into staging as 867552957fc35828de8ce9fb3558e02adcdd8072.
