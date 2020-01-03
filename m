@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Add many new pythonPackages
-Date: Fri, 03 Jan 2020 19:39:44 +0000
-Message-ID: <76631.rc362935363@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2020 19:45:17 +0000
+Message-ID: <76631.rc362937137@nixpkgs.nixlore.dev>
 In-Reply-To: <76631.rc362914557@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev> <76631.rc362914557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#discussion_r362935363
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#discussion_r362937137
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    pname = "mysql-connector";
 > -  version = "8.0.18";
 
-indeed
+done, just popped that commit and push-forced the branch
