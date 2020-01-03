@@ -1,40 +1,36 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc: Add incompatibility note for `either submodule path`
-Date: Fri, 03 Jan 2020 04:35:19 +0000
-Message-ID: <76861.patch.9d4b59b54949@nixpkgs.nixlore.dev>
-In-Reply-To: <76861@nixpkgs.nixlore.dev>
-References: <76861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngrok-2: isArm -> isAarch32
+Date: Fri, 03 Jan 2020 04:40:32 +0000
+Message-ID: <76862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76861/commits/9d4b59b54949f0849ab9db9d30bc4cce7a205787
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76862
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Robert Hensing <roberth@users.noreply.github.com>
----
- nixos/doc/manual/release-notes/rl-2003.xml | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
+@grahamc noted it.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index ca319dfea411..51f91268eff0 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -391,6 +391,16 @@ users.users.me =
-      <link xlink:href="https://github.com/NixOS/nixpkgs/pull/63103">PR #63103</link>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     For NixOS modules, the types <literal>types.submodule</literal> and <literal>types.submoduleWith</literal> now support
-+     paths as allowed values, similar to how <literal>imports</literal> supports paths.
-+     Because of this, if you have a module that defines an option of type
-+     <literal>either (submodule ...) path</literal>, it will break since a path
-+     is now treated as the first type instead of the second. To fix this, change
-+     the type to <literal>either path (submodule ...)</literal>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76862
+base-commit: c7ade6844f4cb4691ad02065e9395b18b3addcda
