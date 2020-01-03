@@ -1,21 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs: providing ImageMagick support
-Date: Thu, 02 Jan 2020 15:57:55 +0000
-Message-ID: <70631.c570250695@nixpkgs.nixlore.dev>
-In-Reply-To: <70631@nixpkgs.nixlore.dev>
-References: <70631@nixpkgs.nixlore.dev>
+Subject: Re: Create vscodium-with-extensions
+Date: Fri, 03 Jan 2020 16:30:00 +0000
+Message-ID: <70624.c570623473@nixpkgs.nixlore.dev>
+In-Reply-To: <70624@nixpkgs.nixlore.dev>
+References: <70624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70631#issuecomment-570250695
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70624#issuecomment-570623473
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cab404 this works for me. I was using home manager and set `program.emacs.package = pkgs.emacs.override { imagemagick = pkgs.imagemagickBig; }`.
-
-To easily check if this worked the following elisp should return `t`
-
-```elisp
-(image-type-available-p 'imagemagick)
-```
+Yes, in fact you can already plug vscodium into vscode-with-extensions - I created https://nixos.wiki/wiki/VSCodium to document this. I guess we could create a pkgs.vscodium-with-extensions that already has that set as the default.
