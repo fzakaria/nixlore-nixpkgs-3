@@ -1,19 +1,17 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] kicad: cleanup, fix and update
-Date: Fri, 03 Jan 2020 18:38:28 +0000
-Message-ID: <74259.c570659676@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2020 19:14:01 +0000
+Message-ID: <74259.c570669544@nixpkgs.nixlore.dev>
 In-Reply-To: <74259@nixpkgs.nixlore.dev>
 References: <74259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74259#issuecomment-570659676
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74259#issuecomment-570669544
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner as this is a rather large overhaul, i wouldn't mind a bit more confirmation that i didn't violate some convention (i can't find any other package using the approach i ended up with).
+This PR has now been open for a few months.  If somebody had a strong opinion, they would have commented by now.  Since this fixes a lot of issues with kicad, I'm going to merge it.
 
-I do believe it's ready to merge (though i'm about to force push the latest unstable hashes, after i confirm it they work)
-
-As i don't know how to fix the remaining things i'd like done, should i open an issue for those?
+Feel free to open issues for the remaining todo items if you want.
