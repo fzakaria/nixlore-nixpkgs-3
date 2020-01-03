@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
-Date: Thu, 02 Jan 2020 19:38:46 +0000
-Message-ID: <75031.merged.1577993926@nixpkgs.nixlore.dev>
-In-Reply-To: <75031@nixpkgs.nixlore.dev>
-References: <75031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: init at 1.12
+Date: Fri, 03 Jan 2020 09:25:07 +0000
+Message-ID: <74964.c570515017@nixpkgs.nixlore.dev>
+In-Reply-To: <74964@nixpkgs.nixlore.dev>
+References: <74964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74964#issuecomment-570515017
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdf79db19d6ce1f305acebd86dabd58edb42e7c0.
+Are there any issues preventing this PR from being merged?
