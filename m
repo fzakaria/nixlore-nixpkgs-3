@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "medusalix" <medusalix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xow: init at 0.2
-Date: Fri, 03 Jan 2020 22:26:12 +0000
-Message-ID: <76185.rc362981734@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2020 23:38:53 +0000
+Message-ID: <76185.rc362995145@nixpkgs.nixlore.dev>
 In-Reply-To: <76185.rc361368552@nixpkgs.nixlore.dev>
 References: <76185@nixpkgs.nixlore.dev> <76185.rc361368552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r362981734
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#discussion_r362995145
+X-GitHub-Login: medusalix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  makeFlags = "BUILD=RELEASE";
 
-I am not a udev expert but I have seen `uaccess` recommended over `GROUP` and `MODE` in other PRs. Though apparently, the filename must be ordered before `73-seat-late.rules` according to https://github.com/systemd/systemd/issues/4288#issuecomment-348166161. As for the service, would it be possible to make it a user service? That way, it would already run under `plugdev` group (I understand is required for udev access).
+As far as I understand, with user services we would get a service instance of `xow` for each user session that is currently active. That's quite problematic because only one instance can have the USB device open at the same time. I'm now using systemd's `DynamicUser` (which should be safer than running as `root`), but that didn't work with `uaccess`.
