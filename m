@@ -1,48 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/43] glibc: make NIX_CFLAGS_COMPILE a string
-Date: Fri, 03 Jan 2020 12:19:16 +0000
-Message-ID: <76875.patch.95a1614a9f89@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/43] bison: 3.4.2 -> 3.5
+Date: Fri, 03 Jan 2020 12:19:17 +0000
+Message-ID: <76875.patch.d6a5d28a4cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <76875@nixpkgs.nixlore.dev>
 References: <76875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/95a1614a9f8985d8cc2f166fa61d7954754e629b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875/commits/d6a5d28a4cf6786042544bb45aa64610bf3a1974
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glibc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index 98e579cb7a6d..1a17595a1a32 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -48,21 +48,21 @@ callPackage ./common.nix { inherit stdenv; } {
-     #      limit rebuilds by only disabling pie w/musl
-       ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "pie";
+diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
+index 5382ec421b7e..0253fa27dc0d 100644
+--- a/pkgs/development/tools/parsing/bison/3.x.nix
++++ b/pkgs/development/tools/parsing/bison/3.x.nix
+@@ -2,11 +2,11 @@
  
--    NIX_CFLAGS_COMPILE =
--      if !stdenv.hostPlatform.isMusl
-+    NIX_CFLAGS_COMPILE = stdenv.lib.concatStringsSep " "
-+      (if !stdenv.hostPlatform.isMusl
-         # TODO: This (returning a string or `null`, instead of a list) is to
-         #       not trigger a mass rebuild due to the introduction of the
-         #       musl-specific flags below.
-         #       At next change to non-musl glibc builds, remove this `then`
-         #       and the above condition, instead keeping only the `else` below.
--        then (if withGd then gdCflags else null)
-+        then (stdenv.lib.optionals withGd gdCflags)
-         else
-           (builtins.concatLists [
-             (stdenv.lib.optionals withGd gdCflags)
-             # Fix -Werror build failure when building glibc with musl with GCC >= 8, see:
-             # https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-544307798
-             (stdenv.lib.optional stdenv.hostPlatform.isMusl "-Wno-error=attribute-alias")
--          ]);
-+          ]));
+ stdenv.mkDerivation rec {
+   pname = "bison";
+-  version = "3.4.2";
++  version = "3.5";
  
-     # When building glibc from bootstrap-tools, we need libgcc_s at RPATH for
-     # any program we run, because the gcc will have been placed at a new
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "1kzsb6fmmpq00l2s55hyb4dbsmz8f3a64ria6354wlbx6ypj4fgz";
++    sha256 = "1l8k2fcklwy0y57yidxvk5lbf0kb96ci3zffg2djivk8k05j0dhb";
+   };
+ 
+   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
