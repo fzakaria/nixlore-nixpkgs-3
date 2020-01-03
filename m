@@ -1,23 +1,23 @@
 From: "fourdragons" <fourdragons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: "nix-collect-garbage -d" should also cleanup boot entries
-Date: Wed, 01 Jan 2020 19:20:23 +0000
-Message-ID: <3542.c570076842@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2020 07:32:59 +0000
+Message-ID: <3542.c570490137@nixpkgs.nixlore.dev>
 In-Reply-To: <3542@nixpkgs.nixlore.dev>
 References: <3542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3542#issuecomment-570076842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3542#issuecomment-570490137
 X-GitHub-Login: fourdragons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sudo, so yes. After some further testing, including a completely fresh install, it seems to be that only manually-named (-p) entries are left after a garbage collection & rebuild.
+Got it! FINALLY! Here goes:
 
-So how does one delete manually-named entries?
-
-Well, I found a way:
-`sudo nix-store --delete --ignore-liveness /nix/store/<entry>`
+`sudo rm /nix/var/nix/profiles/system-profiles/<entries>` (There will be two for each)
+`sudo nix-collect-garbage -d`
+`sudo nixos-rebuild switch`
 `sudo rm /boot/loader/entries/<entry>`
+`shutdown -r now`
 
-Slight problem. While that works, it comes with a price. You'll never be able to do another rebuild.  DO NOT DO THAT!!!!
+Voila!
