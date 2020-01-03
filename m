@@ -1,13 +1,13 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Add many new pythonPackages
-Date: Fri, 03 Jan 2020 19:24:42 +0000
-Message-ID: <76631.rc362930407@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2020 19:27:02 +0000
+Message-ID: <76631.rc362931173@nixpkgs.nixlore.dev>
 In-Reply-To: <76631.rc362914557@nixpkgs.nixlore.dev>
 References: <76631@nixpkgs.nixlore.dev> <76631.rc362914557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#discussion_r362930407
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76631#discussion_r362931173
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 >    pname = "mysql-connector";
 > -  version = "8.0.18";
 
-@FRidh, in the short-term this https://fluidattacks.com/asserts/, which I'll be adding soon
+Yes, it's good you split it up somewhat. This PR is a good size. 
 
-I'm just splitting the work into smaller parts for an easier peer-review, and because the community suggested it
-
-All packages in this PR are needed by that package
-
-(First attempt: old big PR: https://github.com/NixOS/nixpkgs/pull/76597/files)
+Do you know whether they're looking into using the newer connector?
