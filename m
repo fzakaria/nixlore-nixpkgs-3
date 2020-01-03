@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
-Date: Fri, 03 Jan 2020 19:23:06 +0000
-Message-ID: <75827.rc362929903@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2020 22:28:52 +0000
+Message-ID: <75827.rc362982335@nixpkgs.nixlore.dev>
 In-Reply-To: <75827.rc362532780@nixpkgs.nixlore.dev>
 References: <75827@nixpkgs.nixlore.dev> <75827.rc362532780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r362929903
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r362982335
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:${if mklSupport then mkl else openblas}"''
 > +    "python setup.py build --cmake-only"
 
-but I see now it's just a preBuild step
+oh, you mean `python setup.py build bdist_wheel`, xD
