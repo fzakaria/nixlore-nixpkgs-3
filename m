@@ -1,37 +1,42 @@
-From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml rresult: Add the `result` compatibility package as a build input
-Date: Fri, 03 Jan 2020 03:30:05 +0000
-Message-ID: <76856.patch.69827da12527@nixpkgs.nixlore.dev>
-In-Reply-To: <76856@nixpkgs.nixlore.dev>
-References: <76856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Apply `disabledModules` recursively
+Date: Fri, 03 Jan 2020 03:35:33 +0000
+Message-ID: <76857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76856/commits/69827da125275410b2c49e1e656b63183d6ade94
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/rresult/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+If you have a module `foo.nix` as follows:
+```nix
+{
+  imports = [ ./bar.nix ];
+}
+```
 
-diff --git a/pkgs/development/ocaml-modules/rresult/default.nix b/pkgs/development/ocaml-modules/rresult/default.nix
-index d40ce19a8fd8..579d3da81e36 100644
---- a/pkgs/development/ocaml-modules/rresult/default.nix
-+++ b/pkgs/development/ocaml-modules/rresult/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg }:
-+{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result }:
- 
- stdenv.mkDerivation rec {
- 	name = "ocaml${ocaml.version}-rresult-${version}";
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
- 
- 	buildInputs = [ ocaml findlib ocamlbuild topkg ];
- 
-+  propagatedBuildInputs = [ result ];
-+  
- 	inherit (topkg) buildPhase installPhase;
- 
- 	meta = {
+And then set
+```nix
+{
+  disabledModules = [ ./foo.nix ];
+}
+```
+
+The module `bar.nix` would still be included, even though `foo.nix` which imports it isn't anymore. This is problematic for e.g. `mkRenamedOptionModule`'s, because none of them would be disabled if the module defining them was disabled, meaning all the renamed options would still apply. See https://github.com/NixOS/nixpkgs/pull/61570 for more info on this. This fixes it.
+
+To be able to implement this correctly, I had to completely restructure how the module system collects modules. While a simpler implementation would be possible, it then shows undefined behavior when e.g. two modules `foo.nix` and `bar.nix` both import `qux.nix`, but only one of `foo.nix`/`bar.nix` gets disabled. In the simpler implementation, `qux.nix` would only be imported for one of them, whereas with this more correct implementation it will get imported in both cases.
+
+Ping @roberth @danbst @nbp @rycee @Profpatsch @aanderse 
+
+###### Things done
+
+- [x] Evaluate how much worse performance is and try to improve it
+- [x] Write a test for this
+- [x] Extended documentation with information on this change
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76857
+base-commit: 5a523d70f6537c292ebb8b6acb0716afde210736
