@@ -1,27 +1,36 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] package etesync-dav
-Date: Sat, 04 Jan 2020 00:39:03 +0000
-Message-ID: <76886.rc363002797@nixpkgs.nixlore.dev>
-In-Reply-To: <76886.rc362889492@nixpkgs.nixlore.dev>
-References: <76886@nixpkgs.nixlore.dev> <76886.rc362889492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] raft-canonical: 0.9.6 -> 0.9.17, dqlite: 1.0.0 -> 1.4.0, lxd: 3.18 -> 3.22
+Date: Sat, 04 Jan 2020 00:39:33 +0000
+Message-ID: <76911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886#discussion_r363002797
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76911
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/etesync-dav/default.nix b/pkgs/applications/misc/etesync-dav/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +      pytest
-> +    ];
-> +
-> +    checkPhase = ''
-> +      pytest tests/test_collections.py
-> +      pytest tests/test_crypto.py
-> +    '';
-> +  };
+###### Motivation for this change
+Update.
 
-Hi Jon, thanks for the quick review! I added all the other changes. I'm not sure how to do this one, though. Do you mean package it as a separate package, i.e. `etesync/default.nix`? Or actually have an `etesync.nix` in this one? If so, I'm not quite sure how to do that and couldn't find an example in another package to copy from.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76911
+base-commit: 7b15d6cee4839c5ef2e3a9fea355b6007f008820
