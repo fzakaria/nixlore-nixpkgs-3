@@ -1,66 +1,67 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] pythonPackages.snowflake-sqlalchemy: init at 1.1.17
-Date: Sat, 04 Jan 2020 20:56:08 +0000
-Message-ID: <76954.patch.7ef044a8dd66@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] pythonPackages.timezonefinder: init at 4.2.0
+Date: Sat, 04 Jan 2020 20:56:09 +0000
+Message-ID: <76954.patch.cedec382b729@nixpkgs.nixlore.dev>
 In-Reply-To: <76954@nixpkgs.nixlore.dev>
 References: <76954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76954/commits/7ef044a8dd6621ea16b9d55b88234fa45fb53b97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76954/commits/cedec382b72957c3499d1da368c843629fe3fca3
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snowflake-sqlalchemy/default.nix          | 27 +++++++++++++++++++
+ .../python-modules/timezonefinder/default.nix | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timezonefinder/default.nix
 
-diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+diff --git a/pkgs/development/python-modules/timezonefinder/default.nix b/pkgs/development/python-modules/timezonefinder/default.nix
 new file mode 100644
-index 000000000000..d8c557eddc73
+index 000000000000..81fb3252ad1f
 --- /dev/null
-+++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/timezonefinder/default.nix
+@@ -0,0 +1,28 @@
 +{ buildPythonPackage
 +, lib
 +, fetchPypi
-+, sqlalchemy
-+, snowflake-connector-python
++, numba
++, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "snowflake-sqlalchemy";
-+  version = "1.1.17";
++  pname = "timezonefinder";
++  version = "4.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1pmmwkw29944zh044azwbc1gf4s04fm55920d9if2a3zpjm6c5d7";
++    sha256 = "0q8nd279labn03dz17s4xrglk1d31q9y8wcx99l51i5cxx53zsap";
 +  };
 +
 +  propagatedBuildInputs = [
-+    sqlalchemy
-+    snowflake-connector-python
++    numpy
 +  ];
 +
++  checkInputs = [ numba ];
++
 +  meta = with lib; {
-+    description = "Snowflake SQLAlchemy Dialect";
-+    homepage = "https://www.snowflake.net/";
-+    license = licenses.asl20;
++    description = "fast python package for finding the timezone of any point on earth (coordinates) offline";
++    homepage = "https://github.com/MrMinimal64/timezonefinder";
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8f4eb42da0c..fc1f9bed8eb2 100644
+index fc1f9bed8eb2..fb5504cbb4ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5313,6 +5313,8 @@ in {
+@@ -5449,6 +5449,8 @@ in {
+     inherit (pkgs) tiledb;
+   };
  
-   snowflake-connector-python = callPackage ../development/python-modules/snowflake-connector-python { };
- 
-+  snowflake-sqlalchemy = callPackage ../development/python-modules/snowflake-sqlalchemy { };
++  timezonefinder = callPackage ../development/python-modules/timezonefinder { };
 +
-   snowballstemmer = callPackage ../development/python-modules/snowballstemmer { };
+   tiros = callPackage ../development/python-modules/tiros { };
  
-   snitun = callPackage ../development/python-modules/snitun { };
+   tinydb = callPackage ../development/python-modules/tinydb { };
