@@ -1,66 +1,40 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash_unit: init at 1.6.1
-Date: Sat, 04 Jan 2020 16:43:42 +0000
-Message-ID: <76941.patch.34441168b39e@nixpkgs.nixlore.dev>
-In-Reply-To: <76941@nixpkgs.nixlore.dev>
-References: <76941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ocamlPackages.cppo: 1.6.5 -> 1.6.6"
+Date: Sat, 04 Jan 2020 16:47:46 +0000
+Message-ID: <76942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76941/commits/34441168b39e449c1b35eedba2846d17e8bf60f7
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76942
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bash_unit/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/misc/bash_unit/default.nix
 
-diff --git a/pkgs/tools/misc/bash_unit/default.nix b/pkgs/tools/misc/bash_unit/default.nix
-new file mode 100644
-index 000000000000..f23ab45cfab5
---- /dev/null
-+++ b/pkgs/tools/misc/bash_unit/default.nix
-@@ -0,0 +1,27 @@
-+{ fetchFromGitHub
-+, stdenv
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bash_unit";
-+  version = "1.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "pgrange";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0jcjpcyf569b12vm4jrd53iqrrsjvr8sp9y29w2ls38fm8a16vr6";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bash_unit $out/bin/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Bash unit testing enterprise edition framework for professionals";
-+    maintainers = with maintainers; [ pamplemousse ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06cbdd971d53..63552d214f3d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2234,6 +2234,8 @@ in
- 
-   atool = callPackage ../tools/archivers/atool { };
- 
-+  bash_unit = callPackage ../tools/misc/bash_unit { };
-+
-   bsc = callPackage ../tools/compression/bsc {
-     inherit (llvmPackages) openmp;
-   };
+###### Motivation for this change
+cppo 1.6.6 breaks building it with ocaml 4.02, which is still required
+for some packages.
+
+This reverts commit 000f19ff08cfaf6ce89b136ea986fde64f750555.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76942
+base-commit: e7e5fc9584864958281ff37c4ef46cd8c12fff0c
