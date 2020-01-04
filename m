@@ -1,36 +1,45 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatbuffers: fix build for musl
-Date: Sat, 04 Jan 2020 15:03:12 +0000
-Message-ID: <76936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatbuffers: fix build for musl
+Date: Sat, 04 Jan 2020 15:03:13 +0000
+Message-ID: <76936.patch.3b607678fb7b@nixpkgs.nixlore.dev>
+In-Reply-To: <76936@nixpkgs.nixlore.dev>
+References: <76936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76936/commits/3b607678fb7bc9a801570a7b823626d1ea1f3655
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The update to gcc9 broke the build. (fixes static arrow-cpp #75798).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76936
-base-commit: bc22a9ac484a63b42a334277942a80db5f5d4012
+ pkgs/development/libraries/flatbuffers/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/flatbuffers/default.nix b/pkgs/development/libraries/flatbuffers/default.nix
+index d43c10c8bf9a..11e86703616c 100644
+--- a/pkgs/development/libraries/flatbuffers/default.nix
++++ b/pkgs/development/libraries/flatbuffers/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchFromGitHub, cmake }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (rec {
+   pname = "flatbuffers";
+   version = "1.11.0";
+ 
+@@ -34,4 +34,12 @@ stdenv.mkDerivation rec {
+     platforms = stdenv.lib.platforms.unix;
+     homepage = https://google.github.io/flatbuffers/;
+   };
+-}
++} // stdenv.lib.optionalAttrs stdenv.hostPlatform.isMusl {
++  # Remove when updating to the next version.
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/google/flatbuffers/commit/2b52494047fb6e97af03e1801b42adc7ed3fd78a.diff";
++      sha256 = "01k07ws0f4w7nnl8nli795wgjm4p94lxd3kva4yf7nf3pg4p8arx";
++    })
++  ];
++})
