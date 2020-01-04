@@ -1,15 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Empty networking.nameservers wipes /etc/resolv.conf after a rebuild
-Date: Sat, 04 Jan 2020 00:34:00 +0000
-Message-ID: <61490.c570738989@nixpkgs.nixlore.dev>
-In-Reply-To: <61490@nixpkgs.nixlore.dev>
-References: <61490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddcci-driver: init at 0.3.2
+Date: Sat, 04 Jan 2020 15:56:00 +0000
+Message-ID: <61387.c570796386@nixpkgs.nixlore.dev>
+In-Reply-To: <61387@nixpkgs.nixlore.dev>
+References: <61387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61490#issuecomment-570738989
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61387#issuecomment-570796386
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I just had this re-occur, but I don't understand the technical details. Could someone confirm? I'm on 45179675a9a231d457cbac98db92c192794af1b1
+@GrahamcOfBorg build linuxPackages.ddcci-driver
