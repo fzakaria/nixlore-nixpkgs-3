@@ -1,15 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nginx: don't hide nginx config errors on nixos-rebuild --switch with reload enabled
-Date: Sat, 04 Jan 2020 22:41:34 +0000
-Message-ID: <76179.c570826048@nixpkgs.nixlore.dev>
-In-Reply-To: <76179@nixpkgs.nixlore.dev>
-References: <76179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.2.7 -> 19.3.1
+Date: Sat, 04 Jan 2020 22:50:55 +0000
+Message-ID: <76496.c570826672@nixpkgs.nixlore.dev>
+In-Reply-To: <76496@nixpkgs.nixlore.dev>
+References: <76496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76179#issuecomment-570826048
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76496#issuecomment-570826672
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @ckauhaus what do you think, this has to be backported to 19.09? I believe it should, but I need confirmation
+It should be fine to keep it.  It's more conservative because it's keyed to the entire closure of Mesa, but less error prone because drivers don't have to explicitly query the build-id of dependencies like llvm.
+
+We can drop it next time or whenever it stops trivially applying.
