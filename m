@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Deprecate types.loaOf
-Date: Sun, 29 Dec 2019 21:59:46 +0000
-Message-ID: <63103.c569545648@nixpkgs.nixlore.dev>
-In-Reply-To: <63103@nixpkgs.nixlore.dev>
-References: <63103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inconsolata-nerdfont: init at 2.0.0
+Date: Sat, 04 Jan 2020 16:01:28 +0000
+Message-ID: <63079.c570796781@nixpkgs.nixlore.dev>
+In-Reply-To: <63079@nixpkgs.nixlore.dev>
+References: <63079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#issuecomment-569545648
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63079#issuecomment-570796781
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj I would suggest this deserves a mention in the release notes as it solves a problem more than one person has had and advertises the great work you've done! :tada:
+@jtanguy What are you trying to test about it?
