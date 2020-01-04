@@ -1,32 +1,35 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.xmodem: init at 0.4.5
-Date: Sat, 04 Jan 2020 07:22:03 +0000
-Message-ID: <76924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add emantor to maintainer-list.nix
+Date: Sat, 04 Jan 2020 07:22:04 +0000
+Message-ID: <76924.patch.888290d17eba@nixpkgs.nixlore.dev>
+In-Reply-To: <76924@nixpkgs.nixlore.dev>
+References: <76924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76924/commits/888290d17eba62fa178962c687546230819e7863
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the python xmodem module for future modules and applications which depend on it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76924
-base-commit: 87592031a398299baa8ddf4c0d8cf594a09b7627
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2bcf0cccb3a7..c73133488213 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1983,6 +1983,12 @@
+     githubId = 50854;
+     name = "edef";
+   };
++  emantor = {
++    email = "rouven+nixos@czerwinskis.de";
++    github = "emantor";
++    githubId = 934284;
++    name = "Rouven Czerwinski";
++  };
+   embr = {
+     email = "hi@liclac.eu";
+     github = "liclac";
