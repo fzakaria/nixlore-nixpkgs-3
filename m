@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: mark `units` option as internal
-Date: Sat, 28 Dec 2019 15:39:59 +0000
-Message-ID: <74624.c569426738@nixpkgs.nixlore.dev>
-In-Reply-To: <74624@nixpkgs.nixlore.dev>
-References: <74624@nixpkgs.nixlore.dev>
+Subject: Re: Jack Audio does not present any valid output devices
+Date: Sat, 04 Jan 2020 01:37:02 +0000
+Message-ID: <74742.c570745604@nixpkgs.nixlore.dev>
+In-Reply-To: <74742@nixpkgs.nixlore.dev>
+References: <74742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74624#issuecomment-569426738
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74742#issuecomment-570745604
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we do the same for systemd units?
+I just started stumbling through this stuff because I wanted flexible audio routing. I have a really messed up setup that barely works right now; does this help?: https://github.com/jackaudio/jackaudio.github.com/wiki/WalkThrough_User_PulseOnJack
 
-IIRC no. While I'm not sure if that option should be declared as internal as it exists for a long time, I've seen people who are new to networkd getting confused by the `units` option in the networkd module.
+For starters I just manually ran the script and it created some monitor devices or something.
