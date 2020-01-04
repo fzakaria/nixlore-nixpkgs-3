@@ -1,45 +1,54 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "nomelif" <nomelif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terracognita: 0.2.0 -> 0.3.0
-Date: Sat, 04 Jan 2020 23:29:07 +0000
-Message-ID: <76959.patch.dff21b44cd0e@nixpkgs.nixlore.dev>
-In-Reply-To: <76959@nixpkgs.nixlore.dev>
-References: <76959@nixpkgs.nixlore.dev>
+Subject: Re: Bumblebee fails to keep GPU awake
+Date: Sat, 04 Jan 2020 23:42:59 +0000
+Message-ID: <76932.c570829783@nixpkgs.nixlore.dev>
+In-Reply-To: <76932@nixpkgs.nixlore.dev>
+References: <76932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76959/commits/dff21b44cd0ea98a277cd68e20b874dcaa3beef6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76932#issuecomment-570829783
+X-GitHub-Login: nomelif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cycloidio/terracognita/releases/tag/v0.3.0
----
- pkgs/development/tools/misc/terracognita/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+I have managed to make an overlay file that looks like this:
 
-diff --git a/pkgs/development/tools/misc/terracognita/default.nix b/pkgs/development/tools/misc/terracognita/default.nix
-index e18f32fb07cd..26aa50f7f7a1 100644
---- a/pkgs/development/tools/misc/terracognita/default.nix
-+++ b/pkgs/development/tools/misc/terracognita/default.nix
-@@ -2,16 +2,18 @@
- 
- buildGoModule rec {
-   pname = "terracognita";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cycloidio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "06qw3mycgqkj2f5n6lm9xb2c21xjim2qlwizxsdc5hjrwbasl2q0";
-+    sha256 = "1d5yi2jxmk04wcz8rjwa5kz9525j8s90d4rj2d4cbgd3lbbk45qq";
-   };
- 
--  modSha256 = "0sjs1dd8z8brxj5wwfrwimnlscy7i6flc4kq4576zwrcjg6pjvkr";
-+  modSha256 = "0xlhp8pa5g6an10m56g237pixc4h6ay89hkp1ijdz45iyfn9fk91";
-+
-+  subPackages = [ "." ];
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X github.com/cycloidio/terracognita/cmd.Version=${version}" ];
- 
+```self: super:
+{
+   bumblebee = super.bumblebee.overrideAttrs (oldAttrs: rec {
+     postFixup = ''
+     
+     echo '
+Section "ServerLayout"
+    Identifier  "Layout0"
+    Option      "AutoAddDevices" "false"
+    Option      "AutoAddGPU" "false"
+EndSection
+
+Section "Device"
+    Identifier  "DiscreteNvidia"
+    Driver      "nvidia"
+    VendorName  "NVIDIA Corporation"
+
+    Option "ProbeAllGpus" "false"
+
+    Option "NoLogo" "true"
+
+# Disable display device
+Option "UseEDID" "false"
+Option "UseDisplayDevice" "none"
+Option "HardDPMS" "false"
+
+EndSection' > $out/etc/bumblebee/xorg.conf.nvidia
+
+     echo '''
+     cat $out/etc/bumblebee/xorg.conf.nvidia
+     echo '''
+
+     '';
+   });
+}
+```
+
+It is by no means pretty but it does get the job done on my machine. I would be glad to try to make this more presentable, but it is 1:42 my time so I am gonna pass out. Thanks for the help.
