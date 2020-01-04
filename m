@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/php: init new php module for command line usage
-Date: Fri, 03 Jan 2020 14:10:20 +0000
-Message-ID: <55460.c570582100@nixpkgs.nixlore.dev>
-In-Reply-To: <55460@nixpkgs.nixlore.dev>
-References: <55460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycdb: init at 0.7.8
+Date: Sat, 04 Jan 2020 23:27:18 +0000
+Message-ID: <55279.c570828847@nixpkgs.nixlore.dev>
+In-Reply-To: <55279@nixpkgs.nixlore.dev>
+References: <55279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55460#issuecomment-570582100
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55279#issuecomment-570828847
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+@KAction Sorry no one followed up. I think they are saying you should remove the line `outputsToInstall = outputs;`
