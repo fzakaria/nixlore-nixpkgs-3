@@ -1,43 +1,45 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ryanpeach" <ryanpeach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell/with-packages-wrapper.nix: install "doc" outputs
-Date: Sat, 04 Jan 2020 01:31:56 +0000
-Message-ID: <76842.c570745202@nixpkgs.nixlore.dev>
-In-Reply-To: <76842@nixpkgs.nixlore.dev>
-References: <76842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Feature/gpup
+Date: Sat, 04 Jan 2020 01:41:04 +0000
+Message-ID: <76917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76842#issuecomment-570745202
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76917
+X-GitHub-Login: ryanpeach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Could you show me how to test that this actually fixes the problem with hoogle?
+###### Motivation for this change
 
-My idea was to run a command like the following on the current `master`:
+It's my first nixpkg, and I need some help with it :)
 
-```console
-$ nix-build -E 'with import ./. {}; haskellPackages.ghcWithPackages (p: [p.conduit])'
-/nix/store/48grjcgskic4iij38sgdfx4f4q7r0hlr-ghc-8.6.5-with-packages
-```
+Just want to install gpup from the given repo.
 
-This works, as expected.  In the `/nix/store/48grjcgskic4iij38sgdfx4f4q7r0hlr-ghc-8.6.5-with-packages` directory, there is no `share/doc` directory (as expected?).
+###### Things done
 
-I then checked out this PR and tried to run the same command, but I got an error:
+None of these yet, I'm trying to use nix-build and nix-env to try to install it on my pc.
 
-```console
-$ hub checkout https://github.com/NixOS/nixpkgs/pull/76842
-$ nix-build -E 'with import ./. {}; haskellPackages.ghcWithPackages (p: [p.conduit])'
-these derivations will be built:
-  /nix/store/chk26hff7nhhzjyjj5fk80xm3rw3v597-ghc-8.6.3-with-packages.drv
-building '/nix/store/chk26hff7nhhzjyjj5fk80xm3rw3v597-ghc-8.6.3-with-packages.drv'...
-created 131 symlinks in user environment
-rm: cannot remove '/nix/store/0s4vjgsz437aqmpyxxr5zqdcdcdih57j-ghc-8.6.3-with-packages/bin/ghc': Permission denied
-builder for '/nix/store/chk26hff7nhhzjyjj5fk80xm3rw3v597-ghc-8.6.3-with-packages.drv' failed with exit code 1
-error: build of '/nix/store/chk26hff7nhhzjyjj5fk80xm3rw3v597-ghc-8.6.3-with-packages.drv' failed
-```
+When I run `nix-env -f . -qaP gpup` I don't see my package (from the root of my local nixpkgs).
 
-I don't understand two things:
+When I run `nix-build gpup` from `pkgs/development/tools' I get `can not auto call a function that has an argument without a default vavlue ('stdenv')`
 
-1. Why is this trying to use ghc-8.6.3 (and not the latest version of ghc, 8.6.5)?  Is this PR branched off of an old version of nixpkgs?  Could you rebase it on top of the current master?
-2. It is probably bad that this is failing, right?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76917
+base-commit: b40fc3a56b51a00e91e016f74e68b5614789ac80
