@@ -1,60 +1,96 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] capstone: enable for darwin, enable tests & fix pkg-config output
-Date: Sat, 04 Jan 2020 01:14:09 +0000
-Message-ID: <76913.patch.0763a8596002@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.capstone: 3.0.5.post1 -> 4.0.1, redesign as wrapper package around main capstone package
+Date: Sat, 04 Jan 2020 01:14:10 +0000
+Message-ID: <76913.patch.7b7dcbd26fc3@nixpkgs.nixlore.dev>
 In-Reply-To: <76913@nixpkgs.nixlore.dev>
 References: <76913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76913/commits/0763a8596002279ad21b5823076895e548741675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76913/commits/7b7dcbd26fc33c4d5d83713f58aebb7099b9dbc0
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-turns out capstone.pc is generated during the buildPhase, so needs
-PREFIX set here too for it to be correct
+this allows us to keep the two packages in sync and handle overrides more
+flexibly
 ---
- .../libraries/capstone/default.nix            | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ .../python-modules/capstone/default.nix       | 38 +++++++------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 15 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/libraries/capstone/default.nix b/pkgs/development/libraries/capstone/default.nix
-index 956fd74da585..b8d00984cd64 100644
---- a/pkgs/development/libraries/capstone/default.nix
-+++ b/pkgs/development/libraries/capstone/default.nix
-@@ -9,9 +9,23 @@ stdenv.mkDerivation rec {
-     sha256 = "1isxw2qwy1fi3m3w7igsr5klzczxc5cxndz0a78dfss6ps6ymfvr";
-   };
+diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+index 035632f9cf25..7fc0b16522ed 100644
+--- a/pkgs/development/python-modules/capstone/default.nix
++++ b/pkgs/development/python-modules/capstone/default.nix
+@@ -3,43 +3,33 @@
+ , fetchPypi
+ , fetchpatch
+ , setuptools
++, capstone
+ }:
  
-+  # replace faulty macos detection
-+  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    sed -i 's/^IS_APPLE := .*$/IS_APPLE := 1/' Makefile
-+  '';
+ buildPythonPackage rec {
+   pname = "capstone";
+-  version = "3.0.5.post1";
++  version = stdenv.lib.getVersion capstone;
+ 
+-  setupPyBuildFlags = [
+-    "--plat-name x86_64-linux"
+-  ];
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3c0f73db9f8392f7048c8a244809f154d7c39f354e2167f6c477630aa517ed04";
+-  };
+-
+-  propagatedBuildInputs = [ setuptools ];
+-
+-  patches = [
+-    (fetchpatch {
+-      stripLen = 2;
+-      url = "https://patch-diff.githubusercontent.com/raw/aquynh/capstone/pull/783/commits/23fe9f36622573c747e2bab6119ff245437bf276.patch";
+-      sha256 = "0yizqrdlxqxn16873593kdx2vrr7gvvilhgcf9xy6hr0603d3m5r";
+-    })
+-  ];
++  src = capstone.src;
++  sourceRoot = "${capstone.name}/bindings/python";
+ 
+   postPatch = ''
+-    patchShebangs src/make.sh
++    ln -s ${capstone}/lib/libcapstone${stdenv.targetPlatform.extensions.sharedLibrary} prebuilt/
++    ln -s ${capstone}/lib/libcapstone.a prebuilt/
+   '';
+ 
+-  preCheck = ''
+-    mv src/libcapstone.so capstone
++  propagatedBuildInputs = [ setuptools ];
 +
-   configurePhase = '' patchShebangs make.sh '';
--  buildPhase = '' ./make.sh '';
--  installPhase = '' env PREFIX=$out ./make.sh install '';
-+  buildPhase = "PREFIX=$out ./make.sh";
-+
-+  doCheck = true;
 +  checkPhase = ''
-+    # first remove fuzzing steps from check target
-+    substituteInPlace Makefile --replace "fuzztest fuzzallcorp" ""
++    mv capstone capstone.hidden
++    patchShebangs test_*
 +    make check
-+  '';
-+
-+  installPhase = (stdenv.lib.optionalString stdenv.isDarwin "HOMEBREW_CAPSTONE=1 ")
-+    + "PREFIX=$out ./make.sh install";
-   
-   nativeBuildInputs = [
-     pkgconfig
-@@ -23,7 +37,7 @@ stdenv.mkDerivation rec {
-     description = "Advanced disassembly library";
-     homepage    = "http://www.capstone-engine.org";
-     license     = stdenv.lib.licenses.bsd3;
--    platforms   = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-+    platforms   = stdenv.lib.platforms.unix;
-+    maintainers = with stdenv.lib.maintainers; [ thoughtpolice ris ];
+   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = "http://www.capstone-engine.org/";
+     license = licenses.bsdOriginal;
+-    description = "Capstone disassembly engine";
+-    maintainers = with maintainers; [ bennofs ];
++    description = "Python bindings for Capstone disassembly engine";
++    maintainers = with maintainers; [ bennofs ris ];
    };
  }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 11ead7182703..56302581fd37 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1723,7 +1723,7 @@ in {
+     inherit (self) python numpy boost;
+   });
+ 
+-  capstone = callPackage ../development/python-modules/capstone { };
++  capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
+ 
+   capturer = callPackage ../development/python-modules/capturer { };
+ 
