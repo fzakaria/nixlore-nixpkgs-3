@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
-Date: Sat, 04 Jan 2020 18:51:13 +0000
-Message-ID: <66528.c570809575@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2020 22:37:16 +0000
+Message-ID: <66528.c570825794@nixpkgs.nixlore.dev>
 In-Reply-To: <66528@nixpkgs.nixlore.dev>
 References: <66528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-570809575
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-570825794
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They were never uploaded.  I just prepared the expressions, but I don't even have credentials to upload myself, and I was waiting for the aarch64 blocker anyway.  The `/nix/store/` paths above should still be in the official cache (so you can fetch them by `nix build /nix/store/foo`), but after that I used `nix-prefetch-url file:///nix/store/foo/...` or something similar to get the individual files (I don't remember details anymore).
+OK, I've update bootstrap files for x86_64 and i686 from the latest master, also cherry-picked one TimeDate patch which is staging-next (but not in staging) will remove it when it will be merged into staging.
