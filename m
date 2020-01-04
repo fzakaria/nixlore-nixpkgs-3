@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-plugins: direnv-vim: hardcode the default path to direnv
-Date: Sat, 04 Jan 2020 19:41:46 +0000
-Message-ID: <76951.merged.1578166906@nixpkgs.nixlore.dev>
-In-Reply-To: <76951@nixpkgs.nixlore.dev>
-References: <76951@nixpkgs.nixlore.dev>
+Subject: Re: lm-math font packaged 4 times
+Date: Sat, 04 Jan 2020 19:41:56 +0000
+Message-ID: <76923.c570813761@nixpkgs.nixlore.dev>
+In-Reply-To: <76923@nixpkgs.nixlore.dev>
+References: <76923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76951
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76923#issuecomment-570813761
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as a3070689aef665ba1f5cc7903a205d3eff082ce9.
+cc @langston-barrett @7c6f434c @mt-caret @vbgl @veprbl for comments
