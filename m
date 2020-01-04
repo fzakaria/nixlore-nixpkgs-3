@@ -1,65 +1,47 @@
 From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] raft-canonical: 0.9.6 -> 0.9.17
-Date: Sat, 04 Jan 2020 00:39:34 +0000
-Message-ID: <76911.patch.e0aab9923e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dqlite: 1.0.0 -> 1.4.0
+Date: Sat, 04 Jan 2020 00:39:35 +0000
+Message-ID: <76911.patch.c4efd4ea552f@nixpkgs.nixlore.dev>
 In-Reply-To: <76911@nixpkgs.nixlore.dev>
 References: <76911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76911/commits/e0aab9923e19d3031d37668ebb5a7ddb0b187b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76911/commits/c4efd4ea552f5d093d8e61bdb9fbf71b4599b468
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/raft-canonical/default.nix         | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/dqlite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/raft-canonical/default.nix b/pkgs/development/libraries/raft-canonical/default.nix
-index 515fbc602d90..201c332dfdd4 100644
---- a/pkgs/development/libraries/raft-canonical/default.nix
-+++ b/pkgs/development/libraries/raft-canonical/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
+index 84b4b1bab77f..5f84440df45e 100644
+--- a/pkgs/development/libraries/dqlite/default.nix
++++ b/pkgs/development/libraries/dqlite/default.nix
+@@ -5,13 +5,13 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   pname = "raft-canonical";
--  version = "0.9.6";
-+  version = "0.9.17";
+   pname = "dqlite";
+-  version = "1.0.0";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
      owner = "canonical";
-     repo = "raft";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "083il7b5kw3pc7m5p9xjpb9dlvfarc51sni92mkgm9ckc32x9vpp";
-+    sha256 = "0q444wd6wz85g4zjkdsrf8z7chkjq9rxzq8l6fh37mgf7c23hv09";
+-    sha256 = "0670c1c84lcf5vl3h6mlff00fz2fnm766bzlk526sjjzysx3zjya";
++    sha256 = "19snm6cicxagcw9ys2jmjf6fchzs6pwm7h4jmyr0pn6zks2yjf1i";
    };
  
    nativeBuildInputs = [ autoreconfHook file pkgconfig ];
-@@ -18,12 +18,14 @@ stdenv.mkDerivation rec {
-     substituteInPlace configure --replace /usr/bin/ " "
-   '';
- 
--  doCheck = false;
--  # Due to
--  #io_uv_recv/success/first                                    [ ERROR ]
--  #Error: test/lib/dir.c:97: No such file or directory
-+  # test fails
-+  #
-+  #append/finalizeSegment                                      [ ERROR ]
-+  #Error: test/integration/test_uv_append.c:264: assertion failed: test_dir_has_file(f->dir, "0000000000000001-0000000000000004") is not true
-   #Error: child killed by signal 6 (Aborted)
- 
-+  doCheck = false;
-+
-   outputs = [ "dev" "out" ];
- 
-   meta = with stdenv.lib; {
-@@ -39,6 +41,6 @@ stdenv.mkDerivation rec {
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
      '';
-     homepage = "https://github.com/canonical/raft";
+     homepage = https://github.com/CanonicalLtd/dqlite/;
      license = licenses.asl20;
--    maintainers = [ maintainers.wucke13 ];
-+    maintainers = with maintainers; [ wucke13 ];
+-    maintainers = with maintainers; [ joko ];
++    maintainers = with maintainers; [ joko wucke13 ];
+     platforms = platforms.unix;
    };
  }
