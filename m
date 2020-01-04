@@ -1,15 +1,17 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: add video and pdf preview options
-Date: Fri, 03 Jan 2020 21:13:19 +0000
-Message-ID: <70432.c570699881@nixpkgs.nixlore.dev>
-In-Reply-To: <70432@nixpkgs.nixlore.dev>
-References: <70432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
+Date: Sat, 04 Jan 2020 15:16:25 +0000
+Message-ID: <70208.r338357485@nixpkgs.nixlore.dev>
+In-Reply-To: <70208@nixpkgs.nixlore.dev>
+References: <70208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70432#issuecomment-570699881
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#pullrequestreview-338357485
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg I've never had the time to tackle this
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
