@@ -1,15 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update iOS for XCode 11
-Date: Fri, 03 Jan 2020 20:35:41 +0000
-Message-ID: <74284.merged.1578083741@nixpkgs.nixlore.dev>
-In-Reply-To: <74284@nixpkgs.nixlore.dev>
-References: <74284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dont use nogroup for networkd, resolved and timesyncd
+Date: Sat, 04 Jan 2020 09:17:53 +0000
+Message-ID: <74084.c570769864@nixpkgs.nixlore.dev>
+In-Reply-To: <74084@nixpkgs.nixlore.dev>
+References: <74084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74284
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74084#issuecomment-570769864
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 04000331c10f4fffdb24043a929ee5416e36eda5.
+as a consequence of this PR, I seem to now have a `resolved` user at id 1001, overlapping with a normal user account:
+```
+mathijs:x:1001:100:Mathijs Kwik:/home/mathijs:/run/current-system/sw/bin/zsh
+resolved:x:1001:153::/var/empty:/run/current-system/sw/bin/nologin
+```
+
+I'm using `users.mutableUsers = false`.
