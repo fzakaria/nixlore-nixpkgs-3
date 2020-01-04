@@ -1,80 +1,60 @@
 From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] petsc: 3.8.4 -> 3.12.4
-Date: Sat, 04 Jan 2020 00:15:24 +0000
-Message-ID: <76910.patch.d97a98e52779@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] getdp: 3.0.4 -> 3.3.0
+Date: Sat, 04 Jan 2020 00:15:25 +0000
+Message-ID: <76910.patch.8adc746d162f@nixpkgs.nixlore.dev>
 In-Reply-To: <76910@nixpkgs.nixlore.dev>
 References: <76910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76910/commits/d97a98e5277903fc33066791796a6833aa899965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76910/commits/8adc746d162fdf4e0d50a028e6f1938799ede36e
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ add cxx flag to configure, because getdp needs it
 ---
- .../libraries/science/math/petsc/default.nix  | 34 +++++++------------
- 1 file changed, 13 insertions(+), 21 deletions(-)
+ .../science/math/getdp/default.nix            | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
-index c2eda9dac48b..492ad63f27b6 100644
---- a/pkgs/development/libraries/science/math/petsc/default.nix
-+++ b/pkgs/development/libraries/science/math/petsc/default.nix
-@@ -1,17 +1,12 @@
--{ stdenv
--, fetchurl
--, blas
--, gfortran
--, liblapack
--, python }:
-+{ stdenv , fetchurl , blas , gfortran , liblapack , python }:
+diff --git a/pkgs/applications/science/math/getdp/default.nix b/pkgs/applications/science/math/getdp/default.nix
+index 3ccd89cf2c13..0ac2ea7d1b39 100644
+--- a/pkgs/applications/science/math/getdp/default.nix
++++ b/pkgs/applications/science/math/getdp/default.nix
+@@ -1,24 +1,27 @@
+-{ stdenv, fetchurl, cmake, gfortran, openblas, openmpi, python3 }:
++{ stdenv, fetchurl, cmake, gfortran, openblas, openmpi, petsc, python3 }:
  
  stdenv.mkDerivation rec {
-   pname = "petsc";
--  version = "3.8.4";
-+  version = "3.12.4";
- 
+-  pname = "getdp";
+-  version = "3.0.4";
++  name = "getdp-${version}";
++  version = "3.3.0";
    src = fetchurl {
-     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
--    sha256 = "1iy49gagxncx09d88kxnwkj876p35683mpfk33x37165si6xqy4z";
-+    sha256 = "1hw4f12v2xwrs37gjh83dbixhg0yxandqx7s7k5vlfx91l9l3aan";
+     url = "http://getdp.info/src/getdp-${version}-source.tgz";
+-    sha256 = "0v3hg03lzw4hz28hm45hpv0gyydqz0wav7xvb5n0v0jrm47mrspv";
++    sha256 = "1pfviy2bw8z5y6c15czvlvyjjg9pvpgrj9fr54xfi2gmvs7zkgpf";
    };
  
-   nativeBuildInputs = [ blas gfortran.cc.lib liblapack python ];
-@@ -26,7 +21,7 @@ stdenv.mkDerivation rec {
-     configureFlagsArray=(
-       $configureFlagsArray
-       "--CC=$CC"
--      "--with-cxx=0"
-+      "--with-cxx=g++"
-       "--with-fc=0"
-       "--with-mpi=0"
-       "--with-blas-lib=[${blas}/lib/libblas.a,${gfortran.cc.lib}/lib/libgfortran.a]"
-@@ -34,17 +29,14 @@ stdenv.mkDerivation rec {
-     )
-   '';
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ gfortran openblas openmpi python3 ];
++  nativeBuildInputs = [ cmake gfortran ];
++  buildInputs = [ openblas openmpi petsc python3 ];
  
--  postInstall = ''
--    rm $out/bin/petscmpiexec
--    rm $out/bin/popup
--    rm $out/bin/uncrustify.cfg
--    rm -rf $out/bin/win32fe
--  '';
--
--  meta = {
--    description = "Library of linear algebra algorithms for solving partial differential equations";
--    homepage = https://www.mcs.anl.gov/petsc/index.html;
--    platforms = stdenv.lib.platforms.all;
--    license = stdenv.lib.licenses.bsd2;
-+  meta = with stdenv.lib; {
-+    description = ''
-+      Library of linear algebra algorithms for solving partial differential
-+      equations
-+    '';
-+    homepage = "https://www.mcs.anl.gov/petsc/index.html";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ wucke13 ];
-+    platforms = platforms.all;
+   meta = with stdenv.lib; {
+     description = "A General Environment for the Treatment of Discrete Problems";
+     longDescription = ''
+-      GetDP is a free finite element solver using mixed elements to discretize de Rham-type complexes in one, two and three dimensions.
+-      The main feature of GetDP is the closeness between the input data defining discrete problems (written by the user in ASCII data files) and the symbolic mathematical expressions of these problems.
++      GetDP is a free finite element solver using mixed elements to discretize
++      de Rham-type complexes in one, two and three dimensions.  The main
++      feature of GetDP is the closeness between the input data defining
++      discrete problems (written by the user in ASCII data files) and the
++      symbolic mathematical expressions of these problems.
+     '';
+-    homepage = http://getdp.info/;
+-    license = stdenv.lib.licenses.gpl2Plus;
++    homepage = "http://getdp.info/";
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ wucke13 ];
+     platforms = platforms.linux;
    };
- }
