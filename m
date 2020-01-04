@@ -1,69 +1,37 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build LLDB in Android SDK failed: libssl and libcrypto not found
-Date: Sat, 04 Jan 2020 07:35:34 +0000
-Message-ID: <76925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: direnv-vim: hardcode the default path to direnv
+Date: Sat, 04 Jan 2020 07:41:17 +0000
+Message-ID: <76926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76925
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76926
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-LLDB is not provided by default in NixOS's Android SDK. On enabling this package, I found out that the `autopatchelf` command failed to discover `libssl` and `libcrypto`, resulting of the following trace.
-```
-setting RPATH to: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib
-searching for dependencies of /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/python2.7/lib-dynload/grp.so
-  libpython2.7.so.1.0 -> found: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/libpython2.7.so.1.0
-setting RPATH to: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib
-searching for dependencies of /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/python2.7/lib-dynload/unicodedata.so
-  libpython2.7.so.1.0 -> found: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/libpython2.7.so.1.0
-setting RPATH to: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib
-searching for dependencies of /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/python2.7/lib-dynload/_collections.so
-  libpython2.7.so.1.0 -> found: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/libpython2.7.so.1.0
-setting RPATH to: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib
-searching for dependencies of /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/python2.7/lib-dynload/_ssl.so
-  libssl.so.1.0.0 -> not found!
-  libcrypto.so.1.0.0 -> not found!
-  libpython2.7.so.1.0 -> found: /nix/store/cdcyz428v83ddh69r8vg3xh5ii9jnsd5-lldb-3.1.4508709/libexec/android-sdk/lldb/3.1/lib/libpython2.7.so.1.0
-builder for '/nix/store/l0j6acmvwgvykd0cfc83d33gip4ajaw2-lldb-3.1.4508709.drv' failed with exit code 1
-error: build of '/nix/store/l0j6acmvwgvykd0cfc83d33gip4ajaw2-lldb-3.1.4508709.drv' failed
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Create a `lldb.nix` file with the following content,
-```
-{ pkgs ? import <nixpkgs> {} }:
+###### Motivation for this change
 
-(pkgs.androidenv.composeAndroidPackages {
-  platformVersions = [ "28" ];
-  abiVersions = [ "x86" "x86_64"];
-  lldbVersions = [ "3.1.4508709" ];
-}).lldb
-```
-2. Build using `nix-build lldb.nix`.
+The plugin `direnv-vim` requires access to the binary `direnv`. This PR patches the plugin to hardcode the path to direnv as the default value for `g:direnv`.
 
-**Expected behavior**
-Result in installed derivation.
+###### Things done
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.87, NixOS, 19.09.1505.a7aa5dbb194 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(fazbdillah): `"nixos-19.09.1589.57b7b019812"`
- - channels(root): `"nixos-19.09.1505.a7aa5dbb194"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-attribute:
-- androidenv.composeAndroidPackages
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76925
+GitHub: https://github.com/NixOS/nixpkgs/pull/76926
+base-commit: bd62dd3bb37a5d9686a92e4be8a36d2e13637b2b
