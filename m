@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea-community: add darwin support
-Date: Sat, 28 Dec 2019 07:09:30 +0000
-Message-ID: <64467.c569393774@nixpkgs.nixlore.dev>
-In-Reply-To: <64467@nixpkgs.nixlore.dev>
-References: <64467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cling: init at 0.7.0
+Date: Sat, 04 Jan 2020 03:16:15 +0000
+Message-ID: <64319.c570751932@nixpkgs.nixlore.dev>
+In-Reply-To: <64319@nixpkgs.nixlore.dev>
+References: <64319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64467#issuecomment-569393774
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-570751932
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I would still like to get this working. I think the steps remaining are
 
-https://discourse.nixos.org/t/how-do-you-discover-the-override-attributes-for-a-derivation/5214/23
+1) Dig through Cling/clang options and figure out how to stop it from looking at impure paths
+2) Add all the necessary libs and symlink hacks to the derivation
+
+I don't have time in the immediate future to dig into this. Maybe I'll make another push once the exciting fix mentioned in https://github.com/jupyter-xeus/xeus-cling/issues/91 is released in Cling...
