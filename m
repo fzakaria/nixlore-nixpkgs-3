@@ -1,22 +1,46 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: fix cross compilation
-Date: Sat, 04 Jan 2020 17:55:34 +0000
-Message-ID: <76915.rc363047020@nixpkgs.nixlore.dev>
-In-Reply-To: <76915.patch.f6f8f0b75a40@nixpkgs.nixlore.dev>
-References: <76915@nixpkgs.nixlore.dev> <76915.patch.f6f8f0b75a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_12, go_1_13: skip TestExtraFiles on 32-bit arm
+Date: Sat, 04 Jan 2020 18:18:34 +0000
+Message-ID: <76944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76915#discussion_r363047020
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76944
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -163,8 +163,10 @@ stdenv.mkDerivation rec {
->    ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
->        "--cross-prefix=${stdenv.cc.targetPrefix}"
->        "--enable-cross-compile"
-> +      "--pkg-config=pkg-config" # Override ffmpeg's ./configure assumption that pkg-config is prefixed by the architecture. (e.g. aarch64-unknown-linux-gnu-pkg-config)
+###### Motivation for this change
 
-We should eventually prefix it, though. Fine for now.
+The test is known to be flaky in some environments, and I'm seeing it
+consistently in an armv7l-linux vm.
+
+Note that to test this the contents of the following PRs are required:
+ - https://github.com/NixOS/nixpkgs/pull/76810
+ - https://github.com/NixOS/nixpkgs/pull/76922
+
+And it will likely fail to build due to https://github.com/golang/go/issues/32738, which will be fixed in go 1.14.
+
+The patch to disable the test is duplicated to avoid a mass rebuild on other platforms.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (armv7l-linux vm)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76944
+base-commit: f0c39b4b633864d681de4b0ec8032418ca8d8838
