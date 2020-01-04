@@ -1,42 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add `pkgs.lib.encodeGNUCommandLine`
-Date: Sat, 04 Jan 2020 15:41:52 +0000
-Message-ID: <75539.c570795317@nixpkgs.nixlore.dev>
-In-Reply-To: <75539@nixpkgs.nixlore.dev>
-References: <75539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add GNU threading and Fortran libraries to MKL package
+Date: Sat, 04 Jan 2020 19:36:44 +0000
+Message-ID: <75526.merged.1578166604@nixpkgs.nixlore.dev>
+In-Reply-To: <75526@nixpkgs.nixlore.dev>
+References: <75526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75539#issuecomment-570795317
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75526
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar: A `systemd` service specification is one example of where you can use this:
-
-```nix
-{ config, lib, pkgs, ... }:
-
-let
-  cfg = config.services.example;
-
-  options = { inherit (cfg) host port; };
-
-in
-  { options.services.example = {
-      enable = lib.mkEnableOption "example";
-
-      host = lib.mkOption { ... };
-
-      port = lib.mkOption { ... };
-    };
-
-    config.systemd.services.example = lib.mkIf cfg.enable {
-      wantedBy = [ "multi-user.target" ];
-
-      script = ''
-        ${pkgs}/bin/example${lib.toGNUCommandLine options}
-      '';
-    };
-  }
-```
+Merged into master as 1c552615744a3206ecba7d8e0f3fbafb6b4d947c.
