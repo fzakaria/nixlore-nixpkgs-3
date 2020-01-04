@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow-bin build fails
-Date: Sat, 04 Jan 2020 15:11:40 +0000
-Message-ID: <73703.c570793005@nixpkgs.nixlore.dev>
-In-Reply-To: <73703@nixpkgs.nixlore.dev>
-References: <73703@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: libxslt-1.1.33: 1 advisory
+Date: Sat, 04 Jan 2020 21:24:21 +0000
+Message-ID: <73665.c570821195@nixpkgs.nixlore.dev>
+In-Reply-To: <73665@nixpkgs.nixlore.dev>
+References: <73665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73703#issuecomment-570793005
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73665#issuecomment-570821195
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's update tensorflow-bin to latest 1.x version; that is 1.15
-
-I think the issue should just read "tensorflow-bin: update to 1.15"
-
-cc @jyp @abbradar
+@vcunat That would be rather effortful to code. I'm currently going through old issues manually to find those which are not longer relevant.
