@@ -1,46 +1,31 @@
 From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zerotierone: fix cross compilation
-Date: Sat, 04 Jan 2020 01:31:02 +0000
-Message-ID: <76916.patch.44d0aed67797@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zerotierone: add danielfullmer as maintainer
+Date: Sat, 04 Jan 2020 01:31:03 +0000
+Message-ID: <76916.patch.7fffda016c81@nixpkgs.nixlore.dev>
 In-Reply-To: <76916@nixpkgs.nixlore.dev>
 References: <76916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76916/commits/44d0aed67797a35c68a28f9a1a618dd2ee8be4a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76916/commits/7fffda016c81689dfc7b037eaf729762dc0a2a74
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/zerotierone/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/zerotierone/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-index 58f2e8160086..b43626ed30e4 100644
+index b43626ed30e4..dd4b9aed4889 100644
 --- a/pkgs/tools/networking/zerotierone/default.nix
 +++ b/pkgs/tools/networking/zerotierone/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, openssl, lzo, zlib, iproute, which, ronn }:
-+{ stdenv, buildPackages, fetchFromGitHub, openssl, lzo, zlib, iproute, ronn }:
- 
- stdenv.mkDerivation rec {
-   pname = "zerotierone";
-@@ -20,11 +20,14 @@ stdenv.mkDerivation rec {
- 
-       patchShebangs ./doc/build.sh
-       substituteInPlace ./doc/build.sh \
--        --replace '/usr/bin/ronn' '${ronn}/bin/ronn' \
--        --replace 'ronn -r' '${ronn}/bin/ronn -r'
-+        --replace '/usr/bin/ronn' '${buildPackages.ronn}/bin/ronn' \
-   '';
- 
--  buildInputs = [ openssl lzo zlib iproute which ronn ];
-+
-+  nativeBuildInputs = [ ronn ];
-+  buildInputs = [ openssl lzo zlib iproute ];
-+
-+  enableParallelBuilding = true;
- 
-   installPhase = ''
-     install -Dt "$out/bin/" zerotier-one
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     description = "Create flat virtual Ethernet networks of almost unlimited size";
+     homepage = https://www.zerotier.com;
+     license = licenses.bsl11;
+-    maintainers = with maintainers; [ sjmackenzie zimbatm ehmry obadz ];
++    maintainers = with maintainers; [ sjmackenzie zimbatm ehmry obadz danielfullmer ];
+     platforms = platforms.x86_64 ++ platforms.aarch64;
+   };
+ }
