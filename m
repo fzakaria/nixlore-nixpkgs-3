@@ -1,36 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texmaker: 5.0.3 -> 5.0.4
-Date: Sat, 04 Jan 2020 19:19:57 +0000
-Message-ID: <76949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texmaker: 5.0.3 -> 5.0.4
+Date: Sat, 04 Jan 2020 19:19:58 +0000
+Message-ID: <76949.patch.457b17cf2184@nixpkgs.nixlore.dev>
+In-Reply-To: <76949@nixpkgs.nixlore.dev>
+References: <76949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76949/commits/457b17cf21846067917bb7fb9a6bace9312d9100
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor update. Changelog: https://www.xm1math.net/texmaker/log.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76949
-base-commit: 63834d63da872a524af4ee43dd25600ffe69618a
+ pkgs/applications/editors/texmaker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/texmaker/default.nix b/pkgs/applications/editors/texmaker/default.nix
+index 71043cb78fe1..c45025dd80cc 100644
+--- a/pkgs/applications/editors/texmaker/default.nix
++++ b/pkgs/applications/editors/texmaker/default.nix
+@@ -2,11 +2,11 @@
+ 
+ mkDerivation rec {
+   pname = "texmaker";
+-  version = "5.0.3";
++  version = "5.0.4";
+ 
+   src = fetchurl {
+     url = "http://www.xm1math.net/texmaker/${pname}-${version}.tar.bz2";
+-    sha256 = "0vrj9w5lk3vf6138n5bz8phmy3xp5kv4dq1rgirghcf4hbxdyx30";
++    sha256 = "1qnh5g8zkjpjmw2l8spcynpfgs3wpcfcla5ms2kkgvkbdlzspqqx";
+   };
+ 
+   buildInputs = [ qtbase qtscript poppler zlib ];
