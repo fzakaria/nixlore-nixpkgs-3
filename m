@@ -1,39 +1,55 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-plugins: direnv-vim: hardcode the default path to direnv
-Date: Sat, 04 Jan 2020 19:39:13 +0000
-Message-ID: <76951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-plugins: direnv-vim: hardcode the default path to direnv (#76926)
+Date: Sat, 04 Jan 2020 19:39:14 +0000
+Message-ID: <76951.patch.5c87a638062f@nixpkgs.nixlore.dev>
+In-Reply-To: <76951@nixpkgs.nixlore.dev>
+References: <76951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76951/commits/5c87a638062f71a32847bc20b11264e3d95bc2ac
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The plugin `direnv-vim` requires access to the binary `direnv`. This PR patches the plugin to hardcode the path to direnv as the default value for `g:direnv`.
-
-Backporting https://github.com/NixOS/nixpkgs/pull/76926
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 2f22e67c994653171ce5f0d6ac2f6b89fbf9b27d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76951
-base-commit: 54c9e1f53a75c470bf944696af7a34623297b9dc
+ pkgs/misc/vim-plugins/overrides.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index d5a1ed67665b..3200d0e5f007 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -14,12 +14,15 @@
+ # coc-go dependency
+ , go
+ 
+-# vim-go denpencies
++# vim-go dependencies
+ , asmfmt, delve, errcheck, godef, golint
+ , gomodifytags, gotags, gotools, go-motion
+ , gnused, reftools, gogetdoc, gometalinter
+ , impl, iferr, gocode, gocode-gomod, go-tools
+ 
++# direnv-vim dependencies
++, direnv
++
+ # vCoolor dependency
+ , gnome3
+ }:
+@@ -108,6 +111,14 @@ self: super: {
+     '';
+   });
+ 
++  direnv-vim = super.direnv-vim.overrideAttrs(oa: {
++    preFixup = oa.preFixup or "" + ''
++      substituteInPlace $out/share/vim-plugins/direnv-vim/autoload/direnv.vim \
++        --replace "let s:direnv_cmd = get(g:, 'direnv_cmd', 'direnv')" \
++          "let s:direnv_cmd = get(g:, 'direnv_cmd', '${lib.getBin direnv}/bin/direnv')"
++    '';
++  });
++
+   clighter8 = super.clighter8.overrideAttrs(old: {
+     preFixup = ''
+       sed "/^let g:clighter8_libclang_path/s|')$|${llvmPackages.clang.cc.lib}/lib/libclang.so')|" \
