@@ -1,46 +1,32 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tsocks: Add types to the options
-Date: Sat, 04 Jan 2020 16:02:42 +0000
-Message-ID: <76939.patch.caa9ce1caac4@nixpkgs.nixlore.dev>
-In-Reply-To: <76939@nixpkgs.nixlore.dev>
-References: <76939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash_unit: init at 1.6.1
+Date: Sat, 04 Jan 2020 16:43:41 +0000
+Message-ID: <76941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76939/commits/caa9ce1caac4b6e0e91f5693195345bfcb1be583
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76941
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/torify.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/security/torify.nix b/nixos/modules/services/security/torify.nix
-index 08da726437ea..39551190dd33 100644
---- a/nixos/modules/services/security/torify.nix
-+++ b/nixos/modules/services/security/torify.nix
-@@ -25,6 +25,7 @@ in
-     services.tor.tsocks = {
- 
-       enable = mkOption {
-+        type = types.bool;
-         default = false;
-         description = ''
-           Whether to build tsocks wrapper script to relay application traffic via Tor.
-@@ -40,6 +41,7 @@ in
-       };
- 
-       server = mkOption {
-+        type = types.str;
-         default = "localhost:9050";
-         example = "192.168.0.20";
-         description = ''
-@@ -48,6 +50,7 @@ in
-       };
- 
-       config = mkOption {
-+        type = types.lines;
-         default = "";
-         description = ''
-           Extra configuration. Contents will be added verbatim to TSocks
+Make the `bash_unit` testing framework available via Nix.
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76941
+base-commit: a54461f7a1bc28bb082d7fb9ce3f2c178f854c5d
