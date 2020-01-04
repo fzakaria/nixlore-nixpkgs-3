@@ -1,17 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "izuk" <izuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asus-wmi-sensors: init at 0.0.1
-Date: Sat, 04 Jan 2020 11:42:15 +0000
-Message-ID: <75885.c570778544@nixpkgs.nixlore.dev>
-In-Reply-To: <75885@nixpkgs.nixlore.dev>
-References: <75885@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: Failed to initialize a valid firewall backend
+Date: Sat, 04 Jan 2020 15:24:04 +0000
+Message-ID: <75878.c570793899@nixpkgs.nixlore.dev>
+In-Reply-To: <75878@nixpkgs.nixlore.dev>
+References: <75878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75885#issuecomment-570778544
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75878#issuecomment-570793899
+X-GitHub-Login: izuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@voanhduy1512 hey, I've been looking exactly for it ;) could you please share how are you enabling it in your configuration.nix to make it work?
-
-Thanks
+I've confirmed that the overlay in https://github.com/NixOS/nixpkgs/issues/75878#issuecomment-569331811 works.
