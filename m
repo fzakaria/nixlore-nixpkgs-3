@@ -1,21 +1,32 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: fix cross compilation
-Date: Sat, 04 Jan 2020 07:13:20 +0000
-Message-ID: <76915.c570763332@nixpkgs.nixlore.dev>
-In-Reply-To: <76915@nixpkgs.nixlore.dev>
-References: <76915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.xmodem: init at 0.4.5
+Date: Sat, 04 Jan 2020 07:22:03 +0000
+Message-ID: <76924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76915#issuecomment-570763332
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76924
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92
+###### Motivation for this change
+Add the python xmodem module for future modules and applications which depend on it.
 
-I've replaced the patch step for ./configure with something a little nicer--just setting `--pkg-config=pkg-config`.
+###### Things done
 
-It appears at least that debian and ubuntu use these prefixed pkg-configs. Notice `aarch64-unknown-linux-gnu-pkg-config` in https://packages.debian.org/sid/arm64/pkg-config/filelist
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It's unclear to me what the "right" way to do this is. Is ffmpeg in the wrong here, and if so is there some document we could point to that says so? Maybe ffmpeg could do a conditional check for the prefixed version, and then fall back to just `pkg-config`? In the absense of some more official standard, maybe they just assume distros would set the `--pkg-config` flag themselves.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76924
+base-commit: 87592031a398299baa8ddf4c0d8cf594a09b7627
