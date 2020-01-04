@@ -1,40 +1,46 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tsocks: Add types to the options
-Date: Sat, 04 Jan 2020 16:02:41 +0000
-Message-ID: <76939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tsocks: Add types to the options
+Date: Sat, 04 Jan 2020 16:02:42 +0000
+Message-ID: <76939.patch.caa9ce1caac4@nixpkgs.nixlore.dev>
+In-Reply-To: <76939@nixpkgs.nixlore.dev>
+References: <76939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76939/commits/caa9ce1caac4b6e0e91f5693195345bfcb1be583
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In response to #76184.
-
-###### Things done
-Type-infer the options, trying to be most reasonable.
-`enable` is treated as a boolean in the code.
-`server` has to be a string and it doesn't make sense to merge multiple values.
-`config` is text. Oddly enough the existing code causes a merge with any user-selected value under the deprecated `types.string` rules. I decided `types.lines` was a safe enough replacement since blank lines aren't significant in the tsocks.conf format.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) **don't think there are any**
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` **inapplicable**
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) **inapplicable**
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after) **inapplicable**
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-**unclear**: Module is deprecated and abandonned.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76939
-base-commit: cef68c4580f1d5bb648d0c7ce969f696fa1a2459
+ nixos/modules/services/security/torify.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/security/torify.nix b/nixos/modules/services/security/torify.nix
+index 08da726437ea..39551190dd33 100644
+--- a/nixos/modules/services/security/torify.nix
++++ b/nixos/modules/services/security/torify.nix
+@@ -25,6 +25,7 @@ in
+     services.tor.tsocks = {
+ 
+       enable = mkOption {
++        type = types.bool;
+         default = false;
+         description = ''
+           Whether to build tsocks wrapper script to relay application traffic via Tor.
+@@ -40,6 +41,7 @@ in
+       };
+ 
+       server = mkOption {
++        type = types.str;
+         default = "localhost:9050";
+         example = "192.168.0.20";
+         description = ''
+@@ -48,6 +50,7 @@ in
+       };
+ 
+       config = mkOption {
++        type = types.lines;
+         default = "";
+         description = ''
+           Extra configuration. Contents will be added verbatim to TSocks
