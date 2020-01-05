@@ -1,31 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CRAN packages have no description
-Date: Sun, 05 Jan 2020 23:11:42 +0000
-Message-ID: <76999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.npy: init at unstable-2019-04-02
+Date: Sun, 05 Jan 2020 23:21:30 +0000
+Message-ID: <77000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76999
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77000
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-All rPackages from `cran-packages.nix` missing a `description` and `longDescription`.
+###### Things done
 
-https://nixos.org/nixos/packages.html?channel=nixos-19.09&query=rPackages
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [NA] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The CRAN website provides a description, but it's sometimes very long.
+###### Notify maintainers
 
-For example:
-
-[fortunes](https://cran.r-project.org/web/packages/fortunes/index.html): "A collection of fortunes from the R community." (perfect for `description`)
-[abc](https://cran.r-project.org/web/packages/abc/index.html): "Implements several ABC algorithms for performing parameter estimation, model selection, and goodness-of-fit. Cross-validation tools are also available for measuring the accuracy of ABC estimates, and to calculate the misclassification probabilities of different models." (very long, maybe OK for `longDescription`. maye split by '.' and use the first sentence for `description`? might be better than nothing)
-
-Perfect would be if they provide a short and long description as structured data.
-
-cc @jabranham
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76999
+GitHub: https://github.com/NixOS/nixpkgs/pull/77000
+base-commit: 9a0e92512c8aa27828447bad1d8c13f4979dff0c
