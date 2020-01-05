@@ -1,15 +1,30 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix scikit-build by removing no longer needed patch.
-Date: Sun, 05 Jan 2020 19:52:05 +0000
-Message-ID: <76993.c570941702@nixpkgs.nixlore.dev>
-In-Reply-To: <76993@nixpkgs.nixlore.dev>
-References: <76993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
+Date: Sun, 05 Jan 2020 19:55:47 +0000
+Message-ID: <76857.rc363113586@nixpkgs.nixlore.dev>
+In-Reply-To: <76857.patch.de5f73d434dd@nixpkgs.nixlore.dev>
+References: <76857@nixpkgs.nixlore.dev> <76857.patch.de5f73d434dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76993#issuecomment-570941702
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363113586
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mildlyincompetent You are correct. I upstreamed the patch (scikit-build/scikit-build#385) and it was included in the release 0.9.0, so it is no longer needed. Thank you for fixing this.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -87,31 +90,70 @@ rec {
+> [...]
+> -        if isAttrs x || isFunction x then
+> -          let key = "${parentKey}:anon-${toString n}"; in
+> -          unifyModuleSyntax file key (applyIfFunction key x args)
+> -        else
+> -          let file = toString x; key = toString x; in
+> -          unifyModuleSyntax file key (applyIfFunction key (import x) args));
+> -    in
+> -      builtins.genericClosure {
+
+So it looks like `filterAttrs` wasn't the problem.
+Perhaps `genericClosure` speeds things up in the old implementation?
+
+The new implementation still computes a closure; just on a smaller relation. Did you try implementing it with `genericClosure`?
