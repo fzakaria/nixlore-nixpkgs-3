@@ -1,15 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmahjongg: init at 19.08.3
-Date: Sun, 05 Jan 2020 12:22:06 +0000
-Message-ID: <76508.c570906935@nixpkgs.nixlore.dev>
-In-Reply-To: <76508@nixpkgs.nixlore.dev>
-References: <76508@nixpkgs.nixlore.dev>
+Subject: Re: anki no longer starts
+Date: Sun, 05 Jan 2020 13:09:31 +0000
+Message-ID: <76252.c570911213@nixpkgs.nixlore.dev>
+In-Reply-To: <76252@nixpkgs.nixlore.dev>
+References: <76252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76508#issuecomment-570906935
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76252#issuecomment-570911213
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build kdeApplications.kmahjongg
+Was this not fixed by https://github.com/NixOS/nixpkgs/pull/76283?
