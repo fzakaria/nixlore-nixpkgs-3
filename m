@@ -1,49 +1,42 @@
-From: "lodi" <anthony.lodi@gmail.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] idris2: 751fd1f -> 884d4ad
-Date: Sun, 05 Jan 2020 05:57:49 +0000
-Message-ID: <76971.patch.28568f94e446@nixpkgs.nixlore.dev>
-In-Reply-To: <76971@nixpkgs.nixlore.dev>
-References: <76971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glibc: fix cross compilation build failure
+Date: Sun, 05 Jan 2020 07:07:34 +0000
+Message-ID: <76972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76971/commits/28568f94e4467f324a876afc2c7afa4ff1f85f5d
-X-GitHub-Login: lodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76972
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/idris2/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-index b66897204adb..5c32753e5ba0 100644
---- a/pkgs/development/compilers/idris2/default.nix
-+++ b/pkgs/development/compilers/idris2/default.nix
-@@ -2,6 +2,7 @@
- 
- { stdenv, fetchFromGitHub, makeWrapper, runCommand
- , idris, chez, racket, chickenPkgs
-+, clang, gmp
- }:
- 
- stdenv.mkDerivation rec {
-@@ -11,13 +12,14 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "edwinb";
-     repo = "Idris2";
--    rev = "751fd1f36a55dfe17eccd4732d603796e1705ab";
--    sha256 = "097wyj8k4aavsw8b11gq1dgcjsycw2zf9vhzrazzjmxmpcyh1sz3";
-+
-+    rev = "884d4adad22c9fa014236e1c8ae56da8f18b48b2";
-+    sha256 = "0djwx1janzchpm887yw45zxcfppa23nsyhhb9nhgb7x041wcr5my";
-   };
- 
--  version = "2020-01-11";
-+  version = "2020-04-16";
- 
--  nativeBuildInputs = [ idris makeWrapper ];
-+  nativeBuildInputs = [ idris makeWrapper clang gmp ];
- 
-   propagatedBuildInputs =
-     [ chez
+Fix cross compiled glibc which fails due to warnings. I don't know why these warnings only show up in cross compilation, but it lets us avoid a mass rebuild of glibc.
+
+Tested on an x86_64 builder
+- [x] pkgsCross.riscv64.hello
+- [x] pkgsCross.aarch64-multiplatform.hello
+- [x] pkgsCross.armv7l-hf-multiplatform.hello
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76972
+base-commit: 961d0cf9f5f5e762eacb1ceda10d45cd35a81662
