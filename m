@@ -1,19 +1,34 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitea: backport latest releases to release-19.09
-Date: Sun, 05 Jan 2020 14:00:28 +0000
-Message-ID: <76983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] greybird: 3.22.10 -> 3.22.11
+Date: Sun, 05 Jan 2020 14:06:33 +0000
+Message-ID: <76984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76983
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76984
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gitea upstream [does not backport security fixes to old version branches.](https://discourse.gitea.io/t/security-maintenance-backporting-policy/1772/2) So the 1.9.x version currently present in release-19.09 is likely to contain several known bugs.
-I suggest backporting the 1.10.x releases to NixOS stable as well. Alternatively, security patches could be picked and backported individually, but that's probably too much effort for avoiding a minor release bump.
+###### Motivation for this change
 
-/cc @disassembler @kolaente
+- update to version [3.22.11](https://github.com/shimmerproject/Greybird/releases/tag/v3.22.11)
+- build system ported to meson
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76983
+GitHub: https://github.com/NixOS/nixpkgs/pull/76984
+base-commit: 177ab0e01e4183bf47dc3805d148970409cce23d
