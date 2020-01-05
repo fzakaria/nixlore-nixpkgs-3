@@ -1,25 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fragments: init at 1.3
-Date: Sun, 05 Jan 2020 01:18:00 +0000
-Message-ID: <56793.rc363063634@nixpkgs.nixlore.dev>
-In-Reply-To: <56793.rc363060509@nixpkgs.nixlore.dev>
-References: <56793@nixpkgs.nixlore.dev> <56793.rc363060509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitool: init at A55 and 0.27.0
+Date: Sun, 05 Jan 2020 16:40:28 +0000
+Message-ID: <57034.rc363104070@nixpkgs.nixlore.dev>
+In-Reply-To: <57034.patch.65a2c708e796@nixpkgs.nixlore.dev>
+References: <57034@nixpkgs.nixlore.dev> <57034.patch.65a2c708e796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56793#discussion_r363063634
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57034#discussion_r363104070
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/fragments/default.nix b/pkgs/applications/networking/p2p/fragments/default.nix
-> @@ -0,0 +1,56 @@
-> +{ stdenv, fetchgit, meson, ninja, cmake, desktop-file-utils, automake, autoconf, libtool, libevent, openssl, zlib, pkgconfig, libgee, curl, vala, glib, python3, gtk3, libhandy, hicolor-icon-theme, wrapGAppsHook }:
+> diff --git a/pkgs/tools/system/uefitool/common.nix b/pkgs/tools/system/uefitool/common.nix
+> @@ -0,0 +1,37 @@
+> [...]
 > +
 > +stdenv.mkDerivation rec {
-> +  pname = "fragments";
-> +  version = "1.3";
-> +
-> +  src = fetchgit {
+> +  passthru = {
+> +    inherit version;
+> +    inherit sha256;
+> +    inherit installFiles;
+> +  };
+> +  name = "uefitool-${version}";
 
-`fetchFromGitLab` does not support submodules. Though, apparently, they are no longer used.
+```suggestion
+  pname = "uefitool";
+  inherit version;
+```
