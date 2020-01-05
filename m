@@ -1,19 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-graphics-compiler: 1.0.2878 -> 1.0.3041
-Date: Sun, 05 Jan 2020 03:21:55 +0000
-Message-ID: <76286.r338379213@nixpkgs.nixlore.dev>
-In-Reply-To: <76286@nixpkgs.nixlore.dev>
-References: <76286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ksudoku: init at 19.08.3
+Date: Sun, 05 Jan 2020 08:42:34 +0000
+Message-ID: <76513.c570890042@nixpkgs.nixlore.dev>
+In-Reply-To: <76513@nixpkgs.nixlore.dev>
+References: <76513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76286#pullrequestreview-338379213
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76513#issuecomment-570890042
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+@GrahamcOfBorg build kdeApplications.ksudoku
