@@ -1,17 +1,19 @@
-From: "thoferon" <thoferon@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IndexDB still broken on Firefox 71
-Date: Sun, 05 Jan 2020 08:07:54 +0000
-Message-ID: <76899.c570888159@nixpkgs.nixlore.dev>
-In-Reply-To: <76899@nixpkgs.nixlore.dev>
-References: <76899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onefetch: 2.1.0 -> 2.2.0
+Date: Sun, 05 Jan 2020 08:36:09 +0000
+Message-ID: <76964.r338387317@nixpkgs.nixlore.dev>
+In-Reply-To: <76964@nixpkgs.nixlore.dev>
+References: <76964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76899#issuecomment-570888159
-X-GitHub-Login: thoferon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76964#pullrequestreview-338387317
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just to confirm this is compatible with your profile right?
+Approved.
 
-Yes, my profile was still there after the upgrade.
+diff LGTM
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
