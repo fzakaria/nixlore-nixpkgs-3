@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: gcc-6.5.0: 2 advisories
-Date: Sat, 04 Jan 2020 21:30:59 +0000
-Message-ID: <73632.closed.1578173459@nixpkgs.nixlore.dev>
-In-Reply-To: <73632@nixpkgs.nixlore.dev>
-References: <73632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] HaskellNet, HaskellNet-SSL: jailbreak to fix dependencies versions
+Date: Sun, 05 Jan 2020 13:38:53 +0000
+Message-ID: <73913.c570913409@nixpkgs.nixlore.dev>
+In-Reply-To: <73913@nixpkgs.nixlore.dev>
+References: <73913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73632
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73913#issuecomment-570913409
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing because of inactivity.
