@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
-Date: Sun, 05 Jan 2020 17:03:54 +0000
-Message-ID: <76857.rc363105280@nixpkgs.nixlore.dev>
-In-Reply-To: <76857.rc363084349@nixpkgs.nixlore.dev>
-References: <76857@nixpkgs.nixlore.dev> <76857.rc363084349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.colormath: init at 3.0.0
+Date: Sun, 05 Jan 2020 17:08:19 +0000
+Message-ID: <76962.c570929719@nixpkgs.nixlore.dev>
+In-Reply-To: <76962@nixpkgs.nixlore.dev>
+References: <76962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363105280
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76962#issuecomment-570929719
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -87,31 +90,70 @@ rec {
-> [...]
-> +        let
-> +          moduleKey = m: if isString m then toString modulesPath + "/" + m else toString m;
-> +          disabledKeys = map moduleKey disabled;
-> +          # Takes a recursive `keys` set as described in collectStructuredModules and flattens
-> +          # it out to a direct `key -> module` mapping while also filtering disabled
-> +          # keys
-> +          flattenKeys = keys:
-> +            let included = filterAttrs (key: value: ! elem key disabledKeys) keys;
+Ok cool, I think I squashed my commits. Although now your suggestions are new commits. I'll try to squash those, too, if I can figure it out. 
 
-Ah nice, didn't even occur to me
+I don't know why this suddenly has all the tags ever, and 15 new reviewers. That can't be right.
