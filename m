@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
-Date: Sun, 05 Jan 2020 20:51:00 +0000
-Message-ID: <76857.rc363116129@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2020 20:57:08 +0000
+Message-ID: <76857.rc363116420@nixpkgs.nixlore.dev>
 In-Reply-To: <76857.rc363113586@nixpkgs.nixlore.dev>
 References: <76857@nixpkgs.nixlore.dev> <76857.rc363113586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363116129
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363116420
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,14 @@ Content-Transfer-Encoding: 8bit
 > -    in
 > -      builtins.genericClosure {
 
-I don't think deduplication was the only reason to use `genericClosure`.
-In both the old and the new implementation, we can rely on computing the `disabledKeys` once. 
+Ah yes I see what you mean now. The problem with that is that `disabledModules` can appear arbitrarily deep in the import graph. As a controversial example, a module `foo.nix` could contain
 
-The old implementation applied `disabledKeys` too late; after forgetting the import graph by computing the closure.
+```nix
+{
+  imports = [
+    { disabledModules = [ "foo.nix" ]; }
+  ];
+}
+```
 
-Your new code uses `disabledModules` during the closure computation (`flattenKeys`).
-This seems to be equivalent applying `disabledKeys` *before* the closure computation. If I understand correctly, what we want is the `closure of ( imports minus disabled )`, rather than `( closure of imports ) minus disabled`.
-
-So it seems like `genericClosure` can actually be used in your new code, by filtering out disabled modules in the `operator`.
-
-If I got this completely wrong, please clarify how it should be decided that a module is disabled or not depending on how many times it occurs.
+We can't know about the fact that `foo.nix` is disabled until we loaded its imports.
