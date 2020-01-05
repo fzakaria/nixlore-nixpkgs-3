@@ -1,38 +1,31 @@
-From: "kjuvi" <quentin.vaucher@protonmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] formatter: 0.3.1 -> 0.3.2
-Date: Sun, 05 Jan 2020 20:01:51 +0000
-Message-ID: <76995.patch.0b66e714a63a@nixpkgs.nixlore.dev>
-In-Reply-To: <76995@nixpkgs.nixlore.dev>
-References: <76995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
+Date: Sun, 05 Jan 2020 20:05:38 +0000
+Message-ID: <76857.rc363114063@nixpkgs.nixlore.dev>
+In-Reply-To: <76857.rc363113586@nixpkgs.nixlore.dev>
+References: <76857@nixpkgs.nixlore.dev> <76857.rc363113586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76995/commits/0b66e714a63afd0ef2478c9eee49bcc95c342ee3
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363114063
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/formatter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -87,31 +90,70 @@ rec {
+> [...]
+> -        if isAttrs x || isFunction x then
+> -          let key = "${parentKey}:anon-${toString n}"; in
+> -          unifyModuleSyntax file key (applyIfFunction key x args)
+> -        else
+> -          let file = toString x; key = toString x; in
+> -          unifyModuleSyntax file key (applyIfFunction key (import x) args));
+> -    in
+> -      builtins.genericClosure {
 
-diff --git a/pkgs/applications/misc/formatter/default.nix b/pkgs/applications/misc/formatter/default.nix
-index 7cb1e7dfebba..b777c3b72e72 100644
---- a/pkgs/applications/misc/formatter/default.nix
-+++ b/pkgs/applications/misc/formatter/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "formatter";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "Djaler";
-     repo = "Formatter";
-     rev = version;
--    sha256 = "1ghxd2h0pklhlrjslfr46vza1kjsm3mr0sdzzjiqi9jd6hddnk7i";
-+    sha256 = "0da1dvzsvbwg1ys19yf0n080xc0hjwin9zacjndb24jvphy3bxql";
-   };
- 
-   patches = [
+`genericClosure` was used it because it deduplicates modules occuring multiple times with the same key automatically which was possible in the old implementation because it doesn't matter how many times a module occured.
+
+However now with a recursive `disabledModules` it does, because depending on how many times it occurs, it should be disabled or not.
+
+So instead of using `genericClosure` to transform `list of modules -> list of all unique modules recursively`, I use `collectStructuredModules` to extract the full structure of the imports recursively, then filtering out subtrees that are disabled by key, and only then deduplicating multiple same keys.
