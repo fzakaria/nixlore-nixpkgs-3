@@ -1,56 +1,40 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parinfer-rust: 0.3.1 -> 0.4.2
-Date: Sun, 05 Jan 2020 00:38:19 +0000
-Message-ID: <76961.patch.0283016f37de@nixpkgs.nixlore.dev>
-In-Reply-To: <76961@nixpkgs.nixlore.dev>
-References: <76961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.colormath: init at 3.0.0
+Date: Sun, 05 Jan 2020 00:49:41 +0000
+Message-ID: <76962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76961/commits/0283016f37de418b08553c55b767ca76dd667b00
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76962
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parinfer-rust/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/parinfer-rust/default.nix b/pkgs/development/tools/parinfer-rust/default.nix
-index fac5b8e58309..0d7c806d2f46 100644
---- a/pkgs/development/tools/parinfer-rust/default.nix
-+++ b/pkgs/development/tools/parinfer-rust/default.nix
-@@ -1,21 +1,29 @@
--{ stdenv, rustPlatform, fetchFromGitHub }:
-+{ stdenv, rustPlatform, fetchFromGitHub, llvmPackages }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "parinfer-rust";
--  version = "0.3.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "eraserhd";
-     repo = "parinfer-rust";
-     rev = "v${version}";
--    sha256 = "0w7fcg33k8k16q8wzax44ck8csa2dr7bmwcz1g57dz33vhxi8ajc";
-+    sha256 = "1k2kr1zlxx3w3kwb634kngzx8vl5iif1yr6zk2xh46gjwqb3223l";
-   };
- 
--  cargoSha256 = "17fkzpvfaxixllr9nxx7dnpqxkiighggryxf30j3lafghyrx987f";
-+  cargoSha256 = "0i5wy15w985nxwl4b6rzb06hchzjwph6ygzjkkmigm9diw9jcycn";
-+
-+  buildInputs = [ llvmPackages.libclang llvmPackages.clang ];
-+  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
- 
-   postInstall = ''
-     mkdir -p $out/share/kak/autoload/plugins
-     cp rc/parinfer.kak $out/share/kak/autoload/plugins/
-+
-+    rtpPath=$out/share/vim-plugins/parinfer-rust
-+    mkdir -p $rtpPath/plugin
-+    sed "s,let s:libdir = .*,let s:libdir = '${placeholder "out"}/lib'," \
-+      plugin/parinfer.vim >$rtpPath/plugin/parinfer.vim
-   '';
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+
+Add a new python package: colormath
+
+###### Things done
+
+Just added the new package. 
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/76962
+base-commit: 80223b04c827480ffbd14a176aa812f30943a64b
