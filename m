@@ -1,69 +1,77 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Elyhaka" <57923898+Elyhaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdm: refactor to properly handle wayland sessions
-Date: Sun, 05 Jan 2020 14:14:00 +0000
-Message-ID: <76985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdm: refactor to properly handle wayland sessions
+Date: Sun, 05 Jan 2020 14:14:01 +0000
+Message-ID: <76985.patch.d18ac2bca18e@nixpkgs.nixlore.dev>
+In-Reply-To: <76985@nixpkgs.nixlore.dev>
+References: <76985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985/commits/d18ac2bca18eb0b3f77511f74f192453c7184b67
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR tries to address issue #76169.
-
-It is a draft PR since I'm currently stuck on using `systemd.packages` as mentioned by @hedning [here](https://github.com/NixOS/nixpkgs/issues/76169#issuecomment-569458028).
-
-Here is the current state of this PR :
-
- - **What works** :
-
-   - Listing GNOME session only if user explicitly enables it or if users enable `desktopManager.gnome3`
-   - Listing Wayland sessions
-
-    _If you're using a wayland compositor (like Sway) and you want to use GDM, then it works correctly in the current state._
-
- - **What does not work** :
-
-    Having those 2 options enabled :
-    ```
-     displayManager.gdm.enable = true;
-     desktopManager.gnome3.enable = true;
-   ```
-
-I have the feeling it is due to the duplication of `gnome-session` (one with the exposing session file flag, the other one not) in `systemd.packages` :
-
-```
-$ nixos-option systemd.packages
-Value:
-[
-  «derivation /nix/store/(hash of not exposed one)-gnome-session-3.34.2.drv»
-  «derivation /nix/store/(hash of exposed one)-gnome-session-3.34.2.drv»
-]
-```
-
-I'm opening this PR to seek help of where I should be heading to from this point. It clearly is a naive implementation, and if you believe this is not the way it should be fixed we can simply dismiss this PR :).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @lethalman @jtojnar @hedning @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76985
-base-commit: c438ce12a858f24c1a2479213eaab751da45fa50
+ .../modules/services/x11/desktop-managers/gnome3.nix  |  2 +-
+ nixos/modules/services/x11/display-managers/gdm.nix   |  4 ++++
+ pkgs/desktops/gnome-3/core/gnome-session/default.nix  | 11 +++++++++++
+ 3 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 6d9bd284bc72..60b9a7eed869 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -144,7 +144,7 @@ in
+       services.gnome3.core-shell.enable = true;
+       services.gnome3.core-utilities.enable = mkDefault true;
+ 
+-      services.xserver.displayManager.sessionPackages = [ pkgs.gnome3.gnome-session ];
++      services.xserver.displayManager.sessionPackages = [ pkgs.gnome3.gnome-session.sessions ];
+ 
+       environment.extraInit = ''
+         ${concatMapStrings (p: ''
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 2f8c8cc90137..325023f4121a 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -174,6 +174,10 @@ in
+       "f /run/gdm/.config/gnome-initial-setup-done 0711 gdm gdm - yes"
+     ];
+ 
++    # Otherwise GDM will not be able to start correctly and display Wayland sessions
++    systemd.packages = with pkgs.gnome3; [ gnome-session gnome-shell ];
++    environment.systemPackages = [ pkgs.gnome3.adwaita-icon-theme ];
++
+     systemd.services.display-manager.wants = [
+       # Because sd_login_monitor_new requires /run/systemd/machines
+       "systemd-machined.service"
+diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+index 459512017c5d..3df78b88090f 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-session/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+@@ -6,6 +6,8 @@ stdenv.mkDerivation rec {
+   pname = "gnome-session";
+   version = "3.34.2";
+ 
++  outputs = ["out" "sessions"];
++
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-session/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+     sha256 = "1qgqp97f8k2zi2ydvhds14zsjzfj7cv521r6wx5sw0qacn0p7dwb";
+@@ -50,6 +52,15 @@ stdenv.mkDerivation rec {
+       --suffix XDG_CONFIG_DIRS : "${gnome3.gnome-settings-daemon}/etc/xdg"
+   '';
+ 
++  # We move the GNOME sessions to another output since gnome-session is a dependency of
++  # GDM itself. If we do not hide them, it will show broken GNOME sessions when GDM is
++  # enabled without proper GNOME installation.
++  postInstall = ''
++    mkdir $sessions
++    moveToOutput share/wayland-sessions "$sessions"
++    moveToOutput share/xsessions "$sessions"
++  '';
++
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = "gnome-session";
