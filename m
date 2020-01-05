@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add authentication option
-Date: Fri, 03 Jan 2020 13:16:52 +0000
-Message-ID: <68353.c570569117@nixpkgs.nixlore.dev>
-In-Reply-To: <68353@nixpkgs.nixlore.dev>
-References: <68353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v8: add pkgconfig file
+Date: Sun, 05 Jan 2020 16:25:39 +0000
+Message-ID: <68292.c570926482@nixpkgs.nixlore.dev>
+In-Reply-To: <68292@nixpkgs.nixlore.dev>
+References: <68292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68353#issuecomment-570569117
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68292#issuecomment-570926482
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi sorry for the delay on this. We're scheduling a call to discuss the best way forward. More details to come.
+:confused: has anyone had this working for them? For me, `pkg-config --modversion v8` gives me `Libs field occurs twice in '/nix/store/sbp7780f54vs3hm1d7smm0lyfsv5d41b-v8-7.4.255/lib/pkgconfig/v8.pc`
