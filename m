@@ -1,42 +1,35 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ldc-1.17.0 fails to build
-Date: Sun, 05 Jan 2020 09:16:53 +0000
-Message-ID: <76973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfcpu: 0.3.1 -> 0.3.2
+Date: Sun, 05 Jan 2020 09:23:40 +0000
+Message-ID: <76974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76973
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76974
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The ldc package (1.17.0) is currently failing to build properly in the unstable branch.
+###### Motivation for this change
 
-It looks like the following is the culprit:
+###### Things done
 
-`std/datetime/timezone.d(2013): Error: file "TZDatabaseDirFile" cannot be found or not in a path specified with '-J'`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run `nix-shell -p ldc`
-2. Job done!
+###### Notify maintainers
 
-**Expected behavior**
-The package should build and install cleanly.
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.6, NixOS, 20.03pre206632.b0bbacb5213 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre207998.e0470e11c7a, nixos-small-20.03pre208117.8440abe7e6f"`
- - channels(chrisaw): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-cc @matthewbauer
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/76973
+GitHub: https://github.com/NixOS/nixpkgs/pull/76974
+base-commit: 8440abe7e6f8f85eca9fd8ad9f8471971202c905
