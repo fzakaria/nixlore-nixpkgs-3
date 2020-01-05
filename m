@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
-Date: Sat, 04 Jan 2020 15:16:25 +0000
-Message-ID: <70208.r338357485@nixpkgs.nixlore.dev>
-In-Reply-To: <70208@nixpkgs.nixlore.dev>
-References: <70208@nixpkgs.nixlore.dev>
+Subject: Re: 19.09 TeXstudio doesn't start
+Date: Sun, 05 Jan 2020 00:35:35 +0000
+Message-ID: <70511.c570832882@nixpkgs.nixlore.dev>
+In-Reply-To: <70511@nixpkgs.nixlore.dev>
+References: <70511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208#pullrequestreview-338357485
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70511#issuecomment-570832882
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+This is fixed for `master` in #73484, but not yet for `release-19.09`.
