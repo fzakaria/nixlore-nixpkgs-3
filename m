@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.38.2 -> 0.39.4
-Date: Sun, 05 Jan 2020 12:56:04 +0000
-Message-ID: <76981.c570910109@nixpkgs.nixlore.dev>
-In-Reply-To: <76981@nixpkgs.nixlore.dev>
-References: <76981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: keep using gcc8 to work-around failing rpi build
+Date: Sun, 05 Jan 2020 13:07:42 +0000
+Message-ID: <76880.c570911083@nixpkgs.nixlore.dev>
+In-Reply-To: <76880@nixpkgs.nixlore.dev>
+References: <76880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76981#issuecomment-570910109
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76880#issuecomment-570911083
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test trilium-server
+alternative https://github.com/NixOS/nixpkgs/pull/76972
