@@ -1,37 +1,49 @@
 From: "lodi" <anthony.lodi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] refreshed version and switched to YYYY-MM-DD format
-Date: Sun, 05 Jan 2020 05:57:48 +0000
-Message-ID: <76971.patch.3f29bb9338ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] idris2: 751fd1f -> 884d4ad
+Date: Sun, 05 Jan 2020 05:57:49 +0000
+Message-ID: <76971.patch.28568f94e446@nixpkgs.nixlore.dev>
 In-Reply-To: <76971@nixpkgs.nixlore.dev>
 References: <76971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76971/commits/3f29bb9338ac13579f8c80cc9a5402302ef3239e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76971/commits/28568f94e4467f324a876afc2c7afa4ff1f85f5d
 X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/idris2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/idris2/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-index d05468464c22..b66897204adb 100644
+index b66897204adb..5c32753e5ba0 100644
 --- a/pkgs/development/compilers/idris2/default.nix
 +++ b/pkgs/development/compilers/idris2/default.nix
-@@ -11,11 +11,11 @@ stdenv.mkDerivation rec {
+@@ -2,6 +2,7 @@
+ 
+ { stdenv, fetchFromGitHub, makeWrapper, runCommand
+ , idris, chez, racket, chickenPkgs
++, clang, gmp
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,13 +12,14 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "edwinb";
      repo = "Idris2";
--    rev = "bf5b2298e068ebeaddd70b695426f52ebe67c1ab";
--    sha256 = "1ixmdy4zbllmpwmvmmqv1rj9a2y243pggf42pdqkvrkjw50zqlyj";
-+    rev = "751fd1f36a55dfe17eccd4732d603796e1705ab";
-+    sha256 = "097wyj8k4aavsw8b11gq1dgcjsycw2zf9vhzrazzjmxmpcyh1sz3";
+-    rev = "751fd1f36a55dfe17eccd4732d603796e1705ab";
+-    sha256 = "097wyj8k4aavsw8b11gq1dgcjsycw2zf9vhzrazzjmxmpcyh1sz3";
++
++    rev = "884d4adad22c9fa014236e1c8ae56da8f18b48b2";
++    sha256 = "0djwx1janzchpm887yw45zxcfppa23nsyhhb9nhgb7x041wcr5my";
    };
  
--  version = "0.0.0";
-+  version = "2020-01-11";
+-  version = "2020-01-11";
++  version = "2020-04-16";
  
-   nativeBuildInputs = [ idris makeWrapper ];
+-  nativeBuildInputs = [ idris makeWrapper ];
++  nativeBuildInputs = [ idris makeWrapper clang gmp ];
  
+   propagatedBuildInputs =
+     [ chez
