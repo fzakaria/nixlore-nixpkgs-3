@@ -1,15 +1,15 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [19.09] nixos/pppd: init
-Date: Thu, 02 Jan 2020 04:20:30 +0000
-Message-ID: <71271.c570115366@nixpkgs.nixlore.dev>
-In-Reply-To: <71271@nixpkgs.nixlore.dev>
-References: <71271@nixpkgs.nixlore.dev>
+Subject: Re: python3: switch to python38 for 20.09
+Date: Sun, 05 Jan 2020 16:32:49 +0000
+Message-ID: <71220.c570927028@nixpkgs.nixlore.dev>
+In-Reply-To: <71220@nixpkgs.nixlore.dev>
+References: <71220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71271#issuecomment-570115366
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71220#issuecomment-570927028
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to the top of latest `release-19.09`, checks still pass.
+2dc4ab36772dfaf124af4d90e99c68038f46baa0
