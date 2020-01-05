@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
-Date: Sun, 05 Jan 2020 20:57:08 +0000
-Message-ID: <76857.rc363116420@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2020 21:03:52 +0000
+Message-ID: <76857.rc363116786@nixpkgs.nixlore.dev>
 In-Reply-To: <76857.rc363113586@nixpkgs.nixlore.dev>
 References: <76857@nixpkgs.nixlore.dev> <76857.rc363113586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363116420
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363116786
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    in
 > -      builtins.genericClosure {
 
-Ah yes I see what you mean now. The problem with that is that `disabledModules` can appear arbitrarily deep in the import graph. As a controversial example, a module `foo.nix` could contain
+Yes, it will still need two passes, one to gather the `disabledModules` and then another to compute the (smaller) closure.
 
-```nix
-{
-  imports = [
-    { disabledModules = [ "foo.nix" ]; }
-  ];
-}
-```
-
-We can't know about the fact that `foo.nix` is disabled until we loaded its imports.
+My suggestion only optimizes roughly the `flattenKeys` code.
