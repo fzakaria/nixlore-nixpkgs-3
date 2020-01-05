@@ -1,10 +1,12 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8812au: fix cross compiling and enable arm support
-Date: Sun, 05 Jan 2020 03:54:05 +0000
-Message-ID: <76967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8812au: fix cross compiling
+Date: Sun, 05 Jan 2020 03:54:06 +0000
+Message-ID: <76967.patch.dd9410cf54de@nixpkgs.nixlore.dev>
+In-Reply-To: <76967@nixpkgs.nixlore.dev>
+References: <76967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76967/commits/dd9410cf54de5baaa8b6339da8dd718fc0cbe8bf
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,36 @@ Content-Transfer-Encoding: 8bit
 Built and tested on:
 Raspberry Pi 3, natively compiled on aarch64
 Raspberry Pi 1, cross compiled from x86_64 to armv6l
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-I am the maintainer.
-
-CC also the maintainer of `rtl8821au` as well, since the packages are very similar: @plchldr
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/76967
-base-commit: 0ec8c3bb12a97d3b7b29b15bd7ed92be59adc09c
+ pkgs/os-specific/linux/rtl8812au/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+index 683645803464..edec5932e7f9 100644
+--- a/pkgs/os-specific/linux/rtl8812au/default.nix
++++ b/pkgs/os-specific/linux/rtl8812au/default.nix
+@@ -23,6 +23,15 @@ stdenv.mkDerivation rec {
+     substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+ 
++  makeFlags = [
++    "ARCH=${stdenv.hostPlatform.platform.kernelArch}"
++    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    ("CONFIG_PLATFORM_I386_PC=" + (if (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) then "y" else "n"))
++    ("CONFIG_PLATFORM_ARM_RPI=" + (if (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) then "y" else "n"))
++  ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++  ];
++
+   preInstall = ''
+     mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+@@ -35,7 +44,7 @@ stdenv.mkDerivation rec {
+     description = "Driver for Realtek 802.11ac, rtl8812au, provides the 8812au mod";
+     homepage = https://github.com/zebulon2/rtl8812au-driver-5.2.20;
+     license = licenses.gpl2;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ danielfullmer ];
+   };
+ }
