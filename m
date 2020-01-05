@@ -1,27 +1,15 @@
-From: "angordeyev" <angordeyev@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-chrome does not run from the environment that uses libredirect
-Date: Sun, 05 Jan 2020 20:10:01 +0000
-Message-ID: <76996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fints: 2.2.0 -> 3.0.0
+Date: Sun, 05 Jan 2020 20:12:12 +0000
+Message-ID: <76813.c570943315@nixpkgs.nixlore.dev>
+In-Reply-To: <76813@nixpkgs.nixlore.dev>
+References: <76813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76996
-X-GitHub-Login: angordeyev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76813#issuecomment-570943315
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steps to reproduce
-
-```
-export LD_PRELOAD='/nix/store/5zmj09p2vnpn6rhkysfci5gjmawwr96n-libredirect-0/lib/libredirect.so' 
-
-google-chrome-stable
-````
-
-Some applications like sublimetext can open links in the browser, and some of them use libredirect.
-In that case, the links cannot be opened from the application.
-
-[One of the cases described here](https://github.com/NixOS/nixpkgs/issues/73077)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/76996
+`nixpkgs-review` passes, lgtm.
