@@ -1,22 +1,38 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.annoy: add missing h5py dependency
-Date: Mon, 06 Jan 2020 10:02:15 +0000
-Message-ID: <77036.rc363227952@nixpkgs.nixlore.dev>
-In-Reply-To: <77036.rc363224933@nixpkgs.nixlore.dev>
-References: <77036@nixpkgs.nixlore.dev> <77036.rc363224933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mupen64plus: 2.5 -> 2.5.9
+Date: Mon, 06 Jan 2020 10:15:54 +0000
+Message-ID: <77037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77036#discussion_r363227952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77037
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/annoy/default.nix b/pkgs/development/python-modules/annoy/default.nix
-> @@ -13,6 +14,8 @@ buildPythonPackage rec {
->      sha256 = "fe2779664bd8846f2d67191a7e6010b8df890ac4586336748fd0697f31654379";
->    };
->  
-> +  nativeBuildInputs = [ h5py ];
+###### Motivation for this change
+noticed update fail in @r-ryantm logs
 
-i guess since it's linked against libdl, it could also dlopen h5py, wish this had useful tests :(
+was able to load up game and play some
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77037
+base-commit: 0726ab30f678988e8059c59734ee9c61e5980e1c
