@@ -1,15 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Source can't get extracted when git tag contains /
-Date: Mon, 06 Jan 2020 10:26:13 +0000
-Message-ID: <77004.c571086404@nixpkgs.nixlore.dev>
-In-Reply-To: <77004@nixpkgs.nixlore.dev>
-References: <77004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corerad: init at v0.1.4
+Date: Mon, 06 Jan 2020 10:27:13 +0000
+Message-ID: <76825.r338569004@nixpkgs.nixlore.dev>
+In-Reply-To: <76825@nixpkgs.nixlore.dev>
+References: <76825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77004#issuecomment-571086404
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76825#pullrequestreview-338569004
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try passing a `name`, that should fix it.
+Approved.
+
+diff LGTM
+commits LGTM
+executable seems to work
+
+```
+[5 built, 105 copied (827.0 MiB), 189.5 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/76825
+1 package built:
+corerad
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
