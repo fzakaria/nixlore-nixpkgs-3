@@ -1,53 +1,33 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdbg: Add QT pluging path wrapper.
-Date: Mon, 06 Jan 2020 17:25:18 +0000
-Message-ID: <77105.patch.852bd1b2f221@nixpkgs.nixlore.dev>
-In-Reply-To: <77105@nixpkgs.nixlore.dev>
-References: <77105@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages.hakyll-sass: no longer broken
+Date: Mon, 06 Jan 2020 17:26:32 +0000
+Message-ID: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77105/commits/852bd1b2f22139b174df4da3d6bc9465aac0d03d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes error
+`hakyll-sass` is corrently marked as a broken but in fact builds and works correctly.
 
-    qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-    This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-See #24256.
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/development/tools/misc/kdbg/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/kdbg/default.nix b/pkgs/development/tools/misc/kdbg/default.nix
-index 33a2b3beacb8..29bf1333aa05 100644
---- a/pkgs/development/tools/misc/kdbg/default.nix
-+++ b/pkgs/development/tools/misc/kdbg/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, cmake, extra-cmake-modules, qt5,
-   ki18n, kconfig, kiconthemes, kxmlgui, kwindowsystem,
-+  qtbase, makeWrapper,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -10,11 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1gax6xll8svmngw0z1rzhd77xysv01zp0i68x4n5pq0xgh7gi7a4";
-   };
- 
--  nativeBuildInputs = [ cmake extra-cmake-modules ];
-+  nativeBuildInputs = [ cmake extra-cmake-modules makeWrapper ];
-   buildInputs = [ qt5.qtbase ki18n kconfig kiconthemes kxmlgui kwindowsystem ];
- 
-   enableParallelBuilding = true;
- 
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/kdbg --prefix QT_PLUGIN_PATH : ${qtbase}/${qtbase.qtPluginPrefix}
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.kdbg.org/;
-     description = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/77106
+base-commit: 52d861b8c3795f4f33c7bfd0c126250ec1ce88f6
