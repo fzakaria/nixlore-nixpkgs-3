@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcrcon: 0.6.1 -> 0.7.1
-Date: Mon, 06 Jan 2020 23:12:32 +0000
-Message-ID: <77146.patch.54553c2302c7@nixpkgs.nixlore.dev>
-In-Reply-To: <77146@nixpkgs.nixlore.dev>
-References: <77146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.EmailSender: Fix for macOS
+Date: Mon, 06 Jan 2020 23:12:34 +0000
+Message-ID: <77147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77146/commits/54553c2302c7764c4713258d08094fe3ae8fc191
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77147
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mcrcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/mcrcon/default.nix b/pkgs/tools/networking/mcrcon/default.nix
-index e902f24ca0e5..469dd4cceb71 100644
---- a/pkgs/tools/networking/mcrcon/default.nix
-+++ b/pkgs/tools/networking/mcrcon/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mcrcon";
--  version = "0.6.1";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "Tiiffi";
-     repo = "mcrcon";
-     rev = "v${version}";
--    sha256 = "0as60cgl8sflykmwihc6axy1hzx6gjgjav6c7mvlbsc43dv8fs51";
-+    sha256 = "004h1glagyw1mic1k461bky0w2fxdfhrhcqjzr9wp6gvyy9s8bix";
-   };
- 
-   buildPhase = ''
+Use shortenPerlShebang to avoid the limit macOS puts on the length of
+shebang.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77147
+base-commit: cca0c894a13ec398de8b046174239513197f5c74
