@@ -1,24 +1,20 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Feature/gpup
-Date: Mon, 06 Jan 2020 10:59:29 +0000
-Message-ID: <76917.rc363247921@nixpkgs.nixlore.dev>
-In-Reply-To: <76917.patch.53d27aad82bc@nixpkgs.nixlore.dev>
-References: <76917@nixpkgs.nixlore.dev> <76917.patch.53d27aad82bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypy: 0.750 -> 0.761
+Date: Mon, 06 Jan 2020 11:00:08 +0000
+Message-ID: <77039.c571097021@nixpkgs.nixlore.dev>
+In-Reply-To: <77039@nixpkgs.nixlore.dev>
+References: <77039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76917#discussion_r363247921
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77039#issuecomment-571097021
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gpup/default.nix b/pkgs/development/tools/gpup/default.nix
-> @@ -0,0 +1,17 @@
-> +{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +
-> +buildGoPackage rec {
-> +  pname = "gpup";
-> +  version = "1.6.1";
-> +  rev = "95727c319393a0c7d2add7cc0f454f158989a966";
-
-Move to `src.rev`
+odd, im able to build it fine
+```
+[02:59:34] jon@jon-desktop /home/jon/projects/nixpkgs (bump-mypy)
+$ nix-build -A python3Packages.algebraic-data-types
+/nix/store/6qi91xpzjw6wkxb0lcws0s8rlq2csm66-python3.7-algebraic-data-types-0.1.1
+```
