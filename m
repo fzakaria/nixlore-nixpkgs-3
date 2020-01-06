@@ -1,43 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/52] Revert "Revert "ffmpeg: fix cross compilation""
-Date: Mon, 06 Jan 2020 11:05:30 +0000
-Message-ID: <77047.patch.1a931f1f60fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/52] pythonPackages.setuptools: 42.0.2 -> 44.0.0
+Date: Mon, 06 Jan 2020 11:05:31 +0000
+Message-ID: <77047.patch.a3f40b507f63@nixpkgs.nixlore.dev>
 In-Reply-To: <77047@nixpkgs.nixlore.dev>
 References: <77047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/1a931f1f60fb14d5bd485f85ee344a570cdcb50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/a3f40b507f63798d8893acc783345bb36f5c3795
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7d46f7363cab9df64643eddffd371d654d816919.
-
-This change was accidentally commit to master. To avoid a mass-rebuild we
-actually apply this change on staging first.
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/setuptools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 956d2d7223f6..26a3206d2056 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, addOpenGLRunpath, perl, texinfo, yasm
-+{ stdenv, buildPackages, fetchurl, pkgconfig, addOpenGLRunpath, perl, texinfo, yasm
- , alsaLib, bzip2, fontconfig, freetype, gnutls, libiconv, lame, libass, libogg
- , libssh, libtheora, libva, libdrm, libvorbis, libvpx, lzma, libpulseaudio, soxr
- , x264, x265, xvidcore, zlib, libopus, speex, nv-codec-headers, dav1d
-@@ -163,8 +163,10 @@ stdenv.mkDerivation rec {
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-       "--cross-prefix=${stdenv.cc.targetPrefix}"
-       "--enable-cross-compile"
-+      "--pkg-config=pkg-config" # Override ffmpeg's ./configure assumption that pkg-config is prefixed by the architecture. (e.g. aarch64-unknown-linux-gnu-pkg-config)
-   ] ++ optional stdenv.cc.isClang "--cc=clang");
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index f52a49313772..194b90cb42ad 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -13,7 +13,7 @@
  
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ addOpenGLRunpath perl pkgconfig texinfo yasm ];
+ let
+   pname = "setuptools";
+-  version = "42.0.2";
++  version = "44.0.0";
  
-   buildInputs = [
+   # Create an sdist of setuptools
+   sdist = stdenv.mkDerivation rec {
+@@ -23,7 +23,7 @@ let
+       owner = "pypa";
+       repo = pname;
+       rev = "v${version}";
+-      sha256 = "1xqx3sha5ir40g1h15r7q063bcbl9bvh967vig574k3jgwxrz2ik";
++      sha256 = "0z3q0qinyp1rmnxkw3y5f6nbsxhqlfq5k7skfrqa6ymb3zr009y1";
+       name = "${pname}-${version}-source";
+     };
+ 
