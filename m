@@ -1,22 +1,40 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mainten?= =?utf-8?q?ance_will_stop_builds_on_2020-01-07.?=
-Date: Mon, 06 Jan 2020 23:46:18 +0000
-Message-ID: <77152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustCrate: fixup usage of `builtins.filterSource`
+Date: Mon, 06 Jan 2020 23:51:19 +0000
+Message-ID: <77153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77153
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The infrastructure team will be replacing Hydra's database server tomorrow (2020-01-07.) This upgrade will be to a much faster host with faster disks and more RAM. All good things for a database server!
+###### Motivation for this change
+While unifying most of the lib function calls I accidentially changed
+the filterSource functions as well. Since there were no tests I ended
+up forgetting about this case (even thought I ran into it…).
 
-As mentioned in #76106, Hydra's database server is [running out of disk space](https://status.nixos.org/prometheus/graph?g0.range_input=11w&g0.expr=node_filesystem_avail_bytes%7Bmountpoint%3D%22%2Fdata%22%2Cinstance%3D%22chef%3A9100%22%7D&g0.tab=0):
+https://github.com/NixOS/nixpkgs/pull/75563/files/0aac0e8d2c9c129bf1ed868bdc735b738b17b44e#r363462659
 
-![image](https://user-images.githubusercontent.com/76716/71851067-abe5fb80-30a3-11ea-9180-060a97d1e829.png)
+@xzfc Can you verify that this solves your problem?
 
-The down time will likely begin in [America/New_York's morning](https://everytimezone.com/s/957d0202), and we don't know how long it will take, but it will be more than a couple hours and hopefully less than 16.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77152
+GitHub: https://github.com/NixOS/nixpkgs/pull/77153
+base-commit: cca0c894a13ec398de8b046174239513197f5c74
