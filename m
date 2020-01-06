@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodelife: 0.8.7.105 -> 0.8.8.110
-Date: Mon, 06 Jan 2020 20:31:21 +0000
-Message-ID: <77131.patch.123bc49d8d87@nixpkgs.nixlore.dev>
-In-Reply-To: <77131@nixpkgs.nixlore.dev>
-References: <77131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-control-center: 3.34.1 -> 3.34.2
+Date: Mon, 06 Jan 2020 20:34:05 +0000
+Message-ID: <77074.c571302913@nixpkgs.nixlore.dev>
+In-Reply-To: <77074@nixpkgs.nixlore.dev>
+References: <77074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77131/commits/123bc49d8d87b2667b5c4fa5e0f876015caec674
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77074#issuecomment-571302913
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/kodelife/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Runs without problems. News:
 
-diff --git a/pkgs/applications/graphics/kodelife/default.nix b/pkgs/applications/graphics/kodelife/default.nix
-index 47a0687e79da..99be7c0ca816 100644
---- a/pkgs/applications/graphics/kodelife/default.nix
-+++ b/pkgs/applications/graphics/kodelife/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kodelife";
--  version = "0.8.7.105";
-+  version = "0.8.8.110";
- 
-   src = fetchzip {
-     url = "https://hexler.net/pub/${pname}/${pname}-${version}-linux-x86_64.zip";
--    sha256 = "0ld4lwigzwlikx04qy3gskqqg0wzlk8m3ccrd704ifl8lsp46n5r";
-+    sha256 = "1q77cpz4gflrvfz6dm6np8sqbwyr235gq7y4pzs4hnqbrdzd4nwl";
-   };
- 
-   dontConfigure = true;
+- Updated translations
+
+Applications
+- Fix a memory leak
+
+Background
+- Fix crash if a BgRecentSource is unreffed during an async operation
+
+Display
+- Use correct mode for supported scale checking
+
+Printer
+- Provide a scheme to address parser
+
+User Accounts
+- Fix password dialog crashes and hangs
