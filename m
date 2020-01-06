@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] precice: fix output and cmake
-Date: Mon, 06 Jan 2020 19:08:31 +0000
-Message-ID: <76937.rc363436936@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2020 19:10:51 +0000
+Message-ID: <76937.rc363437948@nixpkgs.nixlore.dev>
 In-Reply-To: <76937.patch.80079a1b898b@nixpkgs.nixlore.dev>
 References: <76937@nixpkgs.nixlore.dev> <76937.patch.80079a1b898b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76937#discussion_r363436936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76937#discussion_r363437948
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +    cmakeFlags="-DBUILD_SHARED_LIBS=ON
 > +                -DPETSC=off
 > +                -DCMAKE_BUILD_TYPE=Debug
-> +                -DCMAKE_INSTALL_PREFIX=$out
 
-This is already set by cmake setup hook.
+This too, if you use `cmakeBuildType = "Debug"` attribute. Though there should not be a need for this unless you actually enable debugging with `enableDebugging` since Nix will strip the debug symbols otherwise.
