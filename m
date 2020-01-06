@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-maps: 3.34.2 -> 3.34.3
-Date: Mon, 06 Jan 2020 16:00:47 +0000
-Message-ID: <77097.patch.38278f2da5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <77097@nixpkgs.nixlore.dev>
-References: <77097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run: init at 0.7.0
+Date: Mon, 06 Jan 2020 16:02:31 +0000
+Message-ID: <77081.rc363357954@nixpkgs.nixlore.dev>
+In-Reply-To: <77081.patch.22622e99a369@nixpkgs.nixlore.dev>
+References: <77081@nixpkgs.nixlore.dev> <77081.patch.22622e99a369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77097/commits/38278f2da5c28240d054fc9780f70dd2304865e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77081#discussion_r363357954
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/apps/gnome-maps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/run/default.nix b/pkgs/development/tools/run/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    sha256 = "0365nvsqrlagrp08sifbdk3rgy7r4hmp3sx5zhizamadfcj2fsv6";
+> +  };
+> +
+> +  modSha256 = "0s2lw9q5jskj41jqr8bv5w45pkrp2s0yfd2hgjgsd0q4ifm07k7s";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Easily manage and invoke small scripts and wrappers";
+> +    homepage    = https://github.com/TekWizely/run;
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix b/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-index 12dba8b41e13..784b0142f468 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-@@ -5,13 +5,13 @@
- 
- let
-   pname = "gnome-maps";
--  version = "3.34.2";
-+  version = "3.34.3";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "00xslcnhhwslqglgfv2im7vq3awa49y2jxzr8wsby7f713k28vf5";
-+    sha256 = "1p58il8dqj96nlv41gf926y8nw6ya15vmv9yr52025sizxaqzydw";
-   };
- 
-   doCheck = true;
+```suggestion
+    homepage    = "https://github.com/TekWizely/run";
+```
