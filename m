@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filezilla: 3.46.0 -> 3.46.3
-Date: Mon, 06 Jan 2020 11:49:03 +0000
-Message-ID: <77053.patch.2cb7f3c984d9@nixpkgs.nixlore.dev>
-In-Reply-To: <77053@nixpkgs.nixlore.dev>
-References: <77053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nvidia : added nvidia-persistenced
+Date: Mon, 06 Jan 2020 11:49:18 +0000
+Message-ID: <77054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77053/commits/2cb7f3c984d9af148399cdf03cd1c9692be21609
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77054
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ftp/filezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes: https://github.com/NixOS/nixpkgs/issues/75099
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index f1b809009ad5..8bb38230d5c1 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "filezilla";
--  version = "3.46.0";
-+  version = "3.46.3";
- 
-   src = fetchurl {
-     url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.bz2";
--    sha256 = "0v7656p7b6w88a96wj8058b13yxbwi186l092i9whrisngnv2pnf";
-+    sha256 = "15bkg9qs07h4pzkxba1gymp8f264dk0zrzd9brx48fcwm7qbzigi";
-   };
- 
-   configureFlags = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @CMCDragonkai @mdedetrich
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77054
+base-commit: bbab73266d5ad509315505419f3619f077052a9d
