@@ -1,15 +1,16 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd:_Explicitly_put_default_path_pack?= =?utf-8?q?ages_after_othe=E2=80=A6?=
-Date: Mon, 06 Jan 2020 20:18:11 +0000
-Message-ID: <77088.c571297219@nixpkgs.nixlore.dev>
-In-Reply-To: <77088@nixpkgs.nixlore.dev>
-References: <77088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-contacts: 3.34 -> 3.34.1
+Date: Mon, 06 Jan 2020 20:24:19 +0000
+Message-ID: <77064.c571299430@nixpkgs.nixlore.dev>
+In-Reply-To: <77064@nixpkgs.nixlore.dev>
+References: <77064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77088#issuecomment-571297219
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77064#issuecomment-571299430
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fixes #76969 for me :+1:
+Runs. News:
+- Make sure Contacts is started when opening a contact from app (like Geary)
