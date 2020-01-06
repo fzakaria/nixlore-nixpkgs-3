@@ -1,33 +1,31 @@
 From: "vasile luta" <elsile69@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] logstash7: 7.3.1 -> 7.5.1
-Date: Mon, 06 Jan 2020 13:48:35 +0000
-Message-ID: <77073.patch.f8a9d48d7dc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] packetbeat7: 7.3.1 -> 7.5.1
+Date: Mon, 06 Jan 2020 13:48:36 +0000
+Message-ID: <77073.patch.620297784ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <77073@nixpkgs.nixlore.dev>
 References: <77073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77073/commits/f8a9d48d7dc023a16e0c99eb1e9f96741b6cb061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77073/commits/620297784ebc70495a22f3b9986e22241ed9c1c2
 X-GitHub-Login: basilgood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/logstash/7.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/logging/beats/7.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
-index 9eff84e67dc5..1bd307337655 100644
---- a/pkgs/tools/misc/logstash/7.x.nix
-+++ b/pkgs/tools/misc/logstash/7.x.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-     url = "https://artifacts.elastic.co/downloads/logstash/${name}.tar.gz";
-     sha256 =
-       if enableUnfree
--      then "1mw053bx2zh5320p545ax8fnydzqj28r239l7a4m1d2shi89w6s8"
--      else "0d57ahak4chxmd0pmgkbmig2wacprv120pwmjlx63sxf5vw72yap";
-+      then "01l6alwgsq6yf0z9d08i0hi8g708nph1vm78nl4xbpg8h964bybj"
-+      else "0nlwgaw6rmhp5b68zpp1pzsjs30b0bjzdg8f7xy6rarpk338s8yb";
-   };
+diff --git a/pkgs/misc/logging/beats/7.x.nix b/pkgs/misc/logging/beats/7.x.nix
+index 7d0feef38682..adcbdddfc3ad 100644
+--- a/pkgs/misc/logging/beats/7.x.nix
++++ b/pkgs/misc/logging/beats/7.x.nix
+@@ -8,7 +8,7 @@ let beat = package : extraArgs : buildGoPackage (rec {
+         owner = "elastic";
+         repo = "beats";
+         rev = "v${version}";
+-        sha256 = "0715fgqw6mqms4zld8wyf6appvvpfb1hglcmcn852c66a8zwr2r2";
++        sha256 = "192ygz3ppfah8d2b811x67jfqhcr5ivz7qh4vwrd729rjfr0bbgb";
+       };
  
-   dontBuild         = true;
+       goPackagePath = "github.com/elastic/beats";
