@@ -1,38 +1,35 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/52] mda_lv2: drop python dep
-Date: Mon, 06 Jan 2020 11:05:09 +0000
-Message-ID: <77047.patch.1fd1737dbdf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/52] gnumeric: switch to python 3
+Date: Mon, 06 Jan 2020 11:05:10 +0000
+Message-ID: <77047.patch.843d147596d7@nixpkgs.nixlore.dev>
 In-Reply-To: <77047@nixpkgs.nixlore.dev>
 References: <77047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/1fd1737dbdf32b04df3937c2e49bb0ddcda42fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/843d147596d7998e4d74f96c42b9e6f41f926c2d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not appear to be actually necessary – wafHook will add it.
 ---
- pkgs/applications/audio/mda-lv2/default.nix | 4 ++--
+ pkgs/applications/office/gnumeric/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/mda-lv2/default.nix b/pkgs/applications/audio/mda-lv2/default.nix
-index 61f2bc33f7f7..6c4170cf0fb6 100644
---- a/pkgs/applications/audio/mda-lv2/default.nix
-+++ b/pkgs/applications/audio/mda-lv2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fftwSinglePrec, lv2, pkgconfig, python, wafHook }:
-+{ stdenv, fetchurl, fftwSinglePrec, lv2, pkgconfig, wafHook }:
+diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
+index 979c960f7a81..710a66c25d86 100644
+--- a/pkgs/applications/office/gnumeric/default.nix
++++ b/pkgs/applications/office/gnumeric/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, pkgconfig, intltool, perlPackages
+-, goffice, gnome3, wrapGAppsHook, gtk3, bison, pythonPackages
++, goffice, gnome3, wrapGAppsHook, gtk3, bison, python3Packages
+ , itstool
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "mda-lv2";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig wafHook ];
--  buildInputs = [ fftwSinglePrec lv2 python ];
-+  buildInputs = [ fftwSinglePrec lv2 ];
- 
-   meta = with stdenv.lib; {
-     homepage = http://drobilla.net/software/mda-lv2/;
+ let
+-  inherit (pythonPackages) python pygobject3;
++  inherit (python3Packages) python pygobject3;
+ in stdenv.mkDerivation rec {
+   pname = "gnumeric";
+   version = "1.12.46";
