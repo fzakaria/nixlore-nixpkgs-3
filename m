@@ -1,37 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [ci] pantheon.elementary-terminal: 5.4.0 -> 5.5.0, pantheon.elementary-gtk-theme: 5.3.0 -> 5.4.0
-Date: Mon, 06 Jan 2020 15:15:08 +0000
-Message-ID: <77092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.elementary-terminal: 5.4.0 -> 5.5.0
+Date: Mon, 06 Jan 2020 15:15:09 +0000
+Message-ID: <77092.patch.7062a0df290e@nixpkgs.nixlore.dev>
+In-Reply-To: <77092@nixpkgs.nixlore.dev>
+References: <77092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77092/commits/7062a0df290e06b1c52609fe2d0d9ca9b667787f
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Are direct pushes still fab 2020 :question:
-
-###### Things done
-Did the usual cute dance :+1:
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+https://github.com/elementary/terminal/releases/tag/5.5.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77092
-base-commit: e11aab83403b665fff34fb3e84b1683773184604
+ pkgs/desktops/pantheon/apps/elementary-terminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+index 8416898710d8..bbb3ee59596d 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-terminal";
+-  version = "5.4.0";
++  version = "5.5.0";
+ 
+   repoName = "terminal";
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = repoName;
+     rev = version;
+-    sha256 = "1rj4hrg5qljsv11apgdp0x4dazlfmjq3s0lk0dvwjvh9nqkr6jbw";
++    sha256 = "1wna3kcg621qjyvg70dzk4lfq8si2snnlm9fnl5gj0w6b707gz2x";
+   };
+ 
+   passthru = {
