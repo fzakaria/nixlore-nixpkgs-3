@@ -1,48 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "python: gym: 0.15.3 -> 0.15.4"
-Date: Mon, 06 Jan 2020 11:15:26 +0000
-Message-ID: <77049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "python: gym: 0.15.3 -> 0.15.4"
+Date: Mon, 06 Jan 2020 11:15:27 +0000
+Message-ID: <77049.patch.0026485b12d0@nixpkgs.nixlore.dev>
+In-Reply-To: <77049@nixpkgs.nixlore.dev>
+References: <77049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77049/commits/0026485b12d082179334a17a187ff806f26896e2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken, froze/renamed it to prevent accidental bumpage
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-failures broken on master
-```
-[6 built (8 failed), 116 copied (608.5 MiB), 83.3 MiB DL]
-error: build of '/nix/store/8jaxndxgs52ymddx8ac66333gygmlyd4-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/77049
-4 package failed to build:
-python37Packages.baselines python37Packages.rl-coach python38Packages.baselines python38Packages.rl-coach
-
-5 package built:
-python27Packages.gym python37Packages.gym python37Packages.roboschool python38Packages.gym python38Packages.roboschool
-```
-
+This reverts commit 1ae98eeaed1bc6fbc90b33360cc1d50e80f8eb07.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77049
-base-commit: cc624090679bdbf7913c273a1df0e143e6089e96
+ pkgs/development/python-modules/gym/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gym/default.nix b/pkgs/development/python-modules/gym/default.nix
+index d90ded1fb5fa..52171470c271 100644
+--- a/pkgs/development/python-modules/gym/default.nix
++++ b/pkgs/development/python-modules/gym/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "gym";
+-  version = "0.15.4";
++  version = "0.15.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3b930cbe1c76bbd30455b5e82ba723dea94159a5f988e927f443324bf7cc7ddd";
++    sha256 = "18381e13bbd1e2f206a1b88a2af4fb87affd7d06ee7955a6e5e6a79478a9adfc";
+   };
+ 
+   postPatch = ''
