@@ -1,52 +1,29 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ms-sys: avoid the build timestamp from leaking into the manpage
-Date: Mon, 06 Jan 2020 15:57:43 +0000
-Message-ID: <77096.patch.b0ec8d6d2a17@nixpkgs.nixlore.dev>
-In-Reply-To: <77096@nixpkgs.nixlore.dev>
-References: <77096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 4.4.1 -> 4.5.1
+Date: Mon, 06 Jan 2020 15:59:59 +0000
+Message-ID: <77083.r338728024@nixpkgs.nixlore.dev>
+In-Reply-To: <77083@nixpkgs.nixlore.dev>
+References: <77083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77096/commits/b0ec8d6d2a1787bf0b73052da6c3f485f610b3a5
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77083#pullrequestreview-338728024
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also proposed upstream as https://sourceforge.net/p/ms-sys/patches/8/
----
- pkgs/tools/misc/ms-sys/default.nix                   |  2 ++
- .../ms-sys/manpages-without-build-timestamps.patch   | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch
+Approved.
 
-diff --git a/pkgs/tools/misc/ms-sys/default.nix b/pkgs/tools/misc/ms-sys/default.nix
-index 2607cf6f300a..0a862834dfb7 100644
---- a/pkgs/tools/misc/ms-sys/default.nix
-+++ b/pkgs/tools/misc/ms-sys/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     url = "mirror://sourceforge/ms-sys/${pname}-${version}.tar.gz";
-     sha256 = "06xqpm2s9cg8fj7a1822wmh3p4arii0sifssazg1gr6i7xg7kbjz";
-   };
-+  # TODO: Remove with next release, see https://sourceforge.net/p/ms-sys/patches/8/
-+  patches = [ ./manpages-without-build-timestamps.patch ];
- 
-   nativeBuildInputs = [ gettext ];
- 
-diff --git a/pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch b/pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch
-new file mode 100644
-index 000000000000..7b031cb34f1a
---- /dev/null
-+++ b/pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch
-@@ -0,0 +1,12 @@
-+diff -u ms-sys-2.6.0/Makefile ms-sys-2.6.0-fixed/Makefile
-+--- ms-sys-2.6.0/Makefile	2015-09-27 20:39:45.000000000 +0200
-++++ ms-sys-2.6.0-fixed/Makefile2020-01-06 16:43:55.181477511 +0100
-+@@ -121,7 +121,7 @@
-+
-+ $(DESTDIR)$(MANDIR)/%: $(MAN)/$(dir $(*D))/$(*F)
-+ 	install -D -m 644 $(MAN)/$(dir $(*D))$(*F) $@
-+-	gzip -f $@
-++	gzip -n -f $@
-+
-+ #$(DESTDIR)$(MANDIR)/%: $(MAN)/$(*F)
-+ #	echo t: $<
+https://gitlab.onelab.info/gmsh/gmsh/blob/master/CHANGELOG.txt
+
+Result of `nix-review pr 77083` [1](https://github.com/Mic92/nix-review)
+
+  2 package failed to build:
+- python37Packages.fipy
+  - python38Packages.fipy
+
+  2 package were build:
+- gmsh
+  - python27Packages.fipy
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
