@@ -1,15 +1,15 @@
-From: "Th0rgal" <Th0rgal@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: termius (deb, Electron app)
-Date: Fri, 03 Jan 2020 14:50:48 +0000
-Message-ID: <74777.c570593276@nixpkgs.nixlore.dev>
-In-Reply-To: <74777@nixpkgs.nixlore.dev>
-References: <74777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scry: 0.8.0 -> 0.8.1
+Date: Mon, 06 Jan 2020 12:59:29 +0000
+Message-ID: <74920.merged.1578315569@nixpkgs.nixlore.dev>
+In-Reply-To: <74920@nixpkgs.nixlore.dev>
+References: <74920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74777#issuecomment-570593276
-X-GitHub-Login: Th0rgal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74920
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be really cool, I need it too!
+Merged into master as f80d506324791a85258f0bcb5176d2a2eb542996.
