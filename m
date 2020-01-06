@@ -1,27 +1,17 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.colormath: init at 3.0.0
-Date: Mon, 06 Jan 2020 22:35:51 +0000
-Message-ID: <76962.rc363516039@nixpkgs.nixlore.dev>
-In-Reply-To: <76962.rc363472470@nixpkgs.nixlore.dev>
-References: <76962@nixpkgs.nixlore.dev> <76962.rc363472470@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_bash_is_built_without_=E2=80=8BPGRP=5FPIPE?=
+Date: Mon, 06 Jan 2020 22:42:44 +0000
+Message-ID: <77055.c571348190@nixpkgs.nixlore.dev>
+In-Reply-To: <77055@nixpkgs.nixlore.dev>
+References: <77055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76962#discussion_r363516039
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77055#issuecomment-571348190
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colormath/default.nix b/pkgs/development/python-modules/colormath/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "3d4605af344527da0e4f9f504fad7ddbebda35322c566a6c72e28edb1ff31217";
-> +  };
-> +
-> +  # Are there no tests?
-> +  doCheck = false;
+Hmmm maybe `uname -r` is the culprit:
 
-Cool thanks, I changed this to use nose tests like that, and tests seem to be passing.
+http://git.savannah.gnu.org/cgit/bash.git/tree/configure.ac#n1110
