@@ -1,19 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.annoy: add missing h5py dependency
-Date: Mon, 06 Jan 2020 20:18:06 +0000
-Message-ID: <77036.r338871372@nixpkgs.nixlore.dev>
-In-Reply-To: <77036@nixpkgs.nixlore.dev>
-References: <77036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.capstone: 3.0.5.post1 -> 4.0.1, redesign as wrapper package around main capstone package
+Date: Mon, 06 Jan 2020 20:22:40 +0000
+Message-ID: <76913.r338873482@nixpkgs.nixlore.dev>
+In-Reply-To: <76913@nixpkgs.nixlore.dev>
+References: <76913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77036#pullrequestreview-338871372
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76913#pullrequestreview-338873482
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I don't have time for a thorough review right now, but it definitely can't make things worse form the current build failure.
+I can see it either way, personally I view it as "gave darwin some love while bumping the version".
 
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+cc @FRidh
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
