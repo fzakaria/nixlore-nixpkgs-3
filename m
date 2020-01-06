@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5: 1.10.5 -> 1.10.6
-Date: Mon, 06 Jan 2020 13:59:47 +0000
-Message-ID: <77075.patch.7f8fb20f5725@nixpkgs.nixlore.dev>
-In-Reply-To: <77075@nixpkgs.nixlore.dev>
-References: <77075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glow: 0.1.3 -> 0.1.6
+Date: Mon, 06 Jan 2020 14:01:50 +0000
+Message-ID: <77076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77075/commits/7f8fb20f5725451aa7fa963086252c31443d41b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77076
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hdf5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/charmbracelet/glow/releases/tag/v0.1.6
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index 332938601901..59055e4114a7 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -16,11 +16,11 @@ assert !cpp || mpi == null;
- let inherit (stdenv.lib) optional optionals; in
- 
- stdenv.mkDerivation rec {
--  version = "1.10.5";
-+  version = "1.10.6";
-   pname = "hdf5";
-   src = fetchurl {
-     url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/${pname}-${version}/src/${pname}-${version}.tar.bz2";
--    sha256 = "0i3g6v521vigzbx8wpd32ibsiiw92r65ca3qdbn0d8fj8f4fmmk8";
-+    sha256 = "1gf38x51128hn00744358w27xgzjk0ff4wra4yxh2lk804ck1mh9";
-   };
- 
-   passthru = {
+- Add buildFlagsArray to support --version
+- Refactor some meta attributes to look more uniform
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ehmry
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77076)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77076
+base-commit: abd50675a3f6cab7396ef7c6ffcb83c28e013443
