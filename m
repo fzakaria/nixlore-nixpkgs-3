@@ -1,27 +1,37 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ahesford" <ahesford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skorch: init at 0.8.0
-Date: Mon, 06 Jan 2020 02:42:44 +0000
-Message-ID: <76997.rc363141257@nixpkgs.nixlore.dev>
-In-Reply-To: <76997.rc363140703@nixpkgs.nixlore.dev>
-References: <76997@nixpkgs.nixlore.dev> <76997.rc363140703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pam_gnupg: init at fbd75b7
+Date: Mon, 06 Jan 2020 03:06:20 +0000
+Message-ID: <77002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76997#discussion_r363141257
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77002
+X-GitHub-Login: ahesford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    runHook preCheck
-> +    pytest -k 'not test_load_cuda_params_to_cpu and not test_pickle_load'
-> +    runHook postCheck
-> +  '';
-> +  # on CPU, these expect artifacts from previous GPU run
-> +
-> +  meta = with stdenv.lib; {
-> +    inherit (src.meta) homepage;
+###### Motivation for this change
 
-Fixed.
+The [pam_gnupg](https://github.com/cruegge/pam-gnupg) module allows GPG keys to be unlocked during user authentication and session creation in PAM. This request adds a new package for pam_gnupg to nix, and modifies the PAM module in NixOS to add optional support for pam_gnupg to the system PAM configuration.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77002
+base-commit: 80f1d9a7f254327bb7b81d24eae715163425d358
