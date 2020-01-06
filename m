@@ -1,21 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dhcpcd: Failed to set DNS configuration
-Date: Mon, 06 Jan 2020 13:25:33 +0000
-Message-ID: <76969.c571137139@nixpkgs.nixlore.dev>
-In-Reply-To: <76969@nixpkgs.nixlore.dev>
-References: <76969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.*: update to latest versions
+Date: Mon, 06 Jan 2020 13:26:39 +0000
+Message-ID: <76866.merged.1578317199@nixpkgs.nixlore.dev>
+In-Reply-To: <76866@nixpkgs.nixlore.dev>
+References: <76866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76969#issuecomment-571137139
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76866
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@karolchmist Can you run `diff` on your system build from https://github.com/NixOS/nixpkgs/commit/dad49d0b5ec032d32f7780d9853ea1cc28a91c37 to https://github.com/NixOS/nixpkgs/commit/cdf79db19d6ce1f305acebd86dabd58edb42e7c0 and show the result? You can find all previous system builds in `/nix/var/nix/profiles/system-*` so it should be something like
-
-```
-diff /nix/var/nix/profiles/system-100 /nix/var/nix/profiles/system-101
-```
-
-This will show exactly what ended up being different for that commit
+Merged into master as dd9adc846a148b449d8e590d213013e3a1f79843.
