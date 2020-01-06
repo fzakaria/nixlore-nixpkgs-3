@@ -1,37 +1,54 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] makeKernelHeaders: expose via passthru, support kernel 5.3 and newer
-Date: Mon, 06 Jan 2020 17:04:58 +0000
-Message-ID: <77103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makeLinuxHeaders: support kernel 5.3 and newer
+Date: Mon, 06 Jan 2020 17:04:59 +0000
+Message-ID: <77103.patch.54316cd1c991@nixpkgs.nixlore.dev>
+In-Reply-To: <77103@nixpkgs.nixlore.dev>
+References: <77103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77103/commits/54316cd1c991c270715aed94941f4bb790855302
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to provide newer kernel headers to a package that requires them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @lostman
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77103
-base-commit: a54461f7a1bc28bb082d7fb9ce3f2c178f854c5d
+ pkgs/os-specific/linux/kernel-headers/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index fb2b90689214..59e5695babfd 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -1,5 +1,5 @@
+ { stdenvNoCC, lib, buildPackages
+-, fetchurl, perl
++, fetchurl, perl, rsync
+ , elf-header
+ }:
+ 
+@@ -16,7 +16,9 @@ let
+     # We do this so we have a build->build, not build->host, C compiler.
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
+     # `elf-header` is null when libc provides `elf.h`.
+-    nativeBuildInputs = [ perl elf-header ];
++    nativeBuildInputs = [ perl elf-header ]
++      # rsync usage added in 5.3 (59b2bd05f5f4)
++      ++ lib.optionals (lib.versionAtLeast version "5.3") [ rsync ];
+ 
+     extraIncludeDirs = lib.optional stdenvNoCC.hostPlatform.isPowerPC ["ppc"];
+ 
+@@ -58,9 +60,10 @@ let
+     + '' mkdir -p $out/include/config
+       echo "${version}-default" > $out/include/config/kernel.release
+     ''
+-    # These oddly named file records the `SHELL` passed, which causes bootstrap
+-    # tools run-time dependency.
+-    + ''
++    # These oddly named file records the `SHELL` passed, which causes
++    # bootstrap tools run-time dependency. These files were removed in
++    # 5.3 (59b2bd05f5f4).
++    + lib.optionalString (lib.versionOlder version "5.3") ''
+       find "$out" -name '..install.cmd' -print0 | xargs -0 rm
+     '';
+ 
