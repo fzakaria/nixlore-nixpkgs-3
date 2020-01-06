@@ -1,66 +1,33 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rls doesn't build
-Date: Mon, 06 Jan 2020 17:43:47 +0000
-Message-ID: <77108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: document the loaOf type deprecation
+Date: Mon, 06 Jan 2020 17:49:19 +0000
+Message-ID: <77109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77108
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77109
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
+Add a release note for PR #63103.
 
-on master (254d6e5cbf5d366df46d4651706f9ff59427a57d)
+###### Things done
 
-```
-   Compiling rls-rustc v0.6.0 (/build/rustc-1.40.0-src/src/tools/rls/rls-rustc)
-error[E0463]: can't find crate for `rustc`
- --> src/tools/rls/rls-rustc/src/lib.rs:4:1
-  |
-4 | extern crate rustc;
-  | ^^^^^^^^^^^^^^^^^^^ can't find crate
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested NixOS manual builds with `nix-build nixos/release.nix -A manual.x86_64-linux`
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-error: aborting due to previous error
+###### Notify maintainers
 
-For more information about this error, try `rustc --explain E0463`.
-error: could not compile `rls-rustc`.
-warning: build failed, waiting for other jobs to finish...
-error: build failed
-builder for '/nix/store/bbjm5mgxyfmxj72ypnv7x65588icm9hh-rls-1.40.0.drv' failed with exit code 101
-error: build of '/nix/store/bbjm5mgxyfmxj72ypnv7x65588icm9hh-rls-1.40.0.drv' failed
-```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. cd nixpkgs
-2. nix-build -A rls
-
-**Expected behavior**
-
-**Screenshots**
-
-**Additional context**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.92, NixOS, 20.03pre208171.2e8fc97dbfa (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre208171.2e8fc97dbfa"`
- - channels(bbigras2): `"home-manager, nixos-19.09-19.09.1776.b926503738c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @worldofpeace @aanderse @Infinisil
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77108
+GitHub: https://github.com/NixOS/nixpkgs/pull/77109
+base-commit: 5f6df74f66246a2eb198b0bc3fe1f7d2dff57062
