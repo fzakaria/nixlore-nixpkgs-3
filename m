@@ -1,53 +1,103 @@
-From: "Kajetan Champlewski" <kajetan@kch.dev>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] Remove no longer needed patch.
-Date: Mon, 06 Jan 2020 17:27:33 +0000
-Message-ID: <77106.patch.1b8794e623e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] uefitool: init at A56 and 0.27.0
+Date: Mon, 06 Jan 2020 17:27:34 +0000
+Message-ID: <77106.patch.65a2c708e796@nixpkgs.nixlore.dev>
 In-Reply-To: <77106@nixpkgs.nixlore.dev>
 References: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/1b8794e623e7e2c0e0a2ec92730ef44d9d33061a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/65a2c708e79695223286cf8c6fa4a562ce4abdc2
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+default to new-engine
 ---
- .../python-modules/scikit-build/default.nix         |  3 ---
- .../scikit-build/fix_pytestrunner_req.patch         | 13 -------------
- 2 files changed, 16 deletions(-)
- delete mode 100644 pkgs/development/python-modules/scikit-build/fix_pytestrunner_req.patch
+ pkgs/tools/system/uefitool/common.nix   | 39 +++++++++++++++++++++++++
+ pkgs/tools/system/uefitool/variants.nix | 15 ++++++++++
+ pkgs/top-level/all-packages.nix         |  3 ++
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/system/uefitool/common.nix
+ create mode 100644 pkgs/tools/system/uefitool/variants.nix
 
-diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
-index 5132d32bfbad..8d459e249848 100644
---- a/pkgs/development/python-modules/scikit-build/default.nix
-+++ b/pkgs/development/python-modules/scikit-build/default.nix
-@@ -12,9 +12,6 @@ buildPythonPackage rec {
-     sha256 = "7342017cc82dd6178e3b19377389b8a8d1f8b429d9cdb315cfb1094e34a0f526";
-   };
+diff --git a/pkgs/tools/system/uefitool/common.nix b/pkgs/tools/system/uefitool/common.nix
+new file mode 100644
+index 000000000000..7d5ee82dcf98
+--- /dev/null
++++ b/pkgs/tools/system/uefitool/common.nix
+@@ -0,0 +1,39 @@
++{ version, sha256, installFiles }:
++{ lib, mkDerivation, fetchFromGitHub, qtbase, qmake, cmake, zip }:
++
++mkDerivation rec {
++  passthru = {
++    inherit version;
++    inherit sha256;
++    inherit installFiles;
++  };
++  pname = "uefitool";
++  inherit version;
++
++  src = fetchFromGitHub {
++    inherit sha256;
++    owner = "LongSoft";
++    repo = pname;
++    rev = version;
++  };
++
++  buildInputs = [ qtbase ];
++  nativeBuildInputs = [ qmake cmake zip ];
++
++  configurePhase = ":";
++  buildPhase = "bash unixbuild.sh";
++
++  installPhase = ''
++    mkdir -p "$out"/bin
++    cp ${lib.concatStringsSep " " installFiles} "$out"/bin
++  '';
++
++  meta = with lib; {
++    description = "UEFI firmware image viewer and editor";
++    homepage = "https://github.com/LongSoft/uefitool";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ ajs124 ];
++    # uefitool supposedly works on other platforms, but their build script only works on linux in nixpkgs
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/system/uefitool/variants.nix b/pkgs/tools/system/uefitool/variants.nix
+new file mode 100644
+index 000000000000..cced17e6ddd4
+--- /dev/null
++++ b/pkgs/tools/system/uefitool/variants.nix
+@@ -0,0 +1,15 @@
++{ libsForQt5 }:
++let
++  common = opts: libsForQt5.callPackage (import ./common.nix opts) {};
++in rec {
++  new-engine = common rec {
++    version = "A56";
++    sha256 = "0sxmjkrwcchxg2qmcjsw2vr42s7cdcg2fxkwb8axq2r2z23465gp";
++    installFiles = [ "UEFITool/UEFITool" "UEFIFind/UEFIFind" "UEFIExtract/UEFIExtract" ];
++  };
++  old-engine = common rec {
++    version = "0.27.0";
++    sha256 = "1i1p823qld927p4f1wcphqcnivb9mq7fi5xmzibxc3g9zzgnyc2h";
++    installFiles = [ "UEFITool" "UEFIReplace/UEFIReplace" "UEFIPatch/UEFIPatch" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c977dfddfa2..32632982336a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21704,6 +21704,9 @@ in
  
--  # Fixes incorrect specified requirement (part of next release)
--  patches = [ ./fix_pytestrunner_req.patch ];
--
-   propagatedBuildInputs = [ wheel setuptools packaging ];
-   checkInputs = [ 
-     cmake ninja cython codecov coverage six pathpy
-diff --git a/pkgs/development/python-modules/scikit-build/fix_pytestrunner_req.patch b/pkgs/development/python-modules/scikit-build/fix_pytestrunner_req.patch
-deleted file mode 100644
-index e8e19f84a5d4..000000000000
---- a/pkgs/development/python-modules/scikit-build/fix_pytestrunner_req.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/setup.py b/setup.py
--index dd348fa..4de89c6 100755
----- a/setup.py
--+++ b/setup.py
--@@ -22,7 +22,7 @@ with open('requirements-dev.txt', 'r') as fp:
--     dev_requirements = list(filter(bool, (line.strip() for line in fp)))
-- 
-- # Require pytest-runner only when running tests
---pytest_runner = (['pytest-runner>=2.0,<3dev']
--+pytest_runner = (['pytest-runner>=2.0']
--                  if any(arg in sys.argv for arg in ('pytest', 'test'))
--                  else [])
-- 
+   udocker = pythonPackages.callPackage ../tools/virtualization/udocker { };
+ 
++  uefitoolPackages = recurseIntoAttrs (callPackage ../tools/system/uefitool/variants.nix {});
++  uefitool = uefitoolPackages.new-engine;
++
+   unigine-valley = callPackage ../applications/graphics/unigine-valley { };
+ 
+   inherit (ocaml-ng.ocamlPackages_4_05) unison;
