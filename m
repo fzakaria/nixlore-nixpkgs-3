@@ -1,15 +1,15 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "stolyaroleh" <stolyaroleh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.colormath: init at 3.0.0
-Date: Mon, 06 Jan 2020 20:23:00 +0000
-Message-ID: <76962.c571298952@nixpkgs.nixlore.dev>
-In-Reply-To: <76962@nixpkgs.nixlore.dev>
-References: <76962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_9: Correct ClangTargets-release.cmake
+Date: Mon, 06 Jan 2020 20:31:36 +0000
+Message-ID: <76669.c571302042@nixpkgs.nixlore.dev>
+In-Reply-To: <76669@nixpkgs.nixlore.dev>
+References: <76669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76962#issuecomment-571298952
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76669#issuecomment-571302042
+X-GitHub-Login: stolyaroleh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, it's case sensitive. It should be fixed now. I'm already in the maintainer's list, so that will explain the single commit here.
+I tested this change with `lldb`, also on NixOS.
