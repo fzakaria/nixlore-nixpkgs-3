@@ -1,38 +1,38 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] frp: 0.30.0 -> 0.31.1
-Date: Mon, 06 Jan 2020 17:28:02 +0000
-Message-ID: <77106.patch.add9611b59a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] eternal-terminal: 6.0.4 -> 6.0.5
+Date: Mon, 06 Jan 2020 17:28:03 +0000
+Message-ID: <77106.patch.dce4b28327e4@nixpkgs.nixlore.dev>
 In-Reply-To: <77106@nixpkgs.nixlore.dev>
 References: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/add9611b59a83c89b1f2c53fe00e5406b161e44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/dce4b28327e41982af3cc3ac1cda1c03bec14283
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/frp/default.nix | 4 ++--
+ pkgs/tools/networking/eternal-terminal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index 87932cd02bd3..46ccfc0d24cd 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+index 3382616bfb63..8dd18df28c7e 100644
+--- a/pkgs/tools/networking/eternal-terminal/default.nix
++++ b/pkgs/tools/networking/eternal-terminal/default.nix
+@@ -8,13 +8,13 @@
  
- buildGoModule rec {
-   pname = "frp";
--  version = "0.30.0";
-+  version = "0.31.1";
+ stdenv.mkDerivation rec {
+   pname = "eternal-terminal";
+-  version = "6.0.4";
++  version = "6.0.5";
  
    src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "15q2lfwqyicgllhh5fn3a8g3iw9m42cd0izb99a24hn57pd9cr0n";
-+    sha256 = "1cf2f0nbcg76i4mv8l3d38c13lw0mma6d2xzwkb9iqn7jflj1j9y";
+     owner = "MisterTea";
+     repo = "EternalTerminal";
+     rev = "et-v${version}";
+-    sha256 = "05hbcbbxpvwm17ascnrwrz413kp3i94kp4px3vqx0f635rm41dqc";
++    sha256 = "04jn0189vq5lc795izkxq1zdv9fnpxz2xchg2mm37armpz7n06id";
    };
  
-   modSha256 = "1zbl0gfc99pbzdacxhfa1k3y6i7v13sb441wpbp9aygxhvwqrms9";
+   nativeBuildInputs = [ cmake ];
