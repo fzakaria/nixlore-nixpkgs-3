@@ -1,34 +1,50 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/activation: add types to options
-Date: Mon, 06 Jan 2020 15:09:39 +0000
-Message-ID: <77090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/activation: Add types to the options
+Date: Mon, 06 Jan 2020 15:09:40 +0000
+Message-ID: <77090.patch.ae3570e2ce2d@nixpkgs.nixlore.dev>
+In-Reply-To: <77090@nixpkgs.nixlore.dev>
+References: <77090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77090/commits/ae3570e2ce2dd7588718f8a3f5baa2c21939f780
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In response to #76184.
-
-###### Things done
-Create a type for the elements of `nesting.clone` and `nesting.children` and slap it on.
-The new type doesn't do any validation. However, a type error will now be raised if the user forgets that both options expect lists.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS **inapplicable**
-   - [ ] other Linux distributions **inapplicable**
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) **inapplicable**
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` **inapplicable**
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) **inapplicable**
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after) **inapplicable**
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77090
-base-commit: e11aab83403b665fff34fb3e84b1683773184604
+ nixos/modules/system/activation/top-level.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index f67d29005616..6463299b72a7 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -4,6 +4,11 @@ with lib;
+ 
+ let
+ 
++  childConfigType = mkOptionType {
++    name = "NixOS config module";
++    # merging is not implemented because this type is only
++    # found inside lists.
++  };
+ 
+   # This attribute is responsible for creating boot entries for
+   # child configuration. They are only (directly) accessible
+@@ -155,6 +160,7 @@ in
+ 
+     nesting.children = mkOption {
+       default = [];
++      type = types.listOf childConfigType;
+       description = ''
+         Additional configurations to build.
+       '';
+@@ -162,6 +168,7 @@ in
+ 
+     nesting.clone = mkOption {
+       default = [];
++      type = types.listOf childConfigType;
+       description = ''
+         Additional configurations to build based on the current
+         configuration which then has a lower priority.
