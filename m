@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmysofa: 0.9 -> 0.9.1
-Date: Mon, 06 Jan 2020 23:32:14 +0000
-Message-ID: <77150.patch.e8e7fb5c0ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <77150@nixpkgs.nixlore.dev>
-References: <77150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libXpm: 3.5.12 -> 3.5.13
+Date: Mon, 06 Jan 2020 23:43:10 +0000
+Message-ID: <77151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77150/commits/e8e7fb5c0ea498f5178a68ce4a9863d1a57e36b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77151
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/libmysofa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/audio/libmysofa/default.nix b/pkgs/development/libraries/audio/libmysofa/default.nix
-index c541159a96eb..94c454859ae0 100644
---- a/pkgs/development/libraries/audio/libmysofa/default.nix
-+++ b/pkgs/development/libraries/audio/libmysofa/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmysofa";
--  version = "0.9";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "hoene";
-     repo = "libmysofa";
-     rev = "v${version}";
--    sha256 = "14k8c31xh0v4r34h89ld440j9zri4plblmlhj5ddhdmzqmh4lr9f";
-+    sha256 = "10pz9n99cl2j72m7bdj8xka5akyk0sjbysr7rlfdq0qfkiq5922v";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Update, mostly (minor).
+
+Don't set `src` in override (?!), or name.
+
+Didn't chase down why override was used, might be worth doing.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77151
+base-commit: 4a91444aa81c6c5b002facf453ff5fbc524177e1
