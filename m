@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di: 4.47.2 -> 4.47.3
-Date: Mon, 06 Jan 2020 11:50:37 +0000
-Message-ID: <77018.merged.1578311437@nixpkgs.nixlore.dev>
-In-Reply-To: <77018@nixpkgs.nixlore.dev>
-References: <77018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: 0.6.0 -> 0.7.0
+Date: Mon, 06 Jan 2020 11:54:36 +0000
+Message-ID: <77028.c571112185@nixpkgs.nixlore.dev>
+In-Reply-To: <77028@nixpkgs.nixlore.dev>
+References: <77028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77028#issuecomment-571112185
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15b6bd41f66d4277f982bdc86be925e99d43c332.
+@GrahamcOfBorg build bandwhich
