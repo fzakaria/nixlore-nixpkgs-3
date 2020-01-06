@@ -1,36 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] neo4j: 3.5.13 -> 3.5.14
-Date: Mon, 06 Jan 2020 17:26:43 +0000
-Message-ID: <77106.patch.1a5f0c260b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] timemachine: 0.3.3 -> 0.3.4
+Date: Mon, 06 Jan 2020 17:26:44 +0000
+Message-ID: <77106.patch.6865ae616ced@nixpkgs.nixlore.dev>
 In-Reply-To: <77106@nixpkgs.nixlore.dev>
 References: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/1a5f0c260b3a4bea5294ec75058a9778aa90e75b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/6865ae616ced869cbbf0c5645e2f26356f43e01c
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/neo4j/default.nix | 4 ++--
+ pkgs/applications/audio/timemachine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
-index 2e06ff5d95e0..98dd604c76dd 100644
---- a/pkgs/servers/nosql/neo4j/default.nix
-+++ b/pkgs/servers/nosql/neo4j/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
+diff --git a/pkgs/applications/audio/timemachine/default.nix b/pkgs/applications/audio/timemachine/default.nix
+index 8c7ed20e7482..4a314d47cb35 100644
+--- a/pkgs/applications/audio/timemachine/default.nix
++++ b/pkgs/applications/audio/timemachine/default.nix
+@@ -4,12 +4,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "neo4j";
--  version = "3.5.13";
-+  version = "3.5.14";
- 
-   src = fetchurl {
-     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
--    sha256 = "0l320314pqy1mbcrkf7xkifwz86s5xa5saq81yqr8a67df0jknrg";
-+    sha256 = "1zjb6cgk2lpzx6pq1cs5fh65in6b5ccpl1cgfiglgpjc948mnhzv";
+   pname = "timemachine";
+-  version = "0.3.3";
++  version = "0.3.4";
+   src = fetchFromGitHub {
+     owner = "swh";
+     repo = "timemachine";
+     rev = "v${version}";
+-    sha256 = "1jsvd29wiqigxyqxl2xjklla11fwyjy68vqivcnlr9f2af4ylym8";
++    sha256 = "16fgyw6jnscx9279dczv72092dddghwlp53rkfw469kcgvjhwx0z";
    };
  
-   buildInputs = [ makeWrapper jre8 which gawk ];
+   nativeBuildInputs = [ pkgconfig ];
