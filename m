@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Remove bison2
-Date: Mon, 06 Jan 2020 15:55:23 +0000
-Message-ID: <77051.r338725016@nixpkgs.nixlore.dev>
-In-Reply-To: <77051@nixpkgs.nixlore.dev>
-References: <77051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add several python packages
+Date: Mon, 06 Jan 2020 16:10:33 +0000
+Message-ID: <76954.c571199736@nixpkgs.nixlore.dev>
+In-Reply-To: <76954@nixpkgs.nixlore.dev>
+References: <76954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77051#pullrequestreview-338725016
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76954#issuecomment-571199736
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+@GrahamcOfBorg build h3
+@GrahamcOfBorg build python2Packages.h3 python2Packages.timezonefinder python2Packages.snowflake-sqlalchemy python2Packages.snowflake-connector-python python2Packages.oscrypto python2Packages.area
+@GrahamcOfBorg build python3Packages.h3 python3Packages.timezonefinder python3Packages.snowflake-sqlalchemy python3Packages.snowflake-connector-python python3Packages.oscrypto python3Packages.area
