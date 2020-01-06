@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlibm: 0.6.0 -> 0.7.0
-Date: Mon, 06 Jan 2020 14:58:55 +0000
-Message-ID: <76356.merged.1578322735@nixpkgs.nixlore.dev>
-In-Reply-To: <76356@nixpkgs.nixlore.dev>
-References: <76356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.20.8 -> 1.22.4, modemmanager: 1.10.6 -> 1.12.2
+Date: Mon, 06 Jan 2020 15:18:07 +0000
+Message-ID: <76205.c571177640@nixpkgs.nixlore.dev>
+In-Reply-To: <76205@nixpkgs.nixlore.dev>
+References: <76205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76356
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76205#issuecomment-571177640
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e11aab83403b665fff34fb3e84b1683773184604.
+I full confidence that 1.22.2 is probably more fab.
