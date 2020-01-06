@@ -1,26 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Remove bison2
-Date: Mon, 06 Jan 2020 22:01:22 +0000
-Message-ID: <77051.rc363504081@nixpkgs.nixlore.dev>
-In-Reply-To: <77051.rc363434160@nixpkgs.nixlore.dev>
-References: <77051@nixpkgs.nixlore.dev> <77051.rc363434160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.xmodem: init at 0.4.5
+Date: Mon, 06 Jan 2020 22:02:39 +0000
+Message-ID: <76924.c571334781@nixpkgs.nixlore.dev>
+In-Reply-To: <76924@nixpkgs.nixlore.dev>
+References: <76924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77051#discussion_r363504081
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76924#issuecomment-571334781
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix
-> @@ -9,10 +9,16 @@ stdenv.mkDerivation rec {
->      sha256 = "1034ec8651051f84d2424e7a1da61c530422cc20ce5b2d9e107e1e46778d9691";
->    };
->  
-> -  patches = [ ./bug653388.patch ];
-> +  patches = [
-> +    ./bug653388.patch
-> +    (fetchpatch {
-> +      url = "https://raw.githubusercontent.com/pld-linux/libgnomeprint/54c0f9c3675b86c53f6d77a5bc526ce9ef0e38cd/bison3.patch";
-
-I don't see any redirects, maybe it would be nicer to include patch in nixpkgs source?
+@GrahamcOfBorg build pythonPackages.xmodem python3Packages.xmodem
