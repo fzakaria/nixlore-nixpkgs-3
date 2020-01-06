@@ -1,17 +1,21 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cadence doesn't see jack
-Date: Sun, 05 Jan 2020 17:09:00 +0000
-Message-ID: <55574.c570929790@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2020 01:13:26 +0000
+Message-ID: <55574.c570969534@nixpkgs.nixlore.dev>
 In-Reply-To: <55574@nixpkgs.nixlore.dev>
 References: <55574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55574#issuecomment-570929790
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55574#issuecomment-570969534
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still can't see jackdbus and I don't know how to get the dbus.mainloop.pyqt5 thing, see also https://github.com/NixOS/nixpkgs/pull/50610
+Libraries are generally patched like this:
 
-The current tree seems to have a patch for it https://github.com/NixOS/nixpkgs/commit/1eab40211ef313848cd3cd7d17cd8c4917e7df39
+https://github.com/NixOS/nixpkgs/blob/e1ce60ae7ae5cc7626541012f0380e338cdb99ab/pkgs/development/python-modules/python-vlc/default.nix#L22-L27
+
+The place to patch:
+
+https://github.com/falkTX/Cadence/blob/9324d24e065f23de4fd1036f1c760e8f1ed3d218/src/jacklib.py#L34
