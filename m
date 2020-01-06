@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gdm: refactor to properly handle wayland sessions
-Date: Mon, 06 Jan 2020 15:19:26 +0000
-Message-ID: <76985.rc363337714@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2020 15:34:31 +0000
+Message-ID: <76985.rc363344736@nixpkgs.nixlore.dev>
 In-Reply-To: <76985.rc363241628@nixpkgs.nixlore.dev>
 References: <76985@nixpkgs.nixlore.dev> <76985.rc363241628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985#discussion_r363337714
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985#discussion_r363344736
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,12 +23,35 @@ Content-Transfer-Encoding: 8bit
 > +  # when GDM is enable without proper GNOME installation.
 > +  + stdenv.lib.optionalString hiddenSessions ''
 
-Thank you @hedning for taking time to review !
+I have some code laying around, something like this should do it IIRC:
+```diff
+modified   pkgs/desktops/gnome-3/core/gnome-session/default.nix
+@@ -6,6 +6,8 @@ stdenv.mkDerivation rec {
+   pname = "gnome-session";
+   version = "3.34.2";
+ 
++  outputs = ["out" "sessions"];
++
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-session/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+     sha256 = "1qgqp97f8k2zi2ydvhds14zsjzfj7cv521r6wx5sw0qacn0p7dwb";
+@@ -39,6 +41,12 @@ stdenv.mkDerivation rec {
+     patchShebangs meson_post_install.py
+   '';
+ 
++  postInstall = ''
++    mkdir $sessions
++    moveToOutput share/wayland-sessions "$sessions"
++    moveToOutput share/xsessions "$sessions"
++  '';
++
+   # `bin/gnome-session` will reset the environment when run in wayland, we
+   # therefor wrap `libexec/gnome-session-binary` instead which is the actual
+   # binary needing wrapping
+```
 
-> It might be better to move the desktop files to their own special output, eg. `gnome3.gnome-session.sessions`, this can then be used in `sessionPackages`. That way we won't need to duplicate the whole derivation.
+> Xorg support is, as of early 2020
 
-I like this idea, I'll try to find an example of another package on `nixpkgs` to learn how to make the split. (If you have an idea on which one I could take reference from, that would be great).
+Right, with the X11 fallback I'm referring to the session gnome falls back to if it fails to launch through systemd (which is what happens with GDM without gnome3.enable). I see that wasn't very clear.
 
-> We could also simply remove `${gnome-session}/share` from the gnome-session wrapper[0](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/core/gnome-session/default.nix#L36). It's there so gnome-session can find its own `share/gnome-session/sessions/gnome.session`, which is now only necessary for the x11 fallback. Though I'm guessing it might be best to keep it for now as the fallback can be useful.
-
-I think this could bring another issue : Xorg support is, as of early 2020, still a necessity for some people that are stuck with non-updated software or with proprietary drivers that are not compatible with Wayland (like nvidia with `eglstreams`).
+But yeah, I think just having another output is best, as the fallback might be useful.
