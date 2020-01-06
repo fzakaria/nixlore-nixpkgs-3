@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dkimpy: 1.0.1 -> 1.0.2
-Date: Mon, 06 Jan 2020 08:29:45 +0000
-Message-ID: <77019.patch.0302d2247791@nixpkgs.nixlore.dev>
-In-Reply-To: <77019@nixpkgs.nixlore.dev>
-References: <77019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Mon, 06 Jan 2020 08:31:37 +0000
+Message-ID: <77008.r338517786@nixpkgs.nixlore.dev>
+In-Reply-To: <77008@nixpkgs.nixlore.dev>
+References: <77008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77019/commits/0302d2247791a3a1a7c30a8cc90eb450fa57177d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77008#pullrequestreview-338517786
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dkimpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/dkimpy/default.nix b/pkgs/development/python-modules/dkimpy/default.nix
-index 9c061e9523a5..c65fdfec9533 100644
---- a/pkgs/development/python-modules/dkimpy/default.nix
-+++ b/pkgs/development/python-modules/dkimpy/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "dkimpy";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5d5ba1a15dd8c980d4183989f383bd5522a88dafde4eee5e4eebf9ee6942d94e";
-+    sha256 = "19rz48pzz1i5cc896khaqx2hkhcj5hwsklnyynrdgdr5818qjyff";
- };
- 
-   checkInputs = [ pytest ];
+diff LGTM
+
+```
+[109 built, 39 copied (647.1 MiB), 141.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77008
+55 package built:
+vimPlugins.Jenkinsfile-vim-syntax vimPlugins.SpaceCamp vimPlugins.agda-vim vimPlugins.ale vimPlugins.coc-go vimPlugins.coc-metals vimPlugins.coc-nvim vimPlugins.coc-pairs vimPlugins.coc-snippets vimPlugins.csv-vim vimPlugins.defx-nvim vimPlugins.denite-nvim vimPlugins.deoplete-fish vimPlugins.deoplete-go vimPlugins.deoplete-khard vimPlugins.deoplete-lsp vimPlugins.deoplete-nvim vimPlugins.dhall-vim vimPlugins.editorconfig-vim vimPlugins.falcon vimPlugins.jedi-vim vimPlugins.lh-vim-lib vimPlugins.lightline-vim vimPlugins.ncm2-ultisnips vimPlugins.neoformat vimPlugins.neosnippet-vim vimPlugins.nerdcommenter vimPlugins.nerdtree vimPlugins.nvim-lsp vimPlugins.readline-vim vimPlugins.splice-vim vimPlugins.tagbar vimPlugins.tcomment_vim vimPlugins.ultisnips vimPlugins.vim vimPlugins.vim-airline vimPlugins.vim-airline-themes vimPlugins.vim-codefmt vimPlugins.vim-easymotion vimPlugins.vim-fugitive vimPlugins.vim-gista vimPlugins.vim-go vimPlugins.vim-lsc vimPlugins.vim-plug vimPlugins.vim-polyglot vimPlugins.vim-scriptease vimPlugins.vim-sneak vimPlugins.vim-snippets vimPlugins.vim-terraform vimPlugins.vim-textobj-variable-segment vimPlugins.vimtex vimPlugins.vimwiki vimPlugins.yats-vim vimPlugins.youcompleteme vimPlugins.zig-vim
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
