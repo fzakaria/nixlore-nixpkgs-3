@@ -1,38 +1,40 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] bandwhich: 0.6.0 -> 0.7.0
-Date: Mon, 06 Jan 2020 17:28:04 +0000
-Message-ID: <77106.patch.5a0778c5e4bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] hugo: 0.62.0 -> 0.62.2
+Date: Mon, 06 Jan 2020 17:28:05 +0000
+Message-ID: <77106.patch.2580c72b9e63@nixpkgs.nixlore.dev>
 In-Reply-To: <77106@nixpkgs.nixlore.dev>
 References: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/5a0778c5e4bc4a3febb54c24635de7a40fb37b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/2580c72b9e63499839bcc97613c19daa8461706c
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/bandwhich/default.nix | 4 ++--
+ pkgs/applications/misc/hugo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/bandwhich/default.nix b/pkgs/tools/networking/bandwhich/default.nix
-index 21253745cb0a..f1b9a87dd5a7 100644
---- a/pkgs/tools/networking/bandwhich/default.nix
-+++ b/pkgs/tools/networking/bandwhich/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+index b5c57054f8b3..69ca6a837640 100644
+--- a/pkgs/applications/misc/hugo/default.nix
++++ b/pkgs/applications/misc/hugo/default.nix
+@@ -2,7 +2,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "bandwhich";
--  version = "0.6.0";
-+  version = "0.7.0";
+ buildGoModule rec {
+   pname = "hugo";
+-  version = "0.62.0";
++  version = "0.62.2";
  
-   src = fetchFromGitHub {
-     owner = "imsnif";
+   goPackagePath = "github.com/gohugoio/hugo";
+ 
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     owner = "gohugoio";
      repo = pname;
-     rev = version;
--    sha256 = "0jjqc8sysvw63mwy68z9p16vc1pygrm1wxyll6piwvbbnirpys1y";
-+    sha256 = "1qrxxy6vhac1g6jzg30lqwcpjffyk2297jkd9j4rmwwf5cgip58a";
+     rev = "v${version}";
+-    sha256 = "0z14qhsjgwqgm7kj25y0zh4b42bwd7zhcmwjxzkk6chzw7fwq375";
++    sha256 = "1rdfx5gv0q64ivyg0ilb96p5nksip9cj75fmvw0bjky9w6i07yd9";
    };
  
-   cargoSha256 = "1rixpljqddwhryddzni5l6m4sjyn1krrj0ig0rzc701am7srhg3a";
+   modSha256 = "0dwv5qnglv00jj7vlps76zlfpkzsplf93401j2l03xfvmvadifrs";
