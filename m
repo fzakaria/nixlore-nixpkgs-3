@@ -1,16 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd:_Explicitly_put_default_path_pack?= =?utf-8?q?ages_after_othe=E2=80=A6?=
-Date: Mon, 06 Jan 2020 16:06:27 +0000
-Message-ID: <77088.c571198118@nixpkgs.nixlore.dev>
-In-Reply-To: <77088@nixpkgs.nixlore.dev>
-References: <77088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-machete: 2.12.5 -> 2.12.6
+Date: Mon, 06 Jan 2020 16:21:31 +0000
+Message-ID: <77098.r338741523@nixpkgs.nixlore.dev>
+In-Reply-To: <77098@nixpkgs.nixlore.dev>
+References: <77098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77088#issuecomment-571198118
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77098#pullrequestreview-338741523
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil ofborg hasn't made its 2020 comeback yet?
-:building_construction: guess it's time to get that going.
+Approved.
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>
