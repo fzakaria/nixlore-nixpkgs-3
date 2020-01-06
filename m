@@ -1,38 +1,62 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samurai: init at 1.0
-Date: Mon, 06 Jan 2020 21:57:31 +0000
-Message-ID: <77140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samurai: init at 1.0
+Date: Mon, 06 Jan 2020 21:57:32 +0000
+Message-ID: <77140.patch.80f043b738f2@nixpkgs.nixlore.dev>
+In-Reply-To: <77140@nixpkgs.nixlore.dev>
+References: <77140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77140/commits/80f043b738f20e30d87ac7438a9e2d6c5e734d04
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> samurai is a ninja-compatible build tool written in C99 with a focus on
-simplicity, speed, and portability.
-
-Will need some plumbing work to be used automagically in nixpkgs like we
-do with ninja (setup-hook to start), but still nice to have packaged for
-anyone interested in using now that 1.0 has been released.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77140
-base-commit: 15695df474eb60766f2d8a3768ec6211ec453b62
+ .../tools/build-managers/samurai/default.nix  | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/samurai/default.nix
+
+diff --git a/pkgs/development/tools/build-managers/samurai/default.nix b/pkgs/development/tools/build-managers/samurai/default.nix
+new file mode 100644
+index 000000000000..063a2c198dab
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/samurai/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "samurai";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "michaelforney";
++    repo = pname;
++    rev = version;
++    sha256 = "1jsxfpwa6q893x18qlvpsiym29rrw5cj0k805wgmk2n57j9rw4f2";
++  };
++
++  makeFlags = [ "DESTDIR=" "PREFIX=${placeholder "out"}" ];
++
++  meta = with stdenv.lib; {
++    description = "ninja-compatible build tool written in C";
++    homepage = "https://github.com/michaelforney/samurai";
++    license = with licenses; [ mit asl20 ]; # see LICENSE
++    maintainers = with maintainers; [ dtzWill ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f54db64d9134..a30c9753fdae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10476,6 +10476,8 @@ in
+ 
+   rr = callPackage ../development/tools/analysis/rr { };
+ 
++  samurai = callPackage ../development/tools/build-managers/samurai { };
++
+   saleae-logic = callPackage ../development/tools/misc/saleae-logic { };
+ 
+   sauce-connect = callPackage ../development/tools/sauce-connect { };
