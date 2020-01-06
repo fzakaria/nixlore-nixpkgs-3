@@ -1,57 +1,40 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/52] xcode: Add more hashes, and fix some old ones
-Date: Mon, 06 Jan 2020 11:05:20 +0000
-Message-ID: <77047.patch.28c37155d760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_23/52]_xcode:_don=E2=80=99t_use_libstdc++_on_iOS?=
+Date: Mon, 06 Jan 2020 11:05:21 +0000
+Message-ID: <77047.patch.3432b1baa861@nixpkgs.nixlore.dev>
 In-Reply-To: <77047@nixpkgs.nixlore.dev>
 References: <77047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/28c37155d7606db382afb2210b611525a3dca5d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/3432b1baa8612d1dfcb750e4bc8f27b171b8ee1a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Apple no longer ships with it, so best to avoid forcing it into use.
 ---
- pkgs/os-specific/darwin/xcode/default.nix | 8 +++++++-
- pkgs/top-level/darwin-packages.nix        | 8 ++++++--
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/xcode/sdk-pkgs.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
-index 62785f34fe84..3b60ccb64fd1 100644
---- a/pkgs/os-specific/darwin/xcode/default.nix
-+++ b/pkgs/os-specific/darwin/xcode/default.nix
-@@ -45,7 +45,13 @@ in lib.makeExtensible (self: {
-   xcode_8_2 = requireXcode "8.2" "13nd1zsfqcp9hwp15hndr0rsbb8rgprrz7zr2ablj4697qca06m2";
-   xcode_9_1 = requireXcode "9.1" "0ab1403wy84ys3yn26fj78cazhpnslmh3nzzp1wxib3mr1afjvic";
-   xcode_9_2 = requireXcode "9.2" "1bgfgdp266cbbqf2axcflz92frzvhi0qw0jdkcw6r85kdpc8dj4c";
--  xcode_9_4 = requireXcode "9.4" "132l92c702lm8yrc62w4b8n2iap1qzqvklqzi39x9832ajysn6vw";
-+  xcode_9_3 = requireXcode "9.3" "12m9kb4759s2ky42b1vf7y38qqxn2j99s99adzc6ljnmy26ii12w";
-+  xcode_9_4 = requireXcode "9.4" "00az1cf9pm8zmvzs6yq04prdmxp8xi3ymxw94jjh4mh7hlbkhcb7";
-+  xcode_9_4_1 = requireXcode "9.4.1" "0y9kphj86c14jl6aibv57sd7ln0w06vdhzm8ysp0s98rfgyq2lbw";
-   xcode_10_1 = requireXcode "10.1" "1ssdbg4v8r11fjf4jl38pwyry2aia1qihbxyxapz0v0n5gfnp05v";
-+  xcode_10_2 = requireXcode "10.2" "1xzybl1gvb3q5qwlwchanzpws4sb70i3plf0vrzvlfdp2hsb3pg7";
-+  xcode_10_2_1 = requireXcode "10.2.1" "11sdb54nr0x7kp987qq839x6k5gdx7vqdxjiy5xm5279n1n47bmg";
-+  xcode_10_3 = requireXcode "10.3" "1i628vfn6zad81fsz3zpc6z15chhskvyp8qnajp2wnpzvrwl6ngb";
-+  xcode_11 = requireXcode "11" "1r03j3kkp4blfp2kqpn538w3dx57ms930fj8apjkq6dk7fv3jcqh";
-   xcode = self."xcode_${lib.replaceStrings ["."] ["_"] (if stdenv.targetPlatform.useiOSPrebuilt then stdenv.targetPlatform.xcodeVer else "8.2")}";
- })
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 5ef05061e8d5..9423aa307253 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -68,8 +68,12 @@ in
+diff --git a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
+index d25edff49560..e8302a82555f 100644
+--- a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
++++ b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
+@@ -7,6 +7,7 @@
+ , wrapCCWith
+ , buildIosSdk, targetIosSdkPkgs
+ , xcode
++, lib
+ }:
  
-   usr-include = callPackage ../os-specific/darwin/usr-include { };
- 
--  inherit (callPackages ../os-specific/darwin/xcode { } )
--          xcode_8_1 xcode_8_2 xcode_9_1 xcode_9_2 xcode_9_4 xcode;
-+  inherit (callPackages ../os-specific/darwin/xcode { })
-+    xcode_8_1 xcode_8_2
-+    xcode_9_1 xcode_9_2 xcode_9_4 xcode_9_4_1
-+    xcode_10_2 xcode_10_2_1 xcode_10_3
-+    xcode_11
-+    xcode;
- 
-   CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication { };
- 
+ let
+@@ -48,7 +49,7 @@ rec {
+       tr '\n' ' ' < $out/nix-support/cc-cflags > cc-cflags.tmp
+       mv cc-cflags.tmp $out/nix-support/cc-cflags
+       echo "-target ${targetPlatform.config} -arch ${iosPlatformArch targetPlatform}" >> $out/nix-support/cc-cflags
+-      echo "-isystem ${sdk}/usr/include -isystem ${sdk}/usr/include/c++/4.2.1/ -stdlib=libstdc++" >> $out/nix-support/cc-cflags
++      echo "-isystem ${sdk}/usr/include${lib.optionalString (lib.versionAtLeast "10" sdk.version) " -isystem ${sdk}/usr/include/c++/4.2.1/ -stdlib=libstdc++"}" >> $out/nix-support/cc-cflags
+     '' + stdenv.lib.optionalString (sdk.platform == "iPhoneSimulator") ''
+       echo "-mios-simulator-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
+     '' + stdenv.lib.optionalString (sdk.platform == "iPhoneOS") ''
