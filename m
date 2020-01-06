@@ -1,56 +1,58 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] parinfer-rust: 0.3.1 -> 0.4.2
-Date: Mon, 06 Jan 2020 17:27:29 +0000
-Message-ID: <77106.patch.0283016f37de@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] pythonPackages.pyopenssl: fix build, fixes #76879
+Date: Mon, 06 Jan 2020 17:27:30 +0000
+Message-ID: <77106.patch.e279676f480c@nixpkgs.nixlore.dev>
 In-Reply-To: <77106@nixpkgs.nixlore.dev>
 References: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/0283016f37de418b08553c55b767ca76dd667b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/e279676f480c0bce3ea9baea90cf926f07071de1
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parinfer-rust/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../python-modules/pyopenssl/default.nix      | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/development/tools/parinfer-rust/default.nix b/pkgs/development/tools/parinfer-rust/default.nix
-index fac5b8e58309..0d7c806d2f46 100644
---- a/pkgs/development/tools/parinfer-rust/default.nix
-+++ b/pkgs/development/tools/parinfer-rust/default.nix
-@@ -1,21 +1,29 @@
--{ stdenv, rustPlatform, fetchFromGitHub }:
-+{ stdenv, rustPlatform, fetchFromGitHub, llvmPackages }:
+diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
+index 4e643257a0c6..8d5f6291c26d 100644
+--- a/pkgs/development/python-modules/pyopenssl/default.nix
++++ b/pkgs/development/python-modules/pyopenssl/default.nix
+@@ -10,6 +10,7 @@
+ , flaky
+ , glibcLocales
+ , six
++, fetchpatch
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "parinfer-rust";
--  version = "0.3.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "eraserhd";
-     repo = "parinfer-rust";
-     rev = "v${version}";
--    sha256 = "0w7fcg33k8k16q8wzax44ck8csa2dr7bmwcz1g57dz33vhxi8ajc";
-+    sha256 = "1k2kr1zlxx3w3kwb634kngzx8vl5iif1yr6zk2xh46gjwqb3223l";
-   };
- 
--  cargoSha256 = "17fkzpvfaxixllr9nxx7dnpqxkiighggryxf30j3lafghyrx987f";
-+  cargoSha256 = "0i5wy15w985nxwl4b6rzb06hchzjwph6ygzjkkmigm9diw9jcycn";
-+
-+  buildInputs = [ llvmPackages.libclang llvmPackages.clang ];
-+  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
- 
-   postInstall = ''
-     mkdir -p $out/share/kak/autoload/plugins
-     cp rc/parinfer.kak $out/share/kak/autoload/plugins/
-+
-+    rtpPath=$out/share/vim-plugins/parinfer-rust
-+    mkdir -p $rtpPath/plugin
-+    sed "s,let s:libdir = .*,let s:libdir = '${placeholder "out"}/lib'," \
-+      plugin/parinfer.vim >$rtpPath/plugin/parinfer.vim
+ with stdenv.lib;
+@@ -80,6 +81,27 @@ buildPythonPackage rec {
+     runHook postCheck
    '';
  
-   meta = with stdenv.lib; {
++  patches = [
++    # 4 patches for 2020 bug
++    # https://github.com/pyca/pyopenssl/pull/828
++    (fetchpatch {
++      url = https://github.com/pyca/pyopenssl/commit/0d2fd1a24b30077ead6960bd63b4a9893a57c101.patch;
++      sha256 = "1c27g53qrwxddyx04sxf8yvj7xgbaabla7mc1cgbfd426rncbqf3";
++    })
++    (fetchpatch {
++      url = https://github.com/pyca/pyopenssl/commit/d08a742573c3205348a4eec9a65abaf6c16110c4.patch;
++      sha256 = "18xn8s1wpycz575ivrbsbs0qd2q48z8pdzsjzh8i60xba3f8yj2f";
++    })
++    (fetchpatch {
++      url = https://github.com/pyca/pyopenssl/commit/60b9e10e6da7ccafaf722def630285f54510ed12.patch;
++      sha256 = "0aw8qvy8m0bhgp39lmbcrpprpg4bhpssm327hyrk476wwgajk01j";
++    })
++    (fetchpatch {
++      url = https://github.com/pyca/pyopenssl/commit/7a37cc23fcbe43abe785cd4badd14bdc7acfb175.patch;
++      sha256 = "1c7zb568rs71rsl16p6dq7aixwlkgzfnba4vzmfvbmy3zsnaslq2";
++    })
++  ];
++
+   # Seems to fail unpredictably on Darwin. See http://hydra.nixos.org/build/49877419/nixlog/1
+   # for one example, but I've also seen ContextTests.test_set_verify_callback_exception fail.
+   doCheck = !stdenv.isDarwin;
