@@ -1,31 +1,30 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nixos/xserver: services.xserver.xkbOptions is now commas
-Date: Mon, 06 Jan 2020 17:26:38 +0000
-Message-ID: <77106.patch.f43d112ac253@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] systemd: add flokli to maintainers
+Date: Mon, 06 Jan 2020 17:26:39 +0000
+Message-ID: <77106.patch.b3d99bf063b8@nixpkgs.nixlore.dev>
 In-Reply-To: <77106@nixpkgs.nixlore.dev>
 References: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/f43d112ac25318b77b8c31d49b430ad7b81626df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/b3d99bf063b8ef3ea162edaf766333ab41ffdbee
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/xserver.nix | 2 +-
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index a8406544a72f..2247bf7ce4ab 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -329,7 +329,7 @@ in
-       };
- 
-       xkbOptions = mkOption {
--        type = types.str;
-+        type = types.commas;
-         default = "terminate:ctrl_alt_bksp";
-         example = "grp:caps_toggle, grp_led:scroll";
-         description = ''
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 3cc976a909dd..e266b0d48cec 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -263,6 +263,6 @@ in stdenv.mkDerivation {
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
+     priority = 10;
+-    maintainers = with maintainers; [ eelco andir mic92 ];
++    maintainers = with maintainers; [ andir eelco flokli mic92 ];
+   };
+ }
