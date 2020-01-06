@@ -1,39 +1,43 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] oh-my-zsh: 2020-01-01 -> 2020-01-04
-Date: Mon, 06 Jan 2020 17:27:39 +0000
-Message-ID: <77106.patch.7b9da94d4979@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] ISSUE_TEMPLATE: 'nix run' -> 'nix-shell -p'
+Date: Mon, 06 Jan 2020 17:27:40 +0000
+Message-ID: <77106.patch.1d59cdcb2a96@nixpkgs.nixlore.dev>
 In-Reply-To: <77106@nixpkgs.nixlore.dev>
 References: <77106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/7b9da94d49797822d724cc1af1894291804a3d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77106/commits/1d59cdcb2a96857ea1244039dff67e66f818935b
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+'nix run' is an experimental command.
 ---
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .github/ISSUE_TEMPLATE.md            | 2 +-
+ .github/ISSUE_TEMPLATE/bug_report.md | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index ac4594be05ab..e53ee1394edf 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -4,13 +4,13 @@
- { stdenv, fetchgit }:
+diff --git a/.github/ISSUE_TEMPLATE.md b/.github/ISSUE_TEMPLATE.md
+index d7463385ae58..1913e321a8c8 100644
+--- a/.github/ISSUE_TEMPLATE.md
++++ b/.github/ISSUE_TEMPLATE.md
+@@ -8,4 +8,4 @@
  
- stdenv.mkDerivation rec {
--  version = "2020-01-01";
-+  version = "2020-01-04";
-   pname = "oh-my-zsh";
--  rev = "ca627655dbd1d110dbea34ec4a8c1964a1da83d2";
-+  rev = "78b07e92fd4a3a5e1f92ee4e3d680c39b72c2245";
+ ## Technical details
  
-   src = fetchgit { inherit rev;
-     url = "https://github.com/ohmyzsh/ohmyzsh";
--    sha256 = "1hr7qaad8mr8bvx54ql5q97da6fhppdgk087mc5flygky6vf4yp6";
-+    sha256 = "1s5vr89dxgm1g3jcqybx4an80x0gmda4lh8y36r2dafxwmb09qmk";
-   };
+-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
++Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+diff --git a/.github/ISSUE_TEMPLATE/bug_report.md b/.github/ISSUE_TEMPLATE/bug_report.md
+index 8cc9a80758d3..07c93f84fe0a 100644
+--- a/.github/ISSUE_TEMPLATE/bug_report.md
++++ b/.github/ISSUE_TEMPLATE/bug_report.md
+@@ -26,7 +26,7 @@ If applicable, add screenshots to help explain your problem.
+ Add any other context about the problem here.
  
-   pathsToLink = [ "/share/oh-my-zsh" ];
+ **Metadata**
+-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
++Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ 
+ Maintainer information:
+ ```yaml
