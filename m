@@ -1,17 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] run: init at 0.7.0
-Date: Mon, 06 Jan 2020 14:34:25 +0000
-Message-ID: <77081.r338674534@nixpkgs.nixlore.dev>
-In-Reply-To: <77081@nixpkgs.nixlore.dev>
-References: <77081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facette: remove
+Date: Mon, 06 Jan 2020 14:35:17 +0000
+Message-ID: <77078.rc363318097@nixpkgs.nixlore.dev>
+In-Reply-To: <77078.patch.d56e84b9c4e5@nixpkgs.nixlore.dev>
+References: <77078@nixpkgs.nixlore.dev> <77078.patch.d56e84b9c4e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77081#pullrequestreview-338674534
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77078#discussion_r363318097
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15113,8 +15113,6 @@ in
+>  
+>    exim = callPackage ../servers/mail/exim { };
+>  
+> -  facette = callPackage ../servers/monitoring/facette { };
 
-Besides the hash mismatch, LGTM
+can you add a `throw` to `aliases.nix`.
+```
+facette = throw "facette has been removed"; # YYYY-MM-DD
+```
+
+etc etc.
