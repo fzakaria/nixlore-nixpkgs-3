@@ -1,35 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firejail: 0.9.60 -> 0.9.62
-Date: Mon, 06 Jan 2020 10:48:37 +0000
-Message-ID: <77044.patch.06f9d0b944f6@nixpkgs.nixlore.dev>
-In-Reply-To: <77044@nixpkgs.nixlore.dev>
-References: <77044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.engrampa: 1.22.2 -> 1.22.3
+Date: Mon, 06 Jan 2020 10:49:04 +0000
+Message-ID: <77045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77044/commits/06f9d0b944f6969a1fe2ff3a9b72c38373ddd970
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77045
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firejail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 28528f48efb3..9ccd39d3582e 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -3,10 +3,10 @@ let
-   s = # Generated upstream information
-   rec {
-     baseName="firejail";
--    version="0.9.60";
-+    version="0.9.62";
-     name="${baseName}-${version}";
-     url="mirror://sourceforge/firejail/firejail/firejail-${version}.tar.xz";
--    sha256="1mw2s040wbxaj4lqfm6033wxrxlnix40mqc2bsfran5sj2gxd3sh";
-+    sha256="1q2silgy882fl61p5qa9f9jqkxcqnwa71jig3c729iahx4f0hs05";
-   };
-   buildInputs = [
-     which
+Update to version [1.22.3](https://github.com/mate-desktop/engrampa/releases/tag/v1.22.3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77045
+base-commit: e443d946bfef86ae98d8e4973130c1c7d50e6c39
