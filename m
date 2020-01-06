@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-robots: 3.34.0 -> 3.34.1
-Date: Mon, 06 Jan 2020 15:56:03 +0000
-Message-ID: <77095.patch.4b4a0d3d96de@nixpkgs.nixlore.dev>
-In-Reply-To: <77095@nixpkgs.nixlore.dev>
-References: <77095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ms-sys: avoid leaking the build timestamp into the manpage
+Date: Mon, 06 Jan 2020 15:57:42 +0000
+Message-ID: <77096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77095/commits/4b4a0d3d96de8dd0ddf9a86b62c0665c26f39b4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77096
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/games/gnome-robots/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also proposed upstream as https://sourceforge.net/p/ms-sys/patches/8/
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-robots/default.nix b/pkgs/desktops/gnome-3/games/gnome-robots/default.nix
-index c8cc9f121f53..484110cfaa99 100644
---- a/pkgs/desktops/gnome-3/games/gnome-robots/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-robots/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-robots";
--  version = "3.34.0";
-+  version = "3.34.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-robots/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "18vnx5096d3mc2i7w4ma9hflsqfnvahl29aifjnvhdm5ji8qi0mb";
-+    sha256 = "0ncghkv06x9qqfr5zyh6hdv28d0i6v9z4z365k05x9ji5pyzxiny";
-   };
- 
-   passthru = {
+###### Motivation for this change
+
+This makes the ms-sys deterministic, so building the same sources always produces the same bits.
+
+Can be verified with `nix-build '<nixpkgs>' -A ms-sys --check`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77096
+base-commit: fda97757a0f0415b7e273908bb8c95d243264807
