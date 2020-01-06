@@ -1,15 +1,24 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckb-next: 0.3.2 -> 0.4.2
-Date: Sun, 05 Jan 2020 01:27:23 +0000
-Message-ID: <60262.merged.1578187643@nixpkgs.nixlore.dev>
-In-Reply-To: <60262@nixpkgs.nixlore.dev>
-References: <60262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-packr: init at 1.13.7
+Date: Mon, 06 Jan 2020 04:55:10 +0000
+Message-ID: <60069.rc363158157@nixpkgs.nixlore.dev>
+In-Reply-To: <60069.patch.456d28e6e755@nixpkgs.nixlore.dev>
+References: <60069@nixpkgs.nixlore.dev> <60069.patch.456d28e6e755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60262
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60069#discussion_r363158157
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8440abe7e6f8f85eca9fd8ad9f8471971202c905.
+> diff --git a/pkgs/development/tools/go-packr/default.nix b/pkgs/development/tools/go-packr/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, buildGoPackage, fetchgit }:
+> +
+> +buildGoPackage rec {
+> +  name = "go-packr-${version}";
+
+```suggestion
+  pname = "go-packr";
+```
