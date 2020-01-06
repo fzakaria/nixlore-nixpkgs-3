@@ -1,37 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-manager: 2019-11-17 -> 2020-01-04
-Date: Mon, 06 Jan 2020 20:25:57 +0000
-Message-ID: <77130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-manager: 2019-11-17 -> 2020-01-04
+Date: Mon, 06 Jan 2020 20:25:58 +0000
+Message-ID: <77130.patch.5e9a3f4e4d62@nixpkgs.nixlore.dev>
+In-Reply-To: <77130@nixpkgs.nixlore.dev>
+References: <77130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77130/commits/5e9a3f4e4d62690d7d9b92e58655a61fab31accd
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77130
-base-commit: 68e6e35c88ea87b0f28fcc37e518c4c405a4cfa1
+ pkgs/tools/package-management/home-manager/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/home-manager/default.nix b/pkgs/tools/package-management/home-manager/default.nix
+index f093f442e52e..21b2fad1caa4 100644
+--- a/pkgs/tools/package-management/home-manager/default.nix
++++ b/pkgs/tools/package-management/home-manager/default.nix
+@@ -6,13 +6,13 @@
+ stdenv.mkDerivation rec {
+ 
+   pname = "home-manager";
+-  version = "2019-11-17";
++  version = "2020-01-04";
+ 
+   src = fetchFromGitHub {
+     owner = "rycee";
+     repo = "home-manager";
+-    rev = "286dd9b3088298e5a4625b517f8e72b1c62e4f74";
+-    sha256 = "0p3ba287h9a7mpj8chdgvz5qryc15qxdis3fdmv9jvl0hwsr738d";
++    rev = "1b7b1bc294e99ab1795fe7dad183c1d2ae58a099";
++    sha256 = "02kwym8n41d5ba9lccnl5q3y10sw35p1da5b66mxldfr6d930pbj";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
