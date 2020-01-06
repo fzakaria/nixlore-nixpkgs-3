@@ -1,15 +1,36 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entr: 4.3 -> 4.4
-Date: Mon, 06 Jan 2020 11:27:22 +0000
-Message-ID: <77029.merged.1578310042@nixpkgs.nixlore.dev>
-In-Reply-To: <77029@nixpkgs.nixlore.dev>
-References: <77029@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Remove bison2
+Date: Mon, 06 Jan 2020 11:30:30 +0000
+Message-ID: <77051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77029
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77051
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87592031a398299baa8ddf4c0d8cf594a09b7627.
+###### Motivation for this change
+Bison is blocking #66528 it is better to remove it and skip funky patching. Last update was in 2012. Tested all packages which depended on it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77051
+base-commit: 55fc8e128b76cc895c1bc81f505fa8410780ff04
