@@ -1,15 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-platform: 6.2.1 -> 7.0.1
-Date: Mon, 06 Jan 2020 14:04:04 +0000
-Message-ID: <76104.c571149341@nixpkgs.nixlore.dev>
-In-Reply-To: <76104@nixpkgs.nixlore.dev>
-References: <76104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navilu-font: init at 1.2
+Date: Mon, 06 Jan 2020 14:24:56 +0000
+Message-ID: <76525.rc363313796@nixpkgs.nixlore.dev>
+In-Reply-To: <76525.rc363147208@nixpkgs.nixlore.dev>
+References: <76525@nixpkgs.nixlore.dev> <76525.rc363147208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-571149341
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76525#discussion_r363313796
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased
+> diff --git a/pkgs/data/fonts/navilu/default.nix b/pkgs/data/fonts/navilu/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  dontConfigure = true;
+> +
+> +  preBuild = "patchShebangs generate.pe";
+> +
+> +  installPhase = "install -Dm444 -t $out/share/fonts/truetype/ Navilu.ttf";
+> +
+> +  meta = with stdenv.lib; src.meta // {
+
+Setting the homepage.
