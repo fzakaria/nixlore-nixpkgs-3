@@ -1,37 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fldigi: 4.1.08 -> 4.1.08.51
-Date: Mon, 06 Jan 2020 10:36:58 +0000
-Message-ID: <77038.patch.f5d270afabff@nixpkgs.nixlore.dev>
-In-Reply-To: <77038@nixpkgs.nixlore.dev>
-References: <77038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mypy: 0.750 -> 0.761
+Date: Mon, 06 Jan 2020 10:37:25 +0000
+Message-ID: <77039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77038/commits/f5d270afabff6355a318e643aa97ec49f408cdcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77039
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/fldigi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+noticed it was out of date @r-ryantm in logs
 
-diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
-index bc297b791f62..900f0ed7c04a 100644
---- a/pkgs/applications/radio/fldigi/default.nix
-+++ b/pkgs/applications/radio/fldigi/default.nix
-@@ -2,12 +2,12 @@
-   libsamplerate, libpulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
- 
- stdenv.mkDerivation rec {
--  version = "4.1.08";
-+  version = "4.1.08.51";
-   pname = "fldigi";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0jbk03w0wfvd9lxh1wdazim9gwxm1lkhc5xzi3h8ag7h9zx58jq0";
-+    sha256 = "0wki9d19q8rkjxcd3dz3k0a395gmbnji4fxlhw6dpcyqpfw88fcs";
-   };
- 
-   buildInputs = [ libXinerama gettext hamlib fltk13 libjpeg libpng portaudio
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+failures are broken on master
+````
+[16 built (3 failed), 279 copied (432.5 MiB), 60.1 MiB DL]
+error: build of '/nix/store/dcwri69x5ialm1b4cfsy65xjwq7bphmd-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/77039
+3 package failed to build:
+python38Packages.git-revise python38Packages.ics python38Packages.pyls-mypy
+
+16 package built:
+git-revise mypy nix-pin python37Packages.algebraic-data-types python37Packages.ics python37Packages.pyls-mypy python37Packages.pynamodb python37Packages.pytest-mypy python37Packages.tatsu python38Packages.algebraic-data-types python38Packages.mypy python38Packages.pynamodb python38Packages.pytest-mypy python38Packages.tatsu thonny zfs-replicate
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77039
+base-commit: e443d946bfef86ae98d8e4973130c1c7d50e6c39
