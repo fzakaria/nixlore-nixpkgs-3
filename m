@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sman: init at 0.2.0
-Date: Mon, 06 Jan 2020 15:47:36 +0000
-Message-ID: <76668.c571190514@nixpkgs.nixlore.dev>
-In-Reply-To: <76668@nixpkgs.nixlore.dev>
-References: <76668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corerad: init at v0.1.4
+Date: Mon, 06 Jan 2020 15:50:14 +0000
+Message-ID: <76825.c571191587@nixpkgs.nixlore.dev>
+In-Reply-To: <76825@nixpkgs.nixlore.dev>
+References: <76825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76668#issuecomment-571190514
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76825#issuecomment-571191587
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `sman grep` and got 
-
-![image](https://user-images.githubusercontent.com/4804/71829133-c5158a80-3058-11ea-97e9-6f436058d6e4.png)
+@GrahamcOfBorg build corerad
