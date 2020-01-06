@@ -1,38 +1,33 @@
-From: "Hamish Mackenzie" <Hamish.Mackenzie@iohk.io>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.EmailSender: Fix for macOS
-Date: Mon, 06 Jan 2020 23:12:35 +0000
-Message-ID: <77147.patch.940c46a9246f@nixpkgs.nixlore.dev>
-In-Reply-To: <77147@nixpkgs.nixlore.dev>
-References: <77147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libedit: 20191025 -> 20191231
+Date: Mon, 06 Jan 2020 23:14:05 +0000
+Message-ID: <77148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77147/commits/940c46a9246f6cd14675f2bd8e817d4cee2d24c4
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77148
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use shortenPerlShebang to avoid the limit macOS puts on the length of
-shebang.
----
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 94ef32249981..982dfd44d671 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6102,9 +6102,13 @@ let
-     };
-     buildInputs = [ CaptureTiny ];
-     propagatedBuildInputs = [ EmailAbstract EmailAddress MooXTypesMooseLike SubExporter Throwable TryTiny ];
-+    nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
-     postPatch = ''
-       patchShebangs --build util
-     '';
-+    preCheck = stdenv.lib.optionalString stdenv.isDarwin ''
-+      shortenPerlShebang util/sendmail
-+    '';
-     meta = {
-       homepage = https://github.com/rjbs/Email-Sender;
-       description = "A library for sending email";
+Bump! Diff incoming...
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77148
+base-commit: 4a91444aa81c6c5b002facf453ff5fbc524177e1
