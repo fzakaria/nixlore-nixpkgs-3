@@ -1,27 +1,26 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash_unit: init at 1.6.1
-Date: Mon, 06 Jan 2020 18:36:11 +0000
-Message-ID: <76941.rc363423326@nixpkgs.nixlore.dev>
-In-Reply-To: <76941.rc363098124@nixpkgs.nixlore.dev>
-References: <76941@nixpkgs.nixlore.dev> <76941.rc363098124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Remove bison2
+Date: Mon, 06 Jan 2020 19:01:33 +0000
+Message-ID: <77051.rc363434160@nixpkgs.nixlore.dev>
+In-Reply-To: <77051.patch.e2717ad9b7ed@nixpkgs.nixlore.dev>
+References: <77051@nixpkgs.nixlore.dev> <77051.patch.e2717ad9b7ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76941#discussion_r363423326
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77051#discussion_r363434160
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bash_unit/default.nix b/pkgs/tools/misc/bash_unit/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp bash_unit $out/bin/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Bash unit testing enterprise edition framework for professionals !";
+> diff --git a/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix
+> @@ -9,10 +9,16 @@ stdenv.mkDerivation rec {
+>      sha256 = "1034ec8651051f84d2424e7a1da61c530422cc20ce5b2d9e107e1e46778d9691";
+>    };
+>  
+> -  patches = [ ./bug653388.patch ];
+> +  patches = [
+> +    ./bug653388.patch
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/pld-linux/libgnomeprint/54c0f9c3675b86c53f6d77a5bc526ce9ef0e38cd/bison3.patch";
 
-My apologies, skipped a crucial step between `git add` and `git push`...
+Could we use the short URL, instead of the redirect?
