@@ -1,47 +1,40 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ruby: remove references to CC by default
-Date: Mon, 06 Jan 2020 23:22:22 +0000
-Message-ID: <77149.patch.163618988f89@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] defaultGemConfig: reduce mathematical closure size
+Date: Mon, 06 Jan 2020 23:22:23 +0000
+Message-ID: <77149.patch.fbe4716bd516@nixpkgs.nixlore.dev>
 In-Reply-To: <77149@nixpkgs.nixlore.dev>
 References: <77149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77149/commits/163618988f89a64ece3d7d17ef8cc50fa55a357d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77149/commits/fbe4716bd516587e5f294873e66c33a68225255a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes RbConfig["CC"] return an invalid path, but I hope nothing
-is depending on that anyway...
+ext/ isn't needed once the extensions have been built, contains
+references to a bunch of huge dependencies, and contains megabytes of
+tests.
 ---
- pkgs/development/interpreters/ruby/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                | 2 --
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/ruby-modules/gem-config/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 58ccf5ae9b41..8b8e7ccc8bb0 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -49,7 +49,7 @@ let
-       # puts a reference to the C compiler in the binary.
-       # This might be required by some gems at runtime,
-       # but we allow to strip it out for smaller closure size.
--      , removeReferencesTo, removeReferenceToCC ? false
-+      , removeReferencesTo, removeReferenceToCC ? true
-       , autoreconfHook, bison, autoconf
-       , buildEnv, bundler, bundix
-       , libiconv, libobjc, libunwind, Foundation
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f7011fc8741..a28d39feaec2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9409,8 +9409,6 @@ in
-     docSupport = false;
-     yamlSupport = false;
-     fiddleSupport = false;
--    # remove gcc from runtime closure
--    removeReferenceToCC = true;
-   };
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index c1eb82c5fa80..4d7ddf549c32 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -315,6 +315,14 @@ in
+     # The ruby build script takes care of this
+     dontUseCmakeConfigure = true;
  
-   ruby = ruby_2_6;
++    postInstall = ''
++      # Reduce output size by a lot, and remove some unnecessary references.
++      # The ext directory should only be required at build time, so
++      # can be deleted now.
++      rm -r $out/${ruby.gemPath}/gems/mathematical-${attrs.version}/ext \
++            $out/${ruby.gemPath}/extensions/*/*/mathematical-${attrs.version}/gem_make.out
++    '';
++
+     # For some reason 'mathematical.so' is missing cairo and glib in its RPATH, add them explicitly here
+     postFixup = lib.optionalString stdenv.isLinux ''
+       soPath="$out/${ruby.gemPath}/gems/mathematical-${attrs.version}/lib/mathematical/mathematical.so"
