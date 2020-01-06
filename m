@@ -1,38 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/52] gn: switch to python 3
-Date: Mon, 06 Jan 2020 11:05:06 +0000
-Message-ID: <77047.patch.c72e388b7f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/52] htop: switch to python 3
+Date: Mon, 06 Jan 2020 11:05:07 +0000
+Message-ID: <77047.patch.e4bd8a6faba6@nixpkgs.nixlore.dev>
 In-Reply-To: <77047@nixpkgs.nixlore.dev>
 References: <77047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/c72e388b7f5c0968c28e0b35922b89fc34fb6242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77047/commits/e4bd8a6faba6cbd1e4ebb0617a1727cfea1ada19
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/gn/default.nix | 4 ++--
+ pkgs/tools/system/htop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/gn/default.nix b/pkgs/development/tools/build-managers/gn/default.nix
-index 7b29e7d02dc6..d8557bfcbc27 100644
---- a/pkgs/development/tools/build-managers/gn/default.nix
-+++ b/pkgs/development/tools/build-managers/gn/default.nix
+diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+index 12e54b1b22ed..1b68273a5700 100644
+--- a/pkgs/tools/system/htop/default.nix
++++ b/pkgs/tools/system/htop/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, lib, fetchgit, darwin, writeText
--, git, ninja, python2 }:
-+, git, ninja, python3 }:
+ { lib, fetchurl, stdenv, ncurses,
+-IOKit, python }:
++IOKit, python3 }:
  
- let
-   rev = "64b846c96daeb3eaf08e26d8a84d8451c6cb712b";
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
-     inherit rev sha256;
+ stdenv.mkDerivation rec {
+   pname = "htop";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0mrwpb3cpn3ai7ar33m31yklj64c3pp576vh1naqff6f21pq5mnr";
    };
  
--  nativeBuildInputs = [ ninja python2 git ];
-+  nativeBuildInputs = [ ninja python3 git ];
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin; with apple_sdk.frameworks; [
-     libobjc
-     cctools
+-  nativeBuildInputs = [ python ];
++  nativeBuildInputs = [ python3 ];
+   buildInputs =
+     [ ncurses ] ++
+     lib.optionals stdenv.isDarwin [ IOKit ];
