@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] Staging next
-Date: Mon, 06 Jan 2020 10:17:41 +0000
-Message-ID: <76875.merged.1578305861@nixpkgs.nixlore.dev>
-In-Reply-To: <76875@nixpkgs.nixlore.dev>
-References: <76875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Agda cubical
+Date: Mon, 06 Jan 2020 10:18:43 +0000
+Message-ID: <76994.c571083850@nixpkgs.nixlore.dev>
+In-Reply-To: <76994@nixpkgs.nixlore.dev>
+References: <76994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76875
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76994#issuecomment-571083850
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cf2c4c743b2a9d88c3ab53a720755f58c17c0b4.
+This would need to be modified slightly, either this can be merged and I rebase on top of it or the other way round
