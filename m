@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: 1.20.8 -> 1.22.4, modemmanager: 1.10.6 -> 1.12.2
-Date: Mon, 06 Jan 2020 15:18:07 +0000
-Message-ID: <76205.c571177640@nixpkgs.nixlore.dev>
-In-Reply-To: <76205@nixpkgs.nixlore.dev>
-References: <76205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-platform: 6.2.1 -> 7.0.1
+Date: Mon, 06 Jan 2020 17:09:34 +0000
+Message-ID: <76104.c571223530@nixpkgs.nixlore.dev>
+In-Reply-To: <76104@nixpkgs.nixlore.dev>
+References: <76104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76205#issuecomment-571177640
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-571223530
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I full confidence that 1.22.2 is probably more fab.
+@GrahamcOfBorg build buckeScriptPackages.bs-platform-6
