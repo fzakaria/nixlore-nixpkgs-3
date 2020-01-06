@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.capstone: 3.0.5.post1 -> 4.0.1, redesign as wrapper package around main capstone package
-Date: Mon, 06 Jan 2020 21:32:41 +0000
-Message-ID: <76913.c571323884@nixpkgs.nixlore.dev>
-In-Reply-To: <76913@nixpkgs.nixlore.dev>
-References: <76913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "python: gym: 0.15.3 -> 0.15.4"
+Date: Mon, 06 Jan 2020 21:45:15 +0000
+Message-ID: <77049.c571328500@nixpkgs.nixlore.dev>
+In-Reply-To: <77049@nixpkgs.nixlore.dev>
+References: <77049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76913#issuecomment-571323884
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77049#issuecomment-571328500
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build boomerang capstone pwndbg python27Packages.ROPGadget python27Packages.capstone python27Packages.pwntools python27Packages.ropper python37Packages.ROPGadget python37Packages.capstone python37Packages.pwntools python37Packages.ropper python38Packages.ROPGadget python38Packages.capstone python38Packages.pwntools python38Packages.ropper wcc
+Yes but it would fail on eval, that way it would be clear. When updating I often take all nix files, so this would not help.
