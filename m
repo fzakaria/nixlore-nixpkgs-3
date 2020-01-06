@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scry: 0.8.0 -> 0.8.1
-Date: Mon, 06 Jan 2020 12:59:29 +0000
-Message-ID: <74920.merged.1578315569@nixpkgs.nixlore.dev>
-In-Reply-To: <74920@nixpkgs.nixlore.dev>
-References: <74920@nixpkgs.nixlore.dev>
+Subject: Re: changes to socket units don't restart
+Date: Mon, 06 Jan 2020 13:56:14 +0000
+Message-ID: <74899.c571146710@nixpkgs.nixlore.dev>
+In-Reply-To: <74899@nixpkgs.nixlore.dev>
+References: <74899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74920
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74899#issuecomment-571146710
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f80d506324791a85258f0bcb5176d2a2eb542996.
+My PR #33661 explicitly ignored sockets where the unit had `reloadIfChanged = true`
