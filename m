@@ -1,28 +1,39 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdm: refactor to properly handle wayland sessions
-Date: Mon, 06 Jan 2020 10:40:33 +0000
-Message-ID: <76985.rc363241628@nixpkgs.nixlore.dev>
-In-Reply-To: <76985.patch.d18ac2bca18e@nixpkgs.nixlore.dev>
-References: <76985@nixpkgs.nixlore.dev> <76985.patch.d18ac2bca18e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rink: 0.4.4 -> 0.4.5
+Date: Mon, 06 Jan 2020 10:42:37 +0000
+Message-ID: <77041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985#discussion_r363241628
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77041
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
-> @@ -48,6 +50,14 @@ stdenv.mkDerivation rec {
->        --suffix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
->        --suffix XDG_DATA_DIRS : "${gnome3.gnome-shell}/share"\
->        --suffix XDG_CONFIG_DIRS : "${gnome3.gnome-settings-daemon}/etc/xdg"
-> +  ''
-> +  # We hide the GNOME sessions by default since gnome-session is a dependency of
-> +  # GDM itself. If we do not hide them by default, it will show broken GNOME sessions
-> +  # when GDM is enable without proper GNOME installation.
-> +  + stdenv.lib.optionalString hiddenSessions ''
+###### Motivation for this change
+https://github.com/tiffany352/rink-rs/releases/tag/v0.4.5
 
-It might be better to move the desktop files to their own special output, eg. `gnome3.gnome-session.sessions`, this can then be used in `sessionPackages`. That way we won't need to duplicate the whole derivation. 
+###### Things done
 
-We could also simply remove `${gnome-session}/share` from the gnome-session wrapper[0](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/core/gnome-session/default.nix#L36). It's there so gnome-session can find its own `share/gnome-session/sessions/gnome.session`, which is now only necessary for the x11 fallback. Though I'm guessing it might be best to keep it for now as the fallback can be useful.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @sbourdeauducq
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77041)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77041
+base-commit: e443d946bfef86ae98d8e4973130c1c7d50e6c39
