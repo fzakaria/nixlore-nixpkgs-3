@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kid3: 3.8.0 -> 3.8.1
-Date: Mon, 06 Jan 2020 21:03:33 +0000
-Message-ID: <77132.patch.2f34993173de@nixpkgs.nixlore.dev>
-In-Reply-To: <77132@nixpkgs.nixlore.dev>
-References: <77132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/types: Fix path type check
+Date: Mon, 06 Jan 2020 21:09:00 +0000
+Message-ID: <77133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77132/commits/2f34993173dec00146af902c03442aa952a0db4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77133
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/kid3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/kid3/default.nix b/pkgs/applications/audio/kid3/default.nix
-index 75ffd083a5a4..5571b12f3ef6 100644
---- a/pkgs/applications/audio/kid3/default.nix
-+++ b/pkgs/applications/audio/kid3/default.nix
-@@ -9,11 +9,11 @@
- stdenv.mkDerivation rec {
- 
-   pname = "kid3";
--  version = "3.8.0";
-+  version = "3.8.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/kid3/kid3/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1a6ixkkdp1fl3arylx06w73mwf26i0ibyplwwcn2kw5xsfxmbjp6";
-+    sha256 = "1d2lr500dx7gnxw2vrvpbhadpn313ly3zyp178864z26dnfkjv8x";
-   };
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
+Previously when this function was called without a value coercible to a
+string it would throw an error instead of returning false. Now it does.
+
+As a result this now allows the use of a type like `either path attrs`
+without it erroring out when a definition is an attribute set.
+
+The warning about there not being a isPath primop was removed because
+this is not the case anymore, there is `builtins.isPath`. But also there
+always was `builtins.typeOf x == "path"` that could've been used
+instead. However the path type now stands for more than just path types,
+but absolute paths in general.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/76977, relevant for https://github.com/NixOS/nixpkgs/pull/76861
+
+Ping @roberth 
+
+###### Things done
+
+- [x] Tested that it doesn't throw an error anymore with attribute sets
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77133
+base-commit: ff16d17b42a59455b4bf67da04b2b5e5a6f338bf
