@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epiphany: 3.34.2 -> 3.34.3.1
-Date: Mon, 06 Jan 2020 09:49:35 +0000
-Message-ID: <77035.patch.9075431fbbf6@nixpkgs.nixlore.dev>
-In-Reply-To: <77035@nixpkgs.nixlore.dev>
-References: <77035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.annoy: add missing h5py dependency
+Date: Mon, 06 Jan 2020 09:49:38 +0000
+Message-ID: <77036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77035/commits/9075431fbbf66abd334d118a2dae271a630541f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77036
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/epiphany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+noticed it was broken reviewing another package
 
-diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-index f042bbd146a4..46f0f4191dff 100644
---- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "3.34.2";
-+  version = "3.34.3.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/epiphany/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "18d48vcp2nxs63bddkdplslgbnlfq79pm2ivl8hk38kkggy3dahf";
-+    sha256 = "0vga9bqcv792ivnlw6pbfz17zn0nh6wq01rp60c4px08l7xpkr00";
-   };
- 
-   # Tests need an X display
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77036
+base-commit: 30121dffd40d50c6d4234cdeb9e3b057f848b2b6
