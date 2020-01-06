@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trenchbroom: init at 2019.6
-Date: Mon, 06 Jan 2020 13:16:41 +0000
-Message-ID: <76607.r338633836@nixpkgs.nixlore.dev>
-In-Reply-To: <76607@nixpkgs.nixlore.dev>
-References: <76607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eternal-terminal: 6.0.4 -> 6.0.5
+Date: Mon, 06 Jan 2020 13:19:39 +0000
+Message-ID: <77025.c571135171@nixpkgs.nixlore.dev>
+In-Reply-To: <77025@nixpkgs.nixlore.dev>
+References: <77025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76607#pullrequestreview-338633836
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77025#issuecomment-571135171
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Some feedback:
-
-Missing reference to pkg in `pkgs/top-level/all-packages.nix`
+Builds and runs correctly on Linux, I have not set up nix on Catalina yet so cannot test that. But this is a patch release so I recommend merging
