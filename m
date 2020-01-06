@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geekbench: 5.0.4 -> 5.1.0
-Date: Mon, 06 Jan 2020 14:43:43 +0000
-Message-ID: <77085.patch.cbd8c276b962@nixpkgs.nixlore.dev>
-In-Reply-To: <77085@nixpkgs.nixlore.dev>
-References: <77085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run: init at 0.7.0
+Date: Mon, 06 Jan 2020 14:44:26 +0000
+Message-ID: <77081.r338681124@nixpkgs.nixlore.dev>
+In-Reply-To: <77081@nixpkgs.nixlore.dev>
+References: <77081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77085/commits/cbd8c276b9625694eff73f84c2af426f06016886
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77081#pullrequestreview-338681124
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/geekbench/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/geekbench/default.nix b/pkgs/tools/misc/geekbench/default.nix
-index 32fe5cc5868a..b18ac1093829 100644
---- a/pkgs/tools/misc/geekbench/default.nix
-+++ b/pkgs/tools/misc/geekbench/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "geekbench";
--  version = "5.0.4";
-+  version = "5.1.0";
- 
-   src = fetchurl {
-     url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
--    sha256 = "04d7ixfmzj22w9svjdj0kxsp7ycnzdzx9kd2z1vswnyybdkgyjy7";
-+    sha256 = "1hqqwk5hbqgrxfqlcbgk6rv3a71k65psxcqa6hw41y9jymnm3dp3";
-   };
- 
-   dontConfigure = true;
+```
+https://github.com/NixOS/nixpkgs/pull/77081
+1 package built:
+run
+```
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
