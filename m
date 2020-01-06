@@ -1,36 +1,28 @@
-From: "Rakesh Gupta" <rakeshgupta4u@gmail.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backport keras 2.3.1
-Date: Mon, 06 Jan 2020 10:40:20 +0000
-Message-ID: <77040.patch.00e4cb66a612@nixpkgs.nixlore.dev>
-In-Reply-To: <77040@nixpkgs.nixlore.dev>
-References: <77040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdm: refactor to properly handle wayland sessions
+Date: Mon, 06 Jan 2020 10:40:33 +0000
+Message-ID: <76985.rc363241628@nixpkgs.nixlore.dev>
+In-Reply-To: <76985.patch.d18ac2bca18e@nixpkgs.nixlore.dev>
+References: <76985@nixpkgs.nixlore.dev> <76985.patch.d18ac2bca18e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77040/commits/00e4cb66a6129ba1028e3924ef964dc3f7b5051f
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985#discussion_r363241628
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/keras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+> @@ -48,6 +50,14 @@ stdenv.mkDerivation rec {
+>        --suffix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
+>        --suffix XDG_DATA_DIRS : "${gnome3.gnome-shell}/share"\
+>        --suffix XDG_CONFIG_DIRS : "${gnome3.gnome-settings-daemon}/etc/xdg"
+> +  ''
+> +  # We hide the GNOME sessions by default since gnome-session is a dependency of
+> +  # GDM itself. If we do not hide them by default, it will show broken GNOME sessions
+> +  # when GDM is enable without proper GNOME installation.
+> +  + stdenv.lib.optionalString hiddenSessions ''
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index dde820876d81..0c1f6f35d549 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "Keras";
--  version = "2.2.4";
-+  version = "2.3.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "90b610a3dbbf6d257b20a079eba3fdf2eed2158f64066a7c6f7227023fd60bc9";
-+    sha256 = "321d43772006a25a1d58eea17401ef2a34d388b588c9f7646c34796151ebc8cc";
-   };
- 
-   checkInputs = [
+It might be better to move the desktop files to their own special output, eg. `gnome3.gnome-session.sessions`, this can then be used in `sessionPackages`. That way we won't need to duplicate the whole derivation. 
+
+We could also simply remove `${gnome-session}/share` from the gnome-session wrapper[0](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/core/gnome-session/default.nix#L36). It's there so gnome-session can find its own `share/gnome-session/sessions/gnome.session`, which is now only necessary for the x11 fallback. Though I'm guessing it might be best to keep it for now as the fallback can be useful.
