@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gede: 2.14.1 -> 2.15.1
-Date: Mon, 06 Jan 2020 14:57:25 +0000
-Message-ID: <77087.patch.174c8c2b78f6@nixpkgs.nixlore.dev>
-In-Reply-To: <77087@nixpkgs.nixlore.dev>
-References: <77087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-workspace: init at 0.4.1
+Date: Mon, 06 Jan 2020 15:05:47 +0000
+Message-ID: <77082.r338694130@nixpkgs.nixlore.dev>
+In-Reply-To: <77082@nixpkgs.nixlore.dev>
+References: <77082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77087/commits/174c8c2b78f6ae9ea1770190f3b21cae9ad5ef16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77082#pullrequestreview-338694130
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gede/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
-index 1484e54289e6..94113a3b0912 100644
---- a/pkgs/development/tools/misc/gede/default.nix
-+++ b/pkgs/development/tools/misc/gede/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gede";
--  version = "2.14.1";
-+  version = "2.15.1";
- 
-   src = fetchurl {
-     url = "http://gede.acidron.com/uploads/source/${pname}-${version}.tar.xz";
--    sha256 = "1z7577zwz7h03d58as93hyx99isi3p4i3rhxr8l01zgi65mz0mr9";
-+    sha256 = "0n67fiks7lbylgda8n06wfwcvl5qnb70rabk2b39g05byz7jcdcn";
-   };
- 
-   nativeBuildInputs = [ qmake makeWrapper python ];
+diff LGTM
+executable shows usage
+
+```
+[5 built, 3 copied (143.6 MiB), 35.6 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77082
+1 package built:
+git-workspace
+```
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
