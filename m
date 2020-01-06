@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mercurial_4: init at 4.9.1
-Date: Mon, 06 Jan 2020 18:23:25 +0000
-Message-ID: <76903.merged.1578335005@nixpkgs.nixlore.dev>
-In-Reply-To: <76903@nixpkgs.nixlore.dev>
-References: <76903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash_unit: init at 1.6.1
+Date: Mon, 06 Jan 2020 18:36:11 +0000
+Message-ID: <76941.rc363423326@nixpkgs.nixlore.dev>
+In-Reply-To: <76941.rc363098124@nixpkgs.nixlore.dev>
+References: <76941@nixpkgs.nixlore.dev> <76941.rc363098124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76903
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76941#discussion_r363423326
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a54461f7a1bc28bb082d7fb9ce3f2c178f854c5d.
+> diff --git a/pkgs/tools/misc/bash_unit/default.nix b/pkgs/tools/misc/bash_unit/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp bash_unit $out/bin/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Bash unit testing enterprise edition framework for professionals !";
+
+My apologies, skipped a crucial step between `git add` and `git push`...
