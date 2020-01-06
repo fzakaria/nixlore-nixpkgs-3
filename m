@@ -1,17 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add several python packages
-Date: Mon, 06 Jan 2020 16:10:33 +0000
-Message-ID: <76954.c571199736@nixpkgs.nixlore.dev>
-In-Reply-To: <76954@nixpkgs.nixlore.dev>
-References: <76954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash_unit: init at 1.6.1
+Date: Mon, 06 Jan 2020 16:10:53 +0000
+Message-ID: <76941.rc363361829@nixpkgs.nixlore.dev>
+In-Reply-To: <76941.rc363098124@nixpkgs.nixlore.dev>
+References: <76941@nixpkgs.nixlore.dev> <76941.rc363098124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76954#issuecomment-571199736
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76941#discussion_r363361829
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build h3
-@GrahamcOfBorg build python2Packages.h3 python2Packages.timezonefinder python2Packages.snowflake-sqlalchemy python2Packages.snowflake-connector-python python2Packages.oscrypto python2Packages.area
-@GrahamcOfBorg build python3Packages.h3 python3Packages.timezonefinder python3Packages.snowflake-sqlalchemy python3Packages.snowflake-connector-python python3Packages.oscrypto python3Packages.area
+> diff --git a/pkgs/tools/misc/bash_unit/default.nix b/pkgs/tools/misc/bash_unit/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp bash_unit $out/bin/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Bash unit testing enterprise edition framework for professionals !";
+
+The suggestions has not been applied?
