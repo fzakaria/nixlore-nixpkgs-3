@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.xmodem: init at 0.4.5
-Date: Mon, 06 Jan 2020 22:02:39 +0000
-Message-ID: <76924.c571334781@nixpkgs.nixlore.dev>
-In-Reply-To: <76924@nixpkgs.nixlore.dev>
-References: <76924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corerad: init at v0.1.4
+Date: Mon, 06 Jan 2020 22:03:24 +0000
+Message-ID: <76825.c571335058@nixpkgs.nixlore.dev>
+In-Reply-To: <76825@nixpkgs.nixlore.dev>
+References: <76825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76924#issuecomment-571334781
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76825#issuecomment-571335058
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.xmodem python3Packages.xmodem
+Thanks for the review and merge!
