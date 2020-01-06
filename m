@@ -1,39 +1,40 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hugo: 0.62.0 -> 0.62.2
-Date: Mon, 06 Jan 2020 09:34:20 +0000
-Message-ID: <77031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugo: 0.62.0 -> 0.62.2
+Date: Mon, 06 Jan 2020 09:34:21 +0000
+Message-ID: <77031.patch.2580c72b9e63@nixpkgs.nixlore.dev>
+In-Reply-To: <77031@nixpkgs.nixlore.dev>
+References: <77031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77031/commits/2580c72b9e63499839bcc97613c19daa8461706c
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/gohugoio/hugo/releases/tag/v0.62.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @schneefux
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77031)
+ pkgs/applications/misc/hugo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/77031
-base-commit: 5302f600e2fab33f102e189c778e18f5798b90fc
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+index b5c57054f8b3..69ca6a837640 100644
+--- a/pkgs/applications/misc/hugo/default.nix
++++ b/pkgs/applications/misc/hugo/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "hugo";
+-  version = "0.62.0";
++  version = "0.62.2";
+ 
+   goPackagePath = "github.com/gohugoio/hugo";
+ 
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     owner = "gohugoio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0z14qhsjgwqgm7kj25y0zh4b42bwd7zhcmwjxzkk6chzw7fwq375";
++    sha256 = "1rdfx5gv0q64ivyg0ilb96p5nksip9cj75fmvw0bjky9w6i07yd9";
+   };
+ 
+   modSha256 = "0dwv5qnglv00jj7vlps76zlfpkzsplf93401j2l03xfvmvadifrs";
