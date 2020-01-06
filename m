@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode.extensions.scala-lang.scala: init at 0.3.8
-Date: Mon, 06 Jan 2020 08:39:07 +0000
-Message-ID: <76066.r338520513@nixpkgs.nixlore.dev>
-In-Reply-To: <76066@nixpkgs.nixlore.dev>
-References: <76066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vym: 2.7.0 -> 2.7.1
+Date: Mon, 06 Jan 2020 08:56:55 +0000
+Message-ID: <76462.c571057981@nixpkgs.nixlore.dev>
+In-Reply-To: <76462@nixpkgs.nixlore.dev>
+References: <76462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76066#pullrequestreview-338520513
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76462#issuecomment-571057981
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-builds
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Version 2.7.1 is apparently a development snapshot and should not be used, see https://github.com/NixOS/nixpkgs/pull/73483
