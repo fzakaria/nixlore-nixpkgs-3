@@ -1,36 +1,47 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] buildRubyGem: remove more bloat files
-Date: Mon, 06 Jan 2020 23:22:21 +0000
-Message-ID: <77149.patch.ec8293fbfe92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ruby: remove references to CC by default
+Date: Mon, 06 Jan 2020 23:22:22 +0000
+Message-ID: <77149.patch.163618988f89@nixpkgs.nixlore.dev>
 In-Reply-To: <77149@nixpkgs.nixlore.dev>
 References: <77149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77149/commits/ec8293fbfe9288720f2096c47b80c3509750869e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77149/commits/163618988f89a64ece3d7d17ef8cc50fa55a357d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This makes RbConfig["CC"] return an invalid path, but I hope nothing
+is depending on that anyway...
 ---
- pkgs/development/ruby-modules/gem/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/ruby/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                | 2 --
+ 2 files changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-index 03f8b10aacce..158d5891ec3a 100644
---- a/pkgs/development/ruby-modules/gem/default.nix
-+++ b/pkgs/development/ruby-modules/gem/default.nix
-@@ -205,8 +205,11 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
-       $gempkg $gemFlags -- $buildFlags
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 58ccf5ae9b41..8b8e7ccc8bb0 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -49,7 +49,7 @@ let
+       # puts a reference to the C compiler in the binary.
+       # This might be required by some gems at runtime,
+       # but we allow to strip it out for smaller closure size.
+-      , removeReferencesTo, removeReferenceToCC ? false
++      , removeReferencesTo, removeReferenceToCC ? true
+       , autoreconfHook, bison, autoconf
+       , buildEnv, bundler, bundix
+       , libiconv, libobjc, libunwind, Foundation
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6f7011fc8741..a28d39feaec2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9409,8 +9409,6 @@ in
+     docSupport = false;
+     yamlSupport = false;
+     fiddleSupport = false;
+-    # remove gcc from runtime closure
+-    removeReferenceToCC = true;
+   };
  
-     # looks like useless files which break build repeatability and consume space
--    rm -fv $out/${ruby.gemPath}/doc/*/*/created.rid || true
--    rm -fv $out/${ruby.gemPath}/gems/*/ext/*/mkmf.log || true
-+    pushd $out/${ruby.gemPath}
-+    rm -fv doc/*/*/created.rid || true
-+    rm -fv {gems/*/ext/*,extensions/*/*/*}/{mkmf.log,gem_make.out} || true
-+    rm -fvr cache
-+    popd
- 
-     # write out metadata and binstubs
-     spec=$(echo $out/${ruby.gemPath}/specifications/*.gemspec)
+   ruby = ruby_2_6;
