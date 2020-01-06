@@ -1,40 +1,26 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.62.0 -> 0.62.2
-Date: Mon, 06 Jan 2020 09:34:21 +0000
-Message-ID: <77031.patch.2580c72b9e63@nixpkgs.nixlore.dev>
-In-Reply-To: <77031@nixpkgs.nixlore.dev>
-References: <77031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dkimpy: 1.0.1 -> 1.0.2
+Date: Mon, 06 Jan 2020 09:37:04 +0000
+Message-ID: <77019.r338545055@nixpkgs.nixlore.dev>
+In-Reply-To: <77019@nixpkgs.nixlore.dev>
+References: <77019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77031/commits/2580c72b9e63499839bcc97613c19daa8461706c
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77019#pullrequestreview-338545055
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index b5c57054f8b3..69ca6a837640 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.62.0";
-+  version = "0.62.2";
- 
-   goPackagePath = "github.com/gohugoio/hugo";
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0z14qhsjgwqgm7kj25y0zh4b42bwd7zhcmwjxzkk6chzw7fwq375";
-+    sha256 = "1rdfx5gv0q64ivyg0ilb96p5nksip9cj75fmvw0bjky9w6i07yd9";
-   };
- 
-   modSha256 = "0dwv5qnglv00jj7vlps76zlfpkzsplf93401j2l03xfvmvadifrs";
+diff LGTM
+
+```
+[6 built, 16 copied (170.5 MiB), 46.6 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77019
+4 package built:
+afew dkimpy python27Packages.dkimpy python38Packages.dkimpy
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
