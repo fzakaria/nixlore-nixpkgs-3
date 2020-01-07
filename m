@@ -1,27 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
-Date: Tue, 07 Jan 2020 01:15:29 +0000
-Message-ID: <76857.rc363554754@nixpkgs.nixlore.dev>
-In-Reply-To: <76857.rc363113586@nixpkgs.nixlore.dev>
-References: <76857@nixpkgs.nixlore.dev> <76857.rc363113586@nixpkgs.nixlore.dev>
+Subject: Re: lm-math font packaged 4 times
+Date: Tue, 07 Jan 2020 01:47:36 +0000
+Message-ID: <76923.c571395569@nixpkgs.nixlore.dev>
+In-Reply-To: <76923@nixpkgs.nixlore.dev>
+References: <76923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363554754
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76923#issuecomment-571395569
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -87,31 +90,70 @@ rec {
-> [...]
-> -        if isAttrs x || isFunction x then
-> -          let key = "${parentKey}:anon-${toString n}"; in
-> -          unifyModuleSyntax file key (applyIfFunction key x args)
-> -        else
-> -          let file = toString x; key = toString x; in
-> -          unifyModuleSyntax file key (applyIfFunction key (import x) args));
-> -    in
-> -      builtins.genericClosure {
+* `latinmodern-math` [pkgs/data/fonts/lm-math/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/lm-math/default.nix) – has meta, unpacks only the needed files
+* `lmmath` [pkgs/data/fonts/lmodern/lmmath.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/lmodern/lmmath.nix) – resides in the same directory with `lmodern`, tries to provide texmf
 
-Got myself a powerful remote machine just to benchmark this, I'll report again once I have the numbers
+So, perhaps, we should keep the implementation of `latinmodern-math` under the name `lmmath` and make `latinmodern-math` an alias. The satysfi needs to be fixed to use existing packages (also implements a duplicate of `lmodern`).
