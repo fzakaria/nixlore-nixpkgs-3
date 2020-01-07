@@ -1,15 +1,15 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] blast: init at 2.10.0
-Date: Tue, 07 Jan 2020 13:54:43 +0000
-Message-ID: <61430.c571595977@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2020 15:07:45 +0000
+Message-ID: <61430.c571626189@nixpkgs.nixlore.dev>
 In-Reply-To: <61430@nixpkgs.nixlore.dev>
 References: <61430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#issuecomment-571595977
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61430#issuecomment-571626189
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I have no way of testing on Darwin. I can only restrict the package to Linux if nobody else can work on it.
+Restricting the package to linux seems to be the best option for now. If someone else is willing to fix it we can always do it later in a separate PR.
