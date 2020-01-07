@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 20191111 -> v0.8.0
-Date: Tue, 07 Jan 2020 19:27:16 +0000
-Message-ID: <77243.merged.1578425236@nixpkgs.nixlore.dev>
-In-Reply-To: <77243@nixpkgs.nixlore.dev>
-References: <77243@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mai?= =?utf-8?q?ntenance_will_stop_builds_on_2020-01-07.?=
+Date: Tue, 07 Jan 2020 19:30:40 +0000
+Message-ID: <77152.c571735708@nixpkgs.nixlore.dev>
+In-Reply-To: <77152@nixpkgs.nixlore.dev>
+References: <77152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77243
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152#issuecomment-571735708
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4612d9cd57cb5926a938b9b743351beaa44a4119.
+The new machine, haumea, is up: https://status.nixos.org/grafana/d/5LANB9pZk/per-instance-metrics?orgId=1&refresh=30s&var-instance=haumea:9100&from=1578424500000&to=now
