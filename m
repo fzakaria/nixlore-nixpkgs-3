@@ -1,26 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Remove bison2
-Date: Tue, 07 Jan 2020 23:30:11 +0000
-Message-ID: <77051.rc364001788@nixpkgs.nixlore.dev>
-In-Reply-To: <77051.rc363434160@nixpkgs.nixlore.dev>
-References: <77051@nixpkgs.nixlore.dev> <77051.rc363434160@nixpkgs.nixlore.dev>
+Subject: Re: ldc-1.17.0 fails to build
+Date: Tue, 07 Jan 2020 23:34:31 +0000
+Message-ID: <76973.c571823270@nixpkgs.nixlore.dev>
+In-Reply-To: <76973@nixpkgs.nixlore.dev>
+References: <76973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77051#discussion_r364001788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76973#issuecomment-571823270
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix
-> @@ -9,10 +9,16 @@ stdenv.mkDerivation rec {
->      sha256 = "1034ec8651051f84d2424e7a1da61c530422cc20ce5b2d9e107e1e46778d9691";
->    };
->  
-> -  patches = [ ./bug653388.patch ];
-> +  patches = [
-> +    ./bug653388.patch
-> +    (fetchpatch {
-> +      url = "https://raw.githubusercontent.com/pld-linux/libgnomeprint/54c0f9c3675b86c53f6d77a5bc526ce9ef0e38cd/bison3.patch";
-
-In the comment, I suggested a different URL that redirects to this one.
+Is not it possible to put it to `phobos/std/datetime/` directory or something?
