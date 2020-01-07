@@ -1,17 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: fix jarDirs option
-Date: Tue, 07 Jan 2020 07:47:14 +0000
-Message-ID: <76835.r339074011@nixpkgs.nixlore.dev>
-In-Reply-To: <76835@nixpkgs.nixlore.dev>
-References: <76835@nixpkgs.nixlore.dev>
+Subject: Re: riot-desktop hangs on initial loading screen
+Date: Tue, 07 Jan 2020 07:47:49 +0000
+Message-ID: <76976.c571475146@nixpkgs.nixlore.dev>
+In-Reply-To: <76976@nixpkgs.nixlore.dev>
+References: <76976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76835#pullrequestreview-339074011
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76976#issuecomment-571475146
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rakesh4G <Rakesh4G@users.noreply.github.com>
+I'm considering we need to backport updates to riot-desktop and riot-web to stable.
