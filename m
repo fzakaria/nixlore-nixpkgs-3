@@ -1,37 +1,55 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pikepdf: 1.8.1 -> 1.8.2
-Date: Tue, 07 Jan 2020 09:09:35 +0000
-Message-ID: <77197.patch.110ea2f63f91@nixpkgs.nixlore.dev>
-In-Reply-To: <77197@nixpkgs.nixlore.dev>
-References: <77197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lorri: set version correctly
+Date: Tue, 07 Jan 2020 09:16:40 +0000
+Message-ID: <77198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77197/commits/110ea2f63f91ad928f2cc7a8b4a3980a0ec65201
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77198
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 8712a8de4318..ec99edcc0c10 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -22,12 +22,12 @@
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "1.8.1";
-+  version = "1.8.2";
-   disabled = ! isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a57a295296820087e66a3c62569d288958f29d1a354701ace6639a7692cc3022";
-+    sha256 = "1n3fd7i1br1s4f90yismgfcq9ix5kcqfacr7yy0hhhrabkf2sm37";
-   };
- 
-   buildInputs = [
+Currently the lorri version is always reported as "1" because the result of `fetchFromGitHub` does not have a `revCount` field. This is a problem when we're trying to support lorri users because we don't know which version they are on.
+
+More context: https://github.com/target/lorri/issues/219.
+
+Before this change:
+```console
+$ ~/Code/nixpkgs/result/bin/lorri info
+lorri version: 1
+Lorri Project Configuration
+
+expression: <path>/shell.nix
+```
+After this change:
+```console
+$ ~/Code/nixpkgs/result/bin/lorri info
+lorri version: 310
+Lorri Project Configuration
+
+expression: <path>/shell.nix
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77198
+base-commit: 7de7b51741fe697a8ce302f94e9f56c8e05907f3
