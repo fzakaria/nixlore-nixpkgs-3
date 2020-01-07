@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocserv: 0.12.5 -> 0.12.6
-Date: Tue, 07 Jan 2020 05:12:21 +0000
-Message-ID: <77176.patch.7ee13b98fb96@nixpkgs.nixlore.dev>
-In-Reply-To: <77176@nixpkgs.nixlore.dev>
-References: <77176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-wide: fix errors and warning related to loaOf deprecation
+Date: Tue, 07 Jan 2020 05:18:16 +0000
+Message-ID: <77177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77176/commits/7ee13b98fb9699aea4d35040ad8645059be69c26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77177
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ocserv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+While updating my nixpkgs I ran into various warnings and errors related to the loaOf deprecation in #63103. I fixed those here.
 
-diff --git a/pkgs/tools/networking/ocserv/default.nix b/pkgs/tools/networking/ocserv/default.nix
-index c0535794cc6e..8d4b340ea2b1 100644
---- a/pkgs/tools/networking/ocserv/default.nix
-+++ b/pkgs/tools/networking/ocserv/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ocserv";
--  version = "0.12.5";
-+  version = "0.12.6";
- 
-   src = fetchFromGitLab {
-     owner = "openconnect";
-     repo = "ocserv";
-     rev = "ocserv_${stdenv.lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "01md7r7myaxp614bm2bmbpraxjjjhs0zr5h6k3az3y3ix0r7zi69";
-+    sha256 = "0k7sx9sg8akxwfdl51cvdqkdrx9qganqddgri2yhcgznc3f3pz5b";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77177
+base-commit: ddcaa0cd2f20eefbb79818132c3215678d68d260
