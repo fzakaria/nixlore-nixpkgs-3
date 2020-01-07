@@ -1,21 +1,20 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dodgy: init at 0.2.1
-Date: Tue, 07 Jan 2020 20:35:34 +0000
-Message-ID: <77255.c571759936@nixpkgs.nixlore.dev>
-In-Reply-To: <77255@nixpkgs.nixlore.dev>
-References: <77255@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 80: bind-9.14.8: 1 advisory
+Date: Tue, 07 Jan 2020 20:36:04 +0000
+Message-ID: <77256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77255#issuecomment-571759936
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77256
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lol actually what dodgy found is real, a django secret key:
+[search](https://search.nix.gsc.io/?q=bind&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bind+in%3Apath&type=Code)
 
-nixpkgs/pkgs/servers/mail/mailman/settings.py
+* [x] [CVE-2019-6470](https://nvd.nist.gov/vuln/detail/CVE-2019-6470) CVSSv3=7.5 (nixos-19.09)
 
-![image](https://user-images.githubusercontent.com/47480384/71927314-3477a100-3163-11ea-91cb-319b5b714de6.png)
+Scanned versions: nixos-19.09: fd4ccdbe3a6. May contain false positives.
 
-should I change that key for a randomly-generated-at-runtime one?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77256
