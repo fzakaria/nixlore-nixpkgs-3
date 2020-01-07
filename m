@@ -1,39 +1,49 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fselect: 0.6.7 -> 0.6.8
-Date: Tue, 07 Jan 2020 17:52:14 +0000
-Message-ID: <77247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fselect: 0.6.7 -> 0.6.8
+Date: Tue, 07 Jan 2020 17:52:15 +0000
+Message-ID: <77247.patch.c88ae35c77d3@nixpkgs.nixlore.dev>
+In-Reply-To: <77247@nixpkgs.nixlore.dev>
+References: <77247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77247/commits/c88ae35c77d341b3652c56170658fa6fb48c43c2
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/jhspetersson/fselect/releases/tag/0.6.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/6fnhs4ghx6wvv15fgykma1nipmiyv0za-fselect-0.6.7	  30.2M
-/nix/store/mhwx6cyk8s8m10dgzxgmsdxj3mx7h6p4-fselect-0.6.8     30.3M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77247)
+ pkgs/tools/misc/fselect/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/77247
-base-commit: f384539a2358f3b94b4932ba709a5d0bd9c240a8
+diff --git a/pkgs/tools/misc/fselect/default.nix b/pkgs/tools/misc/fselect/default.nix
+index b86e5ad997ae..0685ecf2440a 100644
+--- a/pkgs/tools/misc/fselect/default.nix
++++ b/pkgs/tools/misc/fselect/default.nix
+@@ -2,22 +2,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fselect";
+-  version = "0.6.7";
++  version = "0.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "jhspetersson";
+     repo = "fselect";
+     rev = version;
+-    sha256 = "0pg3ahx8rmzr585qa4vphd1vxcm1r3sx5iyi8ghg5nn6sibqy0z4";
++    sha256 = "1zccl60l557lhaaqb33myys4vp3jsnjqh3dxb22i46bff28s1w6c";
+   };
+ 
+-  cargoSha256 = "0yf3xkxxlb9252r869wbiv3b3kpz4p5gp556sic63bp0acig6a76";
++  cargoSha256 = "1496zjrkwj5bv08k575m064x0hfk0gpci0dmxvvspj6jf8f8bfm6";
+ 
+   meta = with stdenv.lib; {
+     description = "Find files with SQL-like queries";
+     homepage = "https://github.com/jhspetersson/fselect";
+     license = with licenses; [ asl20 mit ];
+-    maintainers = [ maintainers.filalex77 ];
++    maintainers = with maintainers; [ filalex77 ];
+     platforms = platforms.all;
+   };
+ }
