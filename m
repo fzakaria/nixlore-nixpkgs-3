@@ -1,26 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.pre-commit: 1.20.0 -> 1.21.0
-Date: Tue, 07 Jan 2020 17:47:09 +0000
-Message-ID: <77217.r339399060@nixpkgs.nixlore.dev>
-In-Reply-To: <77217@nixpkgs.nixlore.dev>
-References: <77217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.elementpath: 1.3.3 -> 1.4.0
+Date: Tue, 07 Jan 2020 17:48:12 +0000
+Message-ID: <77216.r339399567@nixpkgs.nixlore.dev>
+In-Reply-To: <77216@nixpkgs.nixlore.dev>
+References: <77216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77217#pullrequestreview-339399060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77216#pullrequestreview-339399567
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+This breaks xmlschema, I need to revisit this later
 
 ```
-[5 built, 20 copied (12.8 MiB), 8.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77217
+[4 built (3 failed), 0.0 MiB DL]
+error: build of '/nix/store/xxcsilzjr9y8qx0d46ihfjxqsx5kp427-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/77216
+7 package failed to build:
+python27Packages.xmlschema python37Packages.fints python37Packages.sepaxml python37Packages.xmlschema python38Packages.fints python38Packages.sepaxml python38Packages.xmlschema
+
 3 package built:
-pre-commit python27Packages.pre-commit python38Packages.pre-commit
+python27Packages.elementpath python37Packages.elementpath python38Packages.elementpath
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
