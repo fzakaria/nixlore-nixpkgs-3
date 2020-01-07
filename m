@@ -1,36 +1,24 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "eoli3n" <eoli3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dune_2: 2.1.0 -> 2.1.1
-Date: Tue, 07 Jan 2020 09:24:11 +0000
-Message-ID: <77199.patch.d465a40fb2b9@nixpkgs.nixlore.dev>
-In-Reply-To: <77199@nixpkgs.nixlore.dev>
-References: <77199@nixpkgs.nixlore.dev>
+Subject: Mindustry
+Date: Tue, 07 Jan 2020 09:24:35 +0000
+Message-ID: <77200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77199/commits/d465a40fb2b95746c502b17ed2c8b450b0968a6f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77200
+X-GitHub-Login: eoli3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/dune/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Mindustry is a hybrid tower-defense sandbox factory game. Create elaborate supply chains of conveyor belts to feed ammo into your turrets, produce materials to use for building, and defend your structures from waves of enemies. Features include a map editor, 24 built-in maps, cross-platform multiplayer and large-scale PvP unit battles.
 
-diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
-index 3260068edcd1..adb6947b5c91 100644
---- a/pkgs/development/tools/ocaml/dune/2.nix
-+++ b/pkgs/development/tools/ocaml/dune/2.nix
-@@ -6,11 +6,11 @@ else
- 
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    sha256 = "1hf8c0djx2v1jpjba0z096gw6qdr0igsljrf0qh0ggphg9valsmj";
-+    sha256 = "0z5anyyfiydpk4l45p64k2ravypawnlllixq0h5ir450dw0ifi5i";
-   };
- 
-   buildInputs = [ ocaml findlib ];
+**Metadata**
+
+* homepage URL: https://anuke.itch.io/mindustry
+* source URL: https://github.com/Anuken/Mindustry
+* license: gpl3 https://github.com/Anuken/Mindustry/blob/master/LICENSE
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77200
