@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpt123: 0.4.10 -> 0.4.11
-Date: Tue, 07 Jan 2020 08:36:14 +0000
-Message-ID: <77173.merged.1578386174@nixpkgs.nixlore.dev>
-In-Reply-To: <77173@nixpkgs.nixlore.dev>
-References: <77173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix version after update to 243.4 (#76134)
+Date: Tue, 07 Jan 2020 08:41:02 +0000
+Message-ID: <77137.c571490401@nixpkgs.nixlore.dev>
+In-Reply-To: <77137@nixpkgs.nixlore.dev>
+References: <77137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77173
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77137#issuecomment-571490401
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7de7b51741fe697a8ce302f94e9f56c8e05907f3.
+:+1: - build fails, as `libselinux` seems to be broken on staging currently, however unrelated to this PR.
