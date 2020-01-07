@@ -1,67 +1,32 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "SuprDewd" <SuprDewd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Improve documentation for stateVersion
-Date: Tue, 07 Jan 2020 21:29:58 +0000
-Message-ID: <77279.patch.c1d7850f85ea@nixpkgs.nixlore.dev>
-In-Reply-To: <77279@nixpkgs.nixlore.dev>
-References: <77279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-play-music-desktop-player: 4.6.1 -> 4.7.1
+Date: Tue, 07 Jan 2020 21:30:47 +0000
+Message-ID: <77280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77279/commits/c1d7850f85eaedbe8ebe13205f90865ca1361d31
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77280
+X-GitHub-Login: SuprDewd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The meaning of stateVersion often leads to a lot of confusion. This
-commit trys to improve that situation.
----
- nixos/modules/installer/tools/tools.nix | 10 ++++++----
- nixos/modules/misc/version.nix          | 11 +++++++++--
- 2 files changed, 15 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Application seems to be broken at the moment. Fixed by bumping to the version released yesterday.
 
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index e4db39b5c810..5df9c23e6b69 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -159,10 +159,12 @@ in
-         #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-         # };
- 
--        # This value determines the NixOS release with which your system is to be
--        # compatible, in order to avoid breaking some software such as database
--        # servers. You should change this only after NixOS release notes say you
--        # should.
-+        # This value determines the NixOS release from which the default
-+        # settings for stateful data, like file locations and database versions
-+        # on your system were taken. It‘s perfectly fine and recommended to leave
-+        # this value at the release version of the first install of this system.
-+        # Before changing this value read the documentation for this option
-+        # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-         system.stateVersion = "${config.system.nixos.release}"; # Did you read the comment?
- 
-       }
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index 0540b493003f..b85614771ee4 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -61,11 +61,18 @@ in
-         configuration defaults in a way incompatible with stateful
-         data. For instance, if the default version of PostgreSQL
-         changes, the new version will probably be unable to read your
--        existing databases. To prevent such breakage, you can set the
-+        existing databases. To prevent such breakage, you should set the
-         value of this option to the NixOS release with which you want
--        to be compatible. The effect is that NixOS will option
-+        to be compatible. The effect is that NixOS will use
-         defaults corresponding to the specified release (such as using
-         an older version of PostgreSQL).
-+        It‘s perfectly fine and recommended to leave this value at the
-+        release version of the first install of this system.
-+        Changing this option will not upgrade your system. In fact it
-+        is meant to stay constant exactly when you upgrade your system.
-+        You should only bump this option, if you are sure that you can
-+        or have migrated all state on your system which is affected
-+        by this option.
-       '';
-     };
- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77280
+base-commit: 19e36bdb3fdf181fbfc99b4582c0fb3327b01b90
