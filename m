@@ -1,22 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Reduce AsciiDoctor closure size
-Date: Tue, 07 Jan 2020 19:51:35 +0000
-Message-ID: <77149.rc363921672@nixpkgs.nixlore.dev>
-In-Reply-To: <77149.patch.1ac11cc1c185@nixpkgs.nixlore.dev>
-References: <77149@nixpkgs.nixlore.dev> <77149.patch.1ac11cc1c185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects: 4.6.9 -> 4.7.0
+Date: Tue, 07 Jan 2020 19:54:25 +0000
+Message-ID: <77191.merged.1578426865@nixpkgs.nixlore.dev>
+In-Reply-To: <77191@nixpkgs.nixlore.dev>
+References: <77191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77149#discussion_r363921672
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77191
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -315,6 +315,11 @@ in
->      # The ruby build script takes care of this
->      dontUseCmakeConfigure = true;
->  
-> +    postInstall = ''
-
-It might be useful for future archeologists to have the commit message also as a comment here.
+Merged into master as e2d850f8d8c211923dedcf3784fd5a30d598a3a0.
