@@ -1,31 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.jieba: 0.39 -> 0.40
-Date: Tue, 07 Jan 2020 17:51:48 +0000
-Message-ID: <77213.r339401520@nixpkgs.nixlore.dev>
-In-Reply-To: <77213@nixpkgs.nixlore.dev>
-References: <77213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fselect: 0.6.7 -> 0.6.8
+Date: Tue, 07 Jan 2020 17:52:14 +0000
+Message-ID: <77247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77213#pullrequestreview-339401520
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77247
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/jhspetersson/fselect/releases/tag/0.6.8
 
-LGTM
+###### Things done
 
-failure unrelated
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
 ```
-[5 built (2 failed), 9 copied (91.6 MiB), 45.9 MiB DL]
-error: build of '/nix/store/m6h7yrrvdgh4bi72drnirs4z0z4k59v7-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/77213
-1 package failed to build:
-python38Packages.wordfreq
-
-4 package built:
-python27Packages.jieba python37Packages.jieba python37Packages.wordfreq python38Packages.jieba
+/nix/store/6fnhs4ghx6wvv15fgykma1nipmiyv0za-fselect-0.6.7	  30.2M
+/nix/store/mhwx6cyk8s8m10dgzxgmsdxj3mx7h6p4-fselect-0.6.8     30.3M
 ```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77247)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77247
+base-commit: f384539a2358f3b94b4932ba709a5d0bd9c240a8
