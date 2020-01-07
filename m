@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install python3-3.9.0a2 on macOS
-Date: Tue, 07 Jan 2020 19:19:05 +0000
-Message-ID: <77178.c571730983@nixpkgs.nixlore.dev>
-In-Reply-To: <77178@nixpkgs.nixlore.dev>
-References: <77178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 20191111 -> v0.8.0
+Date: Tue, 07 Jan 2020 19:27:16 +0000
+Message-ID: <77243.merged.1578425236@nixpkgs.nixlore.dev>
+In-Reply-To: <77243@nixpkgs.nixlore.dev>
+References: <77243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77178#issuecomment-571730983
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77243
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 3.9.0 alpha2 build has been added as a preview by me, but I can't test on Darwin though.
+Merged into master as 4612d9cd57cb5926a938b9b743351beaa44a4119.
