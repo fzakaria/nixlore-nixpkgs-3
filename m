@@ -1,43 +1,32 @@
-From: "neumantm" <neumantm@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.gitlab crash with external db
-Date: Tue, 07 Jan 2020 22:10:45 +0000
-Message-ID: <77285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jazzy: 0.13.0 -> 0.13.1
+Date: Tue, 07 Jan 2020 22:11:40 +0000
+Message-ID: <77286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77285
-X-GitHub-Login: neumantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77286
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using services.gitlab with an external database (using databaseHost) the service gitlab does not start properly and crashes with the error "FATAL:  no pg_hba.conf entry for host <ip address of first network interface of this machine>, user "gitlab", database "gitlab", SSL off"
+###### Motivation for this change
+https://github.com/realm/jazzy/releases/tag/v0.13.1
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Setup gitlab using the attached config.
-2. nixos-rebuild and reboot
-3. systemctl status gitlab
+###### Things done
 
-**Expected behavior**
-I expect gitlab to start normally using the configured database host.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.91, NixOS, 19.09.1682.bfdae0860e4 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1682.bfdae0860e4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information: (dunno what to enter
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77285
+GitHub: https://github.com/NixOS/nixpkgs/pull/77286
+base-commit: 76039f97e1db5bfc62e8aea5e975855e20f4b964
