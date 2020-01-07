@@ -1,41 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aws-adfs: add missing requests-kerberos dependency
-Date: Tue, 07 Jan 2020 22:41:01 +0000
-Message-ID: <77287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aws-adfs: add missing requests-kerberos dependency
+Date: Tue, 07 Jan 2020 22:41:02 +0000
+Message-ID: <77287.patch.c144732e0647@nixpkgs.nixlore.dev>
+In-Reply-To: <77287@nixpkgs.nixlore.dev>
+References: <77287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77287/commits/c144732e06475c3eb952dd732802159fffb7a0bc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken reviewing #77254
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-https://github.com/NixOS/nixpkgs/pull/77287
-2 package were built:
-aws-adfs python38Packages.aws-adfs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77287
-base-commit: 5f6df74f66246a2eb198b0bc3fe1f7d2dff57062
+ pkgs/development/python-modules/aws-adfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+index 0f80b03811c2..1f03ef8cb3b6 100644
+--- a/pkgs/development/python-modules/aws-adfs/default.nix
++++ b/pkgs/development/python-modules/aws-adfs/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi
+ , pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3
+-, requests, click, configparser, fido2, isPy27 }:
++, requests, requests-kerberos, click, configparser, fido2, isPy27 }:
+ 
+ buildPythonPackage rec {
+   pname = "aws-adfs";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   LC_ALL = "en_US.UTF-8";
+ 
+   checkInputs = [ glibcLocales pytest pytestrunner pytestcov mock ];
+-  propagatedBuildInputs = [ lxml boto3 requests click configparser fido2 ];
++  propagatedBuildInputs = [ lxml boto3 requests requests-kerberos click configparser fido2 ];
+ 
+   meta = with lib; {
+     description = "Command line tool to ease aws cli authentication against ADFS";
