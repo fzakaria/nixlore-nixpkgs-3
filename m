@@ -1,20 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Updates to awscli, botocore, boto3
-Date: Tue, 07 Jan 2020 21:14:57 +0000
-Message-ID: <77254.c571776158@nixpkgs.nixlore.dev>
-In-Reply-To: <77254@nixpkgs.nixlore.dev>
-References: <77254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycm: init at 2.5
+Date: Tue, 07 Jan 2020 21:15:25 +0000
+Message-ID: <77275.rc363954169@nixpkgs.nixlore.dev>
+In-Reply-To: <77275.rc363948946@nixpkgs.nixlore.dev>
+References: <77275@nixpkgs.nixlore.dev> <77275.rc363948946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254#issuecomment-571776158
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77275#discussion_r363954169
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-real issue is that the python2 interpreter is getting called:
-```
-  File "/nix/store/wsp0hvpba4bbk0vwirgibdrs82mfnyvc-python2.7-future-0.18.2/lib/python2.7/site-packages/reprlib/__init__.py", line 7, in <module>
-    raise ImportError('This package should not be accessible on Python 3. '
-```
-you most likely have python2 packages in the same environment
+> diff --git a/pkgs/development/python-modules/pycm/default.nix b/pkgs/development/python-modules/pycm/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  # remove a trivial dependency on the author's `art` Python ASCII art library
+> +  patchPhase = ''
+> +    rm pycm/__main__.py
+> +    substituteInPlace setup.py --replace '=get_requires()' '=[]'
+> +  '';
+> +
+> +  checkInputs = [ pytest ];
+> +  buildInputs = [ coverage ];
+
+Doesn't seem needed actually...
