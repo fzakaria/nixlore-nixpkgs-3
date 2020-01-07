@@ -1,35 +1,74 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycm: init at 2.5
-Date: Tue, 07 Jan 2020 21:00:22 +0000
-Message-ID: <77275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycm: init at 2.5
+Date: Tue, 07 Jan 2020 21:00:23 +0000
+Message-ID: <77275.patch.acf107d83264@nixpkgs.nixlore.dev>
+In-Reply-To: <77275@nixpkgs.nixlore.dev>
+References: <77275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77275/commits/acf107d832640c9273869872085a97bc90a96a8b
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [NA] Tested execution of all binary files (usually in `./result/bin/`)
-- [NA] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77275
-base-commit: 8dccb59bacef6ae1abc2725955aa3296c6160d2a
+ .../python-modules/pycm/default.nix           | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycm/default.nix
+
+diff --git a/pkgs/development/python-modules/pycm/default.nix b/pkgs/development/python-modules/pycm/default.nix
+new file mode 100644
+index 000000000000..e8daa3820769
+--- /dev/null
++++ b/pkgs/development/python-modules/pycm/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, isPy3k, numpy, pytest }:
++
++buildPythonPackage rec {
++  pname = "pycm";
++  version = "2.5";
++
++  disabled = !isPy3k;
++
++  src = fetchFromGitHub {
++    owner  = "sepandhaghighi";
++    repo   = pname;
++    rev    = "v${version}";
++    sha256 = "0zfv20hd7zq95sflsivjk47b0sm7q76w7fv2i2mafn83ficzx0p0";
++  };
++
++  # remove a trivial dependency on the author's `art` Python ASCII art library
++  postPatch = ''
++    rm pycm/__main__.py
++    substituteInPlace setup.py --replace '=get_requires()' '=[]'
++  '';
++
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ numpy ];
++
++  checkPhase = ''
++    pytest Test/
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Multiclass confusion matrix library";
++    homepage = https://pycm.ir;
++    license = licenses.mit;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d41aaf33646..52cb3a4bc704 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1018,6 +1018,8 @@ in {
+ 
+   PyChromecast = callPackage ../development/python-modules/pychromecast { };
+ 
++  pycm = callPackage ../development/python-modules/pycm { };
++
+   py-cpuinfo = callPackage ../development/python-modules/py-cpuinfo { };
+ 
+   py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
