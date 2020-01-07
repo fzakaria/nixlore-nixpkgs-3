@@ -1,19 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell/with-packages-wrapper.nix: install "doc" outputs
-Date: Tue, 07 Jan 2020 00:49:31 +0000
-Message-ID: <76842.c571381544@nixpkgs.nixlore.dev>
-In-Reply-To: <76842@nixpkgs.nixlore.dev>
-References: <76842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
+Date: Tue, 07 Jan 2020 00:51:30 +0000
+Message-ID: <76857.rc363549906@nixpkgs.nixlore.dev>
+In-Reply-To: <76857.rc363113586@nixpkgs.nixlore.dev>
+References: <76857@nixpkgs.nixlore.dev> <76857.rc363113586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76842#issuecomment-571381544
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363549906
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also it's usually worth trying the GitHub merge commit to test PRs. I think nix-review does this for you, but you can also use something like & test merge_commit_sha directly:
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -87,31 +90,70 @@ rec {
+> [...]
+> -        if isAttrs x || isFunction x then
+> -          let key = "${parentKey}:anon-${toString n}"; in
+> -          unifyModuleSyntax file key (applyIfFunction key x args)
+> -        else
+> -          let file = toString x; key = toString x; in
+> -          unifyModuleSyntax file key (applyIfFunction key (import x) args));
+> -    in
+> -      builtins.genericClosure {
 
-```
-nix-build -E "(import (builtins.fetchTarball \"https://github.com/NixOS/nixpkgs/archive/$(curl https://api.github.com/repos/NixOS/nixpkgs/pulls/76842 | jq -r .merge_commit_sha).tar.gz\") {}).haskellPackages.ghcWithPackages (p: [p.conduit])"
-```
+Tried this out in https://github.com/Infinisil/nixpkgs/commit/d686167ea49e9c8a3689c24fecd6e6b3e34951ae, though the performance is worse as I would've expected: Over two runs, the `tested` set took 238.3s on average to evaluate.
