@@ -1,19 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jgmenu: 3.5 -> 4.0
-Date: Tue, 07 Jan 2020 11:43:27 +0000
-Message-ID: <77099.r339186792@nixpkgs.nixlore.dev>
-In-Reply-To: <77099@nixpkgs.nixlore.dev>
-References: <77099@nixpkgs.nixlore.dev>
+Subject: Re: Starleaf Breeze
+Date: Tue, 07 Jan 2020 11:44:03 +0000
+Message-ID: <77203.c571553605@nixpkgs.nixlore.dev>
+In-Reply-To: <77203@nixpkgs.nixlore.dev>
+References: <77203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77099#pullrequestreview-339186792
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77203#issuecomment-571553605
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@eoli3n do you need specifically this proprietary software or could you use a free software like https://meet.jit.si/ or the popular zoom-us we have already packaged?
 
-LGTM. Tested the binary.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Info for packaging: AUR just extracts the deb package: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=starleaf-breeze#n12
