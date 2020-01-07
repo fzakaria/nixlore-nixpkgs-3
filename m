@@ -1,27 +1,24 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRustCrate: add `buildTests` flag to tell rustc to build tests instead of binaries
-Date: Tue, 07 Jan 2020 10:58:20 +0000
-Message-ID: <76820.rc363695601@nixpkgs.nixlore.dev>
-In-Reply-To: <76820.rc363019500@nixpkgs.nixlore.dev>
-References: <76820@nixpkgs.nixlore.dev> <76820.rc363019500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdm: refactor to properly handle wayland sessions
+Date: Tue, 07 Jan 2020 11:30:26 +0000
+Message-ID: <76985.rc363706671@nixpkgs.nixlore.dev>
+In-Reply-To: <76985.patch.d18ac2bca18e@nixpkgs.nixlore.dev>
+References: <76985@nixpkgs.nixlore.dev> <76985.patch.d18ac2bca18e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76820#discussion_r363695601
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985#discussion_r363706671
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate/install-crate.nix b/pkgs/build-support/rust/build-rust-crate/install-crate.nix
-> @@ -28,5 +29,23 @@ crateName: metadata:
-> [...]
-> +    find target/bin/ -type f -executable -exec cp {} $out/tests \;
-> +  fi
-> +  if [ -e target/lib ]; then
-> +    find target/lib/ -type f \! -name '*.rlib' \
-> +      -a \! -name '*${stdenv.hostPlatform.extensions.sharedLibrary}' \
-> +      -a \! -name '*.d' \
-> +      -executable \
-> +      -exec cp {} $out/tests \;
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+> @@ -52,6 +52,14 @@ in
+>          debugging messages in GDM
+>        '';
+>  
+> +      forceGnomeSessions = mkOption {
 
-Fixed
+Missed this when I looked over last time.
+
+I'm not really convinced this option is necessary tbh. We already have an option to enable gnome sessions through the gnome desktop, so this seems a bit superfluous.
