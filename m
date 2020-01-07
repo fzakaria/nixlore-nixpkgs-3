@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pyspf: 2.0.13 -> 2.0.14pre1
-Date: Tue, 07 Jan 2020 06:50:49 +0000
-Message-ID: <75604.c571460122@nixpkgs.nixlore.dev>
-In-Reply-To: <75604@nixpkgs.nixlore.dev>
-References: <75604@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: Failed to initialize a valid firewall backend
+Date: Tue, 07 Jan 2020 13:24:32 +0000
+Message-ID: <75878.c571583975@nixpkgs.nixlore.dev>
+In-Reply-To: <75878@nixpkgs.nixlore.dev>
+References: <75878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75604#issuecomment-571460122
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75878#issuecomment-571583975
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with a limited number of people for reviewing, it's hard to keep up with the wave of PRs, bumping helps in cases like this
+I also have the issue. This is actually a major issue, if libvirt does not work anymore.
