@@ -1,19 +1,24 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "eoli3n" <eoli3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: 0.9.1 -> 0.9.2
-Date: Tue, 07 Jan 2020 09:31:36 +0000
-Message-ID: <77185.r339120811@nixpkgs.nixlore.dev>
-In-Reply-To: <77185@nixpkgs.nixlore.dev>
-References: <77185@nixpkgs.nixlore.dev>
+Subject: Starleaf Breeze
+Date: Tue, 07 Jan 2020 09:41:26 +0000
+Message-ID: <77203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77185#pullrequestreview-339120811
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77203
+X-GitHub-Login: eoli3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+StarLeaf Breeze voice and video softclient
 
-Looks good to me!
+**Metadata**
 
-Reviewed-by: esclear <esclear@users.noreply.github.com>
+* homepage URL: https://support.starleaf.com/downloads/
+* source URL: https://aur.archlinux.org/packages/starleaf-breeze/
+* license: custom:starleaf 
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77203
