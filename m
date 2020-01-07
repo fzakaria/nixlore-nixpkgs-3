@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
-Date: Tue, 07 Jan 2020 13:57:14 +0000
-Message-ID: <76857.rc363758462@nixpkgs.nixlore.dev>
-In-Reply-To: <76857.rc363113586@nixpkgs.nixlore.dev>
-References: <76857@nixpkgs.nixlore.dev> <76857.rc363113586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 1.2.1 -> 2.0.0
+Date: Tue, 07 Jan 2020 14:13:35 +0000
+Message-ID: <76851.c571603073@nixpkgs.nixlore.dev>
+In-Reply-To: <76851@nixpkgs.nixlore.dev>
+References: <76851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r363758462
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76851#issuecomment-571603073
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -87,31 +90,70 @@ rec {
-> [...]
-> -        if isAttrs x || isFunction x then
-> -          let key = "${parentKey}:anon-${toString n}"; in
-> -          unifyModuleSyntax file key (applyIfFunction key x args)
-> -        else
-> -          let file = toString x; key = toString x; in
-> -          unifyModuleSyntax file key (applyIfFunction key (import x) args));
-> -    in
-> -      builtins.genericClosure {
-
-Oh I see, will try that too then
+@GrahamcOfBorg build bazel.tests.protobuf
