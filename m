@@ -1,19 +1,22 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: v2.0.8 -> v2.0.9
-Date: Tue, 07 Jan 2020 14:54:49 +0000
-Message-ID: <77221.r339285688@nixpkgs.nixlore.dev>
-In-Reply-To: <77221@nixpkgs.nixlore.dev>
-References: <77221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facette: remove
+Date: Tue, 07 Jan 2020 15:13:31 +0000
+Message-ID: <77078.rc363795168@nixpkgs.nixlore.dev>
+In-Reply-To: <77078.rc363318097@nixpkgs.nixlore.dev>
+References: <77078@nixpkgs.nixlore.dev> <77078.rc363318097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77221#pullrequestreview-339285688
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77078#discussion_r363795168
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15113,8 +15113,6 @@ in
+>  
+>    exim = callPackage ../servers/mail/exim { };
+>  
+> -  facette = callPackage ../servers/monitoring/facette { };
 
-LGTM :tiger:
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Done
