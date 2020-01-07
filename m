@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.xcffib: 0.8.1 -> 0.9.0
-Date: Tue, 07 Jan 2020 17:40:29 +0000
-Message-ID: <77233.r339395375@nixpkgs.nixlore.dev>
-In-Reply-To: <77233@nixpkgs.nixlore.dev>
-References: <77233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plan9port:
+Date: Tue, 07 Jan 2020 17:41:08 +0000
+Message-ID: <77228.c571693348@nixpkgs.nixlore.dev>
+In-Reply-To: <77228@nixpkgs.nixlore.dev>
+References: <77228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77233#pullrequestreview-339395375
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77228#issuecomment-571693348
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Probably a silly question, I haven't used anything from plan9port for ages, but why not just wrap the binaries with this environment variable?
 
-LGTM
-qtile still shows usage
-
-```
-[8 built, 3 copied (1.6 MiB), 0.4 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77233
-4 package built:
-python27Packages.xcffib python37Packages.xcffib python38Packages.xcffib qtile
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Actually, digging deeper I see that the `9` command does this wrapping. So this module is not necessary if one can remember to run `9 acme` or `9 rc`.
