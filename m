@@ -1,15 +1,26 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spectral: unstable 2019-08-30 -> 817, olm: cmake+clean
-Date: Tue, 07 Jan 2020 23:03:36 +0000
-Message-ID: <76767.c571813941@nixpkgs.nixlore.dev>
-In-Reply-To: <76767@nixpkgs.nixlore.dev>
-References: <76767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Remove bison2
+Date: Tue, 07 Jan 2020 23:30:11 +0000
+Message-ID: <77051.rc364001788@nixpkgs.nixlore.dev>
+In-Reply-To: <77051.rc363434160@nixpkgs.nixlore.dev>
+References: <77051@nixpkgs.nixlore.dev> <77051.rc363434160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76767#issuecomment-571813941
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77051#discussion_r364001788
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, olm needs to be built w/cmake, missed that when picking this over.  Pulling that in, let's see how that looks...
+> diff --git a/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix
+> @@ -9,10 +9,16 @@ stdenv.mkDerivation rec {
+>      sha256 = "1034ec8651051f84d2424e7a1da61c530422cc20ce5b2d9e107e1e46778d9691";
+>    };
+>  
+> -  patches = [ ./bug653388.patch ];
+> +  patches = [
+> +    ./bug653388.patch
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/pld-linux/libgnomeprint/54c0f9c3675b86c53f6d77a5bc526ce9ef0e38cd/bison3.patch";
+
+In the comment, I suggested a different URL that redirects to this one.
