@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "neumantm" <neumantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimer: 1.12.0 -> 1.13.1
-Date: Tue, 07 Jan 2020 22:14:38 +0000
-Message-ID: <77145.c571798160@nixpkgs.nixlore.dev>
-In-Reply-To: <77145@nixpkgs.nixlore.dev>
-References: <77145@nixpkgs.nixlore.dev>
+Subject: Re: services.gitlab crash with external db
+Date: Tue, 07 Jan 2020 22:14:53 +0000
+Message-ID: <77285.c571798252@nixpkgs.nixlore.dev>
+In-Reply-To: <77285@nixpkgs.nixlore.dev>
+References: <77285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77145#issuecomment-571798160
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77285#issuecomment-571798252
+X-GitHub-Login: neumantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :heart:
+As attaching files didn't seem to work I pasted them to pastebin:
+* [journalctl -e output](https://pastebin.com/m4jz4BQ6)
+* [config used](https://pastebin.com/EMuecGD8)
