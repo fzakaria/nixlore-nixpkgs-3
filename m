@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib/types: Introduce lazyAttrsOf
-Date: Tue, 07 Jan 2020 16:03:06 +0000
-Message-ID: <70138.rc363820917@nixpkgs.nixlore.dev>
-In-Reply-To: <70138.patch.b48717d1eb9d@nixpkgs.nixlore.dev>
-References: <70138@nixpkgs.nixlore.dev> <70138.patch.b48717d1eb9d@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2020 16:25:44 +0000
+Message-ID: <70138.rc363832135@nixpkgs.nixlore.dev>
+In-Reply-To: <70138.rc363820917@nixpkgs.nixlore.dev>
+References: <70138@nixpkgs.nixlore.dev> <70138.rc363820917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#discussion_r363820917
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#discussion_r363832135
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,14 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      # If it doesn't, this should be {}
 > +      emptyValue ? {}
 
-I suppose a nested field is used to express the optional nature of `emptyValue`, which can already be expressed with an optional field.
-
-```
-args@{ emptyValue ? null }: {
-  # ...
-} // lib.optionalAttrs (args ? "emptyValue") {
-  inherit emptyValue;
-}
-```
-
-Although construction is a bit cumbersome, we remove an indirection and some ambiguity.
+Yeah this was how i wanted to implement it initially, but then things like propagation of this value would be annoying, e.g. in `unique` and `coercedTo`. This approach is also more uniform with all other parameters of `mkOptionType`.
