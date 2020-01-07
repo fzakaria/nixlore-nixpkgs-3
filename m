@@ -1,15 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mai?= =?utf-8?q?ntenance_will_stop_builds_on_2020-01-07.?=
-Date: Tue, 07 Jan 2020 11:38:04 +0000
-Message-ID: <77152.c571551438@nixpkgs.nixlore.dev>
-In-Reply-To: <77152@nixpkgs.nixlore.dev>
-References: <77152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibm-sw-tpm2: 1332 -> 1563
+Date: Tue, 07 Jan 2020 11:40:26 +0000
+Message-ID: <77112.r339185492@nixpkgs.nixlore.dev>
+In-Reply-To: <77112@nixpkgs.nixlore.dev>
+References: <77112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152#issuecomment-571551438
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77112#pullrequestreview-339185492
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your effort and informing us! :heart:
+Approved.
+
+LGTM, checkPhase of dependent packages still passes (and afaik that's the only real use case for this package).
+
+Reviewed-by: delroth <delroth@users.noreply.github.com>
