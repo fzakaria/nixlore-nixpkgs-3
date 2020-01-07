@@ -1,15 +1,15 @@
-From: "piq9117" <piq9117@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbvisualizer: 9.5.7 -> 10.0.25
-Date: Mon, 06 Jan 2020 23:59:36 +0000
-Message-ID: <76918.c571368572@nixpkgs.nixlore.dev>
-In-Reply-To: <76918@nixpkgs.nixlore.dev>
-References: <76918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia : added nvidia-persistenced
+Date: Tue, 07 Jan 2020 00:38:33 +0000
+Message-ID: <77054.c571378755@nixpkgs.nixlore.dev>
+In-Reply-To: <77054@nixpkgs.nixlore.dev>
+References: <77054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76918#issuecomment-571368572
-X-GitHub-Login: piq9117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77054#issuecomment-571378755
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @jonringer i'll be making those changes :smiley:
+Yes by default it should be off.
