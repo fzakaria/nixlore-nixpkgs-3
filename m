@@ -1,27 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Cleanup buildRustCrate expression
-Date: Mon, 06 Jan 2020 23:36:50 +0000
-Message-ID: <75563.rc363533275@nixpkgs.nixlore.dev>
-In-Reply-To: <75563.rc363462659@nixpkgs.nixlore.dev>
-References: <75563@nixpkgs.nixlore.dev> <75563.rc363462659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pyspf: 2.0.13 -> 2.0.14pre1
+Date: Tue, 07 Jan 2020 03:53:55 +0000
+Message-ID: <75604.c571422086@nixpkgs.nixlore.dev>
+In-Reply-To: <75604@nixpkgs.nixlore.dev>
+References: <75604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75563#discussion_r363533275
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75604#issuecomment-571422086
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate/helpers.nix b/pkgs/build-support/rust/build-rust-crate/helpers.nix
-> @@ -3,23 +3,23 @@
-> [...]
->         let p = toString (src + ("/" + f));
->         in
->         p == path || (lib.strings.hasPrefix (p + "/") path)
->       ) includedFiles
->    ) src;
-> -  exclude = excludedFiles: src: builtins.filterSource (path: type:
-> -    lib.lists.all (f:
-> +  exclude = excludedFiles: src: lib.filterSource (path: type:
-
-oh wow, sorry. I thought I fixed that since I ran into the exact same issue. I'll push a fix later.
+This must be merged or fixed otherwise before 20.03.
+I am a bit frustrated with this issue, because it was broken, fixed, broken again and this fix was first criticised, then changed to match the criticism and now it is not being merged. I can apply the patch to my nixpkgs branch for my machines, but I can not recommend  to anyone to run a mail server with NixOS if they have to manually apply patches to Nixpkgs to make it work properly.
