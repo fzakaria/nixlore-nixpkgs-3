@@ -1,43 +1,40 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.7.1 -> 0.8.0
-Date: Tue, 07 Jan 2020 18:01:48 +0000
-Message-ID: <77249.patch.6418e735520a@nixpkgs.nixlore.dev>
-In-Reply-To: <77249@nixpkgs.nixlore.dev>
-References: <77249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] topgrade: 3.6.0 -> 3.7.1
+Date: Tue, 07 Jan 2020 18:06:34 +0000
+Message-ID: <77250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77249/commits/6418e735520abc2c0d65ece95ba3ad8b24bc38ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77250
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://github.com/r-darwish/topgrade/releases/tag/v3.7.0
+https://github.com/r-darwish/topgrade/releases/tag/v3.7.1
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 430648cc16d3..de8502618c60 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "f9da7f7d58da3ead2aaba6a519c554d1b199c158"; # 0.7.1 on crates.io
--    sha256 = "0k662wq2m3xfnzkkrsiv5h2m9y3l44fr3gab933ggrdgj2xydqnh";
-+    rev = version;
-+    sha256 = "1hw9fazf5m80p39wgjqjcxafkfjxh0rkjmiznn2p66gccjnkddm6";
-   };
- 
--  cargoSha256 = "0bdxlbl33kilp9ai40dvdzlx9vcl8r21br82r5ljs2pg521jd66p";
-+  cargoSha256 = "17hx02g9m3l2kgxba0n6wmixdbd9g8443h085v8shd70c6vln2v8";
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ stdenv.lib.optionals (withStableFeatures && stdenv.isLinux) [ python3 ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/0l2v258apn2x8pcskdxfa8b8hjiisvgy-topgrade-3.6.0	  29.0M
+/nix/store/ghd8aazlklkgrl8hp3b0yqmn5d6aw182-topgrade-3.7.0	  28.6M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77250)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77250
+base-commit: 6613ba96537e9dfa2953475b39b4f89200af8ce7
