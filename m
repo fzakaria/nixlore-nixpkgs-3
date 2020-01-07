@@ -1,41 +1,46 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lwt_ppx: use independent source from lwt
-Date: Tue, 07 Jan 2020 06:31:52 +0000
-Message-ID: <77182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lwt_ppx: use independent source from lwt
+Date: Tue, 07 Jan 2020 06:31:53 +0000
+Message-ID: <77182.patch.be30f2de1e36@nixpkgs.nixlore.dev>
+In-Reply-To: <77182@nixpkgs.nixlore.dev>
+References: <77182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77182/commits/be30f2de1e36667817f88fb9b65ba451487d6328
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I also added a comment in the packaging code itself, but basically Lwt does sometimes release versions without releasing `lwt_ppx`. In those versions, a broken lwt_ppx package will be in these lwt release tarballs without dev-time helper dependendency declarations stripped (`bisect_ppx`), causing an error building the lwt_ppx package.
-
-Additionally, the versioning scheme for lwt_ppx is different than Lwt's own version; this diff also fixes that.
-
-Tagging Lwt maintainer @aantron for confirmation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vbgl @Zimmi48 (git history)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77182
-base-commit: ddcaa0cd2f20eefbb79818132c3215678d68d260
+ pkgs/development/ocaml-modules/lwt/ppx.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/lwt/ppx.nix b/pkgs/development/ocaml-modules/lwt/ppx.nix
+index 4ad6fc2c4710..3cf4541aa016 100644
+--- a/pkgs/development/ocaml-modules/lwt/ppx.nix
++++ b/pkgs/development/ocaml-modules/lwt/ppx.nix
+@@ -1,9 +1,21 @@
+-{ buildDunePackage, lwt, ppx_tools_versioned }:
++{ fetchzip, buildDunePackage, lwt, ppx_tools_versioned }:
+ 
+ buildDunePackage {
+   pname = "lwt_ppx";
++  version = "1.2.4";
++
++  src = fetchzip {
++    # `lwt_ppx` has a different release cycle than Lwt, but it's included in
++    # one of its release bundles.
++    # Because there could exist an Lwt release _without_ a `lwt_ppx` release,
++    # this `src` field doesn't inherit from the Lwt derivation.
++    #
++    # This is particularly useful for overriding Lwt without breaking `lwt_ppx`,
++    # as new Lwt releases may contain broken `lwt_ppx` code.
++    url = "https://github.com/ocsigen/lwt/archive/4.4.0.tar.gz";
++    sha256 = "1l97zdcql7y13fhaq0m9n9xvxf712jg0w70r72fvv6j49xm4nlhi";
++  };
+ 
+-  inherit (lwt) src version;
+ 
+   propagatedBuildInputs = [ lwt ppx_tools_versioned ];
+ 
