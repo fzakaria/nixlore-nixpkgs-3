@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facette: remove
-Date: Tue, 07 Jan 2020 23:53:10 +0000
-Message-ID: <77078.merged.1578441190@nixpkgs.nixlore.dev>
-In-Reply-To: <77078@nixpkgs.nixlore.dev>
-References: <77078@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mai?= =?utf-8?q?ntenance_will_stop_builds_on_2020-01-07.?=
+Date: Tue, 07 Jan 2020 23:53:37 +0000
+Message-ID: <77152.c571827840@nixpkgs.nixlore.dev>
+In-Reply-To: <77152@nixpkgs.nixlore.dev>
+References: <77152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77078
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152#issuecomment-571827840
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a14e1e343bc9ede3a33d2d4a129ebdd7c7c48b49.
+Restore finished.
