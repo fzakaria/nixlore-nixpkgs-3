@@ -1,36 +1,36 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kdevelop: 5.4.5 -> 5.4.6
-Date: Tue, 07 Jan 2020 02:00:18 +0000
-Message-ID: <77165.patch.a8db4909697c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kdev-php: 5.4.5 -> 5.4.6
+Date: Tue, 07 Jan 2020 02:00:19 +0000
+Message-ID: <77165.patch.3980119c2914@nixpkgs.nixlore.dev>
 In-Reply-To: <77165@nixpkgs.nixlore.dev>
 References: <77165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77165/commits/a8db4909697c86b431bcd9deecdb0bd9dd204142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77165/commits/3980119c2914e6b2e3b50f21a0c8e476cc196489
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/kdevelop5/kdevelop.nix | 4 ++--
+ pkgs/applications/editors/kdevelop5/kdev-php.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/kdevelop5/kdevelop.nix b/pkgs/applications/editors/kdevelop5/kdevelop.nix
-index 21b469347dfb..ed5017a0487c 100644
---- a/pkgs/applications/editors/kdevelop5/kdevelop.nix
-+++ b/pkgs/applications/editors/kdevelop5/kdevelop.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/applications/editors/kdevelop5/kdev-php.nix b/pkgs/applications/editors/kdevelop5/kdev-php.nix
+index 19fef1c42dc3..35efe76cfb2e 100644
+--- a/pkgs/applications/editors/kdevelop5/kdev-php.nix
++++ b/pkgs/applications/editors/kdevelop5/kdev-php.nix
+@@ -2,11 +2,11 @@
  
- mkDerivation rec {
-   pname = "kdevelop";
+ stdenv.mkDerivation rec {
+   pname = "kdev-php";
 -  version = "5.4.5";
 +  version = "5.4.6";
  
    src = fetchurl {
-     url = "mirror://kde/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "08vhbg9ql0402bw3y3xw1kdxhig9sv3ss8g0h4477vy3z17m1h4j";
-+    sha256 = "01jmrmwbc1hrvq7jdfcc7mxl03q2l6kz57yca2j26xwyvfcfv5sz";
+     url = "https://github.com/KDE/${pname}/archive/v${version}.tar.gz";
+-    sha256 = "12j0l2k6ii9ajp90lil3apk0xsz56cb549ighabik73a1w3c6ib6";
++    sha256 = "0p532r0ld6j6fpwqyf9m5m0d27y37chgbvcjp1x6g5jjvm7m77xk";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
