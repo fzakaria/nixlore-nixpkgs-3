@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/freeswitch: init
-Date: Tue, 07 Jan 2020 02:59:33 +0000
-Message-ID: <76821.rc363574018@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2020 03:02:01 +0000
+Message-ID: <76821.rc363574416@nixpkgs.nixlore.dev>
 In-Reply-To: <76821.patch.0a43e431ca85@nixpkgs.nixlore.dev>
 References: <76821@nixpkgs.nixlore.dev> <76821.patch.0a43e431ca85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76821#discussion_r363574018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76821#discussion_r363574416
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/freeswitch.nix b/nixos/modules/services/misc/freeswitch.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/nixos/tests/freeswitch.nix b/nixos/tests/freeswitch.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +      restartTriggers = [ configDirectory ];
-> +      script = ''
-> +        ${pkgs.systemd}/bin/systemctl try-reload-or-restart freeswitch.service
-> +      '';
-> +      serviceConfig.RemainAfterExit = true;
-> +      serviceConfig.Type = "oneshot";
-> +      wants = [ "freeswitch.service" ];
-> +      wantedBy = [ "multi-user.target" ];
+> +      services.freeswitch = {
+> +        enable = true;
+> +        configDir = {
+> +          # mod_sofia is crashing FreeSWITCH with STUN when there is no internet connection
+> +          # https://github.com/signalwire/freeswitch/issues/201#issuecomment-570196382
+> +          "vars.xml" = (
+> +            builtins.replaceStrings ["stun:stun.freeswitch.org"] ["192.168.0.1"] (
+> +              builtins.readFile "${config.services.freeswitch.package}/etc/freeswitch/vars.xml"));
 
-I think using `before = [ "freeswitch.service" ]` would be better, because with `after`, this service starts after freeswitch, meaning it will reload it right after it was just started which isn't necessary. If `before` is used, it will try to reload/restart it but since it's not running won't actually do anything at all.
+This is import-from-derivation, meaning that the evaluation depends on a build. This isn't allowed in nixpkgs as it messes up hydra.
