@@ -1,36 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] boto3: 1.10.1 -> 1.10.47
-Date: Tue, 07 Jan 2020 19:41:49 +0000
-Message-ID: <77254.patch.441cdd4f2ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] awscli: 1.16.266 -> 1.16.311
+Date: Tue, 07 Jan 2020 19:41:50 +0000
+Message-ID: <77254.patch.31be5867ea04@nixpkgs.nixlore.dev>
 In-Reply-To: <77254@nixpkgs.nixlore.dev>
 References: <77254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254/commits/441cdd4f2ba825313d6f65b3d12703f9dccb9093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254/commits/31be5867ea04f9ec5949b696de73d80d4ee074af
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
+ pkgs/tools/admin/awscli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 724fc80f141f..837fa391e39a 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index f38d4cd1a1d6..9cfd0ec758d3 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -36,11 +36,11 @@ let
  
- buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.10.1"; # N.B: if you change this, change botocore too
-+  version = "1.10.47"; # N.B: if you change this, change botocore too
+ in py.pkgs.buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.16.266"; # N.B: if you change this, change botocore to a matching version too
++  version = "1.16.311"; # N.B: if you change this, change botocore to a matching version too
  
-   src = fetchPypi {
+   src = py.pkgs.fetchPypi {
      inherit pname version;
--    sha256 = "2904bfb928116fea3a83247de6c3687eb9bf942d764e361f5574d5ac11be2ad3";
-+    sha256 = "05nqqrmqdsqa9k10v0f72wlk9dd7m91bcfacxdjj9fi5vzc39cdk";
+-    sha256 = "9c59a5ca805f467669d471b29550ecafafb9b380a4a6926a9f8866f71cd4f7be";
++    sha256 = "03rddgn6dw1nppkap1phswhzifrjzap9367pzxl58pbqiq3jn5kj";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   # No tests included
