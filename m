@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft_gsl: 2.0.0 -> 2.1.0
-Date: Tue, 07 Jan 2020 02:26:22 +0000
-Message-ID: <77159.r339002071@nixpkgs.nixlore.dev>
-In-Reply-To: <77159@nixpkgs.nixlore.dev>
-References: <77159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last: 1042 -> 1045
+Date: Tue, 07 Jan 2020 02:51:10 +0000
+Message-ID: <77125.merged.1578365470@nixpkgs.nixlore.dev>
+In-Reply-To: <77125@nixpkgs.nixlore.dev>
+References: <77125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77159#pullrequestreview-339002071
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77125
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-[3 built, 1 copied (0.4 MiB), 0.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77159
-1 package were built:
-cpp-gsl
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 8e0b0d08c2ad4b27502c02ceccc162ca0de1279b.
