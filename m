@@ -1,30 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.crc32c: init at 2.0
-Date: Tue, 07 Jan 2020 23:18:49 +0000
-Message-ID: <77283.rc363998833@nixpkgs.nixlore.dev>
-In-Reply-To: <77283.patch.ed05f171ba1b@nixpkgs.nixlore.dev>
-References: <77283@nixpkgs.nixlore.dev> <77283.patch.ed05f171ba1b@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2020 23:21:35 +0000
+Message-ID: <77283.r339568352@nixpkgs.nixlore.dev>
+In-Reply-To: <77283@nixpkgs.nixlore.dev>
+References: <77283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77283#discussion_r363998833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77283#pullrequestreview-339568352
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crc32c/default.nix b/pkgs/development/python-modules/crc32c/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    owner = "ICRAR";
-> +    repo  = pname;
-> +    rev   = "v${version}";
-> +    sha256 = "15x1sj23n50qdjmi8mjq5wgf5jfn1yv78vjc59wplvl0s50w2dnk";
-> +  };
-> +
-> +  meta = {
-> +    inherit (src.meta) homepage;
+the commit message should still point to an installable:
 
-although this follows the DRY principle, at least personally I would prefer a raw url in which i can copy and quickly view which project this is.
-```suggestion
-    homepage = "https://github.com/ICRAR/crc32c";
+version of python doesn't matter unless that version is unsupported.
+```
+pythonPackages.crc32c: init at 2.0
+```
+
+I can't remember the reason, but generally aligning the equal signs is not preferred. I think it was for automated scripts which may not preserve white-space. But can't remmber exactly
+
+I guess 2-3 nits, otherwise LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/77283
+3 package were built:
+python27Packages.crc32c python37Packages.crc32c python38Packages.crc32c
 ```
