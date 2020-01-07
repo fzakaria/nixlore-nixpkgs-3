@@ -1,20 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mai?= =?utf-8?q?ntenance_will_stop_builds_on_2020-01-07.?=
-Date: Tue, 07 Jan 2020 22:05:19 +0000
-Message-ID: <77152.c571794861@nixpkgs.nixlore.dev>
-In-Reply-To: <77152@nixpkgs.nixlore.dev>
-References: <77152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.crc32c: init at 2.0
+Date: Tue, 07 Jan 2020 22:08:43 +0000
+Message-ID: <77283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152#issuecomment-571794861
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77283
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've confirmed this slowdown is due to creating indexes and a WAL not quite tuned for an import scenario.
+###### Motivation for this change
 
+###### Things done
 
-```
-while true; do printf "\n\n\n\n======> %s\n" "$(date)" >&2; echo "select * from pg_stat_activity where application_name = 'pg_restore';"; sleep 5; done | psql -x postgres
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [NA] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [NA] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77283
+base-commit: 5f6df74f66246a2eb198b0bc3fe1f7d2dff57062
