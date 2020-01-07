@@ -1,17 +1,21 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ldc-1.17.0 fails to build
-Date: Tue, 07 Jan 2020 20:25:49 +0000
-Message-ID: <76973.c571756235@nixpkgs.nixlore.dev>
-In-Reply-To: <76973@nixpkgs.nixlore.dev>
-References: <76973@nixpkgs.nixlore.dev>
+Subject: Re: Cannot connect to Nix store via SSH
+Date: Tue, 07 Jan 2020 20:54:21 +0000
+Message-ID: <76860.c571766814@nixpkgs.nixlore.dev>
+In-Reply-To: <76860@nixpkgs.nixlore.dev>
+References: <76860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76973#issuecomment-571756235
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76860#issuecomment-571766814
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `-J` flag is the only possibility to get the tzdata path into the library.
-See https://github.com/dlang/phobos/blob/v2.090.0/std/datetime/timezone.d#L2013 for the code in the library.
-Where the file is doesn't matter but I don't see any better location as $PWD for now.
+@tbenst for me it is not a SSH issue per se - nix-build is is copying stuff via ssh as expected.
+
+To me it seems as if this call to `nix-build`:
+https://github.com/NixOS/nixpkgs/blob/82875a20ba444110396f95537b18247898e40e22/nixos/modules/installer/tools/nixos-rebuild.sh#L147
+should be prepended with `NIX_SSHOPTS=$SSH_OPTS `
+
+But given that `nixos-rebuild` calls an updated version of itself before it reaches this line, hacking/testing here is not trivial.
