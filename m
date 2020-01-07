@@ -1,34 +1,28 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging + module request: FreshRSS
-Date: Tue, 07 Jan 2020 17:42:21 +0000
-Message-ID: <77246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.stem: 1.7.1 -> 1.8.0
+Date: Tue, 07 Jan 2020 17:42:39 +0000
+Message-ID: <77224.r339396540@nixpkgs.nixlore.dev>
+In-Reply-To: <77224@nixpkgs.nixlore.dev>
+References: <77224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77246
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77224#pullrequestreview-339396540
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Changes requested.
 
-FreshRSS is a self-hostable RSS aggregator web application. It is written in PHP.
+regression in the nyx and onioncircuits package. Probably from python2Packages.stem failing
 
-**Metadata**
+```
+[5 built (1 failed), 112 copied (508.8 MiB), 137.4 MiB DL]
+error: build of '/nix/store/b7f1ydplspxv74fdrbdz55qi6gx053gj-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/77224
+3 package failed to build:
+nyx onioncircuits python27Packages.stem
 
-* homepage URL: https://www.freshrss.org/
-* source URL: https://github.com/FreshRSS/FreshRSS
-* license: AGPL3
-* platforms: unix, linux, darwin (everything with PHP)
-
------
-
-**Motivation**: I am currently using  TinyTinyRSS (tt-rss) for aggregating my feeds, but I'd like to move away from that for 2 reasons and FreshRSS is a viable, actively developed alternative:
-
-- tt-rss doesn't do proper releases, you just have to pull it from the master branch when installing
-- The tt-rss community (especially the maintainer) [find the concept of gas chambers and the Holocaust funny](https://community.tt-rss.org/t/a-category-named-gas-chamber/649). I *personally* do not feel comfortable using a software developed with an edgy-antisemitic mindset.
-
-I might get around to package FreshRSS myself at some point, but am currently busy with other packages.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77246
+4 package built:
+prometheus-tor-exporter python37Packages.stem python38Packages.stem qutebrowser
+```
