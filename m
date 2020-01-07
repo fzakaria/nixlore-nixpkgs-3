@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.s3fs: add missing fsspec dependency
-Date: Tue, 07 Jan 2020 22:31:57 +0000
-Message-ID: <77282.c571803688@nixpkgs.nixlore.dev>
-In-Reply-To: <77282@nixpkgs.nixlore.dev>
-References: <77282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-remote: 2.2.3 -> 2.4.0
+Date: Tue, 07 Jan 2020 22:39:17 +0000
+Message-ID: <77166.merged.1578436757@nixpkgs.nixlore.dev>
+In-Reply-To: <77166@nixpkgs.nixlore.dev>
+References: <77166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77282#issuecomment-571803688
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77166
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.s3fs python38Packages.s3fs
+Merged into master as 5f6df74f66246a2eb198b0bc3fe1f7d2dff57062.
