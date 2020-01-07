@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: enable PGRP_PIPE when building on recent kernels as well #77055
-Date: Tue, 07 Jan 2020 22:22:33 +0000
-Message-ID: <77196.c571800662@nixpkgs.nixlore.dev>
-In-Reply-To: <77196@nixpkgs.nixlore.dev>
-References: <77196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.s3fs: add missing fsspec dependency
+Date: Tue, 07 Jan 2020 22:31:57 +0000
+Message-ID: <77282.c571803688@nixpkgs.nixlore.dev>
+In-Reply-To: <77282@nixpkgs.nixlore.dev>
+References: <77282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77196#issuecomment-571800662
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77282#issuecomment-571803688
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raboof https://github.com/NixOS/nixpkgs/pull/77196/checks?check_run_id=378197283
+@GrahamcOfBorg build python37Packages.s3fs python38Packages.s3fs
