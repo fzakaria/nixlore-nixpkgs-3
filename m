@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OfBorg CI is down
-Date: Tue, 07 Jan 2020 02:05:23 +0000
-Message-ID: <77139.c571399399@nixpkgs.nixlore.dev>
-In-Reply-To: <77139@nixpkgs.nixlore.dev>
-References: <77139@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mai?= =?utf-8?q?ntenance_will_stop_builds_on_2020-01-07.?=
+Date: Tue, 07 Jan 2020 02:14:05 +0000
+Message-ID: <77152.c571401193@nixpkgs.nixlore.dev>
+In-Reply-To: <77152@nixpkgs.nixlore.dev>
+References: <77152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77139#issuecomment-571399399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152#issuecomment-571401193
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, very odd https://monitoring.nix.ci/d/000000002/ofborg?orgId=1&refresh=10s&fullscreen&panelId=6&from=now-2d&to=now
+just curious, how long has that machine been running?
