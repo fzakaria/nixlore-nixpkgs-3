@@ -1,17 +1,15 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcrcon: 0.6.1 -> 0.7.1
-Date: Tue, 07 Jan 2020 09:56:09 +0000
-Message-ID: <77146.r339134244@nixpkgs.nixlore.dev>
-In-Reply-To: <77146@nixpkgs.nixlore.dev>
-References: <77146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitterentropy: make man pages reproducible
+Date: Tue, 07 Jan 2020 09:56:10 +0000
+Message-ID: <77202.c571516847@nixpkgs.nixlore.dev>
+In-Reply-To: <77202@nixpkgs.nixlore.dev>
+References: <77202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77146#pullrequestreview-339134244
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77202#issuecomment-571516847
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dermetfan <dermetfan@users.noreply.github.com>
+Cool, I didn't know about `fetchpatch`. I'm not sure it will work in this case though - I tried it with `fetchurl` at first, but that commit doesn't apply cleanly to 2.2.0
