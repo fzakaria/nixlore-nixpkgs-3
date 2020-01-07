@@ -1,15 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quilter: 2.0.4 -> 2.0.5
-Date: Tue, 07 Jan 2020 23:54:16 +0000
-Message-ID: <77230.merged.1578441256@nixpkgs.nixlore.dev>
-In-Reply-To: <77230@nixpkgs.nixlore.dev>
-References: <77230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: document the loaOf type deprecation
+Date: Tue, 07 Jan 2020 23:54:45 +0000
+Message-ID: <77109.rc364008151@nixpkgs.nixlore.dev>
+In-Reply-To: <77109.rc363961465@nixpkgs.nixlore.dev>
+References: <77109@nixpkgs.nixlore.dev> <77109.rc363961465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77230
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77109#discussion_r364008151
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afe20a8cb7ca2f25fcf6c1f7b03476bf60b89d04.
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -357,6 +357,40 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
+>        <link linkend="opt-services.httpd.virtualHosts">services.httpd.virtualHosts.&lt;name&gt;.useACMEHost</link>.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     For NixOS configuration options, the <literal>loaOf</literal> type has
+> +     been deprecated and will be removed in a future release. In nixpkgs,
+> +     options of this type have be rewritten using <literal>attrsOf</literal>
+
+Right, I was thinking too far ahead. Is this better?
