@@ -1,37 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-iotcentral: 1.0.0 -> 2.0.0
-Date: Tue, 07 Jan 2020 06:57:24 +0000
-Message-ID: <77184.patch.2b0e90c7186b@nixpkgs.nixlore.dev>
-In-Reply-To: <77184@nixpkgs.nixlore.dev>
-References: <77184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 14.2.4 -> 14.2.5
+Date: Tue, 07 Jan 2020 07:01:35 +0000
+Message-ID: <77167.c571462791@nixpkgs.nixlore.dev>
+In-Reply-To: <77167@nixpkgs.nixlore.dev>
+References: <77167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77184/commits/2b0e90c7186bdfcf952615a9ebebef6cc2c66378
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77167#issuecomment-571462791
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-iotcentral/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ready for review. I'll hopefully be able to deploy this to a test cluster soonish, but I think it's good from testing in VMs.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
-index 22dac6794e4f..29069d71b88a 100644
---- a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-iotcentral";
--  version = "1.0.0";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "9aac88ed1f993965015f4e9986931fc08798e09d7b864928681a7cebff053de8";
-+    sha256 = "1fql0j28d2r6slgabb7b438gdga513iskqh4al6c7dsmj1yzdzwa";
-   };
- 
-   propagatedBuildInputs = [
+There's a critical bug in the current 14.2.4 version which may cause OSD corruption when bluestore WALs are on separate devices.
+There are other, smaller changes to deps and behaviour (specifically more health checks) that required tests to be tuned slightly.
+
+Note that the multi node test currently fails because of a regression in the python test suite which causes files to no longer be shared among VMs in `/tmp/shared`. Reverting ef5bc381f969205493897b121ce36ecd7bdc1974 causes the ceph test to succeed, so I think we're good from this side.
