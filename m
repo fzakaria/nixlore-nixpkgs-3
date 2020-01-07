@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libgit2: 0.27.8 -> 0.28.4
-Date: Mon, 06 Jan 2020 12:10:40 +0000
-Message-ID: <72544.c571116225@nixpkgs.nixlore.dev>
-In-Reply-To: <72544@nixpkgs.nixlore.dev>
-References: <72544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaff: init at 0.1.1
+Date: Tue, 07 Jan 2020 10:45:52 +0000
+Message-ID: <72108.c571534839@nixpkgs.nixlore.dev>
+In-Reply-To: <72108@nixpkgs.nixlore.dev>
+References: <72108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-571116225
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72108#issuecomment-571534839
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libgit2-glib
+Is a bump allowed?
