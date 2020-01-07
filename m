@@ -1,28 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.stem: 1.7.1 -> 1.8.0
-Date: Tue, 07 Jan 2020 17:42:39 +0000
-Message-ID: <77224.r339396540@nixpkgs.nixlore.dev>
-In-Reply-To: <77224@nixpkgs.nixlore.dev>
-References: <77224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.tiledb: 0.5.2 -> 0.5.3
+Date: Tue, 07 Jan 2020 17:43:13 +0000
+Message-ID: <77231.r339396879@nixpkgs.nixlore.dev>
+In-Reply-To: <77231@nixpkgs.nixlore.dev>
+References: <77231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77224#pullrequestreview-339396540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77231#pullrequestreview-339396879
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-regression in the nyx and onioncircuits package. Probably from python2Packages.stem failing
+LGTM
 
 ```
-[5 built (1 failed), 112 copied (508.8 MiB), 137.4 MiB DL]
-error: build of '/nix/store/b7f1ydplspxv74fdrbdz55qi6gx053gj-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/77224
-3 package failed to build:
-nyx onioncircuits python27Packages.stem
-
-4 package built:
-prometheus-tor-exporter python37Packages.stem python38Packages.stem qutebrowser
+[4 built, 2 copied (7.9 MiB), 1.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77231
+2 package built:
+python37Packages.tiledb python38Packages.tiledb
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
