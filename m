@@ -1,17 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plan9port:
-Date: Tue, 07 Jan 2020 17:41:08 +0000
-Message-ID: <77228.c571693348@nixpkgs.nixlore.dev>
-In-Reply-To: <77228@nixpkgs.nixlore.dev>
-References: <77228@nixpkgs.nixlore.dev>
+Subject: packaging + module request: FreshRSS
+Date: Tue, 07 Jan 2020 17:42:21 +0000
+Message-ID: <77246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77228#issuecomment-571693348
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77246
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably a silly question, I haven't used anything from plan9port for ages, but why not just wrap the binaries with this environment variable?
+**Project description**
 
-Actually, digging deeper I see that the `9` command does this wrapping. So this module is not necessary if one can remember to run `9 acme` or `9 rc`.
+FreshRSS is a self-hostable RSS aggregator web application. It is written in PHP.
+
+**Metadata**
+
+* homepage URL: https://www.freshrss.org/
+* source URL: https://github.com/FreshRSS/FreshRSS
+* license: AGPL3
+* platforms: unix, linux, darwin (everything with PHP)
+
+-----
+
+**Motivation**: I am currently using  TinyTinyRSS (tt-rss) for aggregating my feeds, but I'd like to move away from that for 2 reasons and FreshRSS is a viable, actively developed alternative:
+
+- tt-rss doesn't do proper releases, you just have to pull it from the master branch when installing
+- The tt-rss community (especially the maintainer) [find the concept of gas chambers and the Holocaust funny](https://community.tt-rss.org/t/a-category-named-gas-chamber/649). I *personally* do not feel comfortable using a software developed with an edgy-antisemitic mindset.
+
+I might get around to package FreshRSS myself at some point, but am currently busy with other packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77246
