@@ -1,37 +1,43 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] berglas: 0.2.1 -> 0.5.0
-Date: Tue, 07 Jan 2020 12:22:11 +0000
-Message-ID: <77220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] berglas: 0.2.1 -> 0.5.0
+Date: Tue, 07 Jan 2020 12:22:12 +0000
+Message-ID: <77220.patch.0320725e862f@nixpkgs.nixlore.dev>
+In-Reply-To: <77220@nixpkgs.nixlore.dev>
+References: <77220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77220/commits/0320725e862fbd95c414e95fb48b2a7e91734d61
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regular package update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-r? @andir
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77220
-base-commit: 1acf26126b01d95cd7364d719b59c45f7f1bc3ff
+ pkgs/tools/admin/berglas/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/berglas/default.nix b/pkgs/tools/admin/berglas/default.nix
+index d75c317187bd..aaca67baa165 100644
+--- a/pkgs/tools/admin/berglas/default.nix
++++ b/pkgs/tools/admin/berglas/default.nix
+@@ -3,16 +3,16 @@
+ buildGoModule rec {
+ 
+   name = "berglas-${version}";
+-  version = "0.2.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GoogleCloudPlatform";
+     repo = "berglas";
+-    rev = "v0.2.1";
+-    sha256 = "1m34rxiynmgsris1avjn7am50b8sds77515zlnna9qvsrywbzljc";
++    rev = "v0.5.0";
++    sha256 = "1y5w2czipwj069w4zxnyb9xqv5mx0yjjramykf3vm3q478bk3rm7";
+   };
+ 
+-  modSha256 = "0lfcrsb4r5hxxd652cxff23fnbrphp3lgwp5anpaddzcjcd2qyj8";
++  modSha256 = "0y4ajii3pv25s4gjazf6fl0b9wax17cmwhbmiybqhp61annca7kr";
+ 
+   meta = with stdenv.lib; {
+     description = "A tool for managing secrets on Google Cloud";
