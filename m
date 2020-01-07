@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dazel: init at 0.0.36
-Date: Sat, 04 Jan 2020 16:24:48 +0000
-Message-ID: <65377.r338359877@nixpkgs.nixlore.dev>
-In-Reply-To: <65377@nixpkgs.nixlore.dev>
-References: <65377@nixpkgs.nixlore.dev>
+Subject: Re: GRUB silently generates wrong config (cryptsetup default is now LUKS2)
+Date: Tue, 07 Jan 2020 01:53:09 +0000
+Message-ID: <65375.c571396734@nixpkgs.nixlore.dev>
+In-Reply-To: <65375@nixpkgs.nixlore.dev>
+References: <65375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65377#pullrequestreview-338359877
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65375#issuecomment-571396734
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I agree with @tomfitzhenry that we should package the latest release.
+No luck :/
