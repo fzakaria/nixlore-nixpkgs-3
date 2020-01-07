@@ -1,34 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dodgy: init at 0.2.1
-Date: Tue, 07 Jan 2020 23:24:17 +0000
-Message-ID: <77255.rc364000333@nixpkgs.nixlore.dev>
-In-Reply-To: <77255.patch.c06d4d28387b@nixpkgs.nixlore.dev>
-References: <77255@nixpkgs.nixlore.dev> <77255.patch.c06d4d28387b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.crc32c: init at 2.0
+Date: Tue, 07 Jan 2020 23:24:55 +0000
+Message-ID: <77283.rc364000497@nixpkgs.nixlore.dev>
+In-Reply-To: <77283.rc363998833@nixpkgs.nixlore.dev>
+References: <77283@nixpkgs.nixlore.dev> <77283.rc363998833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77255#discussion_r364000333
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77283#discussion_r364000497
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dodgy/default.nix b/pkgs/development/python-modules/dodgy/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/python-modules/crc32c/default.nix b/pkgs/development/python-modules/crc32c/default.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +    rev = "7955edb5b0b8ab23c6cfc365e72d61cc1adedc11";
-> +    sha256 = "09a3x21kriw7x90la35niqfi2s4flj59amxc59n6z26pjn6h6vqg";
+> +    owner = "ICRAR";
+> +    repo  = pname;
+> +    rev   = "v${version}";
+> +    sha256 = "15x1sj23n50qdjmi8mjq5wgf5jfn1yv78vjc59wplvl0s50w2dnk";
 > +  };
 > +
-> +  # Tests are not passing:
-> +  #   $ git clone git@github.com:landscapeio/dodgy.git
-> +  #   $ tox
-> +  doCheck = false;
+> +  meta = {
+> +    inherit (src.meta) homepage;
 
-tox just abstracts over python interpreter versions, taken from tox.ini:
-
-```
-  checkInputs = [ nose mock ];
-  checkPhase = ''
-    nosetests -s
-  '';
-```
+Done.
