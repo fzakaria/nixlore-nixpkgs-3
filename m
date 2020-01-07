@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Apply a IndexDB Patch (backport)
-Date: Tue, 07 Jan 2020 15:43:42 +0000
-Message-ID: <77129.c571642114@nixpkgs.nixlore.dev>
-In-Reply-To: <77129@nixpkgs.nixlore.dev>
-References: <77129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: Fix path type check
+Date: Tue, 07 Jan 2020 15:43:50 +0000
+Message-ID: <77133.merged.1578411830@nixpkgs.nixlore.dev>
+In-Reply-To: <77133@nixpkgs.nixlore.dev>
+References: <77133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77129#issuecomment-571642114
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77133
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now used a patch provided by mozilla instead of the one from debian. This is apparently applied in firefox 74, so this is just a backport of an upstream fix.
+Merged into master as 65872f407e75bca68620d4ed33e41bbcf264579c.
