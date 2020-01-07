@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obexftp: 0.24 -> 0.24.2
-Date: Tue, 07 Jan 2020 01:47:13 +0000
-Message-ID: <77161.patch.35deaf5604a0@nixpkgs.nixlore.dev>
-In-Reply-To: <77161@nixpkgs.nixlore.dev>
-References: <77161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.18.3.2156 -> 1.18.4.2171
+Date: Tue, 07 Jan 2020 01:51:12 +0000
+Message-ID: <77162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77161/commits/35deaf5604a0eee161a8a1ea9c7396fc72a99bc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77162
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/bluetooth/obexftp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/bluetooth/obexftp/default.nix b/pkgs/tools/bluetooth/obexftp/default.nix
-index 12b021d5d3b3..3e40c7d8ef69 100644
---- a/pkgs/tools/bluetooth/obexftp/default.nix
-+++ b/pkgs/tools/bluetooth/obexftp/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, openobex, bluez, cmake }:
-    
- stdenv.mkDerivation rec {
--  name = "obexftp-0.24";
-+  name = "obexftp-0.24.2";
-    
-   src = fetchurl {
-     url = "mirror://sourceforge/openobex/${name}-Source.tar.gz";
--    sha256 = "0szy7p3y75bd5h4af0j5kf0fpzx2w560fpy4kg3603mz11b9c1xr";
-+    sha256 = "18w9r78z78ri5qc8fjym4nk1jfbrkyr789sq7rxrkshf1a7b83yl";
-   };
- 
-   nativeBuildInputs = [ pkgconfig cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/4ad0pssmsl5597s4g65vazr3ijcbg9px-plexmediaserver	 516.5M
+/nix/store/x6xhnvlb1w9xjjk2c9rj5b90pqmw8p9d-plexmediaserver	 515.8M
+
+###### Notify maintainers
+
+cc @colemickens @Forkk @LnL7 @pjones @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77162
+base-commit: cca0c894a13ec398de8b046174239513197f5c74
