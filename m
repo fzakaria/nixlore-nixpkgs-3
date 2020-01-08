@@ -1,33 +1,24 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-kafka.nix: Add missing quote inside tmpfiles rule
-Date: Wed, 08 Jan 2020 13:01:10 +0000
-Message-ID: <77313.patch.7645de25c253@nixpkgs.nixlore.dev>
-In-Reply-To: <77313@nixpkgs.nixlore.dev>
-References: <77313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Updates to awscli, botocore, boto3
+Date: Wed, 08 Jan 2020 13:02:17 +0000
+Message-ID: <77254.c572037720@nixpkgs.nixlore.dev>
+In-Reply-To: <77254@nixpkgs.nixlore.dev>
+References: <77254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77313/commits/7645de25c2536e3b1232313cec9451fea61242c1
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254#issuecomment-572037720
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39cd4574aa6ee50127099358532cdd3c8fbd5b89)
-Backport of #75182
----
- nixos/modules/services/misc/apache-kafka.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Oh wow oO
+And there is no moto update.
+Not sure what to do about this, so I am going to leave this PR here for now :)
 
-diff --git a/nixos/modules/services/misc/apache-kafka.nix b/nixos/modules/services/misc/apache-kafka.nix
-index 798e902ccae4..46308f74dc91 100644
---- a/nixos/modules/services/misc/apache-kafka.nix
-+++ b/nixos/modules/services/misc/apache-kafka.nix
-@@ -131,7 +131,7 @@ in {
-       home = head cfg.logDirs;
-     };
- 
--    systemd.tmpfiles.rules = map (logDir: "d '${logDir} 0700 apache-kafka - - -") cfg.logDirs;
-+    systemd.tmpfiles.rules = map (logDir: "d '${logDir}' 0700 apache-kafka - - -") cfg.logDirs;
- 
-     systemd.services.apache-kafka = {
-       description = "Apache Kafka Daemon";
+FWIW, this was my environment: 
+```
+λ nix-shell -p cookiecutter -p terraform_0_12 -p kubectl -p kubernetes-helm -p aws-iam-authenticator
+```
+
+I terraformed something which worked until `aws eks update-kubeconfig` was called.
