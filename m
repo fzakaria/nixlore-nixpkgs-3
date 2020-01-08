@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.dodgy: init at 0.2.1
-Date: Wed, 08 Jan 2020 19:34:39 +0000
-Message-ID: <77255.rc364406414@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2020 19:35:18 +0000
+Message-ID: <77255.rc364406700@nixpkgs.nixlore.dev>
 In-Reply-To: <77255.rc364000333@nixpkgs.nixlore.dev>
 References: <77255@nixpkgs.nixlore.dev> <77255.rc364000333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77255#discussion_r364406414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77255#discussion_r364406700
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  #   $ tox
 > +  doCheck = false;
 
-```
-  checkInputs = [ nose mock ];
-  checkPhase = ''
-    nosetests tests/test_checks.py
-  '';
-```
+looks like test_run.py and test_configuration.py require some external setup logic, just scope it to what runs locally
