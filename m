@@ -1,27 +1,17 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qsstv: 9.2.6 -> 9.4.4; cleanup
-Date: Wed, 08 Jan 2020 16:18:33 +0000
-Message-ID: <76991.rc364317031@nixpkgs.nixlore.dev>
-In-Reply-To: <76991.rc363260935@nixpkgs.nixlore.dev>
-References: <76991@nixpkgs.nixlore.dev> <76991.rc363260935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clarify error message of 'assigning to top-level attribute'
+Date: Wed, 08 Jan 2020 16:36:33 +0000
+Message-ID: <76702.r339991678@nixpkgs.nixlore.dev>
+In-Reply-To: <76702@nixpkgs.nixlore.dev>
+References: <76702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76991#discussion_r364317031
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76702#pullrequestreview-339991678
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/qsstv/default.nix b/pkgs/applications/radio/qsstv/default.nix
-> @@ -20,27 +20,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -  };
-> -
->    installPhase = ''
-> -    # Install binary to the right location
-> -    make install INSTALL_ROOT=$out
-> -    mv $out/usr/bin $out/
-> -    rm -r $out/usr
-> +    # Install binary
+Approved.
 
-thanks
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
