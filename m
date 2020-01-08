@@ -1,40 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tor: 0.4.1.6 -> 0.4.2.5
-Date: Wed, 08 Jan 2020 21:56:55 +0000
-Message-ID: <77342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tor: 0.4.1.6 -> 0.4.2.5
+Date: Wed, 08 Jan 2020 21:56:56 +0000
+Message-ID: <77342.patch.48838ac9584e@nixpkgs.nixlore.dev>
+In-Reply-To: <77342@nixpkgs.nixlore.dev>
+References: <77342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77342/commits/48838ac9584ee3b962827d024633339f5d922461
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-First stable release of 0.4.2.x
-
 https://blog.torproject.org/new-release-0425-also-0417-0406-and-0359
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @phreedom @doublec @thoughtpolice @joachifm
-(apologies for lack of name->github lookup, if any missed)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77342
-base-commit: 3f0fee752d6f5f5d0774cc7d9bcf8491562b453b
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index 527c8064bac5..c39647ef95b0 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tor";
+-  version = "0.4.1.6";
++  version = "0.4.2.5";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
+-    sha256 = "0wgdid8w7srd218hh4rwslzdx2ickxw1pg18p2wry1r6wi65521a";
++    sha256 = "1hnqg6psf7shcmlvfk44mkpaz7v66mify3cnx7mzl23q5s37anad";
+   };
+ 
+   outputs = [ "out" "geoip" ];
