@@ -1,37 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] public-sans: 1.007 -> 1.008
-Date: Wed, 08 Jan 2020 20:37:57 +0000
-Message-ID: <77337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] public-sans: 1.007 -> 1.008
+Date: Wed, 08 Jan 2020 20:37:58 +0000
+Message-ID: <77337.patch.77267e8b63b9@nixpkgs.nixlore.dev>
+In-Reply-To: <77337@nixpkgs.nixlore.dev>
+References: <77337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77337/commits/77267e8b63b9eb24b5b643eba99311b76deeea31
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/uswds/public-sans/releases/tag/v1.008
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77337
-base-commit: 0ab7cf72c3a9befc24525ab78936d72b335a81f2
+ pkgs/data/fonts/public-sans/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/public-sans/default.nix b/pkgs/data/fonts/public-sans/default.nix
+index 326fe73341ff..13eb4a4da5f1 100644
+--- a/pkgs/data/fonts/public-sans/default.nix
++++ b/pkgs/data/fonts/public-sans/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "1.007";
++  version = "1.008";
+ in fetchzip {
+   name = "public-sans-${version}";
+ 
+@@ -16,7 +16,7 @@ in fetchzip {
+     unzip -j $downloadedFile binaries/webfonts/\*.woff2 -d $out/share/fonts/woff2
+   '';
+ 
+-  sha256 = "1yzraw08qm1ig7ks850b329xp6zv2znjwl610dppax34kwhqghsm";
++  sha256 = "1s4xmliri3r1gcn1ws3wa6davj6giliqjdbcv0bh9ryg3dfpjz74";
+ 
+   meta = with lib; {
+     description = "A strong, neutral, principles-driven, open source typeface for text or display";
