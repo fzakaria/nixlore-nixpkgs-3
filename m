@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Updates to awscli, botocore, boto3
-Date: Wed, 08 Jan 2020 19:05:38 +0000
-Message-ID: <77254.c572211063@nixpkgs.nixlore.dev>
-In-Reply-To: <77254@nixpkgs.nixlore.dev>
-References: <77254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox: 71.0 -> 72.0 (and other firefox packages as well)
+Date: Wed, 08 Jan 2020 19:06:45 +0000
+Message-ID: <77331.r340079244@nixpkgs.nixlore.dev>
+In-Reply-To: <77331@nixpkgs.nixlore.dev>
+References: <77331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254#issuecomment-572211063
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77331#pullrequestreview-340079244
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#77332 should allow you to do your previous workflow again
+Approved.
+
+Forgot to mention that I had to cherry-pick the actual firefox bump from the 19.09 backport PR. Pushed. :smile:
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
