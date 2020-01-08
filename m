@@ -1,16 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro no longer works on unstable
-Date: Mon, 30 Dec 2019 21:01:09 +0000
-Message-ID: <33619.c569795331@nixpkgs.nixlore.dev>
-In-Reply-To: <33619@nixpkgs.nixlore.dev>
-References: <33619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] ncbi-blast: init at 2.7.1
+Date: Wed, 08 Jan 2020 04:06:37 +0000
+Message-ID: <33961.c571882678@nixpkgs.nixlore.dev>
+In-Reply-To: <33961@nixpkgs.nixlore.dev>
+References: <33961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-569795331
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33961#issuecomment-571882678
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in case anyone else ends up here
-https://github.com/nixos-rocm/nixos-rocm
+https://github.com/NixOS/nixpkgs/pull/61430 was merged, so nixpkgs now includes NCBI-blast (`v2.10.0`)
