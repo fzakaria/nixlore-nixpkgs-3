@@ -1,39 +1,46 @@
-From: "Meghea Iulian" <iulian.meghea@gmail.com>
+From: "wereHamster" <wereHamster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rsyslog-light: remove libmaxminddb
-Date: Wed, 08 Jan 2020 08:51:11 +0000
-Message-ID: <77300.patch.be692c4c29b2@nixpkgs.nixlore.dev>
-In-Reply-To: <77300@nixpkgs.nixlore.dev>
-References: <77300@nixpkgs.nixlore.dev>
+Subject: gdal not packaged correctly on macOS (dyld: Library not loaded: libgif.dylib)
+Date: Wed, 08 Jan 2020 08:57:56 +0000
+Message-ID: <77301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77300/commits/be692c4c29b29d4ae9d2e139be1ec9f906e5d963
-X-GitHub-Login: basilgood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77301
+X-GitHub-Login: wereHamster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+**Describe the bug**
+gdal for macOS is not packaged correctly. Running `ogr2ogr` fails with the following error:
+```
+$ ogr2ogr 
+dyld: Library not loaded: libgif.dylib
+  Referenced from: /nix/store/89frkjskn1pdzcp5fm5gc68snmaa41im-gdal-3.0.1/bin/ogr2ogr
+  Reason: image not found
+Abort trap: 6
+```
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1268532fae2..6a6b7a1f599d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2133,6 +2133,7 @@ in
-     czmq = null;
-     rabbitmq-c = null;
-     hiredis = null;
-+    libmaxminddb = null;
-   };
- 
-   mar1d = callPackage ../games/mar1d { } ;
-@@ -7591,7 +7592,7 @@ in
-   zpaqd = callPackage ../tools/archivers/zpaq/zpaqd.nix { };
- 
-   zsh-autoenv = callPackage ../tools/misc/zsh-autoenv { };
--  
-+
-   zsh-bd = callPackage ../shells/zsh/zsh-bd { };
- 
-   zsh-git-prompt = callPackage ../shells/zsh/zsh-git-prompt { };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p gdal`
+2. `ogr2ogr`
+
+
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.7.0, macOS 10.13.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(tomc): `"nixpkgs-20.03pre207249.7e8454fb856, nixpkgs-unstable-20.03pre207249.7e8454fb856"`
+ - channels(root): `"nixpkgs-20.03pre207249.7e8454fb856, nixpkgs-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+attribute:
+ - gdal
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77301
