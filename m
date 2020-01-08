@@ -1,19 +1,15 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vnote: 2.7.2 -> 2.8.2
-Date: Wed, 08 Jan 2020 09:29:45 +0000
-Message-ID: <75022.r339738110@nixpkgs.nixlore.dev>
-In-Reply-To: <75022@nixpkgs.nixlore.dev>
-References: <75022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: suggest nix-shell as well
+Date: Wed, 08 Jan 2020 12:08:45 +0000
+Message-ID: <74993.closed.1578485325@nixpkgs.nixlore.dev>
+In-Reply-To: <74993@nixpkgs.nixlore.dev>
+References: <74993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75022#pullrequestreview-339738110
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74993
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good
-
-Reviewed-by: kuznero <kuznero@users.noreply.github.com>
+Closed without merging.
