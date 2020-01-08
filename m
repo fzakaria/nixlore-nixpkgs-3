@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/haskell: Added quickjump option to the haskell mkDerivation
-Date: Wed, 08 Jan 2020 06:17:34 +0000
-Message-ID: <75942.closed.1578464254@nixpkgs.nixlore.dev>
-In-Reply-To: <75942@nixpkgs.nixlore.dev>
-References: <75942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
+Date: Wed, 08 Jan 2020 09:54:24 +0000
+Message-ID: <75680.rc364146605@nixpkgs.nixlore.dev>
+In-Reply-To: <75680.rc364016149@nixpkgs.nixlore.dev>
+References: <75680@nixpkgs.nixlore.dev> <75680.rc364016149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75942
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r364146605
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    dbus-glib
+> +
+> +    # bindings
+> +    # (python3.withPackages (pp: with pp; [ setproctitle pygobject3 pycairo ]))
+> +    gnome3.caribou
+> +    keybinder3
+> +    upower
+> +    xapps
+
+Yes, I suppose that's it
