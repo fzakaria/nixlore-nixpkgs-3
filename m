@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.measurement: now python3 only
-Date: Wed, 08 Jan 2020 08:46:24 +0000
-Message-ID: <73122.rc364117302@nixpkgs.nixlore.dev>
-In-Reply-To: <73122.patch.d1ffafc22c2b@nixpkgs.nixlore.dev>
-References: <73122@nixpkgs.nixlore.dev> <73122.patch.d1ffafc22c2b@nixpkgs.nixlore.dev>
+Subject: Re: NixOS RPi4 after reloading new config would still keep things from the installer config
+Date: Wed, 08 Jan 2020 17:19:14 +0000
+Message-ID: <73487.c572169684@nixpkgs.nixlore.dev>
+In-Reply-To: <73487@nixpkgs.nixlore.dev>
+References: <73487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73122#discussion_r364117302
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73487#issuecomment-572169684
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/measurement/default.nix b/pkgs/development/python-modules/measurement/default.nix
-> @@ -1,15 +1,26 @@
-> [...]
-> +    repo = "python-measurement";
-> +    rev = version;
-> +    sha256 = "1mk9qg1q4cnnipr6xa72i17qvwwhz2hd8p4vlsa9gdzrcv4vr8h9";
->    };
->  
-> -  propagatedBuildInputs = [ pbr six sympy ];
-> +  postPatch = ''
-> +    sed -i 's|use_scm_version=True|version="${version}"|' setup.py
+@diamondburned :wave: I built an image with your above method (fixes for `/var/empty` & `/boot` mount/population included). It did indeed seem to fix the `sshd` issue, as `/var/empty` was now present, however when I generate a config, switch to that, after reboot it seems I'm chucked back to the boot configuration of the installer.  
 
-so we can drop setuptools_scm
+Would you mind sharing the `configuration.nix` you're using for your RPi4? I'm not sure what I'm missing :thinking:
