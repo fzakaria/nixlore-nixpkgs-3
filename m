@@ -1,37 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: 9.14.8 -> 9.14.9
-Date: Wed, 08 Jan 2020 22:40:24 +0000
-Message-ID: <77345.patch.90b5bae0a24d@nixpkgs.nixlore.dev>
-In-Reply-To: <77345@nixpkgs.nixlore.dev>
-References: <77345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] firefox: 72.0 -> 72.0.1
+Date: Wed, 08 Jan 2020 22:45:13 +0000
+Message-ID: <77346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77345/commits/90b5bae0a24dd4d30761364ffe8a8196298d1075
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77346
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 603e3b13451e6c4f7e92df06bd27f6a5d04fb56c)
----
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 19eb0f633460..98353ea6c85c 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -10,11 +10,11 @@ assert enablePython -> python3 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.14.8";
-+  version = "9.14.9";
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/bind9/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0xm0xrpgxq6gk6r6aa2w0lygnq02y1p614dmyjdmlsfnrrsslig5";
-+    sha256 = "0g2ph3hlw86yib8hv13qgkb4i84s9zv22r4k6yqlycm2izamwmr9";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+Mozilla released yet another version of Firefox. This fixes the build on aarch64 while bumping the version. The 72.0 release we merged earlier today didn't compile on aarch64 (on at least 19.09).
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @ivan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77346
+base-commit: 568fd9c1917ec0918ddde79be85513af6a991120
