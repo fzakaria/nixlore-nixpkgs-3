@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 1.19.2 -> 1.20.0
-Date: Wed, 08 Jan 2020 17:37:52 +0000
-Message-ID: <77329.merged.1578505072@nixpkgs.nixlore.dev>
-In-Reply-To: <77329@nixpkgs.nixlore.dev>
-References: <77329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocaml-sqlite3: 2.0.9 -> 5.0.1
+Date: Wed, 08 Jan 2020 17:39:33 +0000
+Message-ID: <77295.rc364356631@nixpkgs.nixlore.dev>
+In-Reply-To: <77295.rc364352402@nixpkgs.nixlore.dev>
+References: <77295@nixpkgs.nixlore.dev> <77295.rc364352402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77329
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77295#discussion_r364356631
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bf1da0ff5827264428f6c997afb68f43dbe7db1.
+> diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
+> @@ -1,18 +1,27 @@
+> [...]
+> +    dune build -p sqlite3
+> +    runHook postBuild
+> +  '';
+> +  installPhase = ''
+> +    runHook preInstall
+> +    ${opaline}/bin/opaline -prefix $out -libdir $OCAMLFIND_DESTDIR
+> +    runHook postInstall
+> +  '';
+
+This sounds like the `pname` is wrong. You may just fix it ;-)
