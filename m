@@ -1,17 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdm: refactor to properly handle wayland sessions
-Date: Wed, 08 Jan 2020 10:23:33 +0000
-Message-ID: <76985.c571985539@nixpkgs.nixlore.dev>
-In-Reply-To: <76985@nixpkgs.nixlore.dev>
-References: <76985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.hardened: port to python
+Date: Wed, 08 Jan 2020 10:46:09 +0000
+Message-ID: <76708.rc364169418@nixpkgs.nixlore.dev>
+In-Reply-To: <76708.patch.462ce608e2f4@nixpkgs.nixlore.dev>
+References: <76708@nixpkgs.nixlore.dev> <76708.patch.462ce608e2f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985#issuecomment-571985539
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76708#discussion_r364169418
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  It's being added because of being in xdg.portals is totally an accident and we should fix that.
+> diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
+> @@ -43,83 +43,80 @@ import ./make-test.nix ({ pkgs, ...} : {
+> [...]
+> -      };
+> +      with subtest("extra-module-packages"):
+> +          machine.succeed("grep -Fq wireguard /proc/modules")
+>  
+>        # Test hidepid
+> -      subtest "hidepid", sub {
+> -          $machine->succeed("grep -Fq hidepid=2 /proc/mounts");
+> +      with subtest("hidepid"):
 
-Yeah, with the duplicates being fixed we should add gnome-shell explicitly in core-shell. IIRC I tried adding gnome-shell to systemd.packages while we added systemd support in 3.34 and ran into the problem that gnome-shell was already added through the portal.
+it would be cool if all subtest titles would be at least short sentences that describe your high-level expectation, instead of containing just one word.
