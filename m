@@ -1,33 +1,42 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] taskell: 1.7.3 -> 1.9.3
-Date: Wed, 08 Jan 2020 13:14:23 +0000
-Message-ID: <77315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] taskell: 1.7.3 -> 1.9.0
+Date: Wed, 08 Jan 2020 13:14:24 +0000
+Message-ID: <77315.patch.87d97c60ecd0@nixpkgs.nixlore.dev>
+In-Reply-To: <77315@nixpkgs.nixlore.dev>
+References: <77315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77315/commits/87d97c60ecd0b2e6a694f1daa235b61457f66cec
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77315
-base-commit: 7c345bb6943fdb4e4306bbc8064d10956038b0c9
+ pkgs/applications/misc/taskell/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/taskell/default.nix b/pkgs/applications/misc/taskell/default.nix
+index 488e49c21817..063018c2d3af 100644
+--- a/pkgs/applications/misc/taskell/default.nix
++++ b/pkgs/applications/misc/taskell/default.nix
+@@ -1,8 +1,8 @@
+ { lib, haskellPackages, fetchFromGitHub }:
+ 
+ let
+-  version = "1.7.3";
+-  sha256  = "1439fh79ilc6jvz894cfzhk7gy5r2sv4v79bvqmmqbzbqk9qsbvx";
++  version = "1.9.0";
++  sha256  = "1lazplchnvrxn38jfgqarwibn8azlf99dh6iiarzpgjpg2w840ch";
+ 
+ in (haskellPackages.mkDerivation {
+   pname = "taskell";
+@@ -46,6 +46,7 @@ in (haskellPackages.mkDerivation {
+     # text
+     time
+     vty
++    tz
+   ];
+ 
+   executableHaskellDepends = [];
