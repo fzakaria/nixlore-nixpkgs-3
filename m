@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: fix darwin build
-Date: Wed, 08 Jan 2020 15:44:16 +0000
-Message-ID: <76919.merged.1578498256@nixpkgs.nixlore.dev>
-In-Reply-To: <76919@nixpkgs.nixlore.dev>
-References: <76919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qsstv: 9.2.6 -> 9.4.4; cleanup
+Date: Wed, 08 Jan 2020 16:18:33 +0000
+Message-ID: <76991.rc364317031@nixpkgs.nixlore.dev>
+In-Reply-To: <76991.rc363260935@nixpkgs.nixlore.dev>
+References: <76991@nixpkgs.nixlore.dev> <76991.rc363260935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76919
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76991#discussion_r364317031
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9314327deef0f91339561c3af34e45b7d0fefcd5.
+> diff --git a/pkgs/applications/radio/qsstv/default.nix b/pkgs/applications/radio/qsstv/default.nix
+> @@ -20,27 +20,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -  };
+> -
+>    installPhase = ''
+> -    # Install binary to the right location
+> -    make install INSTALL_ROOT=$out
+> -    mv $out/usr/bin $out/
+> -    rm -r $out/usr
+> +    # Install binary
+
+thanks
