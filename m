@@ -1,23 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-lib: don't fail on systemd.packages duplicates
-Date: Wed, 08 Jan 2020 09:08:13 +0000
-Message-ID: <77294.rc364126281@nixpkgs.nixlore.dev>
-In-Reply-To: <77294.patch.1c2e27e4d55d@nixpkgs.nixlore.dev>
-References: <77294@nixpkgs.nixlore.dev> <77294.patch.1c2e27e4d55d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: enable PGRP_PIPE when building on recent kernels as well #77055
+Date: Wed, 08 Jan 2020 09:37:50 +0000
+Message-ID: <77196.rc364138987@nixpkgs.nixlore.dev>
+In-Reply-To: <77196.rc363987638@nixpkgs.nixlore.dev>
+References: <77196@nixpkgs.nixlore.dev> <77196.rc363987638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77294#discussion_r364126281
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77196#discussion_r364138987
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd-lib.nix b/nixos/modules/system/boot/systemd-lib.nix
-> @@ -147,7 +147,13 @@ in rec {
->        done
+> diff --git a/pkgs/shells/bash/4.4.nix b/pkgs/shells/bash/4.4.nix
+> @@ -71,10 +72,9 @@ stdenv.mkDerivation rec {
 >  
->        # Symlink all units provided listed in systemd.packages.
-> -      for i in ${toString cfg.packages}; do
-> +      packages="${toString cfg.packages}"
+>    # Note: Bison is needed because the patches above modify parse.y.
+>    depsBuildBuild = [ buildPackages.stdenv.cc ];
+> -  nativeBuildInputs = [ bison ]
+> +  nativeBuildInputs = [ bison autoconf ]
 
-Would not `toString (lib.unique cfg.packages)` work?
+Perhaps abandon the patch and add `-DPGRP_PIPE` directly into `NIX_CFLAGS_COMPILE`?
