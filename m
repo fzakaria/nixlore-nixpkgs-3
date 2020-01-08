@@ -1,26 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoqt: use qt5's mkDerivation
-Date: Wed, 08 Jan 2020 00:55:37 +0000
-Message-ID: <76433.c571842039@nixpkgs.nixlore.dev>
-In-Reply-To: <76433@nixpkgs.nixlore.dev>
-References: <76433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Additional redwax modules
+Date: Wed, 08 Jan 2020 01:49:24 +0000
+Message-ID: <76417.merged.1578448164@nixpkgs.nixlore.dev>
+In-Reply-To: <76417@nixpkgs.nixlore.dev>
+References: <76417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76433#issuecomment-571842039
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76417
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace Could I get another review on this?
-> And is there anything I can do to help backport to stable?
-
-Your pinged helped a lot :+1: 
-
-I've merged your pull request, and I've backported the change to stable in
-* 904494c4435bae367c75cbb33cd77666a7c5bd96
-
-If you'd like to submit a backport pull request to nixpkgs, see the following documentation
-* https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches
-
-In this case, it was necessary because the binaries could not execute properly at all on stable.
+Merged into master as e9d3a3c7d8036bd71bbf33e3ff1b0d0cac32816a.
