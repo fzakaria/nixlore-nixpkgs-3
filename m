@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-userenv: runCommand -> runCommandLocal
-Date: Wed, 08 Jan 2020 12:35:56 +0000
-Message-ID: <77253.c572029370@nixpkgs.nixlore.dev>
-In-Reply-To: <77253@nixpkgs.nixlore.dev>
-References: <77253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add cachix as a blocker for channel updates
+Date: Wed, 08 Jan 2020 12:36:19 +0000
+Message-ID: <77311.c572029478@nixpkgs.nixlore.dev>
+In-Reply-To: <77311@nixpkgs.nixlore.dev>
+References: <77311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77253#issuecomment-572029370
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77311#issuecomment-572029478
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what's the purpose of this change? What's supposed to be with all of the derivations that use this function?
+@domenkozar There is also this list that @peti maintains.  Maybe cachix should be added here as well?
+
+https://github.com/peti/ci/blob/master/haskell-nixpkgs.nix
+
+Although I don't know exactly what effect the above list has.
