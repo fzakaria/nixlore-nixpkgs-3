@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: Update Haskell versions
-Date: Wed, 08 Jan 2020 12:23:33 +0000
-Message-ID: <77298.c572025374@nixpkgs.nixlore.dev>
-In-Reply-To: <77298@nixpkgs.nixlore.dev>
-References: <77298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [19.09] firefox: 71.0 -> 72.0
+Date: Wed, 08 Jan 2020 12:23:43 +0000
+Message-ID: <77292.c572025414@nixpkgs.nixlore.dev>
+In-Reply-To: <77292@nixpkgs.nixlore.dev>
+References: <77292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77298#issuecomment-572025374
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77292#issuecomment-572025414
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/82
+I have compiled this (e.g. firefox 72) successfully and tried it out it bit. I don‘t see any problems. riot.im works.
