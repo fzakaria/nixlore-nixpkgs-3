@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clarify error message of 'assigning to top-level attribute'
-Date: Wed, 08 Jan 2020 16:36:44 +0000
-Message-ID: <76702.merged.1578501404@nixpkgs.nixlore.dev>
-In-Reply-To: <76702@nixpkgs.nixlore.dev>
-References: <76702@nixpkgs.nixlore.dev>
+Subject: Re: gnustep.base fails with undefined symbol: xmemdup
+Date: Wed, 08 Jan 2020 19:29:29 +0000
+Message-ID: <76927.c572220402@nixpkgs.nixlore.dev>
+In-Reply-To: <76927@nixpkgs.nixlore.dev>
+References: <76927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76702
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76927#issuecomment-572220402
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b46776d14eb9388983296f1c73c4bd04430791bc.
+This traces back to the gcc9 update.
