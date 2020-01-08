@@ -1,21 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pcsx2: 1.4.0 -> unstable-2020-01-05
-Date: Wed, 08 Jan 2020 11:33:28 +0000
-Message-ID: <75413.rc364187540@nixpkgs.nixlore.dev>
-In-Reply-To: <75413.rc364045662@nixpkgs.nixlore.dev>
-References: <75413@nixpkgs.nixlore.dev> <75413.rc364045662@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2020 14:35:34 +0000
+Message-ID: <75413.r339903528@nixpkgs.nixlore.dev>
+In-Reply-To: <75413@nixpkgs.nixlore.dev>
+References: <75413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75413#discussion_r364187540
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75413#pullrequestreview-339903528
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1,3 +1,4 @@
-> +
+Approved.
 
-:blush: 
+It's the magical good enough :+1:
 
-Thanks!
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
