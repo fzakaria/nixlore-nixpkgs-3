@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-iso9660-image: produce stable GPT disk GUID
-Date: Wed, 08 Jan 2020 12:13:13 +0000
-Message-ID: <74174.c572022112@nixpkgs.nixlore.dev>
-In-Reply-To: <74174@nixpkgs.nixlore.dev>
-References: <74174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add test driver py copy from vm
+Date: Wed, 08 Jan 2020 13:08:17 +0000
+Message-ID: <74077.c572043261@nixpkgs.nixlore.dev>
+In-Reply-To: <74077@nixpkgs.nixlore.dev>
+References: <74077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74174#issuecomment-572022112
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74077#issuecomment-572043261
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/105
+Not sure I understood that, but, yes it's a problem if the variable now points to the vm-specific dirs on the host-side, whereas previously it was pointing into one directory on the host side for all VMs.
