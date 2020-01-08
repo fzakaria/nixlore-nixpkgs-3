@@ -1,24 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Updates to awscli, botocore, boto3
-Date: Wed, 08 Jan 2020 13:02:17 +0000
-Message-ID: <77254.c572037720@nixpkgs.nixlore.dev>
-In-Reply-To: <77254@nixpkgs.nixlore.dev>
-References: <77254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zuki-themes: 3.34-1 -> 3.34-2
+Date: Wed, 08 Jan 2020 13:03:31 +0000
+Message-ID: <77314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254#issuecomment-572037720
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77314
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow oO
-And there is no moto update.
-Not sure what to do about this, so I am going to leave this PR here for now :)
+###### Motivation for this change
 
-FWIW, this was my environment: 
-```
-λ nix-shell -p cookiecutter -p terraform_0_12 -p kubectl -p kubernetes-helm -p aws-iam-authenticator
-```
+Update to version [3.34-2](https://github.com/lassekongo83/zuki-themes/releases/tag/v3.34-2)
 
-I terraformed something which worked until `aws eks update-kubeconfig` was called.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77314
+base-commit: 77a6737b7a4bcebec4ec505d982424528da30028
