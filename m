@@ -1,83 +1,58 @@
 From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixosTests.postgres: Refactor code
-Date: Wed, 08 Jan 2020 09:58:22 +0000
-Message-ID: <77303.patch.fff1c2867f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixosTests.initdb: Move code to existing postgres test
+Date: Wed, 08 Jan 2020 09:58:23 +0000
+Message-ID: <77303.patch.abebf8cdb3cd@nixpkgs.nixlore.dev>
 In-Reply-To: <77303@nixpkgs.nixlore.dev>
 References: <77303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77303/commits/fff1c2867f848c7479873beefd29d7ce4b31a455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77303/commits/abebf8cdb3cd01a4b8eca9f5943c145ad77431ee
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/postgresql.nix | 42 +++++++++++++++++++++++---------------
- 1 file changed, 26 insertions(+), 16 deletions(-)
+ nixos/tests/initdb.nix     | 19 -------------------
+ nixos/tests/postgresql.nix |  3 +++
+ 2 files changed, 3 insertions(+), 19 deletions(-)
+ delete mode 100644 nixos/tests/initdb.nix
 
+diff --git a/nixos/tests/initdb.nix b/nixos/tests/initdb.nix
+deleted file mode 100644
+index e7c83dc4002c..000000000000
+--- a/nixos/tests/initdb.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-import ./make-test-python.nix ({ pkgs, latestKernel ? false, ... }: {
+-  name = "pg-initdb";
+-
+-  machine = {...}:
+-    {
+-      documentation.enable = false;
+-      services.postgresql.enable = true;
+-      services.postgresql.package = pkgs.postgresql_9_6;
+-      environment.pathsToLink = [
+-        "/share/postgresql"
+-      ];
+-    };
+-
+-  testScript = ''
+-    machine.start()
+-    machine.succeed("sudo -u postgres initdb -D /tmp/testpostgres2")
+-    machine.shutdown()
+-  '';
+-})
 diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
-index e71c38882881..5ba2d38773bb 100644
+index 5ba2d38773bb..3201e22555ea 100644
 --- a/nixos/tests/postgresql.nix
 +++ b/nixos/tests/postgresql.nix
-@@ -29,11 +29,15 @@ let
+@@ -76,6 +76,9 @@ let
+               "stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600",
+           )
  
-     machine = {...}:
-       {
--        services.postgresql.enable = true;
--        services.postgresql.package = postgresql-package;
-+        services.postgresql = {
-+          enable = true;
-+          package = postgresql-package;
-+        };
- 
--        services.postgresqlBackup.enable = true;
--        services.postgresqlBackup.databases = optional (!backup-all) "postgres";
-+        services.postgresqlBackup = {
-+          enable = true;
-+          databases = optional (!backup-all) "postgres";
-+        };
-       };
- 
-     testScript = let
-@@ -49,23 +53,29 @@ let
-       machine.start()
-       machine.wait_for_unit("postgresql")
- 
--      # postgresql should be available just after unit start
--      machine.succeed(
--          "cat ${test-sql} | sudo -u postgres psql"
--      )
--      machine.shutdown()  # make sure that postgresql survive restart (bug #1735)
--      time.sleep(2)
--      machine.start()
--      machine.wait_for_unit("postgresql")
-+      with subtest("Postgresql is available just after unit start"):
-+          machine.succeed(
-+              "cat ${test-sql} | sudo -u postgres psql"
-+          )
-+
-+      with subtest("Postgresql survives restart (bug #1735)"):
-+          machine.shutdown()
-+          time.sleep(2)
-+          machine.start()
-+          machine.wait_for_unit("postgresql")
-+
-       machine.fail(check_count("SELECT * FROM sth;", 3))
-       machine.succeed(check_count("SELECT * FROM sth;", 5))
-       machine.fail(check_count("SELECT * FROM sth;", 4))
-       machine.succeed(check_count("SELECT xpath('/test/text()', doc) FROM xmltest;", 1))
- 
--      # Check backup service
--      machine.succeed("systemctl start ${backupService}.service")
--      machine.succeed("zcat /var/backup/postgresql/${backupName}.sql.gz | grep '<test>ok</test>'")
--      machine.succeed("stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600")
-+      with subtest("Backup service works"):
-+          machine.succeed(
-+              "systemctl start ${backupService}.service",
-+              "zcat /var/backup/postgresql/${backupName}.sql.gz | grep '<test>ok</test>'",
-+              "stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600",
-+          )
++      with subtest("Initdb works"):
++          machine.succeed("sudo -u postgres initdb -D /tmp/testpostgres2")
 +
        machine.shutdown()
      '';
