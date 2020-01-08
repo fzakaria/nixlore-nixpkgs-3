@@ -1,27 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroku: 7.33.1 -> 7.35.1
-Date: Wed, 08 Jan 2020 10:25:02 +0000
-Message-ID: <77302.r339770524@nixpkgs.nixlore.dev>
-In-Reply-To: <77302@nixpkgs.nixlore.dev>
-References: <77302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20191122 -> 20191222
+Date: Wed, 08 Jan 2020 10:25:03 +0000
+Message-ID: <77172.merged.1578479103@nixpkgs.nixlore.dev>
+In-Reply-To: <77172@nixpkgs.nixlore.dev>
+References: <77172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77302#pullrequestreview-339770524
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77172
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-executable shows help text
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77302
-1 package built:
-heroku
-```
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Merged into master as dcdde33302cec6bd3ee272d27a6fa34a56cbca53.
