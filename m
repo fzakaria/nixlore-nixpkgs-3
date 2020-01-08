@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs manual: Update Haskell versions
-Date: Wed, 08 Jan 2020 12:22:35 +0000
-Message-ID: <77298.r339828921@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2020 12:23:33 +0000
+Message-ID: <77298.c572025374@nixpkgs.nixlore.dev>
 In-Reply-To: <77298@nixpkgs.nixlore.dev>
 References: <77298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77298#pullrequestreview-339828921
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77298#issuecomment-572025374
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Good idea adding a comment!
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/82
