@@ -1,47 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amber-theme: 3.34-1 -> 3.34-2
-Date: Wed, 08 Jan 2020 13:21:58 +0000
-Message-ID: <77317.patch.685392c38f72@nixpkgs.nixlore.dev>
-In-Reply-To: <77317@nixpkgs.nixlore.dev>
-References: <77317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stilo-themes: 3.34-1 -> 3.34-2
+Date: Wed, 08 Jan 2020 13:26:35 +0000
+Message-ID: <77318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77317/commits/685392c38f72ce1f7b34c4011fe85da2e62ca24a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77318
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/amber/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/amber/default.nix b/pkgs/data/themes/amber/default.nix
-index 5299f073ae9e..a004c0fb3e9b 100644
---- a/pkgs/data/themes/amber/default.nix
-+++ b/pkgs/data/themes/amber/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "amber-theme";
--  version = "3.34-1";
-+  version = "3.34-2";
- 
-   src = fetchFromGitHub {
-     owner = "lassekongo83";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1fmsjhaxlw2znlbjys3ggmsr7zlfk1wlng7bh54g6b0vjgdbik3r";
-+    sha256 = "0809l4r1qrzs9z04kcs1j962dpsvgpwpksnxs09md5722mynn65l";
-   };
- 
-   nativeBuildInputs = [ meson ninja sassc ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "GTK, gnome-shell and Xfce theme based on Ubuntu Ambiance";
--    homepage = https://github.com/lassekongo83/amber-theme;
-+    homepage = "https://github.com/lassekongo83/amber-theme";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.romildo ];
+Update to version [3.34-2](https://github.com/lassekongo83/stilo-themes/releases/tag/v3.34-2)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77318
+base-commit: 5243f9e4ed750f28fc2420e4a35f1296afe37e7a
