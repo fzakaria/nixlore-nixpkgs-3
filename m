@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Update Haskell package set to LTS 14.20 (plus other fixes)
-Date: Wed, 08 Jan 2020 12:23:54 +0000
-Message-ID: <76982.c572025477@nixpkgs.nixlore.dev>
-In-Reply-To: <76982@nixpkgs.nixlore.dev>
-References: <76982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greybird: 3.22.10 -> 3.22.11
+Date: Wed, 08 Jan 2020 13:28:41 +0000
+Message-ID: <76984.merged.1578490121@nixpkgs.nixlore.dev>
+In-Reply-To: <76984@nixpkgs.nixlore.dev>
+References: <76984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76982#issuecomment-572025477
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76984
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cant-build-cachix-0-3-4/5390/2
+Merged into master as 4b725eafbe454c42f1b6c4b952a7f8054a1e681a.
