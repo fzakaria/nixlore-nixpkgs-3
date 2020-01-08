@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia: 0.11.0 -> 0.13.0
-Date: Wed, 08 Jan 2020 12:06:10 +0000
-Message-ID: <74290.c572019999@nixpkgs.nixlore.dev>
-In-Reply-To: <74290@nixpkgs.nixlore.dev>
-References: <74290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-iso9660-image: produce stable GPT disk GUID
+Date: Wed, 08 Jan 2020 12:13:13 +0000
+Message-ID: <74174.c572022112@nixpkgs.nixlore.dev>
+In-Reply-To: <74174@nixpkgs.nixlore.dev>
+References: <74174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74290#issuecomment-572019999
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74174#issuecomment-572022112
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish this wouldn't have taken so long...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/105
