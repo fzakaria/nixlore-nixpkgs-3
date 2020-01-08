@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plplot: init at 5.15.0
-Date: Wed, 08 Jan 2020 02:15:07 +0000
-Message-ID: <74989.merged.1578449707@nixpkgs.nixlore.dev>
-In-Reply-To: <74989@nixpkgs.nixlore.dev>
-References: <74989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vnote: 2.7.2 -> 2.8.2
+Date: Wed, 08 Jan 2020 09:29:45 +0000
+Message-ID: <75022.r339738110@nixpkgs.nixlore.dev>
+In-Reply-To: <75022@nixpkgs.nixlore.dev>
+References: <75022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74989
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75022#pullrequestreview-339738110
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d77c4a7708dae8f7661d2c159a0b7ed150a8575.
+Approved.
+
+Looks good
+
+Reviewed-by: kuznero <kuznero@users.noreply.github.com>
