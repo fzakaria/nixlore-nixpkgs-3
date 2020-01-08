@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnustep.base fails with undefined symbol: xmemdup
-Date: Wed, 08 Jan 2020 19:29:29 +0000
-Message-ID: <76927.c572220402@nixpkgs.nixlore.dev>
-In-Reply-To: <76927@nixpkgs.nixlore.dev>
-References: <76927@nixpkgs.nixlore.dev>
+Subject: Re: IndexDB still broken on Firefox 71
+Date: Wed, 08 Jan 2020 19:41:35 +0000
+Message-ID: <76899.c572225242@nixpkgs.nixlore.dev>
+In-Reply-To: <76899@nixpkgs.nixlore.dev>
+References: <76899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76927#issuecomment-572220402
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76899#issuecomment-572225242
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This traces back to the gcc9 update.
+Fixed by #77331 & #77292.
