@@ -1,15 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taskell: 1.7.3 -> 1.9.3
-Date: Wed, 08 Jan 2020 20:53:25 +0000
-Message-ID: <77315.c572252063@nixpkgs.nixlore.dev>
-In-Reply-To: <77315@nixpkgs.nixlore.dev>
-References: <77315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coordinates: init at 0.4.0
+Date: Wed, 08 Jan 2020 20:56:49 +0000
+Message-ID: <77335.rc364439399@nixpkgs.nixlore.dev>
+In-Reply-To: <77335.rc364421453@nixpkgs.nixlore.dev>
+References: <77335@nixpkgs.nixlore.dev> <77335.rc364421453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77315#issuecomment-572252063
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77335#discussion_r364439399
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM! Matches what I put together and have been using, too. :)
+> diff --git a/pkgs/development/python-modules/coordinates/default.nix b/pkgs/development/python-modules/coordinates/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, buildPythonPackage, fetchPypi }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "coordinates";
+> +  version = "0.4.0";
+> +
+
+`disabled = pythonOlder "3.5";`
