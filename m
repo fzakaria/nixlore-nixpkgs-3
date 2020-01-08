@@ -1,12 +1,12 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] sqlite: 3.30 -> 3.30.1
-Date: Wed, 08 Jan 2020 00:53:03 +0000
-Message-ID: <77292.patch.a013506910bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] nspr: 4.23 -> 4.24
+Date: Wed, 08 Jan 2020 00:53:04 +0000
+Message-ID: <77292.patch.57f79dbd5542@nixpkgs.nixlore.dev>
 In-Reply-To: <77292@nixpkgs.nixlore.dev>
 References: <77292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77292/commits/a013506910bd4579afbe9782ec9846eaa68126ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77292/commits/57f79dbd55422ac0b299ff14f05906a54db895b2
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/networking/browsers/firefox/common.nix | 4 ++--
- pkgs/development/libraries/sqlite/3-30.nix               | 4 ++--
+ pkgs/development/libraries/nspr/nspr_4_23.nix            | 4 ++--
  pkgs/top-level/all-packages.nix                          | 2 +-
  3 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index a6d57ae8edd5..8f5f420712a7 100644
+index 8f5f420712a7..8c1cdb9d5dd4 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -15,7 +15,7 @@
- 
+@@ -16,7 +16,7 @@
  # backports of newer libraries for stable firefox >= 70
  , nss_3_47_1
--, sqlite_3_30
-+, sqlite_3_30_1
- , nspr_4_23
+ , sqlite_3_30_1
+-, nspr_4_23
++, nspr_4_24
  
  , debugBuild ? false
-@@ -121,7 +121,7 @@ let
+ 
+@@ -120,7 +120,7 @@ let
+   ++ patches;
  
    nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_47_1 else nss;
-   nspr_pkg = if lib.versionAtLeast ffversion "71" then nspr_4_23 else nspr;
--  sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30 else sqlite;
-+  sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30_1 else sqlite;
+-  nspr_pkg = if lib.versionAtLeast ffversion "71" then nspr_4_23 else nspr;
++  nspr_pkg = if lib.versionAtLeast ffversion "71" then nspr_4_24 else nspr;
+   sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30_1 else sqlite;
  
  in
+diff --git a/pkgs/development/libraries/nspr/nspr_4_23.nix b/pkgs/development/libraries/nspr/nspr_4_23.nix
+index 23587cbef6b7..44195ce325ba 100644
+--- a/pkgs/development/libraries/nspr/nspr_4_23.nix
++++ b/pkgs/development/libraries/nspr/nspr_4_23.nix
+@@ -2,7 +2,7 @@
+ , CoreServices ? null
+ , buildPackages }:
  
-diff --git a/pkgs/development/libraries/sqlite/3-30.nix b/pkgs/development/libraries/sqlite/3-30.nix
-index 529b3ba9e71f..5837361e01bc 100644
---- a/pkgs/development/libraries/sqlite/3-30.nix
-+++ b/pkgs/development/libraries/sqlite/3-30.nix
-@@ -10,12 +10,12 @@ in
+-let version = "4.23"; in
++let version = "4.24"; in
  
- stdenv.mkDerivation rec {
-   pname = "sqlite";
--  version = "3.30.0";
-+  version = "3.30.1";
+ stdenv.mkDerivation {
+   pname = "nspr";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
  
-   # NB! Make sure to update analyzer.nix src (in the same directory).
    src = fetchurl {
-     url = "https://sqlite.org/2019/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "0n7w839y55dc3qqf2zv8xk6238cc6mpx24q4w5amwic7g96cza70";
-+    sha256 = "0q4f57a5995wz9c7dfiqy9zwl0kn0b900nxwinqa3llv13dm0nlc";
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "193p6i2r6wvpb4i04a9pxbqkxcn8rbcmwl81m4yp5xgs6w8857ab";
++    sha256 = "1l0ksiny032jijgk0g76wf0kiq673i01izj7jrs2h5d1yq6rm9ch";
    };
  
-   outputs = [ "bin" "dev" "out" ];
+   patches = [
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b853f1bb9955..2d766563ccd3 100644
+index 2d766563ccd3..bdaf9225d5a5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13690,7 +13690,7 @@ in
-   stxxl = callPackage ../development/libraries/stxxl { parallel = true; };
+@@ -12809,7 +12809,7 @@ in
+   };
  
-   sqlite = lowPrio (callPackage ../development/libraries/sqlite { });
--  sqlite_3_30 = callPackage ../development/libraries/sqlite/3-30.nix { };
-+  sqlite_3_30_1 = callPackage ../development/libraries/sqlite/3-30-1.nix { };
- 
-   sqlite-analyzer = lowPrio (callPackage ../development/libraries/sqlite/analyzer.nix { });
+   # newer nspr version for newer firefox stable releases
+-  nspr_4_23 = callPackage ../development/libraries/nspr/nspr_4_23.nix {
++  nspr_4_24 = callPackage ../development/libraries/nspr/nspr_4_24.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
  
