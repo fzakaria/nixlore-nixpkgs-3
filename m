@@ -1,46 +1,23 @@
-From: "wereHamster" <wereHamster@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdal not packaged correctly on macOS (dyld: Library not loaded: libgif.dylib)
-Date: Wed, 08 Jan 2020 08:57:56 +0000
-Message-ID: <77301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-lib: don't fail on systemd.packages duplicates
+Date: Wed, 08 Jan 2020 09:08:13 +0000
+Message-ID: <77294.rc364126281@nixpkgs.nixlore.dev>
+In-Reply-To: <77294.patch.1c2e27e4d55d@nixpkgs.nixlore.dev>
+References: <77294@nixpkgs.nixlore.dev> <77294.patch.1c2e27e4d55d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77301
-X-GitHub-Login: wereHamster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77294#discussion_r364126281
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-gdal for macOS is not packaged correctly. Running `ogr2ogr` fails with the following error:
-```
-$ ogr2ogr 
-dyld: Library not loaded: libgif.dylib
-  Referenced from: /nix/store/89frkjskn1pdzcp5fm5gc68snmaa41im-gdal-3.0.1/bin/ogr2ogr
-  Reason: image not found
-Abort trap: 6
-```
+> diff --git a/nixos/modules/system/boot/systemd-lib.nix b/nixos/modules/system/boot/systemd-lib.nix
+> @@ -147,7 +147,13 @@ in rec {
+>        done
+>  
+>        # Symlink all units provided listed in systemd.packages.
+> -      for i in ${toString cfg.packages}; do
+> +      packages="${toString cfg.packages}"
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p gdal`
-2. `ogr2ogr`
-
-
-**Metadata**
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.7.0, macOS 10.13.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(tomc): `"nixpkgs-20.03pre207249.7e8454fb856, nixpkgs-unstable-20.03pre207249.7e8454fb856"`
- - channels(root): `"nixpkgs-20.03pre207249.7e8454fb856, nixpkgs-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-attribute:
- - gdal
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77301
+Would not `toString (lib.unique cfg.packages)` work?
