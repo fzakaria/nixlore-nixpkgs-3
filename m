@@ -1,15 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: update all versions to 0.17.79
-Date: Wed, 08 Jan 2020 00:13:41 +0000
-Message-ID: <77288.c571832518@nixpkgs.nixlore.dev>
-In-Reply-To: <77288@nixpkgs.nixlore.dev>
-References: <77288@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mai?= =?utf-8?q?ntenance_will_stop_builds_on_2020-01-07.?=
+Date: Wed, 08 Jan 2020 00:15:27 +0000
+Message-ID: <77152.c571832968@nixpkgs.nixlore.dev>
+In-Reply-To: <77152@nixpkgs.nixlore.dev>
+References: <77152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77288#issuecomment-571832518
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152#issuecomment-571832968
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build factorio-headless factorio-demo
+We're up!
