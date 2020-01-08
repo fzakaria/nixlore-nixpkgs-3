@@ -1,19 +1,38 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add cachix as a blocker for channel updates
-Date: Wed, 08 Jan 2020 12:20:21 +0000
-Message-ID: <77311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add cachix as a blocker for channel updates
+Date: Wed, 08 Jan 2020 12:20:22 +0000
+Message-ID: <77311.patch.3eb9f9d83bb1@nixpkgs.nixlore.dev>
+In-Reply-To: <77311@nixpkgs.nixlore.dev>
+References: <77311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77311/commits/3eb9f9d83bb1fe943c1f1bb0e8ab6978d331d195
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cachix broke quite a few times in last year and it's really hard to keep up with that. Getting lots of support request (for example see https://discourse.nixos.org/t/cant-build-cachix-0-3-4/5390).
-
-I hope this makes sense since it's a widely used service within community. I'm happy to be pinged when it does break, but I'd like for that to happen before users see the breakage, which is what release critical jobs are for.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77311
-base-commit: 77a6737b7a4bcebec4ec505d982424528da30028
+ pkgs/top-level/release.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index f832268899d0..a20442f711c6 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -60,6 +60,7 @@ let
+               jobs.stack.x86_64-darwin
+               jobs.stdenv.x86_64-darwin
+               jobs.vim.x86_64-darwin
++              jobs.cachix.x86_64-darwin
+ 
+               # UI apps
+               # jobs.firefox-unwrapped.x86_64-darwin
+@@ -105,6 +106,7 @@ let
+               # Ensure that X11/GTK are in order.
+               jobs.thunderbird.x86_64-linux
+               jobs.unar.x86_64-linux
++              jobs.cachix.x86_64-linux
+ 
+               /*
+               jobs.tests.cc-wrapper.x86_64-linux
