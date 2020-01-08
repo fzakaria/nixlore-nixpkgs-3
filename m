@@ -1,46 +1,31 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/buildbot: fix eval
-Date: Wed, 08 Jan 2020 15:09:31 +0000
-Message-ID: <77324.patch.79de730e77c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/jenkins/slave: fix eval
+Date: Wed, 08 Jan 2020 15:09:32 +0000
+Message-ID: <77324.patch.2af959e57912@nixpkgs.nixlore.dev>
 In-Reply-To: <77324@nixpkgs.nixlore.dev>
 References: <77324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77324/commits/79de730e77c94dcff3f030ce181a4182222e2717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77324/commits/2af959e57912b4fb16bb53975690a20b3e9d2697
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/77309
 ---
- .../modules/services/continuous-integration/buildbot/master.nix | 2 +-
- .../modules/services/continuous-integration/buildbot/worker.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/continuous-integration/jenkins/slave.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-index 326d2cbd82cc..e3da3092d459 100644
---- a/nixos/modules/services/continuous-integration/buildbot/master.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/master.nix
-@@ -222,7 +222,7 @@ in {
+diff --git a/nixos/modules/services/continuous-integration/jenkins/slave.nix b/nixos/modules/services/continuous-integration/jenkins/slave.nix
+index 26368cb94e47..3c0e6f78e74c 100644
+--- a/nixos/modules/services/continuous-integration/jenkins/slave.nix
++++ b/nixos/modules/services/continuous-integration/jenkins/slave.nix
+@@ -50,7 +50,7 @@ in {
    };
  
-   config = mkIf cfg.enable {
--    users.groups = optional (cfg.group == "buildbot") {
-+    users.groups = optionalAttrs (cfg.group == "buildbot") {
-       buildbot = { };
-     };
- 
-diff --git a/nixos/modules/services/continuous-integration/buildbot/worker.nix b/nixos/modules/services/continuous-integration/buildbot/worker.nix
-index 7613692f0a34..52f24b8cee3c 100644
---- a/nixos/modules/services/continuous-integration/buildbot/worker.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/worker.nix
-@@ -136,7 +136,7 @@ in {
-   config = mkIf cfg.enable {
-     services.buildbot-worker.workerPassFile = mkDefault (pkgs.writeText "buildbot-worker-password" cfg.workerPass);
- 
--    users.groups = optional (cfg.group == "bbworker") {
-+    users.groups = optionalAttrs (cfg.group == "bbworker") {
-       bbworker = { };
+   config = mkIf (cfg.enable && !masterCfg.enable) {
+-    users.groups = optional (cfg.group == "jenkins") {
++    users.groups = optionalAttrs (cfg.group == "jenkins") {
+       jenkins.gid = config.ids.gids.jenkins;
      };
  
