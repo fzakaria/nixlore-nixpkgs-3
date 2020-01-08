@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocaml-sqlite3: 2.0.9 -> 5.0.1
-Date: Wed, 08 Jan 2020 17:39:33 +0000
-Message-ID: <77295.rc364356631@nixpkgs.nixlore.dev>
-In-Reply-To: <77295.rc364352402@nixpkgs.nixlore.dev>
-References: <77295@nixpkgs.nixlore.dev> <77295.rc364352402@nixpkgs.nixlore.dev>
+Subject: Re: gdal not packaged correctly on macOS (dyld: Library not loaded: libgif.dylib)
+Date: Wed, 08 Jan 2020 17:51:50 +0000
+Message-ID: <77301.c572182281@nixpkgs.nixlore.dev>
+In-Reply-To: <77301@nixpkgs.nixlore.dev>
+References: <77301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77295#discussion_r364356631
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77301#issuecomment-572182281
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
-> @@ -1,18 +1,27 @@
-> [...]
-> +    dune build -p sqlite3
-> +    runHook postBuild
-> +  '';
-> +  installPhase = ''
-> +    runHook preInstall
-> +    ${opaline}/bin/opaline -prefix $out -libdir $OCAMLFIND_DESTDIR
-> +    runHook postInstall
-> +  '';
-
-This sounds like the `pname` is wrong. You may just fix it ;-)
+That branch is readonly and just reflects the status of the channel. A channel won't update while there are build problems, pushing a revision to users where important software doesn't work would not be a great experience. In this case it looks like there's still some fallout from the gcc9 update. https://github.com/NixOS/nixpkgs/labels/1.severity%3A%20channel%20blocker
