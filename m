@@ -1,36 +1,29 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox: fix build of >=72 on aarch64
-Date: Wed, 08 Jan 2020 23:32:59 +0000
-Message-ID: <77349.patch.8141b69dca25@nixpkgs.nixlore.dev>
-In-Reply-To: <77349@nixpkgs.nixlore.dev>
-References: <77349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dodgy: init at 0.2.1
+Date: Wed, 08 Jan 2020 23:41:44 +0000
+Message-ID: <77255.rc364498281@nixpkgs.nixlore.dev>
+In-Reply-To: <77255.rc364000333@nixpkgs.nixlore.dev>
+References: <77255@nixpkgs.nixlore.dev> <77255.rc364000333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77349/commits/8141b69dca25bd057341ce43448b6058317428dc
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77255#discussion_r364498281
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4983fe20be4bd1ec1341a198e02ee111f0e6393)
----
- pkgs/applications/networking/browsers/firefox/common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/development/python-modules/dodgy/default.nix b/pkgs/development/python-modules/dodgy/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    rev = "7955edb5b0b8ab23c6cfc365e72d61cc1adedc11";
+> +    sha256 = "09a3x21kriw7x90la35niqfi2s4flj59amxc59n6z26pjn6h6vqg";
+> +  };
+> +
+> +  # Tests are not passing:
+> +  #   $ git clone git@github.com:landscapeio/dodgy.git
+> +  #   $ tox
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 34b06c964dc0..ba9a8e524039 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -381,5 +381,12 @@ stdenv.mkDerivation (rec {
- # unfortunately we can't just set this to `false` when we do not want it.
- # See https://github.com/NixOS/nixpkgs/issues/77289 for more details
- lib.optionalAttrs (lib.versionAtLeast ffversion "72") {
-+  # Ideally we would figure out how to tell the build system to not
-+  # care about changed hashes as we are already doing that when we
-+  # fetch the sources. Any further modifications of the source tree
-+  # is on purpose by some of our tool (or by accident and a bug?).
-   dontFixLibtool = true;
-+
-+  # on aarch64 this is also required
-+  dontUpdateAutotoolsGnuConfigScripts = true;
- })
+nice idea!
+
+just force-pushed the branch with the changes
