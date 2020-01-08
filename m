@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "neumantm" <neumantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: Update Haskell versions
-Date: Wed, 08 Jan 2020 19:47:30 +0000
-Message-ID: <77298.r340102922@nixpkgs.nixlore.dev>
-In-Reply-To: <77298@nixpkgs.nixlore.dev>
-References: <77298@nixpkgs.nixlore.dev>
+Subject: Re: services.gitlab crash with external db
+Date: Wed, 08 Jan 2020 19:50:02 +0000
+Message-ID: <77285.c572228490@nixpkgs.nixlore.dev>
+In-Reply-To: <77285@nixpkgs.nixlore.dev>
+References: <77285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77298#pullrequestreview-340102922
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77285#issuecomment-572228490
+X-GitHub-Login: neumantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+You are right. Thanks!
+Don't have much experience with PostgreSQL and misinterpreted the error message.
+Sorry for bothering you.
