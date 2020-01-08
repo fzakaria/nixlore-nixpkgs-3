@@ -1,654 +1,173 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] nss_3_48: 3.47.1 -> 3.48
-Date: Wed, 08 Jan 2020 00:53:05 +0000
-Message-ID: <77292.patch.8cab8e3aa1b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] firefox: prepare for firefox 72
+Date: Wed, 08 Jan 2020 00:53:06 +0000
+Message-ID: <77292.patch.11ed3aed4e69@nixpkgs.nixlore.dev>
 In-Reply-To: <77292@nixpkgs.nixlore.dev>
 References: <77292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77292/commits/8cab8e3aa1b56103786c5e2308b10ed850a7bf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77292/commits/11ed3aed4e69164fbc839ab53d924ed7736ce790
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/common.nix    |   4 +-
- pkgs/development/libraries/nspr/nspr_4_23.nix |  52 -------
- pkgs/development/libraries/nspr/nspr_4_24.nix |  52 +++++++
- pkgs/development/libraries/nss/3_47_1.nix     | 140 ------------------
- pkgs/development/libraries/nss/3_48.nix       | 140 ++++++++++++++++++
- pkgs/development/libraries/sqlite/3-30-1.nix  |  84 +++++++++++
- pkgs/development/libraries/sqlite/3-30.nix    |  84 -----------
- pkgs/top-level/all-packages.nix               |   2 +-
- 8 files changed, 279 insertions(+), 279 deletions(-)
- delete mode 100644 pkgs/development/libraries/nspr/nspr_4_23.nix
- create mode 100644 pkgs/development/libraries/nspr/nspr_4_24.nix
- delete mode 100644 pkgs/development/libraries/nss/3_47_1.nix
- create mode 100644 pkgs/development/libraries/nss/3_48.nix
- create mode 100644 pkgs/development/libraries/sqlite/3-30-1.nix
- delete mode 100644 pkgs/development/libraries/sqlite/3-30.nix
+ .../networking/browsers/firefox/common.nix    |  18 +++-
+ .../browsers/firefox/fix-ff71-lto.patch       | 100 ------------------
+ 2 files changed, 15 insertions(+), 103 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/firefox/fix-ff71-lto.patch
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 8c1cdb9d5dd4..fc92ffbc6808 100644
+index fc92ffbc6808..34b06c964dc0 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -14,7 +14,7 @@
- , rust-cbindgen, nodejs, nasm, fetchpatch
- 
- # backports of newer libraries for stable firefox >= 70
--, nss_3_47_1
-+, nss_3_48
- , sqlite_3_30_1
- , nspr_4_24
- 
-@@ -119,7 +119,7 @@ let
-   ] ++ lib.optional (lib.versionAtLeast ffversion "71") ./fix-ff71-lto.patch
+@@ -116,7 +116,11 @@ let
+       url = "https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/09c7fa0dc1d87922e3b464c0fa084df1227fca79/extra/firefox/build-arm-libopus.patch";
+       sha256 = "1zg56v3lc346fkzcjjx21vjip2s9hb2xw4pvza1dsfdnhsnzppfp";
+     })
+-  ] ++ lib.optional (lib.versionAtLeast ffversion "71") ./fix-ff71-lto.patch
++  ]
++  ++ lib.optional (lib.versionAtLeast ffversion "71") (fetchpatch {
++    url = "https://phabricator.services.mozilla.com/D56873?download=true";
++    sha256 = "183949phd2n27nhiq85a04j4fjn0jxmldic6wcjrczsd8g2rrr5k";
++  })
    ++ patches;
  
--  nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_47_1 else nss;
-+  nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_48 else nss;
-   nspr_pkg = if lib.versionAtLeast ffversion "71" then nspr_4_24 else nspr;
-   sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30_1 else sqlite;
+   nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_48 else nss;
+@@ -125,7 +129,7 @@ let
  
-diff --git a/pkgs/development/libraries/nspr/nspr_4_23.nix b/pkgs/development/libraries/nspr/nspr_4_23.nix
-deleted file mode 100644
-index 44195ce325ba..000000000000
---- a/pkgs/development/libraries/nspr/nspr_4_23.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{ stdenv, fetchurl
--, CoreServices ? null
--, buildPackages }:
--
--let version = "4.24"; in
--
--stdenv.mkDerivation {
--  pname = "nspr";
--  inherit version;
--
--  src = fetchurl {
--    url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    sha256 = "1l0ksiny032jijgk0g76wf0kiq673i01izj7jrs2h5d1yq6rm9ch";
--  };
--
--  patches = [
--    ./0001-Makefile-use-SOURCE_DATE_EPOCH-for-reproducibility.patch
--  ];
--
--  outputs = [ "out" "dev" ];
--  outputBin = "dev";
--
--  preConfigure = ''
--    cd nspr
--  '' + stdenv.lib.optionalString stdenv.isDarwin ''
--    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
--    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
--  '';
--
--  HOST_CC = "cc";
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
--  configureFlags = [
--    "--enable-optimize"
--    "--disable-debug"
--  ] ++ stdenv.lib.optional stdenv.is64bit "--enable-64bit";
--
--  postInstall = ''
--    find $out -name "*.a" -delete
--    moveToOutput share "$dev" # just aclocal
--  '';
--
--  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
--
--  enableParallelBuilding = true;
--
--  meta = with stdenv.lib; {
--    homepage = http://www.mozilla.org/projects/nspr/;
--    description = "Netscape Portable Runtime, a platform-neutral API for system-level and libc-like functions";
--    platforms = platforms.all;
--    license = licenses.mpl20;
--  };
--}
-diff --git a/pkgs/development/libraries/nspr/nspr_4_24.nix b/pkgs/development/libraries/nspr/nspr_4_24.nix
-new file mode 100644
-index 000000000000..44195ce325ba
---- /dev/null
-+++ b/pkgs/development/libraries/nspr/nspr_4_24.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, fetchurl
-+, CoreServices ? null
-+, buildPackages }:
-+
-+let version = "4.24"; in
-+
-+stdenv.mkDerivation {
-+  pname = "nspr";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
-+    sha256 = "1l0ksiny032jijgk0g76wf0kiq673i01izj7jrs2h5d1yq6rm9ch";
-+  };
-+
-+  patches = [
-+    ./0001-Makefile-use-SOURCE_DATE_EPOCH-for-reproducibility.patch
-+  ];
-+
-+  outputs = [ "out" "dev" ];
-+  outputBin = "dev";
-+
-+  preConfigure = ''
-+    cd nspr
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
-+    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
-+  '';
-+
-+  HOST_CC = "cc";
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  configureFlags = [
-+    "--enable-optimize"
-+    "--disable-debug"
-+  ] ++ stdenv.lib.optional stdenv.is64bit "--enable-64bit";
-+
-+  postInstall = ''
-+    find $out -name "*.a" -delete
-+    moveToOutput share "$dev" # just aclocal
-+  '';
-+
-+  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://www.mozilla.org/projects/nspr/;
-+    description = "Netscape Portable Runtime, a platform-neutral API for system-level and libc-like functions";
-+    platforms = platforms.all;
-+    license = licenses.mpl20;
-+  };
-+}
-diff --git a/pkgs/development/libraries/nss/3_47_1.nix b/pkgs/development/libraries/nss/3_47_1.nix
-deleted file mode 100644
-index 7499750c1f0c..000000000000
---- a/pkgs/development/libraries/nss/3_47_1.nix
-+++ /dev/null
-@@ -1,140 +0,0 @@
--{ stdenv, fetchurl, nspr, perl, zlib, sqlite, fixDarwinDylibNames, buildPackages }:
--
--let
--  nssPEM = fetchurl {
--    url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
--    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
--  };
--  version = "3.47.1";
--  underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
--
--in stdenv.mkDerivation rec {
--  pname = "nss";
--  inherit version;
--
--  src = fetchurl {
--    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "1yx68a1ks63s8914zmiz9h1nh0261aqzcblgg1cb4ig33p5x3qqs";
--  };
--
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
--
--  nativeBuildInputs = [ perl ];
--
--  buildInputs = [ zlib sqlite ]
--    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
--
--  propagatedBuildInputs = [ nspr ];
--
--  prePatch = ''
--    # strip the trailing whitespace from the patch line…
--    xz -d < ${nssPEM} | sed -e '/^-DIRS = builtins $/ s/ $//' | patch -p1
--  '';
--
--  patches =
--    [
--      # Based on http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.4-1/85_security_load.patch
--      ./85_security_load.patch
--      ./ckpem.patch
--    ];
--
--  patchFlags = "-p0";
--
--  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
--    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
--  '';
--
--  outputs = [ "out" "dev" "tools" ];
--
--  preConfigure = "cd nss";
--
--  makeFlags = let
--    cpu = stdenv.hostPlatform.parsed.cpu.name;
--  in [
--    "NSPR_INCLUDE_DIR=${nspr.dev}/include"
--    "NSPR_LIB_DIR=${nspr.out}/lib"
--    "NSDISTMODE=copy"
--    "BUILD_OPT=1"
--    "SOURCE_PREFIX=\$(out)"
--    "NSS_ENABLE_ECC=1"
--    "USE_SYSTEM_ZLIB=1"
--    "NSS_USE_SYSTEM_SQLITE=1"
--    "NATIVE_CC=${buildPackages.stdenv.cc}/bin/cc"
--  ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "OS_TEST=${cpu}"
--    "CPU_ARCH=${cpu}"
--    "CROSS_COMPILE=1"
--    "NSS_DISABLE_GTESTS=1" # don't want to build tests when cross-compiling
--  ] ++ stdenv.lib.optional stdenv.is64bit "USE_64=1"
--    ++ stdenv.lib.optional stdenv.isDarwin "CCC=clang++";
--
--  NIX_CFLAGS_COMPILE = "-Wno-error";
--
--  # TODO(@oxij): investigate this: `make -n check` works but `make
--  # check` fails with "no rule", same for "installcheck".
--  doCheck = false;
--  doInstallCheck = false;
--
--  postInstall = ''
--    rm -rf $out/private
--    mv $out/public $out/include
--    mv $out/*.OBJ/* $out/
--    rmdir $out/*.OBJ
--
--    ln -s lib $out/lib64
--
--    # Upstream issue: https://bugzilla.mozilla.org/show_bug.cgi?id=530672
--    # https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/nss/files/nss-3.32-gentoo-fixups.patch?id=af1acce6c6d2c3adb17689261dfe2c2b6771ab8a
--    NSS_MAJOR_VERSION=`grep "NSS_VMAJOR" lib/nss/nss.h | awk '{print $3}'`
--    NSS_MINOR_VERSION=`grep "NSS_VMINOR" lib/nss/nss.h | awk '{print $3}'`
--    NSS_PATCH_VERSION=`grep "NSS_VPATCH" lib/nss/nss.h | awk '{print $3}'`
--    PREFIX="$out"
--
--    mkdir -p $out/lib/pkgconfig
--    sed -e "s,%prefix%,$PREFIX," \
--        -e "s,%exec_prefix%,$PREFIX," \
--        -e "s,%libdir%,$PREFIX/lib64," \
--        -e "s,%includedir%,$dev/include/nss," \
--        -e "s,%NSS_VERSION%,$NSS_MAJOR_VERSION.$NSS_MINOR_VERSION.$NSS_PATCH_VERSION,g" \
--        -e "s,%NSPR_VERSION%,4.16,g" \
--        pkg/pkg-config/nss.pc.in > $out/lib/pkgconfig/nss.pc
--    chmod 0644 $out/lib/pkgconfig/nss.pc
--
--    sed -e "s,@prefix@,$PREFIX," \
--        -e "s,@MOD_MAJOR_VERSION@,$NSS_MAJOR_VERSION," \
--        -e "s,@MOD_MINOR_VERSION@,$NSS_MINOR_VERSION," \
--        -e "s,@MOD_PATCH_VERSION@,$NSS_PATCH_VERSION," \
--        pkg/pkg-config/nss-config.in > $out/bin/nss-config
--    chmod 0755 $out/bin/nss-config
--  '';
--
--  postFixup = let
--    isCross = stdenv.hostPlatform != stdenv.buildPlatform;
--    nss = if isCross then buildPackages.nss.tools else "$out";
--  in ''
--    for libname in freebl3 nssdbm3 softokn3
--    do '' +
--    (if stdenv.isDarwin
--     then ''
--       libfile="$out/lib/lib$libname.dylib"
--       DYLD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
--     '' else ''
--       libfile="$out/lib/lib$libname.so"
--       LD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
--     '') + ''
--        ${nss}/bin/shlibsign -v -i "$libfile"
--    done
--
--    moveToOutput bin "$tools"
--    moveToOutput bin/nss-config "$dev"
--    moveToOutput lib/libcrmf.a "$dev" # needed by firefox, for example
--    rm -f "$out"/lib/*.a
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = https://developer.mozilla.org/en-US/docs/NSS;
--    description = "A set of libraries for development of security-enabled client and server applications";
--    license = licenses.mpl20;
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/development/libraries/nss/3_48.nix b/pkgs/development/libraries/nss/3_48.nix
-new file mode 100644
-index 000000000000..04b4e3357467
---- /dev/null
-+++ b/pkgs/development/libraries/nss/3_48.nix
-@@ -0,0 +1,140 @@
-+{ stdenv, fetchurl, nspr_4_24, perl, zlib, sqlite, fixDarwinDylibNames, buildPackages }:
-+
-+let
-+  nssPEM = fetchurl {
-+    url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
-+    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-+  };
-+  version = "3.48";
-+  underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
-+
-+in stdenv.mkDerivation rec {
-+  pname = "nss";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
-+    sha256 = "1b7qs1q7jqhw9dvkdznanzhc5dyq4bwx0biywszy3qx4hqm8571z";
-+  };
-+
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-+  nativeBuildInputs = [ perl ];
-+
-+  buildInputs = [ zlib sqlite ]
-+    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+
-+  propagatedBuildInputs = [ nspr_4_24 ];
-+
-+  prePatch = ''
-+    # strip the trailing whitespace from the patch line…
-+    xz -d < ${nssPEM} | sed -e '/^-DIRS = builtins $/ s/ $//' | patch -p1
-+  '';
-+
-+  patches =
-+    [
-+      # Based on http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.4-1/85_security_load.patch
-+      ./85_security_load.patch
-+      ./ckpem.patch
-+    ];
-+
-+  patchFlags = "-p0";
-+
-+  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
-+  '';
-+
-+  outputs = [ "out" "dev" "tools" ];
-+
-+  preConfigure = "cd nss";
-+
-+  makeFlags = let
-+    cpu = stdenv.hostPlatform.parsed.cpu.name;
-+  in [
-+    "NSPR_INCLUDE_DIR=${nspr_4_24.dev}/include"
-+    "NSPR_LIB_DIR=${nspr_4_24.out}/lib"
-+    "NSDISTMODE=copy"
-+    "BUILD_OPT=1"
-+    "SOURCE_PREFIX=\$(out)"
-+    "NSS_ENABLE_ECC=1"
-+    "USE_SYSTEM_ZLIB=1"
-+    "NSS_USE_SYSTEM_SQLITE=1"
-+    "NATIVE_CC=${buildPackages.stdenv.cc}/bin/cc"
-+  ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "OS_TEST=${cpu}"
-+    "CPU_ARCH=${cpu}"
-+    "CROSS_COMPILE=1"
-+    "NSS_DISABLE_GTESTS=1" # don't want to build tests when cross-compiling
-+  ] ++ stdenv.lib.optional stdenv.is64bit "USE_64=1"
-+    ++ stdenv.lib.optional stdenv.isDarwin "CCC=clang++";
-+
-+  NIX_CFLAGS_COMPILE = "-Wno-error";
-+
-+  # TODO(@oxij): investigate this: `make -n check` works but `make
-+  # check` fails with "no rule", same for "installcheck".
-+  doCheck = false;
-+  doInstallCheck = false;
-+
-+  postInstall = ''
-+    rm -rf $out/private
-+    mv $out/public $out/include
-+    mv $out/*.OBJ/* $out/
-+    rmdir $out/*.OBJ
-+
-+    ln -s lib $out/lib64
-+
-+    # Upstream issue: https://bugzilla.mozilla.org/show_bug.cgi?id=530672
-+    # https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/nss/files/nss-3.32-gentoo-fixups.patch?id=af1acce6c6d2c3adb17689261dfe2c2b6771ab8a
-+    NSS_MAJOR_VERSION=`grep "NSS_VMAJOR" lib/nss/nss.h | awk '{print $3}'`
-+    NSS_MINOR_VERSION=`grep "NSS_VMINOR" lib/nss/nss.h | awk '{print $3}'`
-+    NSS_PATCH_VERSION=`grep "NSS_VPATCH" lib/nss/nss.h | awk '{print $3}'`
-+    PREFIX="$out"
-+
-+    mkdir -p $out/lib/pkgconfig
-+    sed -e "s,%prefix%,$PREFIX," \
-+        -e "s,%exec_prefix%,$PREFIX," \
-+        -e "s,%libdir%,$PREFIX/lib64," \
-+        -e "s,%includedir%,$dev/include/nss," \
-+        -e "s,%NSS_VERSION%,$NSS_MAJOR_VERSION.$NSS_MINOR_VERSION.$NSS_PATCH_VERSION,g" \
-+        -e "s,%NSPR_VERSION%,4.16,g" \
-+        pkg/pkg-config/nss.pc.in > $out/lib/pkgconfig/nss.pc
-+    chmod 0644 $out/lib/pkgconfig/nss.pc
-+
-+    sed -e "s,@prefix@,$PREFIX," \
-+        -e "s,@MOD_MAJOR_VERSION@,$NSS_MAJOR_VERSION," \
-+        -e "s,@MOD_MINOR_VERSION@,$NSS_MINOR_VERSION," \
-+        -e "s,@MOD_PATCH_VERSION@,$NSS_PATCH_VERSION," \
-+        pkg/pkg-config/nss-config.in > $out/bin/nss-config
-+    chmod 0755 $out/bin/nss-config
-+  '';
-+
-+  postFixup = let
-+    isCross = stdenv.hostPlatform != stdenv.buildPlatform;
-+    nss = if isCross then buildPackages.nss.tools else "$out";
-+  in ''
-+    for libname in freebl3 nssdbm3 softokn3
-+    do '' +
-+    (if stdenv.isDarwin
-+     then ''
-+       libfile="$out/lib/lib$libname.dylib"
-+       DYLD_LIBRARY_PATH=$out/lib:${nspr_4_24.out}/lib \
-+     '' else ''
-+       libfile="$out/lib/lib$libname.so"
-+       LD_LIBRARY_PATH=$out/lib:${nspr_4_24.out}/lib \
-+     '') + ''
-+        ${nss}/bin/shlibsign -v -i "$libfile"
-+    done
-+
-+    moveToOutput bin "$tools"
-+    moveToOutput bin/nss-config "$dev"
-+    moveToOutput lib/libcrmf.a "$dev" # needed by firefox, for example
-+    rm -f "$out"/lib/*.a
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://developer.mozilla.org/en-US/docs/NSS;
-+    description = "A set of libraries for development of security-enabled client and server applications";
-+    license = licenses.mpl20;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/libraries/sqlite/3-30-1.nix b/pkgs/development/libraries/sqlite/3-30-1.nix
-new file mode 100644
-index 000000000000..5837361e01bc
---- /dev/null
-+++ b/pkgs/development/libraries/sqlite/3-30-1.nix
-@@ -0,0 +1,84 @@
-+{ stdenv, fetchurl, zlib, interactive ? false, readline ? null, ncurses ? null }:
-+
-+assert interactive -> readline != null && ncurses != null;
-+
-+with stdenv.lib;
-+
-+let
-+  archiveVersion = import ./archive-version.nix stdenv.lib;
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "sqlite";
-+  version = "3.30.1";
-+
-+  # NB! Make sure to update analyzer.nix src (in the same directory).
-+  src = fetchurl {
-+    url = "https://sqlite.org/2019/sqlite-autoconf-${archiveVersion version}.tar.gz";
-+    sha256 = "0q4f57a5995wz9c7dfiqy9zwl0kn0b900nxwinqa3llv13dm0nlc";
-+  };
-+
-+  outputs = [ "bin" "dev" "out" ];
-+  separateDebugInfo = stdenv.isLinux;
-+
-+  buildInputs = [ zlib ] ++ optionals interactive [ readline ncurses ];
-+
-+  configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
-+
-+  NIX_CFLAGS_COMPILE = [
-+    "-DSQLITE_ENABLE_COLUMN_METADATA"
-+    "-DSQLITE_ENABLE_DBSTAT_VTAB"
-+    "-DSQLITE_ENABLE_JSON1"
-+    "-DSQLITE_ENABLE_FTS3"
-+    "-DSQLITE_ENABLE_FTS3_PARENTHESIS"
-+    "-DSQLITE_ENABLE_FTS3_TOKENIZER"
-+    "-DSQLITE_ENABLE_FTS4"
-+    "-DSQLITE_ENABLE_FTS5"
-+    "-DSQLITE_ENABLE_RTREE"
-+    "-DSQLITE_ENABLE_STMT_SCANSTATUS"
-+    "-DSQLITE_ENABLE_UNLOCK_NOTIFY"
-+    "-DSQLITE_SOUNDEX"
-+    "-DSQLITE_SECURE_DELETE"
-+    "-DSQLITE_MAX_VARIABLE_NUMBER=250000"
-+    "-DSQLITE_MAX_EXPR_DEPTH=10000"
-+  ];
-+
-+  # Test for features which may not be available at compile time
-+  preBuild = ''
-+    # Use pread(), pread64(), pwrite(), pwrite64() functions for better performance if they are available.
-+    if cc -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread_pwrite_test" <<< \
-+      ''$'#include <unistd.h>\nint main()\n{\n  pread(0, NULL, 0, 0);\n  pwrite(0, NULL, 0, 0);\n  return 0;\n}'; then
-+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD"
-+    fi
-+    if cc -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread64_pwrite64_test" <<< \
-+      ''$'#include <unistd.h>\nint main()\n{\n  pread64(0, NULL, 0, 0);\n  pwrite64(0, NULL, 0, 0);\n  return 0;\n}'; then
-+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD64"
-+    elif cc -D_LARGEFILE64_SOURCE -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread64_pwrite64_test" <<< \
-+      ''$'#include <unistd.h>\nint main()\n{\n  pread64(0, NULL, 0, 0);\n  pwrite64(0, NULL, 0, 0);\n  return 0;\n}'; then
-+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD64 -D_LARGEFILE64_SOURCE"
-+    fi
-+
-+    # Necessary for FTS5 on Linux
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -lm"
-+
-+    echo ""
-+    echo "NIX_CFLAGS_COMPILE = $NIX_CFLAGS_COMPILE"
-+    echo ""
-+  '';
-+
-+  postInstall = ''
-+    # Do not contaminate dependent libtool-based projects with sqlite dependencies.
-+    sed -i $out/lib/libsqlite3.la -e "s/dependency_libs=.*/dependency_libs='''/"
-+  '';
-+
-+  doCheck = false; # fails to link against tcl
-+
-+  meta = {
-+    description = "A self-contained, serverless, zero-configuration, transactional SQL database engine";
-+    downloadPage = https://sqlite.org/download.html;
-+    homepage = https://www.sqlite.org/;
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ eelco np ];
-+    platforms = platforms.unix ++ platforms.windows;
-+  };
-+}
-diff --git a/pkgs/development/libraries/sqlite/3-30.nix b/pkgs/development/libraries/sqlite/3-30.nix
-deleted file mode 100644
-index 5837361e01bc..000000000000
---- a/pkgs/development/libraries/sqlite/3-30.nix
-+++ /dev/null
-@@ -1,84 +0,0 @@
--{ stdenv, fetchurl, zlib, interactive ? false, readline ? null, ncurses ? null }:
--
--assert interactive -> readline != null && ncurses != null;
--
--with stdenv.lib;
--
--let
--  archiveVersion = import ./archive-version.nix stdenv.lib;
--in
--
+ in
+ 
 -stdenv.mkDerivation rec {
--  pname = "sqlite";
--  version = "3.30.1";
--
--  # NB! Make sure to update analyzer.nix src (in the same directory).
--  src = fetchurl {
--    url = "https://sqlite.org/2019/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "0q4f57a5995wz9c7dfiqy9zwl0kn0b900nxwinqa3llv13dm0nlc";
--  };
--
--  outputs = [ "bin" "dev" "out" ];
--  separateDebugInfo = stdenv.isLinux;
--
--  buildInputs = [ zlib ] ++ optionals interactive [ readline ncurses ];
--
--  configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
--
--  NIX_CFLAGS_COMPILE = [
--    "-DSQLITE_ENABLE_COLUMN_METADATA"
--    "-DSQLITE_ENABLE_DBSTAT_VTAB"
--    "-DSQLITE_ENABLE_JSON1"
--    "-DSQLITE_ENABLE_FTS3"
--    "-DSQLITE_ENABLE_FTS3_PARENTHESIS"
--    "-DSQLITE_ENABLE_FTS3_TOKENIZER"
--    "-DSQLITE_ENABLE_FTS4"
--    "-DSQLITE_ENABLE_FTS5"
--    "-DSQLITE_ENABLE_RTREE"
--    "-DSQLITE_ENABLE_STMT_SCANSTATUS"
--    "-DSQLITE_ENABLE_UNLOCK_NOTIFY"
--    "-DSQLITE_SOUNDEX"
--    "-DSQLITE_SECURE_DELETE"
--    "-DSQLITE_MAX_VARIABLE_NUMBER=250000"
--    "-DSQLITE_MAX_EXPR_DEPTH=10000"
--  ];
--
--  # Test for features which may not be available at compile time
--  preBuild = ''
--    # Use pread(), pread64(), pwrite(), pwrite64() functions for better performance if they are available.
--    if cc -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread_pwrite_test" <<< \
--      ''$'#include <unistd.h>\nint main()\n{\n  pread(0, NULL, 0, 0);\n  pwrite(0, NULL, 0, 0);\n  return 0;\n}'; then
--      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD"
--    fi
--    if cc -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread64_pwrite64_test" <<< \
--      ''$'#include <unistd.h>\nint main()\n{\n  pread64(0, NULL, 0, 0);\n  pwrite64(0, NULL, 0, 0);\n  return 0;\n}'; then
--      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD64"
--    elif cc -D_LARGEFILE64_SOURCE -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread64_pwrite64_test" <<< \
--      ''$'#include <unistd.h>\nint main()\n{\n  pread64(0, NULL, 0, 0);\n  pwrite64(0, NULL, 0, 0);\n  return 0;\n}'; then
--      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD64 -D_LARGEFILE64_SOURCE"
--    fi
--
--    # Necessary for FTS5 on Linux
--    export NIX_LDFLAGS="$NIX_LDFLAGS -lm"
--
--    echo ""
--    echo "NIX_CFLAGS_COMPILE = $NIX_CFLAGS_COMPILE"
--    echo ""
--  '';
--
--  postInstall = ''
--    # Do not contaminate dependent libtool-based projects with sqlite dependencies.
--    sed -i $out/lib/libsqlite3.la -e "s/dependency_libs=.*/dependency_libs='''/"
--  '';
--
--  doCheck = false; # fails to link against tcl
--
--  meta = {
--    description = "A self-contained, serverless, zero-configuration, transactional SQL database engine";
--    downloadPage = https://sqlite.org/download.html;
--    homepage = https://www.sqlite.org/;
--    license = licenses.publicDomain;
--    maintainers = with maintainers; [ eelco np ];
--    platforms = platforms.unix ++ platforms.windows;
--  };
++stdenv.mkDerivation (rec {
+   name = "${pname}-unwrapped-${version}";
+   version = browserVersion;
+ 
+@@ -166,6 +170,7 @@ stdenv.mkDerivation rec {
+                                      AVFoundation MediaToolbox CoreLocation
+                                      Foundation libobjc AddressBook cups ];
+ 
++
+   NIX_CFLAGS_COMPILE = [
+     "-I${glib.dev}/include/gio-unix-2.0"
+   ]
+@@ -370,4 +375,11 @@ stdenv.mkDerivation rec {
+     inherit browserName;
+   } // lib.optionalAttrs gtk3Support { inherit gtk3; };
+ 
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bdaf9225d5a5..6019ba5a7a43 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12816,7 +12816,7 @@ in
-   nss = lowPrio (callPackage ../development/libraries/nss { });
- 
-   # newer NSS version for newer firefox stable releases
--  nss_3_47_1 = callPackage ../development/libraries/nss/3_47_1.nix { };
-+  nss_3_48 = callPackage ../development/libraries/nss/3_48.nix { };
- 
-   nssTools = nss.tools;
- 
++} //
++# the build system verifies checksums of the bundled rust sources
++# ./third_party/rust is be patched by our libtool fixup code in stdenv
++# unfortunately we can't just set this to `false` when we do not want it.
++# See https://github.com/NixOS/nixpkgs/issues/77289 for more details
++lib.optionalAttrs (lib.versionAtLeast ffversion "72") {
++  dontFixLibtool = true;
++})
+diff --git a/pkgs/applications/networking/browsers/firefox/fix-ff71-lto.patch b/pkgs/applications/networking/browsers/firefox/fix-ff71-lto.patch
+deleted file mode 100644
+index f48cad9e67a2..000000000000
+--- a/pkgs/applications/networking/browsers/firefox/fix-ff71-lto.patch
++++ /dev/null
+@@ -1,100 +0,0 @@
+-Original Patch: https://bugzilla.mozilla.org/show_bug.cgi?id=1601707#c6
+-
+-Also fixes the issues with dom localstorage.
+-
+---- a/dom/indexedDB/ActorsParent.cpp
+-+++ b/dom/indexedDB/ActorsParent.cpp
+-@@ -24311,11 +24311,11 @@ nsresult ObjectStoreAddOrPutRequestOp::DoDatabaseWork(
+-   // if we allow overwrite or not. By not allowing overwrite we raise
+-   // detectable errors rather than corrupting data.
+-   DatabaseConnection::CachedStatement stmt;
+--  const auto& optReplaceDirective = (!mOverwrite || keyUnset)
+--                                        ? NS_LITERAL_CSTRING("")
+--                                        : NS_LITERAL_CSTRING("OR REPLACE ");
+-   rv = aConnection->GetCachedStatement(
+--      NS_LITERAL_CSTRING("INSERT ") + optReplaceDirective +
+-+      NS_LITERAL_CSTRING("INSERT ") +
+-+	  ((!mOverwrite || keyUnset)
+-+           ? NS_LITERAL_CSTRING("")
+-+           : NS_LITERAL_CSTRING("OR REPLACE ")) +
+-           NS_LITERAL_CSTRING("INTO object_data "
+-                              "(object_store_id, key, file_ids, data) "
+-                              "VALUES (:") +
+-@@ -26076,9 +26076,6 @@ nsresult Cursor::OpenOp::DoIndexDatabaseWork(DatabaseConnection* aConnection) {
+- 
+-   const bool usingKeyRange = mOptionalKeyRange.isSome();
+- 
+--  const auto& indexTable = mCursor->mUniqueIndex
+--                               ? NS_LITERAL_CSTRING("unique_index_data")
+--                               : NS_LITERAL_CSTRING("index_data");
+- 
+-   NS_NAMED_LITERAL_CSTRING(sortColumn, "sort_column");
+- 
+-@@ -26099,7 +26096,9 @@ nsresult Cursor::OpenOp::DoIndexDatabaseWork(DatabaseConnection* aConnection) {
+-                                  "object_data.file_ids, "
+-                                  "object_data.data "
+-                                  "FROM ") +
+--                             indexTable +
+-+                             (mCursor->mUniqueIndex
+-+                                 ? NS_LITERAL_CSTRING("unique_index_data")
+-+                                 : NS_LITERAL_CSTRING("index_data")) +
+-                              NS_LITERAL_CSTRING(
+-                                  " AS index_table "
+-                                  "JOIN object_data "
+-@@ -26198,9 +26197,6 @@ nsresult Cursor::OpenOp::DoIndexKeyDatabaseWork(
+- 
+-   const bool usingKeyRange = mOptionalKeyRange.isSome();
+- 
+--  const auto& table = mCursor->mUniqueIndex
+--                          ? NS_LITERAL_CSTRING("unique_index_data")
+--                          : NS_LITERAL_CSTRING("index_data");
+- 
+-   NS_NAMED_LITERAL_CSTRING(sortColumn, "sort_column");
+- 
+-@@ -26218,7 +26214,10 @@ nsresult Cursor::OpenOp::DoIndexKeyDatabaseWork(
+-                              NS_LITERAL_CSTRING(
+-                                  "object_data_key "
+-                                  " FROM ") +
+--                             table + NS_LITERAL_CSTRING(" WHERE index_id = :") +
+-+                             (mCursor->mUniqueIndex
+-+                                 ? NS_LITERAL_CSTRING("unique_index_data")
+-+                                 : NS_LITERAL_CSTRING("index_data")) +
+-+                             NS_LITERAL_CSTRING(" WHERE index_id = :") +
+-                              kStmtParamNameId;
+- 
+-   const auto keyRangeClause =
+-diff --git a/dom/localstorage/ActorsParent.cpp b/dom/localstorage/ActorsParent.cpp
+-index 9c46c20670..642cef1701 100644
+---- a/dom/localstorage/ActorsParent.cpp
+-+++ b/dom/localstorage/ActorsParent.cpp
+-@@ -6959,13 +6959,10 @@ nsresult PrepareDatastoreOp::Start() {
+-   MOZ_ASSERT(!QuotaClient::IsShuttingDownOnBackgroundThread());
+-   MOZ_ASSERT(MayProceed());
+- 
+--  const LSRequestCommonParams& commonParams =
+--      mForPreload
+--          ? mParams.get_LSRequestPreloadDatastoreParams().commonParams()
+--          : mParams.get_LSRequestPrepareDatastoreParams().commonParams();
+--
+-   const PrincipalInfo& storagePrincipalInfo =
+--      commonParams.storagePrincipalInfo();
+-+      mForPreload
+-+          ? mParams.get_LSRequestPreloadDatastoreParams().commonParams().storagePrincipalInfo()
+-+          : mParams.get_LSRequestPrepareDatastoreParams().commonParams().storagePrincipalInfo();
+- 
+-   if (storagePrincipalInfo.type() == PrincipalInfo::TSystemPrincipalInfo) {
+-     QuotaManager::GetInfoForChrome(&mSuffix, &mGroup, &mOrigin);
+-@@ -6996,10 +6993,9 @@ nsresult PrepareDatastoreOp::CheckExistingOperations() {
+-     return NS_ERROR_FAILURE;
+-   }
+- 
+--  const LSRequestCommonParams& commonParams =
+--      mForPreload
+--          ? mParams.get_LSRequestPreloadDatastoreParams().commonParams()
+--          : mParams.get_LSRequestPrepareDatastoreParams().commonParams();
+-+  const LSRequestCommonParams& preloadCommonParams = mParams.get_LSRequestPreloadDatastoreParams().commonParams();
+-+  const LSRequestCommonParams& prepareCommonParams = mParams.get_LSRequestPrepareDatastoreParams().commonParams();
+-+  const LSRequestCommonParams& commonParams = mForPreload ? preloadCommonParams : prepareCommonParams;
+- 
+-   const PrincipalInfo& storagePrincipalInfo =
+-       commonParams.storagePrincipalInfo();
