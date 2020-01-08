@@ -1,15 +1,37 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-userenv: runCommand -> runCommandLocal
-Date: Wed, 08 Jan 2020 15:46:18 +0000
-Message-ID: <77253.c572129034@nixpkgs.nixlore.dev>
-In-Reply-To: <77253@nixpkgs.nixlore.dev>
-References: <77253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clippy: expose as top-level package
+Date: Wed, 08 Jan 2020 15:59:32 +0000
+Message-ID: <77327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77253#issuecomment-572129034
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77327
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know about _other_ derivations, but from my quick testing, this is faster to build locally than remotely, even when the remote machine is on gigabit network and is more powerful than the local machine.
+###### Motivation for this change
+
+`clippy` is very popular. `rustPackages` are currently not built on Hydra. As a result of this change, `clippy` will be available in binary form via `<nixpkgs>.clippy` instead of in source form via `<nixpkgs>.rustPackages.clippy`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77327
+base-commit: 9314327deef0f91339561c3af34e45b7d0fefcd5
