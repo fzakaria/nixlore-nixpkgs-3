@@ -1,27 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/corerad: init
-Date: Wed, 08 Jan 2020 18:45:48 +0000
-Message-ID: <77252.rc364384812@nixpkgs.nixlore.dev>
-In-Reply-To: <77252.rc364049032@nixpkgs.nixlore.dev>
-References: <77252@nixpkgs.nixlore.dev> <77252.rc364049032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] firefox: 71.0 -> 72.0 (and other firefox packages as well)
+Date: Wed, 08 Jan 2020 18:50:28 +0000
+Message-ID: <77331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r364384812
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77331
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    config = mkOption {
-> +      default = "";
-> +      example = ''
-> +        [[interfaces]]
-> +        name = "eth0"
-> +        send_advertisements = true
-> +      '';
-> +      type = types.lines;
+###### Motivation for this change
 
-I'd bet @Infinisil has something pretty awesome he could share.
+This bumps firefox and related package to the lastest version. The NSS update is required by Firefox 72 and accounts for ~8k rebuilds. This might be fine to just hit master instead of going through staging..
+
+###### Things done
+
+- [X] Tested using NixOS VM test
+- [X] made @fpletz test it :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77331
+base-commit: a3c8a81e2da30fc5d7f274807766238169ad5849
