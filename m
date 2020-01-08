@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mildlyincompetent" <mildlyincompetent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: enable PGRP_PIPE when building on recent kernels as well #77055
-Date: Wed, 08 Jan 2020 19:59:34 +0000
-Message-ID: <77196.c572232027@nixpkgs.nixlore.dev>
-In-Reply-To: <77196@nixpkgs.nixlore.dev>
-References: <77196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coordinates: init at 0.4.0
+Date: Wed, 08 Jan 2020 20:06:08 +0000
+Message-ID: <77335.c572234546@nixpkgs.nixlore.dev>
+In-Reply-To: <77335@nixpkgs.nixlore.dev>
+References: <77335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77196#issuecomment-572232027
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77335#issuecomment-572234546
+X-GitHub-Login: mildlyincompetent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bash
+@GrahamcOfBorg build python36Packages.coordinates python37Packages.coordinates python38Packages.coordinates
