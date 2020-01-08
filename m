@@ -1,39 +1,90 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rq: 0.10.4 -> 1.0.2
-Date: Wed, 08 Jan 2020 14:03:06 +0000
-Message-ID: <77321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rq: 0.10.4 -> 1.0.2
+Date: Wed, 08 Jan 2020 14:03:07 +0000
+Message-ID: <77321.patch.9a5b23119cee@nixpkgs.nixlore.dev>
+In-Reply-To: <77321@nixpkgs.nixlore.dev>
+References: <77321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77321/commits/9a5b23119ceeeb006c335e0442c6cd8d2b25ed57
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/dflemstr/rq/releases/tag/v1.0.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @aristidb
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77321)
+ pkgs/development/tools/rq/default.nix | 19 ++++++++-----------
+ pkgs/top-level/all-packages.nix       |  8 +++++---
+ 2 files changed, 13 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/77321
-base-commit: 61a92baf353970cfcfa03f9f9a4f07a34588cf39
+diff --git a/pkgs/development/tools/rq/default.nix b/pkgs/development/tools/rq/default.nix
+index e00f0ae7dd04..fcbca2ea5b8f 100644
+--- a/pkgs/development/tools/rq/default.nix
++++ b/pkgs/development/tools/rq/default.nix
+@@ -1,19 +1,17 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, llvmPackages, v8 }:
++{ lib, fetchFromGitHub, rustPlatform, libiconv, llvmPackages, v8 }:
+ 
+-with rustPlatform;
+-
+-buildRustPackage rec {
++rustPlatform.buildRustPackage rec {
+   pname = "rq";
+-  version = "0.10.4";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dflemstr";
+-    repo = "rq";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "066f6sdy0vrp113wlg18q9p0clyrg9iqbj17ly0yn8dxr5iar002";
++    sha256 = "0km9d751jr6c5qy4af6ks7nv3xfn13iqi03wq59a1c73rnf0zinp";
+   };
+ 
+-  cargoSha256 = "1n92d82l9wqrpsbkqiir6zsgf12xp4xb6bxq2nywg4lmwrnyapbh";
++  cargoSha256 = "0km9d751jr6c5qy4af6ks7nv3xfn13iqi03wq59a1c73rnf0zinp";
+ 
+   buildInputs = [ llvmPackages.clang-unwrapped v8 ];
+ 
+@@ -22,12 +20,11 @@ buildRustPackage rec {
+     export V8_SOURCE="${v8}"
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A tool for doing record analysis and transformation";
+-    homepage = https://github.com/dflemstr/rq ;
++    homepage = "https://github.com/dflemstr/rq";
+     license = with licenses; [ asl20 ];
+     maintainers = [ maintainers.aristid ];
+     platforms = platforms.all;
+-    broken = true;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 18132524fba5..8a0a92f172f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6112,7 +6112,9 @@ in
+ 
+   routino = callPackage ../tools/misc/routino { };
+ 
+-  rq = callPackage ../development/tools/rq { };
++  rq = callPackage ../development/tools/rq {
++    inherit (darwin) libiconv;
++  };
+ 
+   rsnapshot = callPackage ../tools/backup/rsnapshot { };
+ 
+@@ -23697,8 +23699,8 @@ in
+ 
+   bftools = callPackage ../applications/science/biology/bftools { };
+ 
+-  blast = callPackage ../applications/science/biology/blast { 
+-    inherit (darwin.apple_sdk.frameworks) ApplicationServices; 
++  blast = callPackage ../applications/science/biology/blast {
++    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   };
+ 
+   cd-hit = callPackage ../applications/science/biology/cd-hit { };
