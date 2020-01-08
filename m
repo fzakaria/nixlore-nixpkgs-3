@@ -1,32 +1,30 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/matrix-synapse: fix empty user name
-Date: Wed, 08 Jan 2020 22:21:09 +0000
-Message-ID: <77344.patch.76506ae42f60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mxisd: fix empty user name
+Date: Wed, 08 Jan 2020 22:21:10 +0000
+Message-ID: <77344.patch.031924113286@nixpkgs.nixlore.dev>
 In-Reply-To: <77344@nixpkgs.nixlore.dev>
 References: <77344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77344/commits/76506ae42f602e607cddacc3dc1bc33cdbe70b59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77344/commits/031924113286de1b9ded5603920c9cedfabfedb2
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/matrix-synapse.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/networking/mxisd.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-index c0d44e6feb77..750f4a292fb4 100644
---- a/nixos/modules/services/misc/matrix-synapse.nix
-+++ b/nixos/modules/services/misc/matrix-synapse.nix
-@@ -657,8 +657,7 @@ in {
-   };
+diff --git a/nixos/modules/services/networking/mxisd.nix b/nixos/modules/services/networking/mxisd.nix
+index b59371d241ec..482d6ff456b1 100644
+--- a/nixos/modules/services/networking/mxisd.nix
++++ b/nixos/modules/services/networking/mxisd.nix
+@@ -104,7 +104,6 @@ in {
  
-   config = mkIf cfg.enable {
--    users.users.matrix-synapse =
--      { name = "";
-+    users.users.matrix-synapse = { 
-         group = "matrix-synapse";
-         home = cfg.dataDir;
-         createHome = true;
+     users.groups.mxisd =
+       {
+-        name = "";
+         gid = config.ids.gids.mxisd;
+       };
+ 
