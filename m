@@ -1,16 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release: drop nox for nixpkgs-review
-Date: Wed, 08 Jan 2020 14:50:36 +0000
-Message-ID: <77323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release: drop nox for nixpkgs-review
+Date: Wed, 08 Jan 2020 14:50:37 +0000
+Message-ID: <77323.patch.9404009d0c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <77323@nixpkgs.nixlore.dev>
+References: <77323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77323/commits/9404009d0c8f01eb89b0d38c4767f6252f6f3749
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The comment in this file about why nox is here
 was "Needed by travis-ci to test PRs", and we
 for sure don't use travis-ci anymore.
@@ -19,23 +20,40 @@ because it's included in the PR template as a tool
 to use. We also swapped out nox for nixpkgs-review
 in the PR template, so I believe this makes sense
 here because it was changed.
-
-cc @Mic92, because software you wrote will be a release deliverable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77323
-base-commit: 366dc671a956ed2a1f4f744d8925123b4ac8963c
+ pkgs/top-level/release.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index f832268899d0..e5c328034cd0 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -46,7 +46,7 @@ let
+               jobs.go.x86_64-darwin
+               jobs.mariadb.x86_64-darwin
+               jobs.nix.x86_64-darwin
+-              jobs.nox.x86_64-darwin
++              jobs.nixpkgs-review.x86_64-darwin
+               jobs.nix-info.x86_64-darwin
+               jobs.nix-info-tested.x86_64-darwin
+               jobs.openssh.x86_64-darwin
+@@ -97,8 +97,8 @@ let
+               jobs.pandoc.x86_64-linux
+               jobs.python.x86_64-linux
+               jobs.python3.x86_64-linux
+-              # Needed by travis-ci to test PRs
+-              jobs.nox.x86_64-linux
++              # Needed by contributors to test PRs (by inclusion of the PR template)
++              jobs.nixpkgs-review.x86_64-linux
+               # Needed for support
+               jobs.nix-info.x86_64-linux
+               jobs.nix-info-tested.x86_64-linux
+@@ -134,7 +134,7 @@ let
+               jobs.stdenv.x86_64-darwin
+               jobs.python.x86_64-darwin
+               jobs.python3.x86_64-darwin
+-              jobs.nox.x86_64-darwin
++              jobs.nixpkgs-review.x86_64-darwin
+               jobs.nix-info.x86_64-darwin
+               jobs.nix-info-tested.x86_64-darwin
+               jobs.git.x86_64-darwin
