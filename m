@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [19.09] firefox: 71.0 -> 72.0
-Date: Wed, 08 Jan 2020 03:13:01 +0000
-Message-ID: <77292.c571872369@nixpkgs.nixlore.dev>
-In-Reply-To: <77292@nixpkgs.nixlore.dev>
-References: <77292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/corerad: init
+Date: Wed, 08 Jan 2020 03:13:14 +0000
+Message-ID: <77252.rc364048381@nixpkgs.nixlore.dev>
+In-Reply-To: <77252.patch.1393e8bf9ea5@nixpkgs.nixlore.dev>
+References: <77252@nixpkgs.nixlore.dev> <77252.patch.1393e8bf9ea5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77292#issuecomment-571872369
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r364048381
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am kinda unhappy about the use of `dontFixLibtool` here... I think it would be better to fixup the cargo hashsum check by putting back the unmodified file.
+> diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.corerad = {
+> +      description = "CoreRAD IPv6 NDP RA daemon";
+> +      after = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        PermissionsStartOnly = true;
+
+This line isn't needed, and in fact deprecated.
