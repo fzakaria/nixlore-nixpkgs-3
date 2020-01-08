@@ -1,27 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taskell: 1.7.3 -> 1.9.3
-Date: Wed, 08 Jan 2020 13:37:11 +0000
-Message-ID: <77315.r339866847@nixpkgs.nixlore.dev>
-In-Reply-To: <77315@nixpkgs.nixlore.dev>
-References: <77315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Updates to awscli, botocore, boto3
+Date: Wed, 08 Jan 2020 13:37:59 +0000
+Message-ID: <77254.c572055513@nixpkgs.nixlore.dev>
+In-Reply-To: <77254@nixpkgs.nixlore.dev>
+References: <77254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77315#pullrequestreview-339866847
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254#issuecomment-572055513
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-executable works
-
-```
-[3 built, 78 copied (244.0 MiB), 16.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77315
-1 package built:
-taskell
-```
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Avoid using `nix-shell`, it runs the setup hooks, sets up `PYTHONPATH`, and if you happen to have multiple Python applications, the paths will mingle. `nix run` should solve your issue then.
