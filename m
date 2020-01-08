@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnustep/base: add libiberty to linker flags
-Date: Wed, 08 Jan 2020 20:09:38 +0000
-Message-ID: <77336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnustep/base: add libiberty to linker flags
+Date: Wed, 08 Jan 2020 20:09:39 +0000
+Message-ID: <77336.patch.2c6eaef83ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <77336@nixpkgs.nixlore.dev>
+References: <77336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77336/commits/2c6eaef83ec8168cbf57fa76fc05ea2bf5eea17b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +19,34 @@ Adding libiberty gives us that symbol and fixes things. What’s less
 clear is why this happens to begin with.
 
 Fixes #76927
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77336
-base-commit: 0def56c8ee02ab3f93e073b950c9438211f2432c
+ pkgs/desktops/gnustep/base/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/desktops/gnustep/base/default.nix b/pkgs/desktops/gnustep/base/default.nix
+index e96dbf0b6fc5..87cded31e5ff 100644
+--- a/pkgs/desktops/gnustep/base/default.nix
++++ b/pkgs/desktops/gnustep/base/default.nix
+@@ -9,6 +9,7 @@
+ , libobjc, libgcrypt
+ , icu
+ , pkgconfig, portaudio
++, libiberty
+ }:
+ let
+   version = "1.26.0";
+@@ -30,8 +31,14 @@ gsmakeDerivation {
+     libobjc libgcrypt
+     icu
+     portaudio
++    libiberty
+   ];
+   patches = [ ./fixup-paths.patch ];
++
++  # Bump to gcc9 has give missing xmemdup symbols. Need libiberty here
++  # to resolve it, unclear why. See #76927 for more info
++  NIX_LDFLAGS = "-liberty";
++
+   meta = {
+     description = "An implementation of AppKit and Foundation libraries of OPENSTEP and Cocoa";
+   };
