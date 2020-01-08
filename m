@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dune_2: upgrade to 2.1.1
-Date: Wed, 08 Jan 2020 02:41:27 +0000
-Message-ID: <77248.closed.1578451287@nixpkgs.nixlore.dev>
-In-Reply-To: <77248@nixpkgs.nixlore.dev>
-References: <77248@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=8F=97=EF=B8=8F_=E2=9A=A0=EF=B8=8F_Hydra_database_mai?= =?utf-8?q?ntenance_will_stop_builds_on_2020-01-07.?=
+Date: Wed, 08 Jan 2020 02:49:11 +0000
+Message-ID: <77152.c571867916@nixpkgs.nixlore.dev>
+In-Reply-To: <77152@nixpkgs.nixlore.dev>
+References: <77152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77248
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77152#issuecomment-571867916
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Big thanks to @edolstra for doing the hard part :)
