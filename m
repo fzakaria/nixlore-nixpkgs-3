@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazygit: 0.11.3 -> 0.12.3
-Date: Wed, 08 Jan 2020 19:03:22 +0000
-Message-ID: <77322.merged.1578510202@nixpkgs.nixlore.dev>
-In-Reply-To: <77322@nixpkgs.nixlore.dev>
-References: <77322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Updates to awscli, botocore, boto3
+Date: Wed, 08 Jan 2020 19:05:38 +0000
+Message-ID: <77254.c572211063@nixpkgs.nixlore.dev>
+In-Reply-To: <77254@nixpkgs.nixlore.dev>
+References: <77254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77322
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77254#issuecomment-572211063
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c4b12898560bd32744a3632365a58777558fc9c.
+#77332 should allow you to do your previous workflow again
