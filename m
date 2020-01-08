@@ -1,29 +1,20 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NTPSec
-Date: Mon, 06 Jan 2020 05:41:57 +0000
-Message-ID: <63821.c571011895@nixpkgs.nixlore.dev>
-In-Reply-To: <63821@nixpkgs.nixlore.dev>
-References: <63821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deepin.startdde: init at 5.0.1
+Date: Wed, 08 Jan 2020 01:18:49 +0000
+Message-ID: <63813.c571847964@nixpkgs.nixlore.dev>
+In-Reply-To: <63813@nixpkgs.nixlore.dev>
+References: <63813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#issuecomment-571011895
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63813#issuecomment-571847964
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it is failing the OfBorg build check on x86-64 too.
+I've moved the modules into https://github.com/NixOS/nixpkgs/pull/77293 so we can integrate this and get one small step closer. Will merge after eval succeeds.
 
-And `nix-review pr 63821` on my system
+Here's the diff of what was dropped from this PR
+* https://gist.github.com/worldofpeace/723e197421073b046a5a0dd6c9b7bffb
 
-```
-builder for '/nix/store/qhrfzhwkgqzq969v7c7kbdidln8qmg9l-ntpsec-1.1.7.drv' failed with exit code 1; last 10 log lines:
-  
-  ../../ntpd/ntpd.c: In function 'parse_cmdline_opts':
-  ../../ntpd/ntpd.c:334:4: warning: implicit declaration of function 'strlcpy'; did you mean 'strncpy'? [-Wimplicit-function-declaration]
-    334 |    strlcpy(statsdir, ntp_optarg, sizeof(statsdir));
-        |    ^~~~~~~
-        |    strncpy
-  
-  Waf: Leaving directory `/build/ntpsec-1.1.7/build/main'
-```
+and I had to rewrite two commits into https://github.com/NixOS/nixpkgs/pull/77293 so anything here didn't touch the modules.
