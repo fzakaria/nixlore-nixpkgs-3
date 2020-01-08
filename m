@@ -1,47 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zuki-themes: 3.34-1 -> 3.34-2
-Date: Wed, 08 Jan 2020 13:03:32 +0000
-Message-ID: <77314.patch.2876642dc385@nixpkgs.nixlore.dev>
-In-Reply-To: <77314@nixpkgs.nixlore.dev>
-References: <77314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] taskell: 1.7.3 -> 1.9.3
+Date: Wed, 08 Jan 2020 13:14:23 +0000
+Message-ID: <77315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77314/commits/2876642dc38546a50e5d63b0b27b722c9404ecb3
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77315
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/zuki/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/data/themes/zuki/default.nix b/pkgs/data/themes/zuki/default.nix
-index 1d24fb010f2d..45f3862ea630 100644
---- a/pkgs/data/themes/zuki/default.nix
-+++ b/pkgs/data/themes/zuki/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zuki-themes";
--  version = "3.34-1";
-+  version = "3.34-2";
- 
-   src = fetchFromGitHub {
-     owner = "lassekongo83";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "19qg60rw5b0caqc542j2nrpkv8d37pai1cr1h0x2nvx0fkc3rmi2";
-+    sha256 = "1nc0qh6qai6ybmz3a44q0rirri0gfg7lyqy4k4l1sci5q5ckl7x4";
-   };
- 
-   nativeBuildInputs = [ meson ninja sassc ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Themes for GTK, gnome-shell and Xfce";
--    homepage = https://github.com/lassekongo83/zuki-themes;
-+    homepage = "https://github.com/lassekongo83/zuki-themes";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.romildo ];
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77315
+base-commit: 7c345bb6943fdb4e4306bbc8064d10956038b0c9
