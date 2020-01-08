@@ -1,15 +1,32 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [19.09] firefox: 71.0 -> 72.0
-Date: Wed, 08 Jan 2020 19:24:39 +0000
-Message-ID: <77292.merged.1578511479@nixpkgs.nixlore.dev>
-In-Reply-To: <77292@nixpkgs.nixlore.dev>
-References: <77292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dodgy: init at 0.2.1
+Date: Wed, 08 Jan 2020 19:34:39 +0000
+Message-ID: <77255.rc364406414@nixpkgs.nixlore.dev>
+In-Reply-To: <77255.rc364000333@nixpkgs.nixlore.dev>
+References: <77255@nixpkgs.nixlore.dev> <77255.rc364000333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77292
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77255#discussion_r364406414
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as db5273ce2abd66117e1ee8affc8098c75238489f.
+> diff --git a/pkgs/development/python-modules/dodgy/default.nix b/pkgs/development/python-modules/dodgy/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    rev = "7955edb5b0b8ab23c6cfc365e72d61cc1adedc11";
+> +    sha256 = "09a3x21kriw7x90la35niqfi2s4flj59amxc59n6z26pjn6h6vqg";
+> +  };
+> +
+> +  # Tests are not passing:
+> +  #   $ git clone git@github.com:landscapeio/dodgy.git
+> +  #   $ tox
+> +  doCheck = false;
+
+```
+  checkInputs = [ nose mock ];
+  checkPhase = ''
+    nosetests tests/test_checks.py
+  '';
+```
