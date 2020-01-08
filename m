@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: 5.2.7 -> 5.2.8
-Date: Tue, 07 Jan 2020 22:19:14 +0000
-Message-ID: <75020.merged.1578435554@nixpkgs.nixlore.dev>
-In-Reply-To: <75020@nixpkgs.nixlore.dev>
-References: <75020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plplot: init at 5.15.0
+Date: Wed, 08 Jan 2020 02:15:07 +0000
+Message-ID: <74989.merged.1578449707@nixpkgs.nixlore.dev>
+In-Reply-To: <74989@nixpkgs.nixlore.dev>
+References: <74989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75020
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74989
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3d1e05d6cd8972664fa14c1d66150d61ad0c419.
+Merged into master as 4d77c4a7708dae8f7661d2c159a0b7ed150a8575.
