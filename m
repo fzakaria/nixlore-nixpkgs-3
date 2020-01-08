@@ -1,40 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 7.67.0 -> 7.68.0
-Date: Wed, 08 Jan 2020 07:14:00 +0000
-Message-ID: <77297.patch.91524803eb9e@nixpkgs.nixlore.dev>
-In-Reply-To: <77297@nixpkgs.nixlore.dev>
-References: <77297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs manual: Update Haskell versions
+Date: Wed, 08 Jan 2020 08:15:54 +0000
+Message-ID: <77298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77297/commits/91524803eb9ec10c93f0b7b2181f11ce353abba9
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77298
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.haxx.se/changes.html#7_68_0
----
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+and leave a comment in all-packages.nix that the docs should be updated
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 051271e97884..a732ddcb89ea 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -28,14 +28,14 @@ assert brotliSupport -> brotli != null;
- assert gssSupport -> libkrb5 != null;
- 
- stdenv.mkDerivation rec {
--  name = "curl-7.67.0";
-+  name = "curl-7.68.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/${name}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
-     ];
--    sha256 = "0v2qb1c82m3qzkiyglsg1745qi791i9pl1jgnks8nm0sh9b6jpyx";
-+    sha256 = "1fgf4f33wj25jk6lkpxmrvmfnnxvc66z3k3561rxr8nngn8m8zr0";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77298
+base-commit: 81179a4d5615c11369a697151501027ef84e12d2
