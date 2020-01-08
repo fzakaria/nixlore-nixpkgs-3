@@ -1,19 +1,22 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trilium: has two desktop files
-Date: Wed, 08 Jan 2020 00:42:22 +0000
-Message-ID: <76567.c571838974@nixpkgs.nixlore.dev>
-In-Reply-To: <76567@nixpkgs.nixlore.dev>
-References: <76567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdm: refactor to properly handle wayland sessions
+Date: Wed, 08 Jan 2020 01:31:10 +0000
+Message-ID: <76985.c571851276@nixpkgs.nixlore.dev>
+In-Reply-To: <76985@nixpkgs.nixlore.dev>
+References: <76985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76567#issuecomment-571838974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76985#issuecomment-571851276
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems they're trying to construct absolute paths from `ELECTRON_APP_ROOT_DIR` on a desktop file template and substitute those paths in https://github.com/zadam/trilium/blob/62650a4545299f546f7b5f3bffb671103e2071b7/src/services/app_icon.js#L51.
-Weird, they do that and get around distributing a desktop file (and I think there's something to generate those in node). 
+> With `services.xserver.desktopManager.gnome3.enable = true` and `gdm` we'll get a build error around here:
+> 
+> https://github.com/NixOS/nixpkgs/blob/09e3b355a9fe4a3cf9d170651edb8bec2ac96e6f/nixos/modules/system/boot/systemd-lib.nix#L150
+> 
+> The solution with the least resistance is probably adding an option to the gnome desktop that adds `gnome-session` as a systemd package, adds `gnome-shell` as a portal and turns portals on (which also adds the systemd stuff) and installs `adwaita-icon-theme`. Not very pretty though, but works around the limitation of not being able to add duplicate systemd packages.
 
-This does make it the intended function, and we just happen to ship with our own desktop file.
-@matthewbauer It is a good report to send upstream.
+I'd much rather fix the bug of duplicates not working in `systemd.packages`.
+I've ran into it before.
