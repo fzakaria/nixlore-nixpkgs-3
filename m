@@ -1,47 +1,21 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "JonathanILevi" <JonathanILevi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: DMD (DRuntime & Phobos) as lib
-Date: Mon, 06 Jan 2020 16:20:02 +0000
-Message-ID: <72604.c571203446@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2020 04:45:10 +0000
+Message-ID: <72604.c571889174@nixpkgs.nixlore.dev>
 In-Reply-To: <72604@nixpkgs.nixlore.dev>
 References: <72604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72604#issuecomment-571203446
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72604#issuecomment-571889174
+X-GitHub-Login: JonathanILevi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have any experiences with cabal or Haskell so I don't really see what's going on in your example.
-Could you please try to make a smaller example to pin down the problem?
+Okay, I will see if I can make a more minimal example.
 
-I thought of something like this for shell.nix:
-```
-{ pkgs ? import <nixpkgs> {} }:
+Your shell.nix seems to be using dmd but my problem is linking to the runtime and Phobos libs with with a different linker.  
 
-with pkgs;
+More similar to what I am trying to do is use a D library in a C application (but still with Phobos and the runtime).  The C linker needs to link the Druntime and Phobos along with the D library's libs.
 
-stdenv.mkDerivation {
-  name = "dmd-compile";
-
-  buildInputs = [ dmd ];
-
-  shellHook = ''
-    tmpdir=/tmp/compile_test
-    echo tmpdir: $tmpdir
-    mkdir -p $tmpdir
-    cd $tmpdir
-    echo '
-      import std.stdio;
-      void main() {
-        writeln("works");
-      }
-    ' > test.d
-
-    dmd test.d
-    ./test
-    rm -rf $tmpdir
-    exit
-  '';
-}
-```
+I will see if I can make an example reproducing the problem with C rather than Haskell.
