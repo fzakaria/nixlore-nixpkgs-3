@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.awkward: 0.12.18 -> 0.12.19
-Date: Wed, 08 Jan 2020 10:56:06 +0000
-Message-ID: <77192.merged.1578480966@nixpkgs.nixlore.dev>
-In-Reply-To: <77192@nixpkgs.nixlore.dev>
-References: <77192@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.7 pycurl build failing in latest unstable
+Date: Wed, 08 Jan 2020 10:57:11 +0000
+Message-ID: <77304.c571997915@nixpkgs.nixlore.dev>
+In-Reply-To: <77304@nixpkgs.nixlore.dev>
+References: <77304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77192
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77304#issuecomment-571997915
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1dbdf0bf4b75a69e4f10b945a3007ce61df3af8.
+I tried running it 3 times and didn't get it to work, let me  try a few more times. Might it be the case that on some machines its failing reliably?
