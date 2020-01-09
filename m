@@ -1,15 +1,15 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "georgyo" <georgyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 support
-Date: Thu, 09 Jan 2020 07:42:30 +0000
-Message-ID: <63720.c572433566@nixpkgs.nixlore.dev>
-In-Reply-To: <63720@nixpkgs.nixlore.dev>
-References: <63720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NTPSec
+Date: Thu, 09 Jan 2020 14:49:21 +0000
+Message-ID: <63821.c572594568@nixpkgs.nixlore.dev>
+In-Reply-To: <63821@nixpkgs.nixlore.dev>
+References: <63821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-572433566
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63821#issuecomment-572594568
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! Thank you!
+Interesting. I think this is failing to build with gcc9 which is now on master. I'll take a deeper look this weekend.
