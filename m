@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forkstat: 0.02.11 -> 0.02.12
-Date: Thu, 09 Jan 2020 10:26:52 +0000
-Message-ID: <77033.merged.1578565612@nixpkgs.nixlore.dev>
-In-Reply-To: <77033@nixpkgs.nixlore.dev>
-References: <77033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mod_wsgi: 4.6.8 -> 4.7.0
+Date: Thu, 09 Jan 2020 10:34:03 +0000
+Message-ID: <77011.merged.1578566043@nixpkgs.nixlore.dev>
+In-Reply-To: <77011@nixpkgs.nixlore.dev>
+References: <77011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77011
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afc36c921b93091aa32e6eac1dad2a03951560a4.
+Merged into master as c7e16e71d0529a972bd8e40eab379aea86a804f6.
