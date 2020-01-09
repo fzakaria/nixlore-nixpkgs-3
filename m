@@ -1,34 +1,33 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] fixup! nixos/loolwsd: init
-Date: Thu, 09 Jan 2020 18:02:10 +0000
-Message-ID: <77383.patch.758a294eab35@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] fixup! libreoffice-online: init at 7.0.1.1
+Date: Thu, 09 Jan 2020 18:02:11 +0000
+Message-ID: <77383.patch.313bcafd0082@nixpkgs.nixlore.dev>
 In-Reply-To: <77383@nixpkgs.nixlore.dev>
 References: <77383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383/commits/758a294eab3527f334a87815b3803cba58ad376a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383/commits/313bcafd00825a4e11da5c292ad7b6b0d7a5f556
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/loolwsd/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../applications/office/libreoffice/online/loleaflet-deps.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/loolwsd/default.nix b/nixos/modules/services/web-apps/loolwsd/default.nix
-index 074f7668583f..a7ef10420233 100644
---- a/nixos/modules/services/web-apps/loolwsd/default.nix
-+++ b/nixos/modules/services/web-apps/loolwsd/default.nix
-@@ -118,7 +118,10 @@ in
-       # Libreoffice lib directory (lotemplate) is kept separately because loolwsd expects that.
-       preStart = ''
-         rm -rf ${dataDir}/child-roots/*
--        if [ ! -L ${dataDir}/core  ] || [ "$(readlink ${dataDir}/core)" != "${corePkg}" ]; then
-+        if [ ! -L ${dataDir}/core ] \
-+           || [ ! -d ${dataDir}/systemplate ] \
-+           || [ ! -d ${dataDir}/lotemplate ] \
-+           || [ "$(readlink ${dataDir}/core)" != "${corePkg}" ]; then
-           echo "Matching LibreOffice version not found, reinitializing systemplate, this may take a while ..."
-           rm -rf ${dataDir}/{core,systemplate,lotemplate}
+diff --git a/pkgs/applications/office/libreoffice/online/loleaflet-deps.nix b/pkgs/applications/office/libreoffice/online/loleaflet-deps.nix
+index 89b805fc1538..eca2b4a79ef5 100644
+--- a/pkgs/applications/office/libreoffice/online/loleaflet-deps.nix
++++ b/pkgs/applications/office/libreoffice/online/loleaflet-deps.nix
+@@ -6,8 +6,8 @@
  
+ let
+   nodeEnv = import ../../../../development/node-packages/node-env.nix {
+-    inherit (pkgs) stdenv python2 util-linux runCommand writeTextFile;
+-    inherit nodejs;
++    inherit (pkgs) stdenv lib python2 runCommand writeTextFile;
++    inherit pkgs nodejs;
+     libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
+   };
+ in
