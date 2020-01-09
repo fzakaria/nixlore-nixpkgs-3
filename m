@@ -1,43 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glow: 0.1.6 -> 0.2.0
-Date: Thu, 09 Jan 2020 13:28:30 +0000
-Message-ID: <77367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glow: 0.1.6 -> 0.2.0
+Date: Thu, 09 Jan 2020 13:28:31 +0000
+Message-ID: <77367.patch.00f74cdeafab@nixpkgs.nixlore.dev>
+In-Reply-To: <77367@nixpkgs.nixlore.dev>
+References: <77367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77367/commits/00f74cdeafabbc3ae9f24e6ef419fbeed7ff107a
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/charmbracelet/glow/releases/tag/v0.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/8ykmvvk6l5mq1canb266cxiam99a06c3-glow-0.1.6	  44.2M
-/nix/store/w023nsljz8q11si18zm2qqc2whvw3y66-glow-0.2.0	  44.1M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ehmry
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77367)
+ pkgs/applications/editors/glow/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/77367
-base-commit: 80f1d9a7f254327bb7b81d24eae715163425d358
+diff --git a/pkgs/applications/editors/glow/default.nix b/pkgs/applications/editors/glow/default.nix
+index 7187a2df80c6..928291940cfe 100644
+--- a/pkgs/applications/editors/glow/default.nix
++++ b/pkgs/applications/editors/glow/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "glow";
+-  version = "0.1.6";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "glow";
+     rev = "v${version}";
+-    sha256 = "0q35napi1aa6dfrqz26hvhzijymb9sxsf3mrrn1mh7ssgkhvmqqc";
++    sha256 = "0vhl8d7xxqqyl916nh8sgm1xdaf7xlc3r18464bd2av22q9yz68n";
+   };
+ 
+-  modSha256 = "07imn9p0s79x1h45dk05hjcm6946d84j6k5pnljqrz4zk64hy26c";
++  modSha256 = "0r0yq7kgz7i1wf4gxxihdrn1c8mi4wcyhadncxbln24s9c5apxsf";
+ 
+   buildFlagsArray = [ "-ldflags=" "-X=main.Version=${version}" ];
+ 
