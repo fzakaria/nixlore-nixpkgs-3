@@ -1,36 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2Packages.ihatemoney: fix python2 test deps
-Date: Thu, 09 Jan 2020 19:36:22 +0000
-Message-ID: <77386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.ihatemoney: fix python2 test deps
+Date: Thu, 09 Jan 2020 19:36:23 +0000
+Message-ID: <77386.patch.a5a87df0687f@nixpkgs.nixlore.dev>
+In-Reply-To: <77386@nixpkgs.nixlore.dev>
+References: <77386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77386/commits/a5a87df0687f7e8ef0c7af5e2c4c54e55cc96ec1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it failing https://hydra.nixos.org/build/109940007
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77386
-base-commit: 0726ab30f678988e8059c59734ee9c61e5980e1c
+ pkgs/development/python-modules/ihatemoney/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
+index e37dfe80e580..5df5e6b18cd2 100644
+--- a/pkgs/development/python-modules/ihatemoney/default.nix
++++ b/pkgs/development/python-modules/ihatemoney/default.nix
+@@ -1,4 +1,4 @@
+-{ buildPythonPackage, lib, fetchFromGitHub, nixosTests
++{ buildPythonPackage, lib, fetchFromGitHub, isPy27, nixosTests
+ , alembic
+ , aniso8601
+ , Babel
+@@ -20,6 +20,7 @@
+ , jinja2
+ , Mako
+ , markupsafe
++, mock
+ , python-dateutil
+ , pytz
+ , six
+@@ -74,7 +75,7 @@ buildPythonPackage rec {
+ 
+   checkInputs = [
+     flask_testing
+-  ];
++  ] ++ lib.optionals isPy27 [ mock ];
+ 
+   passthru.tests = {
+     inherit (nixosTests) ihatemoney;
