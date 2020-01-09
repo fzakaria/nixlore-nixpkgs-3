@@ -1,17 +1,18 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ms-python.python: fails to build as file not hosted
-Date: Thu, 09 Jan 2020 15:53:52 +0000
-Message-ID: <77341.c572623455@nixpkgs.nixlore.dev>
-In-Reply-To: <77341@nixpkgs.nixlore.dev>
-References: <77341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Reduce AsciiDoctor closure size
+Date: Thu, 09 Jan 2020 15:57:13 +0000
+Message-ID: <77149.c572625097@nixpkgs.nixlore.dev>
+In-Reply-To: <77149@nixpkgs.nixlore.dev>
+References: <77149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77341#issuecomment-572623455
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77149#issuecomment-572625097
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be that this is now possible to package the language server. Its packaging was blocked by #29817. Which might just have been resolved by #66299.
+> Can you make this PR without libxml2? Potentially that PR could merged
+> straight into master and then send the libxml2 changes to staging.
 
-In the meantime, the quickfix seems like a good idea, that is, unless you have some free time to attempt the packaging yourself.
+Done.
