@@ -1,15 +1,40 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libev: Add statically linked `libev` to `pkgsStatic`
-Date: Thu, 09 Jan 2020 18:22:13 +0000
-Message-ID: <77180.c572688555@nixpkgs.nixlore.dev>
-In-Reply-To: <77180@nixpkgs.nixlore.dev>
-References: <77180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pandas: fix tests
+Date: Thu, 09 Jan 2020 18:24:35 +0000
+Message-ID: <77385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77180#issuecomment-572688555
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77385
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could I get a review please? Tagging more folks from the commit history:  @wkennington @fpletz @joachifm
+###### Motivation for this change
+noticed it was broken
+
+The default ordering behavior has changed with pd.NaT
+
+Closes: #77357
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77385
+base-commit: 26aa6904478f7f299d1f78574b6853ae8528e3e2
