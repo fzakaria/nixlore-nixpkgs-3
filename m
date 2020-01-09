@@ -1,27 +1,19 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorri: unstable-2019-10-30 -> unstable-2020-01-09
-Date: Thu, 09 Jan 2020 16:50:49 +0000
-Message-ID: <77380.rc364849796@nixpkgs.nixlore.dev>
-In-Reply-To: <77380.patch.c976dc165b69@nixpkgs.nixlore.dev>
-References: <77380@nixpkgs.nixlore.dev> <77380.patch.c976dc165b69@nixpkgs.nixlore.dev>
+Subject: Re: Please update Firefox to 72.0.1, Firefox ESR to 68.4.1 to fix a security vulnerability exploited in the wild (CVE-2019-17026)
+Date: Thu, 09 Jan 2020 16:55:55 +0000
+Message-ID: <77361.c572653905@nixpkgs.nixlore.dev>
+In-Reply-To: <77361@nixpkgs.nixlore.dev>
+References: <77361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77380#discussion_r364849796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77361#issuecomment-572653905
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
-> @@ -27,19 +27,19 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  cargoSha256 = "1daff4plh7hwclfp21hkx4fiflh9r80y2c7k2sd3zm4lmpy0jpfz";
-> +  cargoSha256 = "0k7l0zhk2vzf4nlwv4xr207irqib2dqjxfdjk1fprff84c4kblx8";
->    doCheck = false;
->  
->    BUILD_REV_COUNT = src.revCount or 1;
->    RUN_TIME_CLOSURE = pkgs.callPackage ./runtime.nix {};
->  
->    nativeBuildInputs = with pkgs; [ nix direnv which ];
+This seems to be fixed in both master and 19.09.
 
-Also, this looks weird - why do we need `nix` and `direnv` as `nativeBuildInput`?
+19.03 is already out of support for some time - I assume many other security fixes didn't land in there.
+
+I strongly recommend against still using it. If it absolutely needs to be, I'd propose fetching firefox from a 19.09 nixpkgs.
