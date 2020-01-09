@@ -1,19 +1,33 @@
-From: "diamondburned" <diamondburned@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS RPi4 after reloading new config would still keep things from the installer config
-Date: Wed, 08 Jan 2020 22:10:18 +0000
-Message-ID: <73487.c572281598@nixpkgs.nixlore.dev>
-In-Reply-To: <73487@nixpkgs.nixlore.dev>
-References: <73487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.measurement: now python3 only
+Date: Thu, 09 Jan 2020 03:53:12 +0000
+Message-ID: <73122.rc364549480@nixpkgs.nixlore.dev>
+In-Reply-To: <73122.rc364117186@nixpkgs.nixlore.dev>
+References: <73122@nixpkgs.nixlore.dev> <73122.rc364117186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73487#issuecomment-572281598
-X-GitHub-Login: diamondburned
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73122#discussion_r364549480
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding this: with the burden of my procrastination and me keep making new projects, I'm afraid I can't make a PR.
+> diff --git a/pkgs/development/python-modules/measurement/default.nix b/pkgs/development/python-modules/measurement/default.nix
+> @@ -1,15 +1,26 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ pbr six sympy ];
+> +  postPatch = ''
+> +    sed -i 's|use_scm_version=True|version="${version}"|' setup.py
+> +  '';
+> +
+> +  checkInputs = [ pytest pytestrunner ];
+> +  nativeBuildInputs = [ sphinx setuptools_scm ];
 
-Though I still have my working config; if someone could pick this up, I would really appreciate it: https://gitlab.com/diamondburned/nix-rpi4
+Release 3.0 says "Update Sphinx build process"
+https://github.com/coddingtonbear/python-measurement/releases
 
-@cmacrae ^
+And removing it from the build inputs causes a failure, because the build script looks for it:
+https://github.com/coddingtonbear/python-measurement/blob/master/setup.cfg#L29
+
+I'm not sure we actually meaningfully use it, though, so perhaps we could patch it out of the dependencies?
