@@ -1,15 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please update Firefox to 72.0.1, Firefox ESR to 68.4.1 to fix a security vulnerability exploited in the wild (CVE-2019-17026)
-Date: Thu, 09 Jan 2020 13:05:20 +0000
-Message-ID: <77361.c572552397@nixpkgs.nixlore.dev>
-In-Reply-To: <77361@nixpkgs.nixlore.dev>
-References: <77361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] libxml2: add patch for CVE-2019-19956
+Date: Thu, 09 Jan 2020 13:07:19 +0000
+Message-ID: <77366.c572553028@nixpkgs.nixlore.dev>
+In-Reply-To: <77366@nixpkgs.nixlore.dev>
+References: <77366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77361#issuecomment-572552397
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77366#issuecomment-572553028
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #77346 #77349
+@GrahamcOfBorg build libxml2
