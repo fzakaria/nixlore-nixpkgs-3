@@ -1,16 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox: 71.0 -> 72.0 (and other firefox packages as well)
-Date: Thu, 09 Jan 2020 13:04:04 +0000
-Message-ID: <77331.c572551987@nixpkgs.nixlore.dev>
-In-Reply-To: <77331@nixpkgs.nixlore.dev>
-References: <77331@nixpkgs.nixlore.dev>
+Subject: Re: Please update Firefox to 72.0.1, Firefox ESR to 68.4.1 to fix a security vulnerability exploited in the wild (CVE-2019-17026)
+Date: Thu, 09 Jan 2020 13:05:20 +0000
+Message-ID: <77361.c572552397@nixpkgs.nixlore.dev>
+In-Reply-To: <77361@nixpkgs.nixlore.dev>
+References: <77361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77331#issuecomment-572551987
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77361#issuecomment-572552397
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![2020-01-09-140056_screenshot](https://user-images.githubusercontent.com/341954/72069960-a9281800-32e8-11ea-937e-fae7eea37471.png)
-Not sure if it was this or 72.0.1, but the fonts in various parts of the UI look a bit funky now.
+See #77346 #77349
