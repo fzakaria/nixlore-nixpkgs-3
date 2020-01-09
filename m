@@ -1,17 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Port elk initdb kafka
-Date: Thu, 09 Jan 2020 17:04:02 +0000
-Message-ID: <77303.c572657548@nixpkgs.nixlore.dev>
-In-Reply-To: <77303@nixpkgs.nixlore.dev>
-References: <77303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2017.8.0 -> 2019-01-07
+Date: Thu, 09 Jan 2020 17:04:16 +0000
+Message-ID: <77365.rc364856947@nixpkgs.nixlore.dev>
+In-Reply-To: <77365.rc364763854@nixpkgs.nixlore.dev>
+References: <77365@nixpkgs.nixlore.dev> <77365.rc364763854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77303#issuecomment-572657548
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77365#discussion_r364856947
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Whatever you feel to be more appropriate. Personally, I'd say it's small enough to just group it into an existing test.
+> diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
+> @@ -7,26 +7,24 @@ let
+> [...]
+> -    sqlite lua zlib libX11 libGLU libGL ffmpeg
+> +    lua sqlite zlib libX11 libGLU libGL ffmpeg
+>    ];
+>  
+>  in stdenv.mkDerivation rec {
+>    pname = "ultrastardx";
+> -  version = "2017.8.0";
+> +  version = "07012019";
 
-Oh, you mean actually putting the code into the test script of an existing test. That makes sense, too. I am on it.
+should be fine now
