@@ -1,28 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: add programs.sway.extraOptions
-Date: Thu, 09 Jan 2020 21:30:24 +0000
-Message-ID: <76437.r340826785@nixpkgs.nixlore.dev>
-In-Reply-To: <76437@nixpkgs.nixlore.dev>
-References: <76437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: pms: init at 0.42
+Date: Thu, 09 Jan 2020 21:32:07 +0000
+Message-ID: <76188.c572766067@nixpkgs.nixlore.dev>
+In-Reply-To: <76188@nixpkgs.nixlore.dev>
+References: <76188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76437#pullrequestreview-340826785
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76188#issuecomment-572766067
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There's no `go.sum`?
+That's weird.
+You can also try `go mod init` and/or `go mod vendor`, but I'm quite sure `go.sum` should have been created.
 
-@gnidorah sorry for the delay and thanks for the ping :)
-
-I gave it a test and the build did fail if the GTK wrapper was enabled:
-```
-/build/.attr-0: line 11: --add-flags: command not found
-```
-
-I pushed a fix that tries to simplify the `wrapProgram` mess I've created... :o :D
-(And I've added an extra note about opening issues with proprietary drivers as upstream would most likely want us to do this.)
-Are you ok with these changes?
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+Are you using the latest `master` commit? Do you see `go.mod` present(I see it's there on `master` https://github.com/ambientsound/pms/blob/master/go.mod)?
