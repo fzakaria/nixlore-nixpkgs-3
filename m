@@ -1,41 +1,35 @@
-From: "meatcar" <meatcar@users.noreply.github.com>
+From: "Denys Pavlov" <me@denys.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/powertop: wait for hardware to initialize
-Date: Thu, 09 Jan 2020 12:01:19 +0000
-Message-ID: <77364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/powertop: wait for hardware to initialize
+Date: Thu, 09 Jan 2020 12:01:20 +0000
+Message-ID: <77364.patch.90b68233731d@nixpkgs.nixlore.dev>
+In-Reply-To: <77364@nixpkgs.nixlore.dev>
+References: <77364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77364/commits/90b68233731d9cce54f99a1651027c60c8909c31
 X-GitHub-Login: meatcar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We should wait until after `multi-user.target` is triggered to allow hardware to finish initializing, such as network devices and USB drives. This ensures `powertop --auto-tune` sets more tunables to "Good".
+We should wait until after `multi-user.target` is triggered to allow
+hardware to finish initializing, such as network devices and USB drives.
+This ensures `powertop --auto-tune` sets more tunables to "Good".
 
 Fixes #66820
-
-I am following [nixos/tlp](https://github.com/NixOS/nixpkgs/blob/9c41b826f929149362754ec780b201f3032d1b9c/nixos/modules/services/hardware/tlp.nix#L72) in implementation, since the functionality is related.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77364
-base-commit: 1df336d5d8ab198895128207fc72be1691223464
+ nixos/modules/tasks/powertop.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/tasks/powertop.nix b/nixos/modules/tasks/powertop.nix
+index 609831506e16..e8064f9fa80c 100644
+--- a/nixos/modules/tasks/powertop.nix
++++ b/nixos/modules/tasks/powertop.nix
+@@ -15,6 +15,7 @@ in {
+     systemd.services = {
+       powertop = {
+         wantedBy = [ "multi-user.target" ];
++        after = [ "multi-user.target" ];
+         description = "Powertop tunings";
+         path = [ pkgs.kmod ];
+         serviceConfig = {
