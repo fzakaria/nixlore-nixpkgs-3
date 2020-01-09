@@ -1,17 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] Mark various versions of firefox and derivatives as vulnerable
-Date: Thu, 09 Jan 2020 22:15:50 +0000
-Message-ID: <77398.c572781742@nixpkgs.nixlore.dev>
-In-Reply-To: <77398@nixpkgs.nixlore.dev>
-References: <77398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.defx-git: init at 2019-12-25
+Date: Thu, 09 Jan 2020 22:20:41 +0000
+Message-ID: <77399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77398#issuecomment-572781742
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77399
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the iso's and vms use firefox so they won't evaluate with this. And haven't we already declared 19.03 as EOL (and subsequently possibly having security vulnerabilities).
-We'd in no way have the resources to mark every package with vulnerabilities on EOL releases.
-Additionally, every person who uses firefox on 19.09 (not that I'm trying to support them) is going to have an issue building their configuration and would have to make a change. I don't think that's an appropriate change to make in any stable distribution.
+###### Motivation for this change
+
+Add [defx-git](https://github.com/kristijanhusak/defx-git) plugin.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77399
+base-commit: 80223b04c827480ffbd14a176aa812f30943a64b
