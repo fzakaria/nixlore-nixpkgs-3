@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPackages: recurse in to package sets so Hydra builds clippy
-Date: Thu, 09 Jan 2020 10:31:45 +0000
-Message-ID: <77320.r340424252@nixpkgs.nixlore.dev>
-In-Reply-To: <77320@nixpkgs.nixlore.dev>
-References: <77320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imag: init at 0.10.0
+Date: Thu, 09 Jan 2020 10:34:18 +0000
+Message-ID: <77362.c572498505@nixpkgs.nixlore.dev>
+In-Reply-To: <77362@nixpkgs.nixlore.dev>
+References: <77362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77320#pullrequestreview-340424252
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#issuecomment-572498505
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+@GrahamcOfBorg build imag
