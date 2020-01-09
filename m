@@ -1,33 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/types: Allow paths as submodule values
-Date: Thu, 09 Jan 2020 15:46:46 +0000
-Message-ID: <76861.c572620231@nixpkgs.nixlore.dev>
-In-Reply-To: <76861@nixpkgs.nixlore.dev>
-References: <76861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
+Date: Thu, 09 Jan 2020 16:16:40 +0000
+Message-ID: <76857.rc364830278@nixpkgs.nixlore.dev>
+In-Reply-To: <76857.patch.de5f73d434dd@nixpkgs.nixlore.dev>
+References: <76857@nixpkgs.nixlore.dev> <76857.patch.de5f73d434dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76861#issuecomment-572620231
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r364830278
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It allows e.g.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -87,31 +90,76 @@ rec {
+> [...]
+> -     disabledKeys = map moduleKey (concatMap (m: m.disabledModules) modules);
+> -   in
+> -     filter (m: !(elem m.key disabledKeys)) modules;
+> +      # Like unifyModuleSyntax, but also imports paths and calls functions if necessary
+> +      loadModule = args: fallbackFile: fallbackKey: m:
+> +        if isFunction m || isAttrs m then
+> +          unifyModuleSyntax fallbackFile fallbackKey (applyIfFunction fallbackKey m args)
+> +        else loadModule args (toString m) (toString m) (import m);
 
-```nix
-some-submodule = mkMerge [
-  ./some-module.nix
-  (mkIf some-condition ./other-module.nix)
-]
-```
-
-instead of
-
-```nix
-some-submodule = mkMerge [
-  { imports = [ ./some-module.nix ]; }
-  (mkIf some-condition { imports = [ ./other-module.nix ]; })
-]
-```
-
-It's not *that* big of a benefit, but I don't think we should not allow that just because of a slight inconvenience with the `either` type in a very special case.
+This allows a module file to consist of a path to be imported. That doesn't seem very useful, yet introduces infinite recursion as a failure mode here. Calling `unifyModuleSyntax` directly doesn't seem so bad.
