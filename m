@@ -1,19 +1,15 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 0.12.18 -> 0.12.19
-Date: Thu, 09 Jan 2020 09:37:24 +0000
-Message-ID: <77350.r340391463@nixpkgs.nixlore.dev>
-In-Reply-To: <77350@nixpkgs.nixlore.dev>
-References: <77350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppxfind: dontStrip for all versions
+Date: Thu, 09 Jan 2020 09:40:39 +0000
+Message-ID: <77353.merged.1578562839@nixpkgs.nixlore.dev>
+In-Reply-To: <77353@nixpkgs.nixlore.dev>
+References: <77353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77350#pullrequestreview-340391463
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77353
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on my system :slightly_smiling_face:
-
-Reviewed-by: babariviere <babariviere@users.noreply.github.com>
+Merged into master as 7fe737dece852f67da768af2795f68214a1887e5.
