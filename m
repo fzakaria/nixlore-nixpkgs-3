@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geary crashes on startup
-Date: Thu, 09 Jan 2020 21:53:54 +0000
-Message-ID: <77397.c572773804@nixpkgs.nixlore.dev>
-In-Reply-To: <77397@nixpkgs.nixlore.dev>
-References: <77397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waybar: restart service
+Date: Thu, 09 Jan 2020 22:06:23 +0000
+Message-ID: <77392.c572778286@nixpkgs.nixlore.dev>
+In-Reply-To: <77392@nixpkgs.nixlore.dev>
+References: <77392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77397#issuecomment-572773804
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77392#issuecomment-572778286
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think @lethalman has been inactive for a bit @petabyteboy, so pings to them are probably un-reached.
-(we should remove them from that list)
+I haven't tried it yet, but it seems fine and pretty useful to me!
