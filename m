@@ -1,85 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librecad: fix build
-Date: Thu, 09 Jan 2020 20:09:39 +0000
-Message-ID: <77348.c572733838@nixpkgs.nixlore.dev>
-In-Reply-To: <77348@nixpkgs.nixlore.dev>
-References: <77348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pylint-plugin-utils: init at 0.6
+Date: Thu, 09 Jan 2020 20:10:23 +0000
+Message-ID: <77391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77348#issuecomment-572733838
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77391
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kiwi Okay, so this is what should be done according to the docs. It's possible qt's `mkDerivation` will be deprecated eventually, let's not get ahead of ourselves.
+###### Motivation for this change
 
-```diff
-diff --git a/pkgs/applications/misc/librecad/default.nix b/pkgs/applications/misc/librecad/default.nix
-index 84db89fe38c..0df0f86ef45 100644
---- a/pkgs/applications/misc/librecad/default.nix
-+++ b/pkgs/applications/misc/librecad/default.nix
-@@ -1,7 +1,7 @@
- { boost
- , fetchFromGitHub
- , installShellFiles
--, mkDerivation
-+, mkDerivationWith
- , muparser
- , pkgconfig
- , qmake
-@@ -9,11 +9,15 @@
- , qtsvg
- , qttools
- , runtimeShell
--, stdenv
--, wrapQtAppsHook
-+, gcc8Stdenv
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  stdenv = gcc8Stdenv;
-+in
-+
-+# Doesn't build with gcc9
-+mkDerivationWith stdenv.mkDerivation rec {
-   pname = "librecad";
-   version = "2.2.0-rc1";
- 
-@@ -73,7 +77,6 @@ stdenv.mkDerivation rec {
-     pkgconfig
-     qmake
-     qttools
--    wrapQtAppsHook
-   ];
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 579c741be47..f6656969a19 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19878,9 +19878,7 @@ in
- 
-   libowfat = callPackage ../development/libraries/libowfat { };
- 
--  librecad = libsForQt5.callPackage ../applications/misc/librecad {
--    stdenv = gcc8Stdenv;
--  };
-+  librecad = libsForQt5.callPackage ../applications/misc/librecad { };
- 
-   libreoffice = hiPrio libreoffice-still;
-   libreoffice-unwrapped = libreoffice.libreoffice;
-@@ -23699,8 +23697,8 @@ in
- 
-   bftools = callPackage ../applications/science/biology/bftools { };
- 
--  blast = callPackage ../applications/science/biology/blast { 
--    inherit (darwin.apple_sdk.frameworks) ApplicationServices; 
-+  blast = callPackage ../applications/science/biology/blast {
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   };
- 
-   cd-hit = callPackage ../applications/science/biology/cd-hit { };
+A nice tool for building pylint plugins, required by packages like pylint-flask / pylint-django, and finally the prospector linter
 
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77391
+base-commit: 0726ab30f678988e8059c59734ee9c61e5980e1c
