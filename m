@@ -1,35 +1,79 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmer: init at 0.13.0
-Date: Thu, 09 Jan 2020 11:02:07 +0000
-Message-ID: <77363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmer: init at 0.13.0
+Date: Thu, 09 Jan 2020 11:02:08 +0000
+Message-ID: <77363.patch.ca46ed0c02e5@nixpkgs.nixlore.dev>
+In-Reply-To: <77363@nixpkgs.nixlore.dev>
+References: <77363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77363/commits/ca46ed0c02e58e1c899db0804813a05d0e700db0
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/wasmerio/wasmer/releases/tag/0.13.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77363)
+ .../interpreters/wasmer/default.nix           | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/interpreters/wasmer/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/77363
-base-commit: a2f1215b2b1cd71631fee17e187b9a81ca66bf3a
+diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+new file mode 100644
+index 000000000000..7c270e5fb447
+--- /dev/null
++++ b/pkgs/development/interpreters/wasmer/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, cmake
++, llvmPackages
++, pkg-config
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wasmer";
++  version = "0.13.0";
++
++  src = fetchFromGitHub {
++    owner = "wasmerio";
++    repo = pname;
++    rev = version;
++    sha256 = "1k9zd2vhrbvxlpkh21m39alk5lfhd3xa25k0awis27plfpv8fqcq";
++    fetchSubmodules = true;
++  };
++
++  cargoSha256 = "1yp7kandh5hh8hkzlmqpj05vwgr5v4nil8blf3scbppg865qk3rq";
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
++
++  meta = with lib; {
++    description = "The Universal WebAssembly Runtime";
++    longDescription = ''
++      Wasmer is a standalone WebAssembly runtime for running WebAssembly outside
++      of the browser, supporting WASI and Emscripten. Wasmer can be used
++      standalone (via the CLI) and embedded in different languages, running in
++      x86 and ARM devices.
++    '';
++    homepage = "https://wasmer.io/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b8f3c91dc07..ad80478e07a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25396,6 +25396,8 @@ in
+ 
+   wacomtablet = libsForQt5.callPackage ../tools/misc/wacomtablet { };
+ 
++  wasmer = callPackage ../development/interpreters/wasmer { };
++
+   wasm-pack = callPackage ../development/tools/wasm-pack {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
