@@ -1,47 +1,85 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 9.0.2 -> 9.0.3
-Date: Thu, 09 Jan 2020 20:06:40 +0000
-Message-ID: <77390.patch.16f8bb62a463@nixpkgs.nixlore.dev>
-In-Reply-To: <77390@nixpkgs.nixlore.dev>
-References: <77390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: fix build
+Date: Thu, 09 Jan 2020 20:09:39 +0000
+Message-ID: <77348.c572733838@nixpkgs.nixlore.dev>
+In-Reply-To: <77348@nixpkgs.nixlore.dev>
+References: <77348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77390/commits/16f8bb62a4639faca65bce524d5b17b27e4a400e
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77348#issuecomment-572733838
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-903
-(cherry picked from commit 19879a7f7bf81ce73a3d464f7867175a7f8754a2)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Kiwi Okay, so this is what should be done according to the docs. It's possible qt's `mkDerivation` will be deprecated eventually, let's not get ahead of ourselves.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index de41e6a3e115..a34e75d5d217 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -89,19 +89,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+```diff
+diff --git a/pkgs/applications/misc/librecad/default.nix b/pkgs/applications/misc/librecad/default.nix
+index 84db89fe38c..0df0f86ef45 100644
+--- a/pkgs/applications/misc/librecad/default.nix
++++ b/pkgs/applications/misc/librecad/default.nix
+@@ -1,7 +1,7 @@
+ { boost
+ , fetchFromGitHub
+ , installShellFiles
+-, mkDerivation
++, mkDerivationWith
+ , muparser
+ , pkgconfig
+ , qmake
+@@ -9,11 +9,15 @@
+ , qtsvg
+ , qttools
+ , runtimeShell
+-, stdenv
+-, wrapQtAppsHook
++, gcc8Stdenv
+ }:
  
-   # Upstream source
--  version = "9.0.2";
-+  version = "9.0.3";
+-stdenv.mkDerivation rec {
++let
++  stdenv = gcc8Stdenv;
++in
++
++# Doesn't build with gcc9
++mkDerivationWith stdenv.mkDerivation rec {
+   pname = "librecad";
+   version = "2.2.0-rc1";
  
-   lang = "en-US";
+@@ -73,7 +77,6 @@ stdenv.mkDerivation rec {
+     pkgconfig
+     qmake
+     qttools
+-    wrapQtAppsHook
+   ];
  
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "1xdnqphsj7wzwyv927jwd3fi36srx0minydwl5jg5yyd3m3if9hb";
-+      sha256 = "0saipnmhjfqwrx0q8mn3zc9n0j5a754cfipdaizbcqwm9dwd70w9";
-     };
+   enableParallelBuilding = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 579c741be47..f6656969a19 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19878,9 +19878,7 @@ in
  
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "1qk9fg5dvyyvbngsqla00by8a974mpvq9pnm2djif54lr2nfivwf";
-+      sha256 = "19r6zm81p9fv9ldsck5wilcihvb5bifmd1cms6wdkldz8crnn9l6";
-     };
+   libowfat = callPackage ../development/libraries/libowfat { };
+ 
+-  librecad = libsForQt5.callPackage ../applications/misc/librecad {
+-    stdenv = gcc8Stdenv;
+-  };
++  librecad = libsForQt5.callPackage ../applications/misc/librecad { };
+ 
+   libreoffice = hiPrio libreoffice-still;
+   libreoffice-unwrapped = libreoffice.libreoffice;
+@@ -23699,8 +23697,8 @@ in
+ 
+   bftools = callPackage ../applications/science/biology/bftools { };
+ 
+-  blast = callPackage ../applications/science/biology/blast { 
+-    inherit (darwin.apple_sdk.frameworks) ApplicationServices; 
++  blast = callPackage ../applications/science/biology/blast {
++    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
    };
- in
+ 
+   cd-hit = callPackage ../applications/science/biology/cd-hit { };
+
+```
