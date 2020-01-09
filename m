@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Remove bison2
-Date: Thu, 09 Jan 2020 18:30:27 +0000
-Message-ID: <77051.r340726484@nixpkgs.nixlore.dev>
-In-Reply-To: <77051@nixpkgs.nixlore.dev>
-References: <77051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupen64plus: 2.5 -> 2.5.9
+Date: Thu, 09 Jan 2020 19:38:19 +0000
+Message-ID: <77037.c572720816@nixpkgs.nixlore.dev>
+In-Reply-To: <77037@nixpkgs.nixlore.dev>
+References: <77037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77051#pullrequestreview-340726484
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77037#issuecomment-572720816
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+disabling for arm, as it fails on hydra anyway https://hydra.nixos.org/build/109913339
