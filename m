@@ -1,17 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ahesford" <ahesford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/types: Allow paths as submodule values
-Date: Thu, 09 Jan 2020 15:24:47 +0000
-Message-ID: <76861.c572610211@nixpkgs.nixlore.dev>
-In-Reply-To: <76861@nixpkgs.nixlore.dev>
-References: <76861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pam_gnupg: init at fbd75b7
+Date: Thu, 09 Jan 2020 15:30:04 +0000
+Message-ID: <77002.rc364803155@nixpkgs.nixlore.dev>
+In-Reply-To: <77002.rc364772181@nixpkgs.nixlore.dev>
+References: <77002@nixpkgs.nixlore.dev> <77002.rc364772181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76861#issuecomment-572610211
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77002#discussion_r364803155
+X-GitHub-Login: ahesford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst It's for values, which occur more frequently than option/type declarations. (I think you mistyped?)
-The real trickiness is in `either`, not `submodule`.
-I think it's worth it because it makes the syntax for modules more consistent and therefore easier to understand.
+> diff --git a/pkgs/os-specific/linux/pam_gnupg/default.nix b/pkgs/os-specific/linux/pam_gnupg/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  preAutoreconf = ''
+> +    mkdir m4
+> +  '';
+> +
+> +  configurePhase = ''
+> +    ./configure --prefix=$out --with-moduledir=$out/lib/security
+> +  '';
+
+I tried this originally, but the build failed because the shell somehow expanded "$o" to an empty string and made moduledir "ut/lib/security". The configurePhase redefinition didn't cause the same problem. It turns out that using quoted braces around "out" when using configureFlags also solves the problem, so the latest commit adopts the correct form.
