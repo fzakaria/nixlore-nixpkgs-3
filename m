@@ -1,17 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imag: init at 0.10.0
-Date: Thu, 09 Jan 2020 12:15:28 +0000
-Message-ID: <77362.c572535848@nixpkgs.nixlore.dev>
-In-Reply-To: <77362@nixpkgs.nixlore.dev>
-References: <77362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocaml-sqlite3: 2.0.9 -> 5.0.1
+Date: Thu, 09 Jan 2020 12:16:13 +0000
+Message-ID: <77295.rc364708047@nixpkgs.nixlore.dev>
+In-Reply-To: <77295.patch.a1ee5cf70898@nixpkgs.nixlore.dev>
+References: <77295@nixpkgs.nixlore.dev> <77295.patch.a1ee5cf70898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#issuecomment-572535848
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77295#discussion_r364708047
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool! I didn't manage to do this, because I do not have a lockfile in the repository. Seems like your PR works though.
+> diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
+> @@ -1,18 +1,16 @@
+> -{ stdenv, fetchurl, sqlite, ocaml, findlib, ocamlbuild, pkgconfig }:
+> +{ stdenv, fetchurl, sqlite, ocaml, pkgconfig, dune-configurator, buildDune2Package }:
 
-Awesome! Keep me posted!
+```suggestion
+{ lib, fetchurl, sqlite, pkgconfig, buildDunePackage }:
+```
