@@ -1,35 +1,58 @@
-From: "ktrsoft" <ktrsoft@users.noreply.github.com>
+From: "Timma" <TimmaReddy.Kunduru@target.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.avro-python3: init at 1.8.2
-Date: Thu, 09 Jan 2020 15:13:06 +0000
-Message-ID: <77379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.avro-python3: init at 1.8.2
+Date: Thu, 09 Jan 2020 15:13:07 +0000
+Message-ID: <77379.patch.4d95c5fc538e@nixpkgs.nixlore.dev>
+In-Reply-To: <77379@nixpkgs.nixlore.dev>
+References: <77379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77379/commits/4d95c5fc538ebb109ae9d1c92916085430dedf63
 X-GitHub-Login: ktrsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77379
-base-commit: 3d67d0284d06966fb86d10f723737d5ec75e03e9
+ .../python-modules/avro-python3/default.nix   | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/avro-python3/default.nix
+
+diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
+new file mode 100644
+index 000000000000..166456023bd9
+--- /dev/null
++++ b/pkgs/development/python-modules/avro-python3/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k }:
++
++buildPythonPackage rec {
++  pname = "avro-python3";
++  version = "1.8.2";
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "f82cf0d66189600b1e6b442f650ad5aca6c189576723dcbf6f9ce096eab81bd6";
++  };
++
++  doCheck = false;        # No such file or directory: './run_tests.py
++
++  meta = with stdenv.lib; {
++    description = "A serialization and RPC framework";
++    homepage = https://pypi.python.org/pypi/avro-python3/;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ada5daa000b9..44183268e04d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1665,6 +1665,8 @@ in {
+ 
+   avro3k = callPackage ../development/python-modules/avro3k {};
+ 
++  avro-python3 = callPackage ../development/python-modules/avro-python3 {};
++
+   aws-lambda-builders = callPackage ../development/python-modules/aws-lambda-builders { };
+ 
+   python-slugify = callPackage ../development/python-modules/python-slugify { };
