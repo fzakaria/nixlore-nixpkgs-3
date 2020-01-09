@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Apply `disabledModules` recursively
-Date: Thu, 09 Jan 2020 16:16:40 +0000
-Message-ID: <76857.rc364830278@nixpkgs.nixlore.dev>
-In-Reply-To: <76857.patch.de5f73d434dd@nixpkgs.nixlore.dev>
-References: <76857@nixpkgs.nixlore.dev> <76857.patch.de5f73d434dd@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2020 16:27:07 +0000
+Message-ID: <76857.rc364836063@nixpkgs.nixlore.dev>
+In-Reply-To: <76857.rc364830278@nixpkgs.nixlore.dev>
+References: <76857@nixpkgs.nixlore.dev> <76857.rc364830278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r364830278
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76857#discussion_r364836063
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          unifyModuleSyntax fallbackFile fallbackKey (applyIfFunction fallbackKey m args)
 > +        else loadModule args (toString m) (toString m) (import m);
 
-This allows a module file to consist of a path to be imported. That doesn't seem very useful, yet introduces infinite recursion as a failure mode here. Calling `unifyModuleSyntax` directly doesn't seem so bad.
+Yeah, doesn't seem too bad with a bit of duplication. Did that
