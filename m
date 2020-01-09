@@ -1,15 +1,19 @@
-From: "sorpaas" <sorpaas@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Telegraf extraConfig is not recursively merged
-Date: Wed, 01 Jan 2020 01:05:32 +0000
-Message-ID: <32217.c570011475@nixpkgs.nixlore.dev>
-In-Reply-To: <32217@nixpkgs.nixlore.dev>
-References: <32217@nixpkgs.nixlore.dev>
+Subject: Re: Build wineWow by default
+Date: Thu, 09 Jan 2020 20:29:58 +0000
+Message-ID: <32435.c572741214@nixpkgs.nixlore.dev>
+In-Reply-To: <32435@nixpkgs.nixlore.dev>
+References: <32435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32217#issuecomment-570011475
-X-GitHub-Login: sorpaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32435#issuecomment-572741214
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What would break if we simply change `types.attrs` to use `lib.recursiveUpdate`? I believe that should just work and fix this issue?
+Hi, I'm currently using `(wineStaging.override { wineBuild = "wineWow"; })` as explained on https://nixos.wiki/wiki/Wine but that rebuilds Wine from source on every update which takes forever.
+
+Is this still the right way to do it?
+
+What's the difference between this and the `wineWowPackages.staging` mentioned above?
