@@ -1,31 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib/types: Allow paths as submodule values
-Date: Thu, 09 Jan 2020 17:24:27 +0000
-Message-ID: <76861.c572665814@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2020 17:28:03 +0000
+Message-ID: <76861.c572667152@nixpkgs.nixlore.dev>
 In-Reply-To: <76861@nixpkgs.nixlore.dev>
 References: <76861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76861#issuecomment-572665814
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76861#issuecomment-572667152
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil still nope. I've cloned your branched and checked that paths don't work either:
-```
-[danbst@station:~/dev/nixpkgs-pr-76861]$ nix eval '(with import ./lib; (evalModules { 
-  modules = [ 
-   { 
-    options.bla = mkOption { 
-        type = with types; submodule (mkMerge [ ./dummy.nix ]); 
-    }; 
-   }  
-   { bla = {}; } 
-  ]; }
-).config.bla
-)'
-error: value is a path while a set was expected, at /home/danbst/dev/nixpkgs-pr-76861/lib/modules.nix:208:25
-(use '--show-trace' to show detailed location information)
-```
-And yes, if I remove `mkMerge` it works.
+Ah I didn't pay attention to the code, no that doesn't work because `mkMerge` isn't supposed to be used for option types, it's only for the `config` section. Your example without `mkMerge` already worked previously indeed. This change is only for the cases like the example I showed (assigning submodules in the config section)
