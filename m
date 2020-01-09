@@ -1,30 +1,21 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway: 1.2 -> 1.4, wlroots: 0.8.1 -> 0.10.0
-Date: Thu, 09 Jan 2020 17:07:34 +0000
-Message-ID: <76787.c572658985@nixpkgs.nixlore.dev>
-In-Reply-To: <76787@nixpkgs.nixlore.dev>
-References: <76787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/types: Allow paths as submodule values
+Date: Thu, 09 Jan 2020 17:11:33 +0000
+Message-ID: <76861.c572660551@nixpkgs.nixlore.dev>
+In-Reply-To: <76861@nixpkgs.nixlore.dev>
+References: <76861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787#issuecomment-572658985
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76861#issuecomment-572660551
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now crashes with:
+@danbst as much as I'd like `either` to be an algebraic sum type, it isn't. It's an untagged union with untagged union problems.
 
-```
-2020-01-09 18:01:29 - [EGL] command: eglInitialize, error: 0x3001, message: "DRI2: failed to add configs"
-2020-01-09 18:01:29 - [EGL] command: eglInitialize, error: 0x3001, message: "eglInitialize"
-2020-01-09 18:01:29 - [render/egl.c:190] Failed to initialize EGL
-2020-01-09 18:01:29 - [EGL] command: eglMakeCurrent, error: 0x3008, message: "Invalid display (nil)"
-2020-01-09 18:01:29 - [render/wlr_renderer.c:221] Could not initialize EGL
-2020-01-09 18:01:29 - [backend/drm/renderer.c:40] Failed to create EGL/WLR renderer
-2020-01-09 18:01:29 - [backend/drm/backend.c:203] Failed to initialize renderer
-2020-01-09 18:01:29 - [backend/backend.c:198] Failed to open DRM device 9
-2020-01-09 18:01:29 - [backend/backend.c:343] Failed to open any DRM device
-2020-01-09 18:01:29 - [sway/server.c:47] Unable to create backend
-```
+> Also, because a mathematical union discards duplicates, if more than one field of the union can take on a single common value, it is impossible to tell from the value alone which field was last written.
+ -- wikipedia
 
-For both 1.3-rc1 and 1.3-rc2. 1.2 works fine.
+`either` should have been called `union`.
+"Either" is commonly used for tagged unions, in Haskell, Scala, Purescript and a bunch of languages and libraries. It should have been avoided.
