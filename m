@@ -1,15 +1,20 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 19.3.1 -> 19.4.0
-Date: Thu, 09 Jan 2020 20:42:46 +0000
-Message-ID: <77117.merged.1578602566@nixpkgs.nixlore.dev>
-In-Reply-To: <77117@nixpkgs.nixlore.dev>
-References: <77117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gede: 2.14.1 -> 2.15.1
+Date: Thu, 09 Jan 2020 20:45:05 +0000
+Message-ID: <77305.rc364951558@nixpkgs.nixlore.dev>
+In-Reply-To: <77305.patch.5aac98852e09@nixpkgs.nixlore.dev>
+References: <77305@nixpkgs.nixlore.dev> <77305.patch.5aac98852e09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77305#discussion_r364951558
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f603e61097d558a8bd662f0bc8fc09fd117008d5.
+> diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
+> @@ -1,17 +1,17 @@
+> -{ stdenv, fetchurl, makeWrapper, python, qmake, ctags, gdb }:
+> +{ stdenv, fetchurl, makeWrapper, python, qmake, ctags, gdb, wrapQtAppsHook }:
+
+Instead of using the `wrapQtAppsHook` would using QT's `mkDerivation` work better here?
