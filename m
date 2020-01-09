@@ -1,17 +1,40 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/powertop: wait for hardware to initialize
-Date: Thu, 09 Jan 2020 12:34:47 +0000
-Message-ID: <77364.r340488865@nixpkgs.nixlore.dev>
-In-Reply-To: <77364@nixpkgs.nixlore.dev>
-References: <77364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ultrastardx: 2017.8.0 -> 2019-01-07
+Date: Thu, 09 Jan 2020 12:38:40 +0000
+Message-ID: <77365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77364#pullrequestreview-340488865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77365
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+follow up of the fix provided in https://github.com/UltraStar-Deluxe/USDX/issues/462
+to use pkg-config to find lua.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+cc @vcunat https://github.com/NixOS/nixpkgs/commit/fbda7ca802b
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77365
+base-commit: 5a523d70f6537c292ebb8b6acb0716afde210736
