@@ -1,27 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: 2017.8.0 -> 2019-01-07
-Date: Thu, 09 Jan 2020 14:37:04 +0000
-Message-ID: <77365.rc364771715@nixpkgs.nixlore.dev>
-In-Reply-To: <77365.rc364763854@nixpkgs.nixlore.dev>
-References: <77365@nixpkgs.nixlore.dev> <77365.rc364763854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imag: init at 0.10.0
+Date: Thu, 09 Jan 2020 14:49:06 +0000
+Message-ID: <77362.c572594438@nixpkgs.nixlore.dev>
+In-Reply-To: <77362@nixpkgs.nixlore.dev>
+References: <77362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77365#discussion_r364771715
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#issuecomment-572594438
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
-> @@ -7,26 +7,24 @@ let
-> [...]
-> -    sqlite lua zlib libX11 libGLU libGL ffmpeg
-> +    lua sqlite zlib libX11 libGLU libGL ffmpeg
->    ];
->  
->  in stdenv.mkDerivation rec {
->    pname = "ultrastardx";
-> -  version = "2017.8.0";
-> +  version = "07012019";
+Possible yes, but I won't. 
 
-fixed as per the manual ``` If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23". ```
+I won't because imag is in 0.x.y-state, which basically means that it can be used, but should not be considered final/stable/whatever. Adding a Cargo.lock file to the repository would result in that file changed for every other commit, which is just too much noise for me.
+I will think about adding a Cargo.lock file to the repo for the 1.0.0 release, but not before that.
+
+We could argue, though, that adding a Cargo.lock file for the release branches (so v0.10.x for the latest release right now), could be an option.
