@@ -1,65 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geary crashes on startup
-Date: Thu, 09 Jan 2020 22:25:04 +0000
-Message-ID: <77397.c572785175@nixpkgs.nixlore.dev>
-In-Reply-To: <77397@nixpkgs.nixlore.dev>
-References: <77397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krop: Add wrapQtAppsHook.
+Date: Thu, 09 Jan 2020 22:30:02 +0000
+Message-ID: <77356.c572786822@nixpkgs.nixlore.dev>
+In-Reply-To: <77356@nixpkgs.nixlore.dev>
+References: <77356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77397#issuecomment-572785175
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77356#issuecomment-572786822
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Test setup 1:**
-
-foo.nix:
-```
-{ pkgs, ... }:
-
-{
-  users.users.pbb = {
-    initialPassword = "foobar";
-    isNormalUser = true;
-    packages = with pkgs; [
-      gnome3.geary
-    ];
-  };
-  services.xserver.enable = true;
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.displayManager.gdm.wayland = false;
-  services.xserver.desktopManager.gnome3.enable = true;
-}
-```
-
-$ nixos-rebuild build-vm -I nixos-config=foo.nix
-$ ./result/bin/run-nixos-vm -vga qxl
-
-Result: geary starts up fine
-
-
-**Test setup 2:**
-
-foo.nix:
-```
-{ pkgs, ... }:
-
-{
-  users.users.pbb = {
-    initialPassword = "foobar";
-    isNormalUser = true;
-    packages = with pkgs; [
-      gnome3.geary
-    ];
-  };
-  programs.sway.enable = true;
-}
-```
-
-$ nixos-rebuild build-vm -I nixos-config=foo.nix
-$ ./result/bin/run-nixos-vm -vga qxl
-
-Result:
-
-![screenshot](https://user-images.githubusercontent.com/3250809/72109911-3d20d080-3337-11ea-9c8f-2a20b0ed6226.png)
+The change is based on this PR & changed line for anki: https://github.com/NixOS/nixpkgs/pull/66796/commits/39028ee8a760bcd02d0c6a545cd63baf2a2dc41a#diff-427d03e6e9235a5908b7370d6afb0917R164
