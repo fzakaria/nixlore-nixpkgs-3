@@ -1,32 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv: `dontFixLibtool = false` deactivates stripping
-Date: Thu, 09 Jan 2020 06:03:07 +0000
-Message-ID: <77289.c572403770@nixpkgs.nixlore.dev>
-In-Reply-To: <77289@nixpkgs.nixlore.dev>
-References: <77289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] bind: 9.14.8 -> 9.14.9
+Date: Thu, 09 Jan 2020 06:36:51 +0000
+Message-ID: <77345.c572413459@nixpkgs.nixlore.dev>
+In-Reply-To: <77345@nixpkgs.nixlore.dev>
+References: <77345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77289#issuecomment-572403770
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77345#issuecomment-572413459
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That does not sound right. Nix converts `false` to an empty string so it should not run.
-```nix
-{ pkgs ? import <nixpkgs> {} }:
+> (closes #75495).
 
-pkgs.runCommand "test-bool" {
-  dontFixLibtool = false;
-} ''
-  if [ -z "''${dontFixLibtool:-}" ]; then
-      echo "dontFixLibtool=''${dontFixLibtool:-} means fixing libtool"
-  else
-      echo "dontFixLibtool=''${dontFixLibtool:-} means not fixing libtool"
-  fi
-''
-```
-produces
-```
-dontFixLibtool= means fixing libtool
-```
+I don't think it should close that one, because this PR seems to be for is for 19.09, not `master`.
