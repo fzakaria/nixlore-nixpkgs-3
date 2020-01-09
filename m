@@ -1,37 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/create-azure.sh: run from anywhere
-Date: Thu, 09 Jan 2020 20:46:09 +0000
-Message-ID: <77394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/create-azure.sh: run from anywhere
+Date: Thu, 09 Jan 2020 20:46:10 +0000
+Message-ID: <77394.patch.2aa00adf6c94@nixpkgs.nixlore.dev>
+In-Reply-To: <77394@nixpkgs.nixlore.dev>
+References: <77394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77394/commits/2aa00adf6c948027c33e2c16a2329cf74996dd5c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm not really sure how the line directly after ended up with this, but this line didn't...
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+I'm not really sure how the line directly after ended up with this,
+but this line didn't...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77394
-base-commit: f603e61097d558a8bd662f0bc8fc09fd117008d5
+ nixos/maintainers/scripts/azure/create-azure.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/maintainers/scripts/azure/create-azure.sh b/nixos/maintainers/scripts/azure/create-azure.sh
+index 2b22cb536619..0558f8dfffcb 100755
+--- a/nixos/maintainers/scripts/azure/create-azure.sh
++++ b/nixos/maintainers/scripts/azure/create-azure.sh
+@@ -1,6 +1,6 @@
+-#! /bin/sh -e
++#! /bin/sh -eu
+ 
+-export NIX_PATH=nixpkgs=../../../..
++export NIX_PATH=nixpkgs=$(dirname $(readlink -f $0))/../../../..
+ export NIXOS_CONFIG=$(dirname $(readlink -f $0))/../../../modules/virtualisation/azure-image.nix
+ export TIMESTAMP=$(date +%Y%m%d%H%M)
+ 
