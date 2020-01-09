@@ -1,49 +1,40 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ultrastardx: 2017.8.0 -> 2019-01-07
-Date: Thu, 09 Jan 2020 12:38:41 +0000
-Message-ID: <77365.patch.103dd65c909b@nixpkgs.nixlore.dev>
-In-Reply-To: <77365@nixpkgs.nixlore.dev>
-References: <77365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] libxml2: add patch for CVE-2019-19956
+Date: Thu, 09 Jan 2020 12:39:58 +0000
+Message-ID: <77366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77365/commits/103dd65c909b5591df7d4193f2320e72e78461f5
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77366
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-follow up of the fix provided in https://github.com/UltraStar-Deluxe/USDX/issues/462
-to use pkg-config to find lua.
----
- pkgs/games/ultrastardx/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+#### Motivation for this change
+See https://github.com/NixOS/nixpkgs/issues/77265
 
-diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
-index 1c40d8f5800f..feaf6cabf32a 100644
---- a/pkgs/games/ultrastardx/default.nix
-+++ b/pkgs/games/ultrastardx/default.nix
-@@ -12,21 +12,19 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "ultrastardx";
--  version = "2017.8.0";
-+  version = "unstable-2019-01-07";
-   src = fetchFromGitHub {
-     owner = "UltraStar-Deluxe";
-     repo = "USDX";
--    rev = "v${version}";
--    sha256 = "1zp0xfwzci3cjmwx3cprcxvm60cik5cvhvrz9n4d6yb8dv38nqzm";
-+    rev = "3df142590f29db1505cc58746af9f8cf7cb4a6a5";
-+    sha256 = "EpwGKK9B8seF7gRwo3kCeSzFQQW1p8rP4HXeu8/LoyA=";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
-   buildInputs = [ fpc libpng ] ++ sharedLibs;
- 
--  # https://github.com/UltraStar-Deluxe/USDX/issues/462
-   postPatch = ''
-     substituteInPlace src/config.inc.in \
--      --subst-var-by lua_LIB_NAME liblua.so \
-       --subst-var-by libpcre_LIBNAME libpcre.so.1
-   '';
- 
+Updating libxml2-2.9.9 to 2.9.10 on 19.09 seems to be too intrusive (https://github.com/NixOS/nixpkgs/pull/73178).
+
+May also warrant backport to 19.03.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth @edolstra @NixOS/security-notifications
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77366
+base-commit: 9175907322ef1f8acf8289534c2462c92db886ce
