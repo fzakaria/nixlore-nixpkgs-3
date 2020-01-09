@@ -1,36 +1,39 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cni-plugins: v0.8.3 -> v0.8.4
-Date: Thu, 09 Jan 2020 13:29:15 +0000
-Message-ID: <77368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cni-plugins: v0.8.3 -> v0.8.4
+Date: Thu, 09 Jan 2020 13:29:16 +0000
+Message-ID: <77368.patch.acd334c5b6ff@nixpkgs.nixlore.dev>
+In-Reply-To: <77368@nixpkgs.nixlore.dev>
+References: <77368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77368/commits/acd334c5b6ff10c78afc8ed9144dc02d2a9ce11f
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Update CNI plugins to the latest version.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @cstrahan
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77368
-base-commit: 80f1d9a7f254327bb7b81d24eae715163425d358
+ pkgs/applications/networking/cluster/cni/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+index d0186fb9b4c0..39c3b9f65072 100644
+--- a/pkgs/applications/networking/cluster/cni/plugins.nix
++++ b/pkgs/applications/networking/cluster/cni/plugins.nix
+@@ -1,13 +1,13 @@
+ { stdenv, lib, fetchFromGitHub, go, removeReferencesTo, buildGoPackage }:
+ buildGoPackage rec {
+   pname = "cni-plugins";
+-  version = "0.8.3";
++  version = "0.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "containernetworking";
+     repo = "plugins";
+     rev = "v${version}";
+-    sha256 = "0dc4fs08x4x518yhgvq3drjvansnc0cb8rm4h5wiw7k3whjii3cd";
++    sha256 = "02kz6y3klhbriybsskn4hmldwli28cycnp2klsm2x0y9c73iczdp";
+   };
+ 
+   goDeps = ./plugins-deps.nix;
