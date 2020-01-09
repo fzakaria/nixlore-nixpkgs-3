@@ -1,27 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.coordinates: init at 0.4.0
-Date: Thu, 09 Jan 2020 02:07:34 +0000
-Message-ID: <77335.rc364530815@nixpkgs.nixlore.dev>
-In-Reply-To: <77335.rc364516021@nixpkgs.nixlore.dev>
-References: <77335@nixpkgs.nixlore.dev> <77335.rc364516021@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2020 02:10:08 +0000
+Message-ID: <77335.r340254780@nixpkgs.nixlore.dev>
+In-Reply-To: <77335@nixpkgs.nixlore.dev>
+References: <77335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77335#discussion_r364530815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77335#pullrequestreview-340254780
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coordinates/default.nix b/pkgs/development/python-modules/coordinates/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "1zha594rshjg3qjq9mrai2hfldya282ihasp2i3km7b2j4gjdw2b";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
-> +
-> +  checkPhase = ''
-> +    pytest tests/
+Approved.
 
-in most cases, the explicit hooks aren't super necessary
+diff LGTM
+commits LGTM
+has tests :+1: 
+
+```
+[4 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77335
+2 package were built:
+python37Packages.coordinates python38Packages.coordinates
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
