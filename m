@@ -1,17 +1,15 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
-Date: Wed, 08 Jan 2020 21:56:47 +0000
-Message-ID: <68938.c572276113@nixpkgs.nixlore.dev>
-In-Reply-To: <68938@nixpkgs.nixlore.dev>
-References: <68938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ihatemoney: init at 4.1 plus module and test
+Date: Thu, 09 Jan 2020 02:50:07 +0000
+Message-ID: <68973.c572358019@nixpkgs.nixlore.dev>
+In-Reply-To: <68973@nixpkgs.nixlore.dev>
+References: <68973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#issuecomment-572276113
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68973#issuecomment-572358019
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The next version is out.
-
-I needed to rebase onto master because `update-source-versions` wasn't working on the old branch anymore.
+@ofborg build nixosTests.ihatemoney
