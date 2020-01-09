@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorri: unstable-2019-10-30 -> unstable-2020-01-09
-Date: Thu, 09 Jan 2020 16:50:05 +0000
-Message-ID: <77380.rc364849373@nixpkgs.nixlore.dev>
-In-Reply-To: <77380.patch.c976dc165b69@nixpkgs.nixlore.dev>
-References: <77380@nixpkgs.nixlore.dev> <77380.patch.c976dc165b69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Port elk initdb kafka
+Date: Thu, 09 Jan 2020 16:50:14 +0000
+Message-ID: <77303.c572651147@nixpkgs.nixlore.dev>
+In-Reply-To: <77303@nixpkgs.nixlore.dev>
+References: <77303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77380#discussion_r364849373
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77303#issuecomment-572651147
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
-> @@ -27,19 +27,19 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
->    BUILD_REV_COUNT = src.revCount or 1;
->    RUN_TIME_CLOSURE = pkgs.callPackage ./runtime.nix {};
->  
->    nativeBuildInputs = with pkgs; [ nix direnv which ];
->    buildInputs =
-> -    stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security ];
-> +    [ pkgs.rustPackages.rustfmt ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security ];
+>  Also, it might make sense to just include this with the other postgresql tests.
 
-Is that a native build input?
+Do you mean including in the sense of grouping it into another existing postgres test file or giving it a similar name like the others?
