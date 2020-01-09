@@ -1,32 +1,54 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calls: unstable-2019-10-29 -> 0.1.1
-Date: Thu, 09 Jan 2020 14:20:20 +0000
-Message-ID: <77375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calls: unstable-2019-10-29 -> 0.1.1
+Date: Thu, 09 Jan 2020 14:20:21 +0000
+Message-ID: <77375.patch.1e3fbfbf5ef1@nixpkgs.nixlore.dev>
+In-Reply-To: <77375@nixpkgs.nixlore.dev>
+References: <77375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77375/commits/1e3fbfbf5ef109eafc0321f7408debf3fb4d0c7a
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77375
-base-commit: 5934692d6ace01ac304e13d1dedd174b0e78970f
+ pkgs/applications/networking/calls/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
+index 065f264f1529..d57775c3d8fa 100644
+--- a/pkgs/applications/networking/calls/default.nix
++++ b/pkgs/applications/networking/calls/default.nix
+@@ -14,6 +14,7 @@
+ , libpeas
+ , dbus
+ , vala
++, wrapGAppsHook
+ , xorg
+ , xvfb_run
+ , libxml2
+@@ -21,13 +22,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "calls";
+-  version = "unstable-2019-10-29";
++  version = "0.1.1";
+ 
+   src = fetchFromGitLab {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = "calls";
+-    rev = "9fe575053d8f01c3a76a6c20d39f0816166d5afd";
++    rev = "v${version}";
+     sha256 = "01inx4mvrzvklwrfryw5hw9p89v8cn78m3qmv97g7a3v0h5c0n35";
+   };
+ 
+@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
+     pkgconfig
+     desktop-file-utils
+     vala
++    wrapGAppsHook
+   ];
+ 
+   buildInputs = [
