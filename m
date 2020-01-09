@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ultrastardx: 2017.8.0 -> 2019-01-07
-Date: Thu, 09 Jan 2020 12:38:40 +0000
-Message-ID: <77365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ultrastardx: 2017.8.0 -> 2019-01-07
+Date: Thu, 09 Jan 2020 12:38:41 +0000
+Message-ID: <77365.patch.103dd65c909b@nixpkgs.nixlore.dev>
+In-Reply-To: <77365@nixpkgs.nixlore.dev>
+References: <77365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77365/commits/103dd65c909b5591df7d4193f2320e72e78461f5
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 follow up of the fix provided in https://github.com/UltraStar-Deluxe/USDX/issues/462
 to use pkg-config to find lua.
-
-cc @vcunat https://github.com/NixOS/nixpkgs/commit/fbda7ca802b
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77365
-base-commit: 5a523d70f6537c292ebb8b6acb0716afde210736
+ pkgs/games/ultrastardx/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
+index 1c40d8f5800f..feaf6cabf32a 100644
+--- a/pkgs/games/ultrastardx/default.nix
++++ b/pkgs/games/ultrastardx/default.nix
+@@ -12,21 +12,19 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "ultrastardx";
+-  version = "2017.8.0";
++  version = "unstable-2019-01-07";
+   src = fetchFromGitHub {
+     owner = "UltraStar-Deluxe";
+     repo = "USDX";
+-    rev = "v${version}";
+-    sha256 = "1zp0xfwzci3cjmwx3cprcxvm60cik5cvhvrz9n4d6yb8dv38nqzm";
++    rev = "3df142590f29db1505cc58746af9f8cf7cb4a6a5";
++    sha256 = "EpwGKK9B8seF7gRwo3kCeSzFQQW1p8rP4HXeu8/LoyA=";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [ fpc libpng ] ++ sharedLibs;
+ 
+-  # https://github.com/UltraStar-Deluxe/USDX/issues/462
+   postPatch = ''
+     substituteInPlace src/config.inc.in \
+-      --subst-var-by lua_LIB_NAME liblua.so \
+       --subst-var-by libpcre_LIBNAME libpcre.so.1
+   '';
+ 
