@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasm: 1.73.18 -> 1.73.21
-Date: Thu, 09 Jan 2020 10:54:35 +0000
-Message-ID: <76245.merged.1578567275@nixpkgs.nixlore.dev>
-In-Reply-To: <76245@nixpkgs.nixlore.dev>
-References: <76245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 0.100.3 -> 0.103.2
+Date: Thu, 09 Jan 2020 11:06:05 +0000
+Message-ID: <76088.c572512218@nixpkgs.nixlore.dev>
+In-Reply-To: <76088@nixpkgs.nixlore.dev>
+References: <76088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76245
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76088#issuecomment-572512218
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2724879621a18a219df0ad73680c1ad09efee79d.
+Tests do not all work since there is a problem the authentication (I assume there is no user set up). However given that the package in master is broken anyway, this PR is still an improvement.
