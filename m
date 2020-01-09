@@ -1,47 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] azure-cli: 2.0.78 -> 2.0.79
-Date: Thu, 09 Jan 2020 17:53:50 +0000
-Message-ID: <77382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python27Packages.azure-mgmt-iotcentral: 1.0.0 -> 2.0.0
+Date: Thu, 09 Jan 2020 17:53:51 +0000
+Message-ID: <77382.patch.16f5fbf821f7@nixpkgs.nixlore.dev>
+In-Reply-To: <77382@nixpkgs.nixlore.dev>
+References: <77382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77382/commits/16f5fbf821f75f65d920e30d104aff8cdbae6e91
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #77184
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-python38Failure is due to aiohttp being broken
-```
-error: build of '/nix/store/9sa1vbr8g2x52hs7js0gfxnhg7589qv7-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/77382
-1 package failed to build:
-python38Packages.azure-mgmt-iotcentral
-
-3 package built:
-azure-cli python27Packages.azure-mgmt-iotcentral python37Packages.azure-mgmt-iotcentral
-```
-
+(cherry picked from commit 2b0e90c7186bdfcf952615a9ebebef6cc2c66378)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77382
-base-commit: 2603d15a4d2b90f3f1b4c878ad7b010f8dba7af4
+ .../python-modules/azure-mgmt-iotcentral/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
+index 22dac6794e4f..29069d71b88a 100644
+--- a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
+@@ -10,12 +10,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-iotcentral";
+-  version = "1.0.0";
++  version = "2.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "9aac88ed1f993965015f4e9986931fc08798e09d7b864928681a7cebff053de8";
++    sha256 = "1fql0j28d2r6slgabb7b438gdga513iskqh4al6c7dsmj1yzdzwa";
+   };
+ 
+   propagatedBuildInputs = [
