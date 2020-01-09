@@ -1,15 +1,18 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-theme: 3.34-1 -> 3.34-2
-Date: Thu, 09 Jan 2020 09:57:09 +0000
-Message-ID: <77317.merged.1578563829@nixpkgs.nixlore.dev>
-In-Reply-To: <77317@nixpkgs.nixlore.dev>
-References: <77317@nixpkgs.nixlore.dev>
+Subject: qutebrowser: update package to v1.9.0
+Date: Thu, 09 Jan 2020 09:57:44 +0000
+Message-ID: <77360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77317
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77360
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 082f16449d696e6e0bb06936ecb672ac93df04cf.
+qutebrowser v1.9.0 just came out. See https://github.com/qutebrowser/qutebrowser/releases/tag/v1.9.0
+
+This "issue" is simply to report that I'm working on updating the Nix package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77360
