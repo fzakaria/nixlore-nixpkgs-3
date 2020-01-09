@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: enable PGRP_PIPE when building on recent kernels as well #77055
-Date: Thu, 09 Jan 2020 08:33:56 +0000
-Message-ID: <77196.c572450317@nixpkgs.nixlore.dev>
-In-Reply-To: <77196@nixpkgs.nixlore.dev>
-References: <77196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [19.09] firefox: 72.0 -> 72.0.1
+Date: Thu, 09 Jan 2020 08:34:02 +0000
+Message-ID: <77349.r340355455@nixpkgs.nixlore.dev>
+In-Reply-To: <77349@nixpkgs.nixlore.dev>
+References: <77349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77196#issuecomment-572450317
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77349#pullrequestreview-340355455
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> requested a review from matthewbauer now
+Approved.
 
-sorry that one was unintentional, github UI threw me off :(
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
