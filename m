@@ -1,36 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brotab: init at 0.0.5
-Date: Thu, 09 Jan 2020 00:30:24 +0000
-Message-ID: <73777.rc364510344@nixpkgs.nixlore.dev>
-In-Reply-To: <73777.patch.d9935b1f717a@nixpkgs.nixlore.dev>
-References: <73777@nixpkgs.nixlore.dev> <73777.patch.d9935b1f717a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zplugin:init at 2.3
+Date: Thu, 09 Jan 2020 02:14:26 +0000
+Message-ID: <73764.rc364532064@nixpkgs.nixlore.dev>
+In-Reply-To: <73764.patch.e949b2709980@nixpkgs.nixlore.dev>
+References: <73764@nixpkgs.nixlore.dev> <73764.patch.e949b2709980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73777#discussion_r364510344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73764#discussion_r364532064
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/brotab/default.nix b/pkgs/tools/misc/brotab/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/shells/zsh/zplugin/default.nix b/pkgs/shells/zsh/zplugin/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  propagatedBuildInputs = with python.pkgs; [
-> +    requests
-> +    flask
-> +    requests
-> +    pytest
-> +    psutil
-> +  ];
+> +    install -m0755 git-process-output.zsh "$outdir"
 > +
+> +    # Zplugin autocompletion
+> +    installShellCompletion --zsh _zplugin
+> +
+> +    # Zplugin-module files
+> +    find zmodules/ -type d -exec install -dm 755 "{}" "$outdir/{}" \;
+> +    find zmodules/ -type f -exec install -m 744 "{}" "$outdir/{}" \;
 
-I would still like tests, this is what I came up with for the unit tests:
-
+should this preserve the same file structure?
 ```suggestion
-
-  # test_integration.py requires Chrome browser session
-  checkPhase = ''
-    ${python.interpreter} -m unittest brotab/tests/test_{brotab,utils}.py
-  '';
-  
+    find zmodules/ -type f -exec install -m 744 "{}" "$outdir/zmodules/{}" \;
 ```
