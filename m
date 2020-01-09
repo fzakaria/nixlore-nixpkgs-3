@@ -1,15 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obexftp: 0.24 -> 0.24.2
-Date: Thu, 09 Jan 2020 10:25:35 +0000
-Message-ID: <77161.merged.1578565535@nixpkgs.nixlore.dev>
-In-Reply-To: <77161@nixpkgs.nixlore.dev>
-References: <77161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imag: init at 0.10.0
+Date: Thu, 09 Jan 2020 10:28:17 +0000
+Message-ID: <77362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77161
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a2f323e00f42df0d5316ce545002d1d8e1b7a8.
+###### Motivation for this change
+https://imag-pim.org/blog/2019/12/24/imag-0-10-0/
+https://github.com/matthiasbeyer/imag/releases/tag/v0.10.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77362)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77362
+base-commit: fa838323dd7c9a8be5908748181ff9afbbd308eb
