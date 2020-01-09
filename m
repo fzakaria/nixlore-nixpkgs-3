@@ -1,22 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pam_gnupg: init at fbd75b7
-Date: Thu, 09 Jan 2020 10:01:47 +0000
-Message-ID: <77002.rc364650882@nixpkgs.nixlore.dev>
-In-Reply-To: <77002.patch.12faef6c34db@nixpkgs.nixlore.dev>
-References: <77002@nixpkgs.nixlore.dev> <77002.patch.12faef6c34db@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2020 10:01:55 +0000
+Message-ID: <77002.r340405825@nixpkgs.nixlore.dev>
+In-Reply-To: <77002@nixpkgs.nixlore.dev>
+References: <77002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77002#discussion_r364650882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77002#pullrequestreview-340405825
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -361,12 +361,15 @@ let
->            # We use try_first_pass the second time to avoid prompting password twice
->            (optionalString (cfg.unixAuth &&
->            (config.security.pam.enableEcryptfs
-> +	    || config.security.pam.enableGnupg
-
-It seems you are mixing tabs and spaces here because the columns do not align.
+Changes requested.
