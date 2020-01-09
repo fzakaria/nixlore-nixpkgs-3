@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.m3u8: init at 0.5.2
-Date: Thu, 09 Jan 2020 19:49:30 +0000
-Message-ID: <74110.c572725705@nixpkgs.nixlore.dev>
-In-Reply-To: <74110@nixpkgs.nixlore.dev>
-References: <74110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodelife: 0.8.7.105 -> 0.8.8.110 (+support for more archs)
+Date: Thu, 09 Jan 2020 20:41:49 +0000
+Message-ID: <74512.merged.1578602509@nixpkgs.nixlore.dev>
+In-Reply-To: <74512@nixpkgs.nixlore.dev>
+References: <74512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74110#issuecomment-572725705
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74512
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.m3u8 python37Packages.m3u8 python38Packages.m3u8
+Merged into master as db630cac1110504a62e1c5b523d802b427cfa0f9.
