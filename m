@@ -1,15 +1,36 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.ihatemoney: fix python2 test deps
-Date: Thu, 09 Jan 2020 19:37:27 +0000
-Message-ID: <77386.c572720471@nixpkgs.nixlore.dev>
-In-Reply-To: <77386@nixpkgs.nixlore.dev>
-References: <77386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obexfs: add missing bluez dep
+Date: Thu, 09 Jan 2020 19:42:48 +0000
+Message-ID: <77387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77386#issuecomment-572720471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77387
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.ihatemoney
+###### Motivation for this change
+noticed it was failing: https://hydra.nixos.org/build/109940494
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77387
+base-commit: 0726ab30f678988e8059c59734ee9c61e5980e1c
