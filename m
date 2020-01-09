@@ -1,25 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: Fix cross compilation for Android
-Date: Thu, 09 Jan 2020 12:08:12 +0000
-Message-ID: <76696.rc364704843@nixpkgs.nixlore.dev>
-In-Reply-To: <76696.rc364697850@nixpkgs.nixlore.dev>
-References: <76696@nixpkgs.nixlore.dev> <76696.rc364697850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 2.3.2 -> 2.3.3
+Date: Thu, 09 Jan 2020 12:55:42 +0000
+Message-ID: <76612.merged.1578574542@nixpkgs.nixlore.dev>
+In-Reply-To: <76612@nixpkgs.nixlore.dev>
+References: <76612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76696#discussion_r364704843
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76612
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -29,7 +29,9 @@ stdenv.mkDerivation rec {
->           # To be removed in coreutils-8.32.
->           ++ optional stdenv.hostPlatform.isMusl ./avoid-false-positive-in-date-debug-test.patch
->           # Fix compilation in musl-cross environments. To be removed in coreutils-8.32.
-> -         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch;
-> +         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch
-> +         # Fix compilation in android-cross environments. To be removed in coreutils-8.32.
-> +         ++ optional stdenv.hostPlatform.isAndroid ./coreutils-8.31-android-cross.patch;
-
-Done
+Merged into master as ef4296311d8d04698e07517aa829c0eb5392af49.
