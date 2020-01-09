@@ -1,15 +1,15 @@
-From: "curiousleo" <curiousleo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustPackages.clippy fails to compile: can't find crate fmt_macros
-Date: Thu, 09 Jan 2020 10:02:48 +0000
-Message-ID: <77358.c572485238@nixpkgs.nixlore.dev>
-In-Reply-To: <77358@nixpkgs.nixlore.dev>
-References: <77358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cachix: fix dependencies
+Date: Thu, 09 Jan 2020 10:05:56 +0000
+Message-ID: <77333.c572486737@nixpkgs.nixlore.dev>
+In-Reply-To: <77333@nixpkgs.nixlore.dev>
+References: <77333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77358#issuecomment-572485238
-X-GitHub-Login: curiousleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77333#issuecomment-572486737
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(_Very_ tangentially related: https://guix.gnu.org/blog/2018/bootstrapping-rust/, https://github.com/thepowersgang/mrustc)
+Seems to be fixed in https://github.com/NixOS/nixpkgs/pull/77336, cachix will get fixed tomorrow with #76982
