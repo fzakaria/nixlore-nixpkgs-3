@@ -1,15 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.7.3 -> 1.8.0
-Date: Thu, 09 Jan 2020 16:12:53 +0000
-Message-ID: <77371.c572632299@nixpkgs.nixlore.dev>
-In-Reply-To: <77371@nixpkgs.nixlore.dev>
-References: <77371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: 0.4.0 -> 0.4.1
+Date: Thu, 09 Jan 2020 16:20:08 +0000
+Message-ID: <77381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77371#issuecomment-572632299
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77381
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz do you also want to do the backport? :)
+###### Motivation for this change
+https://github.com/jwilm/alacritty/releases/tag/v0.4.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Mic92
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77381)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77381
+base-commit: 5a523d70f6537c292ebb8b6acb0716afde210736
