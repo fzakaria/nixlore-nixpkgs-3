@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update sha256 in python-hypothesis
-Date: Thu, 09 Jan 2020 17:36:22 +0000
-Message-ID: <77372.c572670279@nixpkgs.nixlore.dev>
-In-Reply-To: <77372@nixpkgs.nixlore.dev>
-References: <77372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 14.2.4 -> 14.2.5
+Date: Thu, 09 Jan 2020 17:39:06 +0000
+Message-ID: <77167.merged.1578591546@nixpkgs.nixlore.dev>
+In-Reply-To: <77167@nixpkgs.nixlore.dev>
+References: <77167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77372#issuecomment-572670279
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77167
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.requests python38Packages.requests
+Merged into master as 2603d15a4d2b90f3f1b4c878ad7b010f8dba7af4.
