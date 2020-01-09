@@ -1,17 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Port elk initdb kafka
-Date: Thu, 09 Jan 2020 16:50:14 +0000
-Message-ID: <77303.c572651147@nixpkgs.nixlore.dev>
-In-Reply-To: <77303@nixpkgs.nixlore.dev>
-References: <77303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: unstable-2019-10-30 -> unstable-2020-01-09
+Date: Thu, 09 Jan 2020 16:50:49 +0000
+Message-ID: <77380.rc364849796@nixpkgs.nixlore.dev>
+In-Reply-To: <77380.patch.c976dc165b69@nixpkgs.nixlore.dev>
+References: <77380@nixpkgs.nixlore.dev> <77380.patch.c976dc165b69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77303#issuecomment-572651147
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77380#discussion_r364849796
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Also, it might make sense to just include this with the other postgresql tests.
+> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+> @@ -27,19 +27,19 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -  cargoSha256 = "1daff4plh7hwclfp21hkx4fiflh9r80y2c7k2sd3zm4lmpy0jpfz";
+> +  cargoSha256 = "0k7l0zhk2vzf4nlwv4xr207irqib2dqjxfdjk1fprff84c4kblx8";
+>    doCheck = false;
+>  
+>    BUILD_REV_COUNT = src.revCount or 1;
+>    RUN_TIME_CLOSURE = pkgs.callPackage ./runtime.nix {};
+>  
+>    nativeBuildInputs = with pkgs; [ nix direnv which ];
 
-Do you mean including in the sense of grouping it into another existing postgres test file or giving it a similar name like the others?
+Also, this looks weird - why do we need `nix` and `direnv` as `nativeBuildInput`?
