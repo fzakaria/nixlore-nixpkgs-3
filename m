@@ -1,38 +1,26 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zerotierone: prevent systemd from changing MAC address
-Date: Thu, 09 Jan 2020 22:54:10 +0000
-Message-ID: <77405.patch.27b825365521@nixpkgs.nixlore.dev>
-In-Reply-To: <77405@nixpkgs.nixlore.dev>
-References: <77405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.defx-icons: init at 2019-11-03
+Date: Thu, 09 Jan 2020 23:02:24 +0000
+Message-ID: <77400.r340869632@nixpkgs.nixlore.dev>
+In-Reply-To: <77400@nixpkgs.nixlore.dev>
+References: <77400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77405/commits/27b8253655217f46532625d07fb8d4cdbd649489
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77400#pullrequestreview-340869632
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/zerotierone.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
-index 764af3846fe5..190ffdf4cad3 100644
---- a/nixos/modules/services/networking/zerotierone.nix
-+++ b/nixos/modules/services/networking/zerotierone.nix
-@@ -63,5 +63,15 @@ in
-     networking.firewall.allowedUDPPorts = [ cfg.port ];
- 
-     environment.systemPackages = [ cfg.package ];
-+
-+    # Prevent systemd from potentially changing the MAC address
-+    environment.etc."systemd/network/50-zerotier.link".text = ''
-+      [Match]
-+      OriginalName=zt*
-+
-+      [Link]
-+      AutoNegotiation=false
-+      MACAddressPolicy=none
-+    '';
-   };
- }
+diff LGTM
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77400
+1 package were built:
+vimPlugins.defx-icons
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
