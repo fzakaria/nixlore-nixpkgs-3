@@ -1,39 +1,66 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/modules: Fix store imports
-Date: Fri, 10 Jan 2020 03:16:49 +0000
-Message-ID: <77416.patch.e0ea5f4d9ba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/tests: Add test case for imports from derivations
+Date: Fri, 10 Jan 2020 03:16:50 +0000
+Message-ID: <77416.patch.2955e6bd260f@nixpkgs.nixlore.dev>
 In-Reply-To: <77416@nixpkgs.nixlore.dev>
 References: <77416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77416/commits/e0ea5f4d9ba5d8553fcadde487b57e6dbd1ff746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77416/commits/2955e6bd260f0b65a859a4a76ce532528afc5275
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes imports from the store not being possible, which was caused by
-https://github.com/NixOS/nixpkgs/pull/76857
-
-E.g. such a case:
-
-  imports = [ "${home-manager}/nixos" ];
 ---
- lib/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/tests/modules.sh                    |  5 ++++-
+ lib/tests/modules/import-from-store.nix | 17 +++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/modules/import-from-store.nix
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 38d6ac8cd916..559697b3d57e 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -151,8 +151,8 @@ rec {
-       filterModules = modulesPath: { disabled, modules }:
-         let
-           moduleKey = m: if isString m then toString modulesPath + "/" + m else toString m;
--          disabledKeys = listToAttrs (map (k: nameValuePair (moduleKey k) null) disabled);
--          keyFilter = filter (attrs: ! disabledKeys ? ${attrs.key});
-+          disabledKeys = map moduleKey disabled;
-+          keyFilter = filter (attrs: ! elem attrs.key disabledKeys);
-         in map (attrs: attrs.module) (builtins.genericClosure {
-           startSet = keyFilter modules;
-           operator = attrs: keyFilter attrs.modules;
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 2997fb1ada1b..79d90670fb53 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -12,7 +12,7 @@ evalConfig() {
+     local attr=$1
+     shift;
+     local script="import ./default.nix { modules = [ $@ ];}"
+-    nix-instantiate --timeout 1 -E "$script" -A "$attr" --eval-only --show-trace
++    nix-instantiate --timeout 1 -E "$script" -A "$attr" --eval-only --show-trace --read-write-mode
+ }
+ 
+ reportFailure() {
+@@ -183,6 +183,9 @@ checkConfigOutput "true" config.enable ./disable-recursive/{main.nix,disable-foo
+ checkConfigOutput "true" config.enable ./disable-recursive/{main.nix,disable-bar.nix}
+ checkConfigError 'The option .* defined in .* does not exist' config.enable ./disable-recursive/{main.nix,disable-foo.nix,disable-bar.nix}
+ 
++# Check that imports can depend on derivations
++checkConfigOutput "true" config.enable ./import-from-store.nix
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/import-from-store.nix b/lib/tests/modules/import-from-store.nix
+new file mode 100644
+index 000000000000..64e7ec2e388c
+--- /dev/null
++++ b/lib/tests/modules/import-from-store.nix
+@@ -0,0 +1,17 @@
++{ lib, ... }:
++let
++  drv = derivation {
++    name = "derivation";
++    system = builtins.currentSystem;
++    builder = "/bin/sh";
++    args = [ "-c" "echo {} > $out" ];
++  };
++in {
++
++  imports = [
++    "${drv}"
++    ./declare-enable.nix
++    ./define-enable.nix
++  ];
++
++}
