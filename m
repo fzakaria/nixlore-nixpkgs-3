@@ -1,31 +1,31 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.pylint-flask: init at 0.6
-Date: Fri, 10 Jan 2020 07:18:53 +0000
-Message-ID: <77424.patch.e01133b2ed1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.pylint-celery: init at 0.3
+Date: Fri, 10 Jan 2020 07:18:54 +0000
+Message-ID: <77424.patch.cbe09559979c@nixpkgs.nixlore.dev>
 In-Reply-To: <77424@nixpkgs.nixlore.dev>
 References: <77424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424/commits/e01133b2ed1c21f7561477398253c858636ac453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424/commits/cbe09559979c3c492afed9c394386066d3e772b3
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint-flask/default.nix   | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylint-flask/default.nix
+ .../python-modules/pylint-celery/default.nix  | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylint-celery/default.nix
 
-diff --git a/pkgs/development/python-modules/pylint-flask/default.nix b/pkgs/development/python-modules/pylint-flask/default.nix
+diff --git a/pkgs/development/python-modules/pylint-celery/default.nix b/pkgs/development/python-modules/pylint-celery/default.nix
 new file mode 100644
-index 000000000000..5077d07a936b
+index 000000000000..6bc7a93049e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylint-flask/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pylint-celery/default.nix
+@@ -0,0 +1,37 @@
 +{ buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, isPy3k
 +, lib
 +
@@ -34,26 +34,27 @@ index 000000000000..5077d07a936b
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pylint-flask";
-+  version = "0.6";
++  pname = "pylint-celery";
++  version = "0.3";
 +  disabled = !isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "05qmwgkpvaa5k05abqjxfbrfk3wpdqb8ph690z7bzxvb47i7vngl";
++  src = fetchFromGitHub {
++    owner = "PyCQA";
++    repo = pname;
++    rev = version;
++    sha256 = "05fhwraq12c2724pn4py1bjzy5rmsrb1x68zck73nlp5icba6yap";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pylint-plugin-utils
 +  ];
 +
-+  # Tests require a very old version of pylint
-+  #   also tests are only available at GitHub, with an old release tag
++  # Testing requires a very old version of pylint, incompatible with other dependencies
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "A Pylint plugin to analyze Flask applications";
-+    homepage = "https://github.com/jschaf/pylint-flask";
++    description = "A Pylint plugin to analyze Celery applications";
++    homepage = "https://github.com/PyCQA/pylint-celery";
 +    license = licenses.gpl2;
 +    maintainers = with maintainers; [
 +      kamadorueda
@@ -61,15 +62,15 @@ index 000000000000..5077d07a936b
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a3ba61e27d5c..f95d81c3c87e 100644
+index f95d81c3c87e..28d719858b8d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -4831,6 +4831,8 @@ in {
    pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
             else callPackage ../development/python-modules/pylint/1.9.nix { };
  
-+  pylint-flask = callPackage ../development/python-modules/pylint-flask { };
++  pylint-celery = callPackage ../development/python-modules/pylint-celery { };
 +
-   pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
+   pylint-flask = callPackage ../development/python-modules/pylint-flask { };
  
-   pyomo = callPackage ../development/python-modules/pyomo { };
+   pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
