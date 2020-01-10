@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trojita is broken on nixos-unstable
-Date: Fri, 10 Jan 2020 20:21:46 +0000
-Message-ID: <77296.c573190986@nixpkgs.nixlore.dev>
-In-Reply-To: <77296@nixpkgs.nixlore.dev>
-References: <77296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs wide: fix problematic urls
+Date: Fri, 10 Jan 2020 20:23:14 +0000
+Message-ID: <77468.c573191432@nixpkgs.nixlore.dev>
+In-Reply-To: <77468@nixpkgs.nixlore.dev>
+References: <77468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77296#issuecomment-573190986
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77468#issuecomment-573191432
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry Thank you!
+going to merge once ofborg's checkMeta finishes
