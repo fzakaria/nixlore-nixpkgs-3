@@ -1,33 +1,53 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-cool: init at 2018-01-11
-Date: Fri, 10 Jan 2020 19:20:33 +0000
-Message-ID: <77462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-cool: init at 2018-01-11
+Date: Fri, 10 Jan 2020 19:20:34 +0000
+Message-ID: <77462.patch.61bfd45ca79c@nixpkgs.nixlore.dev>
+In-Reply-To: <77462@nixpkgs.nixlore.dev>
+References: <77462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77462/commits/61bfd45ca79c4ffe4dcac27b5c77ebb1ed347555
 X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [vim-cool](https://github.com/romainl/vim-cool) plugin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77462
-base-commit: 5a437278d0d9c2db552163054582df113049d2cc
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 1dce69fc7c8d..d9d5ea845da1 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -3467,6 +3467,17 @@ let
+     };
+   };
+ 
++  vim-cool = buildVimPluginFrom2Nix {
++    pname = "vim-cool";
++    version = "2018-01-11";
++    src = fetchFromGitHub {
++      owner = "romainl";
++      repo = "vim-cool";
++      rev = "06918c36b3396af0bec1e87e748a5dba55be87b9";
++      sha256 = "099sbjdk944bnivqgqgbjplczfm3k84583ryrmpqf3lgrq6pl8wr";
++    };
++  };
++
+   vim-cpp-enhanced-highlight = buildVimPluginFrom2Nix {
+     pname = "vim-cpp-enhanced-highlight";
+     version = "2019-11-14";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 4dc1447a02d9..8026b425c8ff 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -366,6 +366,7 @@ rhysd/vim-grammarous
+ rhysd/vim-operator-surround
+ Rip-Rip/clang_complete
+ rodjek/vim-puppet
++romainl/vim-cool
+ ron89/thesaurus_query.vim
+ roxma/nvim-cm-racer
+ roxma/nvim-completion-manager
