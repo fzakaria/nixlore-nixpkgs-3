@@ -1,32 +1,95 @@
-From: "jtcoolen" <jtcoolen@users.noreply.github.com>
+From: "Julien Coolen" <jtcoolen@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonvpn-cli-ng: init at 2.2.0
-Date: Fri, 10 Jan 2020 00:02:54 +0000
-Message-ID: <77407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonvpn-cli-ng: init at 2.2.0
+Date: Fri, 10 Jan 2020 00:02:55 +0000
+Message-ID: <77407.patch.b45c4d2d88c9@nixpkgs.nixlore.dev>
+In-Reply-To: <77407@nixpkgs.nixlore.dev>
+References: <77407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77407/commits/b45c4d2d88c9ca2df1e8b10df18e39551762f143
 X-GitHub-Login: jtcoolen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR introduces a newer and enhanced version of the protonvpn-cli tool, written in Python (see https://github.com/ProtonVPN/protonvpn-cli-ng). 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77407
-base-commit: 7d3e3cdf84f3184c60cbd0b0bbd1c1127662568e
+ maintainers/maintainer-list.nix               | 10 ++++++
+ .../networking/protonvpn-cli-ng/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/networking/protonvpn-cli-ng/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dc0db933330c..bbcc07e1ae25 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3448,6 +3448,16 @@
+     githubId = 4611077;
+     name = "Raymond Gauthier";
+   };
++  jtcoolen = {
++    email = "jtcoolen@pm.me";
++    name = "Julien Coolen";
++    github = "jtcoolen";
++    githubId = 54635632;
++    keys = [{
++      longkeyid = "rsa4096/0x19642151C218F6F5";
++      fingerprint = "4C68 56EE DFDA 20FB 77E8  9169 1964 2151 C218 F6F5";
++    }];
++  };
+   jtobin = {
+     email = "jared@jtobin.io";
+     github = "jtobin";
+diff --git a/pkgs/applications/networking/protonvpn-cli-ng/default.nix b/pkgs/applications/networking/protonvpn-cli-ng/default.nix
+new file mode 100644
+index 000000000000..03d1a665273e
+--- /dev/null
++++ b/pkgs/applications/networking/protonvpn-cli-ng/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, lib, fetchFromGitHub, python3Packages, openvpn, dialog }:
++
++python3Packages.buildPythonApplication rec {
++  name = "protonvpn-cli-ng";
++  version = "2.2.0";
++
++  src = fetchFromGitHub {
++    owner = "protonvpn";
++    repo = "protonvpn-cli-ng";
++    rev = "v${version}";
++    sha256 = "11fvnnr5p3qdc4y10815jnydcjvxlxwkkq9kvaajg0yszq84rwkz";
++  };
++
++  propagatedBuildInputs = (with python3Packages; [
++      requests
++      docopt
++      setuptools
++      pythondialog
++    ]) ++ [
++      dialog
++      openvpn
++    ];
++
++  # No tests
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Linux command-line client for ProtonVPN";
++    homepage = "https://github.com/protonvpn/protonvpn-cli-ng";
++    maintainers = [ maintainers.jtcoolen ];
++    license = licenses.gpl3;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd59fa7bbd24..2c710c42e642 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20792,6 +20792,8 @@ in
+ 
+   protonvpn-cli = callPackage ../applications/networking/protonvpn-cli { };
+ 
++  protonvpn-cli-ng = callPackage ../applications/networking/protonvpn-cli-ng { };
++
+   ps2client = callPackage ../applications/networking/ps2client { };
+ 
+   psi = callPackage ../applications/networking/instant-messengers/psi { };
