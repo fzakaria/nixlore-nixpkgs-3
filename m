@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] firefoxPackages.icecat: mark as insecure
-Date: Fri, 10 Jan 2020 19:26:20 +0000
-Message-ID: <77464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxPackages.icecat: mark as insecure
+Date: Fri, 10 Jan 2020 19:26:21 +0000
+Message-ID: <77464.patch.7b5a1c9e4859@nixpkgs.nixlore.dev>
+In-Reply-To: <77464@nixpkgs.nixlore.dev>
+References: <77464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77464/commits/7b5a1c9e4859f4bd4b46689c5b62e3a49613bf42
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,22 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 It's based on 60.3.0, whose support ended around October 2019.
 
-master PR: #77463
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0e75514442205a4ec7e087652ae842a65b02b907)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77464
-base-commit: a4e4824e756fbe91f53f0db8475af839d3063ae7
+ pkgs/applications/networking/browsers/firefox/packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index f119772b737e..19a76ea56928 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -174,6 +174,7 @@ in {
+       ./no-buildconfig.patch
+       missing-documentation-patch
+     ];
++    meta.knownVulnerabilities = [ "Support ended around October 2019." ];
+   };
+ 
+   # Similarly to firefox-esr-52 above.
