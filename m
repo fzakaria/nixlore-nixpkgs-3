@@ -1,15 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please update Firefox to 72.0.1, Firefox ESR to 68.4.1 to fix a security vulnerability exploited in the wild (CVE-2019-17026)
-Date: Fri, 10 Jan 2020 16:17:58 +0000
-Message-ID: <77361.c573101730@nixpkgs.nixlore.dev>
-In-Reply-To: <77361@nixpkgs.nixlore.dev>
-References: <77361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: add passthru.providedSessions
+Date: Fri, 10 Jan 2020 16:19:23 +0000
+Message-ID: <77410.c573102251@nixpkgs.nixlore.dev>
+In-Reply-To: <77410@nixpkgs.nixlore.dev>
+References: <77410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77361#issuecomment-573101730
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77410#issuecomment-573102251
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you packport this to 19.09 as well? Also, we could think about dropping it from nixpkgs master entirely.
+@lovesegfault The i3 module uses `services.xserver.windowManager.session`, and this is needed only when using `sessionPackages`.
+
+I did compose a response of how I think this should/can be done, but because you need to hardcode `Exec` and `TryExec` in the session files and support `cfg.package`, it's easier to just generate these.
+
+Though I did notice some things that are not so great in the `i3` module
+
+1. deprecate `services.xserver.windowManager.i3.extraSessionCommands`
+```
+(mkRenamedOptionModule
+  [ "services" "xserver" "windowManager" "i3" "extraSessionCommands" ]
+  [ "services" "xserver" "displayManager" "sessionCommands" ])
+```
+
+2. deprecate `services.xserver.windowManager.i3.extraPackages`
+
+This is literally an option to use `environment.systemPackages`, it would be better if there was an option to enable/disable these extraPackages that are like customization for i3 in NixOS.
