@@ -1,28 +1,27 @@
 From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mbed-cli: 1.9.1 -> 1.10.2
-Date: Fri, 10 Jan 2020 21:03:20 +0000
-Message-ID: <68947.rc365429267@nixpkgs.nixlore.dev>
-In-Reply-To: <68947.rc365428150@nixpkgs.nixlore.dev>
-References: <68947@nixpkgs.nixlore.dev> <68947.rc365428150@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2020 21:23:49 +0000
+Message-ID: <68947.rc365435767@nixpkgs.nixlore.dev>
+In-Reply-To: <68947.rc365426944@nixpkgs.nixlore.dev>
+References: <68947@nixpkgs.nixlore.dev> <68947.rc365426944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68947#discussion_r365429267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68947#discussion_r365435767
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mbed-os-tools/default.nix b/pkgs/development/python-modules/mbed-os-tools/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/tools/mbed-cli/default.nix b/pkgs/development/tools/mbed-cli/default.nix
+> @@ -1,22 +1,40 @@
 > [...]
+> -    sha256 = "1228plh55id03qywsw0ai88ypdpbh9iz18jfcyhn21pci7mj77fv";
+> +    sha256 = "150aldvj9msxdfdsn0mh2i706yiqp2h383ax9gmyn4nrfkf2yskz";
+>    };
+>  
+> +  buildInputs = [
+> +    git
+> +    mercurial
 > +  ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    homepage = https://github.com/ARMmbed/mbed-os-tools;
-> +    description = "List processing tools and functional utilities";
-> +    license = licenses.apache2;
 
-Thanks for such a quick review! :racing_car: 
-Didn't expect that :sweat_smile:, fixing these and updating the packages atm
+Tried removing them, but that did not work.
