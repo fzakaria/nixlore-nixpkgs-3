@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waybar: restart service
-Date: Fri, 10 Jan 2020 14:06:34 +0000
-Message-ID: <77392.c573048570@nixpkgs.nixlore.dev>
-In-Reply-To: <77392@nixpkgs.nixlore.dev>
-References: <77392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morph: 1.3.1 -> 1.4.0
+Date: Fri, 10 Jan 2020 14:09:31 +0000
+Message-ID: <77431.merged.1578665371@nixpkgs.nixlore.dev>
+In-Reply-To: <77431@nixpkgs.nixlore.dev>
+References: <77431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77392#issuecomment-573048570
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77431
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the root cause of the failure? I would prefer to solve it upstream than restarting and hoping for the best.
+Merged into master as f21a5ad683437c019fa448c6054908a843cc9f52.
