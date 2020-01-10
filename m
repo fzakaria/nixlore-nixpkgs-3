@@ -1,46 +1,79 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mxisd: use latest gradle
-Date: Fri, 10 Jan 2020 03:29:04 +0000
-Message-ID: <77417.patch.8ed9207b7e22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gradle: remove old versions
+Date: Fri, 10 Jan 2020 03:29:05 +0000
+Message-ID: <77417.patch.8337bb607c79@nixpkgs.nixlore.dev>
 In-Reply-To: <77417@nixpkgs.nixlore.dev>
 References: <77417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77417/commits/8ed9207b7e22435f52655ea2fdea7e8326519a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77417/commits/8337bb607c79070317adee4077461ba914589773
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mxisd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/build-managers/gradle/default.nix   | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  5 ---
+ 2 files changed, 39 deletions(-)
 
-diff --git a/pkgs/servers/mxisd/default.nix b/pkgs/servers/mxisd/default.nix
-index 4290d31870cc..c5841d4d1a85 100644
---- a/pkgs/servers/mxisd/default.nix
-+++ b/pkgs/servers/mxisd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, jre, git, gradle_4, perl, makeWrapper }:
-+{ stdenv, fetchFromGitHub, jre, git, gradle, perl, makeWrapper }:
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index a15eb2752317..f6fa53cfab05 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -72,38 +72,4 @@ rec {
+       sha256 = "0vhqxnk0yj3q9jam5w4kpia70i4h0q4pjxxqwynh3qml0vrcn9l6";
+     };
+   };
+-
+-  gradle_3_5 = gradleGen rec {
+-    name = "gradle-3.5.1";
+-    nativeVersion = "0.14";
+-
+-    src = fetchurl {
+-      url = "http://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "1y7fbhrdriclbs5ksxahi0aafsz760lalwyz8r4llysc5pskbkld";
+-    };
+-  };
+-
+-  gradle_2_14 = gradleGen rec {
+-    name = "gradle-2.14.1";
+-    nativeVersion = "0.10";
+-
+-    src = fetchurl {
+-      url = "http://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "0fggjxpsnakdaviw7bn2jmsl06997phlqr1251bjmlgjf7d1xing";
+-    };
+-  };
+-
+-  # Nix pkgs that depend on this old version:
+-  # pkgs/tools/security/jd-gui/default.nix
+-  # pkgs/servers/mxisd/default.nix
+-  # If these packages are updated, this old version can probably be removed
+-  gradle_2_5 = gradleGen rec {
+-    name = "gradle-2.5";
+-    nativeVersion = "0.10";
+-
+-    src = fetchurl {
+-      url = "http://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "0mc5lf6phkncx77r0papzmfvyiqm0y26x50ipvmzkcsbn463x59z";
+-    };
+-  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e7e7be157006..614369dbb7d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10119,12 +10119,7 @@ in
+     java = jdk;
+   };
+   gradle = res.gradleGen.gradle_latest;
+-  gradle_2_5 = res.gradleGen.gradle_2_5;
+-  gradle_2_14 = res.gradleGen.gradle_2_14;
+-  gradle_3_5 = res.gradleGen.gradle_3_5;
+   gradle_4_10 = res.gradleGen.gradle_4_10;
+-  gradle_2 = gradle_2_14;
+-  gradle_3 = gradle_3_5;
+   gradle_4 = gradle_4_10;
+   gradle_5 = res.gradleGen.gradle_5_6;
  
- let
-   name = "mxisd-${version}";
-@@ -16,7 +16,7 @@ let
-   deps = stdenv.mkDerivation {
-     name = "${name}-deps";
-     inherit src;
--    nativeBuildInputs = [ gradle_4 perl git ];
-+    nativeBuildInputs = [ gradle perl git ];
- 
-     buildPhase = ''
-       export MXISD_BUILD_VERSION=${rev}
-@@ -41,7 +41,7 @@ let
- in
- stdenv.mkDerivation {
-   inherit name src version;
--  nativeBuildInputs = [ gradle_4 perl makeWrapper ];
-+  nativeBuildInputs = [ gradle perl makeWrapper ];
-   buildInputs = [ jre ];
- 
-   patches = [ ./0001-gradle.patch ];
