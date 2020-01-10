@@ -1,25 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 1.8.15 -> 1.9.3
-Date: Fri, 10 Jan 2020 18:03:26 +0000
-Message-ID: <77453.rc365359647@nixpkgs.nixlore.dev>
-In-Reply-To: <77453.patch.1835ac1d791e@nixpkgs.nixlore.dev>
-References: <77453@nixpkgs.nixlore.dev> <77453.patch.1835ac1d791e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterbridge: 1.11.0 -> 1.16.3
+Date: Fri, 10 Jan 2020 18:04:23 +0000
+Message-ID: <77454.merged.1578679463@nixpkgs.nixlore.dev>
+In-Reply-To: <77454@nixpkgs.nixlore.dev>
+References: <77454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77453#discussion_r365359647
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77454
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-> @@ -140,9 +109,10 @@ mkDerivation rec {
->    installPhase = ''
->      install -Dm755 Telegram $out/bin/telegram-desktop
->  
-> -    mkdir -p $out/share/applications $out/share/kde4/services
-> +    mkdir -p $out/share/applications $out/share/kservices5 $out/share/metainfo
->      install -m444 "$src/lib/xdg/telegramdesktop.desktop" "$out/share/applications/telegram-desktop.desktop"
-> -    sed "s,/usr/bin,$out/bin,g" $archPatches/tg.protocol > $out/share/kde4/services/tg.protocol
-
-This is still needed in the upstream file, is not it?
+Merged into master as 4371ecb8a61f672b3bbf82fca32efbb418a3730f.
