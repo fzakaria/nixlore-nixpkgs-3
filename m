@@ -1,27 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rxvt-unicode: rewrite plugin system
-Date: Fri, 10 Jan 2020 15:35:45 +0000
-Message-ID: <77347.rc365292254@nixpkgs.nixlore.dev>
-In-Reply-To: <77347.patch.ef9a029700ba@nixpkgs.nixlore.dev>
-References: <77347@nixpkgs.nixlore.dev> <77347.patch.ef9a029700ba@nixpkgs.nixlore.dev>
+Subject: Re: rustPackages.clippy fails to compile: can't find crate fmt_macros
+Date: Fri, 10 Jan 2020 15:35:50 +0000
+Message-ID: <77358.c573083940@nixpkgs.nixlore.dev>
+In-Reply-To: <77358@nixpkgs.nixlore.dev>
+References: <77358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77347#discussion_r365292254
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77358#issuecomment-573083940
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/packages/urxvt.xml b/doc/builders/packages/urxvt.xml
-> @@ -0,0 +1,90 @@
-> [...]
-> +   will be used automatically.
-> +  </para>
-> +
-> +  <para>
-> +   To get a list of all the plugins available, open the Nix REPL and run
-> +   <programlisting>$ nix repl
-> +:l &lt;nixpkgs&gt;
-> +map (p: p.name) pkgs.rxvt-unicode.plugins
+> How does upstream build clippy?
 
-This is nice! Although I think it's worth mentioning that perhaps (not tested) shell completion (ZSH at least) may show the available plugins via `nix-env -iA nixpkgs.rxvt-unicode.plugins.<tab>`?
+Good question :) Looking into this, I filed https://github.com/rust-lang/rust-clippy/issues/5037.
+
+clippy is referenced from the rust repository as a submodule.
+- https://github.com/rust-lang/rust/blob/1.40.0/.gitmodules#L19-L21
+- https://github.com/rust-lang/rust/tree/1.40.0/src/tools
+
+The commit at which clippy is pinned in rust 1.40 is https://github.com/rust-lang/rust-clippy/commit/c8e3cfbdd997839c771ca32c7ac860fe95149a04. Interestingly, that commit actually [failed CI](https://travis-ci.com/rust-lang/rust-clippy/jobs/250265253), though I can't tell why.
