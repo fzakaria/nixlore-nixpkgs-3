@@ -1,20 +1,27 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] broot: 0.10.2 -> 0.11.8
-Date: Fri, 10 Jan 2020 17:44:46 +0000
-Message-ID: <77415.c573135646@nixpkgs.nixlore.dev>
-In-Reply-To: <77415@nixpkgs.nixlore.dev>
-References: <77415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: fix on darwin
+Date: Fri, 10 Jan 2020 17:45:39 +0000
+Message-ID: <77359.rc365352805@nixpkgs.nixlore.dev>
+In-Reply-To: <77359.rc365215891@nixpkgs.nixlore.dev>
+References: <77359@nixpkgs.nixlore.dev> <77359.rc365215891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77415#issuecomment-573135646
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77359#discussion_r365352805
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd recommend something like this:
-```
-  postPatch = ''
-    substituteInPlace src/verb_store.rs --replace '"/bin/' '"${coreutils}/bin/'
-  '';
-```
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -23,22 +24,53 @@ stdenv.mkDerivation rec {
+> [...]
+>      ++ optional colladaSupport opencollada;
+>  
+>    postPatch =
+> -    ''
+> +    if stdenv.isDarwin then ''
+> +      : > build_files/cmake/platform/platform_apple_xcode.cmake
+> +      substituteInPlace source/creator/CMakeLists.txt \
+> +        --replace '${"$"}{LIBDIR}/python' \
+
+Sorry, did not realize `'''` is also an escape sequence.
