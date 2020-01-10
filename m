@@ -1,30 +1,55 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert patch: add "doc" to ghc wrapper
-Date: Fri, 10 Jan 2020 14:25:00 +0000
-Message-ID: <77442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "haskell/with-packages-wrapper.nix: install "doc" outputs"
+Date: Fri, 10 Jan 2020 14:25:01 +0000
+Message-ID: <77442.patch.4a2aad0d3982@nixpkgs.nixlore.dev>
+In-Reply-To: <77442@nixpkgs.nixlore.dev>
+References: <77442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77442/commits/4a2aad0d39828b63cfb487da9faf3961b41d73e7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#76842. This change breaks `ghcWithHoogle`:
-
-~~~
-$ nix-build --no-out-link -E 'with import <nixpkgs> {}; haskellPackages.ghcWithHoogle (pkgs: with pkgs; [aeson cabal-plan])'
-these derivations will be built:
-  /nix/store/hq66xwgclahnv7qlhqhqxd9n81fv8f5s-ghc-8.6.5-with-packages.drv
-building '/nix/store/hq66xwgclahnv7qlhqhqxd9n81fv8f5s-ghc-8.6.5-with-packages.drv'...
-collision between `/nix/store/ds8hl24am8gmgx1dlzy7fmpjymdw5q99-uuid-types-1.0.3-doc/share/doc/uuid-types-1.0.3/html/uuid-types.haddock' and `/nix/store/v7lspi47i8xf8wkgqww4k3d1ps871ajd-uuid-types-1.0.3-doc/share/doc/uuid-types-1.0.3/html/uuid-types.haddock'
-builder for '/nix/store/hq66xwgclahnv7qlhqhqxd9n81fv8f5s-ghc-8.6.5-with-packages.drv' failed with exit code 255
-~~~
-
-Apparently, the change causes file conflicts that did not occur before.
-
-Ping @matthewbauer.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77442
-base-commit: e639d3e844d7385e977d31387e82e437616f8c3f
+ .../haskell-modules/with-packages-wrapper.nix      | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index 404fd0d94408..49beed8549db 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, ghc, llvmPackages, packages, buildEnv, makeWrapper
++{ lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
+ , withLLVM ? false
+ , postBuild ? ""
+ , ghcLibdir ? null # only used by ghcjs, when resolving plugins
+@@ -51,25 +51,15 @@ let
+                    ++ lib.optional stdenv.targetPlatform.isDarwin llvmPackages.clang);
+ in
+ if paths == [] && !withLLVM then ghc else
+-buildEnv {
++symlinkJoin {
+   # this makes computing paths from the name attribute impossible;
+   # if such a feature is needed, the real compiler name should be saved
+   # as a dedicated drv attribute, like `compiler-name`
+   name = ghc.name + "-with-packages";
+   paths = paths ++ [ghc];
+-  extraOutputsToInstall = ["doc"];
+   postBuild = ''
+     . ${makeWrapper}/nix-support/setup-hook
+ 
+-    # We make changes to ghc binaries in $out/bin. buildEnv gives a
+-    # symlink if only one of the paths has the subdirectory. If so,
+-    # we need to remove it for our new wrappers.
+-
+-    if [ -L "$out/bin" ]; then
+-      rm -f "$out/bin"
+-      mkdir -p "$out/bin"
+-    fi
+-
+     # wrap compiler executables with correct env variables
+ 
+     for prg in ${ghcCommand} ${ghcCommand}i ${ghcCommand}-${ghc.version} ${ghcCommand}i-${ghc.version}; do
