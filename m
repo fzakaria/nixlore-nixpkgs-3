@@ -1,37 +1,60 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib/customisation.nix: add addToPassthru
-Date: Fri, 10 Jan 2020 19:52:26 +0000
-Message-ID: <77466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] doc: add lib/customisation.nix to auto-generated docs
+Date: Fri, 10 Jan 2020 19:52:27 +0000
+Message-ID: <77466.patch.65b0cca951d2@nixpkgs.nixlore.dev>
+In-Reply-To: <77466@nixpkgs.nixlore.dev>
+References: <77466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77466/commits/65b0cca951d233ecc59707a7341e837b49ffdc65
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a small helper that adds a field to passthru, which is a common task. It fails with an assert message if the field already exists to prevent obvious mistakes.
-
-Adds the `customization.nix` file to the docstring manual generation, though the existing functions in customisation.nix are not accounted for at the moment.
-
-There’s a bit of xml tag reflow in one commit because of the doc makefile’s vanity.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77466
-base-commit: 15043153614836dad935f4e252b145d2b5610723
+ doc/doc-support/lib-function-docs.nix | 3 ++-
+ doc/functions/library.xml             | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+index 5199b949e7b8..0f871ee89937 100644
+--- a/doc/doc-support/lib-function-docs.nix
++++ b/doc/doc-support/lib-function-docs.nix
+@@ -1,6 +1,6 @@
+ # Generates the documentation for library functons via nixdoc. To add
+ # another library function file to this list, the include list in the
+-# file `doc/functions/library.xml` must also be updated.
++# file `../functions/library.xml` must also be updated.
+ 
+ { pkgs ? import ./.. {}, locationsXml }:
+ 
+@@ -21,6 +21,7 @@ with pkgs; stdenv.mkDerivation {
+     docgen trivial 'Miscellaneous functions'
+     docgen lists 'List manipulation functions'
+     docgen debug 'Debugging functions'
++    docgen customisation 'Manipulation of derivation functions'
+     docgen options 'NixOS / nixpkgs option handling'
+   '';
+ }
+diff --git a/doc/functions/library.xml b/doc/functions/library.xml
+index 6ffb944b5a60..559dcbde215f 100644
+--- a/doc/functions/library.xml
++++ b/doc/functions/library.xml
+@@ -14,7 +14,7 @@
+ 
+ <!-- These docs are generated via nixdoc. To add another generated
+       library function file to this list, the file
+-      `lib-function-docs.nix` must also be updated. -->
++      `../doc-support/lib-function-docs.nix` must also be updated. -->
+ 
+  <xi:include href="./library/generated/strings.xml" />
+ 
+@@ -24,5 +24,7 @@
+ 
+  <xi:include href="./library/generated/debug.xml" />
+ 
++ <xi:include href="./library/generated/customisation.xml" />
++
+  <xi:include href="./library/generated/options.xml" />
+ </section>
