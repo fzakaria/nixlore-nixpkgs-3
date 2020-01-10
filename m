@@ -1,45 +1,36 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/paperless: don't use deprecated types.loaOf
-Date: Fri, 10 Jan 2020 21:05:45 +0000
-Message-ID: <77470.patch.969ec071c512@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/paperless: fix tmpfiles rules
+Date: Fri, 10 Jan 2020 21:05:46 +0000
+Message-ID: <77470.patch.7b7dcf3a330b@nixpkgs.nixlore.dev>
 In-Reply-To: <77470@nixpkgs.nixlore.dev>
 References: <77470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77470/commits/969ec071c512b7652f7a956988ac4a0d81bef230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77470/commits/7b7dcf3a330bd6b0eeb05f4dd85b8ed6672447a7
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes a warning.
+Previously, the service expected the paperless user to have a group with
+the user's name. This is not necessarily the case for custom users.
 ---
- nixos/modules/services/misc/paperless.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/services/misc/paperless.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 3985dc0b303c..119dcebe019a 100644
+index 119dcebe019a..bfaf760fb836 100644
 --- a/nixos/modules/services/misc/paperless.nix
 +++ b/nixos/modules/services/misc/paperless.nix
-@@ -169,17 +169,15 @@ in
-     };
+@@ -123,9 +123,9 @@ in
+   config = mkIf cfg.enable {
  
-     users = optionalAttrs (cfg.user == defaultUser) {
--      users = [{
--        name = defaultUser;
-+      users.${defaultUser} = {
-         group = defaultUser;
-         uid = config.ids.uids.paperless;
-         home = cfg.dataDir;
--      }];
-+      };
- 
--      groups = [{
--        name = defaultUser;
-+      groups.${defaultUser} = {
-         gid = config.ids.gids.paperless;
--      }];
-+      };
-     };
-   };
- }
+     systemd.tmpfiles.rules = [
+-      "d '${cfg.dataDir}' - ${cfg.user} ${cfg.user} - -"
++      "d '${cfg.dataDir}' - ${cfg.user} ${config.users.users.${cfg.user}.group} - -"
+     ] ++ (optional cfg.consumptionDirIsPublic
+-      "d '${cfg.consumptionDir}' 777 ${cfg.user} ${cfg.user} - -"
++      "d '${cfg.consumptionDir}' 777 - - - -"
+       # If the consumption dir is not created here, it's automatically created by
+       # 'manage' with the default permissions.
+     );
