@@ -1,30 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxPackages.tor-browser*, tor-browser-bundle: remove
-Date: Fri, 10 Jan 2020 17:30:25 +0000
-Message-ID: <77452.rc365346928@nixpkgs.nixlore.dev>
-In-Reply-To: <77452.patch.1efaa03d95ec@nixpkgs.nixlore.dev>
-References: <77452@nixpkgs.nixlore.dev> <77452.patch.1efaa03d95ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/mailman: lots of big improvements
+Date: Fri, 10 Jan 2020 17:30:41 +0000
+Message-ID: <77444.c573130350@nixpkgs.nixlore.dev>
+In-Reply-To: <77444@nixpkgs.nixlore.dev>
+References: <77444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77452#discussion_r365346928
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77444#issuecomment-573130350
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -532,4 +532,9 @@ mapAliases ({
->  
->    # added 2019-10-28
->    gnatsd = nats-server;
-> +
-> +  # added 2020-01-10
-> +  tor-browser-bundle = throw "use tor-browser-bundle-bin instead.";
-> +  # added 2020-01-10
-> +  tor-browser-unwrapped = throw "use tor-browser-bundle-bin instead.";
+> related commits should probably be squashed, not really sure where to draw the line on the module commits, but 17 commits seems excessive if this is likely to be backported
 
-What if we set it up to issue a warning of some sort, and then automatically did the right thing? Also:
+-1 to squashing any of it. Would make it much more difficult to see what had changed.
 
-```suggestion
-  tor-browser-unwrapped = throw "tor-browser-unwrapped was removed because it was out of date and inadequately maintained. Please use tor-browser-bundle-bin instead. See #77452.";
-```
+I think it’s probably not worth backporting. There are security implications, but this is a big, breaking change, and it’s been like this for months…
