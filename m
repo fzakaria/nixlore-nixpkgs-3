@@ -1,78 +1,47 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] jd-gui: use gradle from nixpkgs
-Date: Fri, 10 Jan 2020 03:29:06 +0000
-Message-ID: <77417.patch.2e6053dade9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] jd-gui: 1.6.5 -> 1.6.6
+Date: Fri, 10 Jan 2020 03:29:07 +0000
+Message-ID: <77417.patch.eac17137817b@nixpkgs.nixlore.dev>
 In-Reply-To: <77417@nixpkgs.nixlore.dev>
 References: <77417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77417/commits/2e6053dade9ec03e2bb64d4e2b1ad352809a2255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77417/commits/eac17137817b150fc4345bb02d0c8581c355a9dd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds just fine with the packaged gradle, no reason to pull in
-another impure dependency.
 ---
- pkgs/tools/security/jd-gui/default.nix | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ pkgs/tools/security/jd-gui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/security/jd-gui/default.nix b/pkgs/tools/security/jd-gui/default.nix
-index 86b88638bd76..63672386987c 100644
+index 63672386987c..af88fd6270f4 100644
 --- a/pkgs/tools/security/jd-gui/default.nix
 +++ b/pkgs/tools/security/jd-gui/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, jre, jdk, makeDesktopItem, perl, writeText, runtimeShell }:
-+{ stdenv, fetchFromGitHub, jre, jdk, gradle, makeDesktopItem, perl, writeText, runtimeShell }:
+@@ -2,13 +2,13 @@
  
  let
    pname = "jd-gui";
-@@ -15,13 +15,11 @@ let
-     name = "${pname}-deps";
-     inherit src;
+-  version = "1.6.5";
++  version = "1.6.6";
  
--    nativeBuildInputs = [ jdk perl ];
--
--    patchPhase = "patchShebangs gradlew";
-+    nativeBuildInputs = [ jdk perl gradle ];
+   src = fetchFromGitHub {
+     owner = "java-decompiler";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0yn2xcwznig941pw2f3wi8ixz1wprxcn9wl0g2ggdzx51rfwgzzi";
++    sha256 = "010bd3q2m4jy4qz5ahdx86b5f558s068gbjlbpdhq3bhh4yrjy20";
+   };
  
-     buildPhase = ''
-       export GRADLE_USER_HOME=$(mktemp -d);
--      ./gradlew --no-daemon jar
-+      gradle --no-daemon jar
-     '';
- 
-     # Mavenize dependency paths
-@@ -30,12 +28,11 @@ let
-       find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
-         | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
-         | sh
--      cp -r $GRADLE_USER_HOME/wrapper $out
-     '';
+   deps = stdenv.mkDerivation {
+@@ -32,7 +32,7 @@ let
  
      outputHashAlgo = "sha256";
      outputHashMode = "recursive";
--    outputHash = "1s4p91iiyikrsgvpzkhw3jm5lsm0jpzp7iw7afdhhl9jm18igs70";
-+    outputHash = "1rbsi4i8xihsihkmxacgawlwjyixmhm2n9mn8ykv8595iyifzw6w";
+-    outputHash = "1rbsi4i8xihsihkmxacgawlwjyixmhm2n9mn8ykv8595iyifzw6w";
++    outputHash = "1qil12s0daxpxj5xj5dj6s2k89is0kiir2vcafkm3lasc41acmk3";
    };
  
    # Point to our local deps repo
-@@ -74,15 +71,11 @@ in stdenv.mkDerivation rec {
-   inherit pname version src;
-   name = "${pname}-${version}";
- 
--  nativeBuildInputs = [ jdk ];
--
--  patchPhase = "patchShebangs gradlew";
-+  nativeBuildInputs = [ jdk gradle ];
- 
-   buildPhase = ''
-     export GRADLE_USER_HOME=$(mktemp -d)
--    cp -r ${deps}/wrapper $GRADLE_USER_HOME
--    chmod u+w $GRADLE_USER_HOME/wrapper/dists/gradle*/*/*.lck
--    ./gradlew --offline --no-daemon --info --init-script ${gradleInit} jar
-+    gradle --offline --no-daemon --info --init-script ${gradleInit} jar
-   '';
- 
-   installPhase = let
