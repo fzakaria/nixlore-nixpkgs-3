@@ -1,17 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Thu, 21 Nov 2019 04:02:51 +0000
-Message-ID: <24711.c556910099@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: Re: MinGW-W64 cross-compilation bug roundup
+Date: Fri, 10 Jan 2020 23:29:39 +0000
+Message-ID: <24984.c573245624@nixpkgs.nixlore.dev>
+In-Reply-To: <24984@nixpkgs.nixlore.dev>
+References: <24984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-556910099
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-573245624
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eadwu I mean that I can have an xWayland window running off of the GPU in a Wayland compositor, like sway.
-
-Although EGLStreams is cool too
+SDL2 builds broken .la files, saying the application should look for a `.a` in `/nix/store/xxx/lib` instead of a `.dll` in `/nix/store/xxx/bin`.
