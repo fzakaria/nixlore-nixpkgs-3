@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X fails to start with modeset(0): failed to set mode: Invalid argument
-Date: Wed, 08 Jan 2020 09:57:49 +0000
-Message-ID: <61125.c571975696@nixpkgs.nixlore.dev>
-In-Reply-To: <61125@nixpkgs.nixlore.dev>
-References: <61125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
+Date: Fri, 10 Jan 2020 20:42:06 +0000
+Message-ID: <61253.c573197454@nixpkgs.nixlore.dev>
+In-Reply-To: <61253@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61125#issuecomment-571975696
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#issuecomment-573197454
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is no longer an issue on unstable. @rimmington - fixed on 19.09?
+@tbenst still stuck anywhere?
