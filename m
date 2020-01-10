@@ -1,28 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage creates skewed sized layers
-Date: Tue, 07 Jan 2020 03:15:41 +0000
-Message-ID: <48462.c571414695@nixpkgs.nixlore.dev>
-In-Reply-To: <48462@nixpkgs.nixlore.dev>
-References: <48462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: introduce --no-merge-sources
+Date: Fri, 10 Jan 2020 07:05:18 +0000
+Message-ID: <48274.c572902419@nixpkgs.nixlore.dev>
+In-Reply-To: <48274@nixpkgs.nixlore.dev>
+References: <48274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48462#issuecomment-571414695
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274#issuecomment-572902419
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a WIP: that allows one to hint at how many layers to put where: https://github.com/tomberek/nixpkgs/blob/tom/docker_hints/pkgs/build-support/docker/default.nix#L299
-
-Usage would be something like:
-```
-let
-repeat = n : a : accum : if n == 0 then accum else repeat (n - 1) a (accum ++ [a]);
-r = n : a : repeat n a [];  
-in
-buildLayeredImage {
-hints = (r 5 10 ) ++ ( r  100 1)
-...
-}
-```
-... meaning to create 5 layers of 10 paths each, then up to the next 100 layers having 1 path each. The order is the same as how the current system works. This just groups them differently.
+Closing because it has become outdated. cargo-vendor was integrated into Cargo 1.37 and removed the flag --no-merge-sources https://github.com/rust-lang/cargo/pull/6869
