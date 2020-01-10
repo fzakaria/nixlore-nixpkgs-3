@@ -1,15 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otter-browser: remove
-Date: Fri, 10 Jan 2020 19:32:36 +0000
-Message-ID: <77426.c573174711@nixpkgs.nixlore.dev>
-In-Reply-To: <77426@nixpkgs.nixlore.dev>
-References: <77426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.discordpy: 1.2.4 -> 1.2.5, enable, add import checks
+Date: Fri, 10 Jan 2020 19:36:38 +0000
+Message-ID: <77465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77426#issuecomment-573174711
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77465
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous contributors: @aanderse, @dtzWill - would you be interested in taking over maintainership?
+###### Motivation for this change
+closes: #77457
+
+they are better about updating their dependencies
+
+cc @Th0rgal
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77465
+base-commit: d1bd0fbfcc0ee6b0fcaf662cca5ee4ba8932f141
