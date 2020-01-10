@@ -1,15 +1,24 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "a13xp0p0v" <a13xp0p0v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway: 1.2 -> 1.4, wlroots: 0.8.1 -> 0.10.0
-Date: Fri, 10 Jan 2020 14:38:19 +0000
-Message-ID: <76787.c573060385@nixpkgs.nixlore.dev>
-In-Reply-To: <76787@nixpkgs.nixlore.dev>
-References: <76787@nixpkgs.nixlore.dev>
+Subject: Re: Discussion: Hardened kernel flags
+Date: Fri, 10 Jan 2020 15:11:38 +0000
+Message-ID: <76850.c573073747@nixpkgs.nixlore.dev>
+In-Reply-To: <76850@nixpkgs.nixlore.dev>
+References: <76850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787#issuecomment-573060385
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76850#issuecomment-573073747
+X-GitHub-Login: a13xp0p0v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed an upstream issue: https://github.com/swaywm/sway/issues/4898
+Hello!
+
+The [kconfig-hardened-check](https://github.com/a13xp0p0v/kconfig-hardened-check) tool provides some hardening recommendations for your kernel config.
+
+You can learn the relationships between these hardening options and vulnerability classes / exploitation techniques using the [Linux Kernel Defence Map](https://github.com/a13xp0p0v/linux-kernel-defence-map). Your questions and feedback is welcome.
+
+I've also examined your [nixpkgs script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/hardened-config.nix) and took some ideas from it:
+https://github.com/a13xp0p0v/kconfig-hardened-check/commit/5c67369249f22690efe4c96c54ef6b0bd0496c13
+
+Thanks!
