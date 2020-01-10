@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsPackages.lua-mode fails to build
-Date: Fri, 10 Jan 2020 02:24:30 +0000
-Message-ID: <71948.c572844440@nixpkgs.nixlore.dev>
-In-Reply-To: <71948@nixpkgs.nixlore.dev>
-References: <71948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
+Date: Fri, 10 Jan 2020 11:47:10 +0000
+Message-ID: <71797.c573004736@nixpkgs.nixlore.dev>
+In-Reply-To: <71797@nixpkgs.nixlore.dev>
+References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71948#issuecomment-572844440
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#issuecomment-573004736
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@endgame You can make a PR against the `release-19.09` branch.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-weekly-01-nixos-weekly/5422/1
