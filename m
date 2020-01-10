@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Programs using gdk_pixbuf 2.38 crash with 2.36 loaders from system
-Date: Fri, 10 Jan 2020 06:40:45 +0000
-Message-ID: <54278.c572896184@nixpkgs.nixlore.dev>
-In-Reply-To: <54278@nixpkgs.nixlore.dev>
-References: <54278@nixpkgs.nixlore.dev>
+Subject: Re: nodejs-8.15.0: missing binary download for darwin
+Date: Fri, 10 Jan 2020 21:18:13 +0000
+Message-ID: <54517.c573209208@nixpkgs.nixlore.dev>
+In-Reply-To: <54517@nixpkgs.nixlore.dev>
+References: <54517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54278#issuecomment-572896184
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54517#issuecomment-573209208
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alex-giusi-tiri If you unset `GDK_PIXBUF_MODULE_FILE` then you are most likely experiencing a different bug and I suggest opening a new issue including logs and a backtrace (`coredumpctl gdb` and then `bt full`).
+I haven't noticed this happening in a while.
