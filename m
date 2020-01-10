@@ -1,30 +1,32 @@
-From: "Th0rgal" <Th0rgal@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discordpy package broken
-Date: Fri, 10 Jan 2020 19:03:59 +0000
-Message-ID: <77457.c573164921@nixpkgs.nixlore.dev>
-In-Reply-To: <77457@nixpkgs.nixlore.dev>
-References: <77457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 9.0.2 -> 9.0.4 [19.09]
+Date: Fri, 10 Jan 2020 19:04:47 +0000
+Message-ID: <77459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77457#issuecomment-573164921
-X-GitHub-Login: Th0rgal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77459
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it work for you if you install if you set a `NIXPKGS_ALLOW_BROKEN` environment variable to `1` when installing?
+###### Motivation for this change
+Backport of #77458
 
-No here is what I get:
-```
-Collecting websockets<4.0,>=3.1 (from discord.py==0.16.12)
-  ERROR: Could not find a version that satisfies the requirement websockets<4.0,>=3.1 (from discord.py==0.16.12) (from versions: none)
-ERROR: No matching distribution found for websockets<4.0,>=3.1 (from discord.py==0.16.12)
-builder for '/nix/store/w5v08mhxysv1ig49dcwhpk9cg06igsv6-python3.7-discord.py-0.16.12.drv' failed with exit code 1
-cannot build derivation '/nix/store/ns8zayqbwqv279s0xs08g8444c4m980n-python3-3.7.5-env.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bggj93iymvfpyfix39d34wpkf4wpllj8-home-manager-path.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/c0cdi6v2cpp0b7fxbibk353hk8nd8a4w-home-manager-generation.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/c0cdi6v2cpp0b7fxbibk353hk8nd8a4w-home-manager-generation.drv' failed
+###### Things done
 
-There is an unread and relevant news item.
-Read it by running the command 'home-manager news'.
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77459
+base-commit: dfb4495f63870aee3b49a89a56ec85e55404dfe5
