@@ -1,38 +1,29 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morph: 1.3.1 -> 1.4.0
-Date: Fri, 10 Jan 2020 11:00:45 +0000
-Message-ID: <77431.patch.e735ef2fbd61@nixpkgs.nixlore.dev>
-In-Reply-To: <77431@nixpkgs.nixlore.dev>
-References: <77431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gede: 2.14.1 -> 2.15.1
+Date: Fri, 10 Jan 2020 11:01:31 +0000
+Message-ID: <77305.rc365181733@nixpkgs.nixlore.dev>
+In-Reply-To: <77305.patch.5aac98852e09@nixpkgs.nixlore.dev>
+References: <77305@nixpkgs.nixlore.dev> <77305.patch.5aac98852e09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77431/commits/e735ef2fbd61dda3e8a50faced4c59cbdd6058df
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77305#discussion_r365181733
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/morph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
+> @@ -1,12 +1,12 @@
+> -{ stdenv, fetchurl, makeWrapper, python, qmake, ctags, gdb }:
+> +{ mkDerivation, lib, fetchurl, makeWrapper, python, qmake, ctags, gdb }:
+>  
+> -stdenv.mkDerivation rec {
+> -  pname = "gede";
+> -  version = "2.14.1";
+> +mkDerivation rec {
+> +  name = "gede-${version}";
 
-diff --git a/pkgs/tools/package-management/morph/default.nix b/pkgs/tools/package-management/morph/default.nix
-index 9462cbec9c43..b111386fea2e 100644
---- a/pkgs/tools/package-management/morph/default.nix
-+++ b/pkgs/tools/package-management/morph/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "morph";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "dbcdk";
-     repo = "morph";
-     rev = "v${version}";
--    sha256 = "0nwl9n5b0lnil96573wa3hyr3vyvfiwvmpkla3pmwkpmriac4xrg";
-+    sha256 = "1y6clzi8sfnrv4an26b44r24nnxds1kj9aw3lmjbgxl9yrxxsj1k";
-   };
- 
-   goPackagePath = "github.com/dbcdk/morph";
+I just noticed it should be `pname` and `version` as it was previously.
+```suggestion
+  pname = "gede";
+```
