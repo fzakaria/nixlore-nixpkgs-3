@@ -1,42 +1,17 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefoxPackages.tor-browser*: mark as vulnerable
-Date: Fri, 10 Jan 2020 18:43:40 +0000
-Message-ID: <77456.patch.86199366b731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] firefoxPackages.tor-browser*: mark as vulnerable
+Date: Fri, 10 Jan 2020 18:44:16 +0000
+Message-ID: <77456.r341351262@nixpkgs.nixlore.dev>
 In-Reply-To: <77456@nixpkgs.nixlore.dev>
 References: <77456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77456/commits/86199366b731d9b9e9ff591dea00cdc5d090346a
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77456#pullrequestreview-341351262
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They both base on firefox versions where support has ended some time
-ago. With CVE-2019-17026 (and other vulnerabilities) out and exploited
-in the wild, these should not be used anymore. tor-browser-bundle-bin is
-a better alternative.
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 485eec1013d2..f119772b737e 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -261,6 +261,7 @@ in rec {
-       rev   = "95bb92d552876a1f4260edf68fda5faa3eb36ad8";
-       sha256 = "1ykn3yg4s36g2cpzxbz7s995c33ij8kgyvghx38z4i8siaqxdddy";
-     };
-+    meta.knownVulnerabilities = [ "Support ended in August 2018." ];
-   }).override {
-     gtk3Support = false;
-   };
-@@ -277,6 +278,7 @@ in rec {
-       rev   = "0489ae3158cd8c0e16c2e78b94083d8cbf0209dc";
-       sha256 = "0y5s7d8pg8ak990dp8d801j9823igaibfhv9hsa79nib5yllifzs";
-     };
-+    meta.knownVulnerabilities = [ "Support ended around October 2019." ];
- 
-     patches = [
-       missing-documentation-patch
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
