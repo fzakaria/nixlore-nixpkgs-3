@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: 0.100.3 -> 0.103.2
-Date: Fri, 10 Jan 2020 13:27:38 +0000
-Message-ID: <76088.c573034749@nixpkgs.nixlore.dev>
-In-Reply-To: <76088@nixpkgs.nixlore.dev>
-References: <76088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.16 -> 3.2.17.1
+Date: Fri, 10 Jan 2020 13:51:22 +0000
+Message-ID: <76236.c573043206@nixpkgs.nixlore.dev>
+In-Reply-To: <76236@nixpkgs.nixlore.dev>
+References: <76236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76088#issuecomment-573034749
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76236#issuecomment-573043206
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great stuff, thanks!
+Seems fine to me
