@@ -1,37 +1,23 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melpa-packages: 2020-01-08
-Date: Fri, 10 Jan 2020 04:32:06 +0000
-Message-ID: <77420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melpa-packages: 2020-01-08
+Date: Fri, 10 Jan 2020 04:32:07 +0000
+Message-ID: <77420.patch.4c3e119fcab4@nixpkgs.nixlore.dev>
+In-Reply-To: <77420@nixpkgs.nixlore.dev>
+References: <77420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77420/commits/4c3e119fcab4b50f93f02aa7cea924c0ee9d97e0
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Backport 61a92baf353970cfcfa03f9f9a4f07a34588cf39 to address #71948 .
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77420
-base-commit: 0a8cd312568d128a11c2b1e48c565e7fe025f424
+ .../emacs-modes/recipes-archive-melpa.json    | 9128 ++++++++++-------
+ 1 file changed, 5550 insertions(+), 3578 deletions(-)
+
+[nixlore: this patch is 477703 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/4c3e119fcab4b50f93f02aa7cea924c0ee9d97e0.patch
