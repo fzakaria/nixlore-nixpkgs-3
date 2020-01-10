@@ -1,19 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thrift: fix checkPhase on darwin
-Date: Fri, 10 Jan 2020 21:00:35 +0000
-Message-ID: <77467.r341419407@nixpkgs.nixlore.dev>
-In-Reply-To: <77467@nixpkgs.nixlore.dev>
-References: <77467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix paperless, python.pkgs.django_extensions
+Date: Fri, 10 Jan 2020 21:05:43 +0000
+Message-ID: <77470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77467#pullrequestreview-341419407
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77470
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`python.pkgs.django_extensions` is a dependency of `paperless` and `python3Packages.hyperkitty`, which is still broken for other reasons.
 
-Can confirm that the package builds on macOS, whereas it didn't before.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77470
+base-commit: ae9eac6698369774e383d7bb243aeea123fb589c
