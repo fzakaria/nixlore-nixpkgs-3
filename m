@@ -1,29 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gede: 2.14.1 -> 2.15.1
-Date: Fri, 10 Jan 2020 11:01:31 +0000
-Message-ID: <77305.rc365181733@nixpkgs.nixlore.dev>
-In-Reply-To: <77305.patch.5aac98852e09@nixpkgs.nixlore.dev>
-References: <77305@nixpkgs.nixlore.dev> <77305.patch.5aac98852e09@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lorri: unstable-2019-10-30 -> unstable-2020-01-09 (backport to release-19.09)
+Date: Fri, 10 Jan 2020 11:07:47 +0000
+Message-ID: <77432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77305#discussion_r365181733
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77432
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
-> @@ -1,12 +1,12 @@
-> -{ stdenv, fetchurl, makeWrapper, python, qmake, ctags, gdb }:
-> +{ mkDerivation, lib, fetchurl, makeWrapper, python, qmake, ctags, gdb }:
->  
-> -stdenv.mkDerivation rec {
-> -  pname = "gede";
-> -  version = "2.14.1";
-> +mkDerivation rec {
-> +  name = "gede-${version}";
+###### Motivation for this change
 
-I just noticed it should be `pname` and `version` as it was previously.
-```suggestion
-  pname = "gede";
-```
+Backport of https://github.com/NixOS/nixpkgs/pull/77380 via `git cherry-pick -x c976dc165b69c30f54d8fd42ec541285c598a345`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77432
+base-commit: b9d8057840bad4e89ee7445e8210caa56df62533
