@@ -1,79 +1,78 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gradle: remove old versions
-Date: Fri, 10 Jan 2020 03:29:05 +0000
-Message-ID: <77417.patch.8337bb607c79@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] jd-gui: use gradle from nixpkgs
+Date: Fri, 10 Jan 2020 03:29:06 +0000
+Message-ID: <77417.patch.2e6053dade9e@nixpkgs.nixlore.dev>
 In-Reply-To: <77417@nixpkgs.nixlore.dev>
 References: <77417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77417/commits/8337bb607c79070317adee4077461ba914589773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77417/commits/2e6053dade9ec03e2bb64d4e2b1ad352809a2255
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It builds just fine with the packaged gradle, no reason to pull in
+another impure dependency.
 ---
- .../tools/build-managers/gradle/default.nix   | 34 -------------------
- pkgs/top-level/all-packages.nix               |  5 ---
- 2 files changed, 39 deletions(-)
+ pkgs/tools/security/jd-gui/default.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index a15eb2752317..f6fa53cfab05 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -72,38 +72,4 @@ rec {
-       sha256 = "0vhqxnk0yj3q9jam5w4kpia70i4h0q4pjxxqwynh3qml0vrcn9l6";
-     };
-   };
--
--  gradle_3_5 = gradleGen rec {
--    name = "gradle-3.5.1";
--    nativeVersion = "0.14";
--
--    src = fetchurl {
--      url = "http://services.gradle.org/distributions/${name}-bin.zip";
--      sha256 = "1y7fbhrdriclbs5ksxahi0aafsz760lalwyz8r4llysc5pskbkld";
--    };
--  };
--
--  gradle_2_14 = gradleGen rec {
--    name = "gradle-2.14.1";
--    nativeVersion = "0.10";
--
--    src = fetchurl {
--      url = "http://services.gradle.org/distributions/${name}-bin.zip";
--      sha256 = "0fggjxpsnakdaviw7bn2jmsl06997phlqr1251bjmlgjf7d1xing";
--    };
--  };
--
--  # Nix pkgs that depend on this old version:
--  # pkgs/tools/security/jd-gui/default.nix
--  # pkgs/servers/mxisd/default.nix
--  # If these packages are updated, this old version can probably be removed
--  gradle_2_5 = gradleGen rec {
--    name = "gradle-2.5";
--    nativeVersion = "0.10";
--
--    src = fetchurl {
--      url = "http://services.gradle.org/distributions/${name}-bin.zip";
--      sha256 = "0mc5lf6phkncx77r0papzmfvyiqm0y26x50ipvmzkcsbn463x59z";
--    };
--  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7e7be157006..614369dbb7d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10119,12 +10119,7 @@ in
-     java = jdk;
-   };
-   gradle = res.gradleGen.gradle_latest;
--  gradle_2_5 = res.gradleGen.gradle_2_5;
--  gradle_2_14 = res.gradleGen.gradle_2_14;
--  gradle_3_5 = res.gradleGen.gradle_3_5;
-   gradle_4_10 = res.gradleGen.gradle_4_10;
--  gradle_2 = gradle_2_14;
--  gradle_3 = gradle_3_5;
-   gradle_4 = gradle_4_10;
-   gradle_5 = res.gradleGen.gradle_5_6;
+diff --git a/pkgs/tools/security/jd-gui/default.nix b/pkgs/tools/security/jd-gui/default.nix
+index 86b88638bd76..63672386987c 100644
+--- a/pkgs/tools/security/jd-gui/default.nix
++++ b/pkgs/tools/security/jd-gui/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, jre, jdk, makeDesktopItem, perl, writeText, runtimeShell }:
++{ stdenv, fetchFromGitHub, jre, jdk, gradle, makeDesktopItem, perl, writeText, runtimeShell }:
  
+ let
+   pname = "jd-gui";
+@@ -15,13 +15,11 @@ let
+     name = "${pname}-deps";
+     inherit src;
+ 
+-    nativeBuildInputs = [ jdk perl ];
+-
+-    patchPhase = "patchShebangs gradlew";
++    nativeBuildInputs = [ jdk perl gradle ];
+ 
+     buildPhase = ''
+       export GRADLE_USER_HOME=$(mktemp -d);
+-      ./gradlew --no-daemon jar
++      gradle --no-daemon jar
+     '';
+ 
+     # Mavenize dependency paths
+@@ -30,12 +28,11 @@ let
+       find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
+         | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
+         | sh
+-      cp -r $GRADLE_USER_HOME/wrapper $out
+     '';
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "1s4p91iiyikrsgvpzkhw3jm5lsm0jpzp7iw7afdhhl9jm18igs70";
++    outputHash = "1rbsi4i8xihsihkmxacgawlwjyixmhm2n9mn8ykv8595iyifzw6w";
+   };
+ 
+   # Point to our local deps repo
+@@ -74,15 +71,11 @@ in stdenv.mkDerivation rec {
+   inherit pname version src;
+   name = "${pname}-${version}";
+ 
+-  nativeBuildInputs = [ jdk ];
+-
+-  patchPhase = "patchShebangs gradlew";
++  nativeBuildInputs = [ jdk gradle ];
+ 
+   buildPhase = ''
+     export GRADLE_USER_HOME=$(mktemp -d)
+-    cp -r ${deps}/wrapper $GRADLE_USER_HOME
+-    chmod u+w $GRADLE_USER_HOME/wrapper/dists/gradle*/*/*.lck
+-    ./gradlew --offline --no-daemon --info --init-script ${gradleInit} jar
++    gradle --offline --no-daemon --info --init-script ${gradleInit} jar
+   '';
+ 
+   installPhase = let
