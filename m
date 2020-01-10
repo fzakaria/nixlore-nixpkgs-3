@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] broot: 0.10.2 -> 0.11.8
-Date: Fri, 10 Jan 2020 03:17:05 +0000
-Message-ID: <77415.c572854822@nixpkgs.nixlore.dev>
-In-Reply-To: <77415@nixpkgs.nixlore.dev>
-References: <77415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix store imports from NixOS modules
+Date: Fri, 10 Jan 2020 03:27:37 +0000
+Message-ID: <77416.c572856907@nixpkgs.nixlore.dev>
+In-Reply-To: <77416@nixpkgs.nixlore.dev>
+References: <77416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77415#issuecomment-572854822
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77416#issuecomment-572856907
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build broot
+Well we could use this slight speedup method still, but we'd need an `builtins.unsafeDiscardStringContext` (which wouldn't be unsafe in this case) and that makes the code even harder to understand than it already was, for very little gain.
+
+We can still do that in the future, but for now I'll merge this PR to fix the issue.
