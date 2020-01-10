@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Fri, 10 Jan 2020 10:15:42 +0000
-Message-ID: <76653.c572974324@nixpkgs.nixlore.dev>
-In-Reply-To: <76653@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev>
+Subject: Re: add shared-mime-info to pcmanfm-qt
+Date: Fri, 10 Jan 2020 10:28:14 +0000
+Message-ID: <76901.c572978835@nixpkgs.nixlore.dev>
+In-Reply-To: <76901@nixpkgs.nixlore.dev>
+References: <76901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-572974324
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76901#issuecomment-572978835
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build agda.Agda agda.standard-library agda.agda-prelude agda.iowa-stdlib
+@worldofpeace What do you think about this issue? Is there a recommended way of setting a default application system-wide?
