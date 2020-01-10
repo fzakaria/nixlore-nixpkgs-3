@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Update Haskell package set to LTS 14.20 (plus other fixes)
-Date: Fri, 10 Jan 2020 04:17:43 +0000
-Message-ID: <76982.c572866217@nixpkgs.nixlore.dev>
-In-Reply-To: <76982@nixpkgs.nixlore.dev>
-References: <76982@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pyopenssl fails to build
+Date: Fri, 10 Jan 2020 04:49:30 +0000
+Message-ID: <76879.c572872130@nixpkgs.nixlore.dev>
+In-Reply-To: <76879@nixpkgs.nixlore.dev>
+References: <76879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76982#issuecomment-572866217
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76879#issuecomment-572872130
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/haskellpackages-stm-containers-fails-to-build/5416/5
+My CI also got red due to this: https://buildkite.com/nh2/static-haskell-nix/builds/220
