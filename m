@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] firefoxPackages.tor-browser*: mark as vulnerable
-Date: Fri, 10 Jan 2020 18:43:39 +0000
-Message-ID: <77456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxPackages.tor-browser*: mark as vulnerable
+Date: Fri, 10 Jan 2020 18:43:40 +0000
+Message-ID: <77456.patch.86199366b731@nixpkgs.nixlore.dev>
+In-Reply-To: <77456@nixpkgs.nixlore.dev>
+References: <77456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77456/commits/86199366b731d9b9e9ff591dea00cdc5d090346a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,27 @@ They both base on firefox versions where support has ended some time
 ago. With CVE-2019-17026 (and other vulnerabilities) out and exploited
 in the wild, these should not be used anymore. tor-browser-bundle-bin is
 a better alternative.
-
-Master PR: https://github.com/NixOS/nixpkgs/pull/77452
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77456
-base-commit: 2fab43b409d8f4814daddcd79b7d7ebaa059d9bd
+ pkgs/applications/networking/browsers/firefox/packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 485eec1013d2..f119772b737e 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -261,6 +261,7 @@ in rec {
+       rev   = "95bb92d552876a1f4260edf68fda5faa3eb36ad8";
+       sha256 = "1ykn3yg4s36g2cpzxbz7s995c33ij8kgyvghx38z4i8siaqxdddy";
+     };
++    meta.knownVulnerabilities = [ "Support ended in August 2018." ];
+   }).override {
+     gtk3Support = false;
+   };
+@@ -277,6 +278,7 @@ in rec {
+       rev   = "0489ae3158cd8c0e16c2e78b94083d8cbf0209dc";
+       sha256 = "0y5s7d8pg8ak990dp8d801j9823igaibfhv9hsa79nib5yllifzs";
+     };
++    meta.knownVulnerabilities = [ "Support ended around October 2019." ];
+ 
+     patches = [
+       missing-documentation-patch
