@@ -1,33 +1,15 @@
-From: "mawis" <mawis@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fastlane needs update to work with the Google play store.
-Date: Fri, 10 Jan 2020 13:13:27 +0000
-Message-ID: <77436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: symlink apache configuration to /etc/httpd/httpd.conf for use in the apachectl command
+Date: Fri, 10 Jan 2020 13:15:15 +0000
+Message-ID: <77326.c573030769@nixpkgs.nixlore.dev>
+In-Reply-To: <77326@nixpkgs.nixlore.dev>
+References: <77326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77436
-X-GitHub-Login: mawis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77326#issuecomment-573030769
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there is only version 2.128.1 of fastlane available on nixpkgs as well as on NixOS. On nix this is probably mostly useful to publish apps in the Google Play Store (AFAIK you need MacOS to publish on the Apple Store).
-
-Sadly this doesn't work anymore as Google disabled versions 1 and 2 of their Androidpublisher API at the beginning of December 2019.
-
-See the following announcement of Google:
-<https://android-developers.googleblog.com/2019/03/changes-to-google-play-developer-api.html>
-
-In fastlane this API is supported/used starting with fastlane version 2.135.0:
-<https://github.com/fastlane/fastlane/releases/tag/2.135.0>
-
-So I think the fastlane package needs to get updated in nixpkgs.
-
-Maintainer information:
-```yaml
-attribute:
-- fastlane
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77436
+@peti I understand. The only reason I file this PR is because I now have a need for this and I haven't been able to come up with a better solution :frowning_face: Thanks for looking.
