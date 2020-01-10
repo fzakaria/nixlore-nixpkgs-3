@@ -1,19 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zerotierone: prevent systemd from changing MAC address
-Date: Fri, 10 Jan 2020 12:02:52 +0000
-Message-ID: <77405.r341120702@nixpkgs.nixlore.dev>
-In-Reply-To: <77405@nixpkgs.nixlore.dev>
-References: <77405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otter-browser: remove
+Date: Fri, 10 Jan 2020 12:04:53 +0000
+Message-ID: <77426.c573009858@nixpkgs.nixlore.dev>
+In-Reply-To: <77426@nixpkgs.nixlore.dev>
+References: <77426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77405#pullrequestreview-341120702
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77426#issuecomment-573009858
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've had similar issue, outgoing ping requests was failing with ```Destination unreachable: Address unreachable``` and several restarts after boot was needed to make zerotier work and this problem seem to go away with this fix.
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+While I understand how in the long term distro unmaintained software is a big problem I think this might be a bit hasty. Several other people have been updating or fixing this package and we don't know that someone else wouldn't step up to maintain it if they knew you didn't want to. If the package is currently working and supported upstream can we just remove your name and look for a new maintainer?
