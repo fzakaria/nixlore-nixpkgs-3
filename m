@@ -1,25 +1,39 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix store imports from NixOS modules
-Date: Fri, 10 Jan 2020 03:16:48 +0000
-Message-ID: <77416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/modules: Fix store imports
+Date: Fri, 10 Jan 2020 03:16:49 +0000
+Message-ID: <77416.patch.e0ea5f4d9ba5@nixpkgs.nixlore.dev>
+In-Reply-To: <77416@nixpkgs.nixlore.dev>
+References: <77416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77416/commits/e0ea5f4d9ba5d8553fcadde487b57e6dbd1ff746
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes the issue reported by @utdemir in https://github.com/NixOS/nixpkgs/pull/76857#issuecomment-572829599, caused by that very PR. Turns out we can't use that small speedup after all @roberth 
+This fixes imports from the store not being possible, which was caused by
+https://github.com/NixOS/nixpkgs/pull/76857
 
-I'll merge this as soon as ofborg is happy.
+E.g. such a case:
 
-###### Things done
-
-- [x] Fixed the issue
-- [x] Added a testcase so this doesn't happen again
-
+  imports = [ "${home-manager}/nixos" ];
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77416
-base-commit: e116b4b331b855653be114b7a26e4a20fdc95b3e
+ lib/modules.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 38d6ac8cd916..559697b3d57e 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -151,8 +151,8 @@ rec {
+       filterModules = modulesPath: { disabled, modules }:
+         let
+           moduleKey = m: if isString m then toString modulesPath + "/" + m else toString m;
+-          disabledKeys = listToAttrs (map (k: nameValuePair (moduleKey k) null) disabled);
+-          keyFilter = filter (attrs: ! disabledKeys ? ${attrs.key});
++          disabledKeys = map moduleKey disabled;
++          keyFilter = filter (attrs: ! elem attrs.key disabledKeys);
+         in map (attrs: attrs.module) (builtins.genericClosure {
+           startSet = keyFilter modules;
+           operator = attrs: keyFilter attrs.modules;
