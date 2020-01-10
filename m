@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/powertop: wait for hardware to initialize
-Date: Fri, 10 Jan 2020 15:25:52 +0000
-Message-ID: <77364.merged.1578669952@nixpkgs.nixlore.dev>
-In-Reply-To: <77364@nixpkgs.nixlore.dev>
-References: <77364@nixpkgs.nixlore.dev>
+Subject: Package Request: OpenNebula
+Date: Fri, 10 Jan 2020 15:26:01 +0000
+Message-ID: <77449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77364
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77449
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a69d3f33d4585942ae3bd8f4d594587e81dea20e.
+**Project description**
+OpenNebula cloud management platform.
+
+I realize that this is a long-shot, but I'll just leave that here in case someone wants a challenge. ;)
+
+**Metadata**
+
+* homepage URL: https://opennebula.org/
+* source URL: https://github.com/OpenNebula/one
+* license: Apache-2.0
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77449
