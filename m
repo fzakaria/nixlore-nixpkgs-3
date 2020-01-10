@@ -1,31 +1,48 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: move build tools to nativeBuildInputs
-Date: Fri, 10 Jan 2020 14:42:39 +0000
-Message-ID: <77443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: move build tools to nativeBuildInputs
+Date: Fri, 10 Jan 2020 14:42:40 +0000
+Message-ID: <77443.patch.4ca351a7df71@nixpkgs.nixlore.dev>
+In-Reply-To: <77443@nixpkgs.nixlore.dev>
+References: <77443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77443/commits/4ca351a7df717a615c3c058626f275cbc7f6d311
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77443
-base-commit: a6298636a6dc0da25e4b3480ce82c6205165c1ab
+ pkgs/servers/samba/4.x.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index c7ee15bc9f86..00376dd9ff36 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python, pkgconfig, perl, libxslt, docbook_xsl, rpcgen
++{ lib, stdenv, fetchurl, python3, pkgconfig, perl, libxslt, docbook_xsl, rpcgen
+ , fixDarwinDylibNames
+ , docbook_xml_dtd_42, readline
+ , popt, iniparser, libbsd, libarchive, libiconv, gettext
+@@ -36,12 +36,15 @@ stdenv.mkDerivation rec {
+     ./4.x-fix-makeflags-parsing.patch
+   ];
+ 
+-  nativeBuildInputs = optionals stdenv.isDarwin [ rpcgen fixDarwinDylibNames ];
++  nativeBuildInputs = [
++    python3 pkgconfig perl gettext
++    libxslt docbook_xsl docbook_xml_dtd_42
++    /* docbook_xml_dtd_45 */
++  ] ++ (optionals stdenv.isDarwin [ rpcgen fixDarwinDylibNames ]);
+ 
+   buildInputs = [
+-    python pkgconfig perl libxslt docbook_xsl docbook_xml_dtd_42 /*
+-    docbook_xml_dtd_45 */ readline popt iniparser jansson
+-    libbsd libarchive zlib fam libiconv gettext libunwind krb5Full
++    readline popt iniparser jansson
++    libbsd libarchive zlib fam libiconv libunwind krb5Full
+   ] ++ optionals stdenv.isLinux [ libaio systemd ]
+     ++ optional enableLDAP openldap
+     ++ optional (enablePrinting && stdenv.isLinux) cups
