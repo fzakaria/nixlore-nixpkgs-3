@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pytorch-lightning: init at 0.5.3.2
-Date: Fri, 10 Jan 2020 18:33:04 +0000
-Message-ID: <77155.r341344845@nixpkgs.nixlore.dev>
-In-Reply-To: <77155@nixpkgs.nixlore.dev>
-References: <77155@nixpkgs.nixlore.dev>
+Subject: Re: Please update Firefox to 72.0.1, Firefox ESR to 68.4.1 to fix a security vulnerability exploited in the wild (CVE-2019-17026)
+Date: Fri, 10 Jan 2020 18:41:31 +0000
+Message-ID: <77361.c573156751@nixpkgs.nixlore.dev>
+In-Reply-To: <77361@nixpkgs.nixlore.dev>
+References: <77361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77155#pullrequestreview-341344845
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77361#issuecomment-573156751
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
-
-failures are from python38Packages.torch
-```
-[6 built (1 failed), 3 copied (9.1 MiB), 3.6 MiB DL]
-error: build of '/nix/store/43mvmb2wnaqii07q1aqyz47jhxha43a4-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/77155
-2 package failed to build:
-python38Packages.pytorch-lightning python38Packages.test-tube
-
-2 package built:
-python37Packages.pytorch-lightning python37Packages.test-tube
-```
+@stefano-m PTAL at https://github.com/NixOS/nixpkgs/pull/77434, too.
