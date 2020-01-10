@@ -1,27 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.defx-git: init at 2019-12-25
-Date: Fri, 10 Jan 2020 17:20:19 +0000
-Message-ID: <77399.r341308106@nixpkgs.nixlore.dev>
-In-Reply-To: <77399@nixpkgs.nixlore.dev>
-References: <77399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] broot: 0.10.2 -> 0.11.8
+Date: Fri, 10 Jan 2020 17:20:50 +0000
+Message-ID: <77415.c573126648@nixpkgs.nixlore.dev>
+In-Reply-To: <77415@nixpkgs.nixlore.dev>
+References: <77415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77399#pullrequestreview-341308106
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77415#issuecomment-573126648
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It looks like this tool has some hardcoded `/bin` paths [1] which don't work on NixOS.
 
-diff LGTM
-commit LGTM
-
-```
-[3 built, 1 copied (32.4 MiB), 6.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77399
-1 package built:
-vimPlugins.defx-git
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+[1]
+https://github.com/Canop/broot/blob/d6d3face3677b133e04a515ef0816603733cf111/src/verb_store.rs#L94
