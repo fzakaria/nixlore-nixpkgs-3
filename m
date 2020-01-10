@@ -1,60 +1,66 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] doc: add lib/customisation.nix to auto-generated docs
-Date: Fri, 10 Jan 2020 19:52:27 +0000
-Message-ID: <77466.patch.65b0cca951d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib/customisation.nix: add addToPassthru
+Date: Fri, 10 Jan 2020 19:52:28 +0000
+Message-ID: <77466.patch.ef67da8f9354@nixpkgs.nixlore.dev>
 In-Reply-To: <77466@nixpkgs.nixlore.dev>
 References: <77466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77466/commits/65b0cca951d233ecc59707a7341e837b49ffdc65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77466/commits/ef67da8f9354195532ee8ece47b81bcac9180c5e
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/doc-support/lib-function-docs.nix | 3 ++-
- doc/functions/library.xml             | 4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ lib/customisation.nix | 21 +++++++++++++++++++++
+ lib/default.nix       |  4 ++--
+ 2 files changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
-index 5199b949e7b8..0f871ee89937 100644
---- a/doc/doc-support/lib-function-docs.nix
-+++ b/doc/doc-support/lib-function-docs.nix
-@@ -1,6 +1,6 @@
- # Generates the documentation for library functons via nixdoc. To add
- # another library function file to this list, the include list in the
--# file `doc/functions/library.xml` must also be updated.
-+# file `../functions/library.xml` must also be updated.
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index ac234e3b8c6f..e2c33a564487 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -159,6 +159,27 @@ rec {
+       outPath = assert condition; drv.outPath;
+     };
  
- { pkgs ? import ./.. {}, locationsXml }:
- 
-@@ -21,6 +21,7 @@ with pkgs; stdenv.mkDerivation {
-     docgen trivial 'Miscellaneous functions'
-     docgen lists 'List manipulation functions'
-     docgen debug 'Debugging functions'
-+    docgen customisation 'Manipulation of derivation functions'
-     docgen options 'NixOS / nixpkgs option handling'
-   '';
- }
-diff --git a/doc/functions/library.xml b/doc/functions/library.xml
-index 6ffb944b5a60..559dcbde215f 100644
---- a/doc/functions/library.xml
-+++ b/doc/functions/library.xml
-@@ -14,7 +14,7 @@
- 
- <!-- These docs are generated via nixdoc. To add another generated
-       library function file to this list, the file
--      `lib-function-docs.nix` must also be updated. -->
-+      `../doc-support/lib-function-docs.nix` must also be updated. -->
- 
-  <xi:include href="./library/generated/strings.xml" />
- 
-@@ -24,5 +24,7 @@
- 
-  <xi:include href="./library/generated/debug.xml" />
- 
-+ <xi:include href="./library/generated/customisation.xml" />
++    /* Add a field to a derivation’s passthru. Will refuse to add a field that is already there.
 +
-  <xi:include href="./library/generated/options.xml" />
- </section>
++       Type: { name: string, value: any } -> drv -> drv
++
++       Example:
++         (addToPassthru
++           { name = "foo"; value = "bar"; }
++           pkgs.hello).passthru.foo
++         => "bar"
++    */
++    addToPassthru =
++      # field to add
++      {name, value}:
++      # derivation to add field to
++      drv:
++      assert (lib.assertMsg (!drv ? ${name})
++        "${lib.generators.toPretty {} drv} already has attribute `${name}`, refusing to add to passthru");
++        drv.overrideAttrs (old: {
++          passthru = old.passthru or {} // { ${name} = value; };
++        });
++
+   /* Strip a derivation of all non-essential attributes, returning
+      only those needed by hydra-eval-jobs. Also strictly evaluate the
+      result to ensure that there are no thunks kept alive to prevent
+diff --git a/lib/default.nix b/lib/default.nix
+index 5abafe1b2acf..966b5f6c6f0d 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -93,8 +93,8 @@ let
+     inherit (stringsWithDeps) textClosureList textClosureMap
+       noDepEntry fullDepEntry packEntry stringAfter;
+     inherit (customisation) overrideDerivation makeOverridable
+-      callPackageWith callPackagesWith extendDerivation hydraJob
+-      makeScope;
++      callPackageWith callPackagesWith extendDerivation addToPassthru
++      hydraJob makeScope;
+     inherit (meta) addMetaAttrs dontDistribute setName updateName
+       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
+       hiPrioSet;
