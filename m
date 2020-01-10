@@ -1,78 +1,52 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.pylint-django: init at 2.0.12
-Date: Fri, 10 Jan 2020 07:18:55 +0000
-Message-ID: <77424.patch.e96d9ae7b5ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.requirements-detector: fix source
+Date: Fri, 10 Jan 2020 07:18:56 +0000
+Message-ID: <77424.patch.2898d138255a@nixpkgs.nixlore.dev>
 In-Reply-To: <77424@nixpkgs.nixlore.dev>
 References: <77424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424/commits/e96d9ae7b5ab83dad03c61fc7c227fe576bc589d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424/commits/2898d138255a552bcfc5a6f277820d028d609ef9
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- The fetch expression was referencing another package
+  (due to a copy paste error), this commit points that to the
+  right repository
 ---
- .../python-modules/pylint-django/default.nix  | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylint-django/default.nix
+ .../python-modules/requirements-detector/default.nix     | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
-new file mode 100644
-index 000000000000..04010098807c
---- /dev/null
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -0,0 +1,39 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, isPy3k
-+, lib
-+
-+# pythonPackages
-+, django
-+, pylint-plugin-utils
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pylint-django";
-+  version = "2.0.12";
-+  disabled = !isPy3k;
-+
-+  src = fetchFromGitHub {
-+    owner = "PyCQA";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0ha06wpqqn5fp5dapgjhsdx3ahh3y62l7k2f3czlrdjmmivgdp9y";
-+  };
-+
+diff --git a/pkgs/development/python-modules/requirements-detector/default.nix b/pkgs/development/python-modules/requirements-detector/default.nix
+index a0f312389f1a..0d91cbc7509f 100644
+--- a/pkgs/development/python-modules/requirements-detector/default.nix
++++ b/pkgs/development/python-modules/requirements-detector/default.nix
+@@ -4,6 +4,7 @@
+ , lib
+ 
+ # pythonPackages
++, astroid
+ , pytest
+ }:
+ 
+@@ -13,12 +14,16 @@ buildPythonPackage rec {
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+-    owner = "yuvadm";
++    owner = "landscapeio";
+     repo = pname;
+     rev = version;
+-    sha256 = "15s0n1lhkz0zwi33waqkkjipal3f7s45rxsj1bw89xpr4dj87qx5";
++    sha256 = "1sfmm7daz0kpdx6pynsvi6qlfhrzxx783l1wb69c8dfzya4xssym";
+   };
+ 
 +  propagatedBuildInputs = [
-+    django
-+    pylint-plugin-utils
++    astroid
 +  ];
 +
-+  # Testing requires checkout from other repositories
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A Pylint plugin to analyze Django applications";
-+    homepage = "https://github.com/PyCQA/pylint-django";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [
-+      kamadorueda
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28d719858b8d..e8e15384c836 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4833,6 +4833,8 @@ in {
- 
-   pylint-celery = callPackage ../development/python-modules/pylint-celery { };
- 
-+  pylint-django = callPackage ../development/python-modules/pylint-django { };
-+
-   pylint-flask = callPackage ../development/python-modules/pylint-flask { };
- 
-   pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
+   checkInputs = [
+     pytest
+   ];
