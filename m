@@ -1,63 +1,29 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lib/tests: add test for addToPassthru
-Date: Fri, 10 Jan 2020 19:52:30 +0000
-Message-ID: <77466.patch.c2c491a4bba7@nixpkgs.nixlore.dev>
-In-Reply-To: <77466@nixpkgs.nixlore.dev>
-References: <77466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rxvt-unicode: rewrite plugin system
+Date: Fri, 10 Jan 2020 19:57:52 +0000
+Message-ID: <77347.rc365406322@nixpkgs.nixlore.dev>
+In-Reply-To: <77347.rc365291376@nixpkgs.nixlore.dev>
+References: <77347@nixpkgs.nixlore.dev> <77347.rc365291376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77466/commits/c2c491a4bba77736e974c9e50718a911f7aa2084
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77347#discussion_r365406322
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/misc.nix | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+> diff --git a/doc/builders/packages/urxvt.xml b/doc/builders/packages/urxvt.xml
+> @@ -0,0 +1,90 @@
+> [...]
+> +  <para>
+> +   In <literal>nixpkgs</literal>, urxvt is provided by the package
+> +   <literal>rxvt-unicode</literal>. It can be configured to include your choice
+> +   of plugins, reducing its closure size from the default configuration which
+> +   includes all available plugins. To make use of this functionality, use an
+> +   overlay or directly install an expression that overrides its configuration
+> +   such as
+> +   <programlisting>rxvt-unicode.override { configure = { availablePlugins, ... }: {
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index e47b48b5017d..7f2628543352 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -441,7 +441,10 @@ runTests {
-     expected  = "«foo»";
-   };
- 
--  testRenderOptions = {
-+
-+# CLI
-+
-+  testEncodeGNUCommandLine = {
-     expr =
-        encodeGNUCommandLine
-          { }
-@@ -462,4 +465,28 @@ runTests {
- 
-     expected = "'-X' 'PUT' '--data' '{\"id\":0}' '--retry' '3' '--url' 'https://example.com/foo' '--url' 'https://example.com/bar' '--verbose'";
-   };
-+
-+
-+# CUSTOMISATION
-+
-+  testAddToPassthru = {
-+    expr =
-+      let
-+        attrs = {
-+          name = "abc";
-+          passthru = { x = 41; };
-+        };
-+        drv = attrs // { overrideAttrs = f: attrs // f attrs; };
-+      in addToPassthru
-+        { name = "foo"; value = "bar"; }
-+        drv;
-+    expected = {
-+      name = "abc";
-+      passthru = {
-+        x = 41;
-+        foo = "bar";
-+      };
-+    };
-+  };
-+
- }
+I pretty much stole this design from the `weechat` package. You can see it in the nixpkgs [manual](https://nixos.org/nixpkgs/manual/#sec-weechat) It's a little verbose but it's completely configurable.
+
+`withVtwheel` would require some kind of code generation or hard-coding a few combinations of plugins.
