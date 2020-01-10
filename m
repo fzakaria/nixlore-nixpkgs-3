@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc : improved and cleanup of submitting-changes
-Date: Fri, 10 Jan 2020 09:06:56 +0000
-Message-ID: <70208.merged.1578647216@nixpkgs.nixlore.dev>
-In-Reply-To: <70208@nixpkgs.nixlore.dev>
-References: <70208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib/types: Introduce lazyAttrsOf
+Date: Fri, 10 Jan 2020 15:22:41 +0000
+Message-ID: <70138.c573078170@nixpkgs.nixlore.dev>
+In-Reply-To: <70138@nixpkgs.nixlore.dev>
+References: <70138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70208
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#issuecomment-573078170
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 773494d0ea6fdf3a40561b44b805b90ae1949292.
+Rebased to fix conflicts, will merge after ofborg is happy
