@@ -1,33 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shades-of-gray-theme: 1.2.0 -> 1.2.1
-Date: Fri, 10 Jan 2020 10:51:26 +0000
-Message-ID: <77430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shades-of-gray-theme: 1.2.0 -> 1.2.1
+Date: Fri, 10 Jan 2020 10:51:27 +0000
+Message-ID: <77430.patch.c0f1be93a98d@nixpkgs.nixlore.dev>
+In-Reply-To: <77430@nixpkgs.nixlore.dev>
+References: <77430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77430/commits/c0f1be93a98d644b5469ff2502a5136cba21ab22
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.2.1](https://github.com/WernerFP/Shades-of-gray-theme/releases/tag/1.2.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77430
-base-commit: fe414f371fec215e8a2f0a674883bd68e6d5d371
+ pkgs/data/themes/shades-of-gray/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/shades-of-gray/default.nix b/pkgs/data/themes/shades-of-gray/default.nix
+index 84df6175ba4e..171f7010897e 100644
+--- a/pkgs/data/themes/shades-of-gray/default.nix
++++ b/pkgs/data/themes/shades-of-gray/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shades-of-gray-theme";
+-  version = "1.2.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "WernerFP";
+     repo = pname;
+     rev = version;
+-    sha256 = "17hlc224mvm9aa5msbq380vv187bw709a4ys27dw4kas6gm04g2s";
++    sha256 = "153isyxly7nvivaz87zk2v1bqzcb3wk0j9vhgxzcz6qkf754q61s";
+   };
+ 
+   buildInputs = [ gtk_engines ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Flat dark GTK theme with ergonomic contrasts";
+-    homepage = https://github.com/WernerFP/Shades-of-gray-theme;
++    homepage = "https://github.com/WernerFP/Shades-of-gray-theme";
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.romildo ];
