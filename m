@@ -1,22 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: symlink apache configuration to /etc/httpd/httpd.conf for use in the apachectl command
-Date: Fri, 10 Jan 2020 11:28:49 +0000
-Message-ID: <77326.rc365191617@nixpkgs.nixlore.dev>
-In-Reply-To: <77326.rc365186817@nixpkgs.nixlore.dev>
-References: <77326@nixpkgs.nixlore.dev> <77326.rc365186817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-lib: don't fail on systemd.packages duplicates
+Date: Fri, 10 Jan 2020 11:29:03 +0000
+Message-ID: <77294.rc365191719@nixpkgs.nixlore.dev>
+In-Reply-To: <77294.rc364126281@nixpkgs.nixlore.dev>
+References: <77294@nixpkgs.nixlore.dev> <77294.rc364126281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77326#discussion_r365191617
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77294#discussion_r365191719
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-> @@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
->    prePatch = ''
->      sed -i config.layout -e "s|installbuilddir:.*|installbuilddir: $dev/share/build|"
->      sed -i support/apachectl.in -e 's|@LYNX_PATH@|${lynx}/bin/lynx|'
-> +    sed -i support/apachectl.in -e 's|$HTTPD -t|$HTTPD -t -f /etc/httpd/httpd.conf|'
+> diff --git a/nixos/modules/system/boot/systemd-lib.nix b/nixos/modules/system/boot/systemd-lib.nix
+> @@ -147,7 +147,13 @@ in rec {
+>        done
+>  
+>        # Symlink all units provided listed in systemd.packages.
+> -      for i in ${toString cfg.packages}; do
+> +      packages="${toString cfg.packages}"
 
-The path of the conf file is determined in the module which depends on the package. We can't have the package depend on the module when the module depends on the package.
+> Wouldn't a built in set type be attrsOf?
+
+Right, I was thinking more like a math set, ie. something like `uniqList`. Agreed that it makes the most UX sense for it to be list.
+
+> When it comes to removing duplicates in bash versus lib.unique, idk.
+
+Yep, I'm fine with both. Doing it through the option's apply with `unique` is clean and will guard against any other uses, but O(n^2) isn't ideal so :man_shrugging:
