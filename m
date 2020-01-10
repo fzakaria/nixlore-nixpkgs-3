@@ -1,85 +1,50 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Laobiz" <Laobiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] config: show warning when nixpkgs is no longer considered supported
-Date: Fri, 10 Jan 2020 13:07:15 +0000
-Message-ID: <77434.patch.20dbd7e12737@nixpkgs.nixlore.dev>
-In-Reply-To: <77434@nixpkgs.nixlore.dev>
-References: <77434@nixpkgs.nixlore.dev>
+Subject: Enpass package only working with root privileges
+Date: Fri, 10 Jan 2020 13:08:29 +0000
+Message-ID: <77435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77434/commits/20dbd7e127373c76a8df06091850ada24906ab0f
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77435
+X-GitHub-Login: Laobiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maxtime.nix           |  2 ++
- pkgs/top-level/config.nix | 24 ++++++++++++++----------
- 2 files changed, 16 insertions(+), 10 deletions(-)
- create mode 100644 lib/maxtime.nix
+**Describe the bug**
+When trying to start the Enpass password manager as non-root user you get the following error message:
+```
+QQmlApplicationEngine failed to load component
+qrc:/qml/Enpass.qml:23 Type ApplicationWindow unavailable
+file:///nix/store/b1kg6y4817i64cqvjkhy00w6czjf13km-qtquickcontrols2-5.12.3-bin/lib/qt-5.12.3/qml/QtQuick/Controls.2/Fusion/ApplicationWindow.qml:37 module "QtQuick" version 2.12 is not installed
 
-diff --git a/lib/maxtime.nix b/lib/maxtime.nix
-new file mode 100644
-index 000000000000..ecd696bdc253
---- /dev/null
-+++ b/lib/maxtime.nix
-@@ -0,0 +1,2 @@
-+# Expose the maximum timestamp for which this Nixpkgs release is supported
-+1585692000  # date --date=2020-04-01 +%s
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 7a5b4bdd1798..d985fbb4c8a6 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -1,11 +1,9 @@
- # This file defines the structure of the `config` nixpkgs option.
--
- { lib, ... }:
- 
- with lib;
- 
- let
--
-   mkMassRebuild = args: mkOption (builtins.removeAttrs args [ "feature" ] // {
-     type = args.type or (types.uniq types.bool);
-     default = args.default or false;
-@@ -16,26 +14,32 @@ let
-     '';
-   });
- 
--  options = {
--
--    /* Internal stuff */
-+  supportedTime = import ../../lib/maxtime.nix;
-+in
- 
-+{
-+  options = {
-     warnings = mkOption {
-       type = types.listOf types.str;
-       default = [];
-       internal = true;
-     };
- 
--    /* Config options */
--
-     doCheckByDefault = mkMassRebuild {
-       feature = "run <literal>checkPhase</literal> by default";
-     };
--
-   };
- 
--in {
-+  config = {
-+    warnings = [
-+      (mkIf (builtins ? currentTime && builtins.currentTime > supportedTime) ''
- 
--  inherit options;
-+        This version of Nixpkgs is no longer supported, please upgrade.
- 
-+        Backporting of security fixes ended ${toString ((builtins.currentTime - supportedTime) / 86400)} days ago, this means all packages
-+        should be considered as potentially vulnerable and insecure. Even if they
-+        are not marked explicitly with knownVulnerabilities.
-+        '')
-+    ];
-+  };
- }
+[1]    8874 segmentation fault (core dumped)  Enpass
+```
+It runs normally when you start it as root.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install Enpass package through environment.systemPackages or users.users.<name>.packages
+2. Start Enpass with the terminal.
+
+**Expected behavior**
+Should also be working as normal user.
+
+**Additional context**
+As DesktopManager KDE Plasma is used. Running on NixOs 19.09
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.93, NixOS, 19.09.1784.fd4ccdbe3a6 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```
+# a list of nixos modules affected by the problem
+module: enpass
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77435
