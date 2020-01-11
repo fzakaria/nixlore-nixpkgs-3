@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/corerad: init
-Date: Sat, 11 Jan 2020 15:08:19 +0000
-Message-ID: <77252.rc365526197@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2020 15:16:12 +0000
+Message-ID: <77252.rc365526598@nixpkgs.nixlore.dev>
 In-Reply-To: <77252.rc364049032@nixpkgs.nixlore.dev>
 References: <77252@nixpkgs.nixlore.dev> <77252.rc364049032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r365526197
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r365526598
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +      type = types.lines;
 
-I would suggest removing the default value which will force the user enter a value.
+TIL thanks! I will update this today.
