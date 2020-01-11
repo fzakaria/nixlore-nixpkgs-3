@@ -1,27 +1,39 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefoxPackages.tor-browser: 8.5.6 -> 9.0.4
-Date: Sat, 11 Jan 2020 12:46:39 +0000
-Message-ID: <77507.rc365519524@nixpkgs.nixlore.dev>
-In-Reply-To: <77507.patch.6d2e2b4eac11@nixpkgs.nixlore.dev>
-References: <77507@nixpkgs.nixlore.dev> <77507.patch.6d2e2b4eac11@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rx: 0.3.0 -> 0.3.1
+Date: Sat, 11 Jan 2020 12:47:43 +0000
+Message-ID: <77511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77507#discussion_r365519524
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77511
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-> @@ -197,8 +197,127 @@ in {
-> [...]
-> +        I.e. it's a variant of Firefox with less fingerprinting and
-> +        some isolation features you can't get with any extensions.
-> +
-> +        Or, alternatively, a variant of TorBrowser that works like any
-> +        other UNIX program and doesn't expect you to run it from a
-> +        bundle.
-> +
-> +        It will use your default Firefox profile if you're not careful
+###### Motivation for this change
 
-This sounds dangerous to me. You are already changing the profile location in one of the patches. Couldn't we give it a dedicated directory? I assume people use this browser because they want privacy that they can't get with their "normal" Firefox profile. I also don't think the `longDescription` is a place to bury the user guide to using this package.
+Changes: https://github.com/cloudhead/rx/compare/v0.3.0...v0.3.1
+
+Renderer switched from Vulkan to OpenGL, but I'm not sure why.
+
+Not sure if the runtime dependency to libGL should be extended to MacOS.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @filalex77
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77511
+base-commit: a8d1f3233bbd0862a643cc4806f8f9cc4edcbc04
