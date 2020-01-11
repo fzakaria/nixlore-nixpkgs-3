@@ -1,39 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] llvm-9-clang: python -> python2
-Date: Sat, 11 Jan 2020 23:13:43 +0000
-Message-ID: <77535.patch.a6b6941888bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] clearsilver: python -> python2
+Date: Sat, 11 Jan 2020 23:13:44 +0000
+Message-ID: <77535.patch.2354fed5fe7c@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/a6b6941888bdd92ae519f293ff607e82c8336b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/2354fed5fe7ce8db61b23da281d02ef368ef51c8
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/9/clang/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/clearsilver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
-index 1b779b118a7f..f984a32db968 100644
---- a/pkgs/development/compilers/llvm/9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/9/clang/default.nix
+diff --git a/pkgs/development/libraries/clearsilver/default.nix b/pkgs/development/libraries/clearsilver/default.nix
+index fd4d8d5ca31b..de5fe2ff5727 100644
+--- a/pkgs/development/libraries/clearsilver/default.nix
++++ b/pkgs/development/libraries/clearsilver/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python
-+{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python2
- , fixDarwinDylibNames
- , enableManpages ? false
- , enablePolly ? false # TODO: get this info from llvm (passthru?)
-@@ -19,8 +19,8 @@ let
-       mv clang-tools-extra-* $sourceRoot/tools/extra
-     '';
+-{ stdenv, fetchurl, fetchpatch, python }:
++{ stdenv, fetchurl, fetchpatch, python2 }:
  
--    nativeBuildInputs = [ cmake python ]
--      ++ stdenv.lib.optional enableManpages python.pkgs.sphinx;
-+    nativeBuildInputs = [ cmake python2 ]
-+      ++ stdenv.lib.optional enableManpages python2.pkgs.sphinx;
+ stdenv.mkDerivation rec {
+   name = "clearsilver-0.10.5";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   PYTHON_SITE = "$(out)/site-packages";
  
-     buildInputs = [ libxml2 llvm ]
-       ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+   configureFlags = [
+-    "--with-python=${python}/bin/python"
++    "--with-python=${python2}/bin/python"
+     "--disable-apache"
+     "--disable-perl"
+     "--disable-ruby"
