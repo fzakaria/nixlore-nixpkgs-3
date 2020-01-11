@@ -1,32 +1,66 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ser2net: init at 4.1.1 (with gensio)
-Date: Sat, 11 Jan 2020 08:34:18 +0000
-Message-ID: <77502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gensio: init at 1.3.3
+Date: Sat, 11 Jan 2020 08:34:19 +0000
+Message-ID: <77502.patch.261d13fdb7c4@nixpkgs.nixlore.dev>
+In-Reply-To: <77502@nixpkgs.nixlore.dev>
+References: <77502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502/commits/261d13fdb7c48084ce25638ad83f4339acf88122
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the ser2net serial to network server. Also packages the library it depends on.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77502
-base-commit: 42cc5c233e612e7775c9fe56023cece660490243
+ pkgs/development/libraries/gensio/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/gensio/default.nix
+
+diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
+new file mode 100644
+index 000000000000..20e2f6905ce8
+--- /dev/null
++++ b/pkgs/development/libraries/gensio/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, lib, fetchFromGitHub, autoreconfHook }:
++
++stdenv.mkDerivation rec {
++  pname = "gensio";
++  version = "1.3.3";
++
++  src = fetchFromGitHub {
++    owner = "cminyard";
++    repo = "${pname}";
++    rev = "v${version}";
++    sha256 = "04yrm3kg8m77kh6z0b9yw4h43fm0d54wnyrd8lp5ddn487kawm5g";
++  };
++
++  configureFlags = [
++    "--with-python=no"
++  ];
++
++  buildInputs = [ autoreconfHook ];
++
++  meta = with lib; {
++    description = "General Stream I/O";
++    homepage = "https://sourceforge.net/projects/ser2net/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ emantor ];
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e194ca8b06ae..83b3427cd78d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11394,6 +11394,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) OpenCL;
+   };
+ 
++  gensio = callPackage ../development/libraries/gensio {};
++
+   geoclue2 = callPackage ../development/libraries/geoclue {};
+ 
+   geocode-glib = callPackage ../development/libraries/geocode-glib {};
