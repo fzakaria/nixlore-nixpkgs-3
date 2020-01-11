@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcp: fix homepage, quote
-Date: Sat, 11 Jan 2020 20:57:26 +0000
-Message-ID: <77492.r341540895@nixpkgs.nixlore.dev>
-In-Reply-To: <77492@nixpkgs.nixlore.dev>
-References: <77492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: fix cross compilation build failure (again)
+Date: Sat, 11 Jan 2020 20:58:57 +0000
+Message-ID: <77525.c573353866@nixpkgs.nixlore.dev>
+In-Reply-To: <77525@nixpkgs.nixlore.dev>
+References: <77525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77492#pullrequestreview-341540895
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77525#issuecomment-573353866
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-Nothing changed
-https://github.com/NixOS/nixpkgs/pull/77492
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-77492/shell.nix
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@thefloweringash can this be rebased on latest staging?
