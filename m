@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env --install elinks fails with attribute 'fromTOML' missing
-Date: Sat, 11 Jan 2020 21:29:04 +0000
-Message-ID: <77486.c573356051@nixpkgs.nixlore.dev>
-In-Reply-To: <77486@nixpkgs.nixlore.dev>
-References: <77486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: fix cross compilation build failure (again)
+Date: Sat, 11 Jan 2020 21:39:36 +0000
+Message-ID: <77525.c573356802@nixpkgs.nixlore.dev>
+In-Reply-To: <77525@nixpkgs.nixlore.dev>
+References: <77525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77486#issuecomment-573356051
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77525#issuecomment-573356802
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we should update https://github.com/NixOS/nixpkgs/blob/master/lib/minver.nix
+There was another out of bounds that needed fixing. I've tested this as far as building `pkgsCross.riscv64.hello` with the patches only included in cross-build glibc. It should be ready now. Sorry for the mess.
