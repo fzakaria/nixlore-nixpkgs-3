@@ -1,30 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2luks: init at 0.2.2
-Date: Fri, 10 Jan 2020 15:28:33 +0000
-Message-ID: <74780.rc365288287@nixpkgs.nixlore.dev>
-In-Reply-To: <74780.patch.865fc6c97b24@nixpkgs.nixlore.dev>
-References: <74780@nixpkgs.nixlore.dev> <74780.patch.865fc6c97b24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnnl: init at 1.1.2
+Date: Sat, 11 Jan 2020 05:10:01 +0000
+Message-ID: <74893.c573282620@nixpkgs.nixlore.dev>
+In-Reply-To: <74893@nixpkgs.nixlore.dev>
+References: <74893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74780#discussion_r365288287
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74893#issuecomment-573282620
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/fido2luks/default.nix b/pkgs/tools/security/fido2luks/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "shimunn";
-> +    repo = "fido2luks";
-> +    rev = "e7049a281a63e3f72f83b720eb44ccb0c65ed4e1";
-> +    sha256 = "007ay6y3hpha72b9dffr6if8164l5k26341ra83cq754jnh72s54";
-> +  };
-> +
-> +  buildInputs = [ cryptsetup pkgconfig ];
+@GrahamcOfBorg build dnnl
 
-```suggestion
-  buildInputs = [ cryptsetup ];
-  nativeBuildInputs = [ pkg-config ];
-```
+It appears there's a failure in a test suite on Darwin, so I've upgraded to just Linux x86_64-linux for now, as I don't have a Darwin machine to debug.
