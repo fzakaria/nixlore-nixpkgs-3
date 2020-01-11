@@ -1,46 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] cardav-util: python -> python2
-Date: Sat, 11 Jan 2020 23:13:20 +0000
-Message-ID: <77535.patch.efd13b70b006@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] ccnet: python -> python2
+Date: Sat, 11 Jan 2020 23:13:21 +0000
+Message-ID: <77535.patch.f540a89bed40@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/efd13b70b006305a699b66e8470715244c0f4fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/f540a89bed40779275266a46544d4fec8fce1c30
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/carddav-util/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/ccnet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/carddav-util/default.nix b/pkgs/tools/networking/carddav-util/default.nix
-index 08014ed12269..c23fa4cbf312 100644
---- a/pkgs/tools/networking/carddav-util/default.nix
-+++ b/pkgs/tools/networking/carddav-util/default.nix
+diff --git a/pkgs/tools/networking/ccnet/default.nix b/pkgs/tools/networking/ccnet/default.nix
+index 2c78b20138aa..901e5a5b6af2 100644
+--- a/pkgs/tools/networking/ccnet/default.nix
++++ b/pkgs/tools/networking/ccnet/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchgit, python, pythonPackages, makeWrapper }:
-+{ stdenv, fetchgit, python2, python2Packages, makeWrapper }:
+-{stdenv, fetchurl, which, autoreconfHook, pkgconfig, vala, python, libsearpc, libzdb, libuuid, libevent, sqlite, openssl}:
++{stdenv, fetchurl, which, autoreconfHook, pkgconfig, vala, python2, libsearpc, libzdb, libuuid, libevent, sqlite, openssl}:
  
- stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   version = "6.1.8";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0qlpnrz30ldrqnvbj59d54qdghxpxc5lsq6kf3dw2b93jnzkcmmm";
+   };
  
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+-  nativeBuildInputs = [ pkgconfig which autoreconfHook vala python ];
++  nativeBuildInputs = [ pkgconfig which autoreconfHook vala python2 ];
+   propagatedBuildInputs = [ libsearpc libzdb libuuid libevent sqlite openssl ];
  
-   buildInputs = [makeWrapper];
- 
--  propagatedBuildInputs = with pythonPackages; [ requests vobject lxml ];
-+  propagatedBuildInputs = with python2Packages; [ requests vobject lxml ];
- 
-   doCheck = false; # no test
- 
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
-     mkdir -p $out/bin
-     cp $src/carddav-util.py $out/bin
- 
--    pythondir="$out/lib/${python.libPrefix}/site-packages"
-+    pythondir="$out/lib/${python2.libPrefix}/site-packages"
-     mkdir -p "$pythondir"
-     cp $src/carddav.py "$pythondir"
-   '';
+   configureFlags = [ "--enable-server" ];
