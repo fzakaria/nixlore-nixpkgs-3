@@ -1,31 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinnamon.xapps: 1.6.8 -> 1.6.10
-Date: Sat, 11 Jan 2020 06:23:27 +0000
-Message-ID: <77496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinnamon.xapps: 1.6.8 -> 1.6.10
+Date: Sat, 11 Jan 2020 06:23:28 +0000
+Message-ID: <77496.patch.ad7646b2d589@nixpkgs.nixlore.dev>
+In-Reply-To: <77496@nixpkgs.nixlore.dev>
+References: <77496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77496/commits/ad7646b2d58972b8fb2d9a2ef4aec44d855c94eb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77496
-base-commit: 5961f211f3bcc28f878975489690013ee3e18be6
+ pkgs/desktops/cinnamon/xapps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
+index f63ab3cedd8c..dce9d6f666a4 100644
+--- a/pkgs/desktops/cinnamon/xapps/default.nix
++++ b/pkgs/desktops/cinnamon/xapps/default.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xapps";
+-  version = "1.6.8";
++  version = "1.6.10";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "09f77vsydv8r6r43py8hrpq7pb4a1pfivy19zgijjy2241i7059v";
++    sha256 = "1jkxvqv9fxf9il5qfyddn4j4nkxgbxlil8vizbx99xz0kafb81vp";
+   };
+ 
+   # TODO: https://github.com/NixOS/nixpkgs/issues/36468
