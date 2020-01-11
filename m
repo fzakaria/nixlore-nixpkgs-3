@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] uberwriter: init at 2019-11-29 (and update dependency pypandoc to unstable)
-Date: Sat, 11 Jan 2020 22:22:28 +0000
-Message-ID: <75840.rc365545141@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2020 22:23:26 +0000
+Message-ID: <75840.rc365545185@nixpkgs.nixlore.dev>
 In-Reply-To: <75840.rc360155443@nixpkgs.nixlore.dev>
 References: <75840@nixpkgs.nixlore.dev> <75840.rc360155443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840#discussion_r365545141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840#discussion_r365545185
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cat >> pypandoc/__init__.py << EOF
 > +    os.environ["PATH"] = "${haskellPackages.pandoc-citeproc}/bin" + os.pathsep + "${texlive.combined.scheme-small}/bin" + os.pathsep + os.environ.get("PATH", "")
 
-if it's a binary, you can also use the `makeWrapper` packages, to then wrap the program.
-
-Look for `wrapProgram` utility in nixpkgs
+either way, you should not be polluting a user's env
