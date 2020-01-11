@@ -1,17 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] broot: 0.10.2 -> 0.11.8
-Date: Sat, 11 Jan 2020 18:19:38 +0000
-Message-ID: <77415.c573341263@nixpkgs.nixlore.dev>
-In-Reply-To: <77415@nixpkgs.nixlore.dev>
-References: <77415@nixpkgs.nixlore.dev>
+Subject: Re: openssl 1.0.2 is not supported anymore
+Date: Sat, 11 Jan 2020 18:24:41 +0000
+Message-ID: <77503.c573341746@nixpkgs.nixlore.dev>
+In-Reply-To: <77503@nixpkgs.nixlore.dev>
+References: <77503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77415#issuecomment-573341263
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77503#issuecomment-573341746
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleaned, squased, rebased, etc.
-Let me know if you guys can think of anything else.
-Thanks for keeping me up to date!
+I think we should mark it vulnerable. Other EOL packages have been marked vulnerable because of the EOL before, e.g. Firefox, and if there’s any package we should be extra-careful with, its OpenSSL.
