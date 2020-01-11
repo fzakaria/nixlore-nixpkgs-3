@@ -1,38 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] conway_polynomials: python -> python2
-Date: Sat, 11 Jan 2020 23:13:30 +0000
-Message-ID: <77535.patch.5e4dee238c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] deepin-dtkcore: python -> python2
+Date: Sat, 11 Jan 2020 23:13:31 +0000
+Message-ID: <77535.patch.9099efb7d12c@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/5e4dee238c6af743bad0b43d32170450f725d6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/9099efb7d12c9b2c76f09b5d5e000353f6812ec8
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/conway_polynomials/default.nix | 4 ++--
+ pkgs/desktops/deepin/dtkcore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/conway_polynomials/default.nix b/pkgs/data/misc/conway_polynomials/default.nix
-index 48b538fe1833..7cb1d4e15df4 100644
---- a/pkgs/data/misc/conway_polynomials/default.nix
-+++ b/pkgs/data/misc/conway_polynomials/default.nix
-@@ -1,13 +1,13 @@
- { stdenv
- , fetchurl
--, python
-+, python2
- }:
+diff --git a/pkgs/desktops/deepin/dtkcore/default.nix b/pkgs/desktops/deepin/dtkcore/default.nix
+index 8ae1c6f0952f..bd7938296220 100644
+--- a/pkgs/desktops/deepin/dtkcore/default.nix
++++ b/pkgs/desktops/deepin/dtkcore/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, mkDerivation, fetchFromGitHub, pkgconfig, qmake, gsettings-qt, pythonPackages, deepin }:
++{ stdenv, mkDerivation, fetchFromGitHub, pkgconfig, qmake, gsettings-qt, python2Packages, deepin }:
  
- stdenv.mkDerivation rec {
-   pname = "conway_polynomials";
-   version = "0.5";
+ mkDerivation rec {
+   pname = "dtkcore";
+@@ -14,7 +14,7 @@ mkDerivation rec {
+   nativeBuildInputs = [
+     pkgconfig
+     qmake
+-    pythonPackages.wrapPython
++    python2Packages.wrapPython
+     deepin.setupHook
+   ];
  
--  pythonEnv = python.withPackages (ps: with ps; [ six ]);
-+  pythonEnv = python2.withPackages (ps: with ps; [ six ]);
- 
-   src = fetchurl {
-     url = "mirror://sageupstream/conway_polynomials/conway_polynomials-${version}.tar.bz2";
