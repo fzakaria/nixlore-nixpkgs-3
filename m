@@ -1,37 +1,39 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spago: 0.13.0 -> 0.13.1
-Date: Sat, 11 Jan 2020 04:41:49 +0000
-Message-ID: <77484.patch.6e2f34009670@nixpkgs.nixlore.dev>
-In-Reply-To: <77484@nixpkgs.nixlore.dev>
-References: <77484@nixpkgs.nixlore.dev>
+Subject: Polkit popup appears after adjusting brightness in xfce
+Date: Sat, 11 Jan 2020 04:43:15 +0000
+Message-ID: <77485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77484/commits/6e2f340096703047b1eb56460f39b9b6642bbae4
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77485
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/purescript/spago/spago.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It seems an update of the last few days made it that after I adjust brightness on my Thinkpad with Fn-Home/End (brightness adjustment works), a policykit popup appears prompting for my password.
 
-diff --git a/pkgs/development/tools/purescript/spago/spago.nix b/pkgs/development/tools/purescript/spago/spago.nix
-index c85cff2f03a4..1a7ec35748ba 100644
---- a/pkgs/development/tools/purescript/spago/spago.nix
-+++ b/pkgs/development/tools/purescript/spago/spago.nix
-@@ -11,11 +11,11 @@
- }:
- mkDerivation {
-   pname = "spago";
--  version = "0.13.0";
-+  version = "0.13.1";
-   src = fetchgit {
-     url = "https://github.com/spacchetti/spago.git";
--    sha256 = "158xq5zn32iwswxmpma92763hl6kzq7kb01cyvphmmlilx55b6yk";
--    rev = "426838670ba9de4593f4c533a6947efb2d8ad4ba";
-+    sha256 = "0l6sy1hz5dbnrjkvb2f44afhd48nwqx5kx1h29ns93xbbd57hci8";
-+    rev = "b87858609c671d8f3dc78f858ce1d8c492bd1062";
-     fetchSubmodules = true;
-   };
-   isLibrary = true;
+It says:
+
+> **Authentication is needed to run `/nix/store/4psml7gxvbvdbm709f8ncvd7l9z6203-xfce-power-manager-1.4.4/sbin/xfpm-power-backlight-helper' as the super user**
+
+I'm using i3 with xfce.
+
+**Expected behavior**
+No popup.
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/399535/72198910-003b0380-3435-11ea-94d4-9f3b659cd878.png)
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.93, NixOS, 19.09.1815.caad1a78c47 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-19.09.1815.caad1a78c47, nixos-hardware, unstable-20.03pre207249.7e8454fb856"`
+ - channels(niklas): `"home-manager-19.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77485
