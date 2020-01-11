@@ -1,39 +1,21 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocrmypdf: 9.2.0 -> 9.5.0
-Date: Sat, 11 Jan 2020 10:32:56 +0000
-Message-ID: <77494.c573304405@nixpkgs.nixlore.dev>
-In-Reply-To: <77494@nixpkgs.nixlore.dev>
-References: <77494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-wide: fix more warning related to loaOf deprecation
+Date: Sat, 11 Jan 2020 10:34:00 +0000
+Message-ID: <77501.c573304498@nixpkgs.nixlore.dev>
+In-Reply-To: <77501@nixpkgs.nixlore.dev>
+References: <77501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77494#issuecomment-573304405
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77501#issuecomment-573304498
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-````` 
-File "/nix/store/vgdm35qmpnhq9pnm1lny59vrc5v8rzkp-ocrmypdf-9.4.0/bin/.ocrmypdf-wrapped", line 6, in <module>
-    from ocrmypdf.__main__ import run
-  File "/nix/store/vgdm35qmpnhq9pnm1lny59vrc5v8rzkp-ocrmypdf-9.4.0/lib/python3.7/site-packages/ocrmypdf/__init__.py", line 18, in <module>
-    from . import helpers, hocrtransform, leptonica, pdfa, pdfinfo
-  File "/nix/store/vgdm35qmpnhq9pnm1lny59vrc5v8rzkp-ocrmypdf-9.4.0/lib/python3.7/site-packages/ocrmypdf/leptonica.py", line 67, in <module>
-    """
-ocrmypdf.exceptions.MissingDependencyError:
-        ---------------------------------------------------------------------
-        This error normally occurs when ocrmypdf can't find the Leptonica
-        library, which is usually installed with Tesseract OCR. It could be that
-        Tesseract is not installed properly, we can't find the installation
-        on your system PATH environment variable.
+> Why not? It won't hurt.
 
-        The library we are looking for is usually called:
-            liblept-5.dll   (Windows)
-            liblept*.dylib  (macOS)
-            liblept*.so     (Linux/BSD)
+The matching logic will become more complicated than just `attrNames.${option}`.
 
-        Please review our installation procedures to find a solution:
-            https://ocrmypdf.readthedocs.io/en/latest/installation.html
-        ---------------------------------------------------------------------
-`````
+> rycee mentioned they were using `loaOf` but never reply when I asked if home-manager could define and use its own `loaOf` type.
 
-I get this error. :(
+IMHO it would make sense to have home-manager follow the same idioms as NixOS module tree – their options are equivalent to `environment.etc`. So deprecate the list style definitions for now, and switch to `types.attrsOf` after 19.03 branch-off.
