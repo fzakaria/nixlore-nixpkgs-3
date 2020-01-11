@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust: include the rustc-dev component
-Date: Sat, 11 Jan 2020 22:01:54 +0000
-Message-ID: <77529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust: include the rustc-dev component
+Date: Sat, 11 Jan 2020 22:01:55 +0000
+Message-ID: <77529.patch.47681d7c5c95@nixpkgs.nixlore.dev>
+In-Reply-To: <77529@nixpkgs.nixlore.dev>
+References: <77529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77529/commits/47681d7c5c9529615e9f481f02d945a2c3cfe599
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,28 @@ Content-Transfer-Encoding: 8bit
 This enables to compile rls and rustc
 
 See also https://github.com/rust-lang/rust/pull/64823
-
-Fixes #77108 and probably #77358
-
-I tested a version of this patch with more debugging, but I didn't want to do yet another 3+ hour build just to check that it still works without `set -x`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77529
-base-commit: cd827f2209b35c4c3bdd5492c3e9a9d351e3e3b3
+ pkgs/development/compilers/rust/rustc.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index e5c8a709a900..2c235a12b312 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -132,9 +132,14 @@ in stdenv.mkDerivation rec {
+   outputs = [ "out" "man" "doc" ];
+   setOutputFlags = false;
+ 
+-  # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
+-  # and thus a transitive dependency on ncurses
+   postInstall = ''
++    # install rustc-dev components. Necessary to build rls, clippy...
++    python x.py dist rustc-dev
++    tar xf build/dist/rustc-dev*tar.gz
++    cp -r rustc-dev*/rustc-dev*/lib/* $out/lib/
++
++    # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
++    # and thus a transitive dependency on ncurses
+     find $out/lib -name "*.so" -type f -exec remove-references-to -t ${llvmShared} '{}' '+'
+   '';
+ 
