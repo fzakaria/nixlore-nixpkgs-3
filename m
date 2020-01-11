@@ -1,41 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] blackmagic: python -> python2
-Date: Sat, 11 Jan 2020 23:13:13 +0000
-Message-ID: <77535.patch.2db19ae1d371@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] blastem: python -> python2
+Date: Sat, 11 Jan 2020 23:13:14 +0000
+Message-ID: <77535.patch.d33908e30f85@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/2db19ae1d371931a31ec4ce4f9e5581633eab0be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/d33908e30f85bdc8f6637e2291c34bb69e687763
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/blackmagic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/emulators/blastem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/blackmagic/default.nix b/pkgs/development/tools/misc/blackmagic/default.nix
-index ddc15f856b53..c8b568bf22fc 100644
---- a/pkgs/development/tools/misc/blackmagic/default.nix
-+++ b/pkgs/development/tools/misc/blackmagic/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub
- , gcc-arm-embedded, libftdi1
--, python, pythonPackages
-+, python2, python2Packages
- }:
+diff --git a/pkgs/misc/emulators/blastem/default.nix b/pkgs/misc/emulators/blastem/default.nix
+index 0d4c7ab7216a..8cef73667e19 100644
+--- a/pkgs/misc/emulators/blastem/default.nix
++++ b/pkgs/misc/emulators/blastem/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchFromGitHub, pkgconfig, SDL2, glew, xcftools, python, pillow, makeWrapper }:
++{ stdenv, fetchurl, fetchFromGitHub, pkgconfig, SDL2, glew, xcftools, python2, pillow, makeWrapper }:
  
- with lib;
-@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libftdi1
--    python
--    pythonPackages.intelhex
-+    python2
-+    python2Packages.intelhex
-   ];
- 
-   postPatch = ''
+ let
+   vasm =
+@@ -25,7 +25,7 @@ stdenv.mkDerivation {
+     url = "https://www.retrodev.com/repos/blastem/archive/3d48cb0c28be.tar.gz";
+     sha256 = "07wzbmzp0y8mh59jxg81q17gqagz3psxigxh8dmzsipgg68y6a8r";
+   };
+-  buildInputs = [ pkgconfig SDL2 glew xcftools python pillow vasm makeWrapper ];
++  buildInputs = [ pkgconfig SDL2 glew xcftools python2 pillow vasm makeWrapper ];
+   preBuild = ''
+     patchShebangs img2tiles.py
+   '';
