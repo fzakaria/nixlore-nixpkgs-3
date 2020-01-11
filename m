@@ -1,50 +1,40 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] (REVERT) 20kly: python -> python2 REVERT
-Date: Sat, 11 Jan 2020 23:12:39 +0000
-Message-ID: <77535.patch.b82f9d930822@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] anbox: python -> python2
+Date: Sat, 11 Jan 2020 23:12:40 +0000
+Message-ID: <77535.patch.f4faba9d907f@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/b82f9d9308223af27d750521b6754ef8431f3c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/f4faba9d907f5a8278c24de84a4a34e39ec5391c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/20kly/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/anbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/20kly/default.nix b/pkgs/games/20kly/default.nix
-index 37cb96f2cfdb..61cf68a18c26 100644
---- a/pkgs/games/20kly/default.nix
-+++ b/pkgs/games/20kly/default.nix
-@@ -1,12 +1,12 @@
- { stdenv
- , fetchurl
--, python }:
-+, python2 }:
+diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
+index 0012c3de9897..3a99cdc21d2b 100644
+--- a/pkgs/os-specific/linux/anbox/default.nix
++++ b/pkgs/os-specific/linux/anbox/default.nix
+@@ -14,7 +14,7 @@
+ , properties-cpp
+ , protobuf
+ , protobufc
+-, python
++, python2
+ , lxc
+ , writeText
+ , writeScript
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
  
--python.pkgs.buildPythonApplication rec {
-+python2.pkgs.buildPythonApplication rec {
-   pname = "20kly";
-   version = "1.4";
-   format = "other";
--  disabled = !(python.isPy2 or false);
-+  disabled = !(python2.isPy2 or false);
+   buildInputs = [
+     cmake pkgconfig dbus boost libcap gtest systemd mesa glib
+-    SDL2 SDL2_image protobuf protobufc properties-cpp lxc python
++    SDL2 SDL2_image protobuf protobufc properties-cpp lxc python2
+     libGL
+   ];
  
-   src = fetchurl {
-     url = "http://jwhitham.org.uk/20kly/lightyears-${version}.tar.bz2";
-@@ -20,9 +20,9 @@ python.pkgs.buildPythonApplication rec {
-         "LIGHTYEARS_DIR = \"$out/share\""
-   '';
- 
--  propagatedBuildInputs = with python.pkgs; [ pygame ];
-+  propagatedBuildInputs = with python2.pkgs; [ pygame ];
- 
--  buildPhase = "python -O -m compileall .";
-+  buildPhase = "python2 -O -m compileall .";
- 
-   installPhase = ''
-     mkdir -p "$out/share"
