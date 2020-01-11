@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnustep.base fails with undefined symbol: xmemdup
-Date: Sat, 11 Jan 2020 01:46:09 +0000
-Message-ID: <76927.c573267243@nixpkgs.nixlore.dev>
-In-Reply-To: <76927@nixpkgs.nixlore.dev>
-References: <76927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sman: init at 0.2.0
+Date: Sat, 11 Jan 2020 05:34:55 +0000
+Message-ID: <76668.c573284096@nixpkgs.nixlore.dev>
+In-Reply-To: <76668@nixpkgs.nixlore.dev>
+References: <76668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76927#issuecomment-573267243
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76668#issuecomment-573284096
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh looks like it just worked on my machine.
+I fixed these issues in [`0.3.0`](https://github.com/jtojnar/sman/releases/tag/v0.3.0) but in the end I have decided to switch to `man --where --all $page | fzf | xargs man` instead.
