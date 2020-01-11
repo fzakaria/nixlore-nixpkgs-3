@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix catAttrs documentation signature
-Date: Sat, 11 Jan 2020 23:04:19 +0000
-Message-ID: <77518.merged.1578783859@nixpkgs.nixlore.dev>
-In-Reply-To: <77518@nixpkgs.nixlore.dev>
-References: <77518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmidinet: fix by using qt's mkDerivation
+Date: Sat, 11 Jan 2020 23:08:10 +0000
+Message-ID: <77491.merged.1578784090@nixpkgs.nixlore.dev>
+In-Reply-To: <77491@nixpkgs.nixlore.dev>
+References: <77491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77491
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9605addd32aa1367a8521fc016ae6d37858dd4f2.
+Merged into master as 977ce750b829151788ad5ee38f3bf8c7c8ede2a4.
