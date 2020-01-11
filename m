@@ -1,15 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-platform: 6.2.1 -> 7.0.1
-Date: Sat, 11 Jan 2020 13:37:44 +0000
-Message-ID: <76104.c573317721@nixpkgs.nixlore.dev>
-In-Reply-To: <76104@nixpkgs.nixlore.dev>
-References: <76104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xandikos: add tests and module
+Date: Sat, 11 Jan 2020 14:16:13 +0000
+Message-ID: <76178.rc365523641@nixpkgs.nixlore.dev>
+In-Reply-To: <76178.patch.c9ca370e327c@nixpkgs.nixlore.dev>
+References: <76178@nixpkgs.nixlore.dev> <76178.patch.c9ca370e327c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-573317721
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76178#discussion_r365523641
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anmonteiro check the new diff. Now there is an abstraction over the build of BS platform which is reused between 6xx and 7xx version. I originally didin't want to do it because a lot of assumptions about the build has to be made and I feel we might expect there will be some significant changes between current builds and builds for future versions. Anyway in light of making it possible to override the compiler version I think it makes sense to provide this abstraction. It's defined as `buckeScriptPackages.lib.buildBsPlatform`
+> diff --git a/nixos/modules/services/networking/xandikos.nix b/nixos/modules/services/networking/xandikos.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +      };
+> +
+> +      address = mkOption {
+> +        type = types.str;
+> +        default = "localhost";
+> +        description = ''
+> +          The IP address on which Xandikos will listen.
+> +          If empty, listens on localhost.
+
+Is this true? Or should it say `By default listens on localhost`?
