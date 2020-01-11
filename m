@@ -1,39 +1,27 @@
-From: "Michael Peyton Jones" <me@michaelpj.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: set POWERCAP and INTEL_RAPL
-Date: Sat, 11 Jan 2020 22:37:54 +0000
-Message-ID: <77531.patch.a347f0fa9cc3@nixpkgs.nixlore.dev>
-In-Reply-To: <77531@nixpkgs.nixlore.dev>
-References: <77531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 0.10.6 -> 0.11
+Date: Sat, 11 Jan 2020 22:42:15 +0000
+Message-ID: <77483.r341544472@nixpkgs.nixlore.dev>
+In-Reply-To: <77483@nixpkgs.nixlore.dev>
+References: <77483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77531/commits/a347f0fa9cc3dcd188ba735d77a3132ac32cb510
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483#pullrequestreview-341544472
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These enable some power management settings. They are needed for [s-tui
-to show power readings](https://github.com/amanusk/s-tui/issues/105).
+Approved.
 
-The values chosen here match what Arch Linux has. In particular
-the Intel specific code is loadable as a module rather than compiled in.
+diff LGTM
+commit LGTM
+executable shows usage
 
-(cherry picked from commit 299e6f07d2fde9f01bd9d8fa22c464739b769ee1)
----
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+```
+https://github.com/NixOS/nixpkgs/pull/77483
+1 package built:
+crun
+```
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 35b0cb9232f1..375754771352 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -54,6 +54,9 @@ let
-       CPU_FREQ_DEFAULT_GOV_PERFORMANCE = yes;
-       CPU_FREQ_GOV_SCHEDUTIL           = whenAtLeast "4.9" yes;
-       PM_WAKELOCKS                     = yes;
-+      # Power-capping framework and support for INTEL RAPL
-+      POWERCAP                         = yes;
-+      INTEL_RAPL                       = module;
-     };
- 
-     external-firmware = {
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
