@@ -1,15 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alure2: init at unstable-2019-09-21
-Date: Sat, 11 Jan 2020 15:05:58 +0000
-Message-ID: <76635.c573324562@nixpkgs.nixlore.dev>
-In-Reply-To: <76635@nixpkgs.nixlore.dev>
-References: <76635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: fix cross compilation build failure
+Date: Sat, 11 Jan 2020 16:00:28 +0000
+Message-ID: <76972.c573329173@nixpkgs.nixlore.dev>
+In-Reply-To: <76972@nixpkgs.nixlore.dev>
+References: <76972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76635#issuecomment-573324562
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76972#issuecomment-573329173
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review, I've updated the nix file accordingly.
+Wouldn't it be better to apply the patch for the OOB access? It seems like a fix that's easy to apply.
