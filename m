@@ -1,158 +1,46 @@
 From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mynewt-newt: 1.3.0 -> 1.7.0, use buildGoModule
-Date: Sat, 11 Jan 2020 14:04:14 +0000
-Message-ID: <77516.patch.9a205f8ab64a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mynewt-newt: patch to fix failure running upgrade on mcuboot
+Date: Sat, 11 Jan 2020 14:04:15 +0000
+Message-ID: <77516.patch.eb0c48b1c202@nixpkgs.nixlore.dev>
 In-Reply-To: <77516@nixpkgs.nixlore.dev>
 References: <77516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77516/commits/9a205f8ab64ab887834df6b9cb99ea4e2af431e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77516/commits/eb0c48b1c20205f981c70462464dd11bd0668ac2
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mynewt-newt/default.nix                   |  15 ++-
- .../package-management/mynewt-newt/deps.nix   | 101 ------------------
- 2 files changed, 7 insertions(+), 109 deletions(-)
- delete mode 100644 pkgs/tools/package-management/mynewt-newt/deps.nix
+ .../package-management/mynewt-newt/default.nix      | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/package-management/mynewt-newt/default.nix b/pkgs/tools/package-management/mynewt-newt/default.nix
-index 3f307d38f029..9b99493575e5 100644
+index 9b99493575e5..b40257d42f4b 100644
 --- a/pkgs/tools/package-management/mynewt-newt/default.nix
 +++ b/pkgs/tools/package-management/mynewt-newt/default.nix
-@@ -1,19 +1,18 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub }:
+@@ -1,4 +1,4 @@
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub, fetchpatch }:
  
--buildGoPackage rec {
-+buildGoModule rec {
+ buildGoModule rec {
    pname = "mynewt-newt";
--  version = "1.3.0";
--
--  goPackagePath = "mynewt.apache.org/newt";
--  goDeps = ./deps.nix;
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
--    repo = "incubator-mynewt-newt";
-+    repo = "mynewt-newt";
-     rev = "mynewt_${builtins.replaceStrings ["."] ["_"] version}_tag";
--    sha256 = "0ia6q1wf3ki2yw8ngw5gnbdrb7268qwi078j05f8gs1sppb3g563";
-+    sha256 = "0rwn4ghh7kal8csxlh0w1p29b5m1nam9lkrxla5wdfhnzbsg8hfa";
+@@ -11,6 +11,17 @@ buildGoModule rec {
+     sha256 = "0rwn4ghh7kal8csxlh0w1p29b5m1nam9lkrxla5wdfhnzbsg8hfa";
    };
  
-+  modSha256 = "068r8wa2pgd68jv50x0l1w8n96f97b3mgv7z6f85280ahgywaasq";
++  patches = [
++    (fetchpatch {
++      url = https://github.com/apache/mynewt-newt/commit/6a51e35565323ebe8feb8d1aa6e00960b6ce662e.patch;
++      sha256 = "186yha60jzcjq8r04w12rqqh3cin2w974l77hz2ixhmjzyr56wqv";
++    })
++    (fetchpatch {
++      url = https://github.com/apache/mynewt-newt/commit/7d4ef3fe65a9a83cc58e7bd973654ad235cc68bc.patch;
++      sha256 = "01scmq58bfr4c9icqzm79q7a55izflsb3mlx9xn0dv92m3mbprx7";
++    })
++  ];
 +
+   modSha256 = "068r8wa2pgd68jv50x0l1w8n96f97b3mgv7z6f85280ahgywaasq";
+ 
    meta = with stdenv.lib; {
-     homepage = https://mynewt.apache.org/;
-     description = "Build and package management tool for embedded development.";
-diff --git a/pkgs/tools/package-management/mynewt-newt/deps.nix b/pkgs/tools/package-management/mynewt-newt/deps.nix
-deleted file mode 100644
-index ea3d97ca67ea..000000000000
---- a/pkgs/tools/package-management/mynewt-newt/deps.nix
-+++ /dev/null
-@@ -1,101 +0,0 @@
--[
--  {
--    goPackagePath = "github.com/Sirupsen/logrus";
--    fetch = {
--      type = "git";
--      url = "https://github.com/sirupsen/logrus.git";
--      rev = "a437dfd2463eaedbec3dfe443e477d3b0a810b3f";
--      sha256 = "1904s2bbc7p88anzjp6fyj3jrbm5p6wbb8j4490674dq10kkcfbj";
--    };
--  }
--  {
--    goPackagePath = "github.com/inconshreveable/mousetrap";
--    fetch = {
--      type = "git";
--      url = "https://github.com/inconshreveable/mousetrap.git";
--      rev = "76626ae9c91c4f2a10f34cad8ce83ea42c93bb75";
--      sha256 = "1mn0kg48xkd74brf48qf5hzp0bc6g8cf5a77w895rl3qnlpfw152";
--    };
--  }
--  {
--    goPackagePath = "github.com/kr/pretty";
--    fetch = {
--      type = "git";
--      url = "https://github.com/kr/pretty.git";
--      rev = "cfb55aafdaf3ec08f0db22699ab822c50091b1c4";
--      sha256 = "0441yi9ah9892hxdslv2h35bkfr75g7ajma0q45lqks84pawrdkg";
--    };
--  }
--  {
--    goPackagePath = "github.com/kr/text";
--    fetch = {
--      type = "git";
--      url = "https://github.com/kr/text.git";
--      rev = "7cafcd837844e784b526369c9bce262804aebc60";
--      sha256 = "0br693pf6vdr1sfvzdz6zxq7hjpdgci0il4wj0v636r8lyy21vsx";
--    };
--  }
--  {
--    goPackagePath = "github.com/mitchellh/mapstructure";
--    fetch = {
--      type = "git";
--      url = "https://github.com/mitchellh/mapstructure.git";
--      rev = "f3009df150dadf309fdee4a54ed65c124afad715";
--      sha256 = "1i08zzlsn1bwicjn8cvakv2h5wwicw8ijx0i0cipk49yfmd6ab4i";
--    };
--  }
--  {
--    goPackagePath = "github.com/spf13/cast";
--    fetch = {
--      type = "git";
--      url = "https://github.com/spf13/cast.git";
--      rev = "24b6558033ffe202bf42f0f3b870dcc798dd2ba8";
--      sha256 = "10g8vzvffkd55ivkbaqcjj50z3iiqffl2p902rmbriz14znqyywl";
--    };
--  }
--  {
--    goPackagePath = "github.com/spf13/cobra";
--    fetch = {
--      type = "git";
--      url = "https://github.com/spf13/cobra.git";
--      rev = "9495bc009a56819bdb0ddbc1a373e29c140bc674";
--      sha256 = "0hphdnhpcmy2mngah81c700s2y43f5g9jckwgmh6xyb4f1zjj9nm";
--    };
--  }
--  {
--    goPackagePath = "github.com/spf13/jwalterweatherman";
--    fetch = {
--      type = "git";
--      url = "https://github.com/spf13/jwalterweatherman.git";
--      rev = "33c24e77fb80341fe7130ee7c594256ff08ccc46";
--      sha256 = "1knvzspqzc2bh58q16zggzc8gcabjp5gr7zk4k7nx5ij4092cg0z";
--    };
--  }
--  {
--    goPackagePath = "github.com/spf13/pflag";
--    fetch = {
--      type = "git";
--      url = "https://github.com/spf13/pflag.git";
--      rev = "5ccb023bc27df288a957c5e994cd44fd19619465";
--      sha256 = "1r65j8sw15pz0iacwnf303p6s51vkv0k6qc5cyb2kybfraqd7f7z";
--    };
--  }
--  {
--    goPackagePath = "gopkg.in/fsnotify.v1";
--    fetch = {
--      type = "git";
--      url = "https://github.com/fsnotify/fsnotify.git";
--      rev = "629574ca2a5df945712d3079857300b5e4da0236";
--      sha256 = "06wfg1mmzjj04z7d0q1x2fai9k6hm957brngsaf02fa9a3qqanv3";
--    };
--  }
--  {
--    goPackagePath = "golang.org/x/sys/unix";
--    fetch = {
--      type = "git";
--      url = "https://github.com/golang/sys.git";
--      rev = "b699b7032584f0953262cb2788a0ca19bb494703";
--      sha256 = "172sw1bm581qwal9pbf9qj1sgivr74nabbj8qq4q4fhgpzams9ix";
--    };
--  }
--]
