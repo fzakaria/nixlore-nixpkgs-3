@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/sshd: disable openFirewall by default
-Date: Sat, 11 Jan 2020 21:15:13 +0000
-Message-ID: <75454.c573355061@nixpkgs.nixlore.dev>
-In-Reply-To: <75454@nixpkgs.nixlore.dev>
-References: <75454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine: 4.0.2 -> 4.0.3, 4.17 -> 4.21
+Date: Sat, 11 Jan 2020 22:06:56 +0000
+Message-ID: <75438.merged.1578780416@nixpkgs.nixlore.dev>
+In-Reply-To: <75438@nixpkgs.nixlore.dev>
+References: <75438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75454#issuecomment-573355061
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75438
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed a number of times in the past this is on purpose. Some suggestions about throwing a warning seem like a good idea. Maybe **forcing** users to choose a value for `ssh` only is an acceptable solution?
-
-What do you think @edolstra?
+Merged into master as aafb982e032d050b6b6c1c4fff7c336f9492f999.
