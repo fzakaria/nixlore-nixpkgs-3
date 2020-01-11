@@ -1,40 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] harfbuzz: python -> python2
-Date: Sat, 11 Jan 2020 23:12:37 +0000
-Message-ID: <77535.patch.7b30ea119982@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] graphite2: python -> python2
+Date: Sat, 11 Jan 2020 23:12:38 +0000
+Message-ID: <77535.patch.51aa2a0ecd89@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/7b30ea1199826eea8c0cd0c4c2bf586f74294a12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/51aa2a0ecd8970277a1b3bef900ec0c1d847aab3
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
+ pkgs/development/libraries/silgraphite/graphite2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 42f68eea83f2..a9202a9f6163 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -4,7 +4,7 @@
- , withCoreText ? false
- , withIcu ? false # recommended by upstream as default, but most don't needed and it's big
- , withGraphite2 ? true # it is small and major distros do include it
--, python
-+, python2
- }:
+diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
+index 6b1c4ca97ba6..93bac4832dbf 100644
+--- a/pkgs/development/libraries/silgraphite/graphite2.nix
++++ b/pkgs/development/libraries/silgraphite/graphite2.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, freetype, cmake, python }:
++{ stdenv, fetchurl, pkgconfig, freetype, cmake, python2 }:
  
- let
-@@ -48,7 +48,7 @@ stdenv.mkDerivation {
-     ++ optional withGraphite2 graphite2
-     ++ optionals withIcu [ icu harfbuzz ];
+ stdenv.mkDerivation rec {
+   version = "1.3.13";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = stdenv.lib.optionals stdenv.isDarwin [ ./macosx.patch ];
  
 -  checkInputs = [ python ];
 +  checkInputs = [ python2 ];
-   doInstallCheck = false; # fails, probably a bug
+   doCheck = false; # fails, probably missing something
  
-   # Slightly hacky; some pkgs expect them in a single directory.
+   meta = with stdenv.lib; {
