@@ -1,21 +1,33 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxPackages.tor-browser*, tor-browser-bundle: remove
-Date: Sat, 11 Jan 2020 02:32:25 +0000
-Message-ID: <77452.c573271581@nixpkgs.nixlore.dev>
-In-Reply-To: <77452@nixpkgs.nixlore.dev>
-References: <77452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sidequest: 0.7.6 -> 0.8.4
+Date: Sat, 11 Jan 2020 04:04:27 +0000
+Message-ID: <77482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77452#issuecomment-573271581
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77482
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there any users of firefoxPackages.tor-browser other than yourself?
+##### Motivation for this change
 
-Outside of SLNOS, I assume @joachifm is one such user, but other than that I don't think we have means to answer that question unless each user explicitly confesses. Unless Hydra now collects some statistics I'm not aware of.
+Upgrade to the 0.8 series of SideQuest.
 
-In general, IMHO, firefoxPackages.tor-browser + uMatrix is the only sane web browser setup there currently is (reasonably secure, can reasonably resist fingerprinting, has proper origin isolation, can disable anything you want by default, including the newly Turing-complete CSS3 that can send results of computations to arbitrary servers via media queries, thus making it another arbitrary code interpreter in the browser, does not send stuff to any corporate servers, half the web MITMed by CloudFlare does not throw infinite Google CAPTCHAs at you, etc). I actually use it as my default browser, even when not using tor, because, IMHO, it's what firefox should have been.
+###### Things done
 
-So, if there are no other users of it in NixOS, which I doubt, given it worked perfectly okay and was updated within a week of upstream release for the previous 2.5 years, I can only shake my head in pity and regret at lost opportunities.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77482
+base-commit: 4f2de85ac1c58bb664adf3ac5a351cbbd9c159ed
