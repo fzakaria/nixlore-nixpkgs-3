@@ -1,18 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env --install elinks fails with attribute 'fromTOML' missing
-Date: Sat, 11 Jan 2020 22:34:28 +0000
-Message-ID: <77486.c573360431@nixpkgs.nixlore.dev>
-In-Reply-To: <77486@nixpkgs.nixlore.dev>
-References: <77486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: don't propagate Python bindings
+Date: Sat, 11 Jan 2020 22:35:23 +0000
+Message-ID: <77474.rc365545608@nixpkgs.nixlore.dev>
+In-Reply-To: <77474.rc365515736@nixpkgs.nixlore.dev>
+References: <77474@nixpkgs.nixlore.dev> <77474.rc365515736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77486#issuecomment-573360431
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77474#discussion_r365545608
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discussion in the original PR
-https://github.com/NixOS/nixpkgs/pull/76646#issuecomment-570817952
+> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+> @@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+>    outputs = [ "bin" "dev" "out" "man" "doc" ]
+>      ++ lib.optional pythonSupport "py"
+>      ++ lib.optional (enableStatic && enableShared) "static";
+> -  propagatedBuildOutputs = [ "out" "bin" ] ++ lib.optional pythonSupport "py";
+> +  propagatedBuildOutputs = [ "out" "bin" ];
 
-cc @adisbladis
+i removed the whole line on master and was able to build a few hundred packages fine :)
