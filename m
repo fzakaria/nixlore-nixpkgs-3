@@ -1,37 +1,31 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] ccnet: python -> python2
-Date: Sat, 11 Jan 2020 23:13:21 +0000
-Message-ID: <77535.patch.f540a89bed40@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] chipsec: python -> python2
+Date: Sat, 11 Jan 2020 23:13:22 +0000
+Message-ID: <77535.patch.f7192b259693@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/f540a89bed40779275266a46544d4fec8fce1c30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/f7192b259693b8396870fa090bf46b9a1a0d2280
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ccnet/default.nix | 4 ++--
+ pkgs/tools/security/chipsec/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/ccnet/default.nix b/pkgs/tools/networking/ccnet/default.nix
-index 2c78b20138aa..901e5a5b6af2 100644
---- a/pkgs/tools/networking/ccnet/default.nix
-+++ b/pkgs/tools/networking/ccnet/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, which, autoreconfHook, pkgconfig, vala, python, libsearpc, libzdb, libuuid, libevent, sqlite, openssl}:
-+{stdenv, fetchurl, which, autoreconfHook, pkgconfig, vala, python2, libsearpc, libzdb, libuuid, libevent, sqlite, openssl}:
+diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
+index 7b4c8cf68eb8..cd679cc64a77 100644
+--- a/pkgs/tools/security/chipsec/default.nix
++++ b/pkgs/tools/security/chipsec/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, lib, fetchFromGitHub, pythonPackages, nasm, libelf
++{ stdenv, lib, fetchFromGitHub, python2Packages, nasm, libelf
+ , kernel ? null, withDriver ? false }:
+-pythonPackages.buildPythonApplication rec {
++python2Packages.buildPythonApplication rec {
+   name = "chipsec-${version}";
+   version = "1.4.1";
  
- stdenv.mkDerivation rec {
-   version = "6.1.8";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0qlpnrz30ldrqnvbj59d54qdghxpxc5lsq6kf3dw2b93jnzkcmmm";
-   };
- 
--  nativeBuildInputs = [ pkgconfig which autoreconfHook vala python ];
-+  nativeBuildInputs = [ pkgconfig which autoreconfHook vala python2 ];
-   propagatedBuildInputs = [ libsearpc libzdb libuuid libevent sqlite openssl ];
- 
-   configureFlags = [ "--enable-server" ];
