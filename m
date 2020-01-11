@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 20200106T233511 -> 20200109T185134
-Date: Sat, 11 Jan 2020 00:30:14 +0000
-Message-ID: <77404.merged.1578702614@nixpkgs.nixlore.dev>
-In-Reply-To: <77404@nixpkgs.nixlore.dev>
-References: <77404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/docker-containers: daemonize docker run and handle restarts by docker
+Date: Sat, 11 Jan 2020 00:38:44 +0000
+Message-ID: <77479.c573258574@nixpkgs.nixlore.dev>
+In-Reply-To: <77479@nixpkgs.nixlore.dev>
+References: <77479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77404
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77479#issuecomment-573258574
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa561c6fb4f48974639a9e2b76fdd3e15b2abfd4.
+@GrahamcOfBorg test docker-containers
