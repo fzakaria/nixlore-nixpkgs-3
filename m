@@ -1,40 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] cli11: python -> python2
-Date: Sat, 11 Jan 2020 23:13:49 +0000
-Message-ID: <77535.patch.d6a6202c74e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] coccinelle: python -> python2
+Date: Sat, 11 Jan 2020 23:13:50 +0000
+Message-ID: <77535.patch.8d38cd675962@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/d6a6202c74e7f7a8df23d61f26972ad0d4358ee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/8d38cd675962b0e16157d5b5172b736d3adff60c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/cli11/default.nix | 4 ++--
+ pkgs/development/tools/misc/coccinelle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/cli11/default.nix b/pkgs/development/tools/misc/cli11/default.nix
-index 6261ffc9b018..b428142c0e98 100644
---- a/pkgs/development/tools/misc/cli11/default.nix
-+++ b/pkgs/development/tools/misc/cli11/default.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitHub,
-   cmake,
-   gtest,
--  python,
-+  python2,
-   boost
- }:
+diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
+index 861a6eff1640..f26aa6d9e605 100644
+--- a/pkgs/development/tools/misc/coccinelle/default.nix
++++ b/pkgs/development/tools/misc/coccinelle/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, python, ncurses, ocamlPackages, pkgconfig }:
++{ fetchurl, stdenv, python2, ncurses, ocamlPackages, pkgconfig }:
  
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "coccinelle";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   buildInputs = with ocamlPackages; [
+     ocaml findlib menhir
+     ocaml_pcre pycaml
+-    python ncurses pkgconfig
++    python2 ncurses pkgconfig
+   ];
  
-   nativeBuildInputs = [ cmake ];
- 
--  checkInputs = [ boost python ];
-+  checkInputs = [ boost python2 ];
- 
-   doCheck = true;
- 
+   doCheck = !stdenv.isDarwin;
