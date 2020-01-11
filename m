@@ -1,27 +1,23 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmousepasteblock: init at 1.0
-Date: Sat, 11 Jan 2020 08:09:59 +0000
-Message-ID: <76374.rc365507774@nixpkgs.nixlore.dev>
-In-Reply-To: <76374.patch.b5f4974a7bd9@nixpkgs.nixlore.dev>
-References: <76374@nixpkgs.nixlore.dev> <76374.patch.b5f4974a7bd9@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2020 08:12:41 +0000
+Message-ID: <76374.r341511039@nixpkgs.nixlore.dev>
+In-Reply-To: <76374@nixpkgs.nixlore.dev>
+References: <76374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76374#discussion_r365507774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76374#pullrequestreview-341511039
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xmousepasteblock/default.nix b/pkgs/tools/X11/xmousepasteblock/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  meta = with stdenv.lib; {
-> +    description = "Middle mouse button primary X selection/clipboard paste disabler";
-> +    homepage = https://github.com/milaq/XMousePasteBlock;
-> +    license = stdenv.lib.licenses.gpl2;
-> +    maintainers = [ maintainers.petercommand ];
-> +  };
-> +}
-> +
+Changes requested.
 
-These newlines are useless.
+wow, sorry for the delay! I missed the notification.
+
+That's almost good for me... 
+Could you rewrite the git history?
+This PR should contain two commits with the following commit messages:
+- `maintainers: add pertercommand`
+- `xmousepasteblock: init at 1.0`
