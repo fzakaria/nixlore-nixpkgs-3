@@ -1,17 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: add comment to default-package-overrides in configuration-hackage2nix.yaml
-Date: Sat, 11 Jan 2020 05:52:44 +0000
-Message-ID: <76912.c573285134@nixpkgs.nixlore.dev>
-In-Reply-To: <76912@nixpkgs.nixlore.dev>
-References: <76912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rink: 0.4.4 -> 0.4.5
+Date: Sat, 11 Jan 2020 08:32:19 +0000
+Message-ID: <77041.r341511706@nixpkgs.nixlore.dev>
+In-Reply-To: <77041@nixpkgs.nixlore.dev>
+References: <77041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76912#issuecomment-573285134
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77041#pullrequestreview-341511706
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @peti. I'd like to come up with a loose set policies for when we allow/disallow things to be added to `default-package-overrides`.
+Changes requested.
 
-Although for now I'd be completely happy with that policy being "take it on a case-by-case basis".
+Does it build without the patch?
+If not, could you open an upstream issue to ask them to upgrade their deps?
+(I'm not really comfortable with merging this kind of patches:/)
