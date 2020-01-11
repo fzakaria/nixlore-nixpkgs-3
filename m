@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alure2: init at unstable-2019-09-21
-Date: Sat, 11 Jan 2020 21:02:03 +0000
-Message-ID: <76635.c573354106@nixpkgs.nixlore.dev>
-In-Reply-To: <76635@nixpkgs.nixlore.dev>
-References: <76635@nixpkgs.nixlore.dev>
+Subject: Re: gnustep.base fails with undefined symbol: xmemdup
+Date: Sat, 11 Jan 2020 21:05:36 +0000
+Message-ID: <76927.c573354391@nixpkgs.nixlore.dev>
+In-Reply-To: <76927@nixpkgs.nixlore.dev>
+References: <76927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76635#issuecomment-573354106
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76927#issuecomment-573354391
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry... @McSinyx I forgot, you're supposed to add yourself to the list of maintainers in a separate commit! Please do that and then we're ready to merge. Thanks!
+`gnustep.base` has always tried to use `clang`, and before the GCC upgrade it succeeded. This is I believe correct, and indeed it fails to build with GCC.
