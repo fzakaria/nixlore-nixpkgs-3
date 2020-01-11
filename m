@@ -1,49 +1,40 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] opencv3: python -> python2
-Date: Sat, 11 Jan 2020 23:13:05 +0000
-Message-ID: <77535.patch.858d20be1671@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] bazel-watcher: python -> python2
+Date: Sat, 11 Jan 2020 23:13:06 +0000
+Message-ID: <77535.patch.b70bd27e9161@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/858d20be1671c36a6a96ecca21a2ce2659cbc827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/b70bd27e9161b73b3bc4b83f0ea2d15c6aa0696b
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opencv/3.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/bazel-watcher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index 642facf166a6..c51c08bf734b 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
+index 62ecc47b17bd..13abb477a13c 100644
+--- a/pkgs/development/tools/bazel-watcher/default.nix
++++ b/pkgs/development/tools/bazel-watcher/default.nix
+@@ -3,7 +3,7 @@
+ , fetchpatch
+ , git
+ , go
+-, python
++, python2
+ , stdenv
+ }:
  
- , enableUnfree    ? false
- , enableIpp       ? false
--, enablePython    ? false, pythonPackages
-+, enablePython    ? false, python2Packages
- , enableGtk2      ? false, gtk2
- , enableGtk3      ? false, gtk3
- , enableVtk       ? false, vtk
-@@ -176,7 +176,7 @@ stdenv.mkDerivation {
-   buildInputs =
-        [ zlib pcre hdf5 glog boost gflags ]
-     ++ lib.optional useSystemProtobuf protobuf
--    ++ lib.optional enablePython pythonPackages.python
-+    ++ lib.optional enablePython python2Packages.python2
-     ++ lib.optional enableGtk2 gtk2
-     ++ lib.optional enableGtk3 gtk3
-     ++ lib.optional enableVtk vtk
-@@ -204,7 +204,7 @@ stdenv.mkDerivation {
-     ++ lib.optionals stdenv.isDarwin [ bzip2 AVFoundation Cocoa VideoDecodeAcceleration ]
-     ++ lib.optionals enableDocs [ doxygen graphviz-nox ];
+@@ -33,7 +33,7 @@ buildBazelPackage rec {
+     sha256 = "17z4nqqsdrainbh8fmhf6sgrxwf7aknadmn94z1yqpxa7kb9x33v";
+   };
  
--  propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy;
-+  propagatedBuildInputs = lib.optional enablePython python2Packages.numpy;
+-  nativeBuildInputs = [ go git python ];
++  nativeBuildInputs = [ go git python2 ];
  
-   nativeBuildInputs = [ cmake pkgconfig unzip ];
+   bazelTarget = "//ibazel";
  
