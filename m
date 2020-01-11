@@ -1,15 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: symlink apache configuration to /etc/httpd/httpd.conf for use in the apachectl command
-Date: Sat, 11 Jan 2020 16:25:20 +0000
-Message-ID: <77326.c573331249@nixpkgs.nixlore.dev>
-In-Reply-To: <77326@nixpkgs.nixlore.dev>
-References: <77326@nixpkgs.nixlore.dev>
+Subject: Package Request: VVVVVV
+Date: Sat, 11 Jan 2020 16:35:22 +0000
+Message-ID: <77519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77326#issuecomment-573331249
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77519
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @zimbatm who has been helpful when mulling over `httpd` related issues. Any better ideas?
+**Project description**
+VVVVVV is a retro-styled 2D platformer that has recently been [open-sourced](http://distractionware.com/blog/2020/01/vvvvvv-is-now-open-source/).
+
+**Metadata**
+
+* homepage URL: https://github.com/TerryCavanagh/VVVVVV
+* source URL: https://github.com/TerryCavanagh/VVVVVV
+* license: [VVVVVV Source Code License v1.0](https://github.com/TerryCavanagh/VVVVVV/blob/master/LICENSE.md)
+* platforms: linux & darwin
+
+I have already packaged the game in my NUR repository (https://github.com/MetaDark/nur-packages/tree/master/pkgs/games/vvvvvv), but master is rapidly changing and currently doesn't have any releases. I will hold off on making a pull request until the project starts using releases.
+
+Also, while the core game is open source, the assets are still proprietary. They are obtained from the Make and Play edition of the game.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77519
