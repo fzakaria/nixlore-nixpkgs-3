@@ -1,40 +1,31 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sidequest: 0.7.6 -> 0.8.4
-Date: Sat, 11 Jan 2020 04:04:28 +0000
-Message-ID: <77482.patch.e2492efb37ce@nixpkgs.nixlore.dev>
-In-Reply-To: <77482@nixpkgs.nixlore.dev>
-References: <77482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 0.10.6 -> 0.11
+Date: Sat, 11 Jan 2020 04:30:37 +0000
+Message-ID: <77483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77482/commits/e2492efb37ce846d5178713b17349ce28a77b602
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sidequest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
-index 30aa45c14ffa..7059eeb2a0d5 100644
---- a/pkgs/applications/misc/sidequest/default.nix
-+++ b/pkgs/applications/misc/sidequest/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, buildFHSUserEnv, makeDesktopItem, makeWrapper, atomEnv, libuuid, at-spi2-atk, icu, openssl, zlib }:
- 	let
- 		pname = "sidequest";
--		version = "0.7.6";
-+		version = "0.8.4";
- 
- 		desktopItem = makeDesktopItem rec {
- 			name = "SideQuest";
-@@ -16,7 +16,7 @@
- 
- 			src = fetchurl {
- 				url = "https://github.com/the-expanse/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
--				sha256 = "1yyba5495ydyyfl62pjd4hbga86k7f2a72ds2j2qzkinngyl14j8";
-+				sha256 = "1fiqjzvl7isjn7w6vbbs439pp3bdhw6mnbf8483kvfb0fqhh3vs2";
- 			};
- 
- 			buildInputs = [ makeWrapper ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77483
+base-commit: 060ca369e0ab5a01870272eb79c685ed7c930e4b
