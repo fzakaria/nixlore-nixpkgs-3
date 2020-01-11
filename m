@@ -1,22 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-wide: fix more warning related to loaOf deprecation
-Date: Sat, 11 Jan 2020 09:11:04 +0000
-Message-ID: <77501.c573298338@nixpkgs.nixlore.dev>
-In-Reply-To: <77501@nixpkgs.nixlore.dev>
-References: <77501@nixpkgs.nixlore.dev>
+Subject: openssl 1.0.2 is not supported anymore
+Date: Sat, 11 Jan 2020 09:33:12 +0000
+Message-ID: <77503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77501#issuecomment-573298338
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77503
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-home-manager also [suffers](https://github.com/rycee/home-manager/issues/980) from this but the options are apparently prefixed by something like `home-manager.users.foo` so we would need to handle
-```nix
-"<home-manager-prefix>.programs.ssh.matchBlocks" = "host"; # https://github.com/rycee/home-manager/blob/e8dbc3561373b68d12decb3c0d7c1ba245f138f7/modules/programs/ssh.nix#L265
-"<home-manager-prefix>.home.file" = "target"; # https://github.com/rycee/home-manager/blob/0e9b7aab3c6c27bf020402e0e2ef20b65c040552/modules/files.nix#L33
-"<home-manager-prefix>.xdg.configFile" = "target"; # https://github.com/rycee/home-manager/blob/54de0e1d79a1370e57a8f23bef89f99f9b92ab67/modules/misc/xdg.nix#L41
-"<home-manager-prefix>.xdg.dataFile" = "target"; # https://github.com/rycee/home-manager/blob/54de0e1d79a1370e57a8f23bef89f99f9b92ab67/modules/misc/xdg.nix#L58
+Upstream [ended 1.0.2 support with 2019](https://www.openssl.org/news/secadv/20191206.txt), but we still have many packages depending on it.
+```bash
+$ (git grep -l openssl_1_0_2 pkgs/; grep openssl_1_0_2 pkgs/top-level/all-packages.nix) | wc -l
+65
 ```
-cc @rycee
+
+I know of no issues since the last release, so I'm not marking it as vulnerable _yet_, but the dependents would better start migrating in advance.
+
+Stable: it's unclear to me what we do about these in 19.09, but perhaps there won't be any notable vulnerabilities before 19.09 support ends :-)  _1.0.2 is the default in 19.03, but we don't support that anymore._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77503
