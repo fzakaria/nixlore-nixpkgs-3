@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bll123" <bll123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssl 1.0.2 is not supported anymore
-Date: Sat, 11 Jan 2020 18:32:13 +0000
-Message-ID: <77503.c573342466@nixpkgs.nixlore.dev>
-In-Reply-To: <77503@nixpkgs.nixlore.dev>
-References: <77503@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: BallroomDJ
+Date: Sat, 11 Jan 2020 18:41:09 +0000
+Message-ID: <77239.c573343318@nixpkgs.nixlore.dev>
+In-Reply-To: <77239@nixpkgs.nixlore.dev>
+References: <77239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77503#issuecomment-573342466
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77239#issuecomment-573343318
+X-GitHub-Login: bll123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, it's still a decision to make, as there's surely some LTS distro that will keep shipping 1.0.2 for some time, so patching the worst probably won't be too difficult.  I'm personally _not_ willing to invest significant time into it, though :-)
+I am the BallroomDJ author.
+I am unable to get BallroomDJ working on NixOS.
+I have a binary (tclsh) built on Ubuntu 16.04.
+On NixOS, the libz.so.1 dependency cannot be found.
+nixos.zlib appeared to not be installed (!), but even after installing it, it can't be found.
