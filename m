@@ -1,27 +1,32 @@
-From: "ktrsoft" <ktrsoft@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.avro-python3: init at 1.8.2
-Date: Sat, 11 Jan 2020 08:26:43 +0000
-Message-ID: <77379.rc365508454@nixpkgs.nixlore.dev>
-In-Reply-To: <77379.rc364810725@nixpkgs.nixlore.dev>
-References: <77379@nixpkgs.nixlore.dev> <77379.rc364810725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ser2net: init at 4.1.1 (with gensio)
+Date: Sat, 11 Jan 2020 08:34:18 +0000
+Message-ID: <77502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77379#discussion_r365508454
-X-GitHub-Login: ktrsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +  pname = "avro-python3";
-> +  version = "1.8.2";
-> +  disabled = !isPy3k;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "f82cf0d66189600b1e6b442f650ad5aca6c189576723dcbf6f9ce096eab81bd6";
-> +  };
+###### Motivation for this change
+Add the ser2net serial to network server. Also packages the library it depends on.
 
-If we try to fetch from github, then lot of other languages(like java, c, c++, ...) code is coming, which is not relevant.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77502
+base-commit: 42cc5c233e612e7775c9fe56023cece660490243
