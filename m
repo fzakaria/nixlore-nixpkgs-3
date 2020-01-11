@@ -1,37 +1,39 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] llvm clang-3.9: python -> python2
-Date: Sat, 11 Jan 2020 23:13:35 +0000
-Message-ID: <77535.patch.73f88213fb8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] llvm-4-clang: python -> python2
+Date: Sat, 11 Jan 2020 23:13:36 +0000
+Message-ID: <77535.patch.e1b53b095180@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/73f88213fb8d8c9779f59df05cc5a27fd445ab62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/e1b53b095180eb2693545a9fb0cd1f952fda4f43
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/3.9/clang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/4/clang/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.9/clang/default.nix b/pkgs/development/compilers/llvm/3.9/clang/default.nix
-index 1666b3d842d9..fcfae0c76eaa 100644
---- a/pkgs/development/compilers/llvm/3.9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/3.9/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/4/clang/default.nix b/pkgs/development/compilers/llvm/4/clang/default.nix
+index a90fbe6ae837..73790b7a1c30 100644
+--- a/pkgs/development/compilers/llvm/4/clang/default.nix
++++ b/pkgs/development/compilers/llvm/4/clang/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python }:
-+{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python2 }:
+-{ stdenv, fetch, cmake, libxml2, llvm, version, release_version, clang-tools-extra_src, python
++{ stdenv, fetch, cmake, libxml2, llvm, version, release_version, clang-tools-extra_src, python2
+ , fixDarwinDylibNames
+ , enableManpages ? false
+ }:
+@@ -19,8 +19,8 @@ let
+       mv clang-tools-extra-* $sourceRoot/tools/extra
+     '';
  
- let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
-@@ -18,7 +18,7 @@ let
+-    nativeBuildInputs = [ cmake python ]
+-      ++ stdenv.lib.optional enableManpages python.pkgs.sphinx;
++    nativeBuildInputs = [ cmake python2 ]
++      ++ stdenv.lib.optional enableManpages python2.pkgs.sphinx;
  
-     nativeBuildInputs = [ cmake ];
- 
--    buildInputs = [ libxml2 llvm python ];
-+    buildInputs = [ libxml2 llvm python2 ];
- 
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
+     buildInputs = [ libxml2 llvm ]
+       ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
