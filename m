@@ -1,64 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmidinet: fix by using qt's mkDerivation
-Date: Sat, 11 Jan 2020 06:03:04 +0000
-Message-ID: <77491.patch.eba3612bc072@nixpkgs.nixlore.dev>
-In-Reply-To: <77491@nixpkgs.nixlore.dev>
-References: <77491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhcp: fix homepage, quote
+Date: Sat, 11 Jan 2020 06:05:01 +0000
+Message-ID: <77492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77491/commits/eba3612bc072a9c48ca91395a68a921052844c38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77492
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qmidinet/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix              |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/qmidinet/default.nix b/pkgs/applications/audio/qmidinet/default.nix
-index 98e384561e4e..2b79818543f8 100644
---- a/pkgs/applications/audio/qmidinet/default.nix
-+++ b/pkgs/applications/audio/qmidinet/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, pkgconfig, qt5, alsaLib, libjack2 }:
-+{ mkDerivation, lib, fetchurl, pkgconfig, qtbase, qttools, alsaLib, libjack2 }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   version = "0.6.1";
-   pname = "qmidinet";
- 
-@@ -11,15 +11,15 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
- 
--  buildInputs = [  qt5.qtbase qt5.qttools alsaLib libjack2 ];
-+  buildInputs = [  qtbase qttools alsaLib libjack2 ];
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A MIDI network gateway application that sends and receives MIDI data (ALSA Sequencer and/or JACK MIDI) over the network";
-     homepage = http://qmidinet.sourceforge.net/;
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.magnetophon ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e194ca8b06ae..da6e2e656f95 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20930,7 +20930,7 @@ in
- 
-   qmetro = callPackage ../applications/misc/qmetro { };
- 
--  qmidinet = callPackage ../applications/audio/qmidinet { };
-+  qmidinet = libsForQt5.callPackage ../applications/audio/qmidinet { };
- 
-   qmidiroute = callPackage ../applications/audio/qmidiroute { };
- 
+URL currently specified is invalid, so fix it and quote as per recent
+preference (RFC'd, I think? regardless, trend).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77492
+base-commit: 5961f211f3bcc28f878975489690013ee3e18be6
