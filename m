@@ -1,34 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-autosuggestions: 0.6.3 -> 0.6.4
-Date: Sat, 11 Jan 2020 06:14:41 +0000
-Message-ID: <77495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-autosuggestions: 0.6.3 -> 0.6.4
+Date: Sat, 11 Jan 2020 06:14:42 +0000
+Message-ID: <77495.patch.539a946d1e0d@nixpkgs.nixlore.dev>
+In-Reply-To: <77495@nixpkgs.nixlore.dev>
+References: <77495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77495/commits/539a946d1e0dc0b16e42d31f2a1ce8474593eafe
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/zsh-users/zsh-autosuggestions/blob/v0.6.4/CHANGELOG.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - well, tested it works as plugin and such
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77495
-base-commit: 5961f211f3bcc28f878975489690013ee3e18be6
+ pkgs/shells/zsh/zsh-autosuggestions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-autosuggestions/default.nix b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
+index 4e00fee3d27f..8c9c65c24e44 100644
+--- a/pkgs/shells/zsh/zsh-autosuggestions/default.nix
++++ b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zsh-autosuggestions";
+-  version = "0.6.3";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "zsh-users";
+     repo = "zsh-autosuggestions";
+     rev = "v${version}";
+-    sha256 = "1h8h2mz9wpjpymgl2p7pc146c1jgb3dggpvzwm9ln3in336wl95c";
++    sha256 = "0h52p2waggzfshvy1wvhj4hf06fmzd44bv6j18k3l9rcx6aixzn6";
+   };
+ 
+   buildInputs = [ zsh ];
