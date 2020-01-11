@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-tools: use default openssl
-Date: Sat, 11 Jan 2020 20:59:17 +0000
-Message-ID: <77505.r341540954@nixpkgs.nixlore.dev>
-In-Reply-To: <77505@nixpkgs.nixlore.dev>
-References: <77505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glog: fix on darwin; provide gflags
+Date: Sat, 11 Jan 2020 21:00:14 +0000
+Message-ID: <77451.rc365541826@nixpkgs.nixlore.dev>
+In-Reply-To: <77451.rc365486400@nixpkgs.nixlore.dev>
+References: <77451@nixpkgs.nixlore.dev> <77451.rc365486400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77505#pullrequestreview-341540954
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77451#discussion_r365541826
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
+> @@ -20,9 +20,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    nativeBuildInputs = [ cmake ];
+>  
+> -  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ];
+> +  propagatedBuildInputs = [ gflags ];
+> +
+> +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ]
+> +    ++ lib.optional stdenv.isDarwin "-DCMAKE_POLICY_DEFAULT_CMP0068=NEW";
 
-LGTM
-executables seem to work fine
-
-```
-[2 built, 4 copied (437.4 MiB), 107.6 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77505
-1 package built:
-mongodb-tools
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Ok, it should probably be done in the `setup-hook` anyway.
