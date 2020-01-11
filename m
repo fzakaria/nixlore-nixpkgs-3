@@ -1,27 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/corerad: init
-Date: Sat, 11 Jan 2020 13:30:19 +0000
-Message-ID: <77252.rc365521405@nixpkgs.nixlore.dev>
-In-Reply-To: <77252.rc364049032@nixpkgs.nixlore.dev>
-References: <77252@nixpkgs.nixlore.dev> <77252.rc364049032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: update all versions to 0.17.79
+Date: Sat, 11 Jan 2020 13:32:36 +0000
+Message-ID: <77288.c573317316@nixpkgs.nixlore.dev>
+In-Reply-To: <77288@nixpkgs.nixlore.dev>
+References: <77288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r365521405
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77288#issuecomment-573317316
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    config = mkOption {
-> +      default = "";
-> +      example = ''
-> +        [[interfaces]]
-> +        name = "eth0"
-> +        send_advertisements = true
-> +      '';
-> +      type = types.lines;
+Oh, oops! I didn't notice that existed. If you'd prefer to merge that one, I can close this one.
 
-Is an empty configuration acceptable?
+--
+Artemis Tosini
+me@artem.ist
+
+Am Sa, 11. Jan 2020, um 12:53, schrieb worldofpeace:
+> Hmm, this is essentially a duplicate #73165 <https://github.com/NixOS/nixpkgs/pull/73165>
+
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/77288?email_source=notifications&email_token=AAJLPDQCGCRMGW6DM5O2TJTQ5G6L5A5CNFSM4KEA3MX2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOEIWBKGQ#issuecomment-573314330>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAJLPDXD4C37DQARUQGR3QTQ5G6L5ANCNFSM4KEA3MXQ>.
