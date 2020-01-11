@@ -1,37 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ethtool: 5.3 -> 5.4
-Date: Sat, 11 Jan 2020 06:25:25 +0000
-Message-ID: <77497.patch.1ad560345d00@nixpkgs.nixlore.dev>
-In-Reply-To: <77497@nixpkgs.nixlore.dev>
-References: <77497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] packagekit: 1.1.12 -> 1.1.13
+Date: Sat, 11 Jan 2020 06:27:30 +0000
+Message-ID: <77498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77497/commits/1ad560345d004fd268afeb7a13934bb7b4c76923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77498
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ethtool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
-index bffc8a01f920..ec1e2c48e640 100644
---- a/pkgs/tools/misc/ethtool/default.nix
-+++ b/pkgs/tools/misc/ethtool/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ethtool";
--  version = "5.3";
-+  version = "5.4";
- 
-   src = fetchurl {
--    url = "mirror://kernel/software/network/ethtool/${pname}-${version}.tar.xz";
--    sha256 = "1i14zrg4a84zjpwvqi8an0zx0hm06g614a79zc2syrkhrvdw1npk";
-+    url = "mirror://kernel/software/network/${pname}/${pname}-${version}.tar.xz";
-+    sha256 = "0srbqp4a3x9ryrbm5q854375y04ni8j0bmsrl89nmsyn4x4ixy12";
-   };
- 
-   meta = with stdenv.lib; {
+https://github.com/hughsie/PackageKit/blob/PACKAGEKIT_1_1_13/NEWS
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77498
+base-commit: 5961f211f3bcc28f878975489690013ee3e18be6
