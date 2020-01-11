@@ -1,38 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] cryfs: python -> python2
-Date: Sat, 11 Jan 2020 23:13:58 +0000
-Message-ID: <77535.patch.123413b54c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] disper: python -> python2
+Date: Sat, 11 Jan 2020 23:13:59 +0000
+Message-ID: <77535.patch.53209d284f40@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/123413b54c83f19d55da17333ad8b80983fd99e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/53209d284f40ead68fa75798f47dfc663b50462b
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/cryfs/default.nix | 4 ++--
+ pkgs/tools/misc/disper/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/cryfs/default.nix b/pkgs/tools/filesystems/cryfs/default.nix
-index 93a70f1f0881..ff1c15b53001 100644
---- a/pkgs/tools/filesystems/cryfs/default.nix
-+++ b/pkgs/tools/filesystems/cryfs/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, fetchpatch
--, cmake, pkgconfig, python, gtest
-+, cmake, pkgconfig, python2, gtest
- , boost, cryptopp, curl, fuse, openssl
- }:
+diff --git a/pkgs/tools/misc/disper/default.nix b/pkgs/tools/misc/disper/default.nix
+index 167b4a547f82..d8c67656ad62 100644
+--- a/pkgs/tools/misc/disper/default.nix
++++ b/pkgs/tools/misc/disper/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, python, xorg, makeWrapper }:
++{ stdenv, fetchFromGitHub, python2, xorg, makeWrapper }:
  
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-       --replace "(4.5L*1024*1024*1024)" "(0.5L*1024*1024*1024)"
-   '';
+ stdenv.mkDerivation rec {
+   pname = "disper";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ cmake gtest pkgconfig python ];
-+  nativeBuildInputs = [ cmake gtest pkgconfig python2 ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   buildInputs = [ boost cryptopp curl fuse openssl ];
+-  buildInputs = [ python ];
++  buildInputs = [ python2 ];
  
+   preConfigure = ''
+     export makeFlags="PREFIX=$out"
