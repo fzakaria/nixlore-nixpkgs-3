@@ -1,37 +1,38 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] cipherscan: python -> python2
-Date: Sat, 11 Jan 2020 23:13:23 +0000
-Message-ID: <77535.patch.82e9b4ad8d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] clerk: python -> python2
+Date: Sat, 11 Jan 2020 23:13:24 +0000
+Message-ID: <77535.patch.dab9343fee96@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/82e9b4ad8d7f148e1d76084b7094919c2d893217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/dab9343fee968563526fc323a6ad5611c0744e8f
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/cipherscan/default.nix | 4 ++--
+ pkgs/applications/audio/clerk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/cipherscan/default.nix b/pkgs/tools/security/cipherscan/default.nix
-index eae5a5256dff..564d45261a71 100644
---- a/pkgs/tools/security/cipherscan/default.nix
-+++ b/pkgs/tools/security/cipherscan/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, openssl, makeWrapper, python, coreutils }:
-+{ stdenv, lib, fetchFromGitHub, openssl, makeWrapper, python2, coreutils }:
+diff --git a/pkgs/applications/audio/clerk/default.nix b/pkgs/applications/audio/clerk/default.nix
+index 4da2228c6c13..4dd13358a8c4 100644
+--- a/pkgs/applications/audio/clerk/default.nix
++++ b/pkgs/applications/audio/clerk/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, makeWrapper, rofi, mpc_cli, perl,
+-utillinux, pythonPackages, libnotify }:
++utillinux, python2Packages, libnotify }:
  
- stdenv.mkDerivation rec {
-   pname = "cipherscan";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   name = "clerk-2016-10-14";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+     sha256 = "0y045my65hr3hjyx13jrnyg6g3wb41phqb1m7azc4l6vx6r4124b";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ python ];
-+  buildInputs = [ python2 ];
+-  buildInputs = [ makeWrapper pythonPackages.mpd2 ];
++  buildInputs = [ makeWrapper python2Packages.mpd2 ];
  
-   buildPhase = ''
-     substituteInPlace cipherscan --replace '$0' 'cipherscan'
+   dontBuild = true;
+ 
