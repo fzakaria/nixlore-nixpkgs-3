@@ -1,15 +1,35 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mynewt-newt: 1.3.0 -> 1.7.0, use buildGoModule
-Date: Sat, 11 Jan 2020 15:58:06 +0000
-Message-ID: <77516.c573328956@nixpkgs.nixlore.dev>
-In-Reply-To: <77516@nixpkgs.nixlore.dev>
-References: <77516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix catAttrs documentation signature
+Date: Sat, 11 Jan 2020 16:03:44 +0000
+Message-ID: <77518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77516#issuecomment-573328956
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77518
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like 1.7.0 has a bug which prevents `newt upgrade` working with mcuboot (Unreleased workaround/fix is here https://github.com/apache/mynewt-newt/commit/7d4ef3fe65a9a83cc58e7bd973654ad235cc68bc). Not sure if we should patch it or just wait for a release...
+###### Motivation for this change
+
+catAttrs second argument is a list of attribute sets but it's function signature in the doc was only `AttrSet`.
+
+###### Things done
+
+Changed to `[AttrSet]`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77518
+base-commit: fabd3f506cc5d840cea41294a3ecb44ee03b9e1c
