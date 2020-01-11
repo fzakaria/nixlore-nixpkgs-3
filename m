@@ -1,40 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] cherrytree: python -> python2
-Date: Sat, 11 Jan 2020 23:12:48 +0000
-Message-ID: <77535.patch.8b5e51431488@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] bitlbee: python -> python2
+Date: Sat, 11 Jan 2020 23:12:49 +0000
+Message-ID: <77535.patch.1861e3a76616@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/8b5e5143148880b25b5071c0c80c87c8f38b0634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/1861e3a76616df9a5cf915d4d9c62f718bc5ab7f
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cherrytree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/bitlbee/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
-index e06ee14a2d31..38e341451380 100644
---- a/pkgs/applications/misc/cherrytree/default.nix
-+++ b/pkgs/applications/misc/cherrytree/default.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchurl, pythonPackages, gettext }:
-+{ lib, fetchurl, python2Packages, gettext }:
+diff --git a/pkgs/applications/networking/instant-messengers/bitlbee/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee/default.nix
+index 917610216aeb..6d548398a6d1 100644
+--- a/pkgs/applications/networking/instant-messengers/bitlbee/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bitlbee/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, fetchpatch, stdenv, gnutls, glib, pkgconfig, check, libotr, python
++{ fetchurl, fetchpatch, stdenv, gnutls, glib, pkgconfig, check, libotr, python2
+ , enableLibPurple ? false, pidgin ? null
+ , enablePam ? false, pam ? null
+ }:
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
  
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   pname = "cherrytree";
-   version = "0.38.10";
+   nativeBuildInputs = [ pkgconfig ] ++ optional doCheck check;
  
-@@ -11,7 +11,7 @@ pythonPackages.buildPythonApplication rec {
- 
-   nativeBuildInputs = [ gettext ];
- 
--  propagatedBuildInputs = with pythonPackages; [ pygtk dbus-python pygtksourceview ];
-+  propagatedBuildInputs = with python2Packages; [ pygtk dbus-python2 pygtksourceview ];
- 
-   patches = [ ./subprocess.patch ];
+-  buildInputs = [ gnutls glib libotr python ]
++  buildInputs = [ gnutls glib libotr python2 ]
+     ++ optional enableLibPurple pidgin
+     ++ optional enablePam pam;
  
