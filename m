@@ -1,17 +1,15 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bs-platform: 6.2.1 -> 7.0.1
-Date: Sat, 11 Jan 2020 17:03:29 +0000
-Message-ID: <76104.c573334463@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2020 17:10:39 +0000
+Message-ID: <76104.c573335075@nixpkgs.nixlore.dev>
 In-Reply-To: <76104@nixpkgs.nixlore.dev>
 References: <76104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-573334463
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-573335075
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Turbomack thanks! That’s exactly what I suggested, so I’m happy indeed.
-
-Something else I wonder now is if we need to maintain several versions of bs-platform inside nixpkgs. Given the current derivation, folks who want to downgrade / upgrade can probably just override the src, or call buildBsPlatform themselves.
+@anmonteiro this PR is actually not removing version 6, it just adds 7.0.1 and makes it default. the default version is accessible as `bs-platform` attribute, all versions (now 6.2.1 and 7.0.1) are available within `buckleScriptPackages.*`
