@@ -1,62 +1,25 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ser2net: init at 4.1.1
-Date: Sat, 11 Jan 2020 08:34:20 +0000
-Message-ID: <77502.patch.9858a329e7ae@nixpkgs.nixlore.dev>
-In-Reply-To: <77502@nixpkgs.nixlore.dev>
-References: <77502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-wide: fix more warning related to loaOf deprecation
+Date: Sat, 11 Jan 2020 08:39:34 +0000
+Message-ID: <77501.c573296157@nixpkgs.nixlore.dev>
+In-Reply-To: <77501@nixpkgs.nixlore.dev>
+References: <77501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502/commits/9858a329e7ae75a041d3a2d8d7422d75a9e4c141
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77501#issuecomment-573296157
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ser2net/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/servers/ser2net/default.nix
-
-diff --git a/pkgs/servers/ser2net/default.nix b/pkgs/servers/ser2net/default.nix
-new file mode 100644
-index 000000000000..e18d96013e40
---- /dev/null
-+++ b/pkgs/servers/ser2net/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, fetchFromGitHub, gensio, libyaml, autoreconfHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ser2net";
-+  version = "4.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "cminyard";
-+    repo = "${pname}";
-+    rev = "v${version}";
-+    sha256 = "1zl68mmd7pp10cjv1jk8rs2dlbwvzskyb58qvc7ph7vc6957lfhc";
-+  };
-+
-+  buildInputs = [ autoreconfHook gensio libyaml ];
-+
-+  meta = with lib; {
-+    description = "Serial to network connection server";
-+    homepage = "https://sourceforge.net/projects/ser2net/";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ emantor ];
-+    platforms = with platforms; linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83b3427cd78d..5ad136d92f24 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25236,6 +25236,8 @@ in
- 
-   seafile-shared = callPackage ../misc/seafile-shared { };
- 
-+  ser2net = callPackage ../servers/ser2net {};
-+
-   serviio = callPackage ../servers/serviio {};
-   selinux-python = callPackage ../os-specific/linux/selinux-python { };
- 
+I inspected the nixos/ directory and saw the following `attrNames`:
+```nix
+"containers.<name>.bindMounts" = "mountPoint"; # nested inside containers attrsOf so simple attrNames.${option} will not work
+"programs.ssh.knownHosts" = "hostNames"; # hostNames is actually a list so we would need to handle it only when singleton
+"fileSystems" = "mountPoint";
+"boot.specialFileSystems" = "mountPoint";
+"services.znapzend.zetup" = "dataset";
+"services.znapzend.zetup.<dataset>.destinations" = "label"; # nested inside services.znapzend.zetup loaOf so simple attrNames.${option} will not work
+"services.geoclue2.appConfig" = "desktopID";
+```
+Not sure if it is worth adding them to the list.
