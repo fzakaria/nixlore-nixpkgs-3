@@ -1,27 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rx: 0.3.0 -> 0.3.1
-Date: Sat, 11 Jan 2020 21:08:06 +0000
-Message-ID: <77511.r341541316@nixpkgs.nixlore.dev>
-In-Reply-To: <77511@nixpkgs.nixlore.dev>
-References: <77511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davfs2: substitute ps command
+Date: Sat, 11 Jan 2020 21:09:41 +0000
+Message-ID: <77527.rc365542260@nixpkgs.nixlore.dev>
+In-Reply-To: <77527.patch.3c91bfdef7d6@nixpkgs.nixlore.dev>
+References: <77527@nixpkgs.nixlore.dev> <77527.patch.3c91bfdef7d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77511#pullrequestreview-341541316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77527#discussion_r365542260
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/filesystems/davfs2/default.nix b/pkgs/tools/filesystems/davfs2/default.nix
+> @@ -10,11 +16,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ];
+>  
+>    configureFlags = [ "--sysconfdir=/etc" ];
+>  
+> -  makeFlags = ["sbindir=$(out)/sbin" "ssbindir=$(out)/sbin"];
+> +  makeFlags = [
+> +    "sbindir=$(out)/sbin"
+> +    "ssbindir=$(out)/sbin"
 
-LGTM
-launches fine
-
-```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77511
-1 package built:
-rx
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+is `$(out)` or `${placeholder "out"}` preferred?
