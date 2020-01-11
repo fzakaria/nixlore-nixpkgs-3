@@ -1,23 +1,25 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxPackages.tor-browser*, tor-browser-bundle: remove
-Date: Sat, 11 Jan 2020 10:51:19 +0000
-Message-ID: <77452.c573305647@nixpkgs.nixlore.dev>
-In-Reply-To: <77452@nixpkgs.nixlore.dev>
-References: <77452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-analyzer: Fix to be in sync with sqlite.
+Date: Sat, 11 Jan 2020 10:53:32 +0000
+Message-ID: <77508.rc365514233@nixpkgs.nixlore.dev>
+In-Reply-To: <77508.patch.d85f73417160@nixpkgs.nixlore.dev>
+References: <77508@nixpkgs.nixlore.dev> <77508.patch.d85f73417160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77452#issuecomment-573305647
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77508#discussion_r365514233
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> sanity
+> diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
+> @@ -6,11 +6,11 @@ in
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "sqlite-analyzer";
+> -  version = "3.30.0";
+> +  version = "3.30.1";
+>  
+>    src = assert version == sqlite.version; fetchurl {
 
-You assume old `tor-browser`, my reasoning assumes `tor-browser` version 9.0.4, like in #77507.
-
-> maintaining all the different flavours in the firefox expression has become a huge maintenance burden
-
-IceCat takes literally two conditionals in `common.nix`, TorBrowser takes a bunch, but almost all of them are localized in `configureFlags` and `buildInputs`. Most of the burden there comes from different versions of the `firefox` itself, IceCat and TorBrowser burdens are uber-tiny compared to what they provide, IMHO.
-
-Anyway, see #77507.
+Would it make sense to use `inherit (sqlite) version src;` instead? And adding a comment to the top of sqlite file to make sure the analyzer builds and to `passthru.tests`?
