@@ -1,27 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 0.10.6 -> 0.11
-Date: Sat, 11 Jan 2020 22:25:15 +0000
-Message-ID: <77483.rc365545250@nixpkgs.nixlore.dev>
-In-Reply-To: <77483.rc365542925@nixpkgs.nixlore.dev>
-References: <77483@nixpkgs.nixlore.dev> <77483.rc365542925@nixpkgs.nixlore.dev>
+Subject: Re: nix-env --install elinks fails with attribute 'fromTOML' missing
+Date: Sat, 11 Jan 2020 22:34:28 +0000
+Message-ID: <77486.c573360431@nixpkgs.nixlore.dev>
+In-Reply-To: <77486@nixpkgs.nixlore.dev>
+References: <77486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483#discussion_r365545250
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77486#issuecomment-573360431
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
-> @@ -1,19 +1,16 @@
-> [...]
-> -    owner = "containers";
-> -    repo = pname;
-> -    rev = version;
-> -    sha256 = "0v1hrlpnln0c976fb0k2ig4jv11qbyzf95z0wy92fd8r8in16rc1";
-> -    fetchSubmodules = true;
-> +  src = fetchurl {
-> +    url = "https://github.com/containers/crun/releases/download/${version}/crun-${version}.tar.gz";
-> +    sha256 = "0xn95pqd49wbqh34din5psqvlhdil5m0p3aj3l06zrs3llan54v6";
+Discussion in the original PR
+https://github.com/NixOS/nixpkgs/pull/76646#issuecomment-570817952
 
-Updated with comment.
+cc @adisbladis
