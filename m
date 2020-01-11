@@ -1,33 +1,48 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: set -Wno-deprecated-copy for gcc
-Date: Sat, 11 Jan 2020 20:18:11 +0000
-Message-ID: <77526.patch.66dde827fb85@nixpkgs.nixlore.dev>
-In-Reply-To: <77526@nixpkgs.nixlore.dev>
-References: <77526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] davfs2: substitute ps command
+Date: Sat, 11 Jan 2020 20:19:13 +0000
+Message-ID: <77527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77526/commits/66dde827fb85691b0ea8a734fe5689716517d689
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77527
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the build log length to fix the build on the Hydra.
----
- pkgs/applications/graphics/krita/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+umount.davfs2 uses ps to get a process list to terminate gracefully.
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 52397ac33c4f..3cc4834d756e 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -28,7 +28,8 @@ mkDerivation rec {
-     python3Packages.pyqt5
-   ] ++ lib.optional (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) vc;
- 
--  NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ];
-+  NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ]
-+    ++ lib.optional stdenv.cc.isGNU "-Wno-deprecated-copy";
- 
-   cmakeFlags = [
-     "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
+On NixOS, this currently fails:
+```
+sh: ps: command not found
+/run/current-system/sw/bin/umount.davfs:
+  can't find mount.davfs-process with pid 4085;
+  trying to unmount anyway.
+  you propably have to remove /var/run/mount.davfs/root-x.pid manually
+sh: umount: command not found
+```
+Fix this by patching ${procps}/bin/ps into the ps_command.
+
+Afterwards:
+```
+umount.davfs: waiting for mount.davfs (pid 4106) to terminate gracefully .. OK
+```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77527
+base-commit: 3d67d0284d06966fb86d10f723737d5ec75e03e9
