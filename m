@@ -1,25 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-wide: fix more warning related to loaOf deprecation
-Date: Sat, 11 Jan 2020 08:39:34 +0000
-Message-ID: <77501.c573296157@nixpkgs.nixlore.dev>
-In-Reply-To: <77501@nixpkgs.nixlore.dev>
-References: <77501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: don't propagate Python bindings
+Date: Sat, 11 Jan 2020 08:42:40 +0000
+Message-ID: <77474.c573296377@nixpkgs.nixlore.dev>
+In-Reply-To: <77474@nixpkgs.nixlore.dev>
+References: <77474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77501#issuecomment-573296157
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77474#issuecomment-573296377
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I inspected the nixos/ directory and saw the following `attrNames`:
-```nix
-"containers.<name>.bindMounts" = "mountPoint"; # nested inside containers attrsOf so simple attrNames.${option} will not work
-"programs.ssh.knownHosts" = "hostNames"; # hostNames is actually a list so we would need to handle it only when singleton
-"fileSystems" = "mountPoint";
-"boot.specialFileSystems" = "mountPoint";
-"services.znapzend.zetup" = "dataset";
-"services.znapzend.zetup.<dataset>.destinations" = "label"; # nested inside services.znapzend.zetup loaOf so simple attrNames.${option} will not work
-"services.geoclue2.appConfig" = "desktopID";
-```
-Not sure if it is worth adding them to the list.
+This has existed since about 2015, 38313d5d877fc421d1381971051107e4b03dc40d, which was when multiple outputs was introduced (https://github.com/NixOS/nixpkgs/pull/7701).
+
+Nowadays the Python bindings are in `python-packages.nix` and packages should use those. Not all of them work that way though.
