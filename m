@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 0.12.3 -> 0.12.4
-Date: Sat, 11 Jan 2020 13:36:29 +0000
-Message-ID: <77016.merged.1578749789@nixpkgs.nixlore.dev>
-In-Reply-To: <77016@nixpkgs.nixlore.dev>
-References: <77016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: fix cross compilation build failure
+Date: Sat, 11 Jan 2020 13:36:59 +0000
+Message-ID: <76972.r341522864@nixpkgs.nixlore.dev>
+In-Reply-To: <76972@nixpkgs.nixlore.dev>
+References: <76972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77016
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76972#pullrequestreview-341522864
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19a185ed3ea115fa123577fa33b34f850d5bf3db.
+LGTM - however, it might be wiser to apply it for non-cross too - either here (and then target staging), or as a follow-up PR to staging once this PR is merged.
