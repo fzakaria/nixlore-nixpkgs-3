@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 40.0.0 -> 41.0.0
-Date: Sat, 11 Jan 2020 10:26:46 +0000
-Message-ID: <76338.merged.1578738406@nixpkgs.nixlore.dev>
-In-Reply-To: <76338@nixpkgs.nixlore.dev>
-References: <76338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-graphics-compiler: 1.0.2878 -> 1.0.3041
+Date: Sat, 11 Jan 2020 10:28:56 +0000
+Message-ID: <76286.merged.1578738536@nixpkgs.nixlore.dev>
+In-Reply-To: <76286@nixpkgs.nixlore.dev>
+References: <76286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76286
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ff55c6498735dbd25e1db7f35edbf42e9eefc38.
+Merged into master as e5fc17c76a585b52d34555ebd06aabdb81ca635e.
