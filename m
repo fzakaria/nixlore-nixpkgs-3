@@ -1,27 +1,17 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/corerad: init
-Date: Sat, 11 Jan 2020 14:40:30 +0000
-Message-ID: <77252.rc365524750@nixpkgs.nixlore.dev>
-In-Reply-To: <77252.rc364049032@nixpkgs.nixlore.dev>
-References: <77252@nixpkgs.nixlore.dev> <77252.rc364049032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added `trusted_proxies` setting to nextcloud
+Date: Sat, 11 Jan 2020 14:43:25 +0000
+Message-ID: <77480.r341525552@nixpkgs.nixlore.dev>
+In-Reply-To: <77480@nixpkgs.nixlore.dev>
+References: <77480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r365524750
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77480#pullrequestreview-341525552
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    config = mkOption {
-> +      default = "";
-> +      example = ''
-> +        [[interfaces]]
-> +        name = "eth0"
-> +        send_advertisements = true
-> +      '';
-> +      type = types.lines;
+Approved.
 
-No, you have to explicitly configure at least one interface to be used to serve router advertisements.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
