@@ -1,22 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-wide: fix more warning related to loaOf deprecation
-Date: Sat, 11 Jan 2020 10:16:26 +0000
-Message-ID: <77501.rc365512757@nixpkgs.nixlore.dev>
-In-Reply-To: <77501.patch.13633bd21ac9@nixpkgs.nixlore.dev>
-References: <77501@nixpkgs.nixlore.dev> <77501.patch.13633bd21ac9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.caldav: unbreak now that xandikos is packaged, touchups
+Date: Sat, 11 Jan 2020 10:17:11 +0000
+Message-ID: <77493.rc365512792@nixpkgs.nixlore.dev>
+In-Reply-To: <77493.patch.0b26523b0735@nixpkgs.nixlore.dev>
+References: <77493@nixpkgs.nixlore.dev> <77493.patch.0b26523b0735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77501#discussion_r365512757
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77493#discussion_r365512792
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -340,18 +340,22 @@ rec {
->              let
->                padWidth = stringLength (toString (length def.value));
->                unnamed = i: unnamedPrefix + fixedWidthNumber padWidth i;
-> +              nameAttrs = {
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6837,6 +6837,9 @@ in {
+>  
+>    pony = callPackage ../development/python-modules/pony { };
+>  
+> +  xandikos = disabledIf (!isPy3k) (toPythonModule (pkgs.xandikos.override {
+> +    python3Packages = self;
+> +  }));
 
-Neat! I didn't think about this.
+feel like moving xandikos into python-modules and then doing toPythonApplication for the all-packages export would be more appropriate
