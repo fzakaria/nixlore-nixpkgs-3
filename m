@@ -1,23 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: don't propagate Python bindings
-Date: Sat, 11 Jan 2020 12:15:50 +0000
-Message-ID: <77474.rc365517955@nixpkgs.nixlore.dev>
-In-Reply-To: <77474.rc365515736@nixpkgs.nixlore.dev>
-References: <77474@nixpkgs.nixlore.dev> <77474.rc365515736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] bind: 9.14.8 -> 9.14.9
+Date: Sat, 11 Jan 2020 12:28:51 +0000
+Message-ID: <77345.c573312717@nixpkgs.nixlore.dev>
+In-Reply-To: <77345@nixpkgs.nixlore.dev>
+References: <77345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77474#discussion_r365517955
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77345#issuecomment-573312717
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-> @@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
->    outputs = [ "bin" "dev" "out" "man" "doc" ]
->      ++ lib.optional pythonSupport "py"
->      ++ lib.optional (enableStatic && enableShared) "static";
-> -  propagatedBuildOutputs = [ "out" "bin" ] ++ lib.optional pythonSupport "py";
-> +  propagatedBuildOutputs = [ "out" "bin" ];
+> Note: the auto-closing keywords only work on commits when they get reachable from master (the default branch, to be precise), so they're not useful for backports.
 
-Looks like that is still he case: https://github.com/NixOS/nixpkgs/blob/a8d1f3233bbd0862a643cc4806f8f9cc4edcbc04/pkgs/build-support/setup-hooks/multiple-outputs.sh#L182
+@vcunat thanks, that's good to know
