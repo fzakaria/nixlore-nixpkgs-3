@@ -1,39 +1,40 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] elliptic_curves: python -> python2
-Date: Sat, 11 Jan 2020 23:14:03 +0000
-Message-ID: <77535.patch.7cd5a1ed2d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] dtc: python -> python2
+Date: Sat, 11 Jan 2020 23:14:04 +0000
+Message-ID: <77535.patch.4e72390d1c35@nixpkgs.nixlore.dev>
 In-Reply-To: <77535@nixpkgs.nixlore.dev>
 References: <77535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/7cd5a1ed2d5778d3ccf5006f86abba6e28dfb3fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77535/commits/4e72390d1c35a5bb3559e306110a62f847ae1d5d
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/elliptic_curves/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/dtc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/misc/elliptic_curves/default.nix b/pkgs/data/misc/elliptic_curves/default.nix
-index 49b8736b0846..98a70fde088b 100644
---- a/pkgs/data/misc/elliptic_curves/default.nix
-+++ b/pkgs/data/misc/elliptic_curves/default.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , fetchurl
--, python
-+, python2
+diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+index eea75c5ace1f..fb48f0ba8550 100644
+--- a/pkgs/development/compilers/dtc/default.nix
++++ b/pkgs/development/compilers/dtc/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchgit, flex, bison, pkgconfig, which
+-, pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform, python, swig
++, pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform, python2, swig
  }:
  
  stdenv.mkDerivation rec {
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     export SAGE_SHARE="$out/share"
-     export PYTHONPATH=$PWD
+@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1jhhfrg22h53lvm2lqhd66pyk20pil08ry03wcwyx1c3ln27k73z";
+   };
  
--    ${python.interpreter} ${spkg-install}
-+    ${python2.interpreter} ${spkg-install}
-   '';
+-  nativeBuildInputs = [ flex bison pkgconfig which ] ++ lib.optionals pythonSupport [ python swig ];
+-  buildInputs = lib.optionals pythonSupport [ python ];
++  nativeBuildInputs = [ flex bison pkgconfig which ] ++ lib.optionals pythonSupport [ python2 swig ];
++  buildInputs = lib.optionals pythonSupport [ python2 ];
  
-   meta = with stdenv.lib; {
+   postPatch = ''
+     patchShebangs pylibfdt/
