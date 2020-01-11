@@ -1,64 +1,38 @@
-From: "romanofski" <romanofski@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-env --install elinks fails with attribute 'fromTOML' missing
-Date: Sat, 11 Jan 2020 05:21:10 +0000
-Message-ID: <77486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acpica-tools,iasl: 20191213 -> 20200110
+Date: Sat, 11 Jan 2020 05:56:58 +0000
+Message-ID: <77487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77486
-X-GitHub-Login: romanofski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77487
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Installing elinks in the current unstable channel fails with:
-```
-$ nix-env --version
+###### Motivation for this change
 
-nix-env (Nix) 2.0.4
+Actually, we apparently managed to bump iasl separately
+so acpica-tools are upgraded from 20191018.
 
-$ nix-instantiate --eval -E 'with import <nixpkgs> {}; lib.version or lib.nixpkgsVersion'
-"20.03pre207234.ec29bb50bf4"
+20200110 notes:
 
-$ nix-env --install elinks
-error: attribute 'fromTOML' missing, at /nix/store/ka51kjngvk4qdqjgmclvj9jqbhqdgnw2-nixpkgs-20.03pre207234.ec29bb50bf4/nixpkgs/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix:27:20
-(use '--show-trace' to show detailed location information)
-The command "nix-env --install elinks" exited with 1.
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Subscribe to the unstable channel
-2. Try to install elinks with `nix-env install elinks`
-3. see above error message
+https://acpica.org/node/176
 
-**Expected behavior**
-Installation succeeds and installs elinks
+###### Things done
 
-**Screenshots**
-None, but I have our current travis build failing at:
-
-https://travis-ci.org/purebred-mua/purebred/jobs/632490879?utm_medium=notification&utm_source=github_status
-
-**Additional context**
-None
-
-**Metadata**
-```
-$ nix-env --version
-
-nix-env (Nix) 2.0.4
-
-$ nix-instantiate --eval -E 'with import <nixpkgs> {}; lib.version or lib.nixpkgsVersion'
-
-"20.03pre207234.ec29bb50bf4"
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77486
+GitHub: https://github.com/NixOS/nixpkgs/pull/77487
+base-commit: 5961f211f3bcc28f878975489690013ee3e18be6
