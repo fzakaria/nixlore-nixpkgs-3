@@ -1,29 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imgproxy: init at 2.8.1
-Date: Sun, 12 Jan 2020 18:04:35 +0000
-Message-ID: <77469.rc365600399@nixpkgs.nixlore.dev>
-In-Reply-To: <77469.patch.d13bf9a14fba@nixpkgs.nixlore.dev>
-References: <77469@nixpkgs.nixlore.dev> <77469.patch.d13bf9a14fba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/public-inbox: init
+Date: Sun, 12 Jan 2020 18:12:39 +0000
+Message-ID: <77450.rc365600786@nixpkgs.nixlore.dev>
+In-Reply-To: <77450.patch.c9be0a397034@nixpkgs.nixlore.dev>
+References: <77450@nixpkgs.nixlore.dev> <77450.patch.c9be0a397034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77469#discussion_r365600399
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77450#discussion_r365600786
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
+> @@ -0,0 +1,431 @@
 > [...]
+> +                    cfg.watch.spamCheck == "spamc";
 > +
-> +  preBuild = ''
-> +    export CGO_LDFLAGS_ALLOW='-(s|w)'
-> +  '';
+> +in
 > +
-> +  meta = with lib; {
-> +    description = "Fast and secure on-the-fly image processing server written in Go";
-> +    homepage = https://imgproxy.net;
+> +{
+> +  options = {
+> +    services.public-inbox = {
+> +      enable = mkEnableOption "the public-inbox mail archiver";
 
-```suggestion
-    homepage = "https://imgproxy.net";
-```
+Can you add some more info, perhaps upstream URL? The name "public-inbox" is not search friendly, I don't know what this is 😊
