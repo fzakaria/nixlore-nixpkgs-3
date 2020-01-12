@@ -1,15 +1,26 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxel: 0.10.0 -> 0.10.5
-Date: Sun, 12 Jan 2020 03:21:33 +0000
-Message-ID: <77188.merged.1578799293@nixpkgs.nixlore.dev>
-In-Reply-To: <77188@nixpkgs.nixlore.dev>
-References: <77188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] packagekit: 1.1.12 -> 1.1.13
+Date: Sun, 12 Jan 2020 03:22:52 +0000
+Message-ID: <77498.r341551960@nixpkgs.nixlore.dev>
+In-Reply-To: <77498@nixpkgs.nixlore.dev>
+References: <77498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77498#pullrequestreview-341551960
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aeb9664c809a8c8e3b8fb7df4159a5a906a866b.
+Approved.
+
+`nix-review` says:
+
+```
+[14 built, 741 copied (2556.1 MiB), 505.7 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77498
+8 package built:
+discover gnome3.gnome-packagekit gnome3.gnome-software simple-scan packagekit packagekit-qt pantheon.appcenter system-config-printer
+```
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
