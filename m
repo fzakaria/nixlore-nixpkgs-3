@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdbg: 3.0.0 -> 3.0.1
-Date: Sun, 12 Jan 2020 04:22:46 +0000
-Message-ID: <77105.merged.1578802966@nixpkgs.nixlore.dev>
-In-Reply-To: <77105@nixpkgs.nixlore.dev>
-References: <77105@nixpkgs.nixlore.dev>
+Subject: Re: Newest nixos-unstable cannot use string interpolation for `imports` in modules
+Date: Sun, 12 Jan 2020 04:25:59 +0000
+Message-ID: <77541.c573380989@nixpkgs.nixlore.dev>
+In-Reply-To: <77541@nixpkgs.nixlore.dev>
+References: <77541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77105
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77541#issuecomment-573380989
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 353ea7f3ebd34a989c30cfa714644b86f1fd50ef.
+Hmmm, how would I update to this fix on my machine? I'm using nixos-unstable and even tried switching using the `-I` flag to a nixpkgs git repo.
