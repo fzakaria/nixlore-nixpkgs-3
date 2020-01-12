@@ -1,22 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "singron" <singron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefoxPackages.tor-browser: 8.5.6 -> 9.0.4
-Date: Sun, 12 Jan 2020 00:11:13 +0000
-Message-ID: <77507.c573366571@nixpkgs.nixlore.dev>
-In-Reply-To: <77507@nixpkgs.nixlore.dev>
-References: <77507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/certmgr: Fix file permissions
+Date: Sun, 12 Jan 2020 00:21:34 +0000
+Message-ID: <77540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77507#issuecomment-573366571
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77540
+X-GitHub-Login: singron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's important that, if we're going to include this in Nixpkgs,
-it
+This test has been broken since 2a413da57efc4, which stopped running the
+nginx master process as root.
 
-- Not be called Tor Browser
-- Demonstrate that it has more than one or two users
-- Not make life difficult for people who work with the Firefox package
-  (I don't, much, but it's important that the people who do are okay
-  with it)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77540
+base-commit: 100012e55bc2a82fc680cba31a426ad38ead6fab
