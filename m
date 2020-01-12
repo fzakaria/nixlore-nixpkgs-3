@@ -1,32 +1,53 @@
-From: "paulreimer" <paulreimer@users.noreply.github.com>
+From: "Paul Reimer" <paul@p-rimes.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-gdb: init at 2019-10-28
-Date: Sun, 12 Jan 2020 21:10:35 +0000
-Message-ID: <77576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-gdb: init at 2019-10-28
+Date: Sun, 12 Jan 2020 21:10:36 +0000
+Message-ID: <77576.patch.e570a97b16a3@nixpkgs.nixlore.dev>
+In-Reply-To: <77576@nixpkgs.nixlore.dev>
+References: <77576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77576/commits/e570a97b16a3501da9d2d43ceeeb0055a6827e56
 X-GitHub-Login: paulreimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [https://github.com/sakhnik/nvim-gdb](nvim-gdb) plugin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77576
-base-commit: d04c6e0c26d90fe1ee3ca34d10e8d05bba897bee
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 425ac9a09945..35a46d55ecb8 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2102,6 +2102,17 @@ let
+     };
+   };
+ 
++  nvim-gdb = buildVimPluginFrom2Nix {
++    pname = "nvim-gdb";
++    version = "2019-10-28";
++    src = fetchFromGitHub {
++      owner = "sakhnik";
++      repo = "nvim-gdb";
++      rev = "aa343ab3089cb520289a614a7b7c71f43134b34a";
++      sha256 = "0qn0mq59x8jdkjvv47g2fjxnagvpa7pb01vl4jjrdwq34639i1bg";
++    };
++  };
++
+   nvim-hs-vim = buildVimPluginFrom2Nix {
+     pname = "nvim-hs-vim";
+     version = "2019-04-14";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 3c097c63fde8..9ab4b652348a 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -377,6 +377,7 @@ rust-lang/rust.vim
+ ryanoasis/vim-devicons
+ Rykka/riv.vim
+ ryvnf/readline.vim
++sakhnik/nvim-gdb
+ samoshkin/vim-mergetool
+ sbdchd/neoformat
+ scrooloose/nerdcommenter
