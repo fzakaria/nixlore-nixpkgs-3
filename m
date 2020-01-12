@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-platform: add myself to maintainers
-Date: Sun, 12 Jan 2020 18:53:25 +0000
-Message-ID: <77571.merged.1578855205@nixpkgs.nixlore.dev>
-In-Reply-To: <77571@nixpkgs.nixlore.dev>
-References: <77571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blivet: add missing selinux module
+Date: Sun, 12 Jan 2020 18:53:27 +0000
+Message-ID: <77572.closed.1578855207@nixpkgs.nixlore.dev>
+In-Reply-To: <77572@nixpkgs.nixlore.dev>
+References: <77572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77571
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77572
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6417c3feaf342b1ba71e0967183a4f29d6765f5.
+Closed without merging.
