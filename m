@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic: make OpenSSL 1.1 compile
-Date: Sun, 12 Jan 2020 08:58:31 +0000
-Message-ID: <77542.rc365567574@nixpkgs.nixlore.dev>
-In-Reply-To: <77542.patch.e15901b240c1@nixpkgs.nixlore.dev>
-References: <77542@nixpkgs.nixlore.dev> <77542.patch.e15901b240c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davfs2: substitute ps command
+Date: Sun, 12 Jan 2020 09:09:56 +0000
+Message-ID: <77527.rc365568166@nixpkgs.nixlore.dev>
+In-Reply-To: <77527.rc365542260@nixpkgs.nixlore.dev>
+References: <77527@nixpkgs.nixlore.dev> <77527.rc365542260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77542#discussion_r365567574
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77527#discussion_r365568166
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-> @@ -161,14 +161,15 @@ in {
+> diff --git a/pkgs/tools/filesystems/davfs2/default.nix b/pkgs/tools/filesystems/davfs2/default.nix
+> @@ -10,11 +16,21 @@ stdenv.mkDerivation rec {
 > [...]
-> -  };
-> +  openssl = (super.openssl_1_1.override { static = true; }).overrideAttrs (o: {
-> +    # OpenSSL doesn't like the `--enable-static` / `--disable-shared` flags.
-> +    # Instead, there's a specific `no-shared` configure flag.
-> +    # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
-> +    # for a comprehensive list.
-> +    configureFlags = (removeUnknownConfigureFlags o.configureFlags) ++ [
-> +      "no-shared"
+> +  ];
+>  
+>    configureFlags = [ "--sysconfdir=/etc" ];
+>  
+> -  makeFlags = ["sbindir=$(out)/sbin" "ssbindir=$(out)/sbin"];
+> +  makeFlags = [
+> +    "sbindir=$(out)/sbin"
+> +    "ssbindir=$(out)/sbin"
 
-could we move this into the openssl expression and add it in case `static == true`
+I don't know - I didn't touch that, just reformatted it. ;-)
