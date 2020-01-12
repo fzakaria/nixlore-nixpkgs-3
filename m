@@ -1,31 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.seahorse: 3.34 -> 3.34.1
-Date: Sun, 12 Jan 2020 00:38:41 +0000
-Message-ID: <77543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.seahorse: 3.34 -> 3.34.1
+Date: Sun, 12 Jan 2020 00:38:42 +0000
+Message-ID: <77543.patch.23eb39f837a3@nixpkgs.nixlore.dev>
+In-Reply-To: <77543@nixpkgs.nixlore.dev>
+References: <77543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77543/commits/23eb39f837a3e5947b5ae33680c94eac8b91b558
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/seahorse/blob/3.34.1/NEWS
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77543
-base-commit: 100012e55bc2a82fc680cba31a426ad38ead6fab
+ pkgs/desktops/gnome-3/apps/seahorse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+index c6d5b22f9348..315968fde651 100644
+--- a/pkgs/desktops/gnome-3/apps/seahorse/default.nix
++++ b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+@@ -26,11 +26,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "seahorse";
+-  version = "3.34";
++  version = "3.34.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "16sfnqrdlr5xx6kixx2ln1mva7nngjlw1k3f5n454vyaigffjh2v";
++    sha256 = "19c2zylwgycb5q9hal8rmflc2sywc5c2grpsfsq3rf37i9lfwynw";
+   };
+ 
+   doCheck = true;
