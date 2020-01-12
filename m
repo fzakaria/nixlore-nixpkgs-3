@@ -1,23 +1,21 @@
-From: "pkral78" <pkral78@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: do not set ZSH prompt to the 'walters' style
-Date: Sun, 29 Dec 2019 13:11:04 +0000
-Message-ID: <38535.rc361849337@nixpkgs.nixlore.dev>
-In-Reply-To: <38535.rc179910220@nixpkgs.nixlore.dev>
-References: <38535@nixpkgs.nixlore.dev> <38535.rc179910220@nixpkgs.nixlore.dev>
+Subject: Re: Can NixOS be easier to install into baremetal?
+Date: Sun, 12 Jan 2020 13:42:07 +0000
+Message-ID: <38499.c573416571@nixpkgs.nixlore.dev>
+In-Reply-To: <38499@nixpkgs.nixlore.dev>
+References: <38499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38535#discussion_r361849337
-X-GitHub-Login: pkral78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38499#issuecomment-573416571
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-> @@ -69,7 +69,7 @@ in
->  
->        promptInit = mkOption {
->          default = ''
-> -          autoload -U promptinit && promptinit && prompt walters
-> +          autoload -U promptinit && promptinit
+> on bare metal easier
 
-Note that disabling `zsh` on global system level and leave it enabled only at home manager user level, eliminate this weird (IMHO very uncommon) option.
+NixOS has passed the stage where it is only run in QEMU a **long** time ago. It is even used in production.
+
+This issue should probably be closed as it is just a duplicate of:
+
+> See #15573, #21662.
