@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport: minetest 5.0.1 -> 5.1.0
-Date: Sun, 12 Jan 2020 16:32:00 +0000
-Message-ID: <77547.merged.1578846720@nixpkgs.nixlore.dev>
-In-Reply-To: <77547@nixpkgs.nixlore.dev>
-References: <77547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update rust example on buildRustPackage
+Date: Sun, 12 Jan 2020 17:19:57 +0000
+Message-ID: <77534.merged.1578849597@nixpkgs.nixlore.dev>
+In-Reply-To: <77534@nixpkgs.nixlore.dev>
+References: <77534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77547
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77534
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 95361984e60597e1c2b4515fce1f71860af61a32.
+Merged into master as c2e5ff3fe8e1e57cfbde9a098f55c8b8c2531b83.
