@@ -1,22 +1,22 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odamex: 12.3.0 -> 12.4.0
-Date: Mon, 14 Dec 2026 06:04:07 +0000
-Message-ID: <599885.c7689319137@nixpkgs.nixlore.dev>
-In-Reply-To: <599885@nixpkgs.nixlore.dev>
-References: <599885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] nixos/wpa_supplicant: fix use with multiple interfaces
+Date: Sun, 12 Jan 2020 13:23:22 +0000
+Message-ID: <77556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599885#issuecomment-7689319137
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77556
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Working as expected on x86_64-linux
+###### Motivation for this change
+#61931 (backport #77554) 
 
-Thanks for reviewing and merging!
+###### Things done
+- [x] Tested on raspberry pi, both with and without an extra USB WiFi adapter
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> This is a minor version release with many bug fixes, feature additions, and performance improvements.
-> This will be the last minor release before we release our next major version, Odamex 13!
-
-I'm gonna backport this since it's not breaking.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77556
+base-commit: 5dc4d071ffecec62588e3c0f58fc38888f24215a
