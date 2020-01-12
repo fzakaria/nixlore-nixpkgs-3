@@ -1,33 +1,27 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitstatus: patch in variable rather than regexing
-Date: Sun, 12 Jan 2020 21:51:24 +0000
-Message-ID: <77580.patch.f5e446b30fea@nixpkgs.nixlore.dev>
-In-Reply-To: <77580@nixpkgs.nixlore.dev>
-References: <77580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
+Date: Sun, 12 Jan 2020 21:54:48 +0000
+Message-ID: <77578.rc365613965@nixpkgs.nixlore.dev>
+In-Reply-To: <77578.patch.636eb2315755@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev> <77578.patch.636eb2315755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77580/commits/f5e446b30fea10895bbd3ff90e27737d1754b899
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r365613965
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patching in the GITSTATUS_DAEMON variable seems like a more stable
-solution than doing inline replacements.
----
- .../version-management/git-and-tools/gitstatus/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -204,27 +229,48 @@ in
+> [...]
+> +                spath = "/var/lib/acme/.lego";
+>                  rights = if data.allowKeysForGroup then "750" else "700";
+> -                cmdline = [ "-v" "-d" data.domain "--default_root" data.webroot "--valid_min" cfg.validMin ]
+> -                          ++ optionals (data.email != null) [ "--email" data.email ]
+> -                          ++ concatMap (p: [ "-f" p ]) data.plugins
+> -                          ++ concatLists (mapAttrsToList (name: root: [ "-d" (if root == null then name else "${name}:${root}")]) data.extraDomains)
+> +                email = if data.email == null then cfg.email else data.email;
+> +                globalOpts = [ "-d" data.domain "--email" email "--path" "." ]
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-index 429ab092f406..9b77690868be 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
-   patchPhase = ''
--    sed -i "s|local daemon=\S*|local daemon=$out/bin/gitstatusd|" gitstatus.plugin.zsh
-+    sed -i "1i GITSTATUS_DAEMON=$out/bin/gitstatusd" gitstatus.plugin.zsh
-   '';
-   installPhase = ''
-     install -Dm755 gitstatusd $out/bin/gitstatusd
+A quick note on `--path .`. Somewhere between lego 3.0.2 and lego 3.2.0, the default path changed from `./.lego` to `~/.lego`. I had to add this statement so that lego always runs in the service's `WorkingDirectory`.
