@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/roundcube: security improvements
-Date: Sun, 12 Jan 2020 13:11:46 +0000
-Message-ID: <77532.c573414014@nixpkgs.nixlore.dev>
-In-Reply-To: <77532@nixpkgs.nixlore.dev>
-References: <77532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mynewt-newt: 1.3.0 -> 1.7.0, use buildGoModule
+Date: Sun, 12 Jan 2020 13:14:23 +0000
+Message-ID: <77516.c573414241@nixpkgs.nixlore.dev>
+In-Reply-To: <77516@nixpkgs.nixlore.dev>
+References: <77516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77532#issuecomment-573414014
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77516#issuecomment-573414241
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @symphorien! Let's see what @Ma27 has to say and go from there. Looking over the code you get the :+1: from me, though. Great work!
+I had to cherry pick an additional commit for the fix to apply cleanly. Having done that, it builds and seems to work. I tried
+1. Removing my existing mynewt installation
+2. Switching to the 1.3.0 version of the package and running `newt install`
+3. Switching to the patched 1.7.0 version of the package and running `newt upgrade`
+It seems to have worked ok, where the unpatched version failed.
