@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bs-platform: 6.2.1 -> 7.0.1
-Date: Sun, 12 Jan 2020 21:06:38 +0000
-Message-ID: <76104.c573457239@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2020 21:09:33 +0000
+Message-ID: <76104.c573457481@nixpkgs.nixlore.dev>
 In-Reply-To: <76104@nixpkgs.nixlore.dev>
 References: <76104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-573457239
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-573457481
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you could always comment:
-```
-  badPlatforms = lib.platforms.aarch; # should be able to work, however, lack hardware necessary to ensure successful build
-```
-
-The intent of marking as bad is just to have the evaluation reflect the build results.
+@jonringer I'm not sure what that would accomplish. Are you suggesting (as per your previous comment too) that we should just mark this derivation as not buildable in aarch64?
