@@ -1,27 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: init at 0.26.2
-Date: Sun, 12 Jan 2020 08:30:53 +0000
-Message-ID: <73941.rc365565997@nixpkgs.nixlore.dev>
-In-Reply-To: <73941.rc365546113@nixpkgs.nixlore.dev>
-References: <73941@nixpkgs.nixlore.dev> <73941.rc365546113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
+Date: Sun, 12 Jan 2020 12:17:28 +0000
+Message-ID: <73741.c573409438@nixpkgs.nixlore.dev>
+In-Reply-To: <73741@nixpkgs.nixlore.dev>
+References: <73741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73941#discussion_r365565997
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741#issuecomment-573409438
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [
-> +    which
-> +  ];
-> +
-> +  buildInputs = [
-> +    python
+> But that might not be the case if you skip major-ish versions like going from 1.9.x to 1.11.x (which already has an RC out) might not work automatically.
 
-Klayout actually embeds both a ruby and a python interpreter, so we need to link against libpython.
+Even that should usually work, it's just not tested and midght break something. But each version has all migrations for all past versions included.
