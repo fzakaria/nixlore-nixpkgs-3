@@ -1,19 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "paluh" <paluh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rx: 0.3.1 -> 0.3.2
-Date: Sun, 12 Jan 2020 14:25:50 +0000
-Message-ID: <77548.r341578518@nixpkgs.nixlore.dev>
-In-Reply-To: <77548@nixpkgs.nixlore.dev>
-References: <77548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgproxy: init at 2.8.1
+Date: Sun, 12 Jan 2020 14:28:32 +0000
+Message-ID: <77469.c573420528@nixpkgs.nixlore.dev>
+In-Reply-To: <77469@nixpkgs.nixlore.dev>
+References: <77469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77548#pullrequestreview-341578518
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77469#issuecomment-573420528
+X-GitHub-Login: paluh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It's best to do it in a separate PR.
 
-LGTM
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Cool. I'm going to work on it along with the coding which I do for my internal project deployment.
