@@ -1,41 +1,38 @@
-From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: skanlite does not start
-Date: Sun, 12 Jan 2020 11:36:46 +0000
-Message-ID: <77550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] piper: 0.2.903 -> 0.2.905 [19.09]
+Date: Sun, 12 Jan 2020 11:50:09 +0000
+Message-ID: <77551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77550
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77551
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Piper is a frontend for libratbag and their versions need to be kept
+in sync for piper to work.
 
-Skanlite does not start from my GNOME Wayland session.
+Fixes #76695
 
-The error, when starting skanlite from the command line:
-```
-Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+###### Motivation for this change
 
-[1]    20892 abort (core dumped)  skanlite
-```
+###### Things done
 
-### Steps to reproduce
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.8, NixOS, 19.09.1781.d245ff1bb9b (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-19.09.1781.d245ff1bb9b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+cc @mvnetbiz @pbogdan
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77550
+GitHub: https://github.com/NixOS/nixpkgs/pull/77551
+base-commit: 5dc4d071ffecec62588e3c0f58fc38888f24215a
