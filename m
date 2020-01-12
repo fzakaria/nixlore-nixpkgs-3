@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alure2: init at unstable-2019-09-21
-Date: Sun, 12 Jan 2020 15:11:57 +0000
-Message-ID: <76635.merged.1578841917@nixpkgs.nixlore.dev>
-In-Reply-To: <76635@nixpkgs.nixlore.dev>
-References: <76635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sway: 1.2 -> 1.4, wlroots: 0.8.1 -> 0.10.0
+Date: Sun, 12 Jan 2020 17:19:47 +0000
+Message-ID: <76787.c573437016@nixpkgs.nixlore.dev>
+In-Reply-To: <76787@nixpkgs.nixlore.dev>
+References: <76787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76635
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787#issuecomment-573437016
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac169ed9e13b53d4ca4796b716d4c5a12d9af62.
+> Could your issue be GPU-related @Synthetica9 ?
+
+I suppose it _could_ be, but I don't suspect it since I have an Intel IGPU laptop. How would I even diagnose that?
