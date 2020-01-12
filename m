@@ -1,27 +1,15 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic: make OpenSSL 1.1 compile
-Date: Sun, 12 Jan 2020 01:10:20 +0000
-Message-ID: <77542.rc365550858@nixpkgs.nixlore.dev>
-In-Reply-To: <77542.rc365550676@nixpkgs.nixlore.dev>
-References: <77542@nixpkgs.nixlore.dev> <77542.rc365550676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] kernel: set POWERCAP and INTEL_RAPL
+Date: Sun, 12 Jan 2020 02:05:59 +0000
+Message-ID: <77531.c573373718@nixpkgs.nixlore.dev>
+In-Reply-To: <77531@nixpkgs.nixlore.dev>
+References: <77531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77542#discussion_r365550858
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77531#issuecomment-573373718
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-> @@ -161,14 +161,11 @@ in {
-> [...]
-> -    # Don’t use new stdenv for openssl because it doesn’t like the
-> -    # --disable-shared flag
-> -    stdenv = super.stdenv;
-> -  };
-> +  openssl = (super.openssl_1_1.override { static = true; }).overrideAttrs (o: {
-> +    configureFlags = (removeUnknownConfigureFlags o.configureFlags) ++ [
-> +      "no-shared"
-> +    ];
-
-makes sense, done in a new commit!
+Did a local test build of both the lts and latest kernel. Tests succeed. I do not see a reason why any of the modules would fail now.
