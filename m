@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Sun, 12 Jan 2020 23:17:00 +0000
-Message-ID: <77578.c573468863@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: dont warn loaOf for home-manager namespace
+Date: Sun, 12 Jan 2020 23:19:04 +0000
+Message-ID: <77575.c573469049@nixpkgs.nixlore.dev>
+In-Reply-To: <77575@nixpkgs.nixlore.dev>
+References: <77575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-573468863
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77575#issuecomment-573469049
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @m1cr0man! This is great work. I hope to review and test this over the next few weeks, switching some of my test (and hopefully production) systems over to this.
+> I understand but I don't quite agree on this. Sure, home-manager is not a NixOS project, so it should be their responsibility to handle this. However it's a popular application among NixOS users and, I say, for the sake of UX we should provide clearer errors (especially if home-manager can't implement this, or can it?).
+
+We should, as @jtojnar suggests, allow home-manager to utilize NixOS `lib`. it's reasonable to allow it to be extensible for other module systems that exist outside NixOS. It just shouldn't be specific to one single project.
