@@ -1,36 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "paulreimer" <paulreimer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: dont warn loaOf for home-manager namespace
-Date: Sun, 12 Jan 2020 21:03:53 +0000
-Message-ID: <77575.c573456990@nixpkgs.nixlore.dev>
-In-Reply-To: <77575@nixpkgs.nixlore.dev>
-References: <77575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.nvim-gdb: init at 2019-10-28
+Date: Sun, 12 Jan 2020 21:10:35 +0000
+Message-ID: <77576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77575#issuecomment-573456990
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77576
+X-GitHub-Login: paulreimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They can create their own `loaOf` fork something like this:
+###### Motivation for this change
+Add [https://github.com/sakhnik/nvim-gdb](nvim-gdb) plugin.
 
-```nix
-elemType: types.loaOf elemType // {
-  merge = /* copy of our merge with attrNames replaced */;
-}
-```
+###### Things done
 
-However, I wonder if we should expose the merge function parametrizable by the `attrNames`, so that they could just do:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-
-```nix
-elemType: let
-  origType = types.loaOf elemType;
-in origType // {
-  merge = origType._mergeWithAttrNames [
-    /* home-manager attrNames */
-  ];
-}
-```
-
-cc @rycee
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77576
+base-commit: d04c6e0c26d90fe1ee3ca34d10e8d05bba897bee
