@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Polkit popup appears after adjusting brightness in xfce
-Date: Sun, 12 Jan 2020 19:40:37 +0000
-Message-ID: <77485.c573449691@nixpkgs.nixlore.dev>
-In-Reply-To: <77485@nixpkgs.nixlore.dev>
-References: <77485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rippled: 1.2.1 -> 1.4.0
+Date: Sun, 12 Jan 2020 20:14:02 +0000
+Message-ID: <77440.merged.1578860042@nixpkgs.nixlore.dev>
+In-Reply-To: <77440@nixpkgs.nixlore.dev>
+References: <77440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77485#issuecomment-573449691
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77440
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 Which xfce is being used? The `xfce` module or `xfce4-14`?
-
-> Note there's only one packageset and module on master now https://github.com/NixOS/nixpkgs/issues/68737
+Merged into master as 315329fec4f0208dd903b966bd40036964766cb9.
