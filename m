@@ -1,19 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] [backport] chromium: 79.0.3945.79 -> 79.0.3945.88
-Date: Sun, 12 Jan 2020 14:38:39 +0000
-Message-ID: <77528.r341579203@nixpkgs.nixlore.dev>
-In-Reply-To: <77528@nixpkgs.nixlore.dev>
-References: <77528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prospector: init and 1.2.0 + dependencies
+Date: Sun, 12 Jan 2020 15:27:49 +0000
+Message-ID: <77424.rc365590689@nixpkgs.nixlore.dev>
+In-Reply-To: <77424.rc365348581@nixpkgs.nixlore.dev>
+References: <77424@nixpkgs.nixlore.dev> <77424.rc365348581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77528#pullrequestreview-341579203
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424#discussion_r365590689
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/setoptconf/default.nix b/pkgs/development/python-modules/setoptconf/default.nix
+> @@ -0,0 +1,26 @@
+> +{ buildPythonPackage
+> +, fetchPypi
+> +, lib
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "setoptconf";
+> +  version = "0.2.0";
 
-I tried the default version.  I only browsed for a minute; I don't normally use chromium.  The log size got up to almost 30MB, but that should still be safely within Hydra's limit (of ~64 MB).
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+where would you place it? it's needed by prospector
