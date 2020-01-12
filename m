@@ -1,27 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/public-inbox: init
-Date: Sun, 12 Jan 2020 20:50:06 +0000
-Message-ID: <77450.rc365609699@nixpkgs.nixlore.dev>
-In-Reply-To: <77450.rc365600786@nixpkgs.nixlore.dev>
-References: <77450@nixpkgs.nixlore.dev> <77450.rc365600786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prospector: init and 1.2.0 + dependencies
+Date: Sun, 12 Jan 2020 21:12:01 +0000
+Message-ID: <77424.rc365611196@nixpkgs.nixlore.dev>
+In-Reply-To: <77424.rc365348581@nixpkgs.nixlore.dev>
+References: <77424@nixpkgs.nixlore.dev> <77424.rc365348581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77450#discussion_r365609699
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424#discussion_r365611196
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
-> @@ -0,0 +1,431 @@
-> [...]
-> +                    cfg.watch.spamCheck == "spamc";
+> diff --git a/pkgs/development/python-modules/setoptconf/default.nix b/pkgs/development/python-modules/setoptconf/default.nix
+> @@ -0,0 +1,26 @@
+> +{ buildPythonPackage
+> +, fetchPypi
+> +, lib
+> +}:
 > +
-> +in
-> +
-> +{
-> +  options = {
-> +    services.public-inbox = {
-> +      enable = mkEnableOption "the public-inbox mail archiver";
+> +buildPythonPackage rec {
+> +  pname = "setoptconf";
+> +  version = "0.2.0";
 
-It isn’t? When I do a web search for public-inbox (using a non-bubbling search engine) the project’s README is literally the first result. https://public-inbox.org/README.html
+just have it alongside prospector in pkgs/development/tools/prospector/setoptconf.nix.
+
+and just do:
+
+```
+  setoptconf = python3.pkgs.callPackage ./setoptconf.nix
+```
