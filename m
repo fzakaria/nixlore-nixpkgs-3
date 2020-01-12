@@ -1,35 +1,31 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "Jos van Bakel" <jos@codeaddict.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: fix typo
-Date: Sun, 12 Jan 2020 13:17:49 +0000
-Message-ID: <77553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: fix typo
+Date: Sun, 12 Jan 2020 13:17:50 +0000
+Message-ID: <77553.patch.a171244455da@nixpkgs.nixlore.dev>
+In-Reply-To: <77553@nixpkgs.nixlore.dev>
+References: <77553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77553/commits/a171244455da222c1188011897c46175ac14628c
 X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `gitea-dump` service was broken on my machine. Looking at the config file `app.ini` saw that the `#jwtsecret#` was not replaced.
-
-This also needs to be merged into `release-19.09`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77553
-base-commit: a23a985594bf7c3eb543bdaf1e7a9c5b6ddd6099
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 258476dd9feb..38910a5a005d 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -364,7 +364,7 @@ in
+           ''}
+           sed -e "s,#secretkey#,$KEY,g" \
+               -e "s,#dbpass#,$DBPASS,g" \
+-              -e "s,#jwtsecet#,$JWTSECET,g" \
++              -e "s,#jwtsecret#,$JWTSECRET,g" \
+               -e "s,#mailerpass#,$MAILERPASSWORD,g" \
+               -i ${runConfig}
+           chmod 640 ${runConfig} ${secretKey} ${jwtSecret}
