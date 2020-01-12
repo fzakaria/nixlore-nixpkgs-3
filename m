@@ -1,17 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: dont warn loaOf for home-manager namespace
-Date: Sun, 12 Jan 2020 23:19:04 +0000
-Message-ID: <77575.c573469049@nixpkgs.nixlore.dev>
-In-Reply-To: <77575@nixpkgs.nixlore.dev>
-References: <77575@nixpkgs.nixlore.dev>
+Subject: Can't resume after hibernate
+Date: Sun, 12 Jan 2020 23:22:26 +0000
+Message-ID: <77584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77575#issuecomment-573469049
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77584
+X-GitHub-Login: bakhtiyarneyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I understand but I don't quite agree on this. Sure, home-manager is not a NixOS project, so it should be their responsibility to handle this. However it's a popular application among NixOS users and, I say, for the sake of UX we should provide clearer errors (especially if home-manager can't implement this, or can it?).
+## Issue description
 
-We should, as @jtojnar suggests, allow home-manager to utilize NixOS `lib`. it's reasonable to allow it to be extensible for other module systems that exist outside NixOS. It just shouldn't be specific to one single project.
+Machine doesn't resume after hibernate. Instead it goes through cold boot.
+
+### Steps to reproduce
+
+`systemctl hibernate`
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.11, NixOS, 19.09.1300.08e503bac6d (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.1300.08e503bac6d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+https://github.com/niobium0/nixos-configs
+[hibernate.log](https://github.com/NixOS/nixpkgs/files/4051745/hibernate.log)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77584
