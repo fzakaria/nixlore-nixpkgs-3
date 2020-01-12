@@ -1,15 +1,19 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPlugins.vfs-sftp: 1.0.1 -> 1.0.5
-Date: Sun, 12 Jan 2020 03:20:31 +0000
-Message-ID: <77512.merged.1578799231@nixpkgs.nixlore.dev>
-In-Reply-To: <77512@nixpkgs.nixlore.dev>
-References: <77512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxel: 0.10.0 -> 0.10.5
+Date: Sun, 12 Jan 2020 03:21:24 +0000
+Message-ID: <77188.r341551911@nixpkgs.nixlore.dev>
+In-Reply-To: <77188@nixpkgs.nixlore.dev>
+References: <77188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77188#pullrequestreview-341551911
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d07083c8d0df3a82b3bfa71acdba2bb9d2cfd7e.
+Approved.
+
+App works fine for me.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
