@@ -1,33 +1,33 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.XMLTwig: install xml_grep
-Date: Sun, 12 Jan 2020 14:03:51 +0000
-Message-ID: <77558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.XMLTwig: install xml_grep tool
+Date: Sun, 12 Jan 2020 14:03:52 +0000
+Message-ID: <77558.patch.8ff6ae68239e@nixpkgs.nixlore.dev>
+In-Reply-To: <77558@nixpkgs.nixlore.dev>
+References: <77558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77558/commits/8ff6ae68239e3afb0b57005c42e80d65c8ac3c08
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make tools tools that come with XML-Twig available when installing perlPackages.XMLTwig
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77558
-base-commit: a12bea5a3a086dc3622fc038c84870f939d0b4e1
+ pkgs/top-level/perl-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 316be1531529..5b093bc68f23 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -21056,6 +21056,10 @@ let
+       url = mirror://cpan/authors/id/M/MI/MIROD/XML-Twig-3.52.tar.gz;
+       sha256 = "1bc0hrz4jp6199hi29sdxmb9gyy45whla9hd19yqfasgq8k5ixzy";
+     };
++    postInstall = ''
++      mkdir -p $out/bin
++      cp tools/xml_grep/xml_grep $out/bin
++    '';
+     propagatedBuildInputs = [ XMLParser ];
+     doCheck = false;  # requires lots of extra packages
+   };
