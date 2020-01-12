@@ -1,17 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quartus: init at 19.1.0.670
-Date: Sun, 12 Jan 2020 20:09:13 +0000
-Message-ID: <75561.c573452075@nixpkgs.nixlore.dev>
-In-Reply-To: <75561@nixpkgs.nixlore.dev>
-References: <75561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Babel: Fix use of glibcLocales, skip musl tests
+Date: Sun, 12 Jan 2020 21:36:13 +0000
+Message-ID: <75676.c573459986@nixpkgs.nixlore.dev>
+In-Reply-To: <75676@nixpkgs.nixlore.dev>
+References: <75676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561#issuecomment-573452075
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75676#issuecomment-573459986
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the above requirement regarding libpng, I'm tempted to split ModelSim into its own package. @doronbehar, do you have any idea whether this should present difficulties? As far as I know Quartus just calls the ModelSim executables so as long as we preserve those it should be OK...
-
-Rebased onto the wrong branch, sorry for stressing out poor ofborg.
+also, conflicts
