@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbvisualizer: 9.5.7 -> 10.0.25
-Date: Sun, 12 Jan 2020 04:48:25 +0000
-Message-ID: <76918.c573381911@nixpkgs.nixlore.dev>
-In-Reply-To: <76918@nixpkgs.nixlore.dev>
-References: <76918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: add comment to default-package-overrides in configuration-hackage2nix.yaml
+Date: Sun, 12 Jan 2020 08:37:13 +0000
+Message-ID: <76912.c573393896@nixpkgs.nixlore.dev>
+In-Reply-To: <76912@nixpkgs.nixlore.dev>
+References: <76912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76918#issuecomment-573381911
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76912#issuecomment-573393896
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mostly LGTM, remember to adhere to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) by squashing the small change commits
-```
-git reset HEAD^ # put last commit into unstaged
-git add pkgs/
-git commit --amend --no-edit
-git push <fork> <branch> --force
-```
+I believe that we'll have to judge it case by case. Personally, I would add overrides to `default-package-overrides` if the change fixes many packages and breaks only few. :-)
