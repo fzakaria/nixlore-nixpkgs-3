@@ -1,33 +1,17 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.XMLTwig: install xml_grep tool
-Date: Sun, 12 Jan 2020 14:03:52 +0000
-Message-ID: <77558.patch.8ff6ae68239e@nixpkgs.nixlore.dev>
-In-Reply-To: <77558@nixpkgs.nixlore.dev>
-References: <77558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jwt-cli: fix build on Darwin
+Date: Sun, 12 Jan 2020 14:12:27 +0000
+Message-ID: <77559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77558/commits/8ff6ae68239e3afb0b57005c42e80d65c8ac3c08
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77559
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Should fix the build under darwin. See https://hydra.nixos.org/build/110113513/log
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 316be1531529..5b093bc68f23 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -21056,6 +21056,10 @@ let
-       url = mirror://cpan/authors/id/M/MI/MIROD/XML-Twig-3.52.tar.gz;
-       sha256 = "1bc0hrz4jp6199hi29sdxmb9gyy45whla9hd19yqfasgq8k5ixzy";
-     };
-+    postInstall = ''
-+      mkdir -p $out/bin
-+      cp tools/xml_grep/xml_grep $out/bin
-+    '';
-     propagatedBuildInputs = [ XMLParser ];
-     doCheck = false;  # requires lots of extra packages
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77559
+base-commit: 9884cb3ed004984696a64915849afe175ac5c597
