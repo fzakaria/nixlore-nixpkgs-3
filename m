@@ -1,41 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victor-mono: 1.3.0 -> 1.3.1
-Date: Sun, 12 Jan 2020 23:29:13 +0000
-Message-ID: <77585.patch.2875a296a4a1@nixpkgs.nixlore.dev>
-In-Reply-To: <77585@nixpkgs.nixlore.dev>
-References: <77585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] font-manager: 0.7.5 -> 0.7.7
+Date: Sun, 12 Jan 2020 23:37:14 +0000
+Message-ID: <77586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77585/commits/2875a296a4a1eaa325bcee4933ecd122e4cbd409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77586
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rubjo/victor-mono/releases/tag/v1.3.1
----
- pkgs/data/fonts/victor-mono/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
-index ea562f7fa6ea..89b13585eb0b 100644
---- a/pkgs/data/fonts/victor-mono/default.nix
-+++ b/pkgs/data/fonts/victor-mono/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "victor-mono";
--  version = "1.3.0";
-+  version = "1.3.1";
- in fetchFromGitHub rec {
-   name = "${pname}-${version}";
- 
-@@ -26,7 +26,7 @@ in fetchFromGitHub rec {
-     unzip -j VictorMonoAll.zip \*.otf -d $out/share/fonts/opentype/${pname}
-   '';
- 
--  sha256 = "1lv2x7kfspabnhvm8z79n165fw3awvzj1r8f0g5zn26wgdalgw69";
-+  sha256 = "1yj91rhs9pd705406r4lqabdfzjclbz837nzm6z1rziy6mbpd61s";
- 
-   meta = with lib; {
-     description = "Free programming font with cursive italics and ligatures";
+https://github.com/FontManager/font-manager/releases/tag/0.7.6
+https://github.com/FontManager/font-manager/releases/tag/0.7.7
+
+Touchups:
+* drop included patch
+* drop meson flag, no longer recognized/needed
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77586
+base-commit: 30ea02a6ad870a3437bec1cb3488301dc22fc712
