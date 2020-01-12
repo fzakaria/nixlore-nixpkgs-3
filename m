@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] manta: init 1.6.0
-Date: Sun, 12 Jan 2020 02:14:46 +0000
-Message-ID: <75755.rc365552874@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2020 08:16:38 +0000
+Message-ID: <75755.rc365565218@nixpkgs.nixlore.dev>
 In-Reply-To: <75755.rc365544270@nixpkgs.nixlore.dev>
 References: <75755@nixpkgs.nixlore.dev> <75755.rc365544270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75755#discussion_r365552874
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75755#discussion_r365565218
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    echo "import pyflow" | python2
 > +    popd
 
-`doInstallCheck = true;` is the correct attribute. I was tired :)
+Thanks :)
