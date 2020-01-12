@@ -1,13 +1,13 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] manta: init 1.6.0
-Date: Sun, 12 Jan 2020 01:41:55 +0000
-Message-ID: <75755.rc365551876@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jan 2020 02:14:46 +0000
+Message-ID: <75755.rc365552874@nixpkgs.nixlore.dev>
 In-Reply-To: <75755.rc365544270@nixpkgs.nixlore.dev>
 References: <75755@nixpkgs.nixlore.dev> <75755.rc365544270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75755#discussion_r365551876
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75755#discussion_r365552874
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    echo "import pyflow" | python2
 > +    popd
 
-That's much cleaner, thanks! I couldn't get installCheckPhase to execute though even with installCheck set to true, so i left the patching in postFixup. Is this ok?
+`doInstallCheck = true;` is the correct attribute. I was tired :)
