@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/openldap: check configuration with slaptest
-Date: Sun, 12 Jan 2020 14:26:12 +0000
-Message-ID: <77561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/openldap: check configuration with slaptest
+Date: Sun, 12 Jan 2020 14:26:13 +0000
+Message-ID: <77561.patch.382b0aa52dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <77561@nixpkgs.nixlore.dev>
+References: <77561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77561/commits/382b0aa52dfd843779bdae73a86438807ea1a2dc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,23 +31,20 @@ ObjectClassDescription = "(" whsp
   [ "MAY" oids ]                ; AttributeTypes
   whsp ")"
 slaptest: bad configuration file!
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77561
-base-commit: 9884cb3ed004984696a64915849afe175ac5c597
+ nixos/modules/services/databases/openldap.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+index 5bf57a1bf9cb..809f61cfa818 100644
+--- a/nixos/modules/services/databases/openldap.nix
++++ b/nixos/modules/services/databases/openldap.nix
+@@ -259,6 +259,8 @@ in
+           ${openldap.out}/bin/slapadd ${configOpts} -l ${dataFile}
+         ''}
+         chown -R "${cfg.user}:${cfg.group}" "${cfg.dataDir}"
++
++        ${openldap}/bin/slaptest ${configOpts}
+       '';
+       serviceConfig.ExecStart =
+         "${openldap.out}/libexec/slapd -d '${cfg.logLevel}' " +
