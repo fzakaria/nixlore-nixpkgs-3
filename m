@@ -1,15 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prospector: init and 1.2.0 + dependencies
-Date: Sun, 12 Jan 2020 21:51:54 +0000
-Message-ID: <77424.c573461355@nixpkgs.nixlore.dev>
-In-Reply-To: <77424@nixpkgs.nixlore.dev>
-References: <77424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glog: fix on darwin; provide gflags
+Date: Sun, 12 Jan 2020 21:53:28 +0000
+Message-ID: <77451.merged.1578866008@nixpkgs.nixlore.dev>
+In-Reply-To: <77451@nixpkgs.nixlore.dev>
+References: <77451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424#issuecomment-573461355
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77451
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated the PR with suggested changes
+Merged into master as 2ac7d8f88786a94f5b61ff78b25580649e125943.
