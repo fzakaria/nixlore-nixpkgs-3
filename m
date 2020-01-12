@@ -1,19 +1,35 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mynewt-newt: 1.3.0 -> 1.7.0, use buildGoModule
-Date: Sun, 12 Jan 2020 13:14:23 +0000
-Message-ID: <77516.c573414241@nixpkgs.nixlore.dev>
-In-Reply-To: <77516@nixpkgs.nixlore.dev>
-References: <77516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitea: fix typo
+Date: Sun, 12 Jan 2020 13:17:49 +0000
+Message-ID: <77553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77516#issuecomment-573414241
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77553
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to cherry pick an additional commit for the fix to apply cleanly. Having done that, it builds and seems to work. I tried
-1. Removing my existing mynewt installation
-2. Switching to the 1.3.0 version of the package and running `newt install`
-3. Switching to the patched 1.7.0 version of the package and running `newt upgrade`
-It seems to have worked ok, where the unpatched version failed.
+###### Motivation for this change
+
+The `gitea-dump` service was broken on my machine. Looking at the config file `app.ini` saw that the `#jwtsecret#` was not replaced.
+
+This also needs to be merged into `release-19.09`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77553
+base-commit: a23a985594bf7c3eb543bdaf1e7a9c5b6ddd6099
