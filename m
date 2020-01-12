@@ -1,17 +1,23 @@
-From: "frio" <frio@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Various evil-related packages broken since the last ELPA bump
-Date: Sun, 12 Jan 2020 21:54:00 +0000
-Message-ID: <77455.c573461535@nixpkgs.nixlore.dev>
-In-Reply-To: <77455@nixpkgs.nixlore.dev>
-References: <77455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csv2odf: init at 2.09
+Date: Sun, 12 Jan 2020 22:14:38 +0000
+Message-ID: <77471.rc365615171@nixpkgs.nixlore.dev>
+In-Reply-To: <77471.patch.501eebb07ddb@nixpkgs.nixlore.dev>
+References: <77471@nixpkgs.nixlore.dev> <77471.patch.501eebb07ddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77455#issuecomment-573461535
-X-GitHub-Login: frio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77471#discussion_r365615171
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As someone unfamiliar with emacs development, it's hard to tell what's happening upstream with undo-tree, but it appears this was a bug and has (maybe?) been fixed in 0.7.1 or 0.7.2 (the changelogs just says "bug fix release", see https://elpa.gnu.org/packages/undo-tree.html and http://git.savannah.gnu.org/gitweb/?p=emacs/elpa.git;a=commitdiff;h=0ba3bb020fee321eb66ee45a8997427e00353487).
+> diff --git a/pkgs/applications/office/csv2odf/default.nix b/pkgs/applications/office/csv2odf/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, python3, fetchurl }:
+> +
+> +let
+> +  inherit (python3.pkgs) buildPythonApplication;
+> +in
 
-Hopefully an ELPA bump should resolve.
+this is no longer needed, otherwise LGTM
