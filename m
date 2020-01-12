@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pstoedit: 3.74 -> 3.75
-Date: Sun, 12 Jan 2020 03:23:21 +0000
-Message-ID: <77187.c573378064@nixpkgs.nixlore.dev>
-In-Reply-To: <77187@nixpkgs.nixlore.dev>
-References: <77187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 0.10.6 -> 0.11
+Date: Sun, 12 Jan 2020 03:23:26 +0000
+Message-ID: <77483.closed.1578799406@nixpkgs.nixlore.dev>
+In-Reply-To: <77483@nixpkgs.nixlore.dev>
+References: <77483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77187#issuecomment-573378064
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build
+Closed without merging.
