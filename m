@@ -1,10 +1,12 @@
-From: "singron" <singron@users.noreply.github.com>
+From: "Eric Culp" <eculperic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] test-driver.py: Share the shared dir between VMs
-Date: Sun, 12 Jan 2020 23:54:01 +0000
-Message-ID: <77587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] test-driver.py: Share the shared dir between VMs
+Date: Sun, 12 Jan 2020 23:54:02 +0000
+Message-ID: <77587.patch.21f567bdd9e9@nixpkgs.nixlore.dev>
+In-Reply-To: <77587@nixpkgs.nixlore.dev>
+References: <77587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77587/commits/21f567bdd9e9abe1ce8d0a2b6595670ba9f2682b
 X-GitHub-Login: singron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,20 @@ same for all machines.
 
 This probably fixes many tests, but I found this while investigating
 failures in nixos/tests/ceph-multi-node.nix.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77587
-base-commit: 30ea02a6ad870a3437bec1cb3488301dc22fc712
+ nixos/lib/test-driver/test-driver.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 7e575189209a..d5212413284a 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -221,7 +221,7 @@ class Machine:
+             return path
+ 
+         self.state_dir = create_dir("vm-state-{}".format(self.name))
+-        self.shared_dir = create_dir("{}/xchg".format(self.state_dir))
++        self.shared_dir = create_dir("shared-xchg")
+ 
+         self.booted = False
+         self.connected = False
