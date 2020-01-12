@@ -1,15 +1,15 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlrobs: init at tip
-Date: Sun, 12 Jan 2020 17:44:24 +0000
-Message-ID: <67897.closed.1578851064@nixpkgs.nixlore.dev>
-In-Reply-To: <67897@nixpkgs.nixlore.dev>
-References: <67897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fail2ban: 0.10.5 -> 0.11.1
+Date: Sun, 12 Jan 2020 20:04:40 +0000
+Message-ID: <67931.c573451695@nixpkgs.nixlore.dev>
+In-Reply-To: <67931@nixpkgs.nixlore.dev>
+References: <67931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67897
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67931#issuecomment-573451695
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated and rebased
