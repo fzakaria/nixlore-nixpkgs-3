@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Sun, 12 Jan 2020 04:45:21 +0000
-Message-ID: <74091.r341553587@nixpkgs.nixlore.dev>
-In-Reply-To: <74091@nixpkgs.nixlore.dev>
-References: <74091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: use qt5's mkDerivation
+Date: Sun, 12 Jan 2020 08:13:09 +0000
+Message-ID: <74381.r341559759@nixpkgs.nixlore.dev>
+In-Reply-To: <74381@nixpkgs.nixlore.dev>
+References: <74381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#pullrequestreview-341553587
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74381#pullrequestreview-341559759
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mostly LGTM
+Approved.
 
-a little concerned about the non-standard mlflow-server package, but it is a convenient way to make a gunicorn web server. @FRidh thoughts?
+Reviewed-by: ghost <ghost@users.noreply.github.com>
