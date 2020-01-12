@@ -1,76 +1,27 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-netlib: remove insecure openssl dependency and unnecessary asio
-Date: Sun, 12 Jan 2020 17:01:27 +0000
-Message-ID: <77568.patch.3a22c758094f@nixpkgs.nixlore.dev>
-In-Reply-To: <77568@nixpkgs.nixlore.dev>
-References: <77568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-netlib: remove insecure openssl dependency and unnecessary asio
+Date: Sun, 12 Jan 2020 17:03:14 +0000
+Message-ID: <77568.rc365596946@nixpkgs.nixlore.dev>
+In-Reply-To: <77568.patch.3a22c758094f@nixpkgs.nixlore.dev>
+References: <77568@nixpkgs.nixlore.dev> <77568.patch.3a22c758094f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77568/commits/3a22c758094fe415c3b8a3e79a88f16dc67799d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77568#discussion_r365596946
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream openssl has dropped support for 1.0.2; see #77503 for details. This
-also cleans up the old `asio` dependency, which now comes from `boost`, and
-documents why the test driver fails.
----
- .../development/libraries/cpp-netlib/default.nix | 16 ++++++++++------
- pkgs/top-level/all-packages.nix                  |  5 ++---
- 2 files changed, 12 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/libraries/cpp-netlib/default.nix b/pkgs/development/libraries/cpp-netlib/default.nix
+> @@ -14,18 +14,22 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  # The test driver binary lacks an RPath to the library's libs
+> +  preCheck = ''
+> +    export LD_LIBRARY_PATH=$PWD/libs/network/src
+> +  '';
+> +
+> +  # Most tests make network GET requests to various websites
+> +  doCheck = false;
 
-diff --git a/pkgs/development/libraries/cpp-netlib/default.nix b/pkgs/development/libraries/cpp-netlib/default.nix
-index a4729cdeaed8..31c4c70dd9d0 100644
---- a/pkgs/development/libraries/cpp-netlib/default.nix
-+++ b/pkgs/development/libraries/cpp-netlib/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, boost, openssl, asio }:
-+{ stdenv, fetchFromGitHub, cmake, boost, openssl }:
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-netlib";
-@@ -14,18 +14,22 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ cmake boost openssl ];
- 
--  # This can be removed when updating to 0.13, see https://github.com/cpp-netlib/cpp-netlib/issues/629
--  propagatedBuildInputs = [ asio ];
--
-   cmakeFlags = [
-     "-DCPP-NETLIB_BUILD_SHARED_LIBS=ON"
-   ];
- 
-   enableParallelBuilding = true;
- 
-+  # The test driver binary lacks an RPath to the library's libs
-+  preCheck = ''
-+    export LD_LIBRARY_PATH=$PWD/libs/network/src
-+  '';
-+
-+  # Most tests make network GET requests to various websites
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
--    description =
--      "Collection of open-source libraries for high level network programming";
-+    description = "Collection of open-source libraries for high level network programming";
-     homepage    = https://cpp-netlib.org;
-     license     = licenses.boost;
-     platforms   = platforms.all;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 982721ae44d9..b4e9cf144776 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11065,9 +11065,8 @@ in
- 
-   cpp-ipfs-api = callPackage ../development/libraries/cpp-ipfs-api { };
- 
--  cpp-netlib = callPackage ../development/libraries/cpp-netlib {
--    openssl = openssl_1_0_2;
--  };
-+  cpp-netlib = callPackage ../development/libraries/cpp-netlib {};
-+
-   uri = callPackage ../development/libraries/uri { };
- 
-   cppcms = callPackage ../development/libraries/cppcms { };
+All of this is a no-op change from the status quo, since `doCheck = false` is the default. However, I spent some time getting the test driver to at least execute and pass some tests (with above `preCheck` hook), and felt like it was worth documenting.  A handful of tests pass, but a significant enough majority try to do something like `GET https://github.com` that I felt like it wasn't worth going through and patching them all out.
