@@ -1,15 +1,19 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.avro-python3: init at 1.8.2
-Date: Mon, 13 Jan 2020 15:35:35 +0000
-Message-ID: <77379.merged.1578929735@nixpkgs.nixlore.dev>
-In-Reply-To: <77379@nixpkgs.nixlore.dev>
-References: <77379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 1.0.0 -> 1.0.1
+Date: Mon, 13 Jan 2020 15:59:05 +0000
+Message-ID: <77437.c573734757@nixpkgs.nixlore.dev>
+In-Reply-To: <77437@nixpkgs.nixlore.dev>
+References: <77437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77379
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77437#issuecomment-573734757
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 244c89d537affb759f6509c51a4b81ed6442936a.
+> I don't want to create issue for stupid questions, but why there are two poetry instances? One is 1.0.2, the other is still 0.2.17?
+> 
+> https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/poetry/default.nix
+
+@retrry I've made a PR addressing this: https://github.com/NixOS/nixpkgs/pull/77629
