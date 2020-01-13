@@ -1,19 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Mon, 13 Jan 2020 15:14:25 +0000
-Message-ID: <77578.r341912997@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Plugin packaging for OBS
+Date: Mon, 13 Jan 2020 15:26:34 +0000
+Message-ID: <77627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#pullrequestreview-341912997
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77627
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Follow up to #61482
 
-A couple notes as I work through this...
+Integrate OBS plugin better with NixOS.
 
-Some issues with `webroot` at the moment. The `tmpfiles` rules reference `webroot` but for DNS certs this won't be defined.
+It intends to fix this:
+
+https://github.com/NixOS/nixpkgs/blob/a23a985594bf7c3eb543bdaf1e7a9c5b6ddd6099/pkgs/applications/video/obs-studio/wlrobs.nix#L1-L7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77627
