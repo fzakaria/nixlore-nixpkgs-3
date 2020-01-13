@@ -1,31 +1,32 @@
-From: "Jos van Bakel" <jos@codeaddict.org>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: fix typo
-Date: Mon, 13 Jan 2020 09:12:49 +0000
-Message-ID: <77603.patch.f9ab4936ec81@nixpkgs.nixlore.dev>
-In-Reply-To: <77603@nixpkgs.nixlore.dev>
-References: <77603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: 14.2.5 -> 14.2.6
+Date: Mon, 13 Jan 2020 09:19:53 +0000
+Message-ID: <77604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77603/commits/f9ab4936ec8154167eb95e5e2c695cf32e73ca75
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77604
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Bugfix release
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 4992b13c9d4a..52c06012f14b 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -364,7 +364,7 @@ in
-           ''}
-           sed -e "s,#secretkey#,$KEY,g" \
-               -e "s,#dbpass#,$DBPASS,g" \
--              -e "s,#jwtsecet#,$JWTSECET,g" \
-+              -e "s,#jwtsecret#,$JWTSECRET,g" \
-               -e "s,#mailerpass#,$MAILERPASSWORD,g" \
-               -i ${runConfig}
-           chmod 640 ${runConfig} ${secretKey} ${jwtSecret}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77604
+base-commit: f799342531455ca6201e9bc1e842be4d6a18f2ab
