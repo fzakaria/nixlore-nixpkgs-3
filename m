@@ -1,17 +1,17 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: 1.0.0 -> 1.0.1
-Date: Mon, 13 Jan 2020 14:51:32 +0000
-Message-ID: <77437.c573700176@nixpkgs.nixlore.dev>
-In-Reply-To: <77437@nixpkgs.nixlore.dev>
-References: <77437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: include the rustc-dev component
+Date: Mon, 13 Jan 2020 14:54:36 +0000
+Message-ID: <77529.c573701560@nixpkgs.nixlore.dev>
+In-Reply-To: <77529@nixpkgs.nixlore.dev>
+References: <77529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77437#issuecomment-573700176
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77529#issuecomment-573701560
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to create issue for stupid questions, but why there are two poetry instances? One is 1.0.2, the other is still 0.2.17? 
+> This will end up in master with the staging-next iteration after #77047, along with everything else that was merged to staging since.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/poetry/default.nix
+I can't see anything related to rust in https://github.com/NixOS/nixpkgs/pull/77047/commits or https://github.com/NixOS/nixpkgs/pull/77047/files.
