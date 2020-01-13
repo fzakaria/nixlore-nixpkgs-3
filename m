@@ -1,27 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] darwin-stdenv: bootstrap with python3
-Date: Mon, 13 Jan 2020 11:39:51 +0000
-Message-ID: <77610.rc365760129@nixpkgs.nixlore.dev>
-In-Reply-To: <77610.rc365727996@nixpkgs.nixlore.dev>
-References: <77610@nixpkgs.nixlore.dev> <77610.rc365727996@nixpkgs.nixlore.dev>
+Subject: Re: nixos/activation: add fisrt-start activation script support
+Date: Mon, 13 Jan 2020 11:42:43 +0000
+Message-ID: <77607.c573624291@nixpkgs.nixlore.dev>
+In-Reply-To: <77607@nixpkgs.nixlore.dev>
+References: <77607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77610#discussion_r365760129
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77607#issuecomment-573624291
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -190,13 +190,10 @@ in rec {
-> [...]
->        };
->  
-> -      python = super.callPackage ../../development/interpreters/python/cpython/2.7/boot.nix {
-> -        CF = null;  # use CoreFoundation from bootstrap-tools
-> -        configd = null;
-> -      };
-> -      python2 = self.python;
-> +      python3 = super.python3Minimal;
-
-It's not often we change the Python 3 expression, and when we do it goes to staging. Anyway, it's up to you.
+Maybe you can put your startup script in a systemd unit: from `man systemd.unit`:
+```
+           ConditionFirstBoot= takes a boolean argument. This condition may be used to
+           conditionalize units on whether the system is booting up with an unpopulated /etc
+           directory (specifically: an /etc with no /etc/machine-id). This may be used to
+           populate /etc on the first boot after factory reset, or when a new system
+           instance boots up for the first time.
+```
