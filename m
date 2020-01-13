@@ -1,27 +1,46 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Mon, 13 Jan 2020 09:54:34 +0000
-Message-ID: <77578.rc365716829@nixpkgs.nixlore.dev>
-In-Reply-To: <77578.rc365712450@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev> <77578.rc365712450@nixpkgs.nixlore.dev>
+Subject: Progress doesn't work on nixos
+Date: Mon, 13 Jan 2020 09:55:42 +0000
+Message-ID: <77609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r365716829
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77609
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -233,18 +279,36 @@ in
-> [...]
->                      StateDirectoryMode = rights;
-> -                    WorkingDirectory = "/var/lib/${lpath}";
-> -                    ExecStart = "${pkgs.simp_le}/bin/simp_le ${escapeShellArgs cmdline}";
-> +                    WorkingDirectory = spath;
-> +                    # Only try loading the credentialsFile if the dns challenge is enabled
-> +                    EnvironmentFile = if data.dnsProvider != null then data.credentialsFile else null;
-> +                    ExecStart = pkgs.writeScript "acme-start" ''
-> +                      #!${pkgs.runtimeShell} -e
+**Describe the bug**
+`cv`has a program called `progress` which allows you to see the progress of a lot of standard programs (cp, mv, dd, tar, cat, rsync, grep, fgrep, egrep, cut, sort, md5sum, sha1sum, sha224sum, sha256sum, sha384sum, sha512sum, adb, gzip, gunzip, bzip2, bunzip
+2, xz, unxz, lzma, unlzma, 7z, 7za, zcat, bzcat, lzcat, split, gpg).
 
-In order to enforce the `validMinDays` you have to run renew instead of run, which seems like an oversight in lego honestly. Run creates the account credentials if they don't exist but forces a new cert to be generated. I was tempted to add explicit logic to check for the cert's credentials files but I feel that's too solution specific. This conditional logic is the same as in the other PR.
+This has worked fine in the past for me, but running progress on nixos always gives me no output even if I am moving files around
+
+it doesn't work in nix-shell, nor does it work if its in systemPackages
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install `cv`
+2. move/copy a large file
+3. `progress`
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.93, NixOS, 19.09.1840.f7d050ed4e3 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-19.09.1840.f7d050ed4e3, nixos-unstable-20.03pre208413.e1eedf29e5d"`
+ - channels(dandellion): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- cv
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77609
