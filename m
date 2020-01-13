@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] nixos/wpa_supplicant: fix use with multiple interfaces
-Date: Mon, 13 Jan 2020 11:08:10 +0000
-Message-ID: <77556.merged.1578913690@nixpkgs.nixlore.dev>
-In-Reply-To: <77556@nixpkgs.nixlore.dev>
-References: <77556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: python: refreshing virtualenv section for venv
+Date: Mon, 13 Jan 2020 11:21:58 +0000
+Message-ID: <77569.rc365753555@nixpkgs.nixlore.dev>
+In-Reply-To: <77569.rc365688544@nixpkgs.nixlore.dev>
+References: <77569@nixpkgs.nixlore.dev> <77569.rc365688544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77556
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77569#discussion_r365753555
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 81101ce9d122a401142bd7cc91eb4c89cde7a526.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1070,8 +1076,15 @@ stdenv.mkDerivation {
+> [...]
+> +    if [ -d "${venvDir}" ]; then
+> +      echo "Skipping venv creation, '${venvDir}' already exists"
+> +    else
+> +      echo "Creating new venv environment in path: '${venvDir}'"
+> +      ${pythonPackages.python.interpreter} -m venv "${venvDir}"
+> +    fi
+> +
+> +    source "${venvDir}/bin/activate"
+
+For me this is not necessary and it picks up locally installed libraries correctly. Could you double-check?
