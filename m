@@ -1,31 +1,37 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.avro-python3: 1.8.2 -> 1.9.1
-Date: Mon, 13 Jan 2020 08:30:21 +0000
-Message-ID: <77601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.avro-python3: 1.8.2 -> 1.9.1
+Date: Mon, 13 Jan 2020 08:30:22 +0000
+Message-ID: <77601.patch.faaa7b9117af@nixpkgs.nixlore.dev>
+In-Reply-To: <77601@nixpkgs.nixlore.dev>
+References: <77601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77601/commits/faaa7b9117af507af15e18c84146123f457fdea8
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrading avro-python3 from 1.8.2 to 1.9.1
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77601
-base-commit: 79f86d75d460cb545a21aa4f1a0fd0e2c3a418c1
+ pkgs/development/python-modules/avro-python3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
+index c9db39a325fa..46272a5418d1 100644
+--- a/pkgs/development/python-modules/avro-python3/default.nix
++++ b/pkgs/development/python-modules/avro-python3/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "avro-python3";
+-  version = "1.8.2";
++  version = "1.9.1";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f82cf0d66189600b1e6b442f650ad5aca6c189576723dcbf6f9ce096eab81bd6";
++    sha256 = "daab2cea71b942a1eb57d700d4a729e9d6cd93284d4dd4d65a378b9f958aa0d2";
+   };
+ 
+   doCheck = false;        # No such file or directory: './run_tests.py
