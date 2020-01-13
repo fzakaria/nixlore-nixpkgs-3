@@ -1,32 +1,27 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update maintainer-list.nix
-Date: Mon, 13 Jan 2020 13:09:04 +0000
-Message-ID: <77615.patch.18f48a726bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <77615@nixpkgs.nixlore.dev>
-References: <77615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobetween: init at 0.7.0
+Date: Mon, 13 Jan 2020 13:15:27 +0000
+Message-ID: <77597.rc365796905@nixpkgs.nixlore.dev>
+In-Reply-To: <77597.rc365685153@nixpkgs.nixlore.dev>
+References: <77597@nixpkgs.nixlore.dev> <77597.rc365685153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77615/commits/18f48a726bfb5fd397bb4a082835b5a06c4c95c7
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77597#discussion_r365796905
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update my e-mail
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/gobetween/default.nix b/pkgs/servers/gobetween/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "yyyar";
+> +    repo = "gobetween";
+> +    rev = "7d8a7368a535641df273c6b962750c1113d0c6b0";
+> +    sha256 = "628e9a3f37aa12f3c54ef7b81a707ea732179a0aa7bb621b8cd833535f27546e";
+> +  };
+> +  modSha256 =
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 180eca8fe322..92f6a8a5c9d8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2689,7 +2689,7 @@
-     name = "Robin Gloster";
-   };
-   gnidorah = {
--    email = "gnidorah@yandex.com";
-+    email = "gnidorah@users.noreply.github.com";
-     github = "gnidorah";
-     githubId = 12064730;
-     name = "Alex Ivanov";
+added space. long line is split by [nixfmt](https://github.com/serokell/nixfmt), it does look odd, but i'm trying to apply nixfmt as much as possible. I can change if it's a problem.
