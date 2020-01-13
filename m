@@ -1,29 +1,42 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "Anders Lundstedt" <git@anderslundstedt.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotifyd: 0.2.20 -> 0.2.23
-Date: Mon, 13 Jan 2020 20:04:24 +0000
-Message-ID: <77640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotifyd: 0.2.20 -> 0.2.23
+Date: Mon, 13 Jan 2020 20:04:25 +0000
+Message-ID: <77640.patch.a6d5765dc12f@nixpkgs.nixlore.dev>
+In-Reply-To: <77640@nixpkgs.nixlore.dev>
+References: <77640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77640/commits/a6d5765dc12fe601eeaf776de871378befe6d6f7
 X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77640
-base-commit: 60d72d12dea298599f497865fa83b5188ff7e467
+ pkgs/applications/audio/spotifyd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+index 36ab017c5cbb..b80638110306 100644
+--- a/pkgs/applications/audio/spotifyd/default.nix
++++ b/pkgs/applications/audio/spotifyd/default.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spotifyd";
+-  version = "0.2.20";
++  version = "0.2.23";
+ 
+   src = fetchFromGitHub {
+     owner = "Spotifyd";
+     repo = "spotifyd";
+     rev = "v${version}";
+-    sha256 = "1hf4wpk7r0s4jpjhxaz67y1hd8jx9ns5imd85r3cdg4lxf3j5gph";
++    sha256 = "0xxr21avgr4pvlr5vgb68jmad5xy5kqvaxfzh0qn1jpiax7y3avm";
+   };
+ 
+-  cargoSha256 = "1h3fis47hmxvppiv1icjhgp48nd46gayfcmzfjs34q6jask90n0w";
++  cargoSha256 = "1ykmn7zzwn9my96bbxwkparab5lck1zzdkpafil2mmrjyvyi40da";
+ 
+   cargoBuildFlags = [
+     "--no-default-features"
