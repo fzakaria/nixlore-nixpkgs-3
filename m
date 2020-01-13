@@ -1,15 +1,15 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: 3.3 -> 3.3.1
-Date: Sun, 12 Jan 2020 23:24:01 +0000
-Message-ID: <77072.merged.1578871441@nixpkgs.nixlore.dev>
-In-Reply-To: <77072@nixpkgs.nixlore.dev>
-References: <77072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htslib: 1.9 -> 1.10.2
+Date: Mon, 13 Jan 2020 00:51:33 +0000
+Message-ID: <77104.merged.1578876693@nixpkgs.nixlore.dev>
+In-Reply-To: <77104@nixpkgs.nixlore.dev>
+References: <77104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77104
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30ea02a6ad870a3437bec1cb3488301dc22fc712.
+Merged into master as de1e61f34dc216e087b5f98907efa6f77b4173ce.
