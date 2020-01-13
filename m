@@ -1,20 +1,37 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.poetry: Inherit package from top-level
-Date: Mon, 13 Jan 2020 19:16:02 +0000
-Message-ID: <77629.c573824368@nixpkgs.nixlore.dev>
-In-Reply-To: <77629@nixpkgs.nixlore.dev>
-References: <77629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 7.18 -> 7.19
+Date: Mon, 13 Jan 2020 19:17:39 +0000
+Message-ID: <77637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77629#issuecomment-573824368
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77637
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current `pythonPackages.poetry` derivation is not useful for anything _except_ as a `build-system` as it leaks dependencies in normal usage and barely even that since it has overrides in a `let` block in the derivation which leads to collisions.
+###### Motivation for this change
+[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
 
-The way `poetry` is vendored in Nixpkgs ensures no propagation of dependencies so there is no collisions with the rest of `pythonPackages`.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh ./result
+/nix/store/5rkf8wsr7mv6qv6i2nlv6ak0krgxhsqr-gpxsee-7.18	281.9M
+$ nix path-info -Sh ./result
+/nix/store/dgbjk5iza5mlm7297a69gdkc39ni8fci-gpxsee-7.19	281.9M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The only new problem I can think of that comes with this PR is that it _potentially_ introduces a problem if a build _imports_ poetry (as opposed to calling the `poetry` script).
-This is already a lot better than the status quo.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77637
+base-commit: 60d72d12dea298599f497865fa83b5188ff7e467
