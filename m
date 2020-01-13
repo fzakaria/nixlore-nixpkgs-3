@@ -1,47 +1,27 @@
-From: "Philipp Gesang" <philipp.gesang@intra2net.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-olm: remove dependency on the typing package
-Date: Mon, 13 Jan 2020 09:41:26 +0000
-Message-ID: <77608.patch.0169b72b6511@nixpkgs.nixlore.dev>
-In-Reply-To: <77608@nixpkgs.nixlore.dev>
-References: <77608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
+Date: Mon, 13 Jan 2020 09:44:59 +0000
+Message-ID: <77578.rc365712450@nixpkgs.nixlore.dev>
+In-Reply-To: <77578.patch.636eb2315755@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev> <77578.patch.636eb2315755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77608/commits/0169b72b6511a82f04c1e5393db8c9477acdd586
-X-GitHub-Login: phi-gamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r365712450
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typing has been upstreamed into CPython and will cause errors
-if loaded with a 3.7 interpreter. Cf.
-https://github.com/python/typing/issues/573
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -233,18 +279,36 @@ in
+> [...]
+>                      StateDirectoryMode = rights;
+> -                    WorkingDirectory = "/var/lib/${lpath}";
+> -                    ExecStart = "${pkgs.simp_le}/bin/simp_le ${escapeShellArgs cmdline}";
+> +                    WorkingDirectory = spath;
+> +                    # Only try loading the credentialsFile if the dns challenge is enabled
+> +                    EnvironmentFile = if data.dnsProvider != null then data.credentialsFile else null;
+> +                    ExecStart = pkgs.writeScript "acme-start" ''
+> +                      #!${pkgs.runtimeShell} -e
 
-Under Python3 libolm works without typing as tested via
-weechat-matrix.
-
-typing is still pulled in when installed for Python2.
----
- pkgs/development/python-modules/python-olm/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-olm/default.nix b/pkgs/development/python-modules/python-olm/default.nix
-index 4fc0ad66f95b..b1e01f7f4abf 100644
---- a/pkgs/development/python-modules/python-olm/default.nix
-+++ b/pkgs/development/python-modules/python-olm/default.nix
-@@ -1,5 +1,5 @@
- { lib, buildPythonPackage, olm,
--  cffi, future, typing }:
-+  cffi, future, isPy3k, typing }:
- 
- buildPythonPackage {
-   pname = "python-olm";
-@@ -15,8 +15,7 @@ buildPythonPackage {
-   propagatedBuildInputs = [
-     cffi
-     future
--    typing
--  ];
-+  ] ++ lib.optionals (!isPy3k) [ typing ];
- 
-   doCheck = false;
- 
+Is it not possible to do what we want in one run of the binary?
