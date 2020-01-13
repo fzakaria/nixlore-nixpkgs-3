@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivet: fix patch url
-Date: Mon, 13 Jan 2020 10:08:22 +0000
-Message-ID: <77595.c573589025@nixpkgs.nixlore.dev>
-In-Reply-To: <77595@nixpkgs.nixlore.dev>
-References: <77595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] font-manager: 0.7.5 -> 0.7.7
+Date: Mon, 13 Jan 2020 10:12:23 +0000
+Message-ID: <77586.r341740007@nixpkgs.nixlore.dev>
+In-Reply-To: <77586@nixpkgs.nixlore.dev>
+References: <77586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77595#issuecomment-573589025
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77586#pullrequestreview-341740007
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rivet
+Approved.
+
+Tested locally.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
