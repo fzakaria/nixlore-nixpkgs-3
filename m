@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htslib: 1.9 -> 1.10.2
-Date: Mon, 13 Jan 2020 00:51:33 +0000
-Message-ID: <77104.merged.1578876693@nixpkgs.nixlore.dev>
-In-Reply-To: <77104@nixpkgs.nixlore.dev>
-References: <77104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 0.10.6 -> 0.11
+Date: Mon, 13 Jan 2020 01:06:40 +0000
+Message-ID: <77483.c573479501@nixpkgs.nixlore.dev>
+In-Reply-To: <77483@nixpkgs.nixlore.dev>
+References: <77483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77104
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483#issuecomment-573479501
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de1e61f34dc216e087b5f98907efa6f77b4173ce.
+@zowoq, it would be fantastic if you could so the patching as proposed by @jonringer and update the package. We definitely want the latest and greatest! ;-)
