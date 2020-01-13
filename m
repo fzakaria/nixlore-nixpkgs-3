@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ansible: 2.8.4 -> 2.9.2
-Date: Fri, 10 Jan 2020 17:28:05 +0000
-Message-ID: <72844.c573129450@nixpkgs.nixlore.dev>
-In-Reply-To: <72844@nixpkgs.nixlore.dev>
-References: <72844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] podman: 1.6.2 -> 1.6.3
+Date: Mon, 13 Jan 2020 13:51:38 +0000
+Message-ID: <73016.c573672521@nixpkgs.nixlore.dev>
+In-Reply-To: <73016@nixpkgs.nixlore.dev>
+References: <73016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72844#issuecomment-573129450
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73016#issuecomment-573672521
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ansible_2_9
+1.7.0 is already in master.
