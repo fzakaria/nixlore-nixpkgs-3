@@ -1,20 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flyfloh" <flyfloh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: python: refreshing virtualenv section for venv
-Date: Mon, 13 Jan 2020 20:47:53 +0000
-Message-ID: <77569.c573863040@nixpkgs.nixlore.dev>
-In-Reply-To: <77569@nixpkgs.nixlore.dev>
-References: <77569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rxv: init at 0.6.0
+Date: Mon, 13 Jan 2020 20:48:07 +0000
+Message-ID: <77641.rc366019989@nixpkgs.nixlore.dev>
+In-Reply-To: <77641.rc366008835@nixpkgs.nixlore.dev>
+References: <77641@nixpkgs.nixlore.dev> <77641.rc366008835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77569#issuecomment-573863040
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77641#discussion_r366019989
+X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what do you recommend this looking like?
+> diff --git a/pkgs/development/python-modules/rxv/default.nix b/pkgs/development/python-modules/rxv/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  # Looks like the tests require networking
+> +  doCheck = false;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "aa1d707fb4f6d71581aca9a864fb03e62f001b32c835b72ddba5cfdb5c3a661f";
+> +  };
 
-```
-  (python.pkgs.virtualenv.venvHook.withName "dev-venv")
-  python.pkgs.virtualenv.venvHook # alias for .withName "venv"
-```
+Done
