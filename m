@@ -1,31 +1,29 @@
-From: "Thilo Billerbeck" <thilo.billerbeck@officerent.de>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] removed unnecessary curl options from test
-Date: Mon, 13 Jan 2020 19:55:05 +0000
-Message-ID: <77639.patch.45c2a9890bde@nixpkgs.nixlore.dev>
-In-Reply-To: <77639@nixpkgs.nixlore.dev>
-References: <77639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotifyd: 0.2.20 -> 0.2.23
+Date: Mon, 13 Jan 2020 20:04:24 +0000
+Message-ID: <77640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77639/commits/45c2a9890bde0bc68f6881788b6f0226a410867e
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77640
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/gitlab.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index e879b09d29d7..db36ab04bf6f 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -182,7 +182,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
-     gitlab.succeed("test -s /tmp/archive.tar.gz")
-     gitlab.succeed("test -s /tmp/archive.tar.bz2")
-     gitlab.succeed(
--        "curl -H @/tmp/headers http://gitlab:4567"
-+        "curl http://gitlab:4567"
-     )
-   '';
- })
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77640
+base-commit: 60d72d12dea298599f497865fa83b5188ff7e467
