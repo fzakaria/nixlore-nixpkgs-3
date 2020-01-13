@@ -1,75 +1,29 @@
-From: "Tom Bereknyei" <tomberek@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobetween: init at 0.7.0
-Date: Mon, 13 Jan 2020 06:51:08 +0000
-Message-ID: <77597.patch.08421c2cb5a4@nixpkgs.nixlore.dev>
-In-Reply-To: <77597@nixpkgs.nixlore.dev>
-References: <77597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 1.13.2 -> 1.13.3
+Date: Mon, 13 Jan 2020 06:56:34 +0000
+Message-ID: <77598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77597/commits/08421c2cb5a4a640832787e22af482edcff56699
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77598
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gobetween/default.nix | 34 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  4 ++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/servers/gobetween/default.nix
+###### Things done
 
-diff --git a/pkgs/servers/gobetween/default.nix b/pkgs/servers/gobetween/default.nix
-new file mode 100644
-index 000000000000..ff59ad53ed1c
---- /dev/null
-+++ b/pkgs/servers/gobetween/default.nix
-@@ -0,0 +1,34 @@
-+{ buildGoModule, fetchFromGitHub, lib, enableStatic ? false }:
-+
-+buildGoModule rec {
-+  pname = "gobetween";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "yyyar";
-+    repo = "gobetween";
-+    rev = version;
-+    sha256 = "f01593509ccece063acd47002c4fc52261fbbbcdbf14b088d813b7d8e38fcca8";
-+  };
-+
-+  modSha256 =
-+    "dd91838d20c99c73447590e43edd13c87755276f17ef3e53f24c5df3d0908f78";
-+
-+  buildPhase = ''
-+    make build${lib.optionalString enableStatic "-static"}
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bin/gobetween $out/bin
-+    cp -r share $out/share
-+    cp -r config $out/share
-+  '';
-+
-+  meta = with lib; {
-+    description = "Modern & minimalistic load balancer for the Сloud era";
-+    homepage = "http://gobetween.io";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ tomberek ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef9ebc140504..8e2e6eaec499 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15196,6 +15196,10 @@ in
- 
-   grafana_reporter = callPackage ../servers/monitoring/grafana-reporter { };
- 
-+  gobetween = callPackage ../servers/gobetween {
-+    buildGoModule = buildGo112Module;
-+  };
-+
-   h2o = callPackage ../servers/http/h2o { };
- 
-   haka = callPackage ../tools/security/haka { };
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77598
+base-commit: 9ed03f2103651846807aa0bcd5c4e980eda1d5c9
