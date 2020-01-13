@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Mon, 13 Jan 2020 09:53:45 +0000
-Message-ID: <77578.rc365716444@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jan 2020 09:54:34 +0000
+Message-ID: <77578.rc365716829@nixpkgs.nixlore.dev>
 In-Reply-To: <77578.rc365712450@nixpkgs.nixlore.dev>
 References: <77578@nixpkgs.nixlore.dev> <77578.rc365712450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r365716444
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r365716829
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                    ExecStart = pkgs.writeScript "acme-start" ''
 > +                      #!${pkgs.runtimeShell} -e
 
-Does not look like it does: https://github.com/go-acme/lego/issues/216
+In order to enforce the `validMinDays` you have to run renew instead of run, which seems like an oversight in lego honestly. Run creates the account credentials if they don't exist but forces a new cert to be generated. I was tempted to add explicit logic to check for the cert's credentials files but I feel that's too solution specific. This conditional logic is the same as in the other PR.
