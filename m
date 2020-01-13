@@ -1,15 +1,16 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-platform: 6.2.1 -> 7.0.1
-Date: Mon, 13 Jan 2020 08:52:56 +0000
-Message-ID: <76104.c573562822@nixpkgs.nixlore.dev>
-In-Reply-To: <76104@nixpkgs.nixlore.dev>
-References: <76104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.20.8 -> 1.22.4, modemmanager: 1.10.6 -> 1.12.2
+Date: Mon, 13 Jan 2020 18:01:09 +0000
+Message-ID: <76205.c573791260@nixpkgs.nixlore.dev>
+In-Reply-To: <76205@nixpkgs.nixlore.dev>
+References: <76205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76104#issuecomment-573562822
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76205#issuecomment-573791260
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer previous version (6.2.1) builds on arch and as far as we can tell this one should build as well so there is either some issue with build definition or in upstream.
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.22.4/NEWS, ooh :rofl: 
+There's a fake hash in here, I should probably fix that in the next push.
