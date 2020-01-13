@@ -1,38 +1,36 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "Pass Automated Testing Suite" <Pass-Automated-Testing-Suite@zx2c4.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_Disable_further_pass_tests_that_end_up_relying_on_g?= =?utf-8?q?pg-agent_on=E2=80=A6?=
-Date: Mon, 13 Jan 2020 17:42:01 +0000
-Message-ID: <77634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Disable further pass tests that end up relying on gpg-agent on Darwin
+Date: Mon, 13 Jan 2020 17:42:02 +0000
+Message-ID: <77634.patch.669318bd0268@nixpkgs.nixlore.dev>
+In-Reply-To: <77634@nixpkgs.nixlore.dev>
+References: <77634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77634/commits/669318bd0268d56636df95db2692e8f27510840e
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/58975 on Darwin. Several of the `pass` test yield the following error that causes a spurious failure:
-```
-gpg: can't connect to the agent: File name too long
-gpg: decryption failed: No secret key
-```
-This PR simply disables those tests, along the lines of what was being done before for another such test.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #58975
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77634
-base-commit: d7627dd2df9e40ace0d494f25d05f7bcbb18151c
+ pkgs/tools/security/pass/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
+index 5d0e94bc803e..54a8f4de7d7b 100644
+--- a/pkgs/tools/security/pass/default.nix
++++ b/pkgs/tools/security/pass/default.nix
+@@ -111,6 +111,12 @@ let
+     '' + stdenv.lib.optionalString stdenv.isDarwin ''
+       # 'pass edit' uses hdid, which is not available from the sandbox.
+       rm -f tests/t0200-edit-tests.sh
++      rm -f tests/t0010-generate-tests.sh
++      rm -f tests/t0020-show-tests.sh
++      rm -f tests/t0050-mv-tests.sh
++      rm -f tests/t0100-insert-tests.sh
++      rm -f tests/t0300-reencryption.sh
++      rm -f tests/t0400-grep.sh
+     '';
+ 
+     doCheck = false;
