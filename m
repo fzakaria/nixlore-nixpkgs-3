@@ -1,42 +1,27 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] darwin.iproute2mac: explicitly use python2
-Date: Mon, 13 Jan 2020 10:17:16 +0000
-Message-ID: <77610.patch.c05efedd4d23@nixpkgs.nixlore.dev>
-In-Reply-To: <77610@nixpkgs.nixlore.dev>
-References: <77610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] darwin-stdenv: bootstrap with python3
+Date: Mon, 13 Jan 2020 10:19:38 +0000
+Message-ID: <77610.rc365727996@nixpkgs.nixlore.dev>
+In-Reply-To: <77610.patch.6328518e98e8@nixpkgs.nixlore.dev>
+References: <77610@nixpkgs.nixlore.dev> <77610.patch.6328518e98e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77610/commits/c05efedd4d23ec58fdc4b884ae25079959142f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77610#discussion_r365727996
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/iproute2mac/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -190,13 +190,10 @@ in rec {
+> [...]
+>        };
+>  
+> -      python = super.callPackage ../../development/interpreters/python/cpython/2.7/boot.nix {
+> -        CF = null;  # use CoreFoundation from bootstrap-tools
+> -        configd = null;
+> -      };
+> -      python2 = self.python;
+> +      python3 = super.python3Minimal;
 
-diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
-index be8554983074..e82636fce1f2 100644
---- a/pkgs/os-specific/darwin/iproute2mac/default.nix
-+++ b/pkgs/os-specific/darwin/iproute2mac/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, darwin, python }:
-+{ stdenv, fetchFromGitHub, darwin, python2 }:
- 
- stdenv.mkDerivation rec {
-   version = "1.2.1";
-@@ -11,11 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1n6la7blbxza2m79cpnywsavhzsdv4gzdxrkly4dppyidjg6jy1h";
-   };
- 
--  buildInputs = [ python ];
-+  buildInputs = [ python2 ];
- 
-   postPatch = ''
-     substituteInPlace src/ip.py \
--      --replace /usr/bin/python ${python}/bin/python \
-+      --replace /usr/bin/python ${python2}/bin/python \
-       --replace /sbin/ifconfig ${darwin.network_cmds}/bin/ifconfig \
-       --replace /sbin/route ${darwin.network_cmds}/bin/route \
-       --replace /usr/sbin/netstat ${darwin.network_cmds}/bin/netstat \
+@FRidh This used to be a separate (minimal) copy to make python updates easier, would you like me to do the same for python3?
