@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.snes9x: 29b78d -> 04692e
-Date: Mon, 13 Jan 2020 16:47:33 +0000
-Message-ID: <77520.merged.1578934053@nixpkgs.nixlore.dev>
-In-Reply-To: <77520@nixpkgs.nixlore.dev>
-References: <77520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hakuneko: 1.4.2 -> 5.0.8
+Date: Mon, 13 Jan 2020 17:15:05 +0000
+Message-ID: <77552.rc365923888@nixpkgs.nixlore.dev>
+In-Reply-To: <77552.patch.c095386b46d6@nixpkgs.nixlore.dev>
+References: <77552@nixpkgs.nixlore.dev> <77552.patch.c095386b46d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77520
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77552#discussion_r365923888
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7627dd2df9e40ace0d494f25d05f7bcbb18151c.
+> diff --git a/pkgs/tools/misc/hakuneko/default.nix b/pkgs/tools/misc/hakuneko/default.nix
+> @@ -1,28 +1,89 @@
+> [...]
+> +, stdenv
+> +, wrapGAppsHook
+> +}:
+> +
+> +let
+> +  inherit (stdenv.hostPlatform) system;
+> +
+> +  throwSystem = throw "Unsupported system: ${system}";
+
+this looks unused ?
