@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clmagma: init at 1.3
-Date: Sun, 05 Jan 2020 16:18:13 +0000
-Message-ID: <54967.merged.1578241093@nixpkgs.nixlore.dev>
-In-Reply-To: <54967@nixpkgs.nixlore.dev>
-References: <54967@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mypaint:_1.2.1_=E2=86=92_2.0.0-beta.0?=
+Date: Mon, 13 Jan 2020 16:30:26 +0000
+Message-ID: <54677.c573750626@nixpkgs.nixlore.dev>
+In-Reply-To: <54677@nixpkgs.nixlore.dev>
+References: <54677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54967
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54677#issuecomment-573750626
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8cd096aad91be3bd3f74f8b4986054b7793356e.
+Just pasting here that [beta.0](https://github.com/mypaint/mypaint/releases/tag/v2.0.0-beta.0) has been released with stable expected at the end of January. Do not have time to bump and test it at the moment.
