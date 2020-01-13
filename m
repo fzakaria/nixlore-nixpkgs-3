@@ -1,40 +1,24 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Sylk: 2.1.0 -> 2.5.0
-Date: Mon, 13 Jan 2020 09:30:09 +0000
-Message-ID: <77606.patch.4710957f41f8@nixpkgs.nixlore.dev>
-In-Reply-To: <77606@nixpkgs.nixlore.dev>
-References: <77606@nixpkgs.nixlore.dev>
+Subject: nixos/activation: add fisrt-start activation script support
+Date: Mon, 13 Jan 2020 09:31:44 +0000
+Message-ID: <77607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77606/commits/4710957f41f809d54090908aa680aac1ecdafa0c
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77607
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/Sylk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The problem: I had a RPi 3, and had no keyboard, no ethernet plug and no monitor. The only two ways to talk to it were via sdcard and WiFi.
 
-diff --git a/pkgs/applications/networking/Sylk/default.nix b/pkgs/applications/networking/Sylk/default.nix
-index 36f6279c2092..d99a87954dec 100644
---- a/pkgs/applications/networking/Sylk/default.nix
-+++ b/pkgs/applications/networking/Sylk/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "Sylk";
--  version = "2.1.0";
-+  version = "2.5.0";
- in
- 
- appimageTools.wrapType2 rec {
-@@ -10,7 +10,7 @@ appimageTools.wrapType2 rec {
- 
-   src = fetchurl {
-     url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
--    sha256 = "1ifi8qr6f84dcssxhv5ar1s48nsqxiv2j1blc82248hmq5is24mf";
-+    sha256 = "1jhs25zzdac3r2wz886vlpb0bz77p52mdlrbsbv28h6is79pbd69";
-   };
- 
-   profile = ''
+Ideally it should be possible to:
+- write nixos image to sdcard
+- add /etc/nixos/configuration.nix to sdcard root's filesystem
+- add startup script somewhere (which should setup WiFi, start sshd and run nixos-rebuild boot)
+- let nixos run this script on first boot
+
+It's impossible to build a custom image for RPi without having aarch64 machine, so there should be a standard way to customize sdcard system. I think something similar is already done for Amazon images.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77607
