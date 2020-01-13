@@ -1,15 +1,15 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper machinery should produce a tiny compiled binary
-Date: Wed, 20 Nov 2019 12:39:17 +0000
-Message-ID: <23018.c555986483@nixpkgs.nixlore.dev>
-In-Reply-To: <23018@nixpkgs.nixlore.dev>
-References: <23018@nixpkgs.nixlore.dev>
+Subject: Re: Neovim Node Host Plugins
+Date: Mon, 13 Jan 2020 15:10:57 +0000
+Message-ID: <22997.c573709970@nixpkgs.nixlore.dev>
+In-Reply-To: <22997@nixpkgs.nixlore.dev>
+References: <22997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23018#issuecomment-555986483
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22997#issuecomment-573709970
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are correct. For my private python scripts I have solved this problem by using [makeWrapper](https://nixos.org/nixpkgs/manual/#ssec-stdenv-functions) to create wrappers.
+the project is archived and neovim can set `g:node_host_prog` without any issue so far so maybe we can close ?
