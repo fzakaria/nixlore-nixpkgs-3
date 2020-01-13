@@ -1,27 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.publicsuffix: fix build
-Date: Mon, 13 Jan 2020 13:26:46 +0000
-Message-ID: <77613.rc365801774@nixpkgs.nixlore.dev>
-In-Reply-To: <77613.patch.918c650f66bc@nixpkgs.nixlore.dev>
-References: <77613@nixpkgs.nixlore.dev> <77613.patch.918c650f66bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: 3.48 -> 4.8
+Date: Mon, 13 Jan 2020 13:29:24 +0000
+Message-ID: <77616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77613#discussion_r365801774
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77616
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/publicsuffix/default.nix b/pkgs/development/python-modules/publicsuffix/default.nix
-> @@ -10,11 +10,8 @@ buildPythonPackage rec {
-> [...]
->  
->  
-> -  # fix the ASCII-mode LICENSE file read
->    # disable test_fetch and the doctests (which also invoke fetch)
-> -  patchPhase = stdenv.lib.optionalString isPy3k ''
-> -    sed -i "s/)\.read(/,encoding='utf-8'\0/" setup.py
-> -  '' + ''
-> +  patchPhase = ''
+###### Motivation for this change
 
-postPatch please
+Upstream update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77616
+base-commit: 583e4b8d890046988ae4ec2215188bdb9be7ffc5
