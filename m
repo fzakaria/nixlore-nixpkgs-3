@@ -1,33 +1,30 @@
-From: "Daniel Kuehn" <daniel@kuehn.se>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/ceph: Rename old ceph test and add new multi-node test to all-tests.nix
-Date: Mon, 13 Jan 2020 09:24:05 +0000
-Message-ID: <77605.patch.87c5282f7a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <77605@nixpkgs.nixlore.dev>
-References: <77605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Sylk: 2.1.0 -> 2.5.0
+Date: Mon, 13 Jan 2020 09:30:08 +0000
+Message-ID: <77606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77605/commits/87c5282f7a9d9e97ea64b21922c7fe52b6885503
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77606
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fbf0cf5ce17402beece5c836c5fe9ee20b09edd)
----
- nixos/tests/all-tests.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d1ffd4320478..db9ce2e69bec 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -37,7 +37,8 @@ in
-   buildbot = handleTest ./buildbot.nix {};
-   cadvisor = handleTestOn ["x86_64-linux"] ./cadvisor.nix {};
-   cassandra = handleTest ./cassandra.nix {};
--  ceph = handleTestOn ["x86_64-linux"] ./ceph.nix {};
-+  ceph-single-node = handleTestOn ["x86_64-linux"] ./ceph-single-node.nix {};
-+  ceph-multi-node = handleTestOn ["x86_64-linux"] ./ceph-multi-node.nix {};
-   certmgr = handleTest ./certmgr.nix {};
-   cfssl = handleTestOn ["x86_64-linux"] ./cfssl.nix {};
-   chromium = (handleTestOn ["x86_64-linux"] ./chromium.nix {}).stable or {};
+Version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77606
+base-commit: 74e5314b29a2ca10cd7f6630590007765064260a
