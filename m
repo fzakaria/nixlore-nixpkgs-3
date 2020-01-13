@@ -1,33 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linux-libre: updateScript improvements
-Date: Mon, 13 Jan 2020 13:49:53 +0000
-Message-ID: <77618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux-libre.updateScript: fix COMMIT option
+Date: Mon, 13 Jan 2020 13:49:54 +0000
+Message-ID: <77618.patch.f11015a8cc82@nixpkgs.nixlore.dev>
+In-Reply-To: <77618@nixpkgs.nixlore.dev>
+References: <77618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77618/commits/f11015a8cc82b081d45ca1377412dfa0b46a93a3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed that lots of commits were being generated that didn’t actually change the hash, and then I noticed that commits weren’t being made automatically even though they were supposed to be. Sorry @NeQuissimus!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Because bash was being run with -u, if COMMIT wasn't set in the
+environment the script would just crash here, rather than exiting
+successfully.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77618
-base-commit: 0129b95b13e2cb9a5c304915712692c212f3dec5
+ pkgs/os-specific/linux/kernel/update-libre.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/update-libre.sh b/pkgs/os-specific/linux/kernel/update-libre.sh
+index 3b8a00edcdac..e056577477ce 100755
+--- a/pkgs/os-specific/linux/kernel/update-libre.sh
++++ b/pkgs/os-specific/linux/kernel/update-libre.sh
+@@ -20,7 +20,7 @@ sha256="$(QUIET=1 nix-prefetch-svn "$svn_url" "$rev" | tail -1)"
+ sed -i -e "s/rev = \".*\"/rev = \"$rev\"/" \
+     -e "s/sha256 = \".*\"/sha256 = \"$sha256\"/" "$path"
+ 
+-if [ -n "$COMMIT" ]; then
++if [ -n "${COMMIT-}" ]; then
+     git commit -qm "linux_latest-libre: $old_rev -> $rev" "$path"
+     echo "Updated linux_latest-libre $old_rev -> $rev"
+ fi
