@@ -1,27 +1,25 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.onnx: init at version 1.6.0
-Date: Mon, 13 Jan 2020 12:31:43 +0000
-Message-ID: <71211.rc365779388@nixpkgs.nixlore.dev>
-In-Reply-To: <71211.patch.74d5c7aa312c@nixpkgs.nixlore.dev>
-References: <71211@nixpkgs.nixlore.dev> <71211.patch.74d5c7aa312c@nixpkgs.nixlore.dev>
+Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
+Date: Mon, 13 Jan 2020 16:30:59 +0000
+Message-ID: <71283.c573750912@nixpkgs.nixlore.dev>
+In-Reply-To: <71283@nixpkgs.nixlore.dev>
+References: <71283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71211#discussion_r365779388
-X-GitHub-Login: Taneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-573750912
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  # Remove the unqualified requirement for the typing package for running the
-> +  # tests. typing is already required for the installation, where it is
-> +  # correctly qualified so as to only be required for sufficiently old Python
-> +  # versions.
-> +  # This patch has been merged upstream so can be removed upon the next version
-> +  # bump.
-> +  patches = [ ./no-typing.patch ];
+@JeffreyBenjaminBrown Some commensts on your audio.nix:
+Did you just copy the soundcardPciId or did you run the command to find it?
+I have bad experiences with jackdbus; I just start it manually.
+So maybe try disabling the service and configuring/starting it with qjackctl.
+Speaking of which: you don't need the packageOverrides unless you want to run 2 qjackctl instances on the same x-server.  Unlikely.
 
-You should use `fetchpatch` from the upstream for patches that aren't nixpkgs-specific.
+Note: the only suggestion I made that actually might help with your problem is to start jack via qjackctl. 
+Lemme know how it goes.
+Get your jackd settings (to be set in the qjackctl GUI) from elsewhere, for example the Arch Pro Audio wiki page.
+
+Lemme know how it goes!
