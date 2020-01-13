@@ -1,34 +1,42 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-19.09] cawbird: 1.0.2 -> 1.0.4
-Date: Mon, 13 Jan 2020 13:46:38 +0000
-Message-ID: <77617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cawbird: 1.0.2 -> 1.0.4
+Date: Mon, 13 Jan 2020 13:46:39 +0000
+Message-ID: <77617.patch.13b4f9554e1e@nixpkgs.nixlore.dev>
+In-Reply-To: <77617@nixpkgs.nixlore.dev>
+References: <77617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77617/commits/13b4f9554e1ea3eabd2083e53849fec9e9b4cd2c
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+fixes a crash caused by invalid Twitter API data
 
-backport of #77583
-/cc @jonringer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e86c767ee1b6d0e63eddca2f89bd732fb4116b07)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77617
-base-commit: 81101ce9d122a401142bd7cc91eb4c89cde7a526
+ pkgs/applications/networking/cawbird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
+index ccbd2d925b33..5b1d18160a48 100644
+--- a/pkgs/applications/networking/cawbird/default.nix
++++ b/pkgs/applications/networking/cawbird/default.nix
+@@ -3,14 +3,14 @@
+ , glib-networking, python3 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.0.2";
++  version = "1.0.4";
+   pname = "cawbird";
+ 
+   src = fetchFromGitHub {
+     owner = "IBBoard";
+     repo = "cawbird";
+     rev = "v${version}";
+-    sha256 = "sha256:0b79ngwilicqkgacva93cir4rmk15yzgsih56yb3a4n6bqjispay";
++    sha256 = "sha256:1gqi7bn08b9cjpb0mgs6bk1a2npdfhn56ckps95nck0jyqzfbnir";
+   };
+ 
+   nativeBuildInputs = [
