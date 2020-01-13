@@ -1,34 +1,40 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: 12.6.2 -> 12.6.4
-Date: Mon, 13 Jan 2020 21:00:20 +0000
-Message-ID: <77645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitaly: a4b6c71d4b7c1588587345e2dfe0c6bd7cc63a83 -> 1.77.1
+Date: Mon, 13 Jan 2020 21:00:21 +0000
+Message-ID: <77645.patch.e1e61f31a3b0@nixpkgs.nixlore.dev>
+In-Reply-To: <77645@nixpkgs.nixlore.dev>
+References: <77645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77645/commits/e1e61f31a3b0f5521c0242590d672615c83dc061
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-CVE-2020-6832
-
-Following up on https://gitlab.com/gitlab-org/gitlab/issues/194206, Gitaly seems to have a tag now, but they're now prefixed with `v`. Adressed this in the derivation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77645
-base-commit: 60d72d12dea298599f497865fa83b5188ff7e467
+ .../version-management/gitlab/gitaly/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index 97d7404de8b1..a4b4540e87aa 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -17,14 +17,14 @@ let
+       };
+   };
+ in buildGoPackage rec {
+-  version = "a4b6c71d4b7c1588587345e2dfe0c6bd7cc63a83";
++  version = "1.77.1";
+   pname = "gitaly";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitaly";
+-    rev = version;
+-    sha256 = "1pxmhq1nrc8q2kk83bz5afx14hshqgzqm6j4vgmyjvbmdvgl80wv";
++    rev = "v${version}";
++    sha256 = "08xc9lxlvga36yq1wdvb1h4zk70c36qspyd7azhkw84kzwfrif1c";
+   };
+ 
+   # Fix a check which assumes that hook files are writeable by their
