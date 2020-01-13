@@ -1,25 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firenvim: use neovim within your browser
-Date: Mon, 13 Jan 2020 17:22:58 +0000
-Message-ID: <77633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] darwin-stdenv: bootstrap with python3
+Date: Mon, 13 Jan 2020 17:23:07 +0000
+Message-ID: <77610.rc365927656@nixpkgs.nixlore.dev>
+In-Reply-To: <77610.rc365899808@nixpkgs.nixlore.dev>
+References: <77610@nixpkgs.nixlore.dev> <77610.rc365899808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77633
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77610#discussion_r365927656
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Use neovim from within your browser (firefox or chrome).
-I managed to install it imperatively but the nix way might be harder. It would help to have a better config system for vim.
+> diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, fetchFromGitHub, darwin, python }:
+> +{ stdenv, fetchFromGitHub, darwin, python2 }:
 
-**Metadata**
-
-* homepage URL:  https://github.com/glacambre/firenvim
-* source URL:  https://github.com/glacambre/firenvim
-* license: gpl3
-* platforms: all I think
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77633
+Yeah, but it's not a big deal since this isn't used anywhere. Just wanted to remove the last `python` reference in os-specific. 😄
