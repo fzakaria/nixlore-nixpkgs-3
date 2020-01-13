@@ -1,33 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux-libre.updateScript: fix git commit
-Date: Mon, 13 Jan 2020 13:49:56 +0000
-Message-ID: <77618.patch.48e43179a635@nixpkgs.nixlore.dev>
-In-Reply-To: <77618@nixpkgs.nixlore.dev>
-References: <77618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parallel-full: init SQL and CSV support
+Date: Mon, 13 Jan 2020 13:52:00 +0000
+Message-ID: <77619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77618/commits/48e43179a6353d439c381c28b314cca9a76271d7
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77619
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With nothing staged and no paths given, previously this wouldn't
-actually do anything.
----
- pkgs/os-specific/linux/kernel/update-libre.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Allow using parallel's SQL features. `--sqlmaster` and `--sqlworker`
 
-diff --git a/pkgs/os-specific/linux/kernel/update-libre.sh b/pkgs/os-specific/linux/kernel/update-libre.sh
-index 1b4cd8aef60b..aea12df55cc5 100755
---- a/pkgs/os-specific/linux/kernel/update-libre.sh
-+++ b/pkgs/os-specific/linux/kernel/update-libre.sh
-@@ -27,6 +27,7 @@ sed -i -e "s/rev = \".*\"/rev = \"$rev\"/" \
-     -e "s/sha256 = \".*\"/sha256 = \"$sha256\"/" "$path"
- 
- if [ -n "${COMMIT-}" ]; then
--    git commit -qm "linux_latest-libre: $old_rev -> $rev" "$path"
-+    git commit -qm "linux_latest-libre: $old_rev -> $rev" "$path" \
-+       $nixpkgs/pkgs/os-specific/linux/kernel/linux-libre.nix
-     echo "Updated linux_latest-libre $old_rev -> $rev"
- fi
+###### Things done
+Created parallel-extra to prevent adding dependencies to existing users.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after): increased by 14.7M to add SQL support (93.2M -> 107.9M)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77619
+base-commit: e727398a2dd45722fc606fa31c60ef5f87f4cdd5
