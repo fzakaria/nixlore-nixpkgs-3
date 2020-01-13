@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycli: Add paramiko as a propagated build input
-Date: Mon, 13 Jan 2020 09:11:48 +0000
-Message-ID: <77546.c573568797@nixpkgs.nixlore.dev>
-In-Reply-To: <77546@nixpkgs.nixlore.dev>
-References: <77546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 0.10.6 -> 0.11
+Date: Mon, 13 Jan 2020 09:14:11 +0000
+Message-ID: <77483.reopened.1578906851@nixpkgs.nixlore.dev>
+In-Reply-To: <77483@nixpkgs.nixlore.dev>
+References: <77483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77546#issuecomment-573568797
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mycli
+Reopened.
