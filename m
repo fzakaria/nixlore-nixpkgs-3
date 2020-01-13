@@ -1,15 +1,17 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grub can't find kernel
-Date: Mon, 13 Jan 2020 21:10:06 +0000
-Message-ID: <77343.c573872000@nixpkgs.nixlore.dev>
-In-Reply-To: <77343@nixpkgs.nixlore.dev>
-References: <77343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmux: rename extraTmuxConf to extraConfig
+Date: Mon, 13 Jan 2020 23:28:36 +0000
+Message-ID: <77423.r342208464@nixpkgs.nixlore.dev>
+In-Reply-To: <77423@nixpkgs.nixlore.dev>
+References: <77423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77343#issuecomment-573872000
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77423#pullrequestreview-342208464
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tried with latest git again - same result
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
