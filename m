@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-netlib: remove insecure openssl dependency and unnecessary asio
-Date: Mon, 13 Jan 2020 08:47:05 +0000
-Message-ID: <77568.r341694456@nixpkgs.nixlore.dev>
-In-Reply-To: <77568@nixpkgs.nixlore.dev>
-References: <77568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 3.8 -> 3.8.1
+Date: Mon, 13 Jan 2020 08:47:58 +0000
+Message-ID: <77564.r341694885@nixpkgs.nixlore.dev>
+In-Reply-To: <77564@nixpkgs.nixlore.dev>
+References: <77564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77568#pullrequestreview-341694456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77564#pullrequestreview-341694885
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+diff LGTM
+tests pass
 
 ```
-[2 built, 1 copied (11.9 MiB), 1.4 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/77568
+[4 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77564
 1 package built:
-cpp-netlib
+moodle
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
