@@ -1,40 +1,67 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] stdenv: make darwin builds reproducable
-Date: Mon, 13 Jan 2020 17:09:10 +0000
-Message-ID: <77632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stdenv: make darwin builds reproducable
+Date: Mon, 13 Jan 2020 17:09:11 +0000
+Message-ID: <77632.patch.a826b49c97bc@nixpkgs.nixlore.dev>
+In-Reply-To: <77632@nixpkgs.nixlore.dev>
+References: <77632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632/commits/a826b49c97bcc9d8365b5d18aeec8087116d195d
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #21629
 
-Here's an example using hello (without the stdenv changes) https://gist.github.com/LnL7/7e705ea7f4099c074a004c897810bc73
+Passing these extra linker flags removes both the semi-random uuid
+included in most binaries as well as making the sdk version consistent
+instead of based on the current os version.
 
-And a run of r13y over the darwin stdenv
-https://dgn9s9wft3u6a.cloudfront.net/store/ppm2pvkw1ngvmw063qbkxsg7r0nvdcxi-report/index.html
+    Load command 8
+         cmd LC_UUID
+     cmdsize 24
+        uuid 70FAF921-5DC8-371C-B814-4F121FADFDF4
 
-###### Things done
+    Load command 9
+          cmd LC_VERSION_MIN_MACOSX
+      cmdsize 16
+      version 10.12
+          sdk 10.13
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @NixOS/darwin-maintainers
-
+The -macosx_version_min flag isn't strictly necessary since that's
+already handled by MACOSX_DEPLOYMENT_TARGET.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77632
-base-commit: 16ffc74a32392d203ffaeb37a486fb55e1c4e7d1
+ pkgs/stdenv/darwin/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index f73fca48b7a7..207502285b2e 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -28,15 +28,20 @@ let
+   ];
+ in rec {
+   commonPreHook = ''
+-    export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
+-    export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
++    export NIX_ENFORCE_NO_NATIVE=''${NIX_ENFORCE_NO_NATIVE-1}
++    export NIX_ENFORCE_PURITY=''${NIX_ENFORCE_PURITY-1}
+     export NIX_IGNORE_LD_THROUGH_GCC=1
+-    stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
+-    export MACOSX_DEPLOYMENT_TARGET=10.12
+-    export SDKROOT=
+     export CMAKE_OSX_ARCHITECTURES=x86_64
++    export SDKROOT=
++
++    # Ensure consistent LC_VERSION_MIN_MACOSX and remove LC_UUID.
++    export MACOSX_DEPLOYMENT_TARGET=10.12
++    export NIX_LDFLAGS+=" -macosx_version_min 10.12 -sdk_version 10.12 -no_uuid"
++
+     # Workaround for https://openradar.appspot.com/22671534 on 10.11.
+     export gl_cv_func_getcwd_abort_bug=no
++
++    stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
+   '';
+ 
+   bootstrapTools = derivation {
