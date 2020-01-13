@@ -1,15 +1,15 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/roundcube: security improvements
-Date: Mon, 13 Jan 2020 07:58:09 +0000
-Message-ID: <77532.c573546229@nixpkgs.nixlore.dev>
-In-Reply-To: <77532@nixpkgs.nixlore.dev>
-References: <77532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: enable PGRP_PIPE when building on recent kernels as well #77055
+Date: Mon, 13 Jan 2020 08:12:30 +0000
+Message-ID: <77196.c573550302@nixpkgs.nixlore.dev>
+In-Reply-To: <77196@nixpkgs.nixlore.dev>
+References: <77196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77532#issuecomment-573546229
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77196#issuecomment-573550302
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hoo thanks @symphorien ! I'll test now !
+(targeted the staging branch and avoided requiring autoconf, so this is good for another review round)
