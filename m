@@ -1,12 +1,12 @@
 From: "nloomans" <nloomans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hakuneko: 1.4.2 -> 5.0.8
-Date: Mon, 13 Jan 2020 18:25:27 +0000
-Message-ID: <77552.rc365956642@nixpkgs.nixlore.dev>
-In-Reply-To: <77552.rc365924249@nixpkgs.nixlore.dev>
-References: <77552@nixpkgs.nixlore.dev> <77552.rc365924249@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jan 2020 18:26:07 +0000
+Message-ID: <77552.rc365956938@nixpkgs.nixlore.dev>
+In-Reply-To: <77552.rc365924518@nixpkgs.nixlore.dev>
+References: <77552@nixpkgs.nixlore.dev> <77552.rc365924518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77552#discussion_r365956642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77552#discussion_r365956938
 X-GitHub-Login: nloomans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/hakuneko/default.nix b/pkgs/tools/misc/hakuneko/default.nix
 > @@ -1,28 +1,89 @@
 > [...]
-> -  version = "1.4.2";
->  
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/hakuneko/hakuneko_${version}_src.tar.gz";
-> -    sha256 = "76a63fa05e91b082cb5a70a8abacef005354e99978ff8b1369f7aa0af7615d52";
-> +  version = "5.0.8";
+> +    inherit pname version meta;
 > +
-> +  meta = with stdenv.lib; {
+> +    src = fetchurl {
+> +      url = "https://github.com/manga-download/hakuneko/releases/download/v${version}/hakuneko-desktop_${version}_linux_amd64.deb";
+> +      sha256 = "924df1d7a0ab54b918529165317e4428b423c9045548d1e36bd634914f7957f0";
+> +    };
+> +
+> +    desktopItem = makeDesktopItem {
 
-This was a leftover from simplenote, which I based this derivation of. Fixed.
+Good point, fixed.
