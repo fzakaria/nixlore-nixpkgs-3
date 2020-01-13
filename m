@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boomerang: 0.5.1 -> 0.5.2
-Date: Mon, 13 Jan 2020 01:50:04 +0000
-Message-ID: <77589.merged.1578880204@nixpkgs.nixlore.dev>
-In-Reply-To: <77589@nixpkgs.nixlore.dev>
-References: <77589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postfix: remove deprecated loaOf
+Date: Mon, 13 Jan 2020 02:06:12 +0000
+Message-ID: <77560.c573485641@nixpkgs.nixlore.dev>
+In-Reply-To: <77560@nixpkgs.nixlore.dev>
+References: <77560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77589
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77560#issuecomment-573485641
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 598232b443860f9149c3a74185af48816f6859fc.
+Seems to have been fixed already by e85b34c484d2c38cad3eaffbb97e211fecf852bf.
