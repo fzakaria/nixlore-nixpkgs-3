@@ -1,33 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update maintainer-list.nix
-Date: Mon, 13 Jan 2020 13:09:03 +0000
-Message-ID: <77615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update maintainer-list.nix
+Date: Mon, 13 Jan 2020 13:09:04 +0000
+Message-ID: <77615.patch.18f48a726bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <77615@nixpkgs.nixlore.dev>
+References: <77615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77615/commits/18f48a726bfb5fd397bb4a082835b5a06c4c95c7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update my e-mail
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77615
-base-commit: 583e4b8d890046988ae4ec2215188bdb9be7ffc5
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 180eca8fe322..92f6a8a5c9d8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2689,7 +2689,7 @@
+     name = "Robin Gloster";
+   };
+   gnidorah = {
+-    email = "gnidorah@yandex.com";
++    email = "gnidorah@users.noreply.github.com";
+     github = "gnidorah";
+     githubId = 12064730;
+     name = "Alex Ivanov";
