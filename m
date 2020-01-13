@@ -1,19 +1,17 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: tslint: init at 5.16.0
-Date: Mon, 13 Jan 2020 12:16:41 +0000
-Message-ID: <61487.c573635883@nixpkgs.nixlore.dev>
-In-Reply-To: <61487@nixpkgs.nixlore.dev>
-References: <61487@nixpkgs.nixlore.dev>
+Subject: Re: how to handle OBS plugins in nixpkgs?
+Date: Mon, 13 Jan 2020 15:20:57 +0000
+Message-ID: <61482.c573715262@nixpkgs.nixlore.dev>
+In-Reply-To: <61482@nixpkgs.nixlore.dev>
+References: <61482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61487#issuecomment-573635883
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61482#issuecomment-573715262
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any reason this wasn't merged? tslint is an important package for ts development
+> I began packaging wlrobs
 
-\\\\ edit
-
-only now noticed that tslint is deprecated in favor of eslint. nvm :)
+also note that wlrobs is packaged in nixos as well.
