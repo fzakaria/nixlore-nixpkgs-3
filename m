@@ -1,32 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snapper: 0.8.7 -> 8.8.8
-Date: Mon, 13 Jan 2020 21:51:20 +0000
-Message-ID: <77649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snapper: 0.8.7 -> 8.8.8
+Date: Mon, 13 Jan 2020 21:51:21 +0000
+Message-ID: <77649.patch.e664a142bf0e@nixpkgs.nixlore.dev>
+In-Reply-To: <77649@nixpkgs.nixlore.dev>
+References: <77649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77649/commits/e664a142bf0e01d0f68c4e5e8c964214506a65d1
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77649
-base-commit: 60d72d12dea298599f497865fa83b5188ff7e467
+ pkgs/tools/misc/snapper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
+index 466a5f3faf1c..283503f28788 100644
+--- a/pkgs/tools/misc/snapper/default.nix
++++ b/pkgs/tools/misc/snapper/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "snapper";
+-  version = "0.8.7";
++  version = "0.8.8";
+ 
+   src = fetchFromGitHub {
+     owner = "openSUSE";
+     repo = "snapper";
+     rev = "v${version}";
+-    sha256 = "0605j4f3plb6q8lwf82y2jhply6dwj49jgxk8j16wsbf5k7lqzfq";
++    sha256 = "0wpf82xf61r9r20whhb83wk3408wac1if8awqm3bb36b9j7ni5jr";
+   };
+ 
+   nativeBuildInputs = [
