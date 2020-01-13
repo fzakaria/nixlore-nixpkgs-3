@@ -1,35 +1,32 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: =?utf-8?q?Lio=E6=9D=8E=E6=AC=A7?= <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] axel: enable darwin
-Date: Mon, 13 Jan 2020 03:21:47 +0000
-Message-ID: <77593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Allow building on Darwin
+Date: Mon, 13 Jan 2020 03:21:48 +0000
+Message-ID: <77593.patch.f2ad25337385@nixpkgs.nixlore.dev>
+In-Reply-To: <77593@nixpkgs.nixlore.dev>
+References: <77593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77593/commits/f2ad2533738564e55d51b6d0e4b6066f177ff4be
 X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted `axel` on MacOS.
-
-###### Things done
-Changed `platforms` to `unix` to support building on Darwin. 
-
-This was previously changed by @LnL7 in c195e52df5ee010bba5ff6478cdccb6dbe3c5820 to limit to Linux. This derivation appears to work fine on Darwin now. 
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This derivation appears to work fine on Darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77593
-base-commit: 9ed03f2103651846807aa0bcd5c4e980eda1d5c9
+ pkgs/tools/networking/axel/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/axel/default.nix b/pkgs/tools/networking/axel/default.nix
+index 1fa43e5849e2..a9ddd9a8b682 100644
+--- a/pkgs/tools/networking/axel/default.nix
++++ b/pkgs/tools/networking/axel/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     description = "Console downloading program with some features for parallel connections for faster downloading";
+     homepage = "https://github.com/axel-download-accelerator/axel";
+     maintainers = with maintainers; [ pSub ];
+-    platforms = with platforms; linux;
++    platforms = with platforms; unix;
+     license = licenses.gpl2;
+   };
+ }
