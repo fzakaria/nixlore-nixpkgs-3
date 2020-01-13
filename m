@@ -1,33 +1,90 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yoda: provide python3Packages.yoda
-Date: Mon, 13 Jan 2020 20:49:49 +0000
-Message-ID: <77642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yoda: provide python3Packages.yoda
+Date: Mon, 13 Jan 2020 20:49:50 +0000
+Message-ID: <77642.patch.db4210c6be10@nixpkgs.nixlore.dev>
+In-Reply-To: <77642@nixpkgs.nixlore.dev>
+References: <77642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77642/commits/db4210c6be10e6fbad9439b8cbb9097a6615f179
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To provide `yoda` bindings for use with `python3`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77642
-base-commit: 4872e65dfbfecf24d2a2ec606eb8c4eb277518fe
+ .../libraries/physics/yoda/default.nix        | 20 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 3 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
+index c6c6f742d0bf..8ed0a2c4ae3a 100644
+--- a/pkgs/development/libraries/physics/yoda/default.nix
++++ b/pkgs/development/libraries/physics/yoda/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, python2Packages, root, makeWrapper, zlib, withRootSupport ? false }:
++{ stdenv, fetchurl, fetchpatch, python, root, makeWrapper, zlib, withRootSupport ? false }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yoda";
+@@ -9,14 +9,26 @@ stdenv.mkDerivation rec {
+     sha256 = "1ki88rscnym0vjxpfgql8m1lrc7vm1jb9w4jhw9lvv3rk84lpdng";
+   };
+ 
+-  pythonPath = []; # python wrapper support
+-
+-  buildInputs = with python2Packages; [ python numpy matplotlib makeWrapper ]
++  patches = [
++    # fixes "TypeError: expected bytes, str found" in writeYODA()
++    (fetchpatch {
++      url = "https://gitlab.com/hepcedar/yoda/commit/d2bbbe92912457f8a29b440cbfa0b39daf28ec34.diff";
++      sha256 = "1x60piswpxwak61r2sdclsc8pzi1fshpkjnxlyflsa1iap77vkq8";
++    })
++  ];
++
++  nativeBuildInputs = with python.pkgs; [ cython makeWrapper ];
++  buildInputs = [ python ]
++    ++ (with python.pkgs; [ numpy matplotlib ])
+     ++ stdenv.lib.optional withRootSupport root;
+   propagatedBuildInputs = [ zlib ];
+ 
+   enableParallelBuilding = true;
+ 
++  postPatch = ''
++    touch pyext/yoda/*.{pyx,pxd}
++  '';
++
+   postInstall = ''
+     for prog in "$out"/bin/*; do
+       wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 027fed9cfb18..fad427412e39 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24497,7 +24497,9 @@ in
+ 
+   thepeg = callPackage ../development/libraries/physics/thepeg { };
+ 
+-  yoda = callPackage ../development/libraries/physics/yoda { };
++  yoda = callPackage ../development/libraries/physics/yoda {
++    python = python2;
++  };
+   yoda-with-root = lowPrio (yoda.override {
+     withRootSupport = true;
+   });
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f314cffbb52c..77e11f8843da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5634,6 +5634,10 @@ in {
+ 
+   xxhash = callPackage ../development/python-modules/xxhash { };
+ 
++  yoda = toPythonModule (pkgs.yoda.override {
++    inherit python;
++  });
++
+   youtube-dl = callPackage ../tools/misc/youtube-dl {};
+ 
+   youtube-dl-light = callPackage ../tools/misc/youtube-dl {
