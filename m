@@ -1,20 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: dont warn loaOf for home-manager namespace
-Date: Mon, 13 Jan 2020 14:52:13 +0000
-Message-ID: <77575.c573700488@nixpkgs.nixlore.dev>
-In-Reply-To: <77575@nixpkgs.nixlore.dev>
-References: <77575@nixpkgs.nixlore.dev>
+Subject: package request: vaex
+Date: Mon, 13 Jan 2020 14:55:58 +0000
+Message-ID: <77623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77575#issuecomment-573700488
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77623
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu that only fixes the warning producing definitions inside home-manager modules. If user sets any of those options in their `home.nix` to list, they will still see the warning.
+**Project description**
 
-@rycee will need to decide which of these variants they want:
-* improving the warning using `_mergeWithAttrNames` exposed from `lib.types.loaOf` as described above
-* improving the warning by overriding the whole merge method
-* ignoring the warning imprecision, letting users figure it out for themselves
+According to https://github.com/vaexio/vaex#what-is-vaex :
+
+> Vaex is a python library for lazy out-of-core DataFrames (similar to Pandas), to visualize and explore big tabular datasets.
+
+Even though this is a library rather than an application, having it packaged IMO makes sense even if we don't package any applications requiring it, as it can interactively be used e.g. in Jupyter.
+
+**Metadata**
+
+* homepage URL: https://vaex.io/
+* source URL: https://github.com/vaexio/vaex
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77623
