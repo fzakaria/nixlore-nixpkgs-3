@@ -1,20 +1,27 @@
-From: "MDeltaX" <MDeltaX@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Mon, 13 Jan 2020 02:16:11 +0000
-Message-ID: <71283.c573486749@nixpkgs.nixlore.dev>
-In-Reply-To: <71283@nixpkgs.nixlore.dev>
-References: <71283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.onnx: init at version 1.6.0
+Date: Mon, 13 Jan 2020 12:31:43 +0000
+Message-ID: <71211.rc365779388@nixpkgs.nixlore.dev>
+In-Reply-To: <71211.patch.74d5c7aa312c@nixpkgs.nixlore.dev>
+References: <71211@nixpkgs.nixlore.dev> <71211.patch.74d5c7aa312c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-573486749
-X-GitHub-Login: MDeltaX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71211#discussion_r365779388
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, well, I had got night terrors because of the high dependency on pulseaudio and the double-resampling.
-I've been experimenting further, with disabling pulseaudio, but that requires too much fine-tuning, my goal is a plug-and-play experience, and some apps or bluetooth speakers don't work at all.
-Right now I'm setting up a minimal no-resampling system pulseaudio configuration with static alsa devices and bluetooth.
-After that I'll be confident with releasing it.
+> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  # Remove the unqualified requirement for the typing package for running the
+> +  # tests. typing is already required for the installation, where it is
+> +  # correctly qualified so as to only be required for sufficiently old Python
+> +  # versions.
+> +  # This patch has been merged upstream so can be removed upon the next version
+> +  # bump.
+> +  patches = [ ./no-typing.patch ];
 
-Expect a usable nixpkgs overlay, with batteries-included jackd, finally today!
+You should use `fetchpatch` from the upstream for patches that aren't nixpkgs-specific.
