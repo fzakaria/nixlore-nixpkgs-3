@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux-libre: updateScript improvements
-Date: Mon, 13 Jan 2020 16:44:49 +0000
-Message-ID: <77618.merged.1578933889@nixpkgs.nixlore.dev>
-In-Reply-To: <77618@nixpkgs.nixlore.dev>
-References: <77618@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow: undefined symbols in python3.7/site-packages/tensorflow_core/contrib/tensor_forest/python/ops/_model_ops.so
+Date: Mon, 13 Jan 2020 16:47:02 +0000
+Message-ID: <77626.c573758745@nixpkgs.nixlore.dev>
+In-Reply-To: <77626@nixpkgs.nixlore.dev>
+References: <77626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77618
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77626#issuecomment-573758745
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d51514ab24251afd1340338901a487319fbc4be.
+> Did you try `git bisect`'ing it?
+
+I have not tried that yet as I was hoping someone would have an idea where this comes from :)
