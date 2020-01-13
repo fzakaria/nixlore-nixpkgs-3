@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: enable PGRP_PIPE when building on recent kernels as well #77055
-Date: Mon, 13 Jan 2020 08:12:30 +0000
-Message-ID: <77196.c573550302@nixpkgs.nixlore.dev>
-In-Reply-To: <77196@nixpkgs.nixlore.dev>
-References: <77196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/mailman: lots of big improvements
+Date: Mon, 13 Jan 2020 08:15:16 +0000
+Message-ID: <77444.c573551134@nixpkgs.nixlore.dev>
+In-Reply-To: <77444@nixpkgs.nixlore.dev>
+References: <77444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77196#issuecomment-573550302
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77444#issuecomment-573551134
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(targeted the staging branch and avoided requiring autoconf, so this is good for another review round)
+You might want to have a look at https://github.com/mayflower/nixexprs/blob/master/modules/mailman3.nix, which predates this module, to see if you want to steal something. I deemed it too hacky to try and push it upstream at the time but it might be interesting to compare if there's anything there missing here. When this PR is merged I'll probably just dump it anyway in favour of this.
