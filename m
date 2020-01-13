@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 0.10.6 -> 0.11
-Date: Mon, 13 Jan 2020 09:20:00 +0000
-Message-ID: <77483.c573571842@nixpkgs.nixlore.dev>
-In-Reply-To: <77483@nixpkgs.nixlore.dev>
-References: <77483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] broot: 0.10.2 -> 0.11.8
+Date: Mon, 13 Jan 2020 09:30:45 +0000
+Message-ID: <77415.merged.1578907845@nixpkgs.nixlore.dev>
+In-Reply-To: <77415@nixpkgs.nixlore.dev>
+References: <77415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483#issuecomment-573571842
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77415
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not using a shallow clone and adding git as a build dep lets the build set tag/version and commit itself.
+Merged into master as 118da86ad4ad97f03b531dd632e6098ecdfd3d58.
