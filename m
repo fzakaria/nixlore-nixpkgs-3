@@ -1,27 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: dont warn loaOf for home-manager namespace
-Date: Mon, 13 Jan 2020 21:58:02 +0000
-Message-ID: <77575.c573891505@nixpkgs.nixlore.dev>
-In-Reply-To: <77575@nixpkgs.nixlore.dev>
-References: <77575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-cli: 2.0.79 -> 2.0.80
+Date: Mon, 13 Jan 2020 22:28:37 +0000
+Message-ID: <77650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77575#issuecomment-573891505
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77650
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, `dagOf` could still be sub-type of `attrsOf`:
+###### Motivation for this change
+trivial bump
 
-```nix
-{
-  a = { arrows = [ "b" "c" "d" "e" ]; };
-  b = { arrows = [ "c" ]; };
-  c = { arrows = [ "d" "e" ]; };
-  d = { arrows = [ "e" ]; };
-  e = { arrows = [ ]; };
-}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77650
+1 package were built:
+azure-cli
 ```
 
-[![DAG](https://upload.wikimedia.org/wikipedia/commons/f/fe/Tred-G.svg)](https://commons.wikimedia.org/wiki/File:Tred-G.svg)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77650
+base-commit: 60d72d12dea298599f497865fa83b5188ff7e467
