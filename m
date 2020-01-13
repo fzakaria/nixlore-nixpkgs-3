@@ -1,22 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/activation: add fisrt-start activation script support
-Date: Mon, 13 Jan 2020 11:42:43 +0000
-Message-ID: <77607.c573624291@nixpkgs.nixlore.dev>
-In-Reply-To: <77607@nixpkgs.nixlore.dev>
-References: <77607@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages causes nix-shell to be impure
+Date: Mon, 13 Jan 2020 11:44:16 +0000
+Message-ID: <77579.c573624807@nixpkgs.nixlore.dev>
+In-Reply-To: <77579@nixpkgs.nixlore.dev>
+References: <77579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77607#issuecomment-573624291
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77579#issuecomment-573624807
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you can put your startup script in a systemd unit: from `man systemd.unit`:
-```
-           ConditionFirstBoot= takes a boolean argument. This condition may be used to
-           conditionalize units on whether the system is booting up with an unpopulated /etc
-           directory (specifically: an /etc with no /etc/machine-id). This may be used to
-           populate /etc on the first boot after factory reset, or when a new system
-           instance boots up for the first time.
-```
+This is intentional and documented behavior to (partially) support development mode. I don't know what it is you wanted to do here, but if you just want to *use* packages from Nixpkgs, don't use `nix-shell` but use `nix run`.
