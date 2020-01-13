@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: 1.4.904 -> 1.4.984
-Date: Mon, 13 Jan 2020 16:21:09 +0000
-Message-ID: <77612.c573745887@nixpkgs.nixlore.dev>
-In-Reply-To: <77612@nixpkgs.nixlore.dev>
-References: <77612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] way-cooler: Remove
+Date: Mon, 13 Jan 2020 16:24:39 +0000
+Message-ID: <77625.c573747623@nixpkgs.nixlore.dev>
+In-Reply-To: <77625@nixpkgs.nixlore.dev>
+References: <77625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77612#issuecomment-573745887
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77625#issuecomment-573747623
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build psi-plus
+From what I experienced during the removal (I do not say deprecation process here, please notice that!) of `rtv`, we do not have a process. I'd love to have one to follow, but we do not.
