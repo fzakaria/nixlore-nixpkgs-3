@@ -1,17 +1,17 @@
-From: "curiousleo" <curiousleo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: include the rustc-dev component
-Date: Mon, 13 Jan 2020 14:54:36 +0000
-Message-ID: <77529.c573701560@nixpkgs.nixlore.dev>
-In-Reply-To: <77529@nixpkgs.nixlore.dev>
-References: <77529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: don't propagate Python bindings
+Date: Mon, 13 Jan 2020 15:04:37 +0000
+Message-ID: <77474.r341907829@nixpkgs.nixlore.dev>
+In-Reply-To: <77474@nixpkgs.nixlore.dev>
+References: <77474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77529#issuecomment-573701560
-X-GitHub-Login: curiousleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77474#pullrequestreview-341907829
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will end up in master with the staging-next iteration after #77047, along with everything else that was merged to staging since.
+Approved.
 
-I can't see anything related to rust in https://github.com/NixOS/nixpkgs/pull/77047/commits or https://github.com/NixOS/nixpkgs/pull/77047/files.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
