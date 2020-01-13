@@ -1,53 +1,32 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.salt-vim: init at 2017-07-01
-Date: Mon, 13 Jan 2020 21:50:47 +0000
-Message-ID: <77648.patch.a6212049c115@nixpkgs.nixlore.dev>
-In-Reply-To: <77648@nixpkgs.nixlore.dev>
-References: <77648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapper: 0.8.7 -> 8.8.8
+Date: Mon, 13 Jan 2020 21:51:20 +0000
+Message-ID: <77649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77648/commits/a6212049c11573179179874d86d4c5cc59c00ce9
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77649
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
+Minor update
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 8e8ab736e9a3..134162717037 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2498,6 +2498,17 @@ let
-     };
-   };
- 
-+  salt-vim = buildVimPluginFrom2Nix {
-+    pname = "salt-vim";
-+    version = "2017-07-01";
-+    src = fetchFromGitHub {
-+      owner = "saltstack";
-+      repo = "salt-vim";
-+      rev = "6ca9e3500cc39dd417b411435d58a1b720b331cc";
-+      sha256 = "0r79bpl98xcsmkw6dg83cf1ghn89rzsr011zirk3v1wfxclri2c4";
-+    };
-+  };
-+
-   self = buildVimPluginFrom2Nix {
-     pname = "self";
-     version = "2014-05-28";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 9ab4b652348a..b22a811d2a80 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -378,6 +378,7 @@ ryanoasis/vim-devicons
- Rykka/riv.vim
- ryvnf/readline.vim
- sakhnik/nvim-gdb
-+saltstack/salt-vim
- samoshkin/vim-mergetool
- sbdchd/neoformat
- scrooloose/nerdcommenter
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77649
+base-commit: 60d72d12dea298599f497865fa83b5188ff7e467
