@@ -1,34 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rivet: fix patch url
-Date: Mon, 13 Jan 2020 06:05:18 +0000
-Message-ID: <77595.patch.592e750e2e58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rivet: fix patch url
+Date: Mon, 13 Jan 2020 06:14:43 +0000
+Message-ID: <77595.c573522451@nixpkgs.nixlore.dev>
 In-Reply-To: <77595@nixpkgs.nixlore.dev>
 References: <77595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77595/commits/592e750e2e5876ad38d28907d82b5051dcacc01b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77595#issuecomment-573522451
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old url is now broken. The new patch uses the new git repository.
----
- pkgs/development/libraries/physics/rivet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
-index 95e44f2364cb..7f7260d52c0c 100644
---- a/pkgs/development/libraries/physics/rivet/default.nix
-+++ b/pkgs/development/libraries/physics/rivet/default.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./darwin.patch # configure relies on impure sw_vers to -Dunix
-     (fetchpatch {
--      url = "https://phab-files.hepforge.org/file/data/j3ja4jirrdyrovrmnbuh/PHID-FILE-6vnor4aoz3s2ejruisrg/file";
--      sha256 = "0flxv08wcd0m5di75s2zvm015k2k70nqgpcgcbq7m604z26pd6ab";
-+      url = "https://gitlab.com/hepcedar/rivet/commit/37bd34f52cce66946ebb311a8fe61bfc5f69cc00.diff";
-+      sha256 = "0wj3ilpfq2gpc33bj3800l9vyvc9lrrlj1x9ss5qki0yiqd8i2aa";
-     })
-   ];
- 
+@GrahamcOfBorg build rivet
