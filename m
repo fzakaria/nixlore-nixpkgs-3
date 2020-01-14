@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test: added verbose output for failed tests
-Date: Tue, 14 Jan 2020 23:08:59 +0000
-Message-ID: <77662.c574416797@nixpkgs.nixlore.dev>
-In-Reply-To: <77662@nixpkgs.nixlore.dev>
-References: <77662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nota: init at 1.0
+Date: Tue, 14 Jan 2020 23:16:17 +0000
+Message-ID: <77702.c574418986@nixpkgs.nixlore.dev>
+In-Reply-To: <77702@nixpkgs.nixlore.dev>
+References: <77702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77662#issuecomment-574416797
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77702#issuecomment-574418986
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes yes yes :confetti_ball: 
-I think I've might've also complained in the IRC channel about this, before it was soo difficult to debug tests that have giant outputs (like finding a needle in the haystack). I will try this out.
+looks like darwin times out trying to compile ghc. Merging
