@@ -1,26 +1,19 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ser2net: init at 4.1.1 (with gensio)
-Date: Tue, 14 Jan 2020 18:54:00 +0000
-Message-ID: <77502.rc366513379@nixpkgs.nixlore.dev>
-In-Reply-To: <77502.rc365527423@nixpkgs.nixlore.dev>
-References: <77502@nixpkgs.nixlore.dev> <77502.rc365527423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/corerad: init
+Date: Tue, 14 Jan 2020 19:29:27 +0000
+Message-ID: <77252.r342783473@nixpkgs.nixlore.dev>
+In-Reply-To: <77252@nixpkgs.nixlore.dev>
+References: <77252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502#discussion_r366513379
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#pullrequestreview-342783473
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ser2net/default.nix b/pkgs/servers/ser2net/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, lib, fetchurl, gensio, libyaml }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "ser2net";
-> +  version = "4.1.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://downloads.sourceforge.net/sourceforge/ser2net/${pname}-${version}.tar.gz";
+Approved.
 
-Done, thanks for the review.
+cc @Infinisil
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
