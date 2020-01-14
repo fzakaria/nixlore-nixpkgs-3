@@ -1,55 +1,36 @@
 From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unbreak vagrant on macOS
-Date: Tue, 14 Jan 2020 12:14:27 +0000
-Message-ID: <77671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vagrant: Unbreak replacing symlinks on macOS
+Date: Tue, 14 Jan 2020 12:23:09 +0000
+Message-ID: <77672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77672
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The installation of vagrant on macOS fails with:
-```
-mv: cannot move '/nix/store/n8dcvcrjrz84rcgnsq28k6z7bjx01xr5-vagrant-2.2.6/lib/ruby/gems/2.6.0/gems/bcrypt_pbkdf-1.0.1.new' to '/nix/store/n8dcvcrjrz84rcgnsq28k6z7bjx01xr5-vagrant-2.2.6/lib/ruby/gems/2.6.0/gems/bcrypt_pbkdf-1.0.1': Permission denied
-builder for '/nix/store/b0niyw0xcqlkqsp1x92n7i23daa718qc-vagrant-2.2.6.drv' failed with exit code 1
-cannot build derivation '/nix/store/9a8wcaalih7nx3w4k7kp0iv0807fjrxy-vagrant-2.2.6.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/9a8wcaalih7nx3w4k7kp0iv0807fjrxy-vagrant-2.2.6.drv' failed
-```
-Pull request forthcoming.
+On a local installation on macOS, "cp -a" creates a write-protected
+directory, which can't be renamed.  Do a "chmod +w" to unbreak.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build <nixpkgs> -A vagrant`
+Fixes #77671.
 
-**Expected behavior**
-Installs.
+###### Motivation for this change
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+###### Things done
 
-**Additional context**
-This was caused by #76765.
-
-**Metadata**
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.2.0, macOS 10.15.2`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.2`
- - channels(sperber): `"nixpkgs-16.03pre70724.d4bebcb"`
- - nixpkgs: `/Users/sperber/build/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77671
+GitHub: https://github.com/NixOS/nixpkgs/pull/77672
+base-commit: 8da81465c19fca393a3b17004c743e4d82a98e4f
