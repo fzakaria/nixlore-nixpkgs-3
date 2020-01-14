@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior: depend on jira, remove unused test deps
-Date: Tue, 07 Jan 2020 16:31:36 +0000
-Message-ID: <66234.c571664599@nixpkgs.nixlore.dev>
-In-Reply-To: <66234@nixpkgs.nixlore.dev>
-References: <66234@nixpkgs.nixlore.dev>
+Subject: Re: Python virtualenv not working because of sys.prefix mismatch
+Date: Tue, 14 Jan 2020 00:44:09 +0000
+Message-ID: <66366.c573944026@nixpkgs.nixlore.dev>
+In-Reply-To: <66366@nixpkgs.nixlore.dev>
+References: <66366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#issuecomment-571664599
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-573944026
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:tada: thanks!
+@sondr3 this works on master. are you using stable (19.09)?
