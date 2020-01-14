@@ -1,38 +1,31 @@
-From: "Damien Bihel" <dbihel@accedian.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ber_metaocaml: fix install order.
-Date: Tue, 14 Jan 2020 14:28:06 +0000
-Message-ID: <77678.patch.3c9227c056ac@nixpkgs.nixlore.dev>
-In-Reply-To: <77678@nixpkgs.nixlore.dev>
-References: <77678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tensorly: init at 0.4.5
+Date: Tue, 14 Jan 2020 14:28:56 +0000
+Message-ID: <77679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77678/commits/3c9227c056ac14c716b742354805dfa8296d27c5
-X-GitHub-Login: darlentar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77679
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, all standard modules with compiler-libs are not included (
-eg. Optcompile).
+###### Motivation for this change
 
-closes #77680
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/ocaml/ber-metaocaml.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/ocaml/ber-metaocaml.nix b/pkgs/development/compilers/ocaml/ber-metaocaml.nix
-index fb507b9836ad..bbaee3584902 100644
---- a/pkgs/development/compilers/ocaml/ber-metaocaml.nix
-+++ b/pkgs/development/compilers/ocaml/ber-metaocaml.nix
-@@ -50,10 +50,10 @@ stdenv.mkDerivation rec {
- 
-   buildPhase = ''
-     make world
--    make -i install
- 
-     make bootstrap
-     make opt.opt
-+    make -i install
-     make installopt
-     mkdir -p $out/include
-     ln -sv $out/lib/ocaml/caml $out/include/caml
+GitHub: https://github.com/NixOS/nixpkgs/pull/77679
+base-commit: b2f6aa631edc025cb6748133864317983bf5c6d1
