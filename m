@@ -1,15 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Mermaid and mmdc
-Date: Fri, 10 Jan 2020 16:52:57 +0000
-Message-ID: <60057.c573115748@nixpkgs.nixlore.dev>
-In-Reply-To: <60057@nixpkgs.nixlore.dev>
-References: <60057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garden-runc: init at 1.17.1
+Date: Tue, 14 Jan 2020 08:33:34 +0000
+Message-ID: <60071.c574062665@nixpkgs.nixlore.dev>
+In-Reply-To: <60071@nixpkgs.nixlore.dev>
+References: <60071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60057#issuecomment-573115748
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60071#issuecomment-574062665
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. I get `error: attribute 'nodejs-8_x' missing` in `mermaid/default.nix` when I try this. That's despite passing `--nodejs10`. But manually changing `8` to `10` makes it work; I have `mmdc` now. Thank you!
+Closing because unmaintained
