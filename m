@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SergeevPavel" <SergeevPavel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: introduce --no-merge-sources
-Date: Fri, 10 Jan 2020 07:05:18 +0000
-Message-ID: <48274.closed.1578639918@nixpkgs.nixlore.dev>
-In-Reply-To: <48274@nixpkgs.nixlore.dev>
-References: <48274@nixpkgs.nixlore.dev>
+Subject: Re: JNI with jdk10 on macOS delegates to system installed jdk
+Date: Tue, 14 Jan 2020 15:16:27 +0000
+Message-ID: <48197.c574223085@nixpkgs.nixlore.dev>
+In-Reply-To: <48197@nixpkgs.nixlore.dev>
+References: <48197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48197#issuecomment-574223085
+X-GitHub-Login: SergeevPavel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe linking with `libjli.dylib` will solve you problem. I'm not sure what the difference, but it also have `JNI_CreateJavaVM` function and it works for me.
