@@ -1,27 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
-Date: Tue, 14 Jan 2020 15:45:08 +0000
-Message-ID: <77632.rc366413670@nixpkgs.nixlore.dev>
-In-Reply-To: <77632.patch.68513e40711c@nixpkgs.nixlore.dev>
-References: <77632@nixpkgs.nixlore.dev> <77632.patch.68513e40711c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Re-revert "awscli: Get rid of runtime -dev dependencies""
+Date: Tue, 14 Jan 2020 15:55:28 +0000
+Message-ID: <77686.rc366420253@nixpkgs.nixlore.dev>
+In-Reply-To: <77686.rc366409206@nixpkgs.nixlore.dev>
+References: <77686@nixpkgs.nixlore.dev> <77686.rc366409206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#discussion_r366413670
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77686#discussion_r366420253
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -28,15 +31,19 @@ let
-> [...]
-> +    # Ensure consistent LC_VERSION_MIN_MACOSX and remove LC_UUID.
-> +    export MACOSX_DEPLOYMENT_TARGET=${macosVersionMin}
-> +    export NIX_LDFLAGS+=" -macosx_version_min ${macosVersionMin} -sdk_version ${appleSdkVersion} -no_uuid"
-> +
->      # Workaround for https://openradar.appspot.com/22671534 on 10.11.
->      export gl_cv_func_getcwd_abort_bug=no
-> +
-> +    stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
+> diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
+> @@ -21,7 +21,7 @@ buildPythonPackage rec {
+>      sha256 = "6efc926738a3cd576c2a79725fed9afde92378aa5c6a957e3af010cb019fac9d";
+>    };
+>  
+> -  outputs = [ "out" "dev" ];
+> +  foo = 1;
 
-Making this a space is kind of hacky, but I think it is because of the `-` in `${stripAllFlags:--s}` in setup.sh?
+It was in the original version of the file, i.e. before c8bc18bcc2, but we almost surely don't want it.
+
+EDIT: my involvement in this whole commit was just moving it from master to staging, so basically none.  I see the original author (Eelco) was pinged already.
