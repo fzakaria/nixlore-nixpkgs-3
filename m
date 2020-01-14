@@ -1,31 +1,15 @@
-From: "Susan Potter" <me@susanpotter.net>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc+manual: update copyright year range end 2019->2020
-Date: Tue, 14 Jan 2020 13:04:03 +0000
-Message-ID: <77674.patch.16fc4dd77daf@nixpkgs.nixlore.dev>
-In-Reply-To: <77674@nixpkgs.nixlore.dev>
-References: <77674@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow: undefined symbols in python3.7/site-packages/tensorflow_core/contrib/tensor_forest/python/ops/_model_ops.so
+Date: Tue, 14 Jan 2020 13:06:22 +0000
+Message-ID: <77626.c574164608@nixpkgs.nixlore.dev>
+In-Reply-To: <77626@nixpkgs.nixlore.dev>
+References: <77626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77674/commits/16fc4dd77dafc24f1fb0746d53435951e8fbcd2e
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77626#issuecomment-574164608
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/man-pages.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/man-pages.xml b/nixos/doc/manual/man-pages.xml
-index f5a1dd2d69f4..49acfe7330b6 100644
---- a/nixos/doc/manual/man-pages.xml
-+++ b/nixos/doc/manual/man-pages.xml
-@@ -6,7 +6,7 @@
-   <author><personname><firstname>Eelco</firstname><surname>Dolstra</surname></personname>
-    <contrib>Author</contrib>
-   </author>
--  <copyright><year>2007-2019</year><holder>Eelco Dolstra</holder>
-+  <copyright><year>2007-2020</year><holder>Eelco Dolstra</holder>
-   </copyright>
-  </info>
-  <xi:include href="man-configuration.xml" />
+While bisecting through nixpkgs I can already tell that none of the 1.15.0 versions seem to have ever "worked" (regarding the described bug). I am still trying to figure out if that bug was introduced before 1.15.0 but that will likely require a lot more hours of churning through nixpkgs.
