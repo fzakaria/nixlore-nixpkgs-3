@@ -1,24 +1,24 @@
 From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ser2net: init at 4.1.1 (with gensio)
-Date: Tue, 14 Jan 2020 18:53:48 +0000
-Message-ID: <77502.rc366513283@nixpkgs.nixlore.dev>
-In-Reply-To: <77502.rc365527406@nixpkgs.nixlore.dev>
-References: <77502@nixpkgs.nixlore.dev> <77502.rc365527406@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2020 18:54:00 +0000
+Message-ID: <77502.rc366513379@nixpkgs.nixlore.dev>
+In-Reply-To: <77502.rc365527423@nixpkgs.nixlore.dev>
+References: <77502@nixpkgs.nixlore.dev> <77502.rc365527423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502#discussion_r366513283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502#discussion_r366513379
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, lib, fetchurl }:
+> diff --git a/pkgs/servers/ser2net/default.nix b/pkgs/servers/ser2net/default.nix
+> @@ -0,0 +1,21 @@
+> +{ stdenv, lib, fetchurl, gensio, libyaml }:
 > +
 > +stdenv.mkDerivation rec {
-> +  pname = "gensio";
-> +  version = "1.3.3";
+> +  pname = "ser2net";
+> +  version = "4.1.1";
 > +
 > +  src = fetchurl {
 > +    url = "https://downloads.sourceforge.net/sourceforge/ser2net/${pname}-${version}.tar.gz";
