@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: add missing test dependency
-Date: Tue, 14 Jan 2020 19:34:06 +0000
-Message-ID: <77687.c574336169@nixpkgs.nixlore.dev>
-In-Reply-To: <77687@nixpkgs.nixlore.dev>
-References: <77687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.venvShellHook: init
+Date: Tue, 14 Jan 2020 19:36:09 +0000
+Message-ID: <77644.c574337028@nixpkgs.nixlore.dev>
+In-Reply-To: <77644@nixpkgs.nixlore.dev>
+References: <77644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77687#issuecomment-574336169
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77644#issuecomment-574337028
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.sentry-sdk python3Packages.sentry-sdk python38Packages.sentry-sdk
+> is there a way to get ensureNewerSourcesForZipFilesHook as a part of this? generally pip will prefer wheels if available.
+
+Added it.
