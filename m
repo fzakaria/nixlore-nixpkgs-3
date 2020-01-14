@@ -1,10 +1,12 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "Mike Sperber" <sperber@deinprogramm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vagrant: Unbreak replacing symlinks on macOS
-Date: Tue, 14 Jan 2020 12:23:09 +0000
-Message-ID: <77672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vagrant: Unbreak replacing symlinks on macOS
+Date: Tue, 14 Jan 2020 12:23:10 +0000
+Message-ID: <77672.patch.1bea1a30b5d3@nixpkgs.nixlore.dev>
+In-Reply-To: <77672@nixpkgs.nixlore.dev>
+References: <77672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77672/commits/1bea1a30b5d372289595292c861cea0317a646b5
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,20 @@ On a local installation on macOS, "cp -a" creates a write-protected
 directory, which can't be renamed.  Do a "chmod +w" to unbreak.
 
 Fixes #77671.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77672
-base-commit: 8da81465c19fca393a3b17004c743e4d82a98e4f
+ pkgs/development/tools/vagrant/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+index 4ef723c9a1fa..ea3382f3e706 100644
+--- a/pkgs/development/tools/vagrant/default.nix
++++ b/pkgs/development/tools/vagrant/default.nix
+@@ -33,6 +33,8 @@ let
+       for gem in "$out"/lib/ruby/gems/*/gems/*; do
+         cp -a "$gem/" "$gem.new"
+         rm "$gem"
++        # needed on macOS, otherwise the mv yields permission denied 
++        chmod +w "$gem.new"
+         mv "$gem.new" "$gem"
+       done
+     '';
