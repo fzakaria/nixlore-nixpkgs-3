@@ -1,17 +1,21 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: Make sure interfaces are renamed in stage-1
-Date: Mon, 13 Jan 2020 09:37:51 +0000
-Message-ID: <68953.c573577863@nixpkgs.nixlore.dev>
-In-Reply-To: <68953@nixpkgs.nixlore.dev>
-References: <68953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapproxy: init at 1.12.0
+Date: Tue, 14 Jan 2020 09:17:35 +0000
+Message-ID: <68628.c574078801@nixpkgs.nixlore.dev>
+In-Reply-To: <68628@nixpkgs.nixlore.dev>
+References: <68628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68953#issuecomment-573577863
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#issuecomment-574078801
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is unfinished and probably not correct.
+This can not be merged as is. 
+With Latest `pyproj` mapproxy breaks.
+details here: 
+https://github.com/mapproxy/mapproxy/issues/417
 
-I and @fpletz briefly hacked on this during All-systems-go conf and our work is in this branch https://github.com/NixOS/nixpkgs/tree/fix-predictable-ifnames-in-initrd
+So we might need to add pyproj version - 1.9.6, With this version Mapproxy works.
+@CMCDragonkai @FRidh
