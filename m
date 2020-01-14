@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: 0.14.0 -> 0.15.0
-Date: Tue, 14 Jan 2020 15:42:16 +0000
-Message-ID: <77667.merged.1579016536@nixpkgs.nixlore.dev>
-In-Reply-To: <77667@nixpkgs.nixlore.dev>
-References: <77667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
+Date: Tue, 14 Jan 2020 15:42:45 +0000
+Message-ID: <77632.rc366412206@nixpkgs.nixlore.dev>
+In-Reply-To: <77632.patch.68513e40711c@nixpkgs.nixlore.dev>
+References: <77632@nixpkgs.nixlore.dev> <77632.patch.68513e40711c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77667
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#discussion_r366412206
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfc2ead8b3c2a5b60f0859e07a4646794bff52a0.
+> diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+> @@ -50,13 +50,12 @@ cmakeConfigurePhase() {
+> [...]
+> +    cmakeFlags="-DCMAKE_OSX_ARCHITECTURES=x86_64 $cmakeFlags"
+> +
+>      # we never want to use the global macOS SDK
+>      cmakeFlags="-DCMAKE_OSX_SYSROOT= $cmakeFlags"
+>  
+> -    # disable OSX deployment target
+> -    # we don't want our binaries to have a "minimum" OSX version
+> -    cmakeFlags="-DCMAKE_OSX_DEPLOYMENT_TARGET= $cmakeFlags"
+
+I'm surprised this isn't needed? How does CMake choose this value when it's unset?
