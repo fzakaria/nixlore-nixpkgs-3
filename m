@@ -1,27 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
-Date: Tue, 14 Jan 2020 18:36:08 +0000
-Message-ID: <77632.rc366504645@nixpkgs.nixlore.dev>
-In-Reply-To: <77632.rc366413670@nixpkgs.nixlore.dev>
-References: <77632@nixpkgs.nixlore.dev> <77632.rc366413670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: prioritise coercedType in coercedTo
+Date: Tue, 14 Jan 2020 18:46:39 +0000
+Message-ID: <77691.c574316709@nixpkgs.nixlore.dev>
+In-Reply-To: <77691@nixpkgs.nixlore.dev>
+References: <77691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#discussion_r366504645
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77691#issuecomment-574316709
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -28,15 +31,19 @@ let
-> [...]
-> +    # Ensure consistent LC_VERSION_MIN_MACOSX and remove LC_UUID.
-> +    export MACOSX_DEPLOYMENT_TARGET=${macosVersionMin}
-> +    export NIX_LDFLAGS+=" -macosx_version_min ${macosVersionMin} -sdk_version ${appleSdkVersion} -no_uuid"
-> +
->      # Workaround for https://openradar.appspot.com/22671534 on 10.11.
->      export gl_cv_func_getcwd_abort_bug=no
-> +
-> +    stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
-
-Yeah, but doesn't that do the opposite of what we want here?
+Another reason why this change makes sense: Often `coercedTo` is used to have backwards compatibility with a more restrictive previous type (the left type) which gets converted to a submodule (the right type). The old behavior was that in case a value is of both types, the right one gets chosen. But this would make such a `coercedTo` change backwards incompatible. Not so with this PR which makes it choose the left one.
