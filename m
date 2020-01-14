@@ -1,15 +1,18 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "phi-gamma" <phi-gamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-packr: init at 1.13.7
-Date: Tue, 14 Jan 2020 08:34:08 +0000
-Message-ID: <60069.closed.1578990848@nixpkgs.nixlore.dev>
-In-Reply-To: <60069@nixpkgs.nixlore.dev>
-References: <60069@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[bisected]_Locale_broken_with_nixpkgs_on_Fedora_{29?= =?utf-8?q?=E2=80=A631}?=
+Date: Tue, 14 Jan 2020 09:01:08 +0000
+Message-ID: <60414.c574072603@nixpkgs.nixlore.dev>
+In-Reply-To: <60414@nixpkgs.nixlore.dev>
+References: <60414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60069
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60414#issuecomment-574072603
+X-GitHub-Login: phi-gamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fwiw I just noticed that weechat suffers from the same issue if built from nixpkgs
+on FC31. Same package is fine on nixos. Likewise, the dedicated FC31 package
+(which I can’t use directly because FC31 doesn’t ship the Matrix plugin) runs fine
+on FC31.
