@@ -1,15 +1,28 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "danielstaleiny" <danielstaleiny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: python: refreshing virtualenv section for venv
-Date: Tue, 14 Jan 2020 16:23:42 +0000
-Message-ID: <77569.c574255825@nixpkgs.nixlore.dev>
-In-Reply-To: <77569@nixpkgs.nixlore.dev>
-References: <77569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Robomongo keyword so users can find it by searching 'robomongo'
+Date: Tue, 14 Jan 2020 16:24:33 +0000
+Message-ID: <77688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77569#issuecomment-574255825
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77688
+X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry, copy paste fail. Also forgot the pip install post hook. Will fix.
+###### Motivation for this change
+
+This should make it easier to find robomongo package under robo3t.
+
+I was looking for robomongo and didn't find it. It is annoying to find that robomongo has different name as package and it is not searchable by robomongo. I suspect that I am not alone.
+
+###### Things done
+
+I just added robomongo keyword to description so you can find it when searching for it.
+
+
+Adding word to string will not break anything.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77688
+base-commit: ece829033b7b8f4e81261fef5427144df4147bc4
