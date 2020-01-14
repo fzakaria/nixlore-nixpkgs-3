@@ -1,15 +1,16 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaff: init at 0.1.1
-Date: Tue, 14 Jan 2020 06:50:15 +0000
-Message-ID: <72108.c574030006@nixpkgs.nixlore.dev>
-In-Reply-To: <72108@nixpkgs.nixlore.dev>
-References: <72108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swift: 5.0.2 -> 5.1.1
+Date: Tue, 14 Jan 2020 20:19:37 +0000
+Message-ID: <72120.c574354931@nixpkgs.nixlore.dev>
+In-Reply-To: <72120@nixpkgs.nixlore.dev>
+References: <72120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72108#issuecomment-574030006
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72120#issuecomment-574354931
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, oops, sorry
+I forgot to mention after my force push:
+This should be ready now. Test suite runs through for me.
