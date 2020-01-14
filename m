@@ -1,37 +1,32 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix Python test driver
-Date: Tue, 14 Jan 2020 18:28:39 +0000
-Message-ID: <77693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] test-driver.py: specify coreutils dependency
+Date: Tue, 14 Jan 2020 18:28:40 +0000
+Message-ID: <77693.patch.5dd2758b7a07@nixpkgs.nixlore.dev>
+In-Reply-To: <77693@nixpkgs.nixlore.dev>
+References: <77693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77693/commits/5dd2758b7a073bccdf9b34fbdc9217d56976b098
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trigger bug that's fixed by `test-driver.py: specify coreutils dependency`:
-```
-# Run driver with empty PATH.
-# Output: "nixos-test-driver: line 2: cat: command not found"
-env -i tests="" $(nix-build --no-out-link "nixpkgs/nixos/tests/haka.nix" -A driver)/bin/nixos-test-driver
-# remove vde dir
-rm -r vde1.ctl
-```
-Trigger bug that's fixed by `test-driver.py: fix decoding of VM output`:
-```
-# Fails with UnicodeDecodeError: 'unicodeescape' codec can't decode bytes in position 15-16: truncated \xXX escape
-nix-build --no-out-link - <<'EOF'
-import nixpkgs/nixos/tests/make-test-python.nix {
-  machine.boot.initrd.preDeviceCommands = "echo 'decoding test: \\\\x λ'";
-  testScript = ''
-    machine.succeed("true")
-  '';
-}
-EOF
-```
-cc @tfc
-
+Otherwise the driver script fails when coreutils are not in PATH.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77693
-base-commit: 8f1994c2cc27e7ccf6895391ac13738d612d105e
+ nixos/lib/testing-python.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 3d09be3b6cd5..a7f6d7926514 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -155,7 +155,7 @@ in rec {
+             --add-flags "''${vms[*]}" \
+             ${lib.optionalString enableOCR
+               "--prefix PATH : '${ocrProg}/bin:${imagemagick_tiff}/bin'"} \
+-            --run "export testScript=\"\$(cat $out/test-script)\"" \
++            --run "export testScript=\"\$(${coreutils}/bin/cat $out/test-script)\"" \
+             --set VLANS '${toString vlans}'
+           ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-run-vms
+           wrapProgram $out/bin/nixos-run-vms \
