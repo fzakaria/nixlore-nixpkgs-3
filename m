@@ -1,22 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.7 venv fails to create a venv
-Date: Tue, 14 Jan 2020 17:31:54 +0000
-Message-ID: <77614.c574286902@nixpkgs.nixlore.dev>
-In-Reply-To: <77614@nixpkgs.nixlore.dev>
-References: <77614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] way-cooler: Remove
+Date: Tue, 14 Jan 2020 17:32:49 +0000
+Message-ID: <77690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77614#issuecomment-574286902
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77690
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just confirmed it works on release-19.09
+###### Motivation for this change
 
-please do 
-```
-nix-channels --update
-sudo !!
-```
-to update your nixpkgs and nixos channels
+See #77625
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @matthiasbeyer @adisbladis @grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77690
+base-commit: 5088ef5a19c4eee03bbacce62e66ec7cca169d70
