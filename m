@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blitz: remove package
-Date: Tue, 14 Jan 2020 15:38:26 +0000
-Message-ID: <77657.r342626615@nixpkgs.nixlore.dev>
-In-Reply-To: <77657@nixpkgs.nixlore.dev>
-References: <77657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test: added verbose output for failed tests
+Date: Tue, 14 Jan 2020 15:40:55 +0000
+Message-ID: <77662.r342628570@nixpkgs.nixlore.dev>
+In-Reply-To: <77662@nixpkgs.nixlore.dev>
+References: <77662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77657#pullrequestreview-342626615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77662#pullrequestreview-342628570
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
