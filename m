@@ -1,34 +1,37 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glog: remove static flag
-Date: Tue, 14 Jan 2020 15:00:02 +0000
-Message-ID: <77682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glog: remove static flag
+Date: Tue, 14 Jan 2020 15:00:03 +0000
+Message-ID: <77682.patch.d48a99346c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <77682@nixpkgs.nixlore.dev>
+References: <77682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77682/commits/d48a99346c7f64d1de2ea9d1cb63ad356231650b
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Follow up for #77047.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @veprbl @FRidh
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77682
-base-commit: 05a965896d4f309b45275a0d72a1979d3474ee0f
+ pkgs/development/libraries/glog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
+index 891aa2965ae8..aa846e41d550 100644
+--- a/pkgs/development/libraries/glog/default.nix
++++ b/pkgs/development/libraries/glog/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, gflags, perl, static ? false }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, gflags, perl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "glog";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ gflags ];
+ 
+-  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ];
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
+ 
+   checkInputs = [ perl ];
+   doCheck = false; # fails with "Mangled symbols (28 out of 380) found in demangle.dm"
