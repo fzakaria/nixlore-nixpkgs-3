@@ -1,21 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapproxy: init at 1.12.0
-Date: Tue, 14 Jan 2020 09:17:35 +0000
-Message-ID: <68628.c574078801@nixpkgs.nixlore.dev>
-In-Reply-To: <68628@nixpkgs.nixlore.dev>
-References: <68628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: build some unfree packages locally
+Date: Tue, 14 Jan 2020 18:02:28 +0000
+Message-ID: <68627.c574299385@nixpkgs.nixlore.dev>
+In-Reply-To: <68627@nixpkgs.nixlore.dev>
+References: <68627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#issuecomment-574078801
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68627#issuecomment-574299385
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can not be merged as is. 
-With Latest `pyproj` mapproxy breaks.
-details here: 
-https://github.com/mapproxy/mapproxy/issues/417
-
-So we might need to add pyproj version - 1.9.6, With this version Mapproxy works.
-@CMCDragonkai @FRidh
+@volth doesn't it still try to substitute the source archives from the local private cache, and then the build phase should take not much more time than unpacking a NAR? If yes, I think this is better made explicit.
