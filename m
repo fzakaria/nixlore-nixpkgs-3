@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] prospector: init and 1.2.0 + dependencies
-Date: Tue, 14 Jan 2020 23:55:41 +0000
-Message-ID: <77424.rc366634309@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2020 23:55:59 +0000
+Message-ID: <77424.rc366634405@nixpkgs.nixlore.dev>
 In-Reply-To: <77424.patch.dd477091d736@nixpkgs.nixlore.dev>
 References: <77424@nixpkgs.nixlore.dev> <77424.patch.dd477091d736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424#discussion_r366634309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424#discussion_r366634405
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/prospector/default.nix b/pkgs/development/tools/prospector/default.nix
 > @@ -0,0 +1,79 @@
 > [...]
-> +    };
 > +  };
 > +in
 > +
@@ -23,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +let
 > +  setoptconf = callPackage ./setoptconf.nix {
+> +    inherit lib buildPythonPackage fetchPypi;
 
-to make clear which package set is being called
+callPackage will know how to find these
 ```suggestion
-  setoptconf = py.pkgs.callPackage ./setoptconf.nix {
 ```
