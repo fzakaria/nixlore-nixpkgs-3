@@ -1,46 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: Make callout marks in code unselectable
-Date: Tue, 14 Jan 2020 15:10:02 +0000
-Message-ID: <77683.patch.1e6265afe924@nixpkgs.nixlore.dev>
-In-Reply-To: <77683@nixpkgs.nixlore.dev>
-References: <77683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libspiro: 0.5.20150702 -> 20190731
+Date: Tue, 14 Jan 2020 15:11:12 +0000
+Message-ID: <77684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77683/commits/1e6265afe9240469ae562e98013137ec872e5949
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77684
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make example copying easier.
----
- doc/overrides.css | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
+bump libspiro
 
-diff --git a/doc/overrides.css b/doc/overrides.css
-index cc21645a0dda..73901a3f543b 100644
---- a/doc/overrides.css
-+++ b/doc/overrides.css
-@@ -1,6 +1,8 @@
- .docbook .xref img[src^=images\/callouts\/],
- .screen img,
--.programlisting img {
-+.programlisting img,
-+.literallayout img,
-+.synopsis img {
-     width: 1em;
- }
- 
-@@ -8,7 +10,11 @@
-     width: 1.5em;
- }
- 
--.prompt {
-+.prompt,
-+.screen img,
-+.programlisting img,
-+.literallayout img,
-+.synopsis img {
-     -moz-user-select: none;
-     -webkit-user-select: none;
-     -ms-user-select: none;
+###### Things done
+
+- Bumped
+- Built from git sources.
+- Added myself as maintainer.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77684
+base-commit: 05a965896d4f309b45275a0d72a1979d3474ee0f
