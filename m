@@ -1,20 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] darwin-stdenv: bootstrap with python3
-Date: Tue, 14 Jan 2020 10:29:39 +0000
-Message-ID: <77610.rc366260721@nixpkgs.nixlore.dev>
-In-Reply-To: <77610.rc365899808@nixpkgs.nixlore.dev>
-References: <77610@nixpkgs.nixlore.dev> <77610.rc365899808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS/auto-upgrade: offer the possibility to define a reboot window during which the system may be automatically rebooted
+Date: Tue, 14 Jan 2020 10:34:21 +0000
+Message-ID: <77622.r342433498@nixpkgs.nixlore.dev>
+In-Reply-To: <77622@nixpkgs.nixlore.dev>
+References: <77622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77610#discussion_r366260721
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#pullrequestreview-342433498
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, fetchFromGitHub, darwin, python }:
-> +{ stdenv, fetchFromGitHub, darwin, python2 }:
+Approved.
 
-Actually, looks like there's already a pr for it.
+Reviewed-by: danbst <danbst@users.noreply.github.com>
