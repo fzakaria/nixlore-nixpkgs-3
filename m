@@ -1,75 +1,29 @@
-From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test: added verbose output for failed tests
-Date: Tue, 14 Jan 2020 08:57:14 +0000
-Message-ID: <77662.patch.61c61f80e58b@nixpkgs.nixlore.dev>
-In-Reply-To: <77662@nixpkgs.nixlore.dev>
-References: <77662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 8.55.0.123 -> 8.55.0.141
+Date: Tue, 14 Jan 2020 09:15:14 +0000
+Message-ID: <77663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77662/commits/61c61f80e58b24c969f0ea1d0d069e70ddc37be3
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77663
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/test-driver.py | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+skypeforlinux update
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 7e575189209a..7dac9783c1a8 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -84,7 +84,7 @@ CHAR_TO_KEY = {
- 
- # Forward references
- nr_tests: int
--nr_succeeded: int
-+failed_tests: list
- log: "Logger"
- machines: "List[Machine]"
- 
-@@ -841,23 +841,31 @@ def run_tests() -> None:
-             machine.execute("sync")
- 
-     if nr_tests != 0:
-+        nr_succeeded = nr_tests - len(failed_tests)
-         eprint("{} out of {} tests succeeded".format(nr_succeeded, nr_tests))
--        if nr_tests > nr_succeeded:
-+        if len(failed_tests) > 0:
-+            eprint(
-+                "The following tests have failed:\n - {}".format(
-+                    "\n - ".join(failed_tests)
-+                )
-+            )
-             sys.exit(1)
- 
- 
- @contextmanager
- def subtest(name: str) -> Iterator[None]:
-     global nr_tests
--    global nr_succeeded
-+    global failed_tests
- 
-     with log.nested(name):
-         nr_tests += 1
-         try:
-             yield
--            nr_succeeded += 1
-             return True
-         except Exception as e:
-+            failed_tests.append(
-+                'Test "{}" failed with error: "{}"'.format(name, str(e))
-+            )
-             log.log("error: {}".format(str(e)))
- 
-     return False
-@@ -879,7 +887,7 @@ if __name__ == "__main__":
-     exec("\n".join(machine_eval))
- 
-     nr_tests = 0
--    nr_succeeded = 0
-+    failed_tests = []
- 
-     @atexit.register
-     def clean_up() -> None:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77663
+base-commit: 69aa28a19594bc26fa512bb872695534e78b6d61
