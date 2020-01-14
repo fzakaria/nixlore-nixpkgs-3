@@ -1,46 +1,34 @@
-From: "fionera" <fionera@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bookworm doesnt compile
-Date: Tue, 14 Jan 2020 14:38:13 +0000
-Message-ID: <77681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glog: remove static flag
+Date: Tue, 14 Jan 2020 15:00:02 +0000
+Message-ID: <77682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77681
-X-GitHub-Login: fionera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77682
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The current version of bookwork doesnt compile and cancels with:
+###### Motivation for this change
+Follow up for #77047.
 
-"configure: error: C compiler cannot create executables"
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-env -iA bookworm
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-It should compile and work
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.92, NixOS, 20.03pre209245.f9c81b5c148 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03pre209091.100012e55bc, nixos-hardware, nixpkgs-20.03pre209245.f9c81b5c148"`
- - channels(fionera): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @veprbl @FRidh
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77681
+GitHub: https://github.com/NixOS/nixpkgs/pull/77682
+base-commit: 05a965896d4f309b45275a0d72a1979d3474ee0f
