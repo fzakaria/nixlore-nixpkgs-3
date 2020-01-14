@@ -1,33 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pfetch: dontbuild -> dontBuild, installPhase touchup, stdenvNoCC
-Date: Tue, 14 Jan 2020 20:30:19 +0000
-Message-ID: <77697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pfetch: fix 'dontbuild' attribute (-> "dontBuild"), touchup installPhase
+Date: Tue, 14 Jan 2020 20:30:20 +0000
+Message-ID: <77697.patch.8e48bafca18d@nixpkgs.nixlore.dev>
+In-Reply-To: <77697@nixpkgs.nixlore.dev>
+References: <77697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77697/commits/8e48bafca18dd0fd031282b7c76024b95e86f737
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor touchups to pfetch :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77697
-base-commit: 10b1ba0c936843c1e9b13d32a08ff8b51aeb7b24
+ pkgs/tools/misc/pfetch/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/pfetch/default.nix b/pkgs/tools/misc/pfetch/default.nix
+index 491844f26b75..d3d798b16fe4 100644
+--- a/pkgs/tools/misc/pfetch/default.nix
++++ b/pkgs/tools/misc/pfetch/default.nix
+@@ -11,11 +11,10 @@ stdenv.mkDerivation rec {
+     sha256 = "180vvbmvak888vs4dgzlmqk0ss4qfsz09700n4p8s68j7krkxsfq";
+   };
+ 
+-  dontbuild = true;
++  dontBuild = true;
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp pfetch $out/bin
++    install -Dm755 -t $out/bin pfetch
+   '';
+ 
+   meta = with stdenv.lib; {
