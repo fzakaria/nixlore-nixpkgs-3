@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.venvShellHook: init
-Date: Tue, 14 Jan 2020 19:36:09 +0000
-Message-ID: <77644.c574337028@nixpkgs.nixlore.dev>
-In-Reply-To: <77644@nixpkgs.nixlore.dev>
-References: <77644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: Make callout marks & prompts unselectable
+Date: Tue, 14 Jan 2020 19:39:53 +0000
+Message-ID: <77683.merged.1579030793@nixpkgs.nixlore.dev>
+In-Reply-To: <77683@nixpkgs.nixlore.dev>
+References: <77683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77644#issuecomment-574337028
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77683
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there a way to get ensureNewerSourcesForZipFilesHook as a part of this? generally pip will prefer wheels if available.
-
-Added it.
+Merged into master as 6ed0b0a86fd265daf4591a8bcf0417b6d6b1a3d9.
