@@ -1,19 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.venvShellHook: init
-Date: Tue, 14 Jan 2020 20:54:07 +0000
-Message-ID: <77644.r342831460@nixpkgs.nixlore.dev>
-In-Reply-To: <77644@nixpkgs.nixlore.dev>
-References: <77644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ignite: init at 0.2.1
+Date: Tue, 14 Jan 2020 20:56:14 +0000
+Message-ID: <77685.c574370166@nixpkgs.nixlore.dev>
+In-Reply-To: <77685@nixpkgs.nixlore.dev>
+References: <77685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77644#pullrequestreview-342831460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77685#issuecomment-574370166
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, I say let's merge as the doc PR was updated to reflect this
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+unfortunately, pytorch relies on this.... takes forever to build it as part of a review :(
