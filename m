@@ -1,23 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: Make callout marks & prompts unselectable
-Date: Tue, 14 Jan 2020 15:45:04 +0000
-Message-ID: <77683.r342631986@nixpkgs.nixlore.dev>
-In-Reply-To: <77683@nixpkgs.nixlore.dev>
-References: <77683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
+Date: Tue, 14 Jan 2020 15:45:08 +0000
+Message-ID: <77632.rc366413670@nixpkgs.nixlore.dev>
+In-Reply-To: <77632.patch.68513e40711c@nixpkgs.nixlore.dev>
+References: <77632@nixpkgs.nixlore.dev> <77632.patch.68513e40711c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77683#pullrequestreview-342631986
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#discussion_r366413670
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -28,15 +31,19 @@ let
+> [...]
+> +    # Ensure consistent LC_VERSION_MIN_MACOSX and remove LC_UUID.
+> +    export MACOSX_DEPLOYMENT_TARGET=${macosVersionMin}
+> +    export NIX_LDFLAGS+=" -macosx_version_min ${macosVersionMin} -sdk_version ${appleSdkVersion} -no_uuid"
+> +
+>      # Workaround for https://openradar.appspot.com/22671534 on 10.11.
+>      export gl_cv_func_getcwd_abort_bug=no
+> +
+> +    stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
 
-Thanks for the fast fix! :sparkles: 
-
-It works and code looks sane. (but i'm no CSS expert)
-
-![Screenshot from 2020-01-14 16-43-42](https://user-images.githubusercontent.com/91113/72358643-2db1d680-36ed-11ea-93ef-a18d5c156c9a.png)
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+Making this a space is kind of hacky, but I think it is because of the `-` in `${stripAllFlags:--s}` in setup.sh?
