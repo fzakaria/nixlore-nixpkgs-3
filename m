@@ -1,38 +1,46 @@
-From: "darlentar" <darlentar@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: All modules are not bundled in ber_metaocaml package
-Date: Tue, 14 Jan 2020 14:36:59 +0000
-Message-ID: <77680@nixpkgs.nixlore.dev>
+Subject: Bookworm doesnt compile
+Date: Tue, 14 Jan 2020 14:38:13 +0000
+Message-ID: <77681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77680
-X-GitHub-Login: darlentar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77681
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-All modules are not bundled in ber_metaocaml package.
+The current version of bookwork doesnt compile and cancels with:
+
+"configure: error: C compiler cannot create executables"
 
 **To Reproduce**
 Steps to reproduce the behavior:
-```
-nix-shell --pure -E 'with import <nixpkgs> {}; runCommand "dummy" {buildInputs=[pkgs.ber_metaocaml];} ""'
-[nix-shell:/tmp/nixpkgs]$ ocaml -I +compiler-libs
-        OCaml version 4.07.1
+1. nix-env -iA bookworm
 
-# open Optcompile;;
-Error: Unbound module Optcompile
-# 
-```
 **Expected behavior**
-```
-nix-shell --pure -E 'with import <nixpkgs> {}; runCommand "dummy" {buildInputs=[pkgs.ber_metaocaml];} ""'
-[nix-shell:/tmp/nixpkgs]$ ocaml -I +compiler-libs
-        OCaml version 4.07.1
+It should compile and work
 
-# open Optcompile;;
-# 
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.92, NixOS, 20.03pre209245.f9c81b5c148 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03pre209091.100012e55bc, nixos-hardware, nixpkgs-20.03pre209245.f9c81b5c148"`
+ - channels(fionera): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77680
+GitHub: https://github.com/NixOS/nixpkgs/issues/77681
