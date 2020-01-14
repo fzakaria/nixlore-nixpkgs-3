@@ -1,15 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/mailman: lots of big improvements
-Date: Tue, 14 Jan 2020 22:50:07 +0000
-Message-ID: <77444.c574411025@nixpkgs.nixlore.dev>
-In-Reply-To: <77444@nixpkgs.nixlore.dev>
-References: <77444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prospector: init and 1.2.0 + dependencies
+Date: Tue, 14 Jan 2020 23:55:41 +0000
+Message-ID: <77424.rc366634309@nixpkgs.nixlore.dev>
+In-Reply-To: <77424.patch.dd477091d736@nixpkgs.nixlore.dev>
+References: <77424@nixpkgs.nixlore.dev> <77424.patch.dd477091d736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77444#issuecomment-574411025
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77424#discussion_r366634309
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mailman won’t actually be usable on NixOS until https://github.com/NixOS/nixpkgs/pull/75782 and #77686 (which has to make it through staging) are in master, fwiw.
+> diff --git a/pkgs/development/tools/prospector/default.nix b/pkgs/development/tools/prospector/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    };
+> +  };
+> +in
+> +
+> +with py.pkgs;
+> +
+> +let
+> +  setoptconf = callPackage ./setoptconf.nix {
+
+to make clear which package set is being called
+```suggestion
+  setoptconf = py.pkgs.callPackage ./setoptconf.nix {
+```
