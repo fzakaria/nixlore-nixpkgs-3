@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: 2.0.79 -> 2.0.80
-Date: Tue, 14 Jan 2020 17:01:15 +0000
-Message-ID: <77650.merged.1579021275@nixpkgs.nixlore.dev>
-In-Reply-To: <77650@nixpkgs.nixlore.dev>
-References: <77650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Sylk: 2.1.0 -> 2.5.0
+Date: Tue, 14 Jan 2020 17:25:34 +0000
+Message-ID: <77606.merged.1579022734@nixpkgs.nixlore.dev>
+In-Reply-To: <77606@nixpkgs.nixlore.dev>
+References: <77606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77650
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77606
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4c645a3a4994b954a9e7539d82edf8d650877f6.
+Merged into master as 8df2444a35ad68ce55a9c4e62cdf1ea7e18a8be1.
