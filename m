@@ -1,15 +1,17 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MinGW-W64 cross-compilation bug roundup
-Date: Fri, 10 Jan 2020 23:29:39 +0000
-Message-ID: <24984.c573245624@nixpkgs.nixlore.dev>
-In-Reply-To: <24984@nixpkgs.nixlore.dev>
-References: <24984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost: init at 0.11.9
+Date: Tue, 14 Jan 2020 05:43:31 +0000
+Message-ID: <24936.c574012147@nixpkgs.nixlore.dev>
+In-Reply-To: <24936@nixpkgs.nixlore.dev>
+References: <24936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-573245624
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24936#issuecomment-574012147
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDL2 builds broken .la files, saying the application should look for a `.a` in `/nix/store/xxx/lib` instead of a `.dll` in `/nix/store/xxx/bin`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-installing-services-from-npm-possibly-w-overlays/5479/1
