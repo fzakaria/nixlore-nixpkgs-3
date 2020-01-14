@@ -1,23 +1,31 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Robomongo keyword so users can find it by searching 'robomongo'
-Date: Tue, 14 Jan 2020 21:23:18 +0000
-Message-ID: <77688.rc366579087@nixpkgs.nixlore.dev>
-In-Reply-To: <77688.patch.7b28d12b14ae@nixpkgs.nixlore.dev>
-References: <77688@nixpkgs.nixlore.dev> <77688.patch.7b28d12b14ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
+Date: Tue, 14 Jan 2020 21:32:59 +0000
+Message-ID: <77632.rc366583372@nixpkgs.nixlore.dev>
+In-Reply-To: <77632.rc366413670@nixpkgs.nixlore.dev>
+References: <77632@nixpkgs.nixlore.dev> <77632.rc366413670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77688#discussion_r366579087
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#discussion_r366583372
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/robo3t/default.nix b/pkgs/applications/misc/robo3t/default.nix
-> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
->      name = "robo3t";
->      exec = "robo3t";
->      icon = icon;
-> -    comment = "Query GUI for mongodb";
-> +    comment = "Query GUI for mongodb. Formerly called Robomongo.";
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -28,15 +31,19 @@ let
+> [...]
+> +    # Ensure consistent LC_VERSION_MIN_MACOSX and remove LC_UUID.
+> +    export MACOSX_DEPLOYMENT_TARGET=${macosVersionMin}
+> +    export NIX_LDFLAGS+=" -macosx_version_min ${macosVersionMin} -sdk_version ${appleSdkVersion} -no_uuid"
+> +
+>      # Workaround for https://openradar.appspot.com/22671534 on 10.11.
+>      export gl_cv_func_getcwd_abort_bug=no
+> +
+> +    stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
 
-I don't think its necessary to repeat the alias here, it's only useful in `meta.description` for `nix search`.
+Docs say that `:-` means:
+
+> If parameter is unset or null, the expansion of word is substituted. Otherwise, the value of parameter is substituted.
+
+So yeah it sounds like the space is needed
