@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ignite: init at 0.2.1
-Date: Tue, 14 Jan 2020 22:14:45 +0000
-Message-ID: <77685.c574399632@nixpkgs.nixlore.dev>
-In-Reply-To: <77685@nixpkgs.nixlore.dev>
-References: <77685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Python test driver
+Date: Tue, 14 Jan 2020 22:16:42 +0000
+Message-ID: <77693.r342876216@nixpkgs.nixlore.dev>
+In-Reply-To: <77693@nixpkgs.nixlore.dev>
+References: <77693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77685#issuecomment-574399632
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77693#pullrequestreview-342876216
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.ignite python37Packages.pynvml python38Packages.pynvml
+Approved.
+
+Reviewed-by: tfc <tfc@users.noreply.github.com>
