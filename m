@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] networkmanager: 1.20.8 -> 1.22.4, modemmanager: 1.10.6 -> 1.12.2
-Date: Tue, 14 Jan 2020 05:07:02 +0000
-Message-ID: <76205.rc366154401@nixpkgs.nixlore.dev>
-In-Reply-To: <76205.patch.c17b04c48bce@nixpkgs.nixlore.dev>
-References: <76205@nixpkgs.nixlore.dev> <76205.patch.c17b04c48bce@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jan 2020 19:02:36 +0000
+Message-ID: <76205.rc366517491@nixpkgs.nixlore.dev>
+In-Reply-To: <76205.rc366154401@nixpkgs.nixlore.dev>
+References: <76205@nixpkgs.nixlore.dev> <76205.rc366154401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76205#discussion_r366154401
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76205#discussion_r366517491
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  src = fetchPypi {
 
-Could you open issue against upstream that the release is missing from PyPI?
+https://github.com/martinpitt/python-dbusmock/issues/58
