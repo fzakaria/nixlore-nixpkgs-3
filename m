@@ -1,19 +1,33 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
-Date: Wed, 15 Jan 2020 20:34:41 +0000
-Message-ID: <77752.c574844441@nixpkgs.nixlore.dev>
-In-Reply-To: <77752@nixpkgs.nixlore.dev>
-References: <77752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cfn-flip: 1.1.0.post1 -> 1.2.2
+Date: Wed, 15 Jan 2020 20:56:38 +0000
+Message-ID: <77788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-574844441
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77788
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be nice if we could split this up into an unwrapped and wrapped derivation. `rustcSrc` makes a fair dent in the closure size when it might just be overridden and unused (my typical use of it is to wrap it as part of a shell for a specific rust channel).
+###### Motivation for this change
 
-Also someone with ofborg permissions may want to initiate a darwin build. In the past I've had to include `buildInputs = optionals hostPlatform.isDarwin [ darwin.cf-private darwin.apple_sdk.frameworks.CoreServices ];` but haven't checked in a while if it's still necessary.
+keeping it updated
 
-Finally, not an important point, but I wondered if we could/should build it with the `jemalloc` feature? I think features still can't be combined with cargo's `-p` flag yet though so :(
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77788
+base-commit: e39e304638f5ebd0ee2a7764facd452a05f68e7d
