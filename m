@@ -1,33 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fpart: fts (fix w/musl)
-Date: Wed, 15 Jan 2020 17:13:27 +0000
-Message-ID: <77775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fpart: fts (fix w/musl)
+Date: Wed, 15 Jan 2020 17:13:28 +0000
+Message-ID: <77775.patch.5c4bebfd667d@nixpkgs.nixlore.dev>
+In-Reply-To: <77775@nixpkgs.nixlore.dev>
+References: <77775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77775/commits/5c4bebfd667d132752224cebbc7b94278ff13c61
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As discussed in #77767, fixes build w/musl :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77775
-base-commit: 4851555ea050275e3b54ed5fc22a909f1af05d78
+ pkgs/tools/misc/fpart/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/fpart/default.nix b/pkgs/tools/misc/fpart/default.nix
+index 8778b6ba3d82..e673c73d0961 100644
+--- a/pkgs/tools/misc/fpart/default.nix
++++ b/pkgs/tools/misc/fpart/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook }:
++{ stdenv, fetchFromGitHub, autoreconfHook, fts }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fpart";
+@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ fts ];
+ 
+   postInstall = ''
+     sed "s|^FPART_BIN=.*|FPART_BIN=\"$out/bin/fpart\"|" \
