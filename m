@@ -1,15 +1,15 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM doesn't work with NVidia Prime / Thinkpad P1 Gen2
-Date: Tue, 14 Jan 2020 15:56:56 +0000
-Message-ID: <73494.c574243265@nixpkgs.nixlore.dev>
-In-Reply-To: <73494@nixpkgs.nixlore.dev>
-References: <73494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackage.ovirt-engine-sdk: init at 4.3.3
+Date: Wed, 15 Jan 2020 14:53:54 +0000
+Message-ID: <73389.c574695033@nixpkgs.nixlore.dev>
+In-Reply-To: <73389@nixpkgs.nixlore.dev>
+References: <73389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73494#issuecomment-574243265
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73389#issuecomment-574695033
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So update on this, I am no longer getting this issue from a couple of months ago although I am not sure if this is due to an update in NVIDIA/Kernel or the mix module itself
+Unless the testing part can be left out and PyPi can be used as upstream source (like it is in a case of some other Python packages) then you can close this PR since the knowledge necessary to pull this of using the upstream source and build process is beyond me :/
