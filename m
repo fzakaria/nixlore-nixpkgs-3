@@ -1,38 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fprintd service is broken on nixos-unstable
-Date: Wed, 15 Jan 2020 17:21:57 +0000
-Message-ID: <77778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rosie init at unstable 2020-01-11
+Date: Wed, 15 Jan 2020 17:24:23 +0000
+Message-ID: <77777.rc367005866@nixpkgs.nixlore.dev>
+In-Reply-To: <77777.patch.51e137bbdc38@nixpkgs.nixlore.dev>
+References: <77777@nixpkgs.nixlore.dev> <77777.patch.51e137bbdc38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77778
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77777#discussion_r367005866
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-fprintd service is broken on nixos-unstable
+> diff --git a/pkgs/tools/text/rosie/default.nix b/pkgs/tools/text/rosie/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  makeFlags = [ "DESTDIR=${placeholder "out"}" ];
+> +
+> +  buildInputs = [ libbsd readline ];
+> +
+> +  meta = with lib; {
+> +    website = https://rosie-lang.org;
+> +    description = "Tools for searching using parsing expression grammars";
+> +    longDescription = "";
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `services.fprintd.enable = true`
-
-**Expected behavior**
-nixos-rebuild should build the system
-
-**Additional context**
-```
-configure: error: Package requirements (libfprint > 0.1.0) were not met:
-
-No package 'libfprint' found
-```
-
-**Metadata**
-https://github.com/NixOS/nixpkgs-channels/commit/7184df6beb88c4f5f3186e5b73d5437a3461ceaf
-
-Maintainer information:
-cc @Elyhaka @abbradar
-Why not revert #74656 until #75435 is done?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77778
+Delete `longDescription` since it's empty :).
