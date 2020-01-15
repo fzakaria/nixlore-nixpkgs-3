@@ -1,33 +1,39 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
-Date: Wed, 15 Jan 2020 11:51:40 +0000
-Message-ID: <77752@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] maintainers: add oxalica
+Date: Wed, 15 Jan 2020 11:51:41 +0000
+Message-ID: <77752.patch.5a8777ae5055@nixpkgs.nixlore.dev>
+In-Reply-To: <77752@nixpkgs.nixlore.dev>
+References: <77752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752/commits/5a8777ae505512bacf37f4bb68631289fb8a9031
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add rust-analyzer, an experimental modular compiler frontend for the Rust language.
-Also add the vscode extension.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77752
-base-commit: 39247f8d04c04b3ee629a1f85aeedd582bf41cac
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 598616c3ba91..de96a3f97019 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5452,6 +5452,16 @@
+     githubId = 108072;
+     name = "Slawomir Gonet";
+   };
++  oxalica = {
++    email = "oxalicc@pm.me";
++    github = "oxalica";
++    githubId = 14816024;
++    name = "oxalica";
++    keys = [{
++      longkeyid = "rsa4096/0xCED392DE0C483D00";
++      fingerprint = "5CB0 E9E5 D5D5 71F5 7F54  0FEA CED3 92DE 0C48 3D00";
++    }];
++  };
+   oxij = {
+     email = "oxij@oxij.org";
+     github = "oxij";
