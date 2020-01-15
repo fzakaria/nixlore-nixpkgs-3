@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Replace short URL from #63103 with full URL.
-Date: Wed, 15 Jan 2020 14:05:14 +0000
-Message-ID: <77768.rc366891810@nixpkgs.nixlore.dev>
-In-Reply-To: <77768.patch.370efefd8cff@nixpkgs.nixlore.dev>
-References: <77768@nixpkgs.nixlore.dev> <77768.patch.370efefd8cff@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2020 14:07:10 +0000
+Message-ID: <77768.rc366892859@nixpkgs.nixlore.dev>
+In-Reply-To: <77768.rc366891810@nixpkgs.nixlore.dev>
+References: <77768@nixpkgs.nixlore.dev> <77768.rc366891810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77768#discussion_r366891810
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77768#discussion_r366892859
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -                See https://git.io/fj2zm for more information.
 > +                See https://github.com/NixOS/nixpkgs/pull/63103 for more information.
 
-Should we wrap this at `more`?
+I thought about it, but decided instead to go with the idea that the original author intended there to be one full sentence per line. (The templated bits in the displayed message often greatly exceed the line length of the line I added.)
