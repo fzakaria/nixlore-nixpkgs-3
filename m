@@ -1,32 +1,37 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo-font: 0.40 -> 0.41
-Date: Wed, 15 Jan 2020 03:36:04 +0000
-Message-ID: <77716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo-font: 0.40 -> 0.41
+Date: Wed, 15 Jan 2020 03:36:05 +0000
+Message-ID: <77716.patch.c7abf06d2096@nixpkgs.nixlore.dev>
+In-Reply-To: <77716@nixpkgs.nixlore.dev>
+References: <77716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77716/commits/c7abf06d2096b1f959bc22c6d1c02b30af64a439
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Changelog: https://github.com/jenskutilek/sudo-font/releases/tag/v0.41
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77716
-base-commit: 6f545410b593a0d1b78806aa878f95ee3f3d4a4a
+ pkgs/data/fonts/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/sudo/default.nix b/pkgs/data/fonts/sudo/default.nix
+index 359139ec9c67..3906353d82b8 100644
+--- a/pkgs/data/fonts/sudo/default.nix
++++ b/pkgs/data/fonts/sudo/default.nix
+@@ -1,11 +1,11 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "0.40";
++  version = "0.41";
+ in fetchzip {
+   name = "sudo-font-${version}";
+   url = "https://github.com/jenskutilek/sudo-font/releases/download/v${version}/sudo.zip";
+-  sha256 = "1nf025sjps4yysf6zkns5fzjgls6xdpifh7bz4ray9x8h5pz0z64";
++  sha256 = "055sz9jg3fg7ypk9nia4dl9haaaq3w8zx5c2cdi3iq9kj8k5gg53";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts/truetype/
