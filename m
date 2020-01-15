@@ -1,31 +1,62 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "magenbluten" <magenbluten@emptyspac.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/94] Staging next
-Date: Wed, 15 Jan 2020 08:48:30 +0000
-Message-ID: <77739@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/94] linux config: add support for xdp sockets and ebpf jit
+Date: Wed, 15 Jan 2020 08:48:31 +0000
+Message-ID: <77739.patch.af808bd826c5@nixpkgs.nixlore.dev>
+In-Reply-To: <77739@nixpkgs.nixlore.dev>
+References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/af808bd826c54b13a39e6538d7b5b655de0f3ae3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+xdp socket support (AF_XDP) is the new way of implementing high
+performance networking on linux. on arch linux and debian this is
+already enabled (checked via the links from the nixos manual).
 
-###### Things done
+moreover, these flags are suggested by the bpf documentation at cilium:
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+https://cilium.readthedocs.io/en/latest/bpf/#compiling-the-kernel
 
+additionally the flag `BPF_JIT_ALWAYS_ON` on was suggested to help
+spectre attack mitigations:
+
+https://github.com/torvalds/linux/commit/290af86629b25ffd1ed6232c4e9107da031705cb
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77739
-base-commit: e328078fe0867c432be6f14bc200f9932617783e
+ pkgs/os-specific/linux/kernel/common-config.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 736e872f1baf..f3b9cce2ff4d 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -24,6 +24,13 @@ let
+   # configuration items have to be part of a subattrs
+   flattenKConf =  nested: mapAttrs (_: head) (zipAttrs (attrValues nested));
+ 
++  whenPlatformHasEBPFJit =
++    mkIf (stdenv.hostPlatform.isAarch32 ||
++          stdenv.hostPlatform.isAarch64 ||
++          stdenv.hostPlatform.isx86_64 ||
++          (stdenv.hostPlatform.isPowerPC && stdenv.hostPlatform.is64bit) ||
++          (stdenv.hostPlatform.isMips && stdenv.hostPlatform.is64bit));
++
+   options = {
+ 
+     debug = {
+@@ -106,7 +113,12 @@ let
+       IP_DCCP_CCID3      = no; # experimental
+       CLS_U32_PERF       = yes;
+       CLS_U32_MARK       = yes;
+-      BPF_JIT            = mkIf (stdenv.hostPlatform.system == "x86_64-linux") yes;
++      BPF_JIT            = whenPlatformHasEBPFJit yes;
++      BPF_JIT_ALWAYS_ON  = whenPlatformHasEBPFJit yes;
++      HAVE_EBPF_JIT      = whenPlatformHasEBPFJit yes;
++      BPF_STREAM_PARSER  = whenAtLeast "4.19" yes;
++      XDP_SOCKETS        = whenAtLeast "4.19" yes;
++      XDP_SOCKETS_DIAG   = whenAtLeast "4.19" yes;
+       WAN                = yes;
+       # Required by systemd per-cgroup firewalling
+       CGROUP_BPF                  = option yes;
