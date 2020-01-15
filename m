@@ -1,33 +1,32 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mu: fixed incorrect substitution
-Date: Wed, 15 Jan 2020 14:55:29 +0000
-Message-ID: <77770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mu: fixed incorrect substitution
+Date: Wed, 15 Jan 2020 14:55:30 +0000
+Message-ID: <77770.patch.f7df6374736a@nixpkgs.nixlore.dev>
+In-Reply-To: <77770@nixpkgs.nixlore.dev>
+References: <77770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77770/commits/f7df6374736a4700cf8b09dbcafb3b9fa26e600a
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The string to substitute was wrong.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77770
-base-commit: fb06094ae36f9efd63453f7e90ff67ef7243f4bf
+ pkgs/tools/networking/mu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
+index 6c2a42e3a242..cdd954e19758 100644
+--- a/pkgs/tools/networking/mu/default.nix
++++ b/pkgs/tools/networking/mu/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+     # We install msg2pdf to bin/msg2pdf, fix its location in elisp
+     substituteInPlace mu4e/mu4e-actions.el \
+-      --replace "/toys/msg2pdf/msg2pdf" "/bin/msg2pdf"
++      --replace "/toys/msg2pdf/" "/bin/"
+   '';
+ 
+   # Install mug and msg2pdf
