@@ -1,95 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nmap: fix zenmap, reduce vendored libraries
-Date: Wed, 15 Jan 2020 11:54:53 +0000
-Message-ID: <77753.patch.c08aa3c2a8d6@nixpkgs.nixlore.dev>
-In-Reply-To: <77753@nixpkgs.nixlore.dev>
-References: <77753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] signal-desktop: 1.29.3 -> 1.29.4 (backport)
+Date: Wed, 15 Jan 2020 12:17:57 +0000
+Message-ID: <77754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77753/commits/c08aa3c2a8d66acefcc7784a016af64100fcc580
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77754
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nmap/default.nix | 43 ++++++++++++----------------
- 1 file changed, 18 insertions(+), 25 deletions(-)
+Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v1.29.4
+(cherry picked from commit 0e817dacd8e5be6cb4f5517308fd031ff1f3551e)
+Reason: Avoid an expired (unusable) release in the stable release
+(Signal-Desktop releases expire after 90 days).
 
-diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
-index 1b66dab35c8f..f88c533d71d3 100644
---- a/pkgs/tools/security/nmap/default.nix
-+++ b/pkgs/tools/security/nmap/default.nix
-@@ -1,24 +1,16 @@
- { stdenv, fetchurl, fetchpatch, libpcap, pkgconfig, openssl, lua5_3
-+, pcre, liblinear, libssh2
- , graphicalSupport ? false
- , libX11 ? null
- , gtk2 ? null
--, withPython ? false # required for the `ndiff` binary
--, python2Packages ? null
-+, python2 ? null
- , makeWrapper ? null
- , withLua ? true
- }:
- 
--assert withPython -> python2Packages != null;
--
- with stdenv.lib;
- 
--let
--
--  # Zenmap (the graphical program) also requires Python,
--  # so automatically enable pythonSupport if graphicalSupport is requested.
--  pythonSupport = withPython || graphicalSupport;
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "nmap${optionalString graphicalSupport "-graphical"}-${version}";
-   version = "7.80";
- 
-@@ -48,10 +40,7 @@ in stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     (if withLua then "--with-liblua=${lua5_3}" else "--without-liblua")
--  ]
--    ++ optional (!pythonSupport) "--without-ndiff"
--    ++ optional (!graphicalSupport) "--without-zenmap"
--    ;
-+  ] ++ optionals (!graphicalSupport) [ "--without-ndiff" "--without-zenmap" ];
- 
-   makeFlags = optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-     "AR=${stdenv.cc.bintools.targetPrefix}ar"
-@@ -59,18 +48,22 @@ in stdenv.mkDerivation rec {
-     "CC=${stdenv.cc.targetPrefix}gcc"
-   ];
- 
--  postInstall = optionalString pythonSupport ''
--      wrapProgram $out/bin/ndiff --prefix PYTHONPATH : "$(toPythonPath $out)" --prefix PYTHONPATH : "$PYTHONPATH"
--  '' + optionalString graphicalSupport ''
--      wrapProgram $out/bin/zenmap --prefix PYTHONPATH : "$(toPythonPath $out)" --prefix PYTHONPATH : "$PYTHONPATH" --prefix PYTHONPATH : $(toPythonPath $pygtk)/gtk-2.0 --prefix PYTHONPATH : $(toPythonPath $pygobject)/gtk-2.0 --prefix PYTHONPATH : $(toPythonPath $pycairo)/gtk-2.0
-+  pythonPath = with python2.pkgs; optionals graphicalSupport  [
-+    pygtk pysqlite pygobject2 pycairo
-+  ];
-+
-+  nativeBuildInputs = [ pkgconfig ] ++ optionals graphicalSupport [ python2.pkgs.wrapPython ];
-+  buildInputs = [ pcre liblinear libssh2 libpcap openssl ] ++ optionals graphicalSupport (with python2.pkgs; [
-+    python2 libX11 gtk2
-+  ]);
-+
-+  postInstall = optionalString graphicalSupport ''
-+    buildPythonPath "$out $pythonPath"
-+    patchPythonScript $out/bin/ndiff
-+    patchPythonScript $out/bin/zenmap
-   '';
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = with python2Packages; [ libpcap openssl ]
--    ++ optionals pythonSupport [ makeWrapper python ]
--    ++ optionals graphicalSupport [
--      libX11 gtk2 pygtk pysqlite pygobject2 pycairo
--    ];
-+  enableParallelBuilding = true;
- 
-   doCheck = false; # fails 3 tests, probably needs the net
- 
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77754
+base-commit: e5874d024a29b2116eb263f430975710057cc07d
