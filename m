@@ -1,46 +1,17 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] use wrapQtAppsHook in xygrib
-Date: Wed, 15 Jan 2020 15:14:51 +0000
-Message-ID: <77772.patch.1ab7f242c564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Merge pull request #77772 from x123/x123-add-qt-wrap-xygrib
+Date: Wed, 15 Jan 2020 15:24:12 +0000
+Message-ID: <77772.r343299896@nixpkgs.nixlore.dev>
 In-Reply-To: <77772@nixpkgs.nixlore.dev>
 References: <77772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77772/commits/1ab7f242c564aa16734e833f20fa54cb00cd31a2
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77772#pullrequestreview-343299896
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xygrib/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/xygrib/default.nix b/pkgs/applications/misc/xygrib/default.nix
-index 4f1ecbaf8b3c..c7f449d97cdb 100644
---- a/pkgs/applications/misc/xygrib/default.nix
-+++ b/pkgs/applications/misc/xygrib/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, bzip2, qtbase, qttools, libnova, proj, libpng, openjpeg } :
-+{ stdenv, fetchFromGitHub, wrapQtAppsHook, cmake, bzip2, qtbase, qttools, libnova, proj, libpng, openjpeg } :
- 
- stdenv.mkDerivation rec {
-   version = "1.2.6.1";
-@@ -11,13 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0xzsm8pr0zjk3f8j880fg5n82jyxn8xf1330qmmq1fqv7rsrg9ia";
-   };
- 
--  nativeBuildInputs = [ cmake qttools ];
-+  nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
-   buildInputs = [ bzip2 qtbase libnova proj openjpeg libpng ];
-   cmakeFlags = [ "-DOPENJPEG_INCLUDE_DIR=${openjpeg.dev}/include/openjpeg-2.3" ];
- 
-   postInstall = ''
--    mkdir $out/bin
--    ln -s $out/XyGrib/XyGrib $out/bin/XyGrib
-+    wrapQtApp $out/XyGrib/XyGrib
-+    mkdir -p $out/bin
-+    ln -s $out/XyGrib/XyGrib $out/bin/xygrib
-   '';
- 
-   meta = with stdenv.lib; {
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
