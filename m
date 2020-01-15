@@ -1,17 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: build some unfree packages locally
-Date: Tue, 14 Jan 2020 19:58:12 +0000
-Message-ID: <68627.c574346221@nixpkgs.nixlore.dev>
-In-Reply-To: <68627@nixpkgs.nixlore.dev>
-References: <68627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Flake support
+Date: Wed, 15 Jan 2020 19:23:04 +0000
+Message-ID: <68897.rc367061295@nixpkgs.nixlore.dev>
+In-Reply-To: <68897.rc324730079@nixpkgs.nixlore.dev>
+References: <68897@nixpkgs.nixlore.dev> <68897.rc324730079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68627#issuecomment-574346221
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#discussion_r367061295
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->But then all JetBrains packages should have `preferLocalBuild`.
+> diff --git a/flake.nix b/flake.nix
+> @@ -0,0 +1,50 @@
+> +{
+> +  epoch = 201909;
+> +
+> +  description = "A collection of packages for the Nix package manager";
+> +
+> +  outputs = { self }:
+> +    let
+> +      pkgs = import ./. { system = "x86_64-linux"; };
 
-Probably so. I guess this flag is added whenever someone is annoyed enough by something they use…
+Nope, not in pure evaluation mode.
+
+```
+$ nix eval "(builtins.currentSystem)"
+error: attribute 'currentSystem' missing, at (string):1:2
+$ nix eval --impure "(builtins.currentSystem)"
+"x86_64-linux"
+```
