@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doodle: 0.7.0 -> 0.7.1
-Date: Wed, 15 Jan 2020 11:02:24 +0000
-Message-ID: <77751.patch.1ed242a3a230@nixpkgs.nixlore.dev>
-In-Reply-To: <77751@nixpkgs.nixlore.dev>
-References: <77751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.dconf-editor: 3.34.2 -> 3.34.3
+Date: Wed, 15 Jan 2020 11:11:20 +0000
+Message-ID: <77743.c574613262@nixpkgs.nixlore.dev>
+In-Reply-To: <77743@nixpkgs.nixlore.dev>
+References: <77743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77751/commits/1ed242a3a2307457f03b8a7f820ec4089de9e583
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77743#issuecomment-574613262
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/search/doodle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/search/doodle/default.nix b/pkgs/applications/search/doodle/default.nix
-index ba9fbee5d969..9d1da21492a2 100644
---- a/pkgs/applications/search/doodle/default.nix
-+++ b/pkgs/applications/search/doodle/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, libextractor, gettext }:
- 
- stdenv.mkDerivation rec {
--  name = "doodle-0.7.0";
-+  name = "doodle-0.7.1";
- 
-   buildInputs = [ libextractor gettext ];
- 
-   src = fetchurl {
-     url = "https://grothoff.org/christian/doodle/download/${name}.tar.gz";
--    sha256 = "0ayx5q7chzll9sv3miq35xl36r629cvgdzphf379kxzlzhjldy3j";
-+    sha256 = "086va4q8swiablv5x72yikrdh5swhy7kzmg5wlszi5a7vjya29xw";
-   };
- 
-   meta = {
+Only translations: https://gitlab.gnome.org/GNOME/dconf-editor/blob/ac2cb3964920924504544804c515d850b905ac16/NEWS
