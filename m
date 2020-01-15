@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fpart: 1.1.0 -> 1.2.0
-Date: Wed, 15 Jan 2020 14:00:45 +0000
-Message-ID: <77767.patch.654ecd4c77f6@nixpkgs.nixlore.dev>
-In-Reply-To: <77767@nixpkgs.nixlore.dev>
-References: <77767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Replace short URL from #63103 with full URL.
+Date: Wed, 15 Jan 2020 14:04:34 +0000
+Message-ID: <77768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77767/commits/654ecd4c77f620d3cca6038f6655bf0141df48cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77768
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fpart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's polite to show a user where a URL is taking them before they follow it. Also, the message is already (helpfully) verbose, so there's not much benefit in using a shortener in the first place.
 
-diff --git a/pkgs/tools/misc/fpart/default.nix b/pkgs/tools/misc/fpart/default.nix
-index 563152cc10df..8778b6ba3d82 100644
---- a/pkgs/tools/misc/fpart/default.nix
-+++ b/pkgs/tools/misc/fpart/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fpart";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "martymac";
-     repo = "fpart";
-     rev = "${pname}-${version}";
--    sha256 = "0h3mqc1xj5j2z8s8g3pvvpbjs6x74dj8niyh3p2ymla35kbzskf4";
-+    sha256 = "17zm3cgp3f2plynqhj8a0hbma5rvawrx5kqygjqyynn7cljv458v";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+This change also makes the documentation consistent with existing practice when referring to GitHub pull requests in user-visible strings; see, for example:
+
+https://github.com/NixOS/nixpkgs/blob/cd6ac55fb1b4dc75418550cdd75edc8522bf1e9b/pkgs/top-level/all-packages.nix#L25036
+
+https://github.com/NixOS/nixpkgs/blob/273ec2332283bab059e1c665a65effe48ed59aa1/pkgs/development/libraries/jasper/default.nix#L47
+
+https://github.com/NixOS/nixpkgs/blob/0107ee8c322e57cdb2ebcc1c9c4286ff7db53d5c/pkgs/applications/networking/mailreaders/mailpile/default.nix#L49
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77768
+base-commit: cd6ac55fb1b4dc75418550cdd75edc8522bf1e9b
