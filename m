@@ -1,15 +1,45 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/94] Merge pull request #77051 from lblasc/bison2
-Date: Wed, 15 Jan 2020 08:49:39 +0000
-Message-ID: <77739.patch.eb90191e9ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/94] python3.pkgs.python-dbusmock: 0.18.3 -> 0.19
+Date: Wed, 15 Jan 2020 08:49:40 +0000
+Message-ID: <77739.patch.c17b04c48bce@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/eb90191e9ed7e319d9d1308ad2fdad556b545268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/c17b04c48bce6a9d21d1e82a4321a48c68e85035
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eb90191e9ed7e319d9d1308ad2fdad556b545268 is a merge and has no patch of its own.]
+---
+ .../python-modules/python-dbusmock/default.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
+index 57f6fd7bf676..9cfc68dee465 100644
+--- a/pkgs/development/python-modules/python-dbusmock/default.nix
++++ b/pkgs/development/python-modules/python-dbusmock/default.nix
+@@ -1,15 +1,17 @@
+-{ lib, buildPythonPackage, fetchPypi, runtimeShell,
++{ lib, buildPythonPackage, fetchFromGitHub, runtimeShell,
+   nose, dbus, dbus-python, pygobject3,
+   which, pyflakes, pycodestyle, bluez, networkmanager
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-dbusmock";
+-  version = "0.18.3";
++  version = "0.19";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "994a178268b6d74aeb158c0f155cd141e9a0cfae14226a764cd022c4949fe242";
++  src = fetchFromGitHub {
++    owner = "martinpitt";
++    repo = pname;
++    rev = version;
++    sha256 = "09j338lmrjabbd3fpajr4piz4r20sl33030szfsqfzlwrrmvkyi0";
+   };
+ 
+   prePatch = ''
