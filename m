@@ -1,24 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: 2015-11-09 -> 2019-02-07
-Date: Wed, 15 Jan 2020 03:09:04 +0000
-Message-ID: <77703.rc366678195@nixpkgs.nixlore.dev>
-In-Reply-To: <77703.patch.13555cb1ceb5@nixpkgs.nixlore.dev>
-References: <77703@nixpkgs.nixlore.dev> <77703.patch.13555cb1ceb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.12.0 -> 1.13.1
+Date: Wed, 15 Jan 2020 03:26:34 +0000
+Message-ID: <77715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77703#discussion_r366678195
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77715
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-> @@ -1,26 +1,26 @@
-> -{ stdenv, fetchFromGitHub, fetchurl, nasm, perl, python, libuuid, mtools, makeWrapper }:
-> +{ stdenv, fetchFromRepoOrCz, fetchurl, nasm, perl, python3, libuuid, mtools, makeWrapper }:
->  
->  stdenv.mkDerivation {
-> -  name = "syslinux-2015-11-09";
-> +  name = "syslinux-2019-02-06";
+###### Motivation for this change
+Changelog:
+- https://github.com/containers/buildah/releases/tag/v1.13.0
+- https://github.com/containers/buildah/releases/tag/v1.13.1
 
-[`05ac953c23f90b2328d393f7eecde96e41aed067`](https://repo.or.cz/syslinux.git/commit/05ac953c23f90b2328d393f7eecde96e41aed067) is `2019-02-20`
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77715
+base-commit: 6f545410b593a0d1b78806aa878f95ee3f3d4a4a
