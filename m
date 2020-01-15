@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/81] Vacation PR: multi-paged, styled, searchable docs with wrapper tooling and epubs for NixOS and Nixpkgs
-Date: Mon, 13 Jan 2020 10:46:22 +0000
-Message-ID: <68020.c573603619@nixpkgs.nixlore.dev>
-In-Reply-To: <68020@nixpkgs.nixlore.dev>
-References: <68020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fail2ban: 0.10.5 -> 0.11.1
+Date: Wed, 15 Jan 2020 06:25:39 +0000
+Message-ID: <67931.c574515562@nixpkgs.nixlore.dev>
+In-Reply-To: <67931@nixpkgs.nixlore.dev>
+References: <67931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68020#issuecomment-573603619
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67931#issuecomment-574515562
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc is it known why xslt is too slow. Could be there a switch that only generates the expensive variant for nixos.org and not for local use?
+сс @Mic92 @edolstra @lovek323 @fpletz
