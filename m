@@ -1,29 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
-Date: Wed, 15 Jan 2020 09:27:32 +0000
-Message-ID: <75827.rc366770219@nixpkgs.nixlore.dev>
-In-Reply-To: <75827.patch.ecef2975e342@nixpkgs.nixlore.dev>
-References: <75827@nixpkgs.nixlore.dev> <75827.patch.ecef2975e342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
+Date: Wed, 15 Jan 2020 14:29:34 +0000
+Message-ID: <75584.rc366905104@nixpkgs.nixlore.dev>
+In-Reply-To: <75584@nixpkgs.nixlore.dev>
+References: <75584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r366770219
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#discussion_r366905104
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -122,18 +120,28 @@ in buildPythonPackage rec {
+> diff --git a/lib/settings-formats.nix b/lib/settings-formats.nix
+> @@ -0,0 +1,138 @@
 > [...]
->    '';
->  
-> +  # Use pytorch's custom configurations
-> +  dontUseCmakeConfigure = true;
+> +    });
+> +  */
 > +
-> +  BUILD_NAMEDTENSOR = true;
-> +  BUILD_DOCS = buildDocs;
-> +  USE_MKLDNN = mklSupport;
+> +  json = rec {
+> +
+> +    empty = { _nixos_empty_json_value =
+> +      throw ("You tried to access an option value of type json that is empty. "
+> +        + "Use `lib.formats.json.get` on the value before using it.");
 
-It seems that `mkl`, `mklSupport` and MKLDNN are entangled in this derivation. However, it is possible to build MKLDNN without MKL. MKDNN *can* use an external BLAS implementation, which can be MKL.
-
-So, it seems that there should be a separate `mklDnnSupport` flag, which should probably be set to `true` by default?
+It might be a good idea to only have a single empty value for all
