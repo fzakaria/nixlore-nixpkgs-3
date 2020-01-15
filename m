@@ -1,37 +1,26 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vit: fix check phase
-Date: Wed, 15 Jan 2020 18:18:15 +0000
-Message-ID: <77781.patch.404412e28c2a@nixpkgs.nixlore.dev>
-In-Reply-To: <77781@nixpkgs.nixlore.dev>
-References: <77781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
+Date: Wed, 15 Jan 2020 18:20:17 +0000
+Message-ID: <77714.rc367032325@nixpkgs.nixlore.dev>
+In-Reply-To: <77714.patch.22ffa0f01516@nixpkgs.nixlore.dev>
+References: <77714@nixpkgs.nixlore.dev> <77714.patch.22ffa0f01516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77781/commits/404412e28c2ad43976ad3b3ab9fe9fe0ba3ed4cb
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#discussion_r367032325
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/vit/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+> @@ -3,14 +3,17 @@
+>  , freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
+>  , pytestrunner
+>  , pytest
+> +, isPy3k
+>  }:
 
-diff --git a/pkgs/applications/misc/vit/default.nix b/pkgs/applications/misc/vit/default.nix
-index 9953af19d90d..cb71ec1524b8 100644
---- a/pkgs/applications/misc/vit/default.nix
-+++ b/pkgs/applications/misc/vit/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , python3Packages
-+, glibcLocales
- , taskwarrior }:
- 
- with python3Packages;
-@@ -20,6 +21,7 @@ buildPythonApplication rec {
-     tzlocal
-     urwid
-   ];
-+  checkInputs = [ glibcLocales ];
- 
-   makeWrapperArgs = [ "--suffix" "PATH" ":" "${taskwarrior}/bin" ];
- 
+```suggestion
+}:
+
+```
