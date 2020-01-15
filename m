@@ -1,60 +1,40 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/94] pythonPackages.pycodestyle: improve tests
-Date: Wed, 15 Jan 2020 08:48:54 +0000
-Message-ID: <77739.patch.55e980e03177@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/94] mesa: 19.3.1 -> 19.3.2
+Date: Wed, 15 Jan 2020 08:48:55 +0000
+Message-ID: <77739.patch.a6298636a6dc@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/55e980e031774559051c0593de375b9481bab45f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/a6298636a6dc0da25e4b3480ce82c6205165c1ab
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- This commit adjust the tests to the ones that are found in the
-  tox.ini file for the specified version of the module
-- This means we'll have 3 tests in adition to the default one
 ---
- .../python-modules/pycodestyle/default.nix    | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
-index 286f42e2f30b..acaf78cc4d29 100644
---- a/pkgs/development/python-modules/pycodestyle/default.nix
-+++ b/pkgs/development/python-modules/pycodestyle/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ buildPythonPackage
-+, fetchPypi
-+, lib
-+}:
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 761d6594bd01..c041507b2ec5 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -27,7 +27,7 @@
+ with stdenv.lib;
  
- buildPythonPackage rec {
-   pname = "pycodestyle";
-@@ -6,13 +9,23 @@ buildPythonPackage rec {
+ let
+-  version = "19.3.1";
++  version = "19.3.2";
+   branch  = versions.major version;
+ in
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e40a936c9a450ad81df37f549d676d127b1b66000a6c500caa2b085bc0ca976c";
-+    sha256 = "0v4prb05n21bm8650v0a01k1nyqjdmkrsm3zycfxh2j5k9n962p4";
+@@ -42,7 +42,7 @@ stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "0ndfpqry08s74yw4x3ydyhim6v4ywg0b4yhaazq7zaankjv1v5fd";
++    sha256 = "1hg1gvcwvayksrdh9z8rfz66h3z1ffspmm2qgyy2nd8n8qrfwfjf";
    };
  
-+  # https://github.com/PyCQA/pycodestyle/blob/2.5.0/tox.ini#L14
-+  checkPhase = ''
-+    python pycodestyle.py --max-doc-length=72 --testsuite testsuite
-+    python pycodestyle.py --statistics pycodestyle.py
-+    python pycodestyle.py --max-doc-length=72 --doctest
-+    python setup.py test
-+  '';
-+
-   meta = with lib; {
-     description = "Python style guide checker (formerly called pep8)";
-     homepage = https://pycodestyle.readthedocs.io;
-     license = licenses.mit;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [
-+      kamadorueda
-+    ];
-   };
- }
+   prePatch = "patchShebangs .";
