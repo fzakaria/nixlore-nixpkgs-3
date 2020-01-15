@@ -1,15 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/94] Merge pull request #76205 from worldofpeace/network-manager/update
-Date: Wed, 15 Jan 2020 08:49:43 +0000
-Message-ID: <77739.patch.470037f15f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/94] btrfs-progs: 5.4 -> 5.4.1
+Date: Wed, 15 Jan 2020 08:49:44 +0000
+Message-ID: <77739.patch.0e7417e49ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/470037f15f373d43c0885e074ef643c6187af5e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/0e7417e49ab912c068af036e23c47b747deba4a8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 470037f15f373d43c0885e074ef643c6187af5e9 is a merge and has no patch of its own.]
+---
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index 1da8470280b8..e3545315d6f7 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "btrfs-progs";
+-  version = "5.4";
++  version = "5.4.1";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+-    sha256 = "1ykhasv0jc3qi3xrm5841mzkmlbkjw6rm70gl4aww90jj6ak55qg";
++    sha256 = "0scxg9p6z0wss92gmv5a8yxdmr8x449kb5v3bfnvs26n92r7zq7k";
+   };
+ 
+   nativeBuildInputs = [
