@@ -1,36 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow: undefined symbols in python3.7/site-packages/tensorflow_core/contrib/tensor_forest/python/ops/_model_ops.so
-Date: Wed, 15 Jan 2020 14:35:39 +0000
-Message-ID: <77626.c574686786@nixpkgs.nixlore.dev>
-In-Reply-To: <77626@nixpkgs.nixlore.dev>
-References: <77626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: 1.0.3 -> 2.0.0
+Date: Wed, 15 Jan 2020 14:40:23 +0000
+Message-ID: <77722.c574688900@nixpkgs.nixlore.dev>
+In-Reply-To: <77722@nixpkgs.nixlore.dev>
+References: <77722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77626#issuecomment-574686786
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77722#issuecomment-574688900
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bisect run just finished;
-```
-3c3ac19c43ef1b8b7459f9da1d0d5bd8fcc42fda is the first bad commit
-commit 3c3ac19c43ef1b8b7459f9da1d0d5bd8fcc42fda           
-Author: Roger Qiu <roger.qiu@polyhack.io>      
-Date:   Thu Jan 24 15:44:34 2019 +1100           
-                                                          
-    dvc: init at 0.24.3                                   
-                             
- .../version-management/dvc/default.nix             | 65 ++++++++++++++++++++++
- .../version-management/dvc/dvc-daemon.patch        | 21 +++++++
- pkgs/top-level/all-packages.nix                    |  9 +++
- 3 files changed, 95 insertions(+)               
- create mode 100644 pkgs/applications/version-management/dvc/default.nix
- create mode 100644 pkgs/applications/version-management/dvc/dvc-daemon.patch
-bisect run success   
-```
-The bisect log and the test script that I used are here:
-https://gist.github.com/andir/f4aec736acb7c1c25d98bd8b46de8918
-Note: There were a bazillion commits on which the tensorflow package couldn't even be built. So it might be a totally different change.
+> Does it change our test phase? Maybe there is more or better testing available.
 
-I just realized that somewhere python36 was beind marked as unsupported for tensorflow and that I wasn't building the proper python package in the build step in my script. I'll rerun this with slightly adjusted parameters to see what that yields. Hopefully most intermediate results will still be cached..
+I would guess it only affects people using the pypi package (like if we used fetchPypi instead of fetchFromGitHub). We currently got tests running from the `tests` folder when building the package.
+
+But it seems we can remove the disabledTests. `test_current_version` doesn't seem to exist anymore and `test_error` seems to pass.
+
+`tests/test_docs.py` seems to be skipped even with `export PATH=${docutils}/bin:$PATH`.
