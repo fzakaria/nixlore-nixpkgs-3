@@ -1,31 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/94] systemd: fix version after update to 243.4 (#76134)
-Date: Wed, 15 Jan 2020 08:48:38 +0000
-Message-ID: <77739.patch.2fa60a65657f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/94] srtp: 2.2.0 -> 2.3.0
+Date: Wed, 15 Jan 2020 08:48:39 +0000
+Message-ID: <77739.patch.f17b4f264d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/2fa60a65657fb7c07d19c24fbc7694c655337910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/f17b4f264d3ef927dea344ce5e214c1364a3e65e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/srtp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 214c9b75cea1..2f8f898ceafe 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -30,7 +30,7 @@ let gnupg-minimal = gnupg.override {
-   bzip2 = null;
- };
- in stdenv.mkDerivation {
--  version = "243.3";
-+  version = "243.4";
-   pname = "systemd";
+diff --git a/pkgs/development/libraries/srtp/default.nix b/pkgs/development/libraries/srtp/default.nix
+index 129d57904d1e..a906939f529b 100644
+--- a/pkgs/development/libraries/srtp/default.nix
++++ b/pkgs/development/libraries/srtp/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "libsrtp";
+-  version = "2.2.0";
++  version = "2.3.0";
  
-   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
+   src = fetchFromGitHub {
+     owner = "cisco";
+     repo = "libsrtp";
+     rev = "v${version}";
+-    sha256 = "1ac7xs1djb03j131f1gmqyfmrplblid9qqyxahs0shdy707r5ll6";
++    sha256 = "1f7i3jdh1wzdv7zjlz7gs3xw5jqig9zw8z9awsqqcp54f94xdpvd";
+   };
+ 
+   outputs = [ "out" "dev" ];
