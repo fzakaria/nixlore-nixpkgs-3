@@ -1,12 +1,12 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] luaPackages.cassowary: init at 2.2-1
-Date: Wed, 15 Jan 2020 08:44:26 +0000
-Message-ID: <77738.patch.0b2a15fdddd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] luaPackages.cosmo: init at 16.06.04-1
+Date: Wed, 15 Jan 2020 08:44:27 +0000
+Message-ID: <77738.patch.7d64380b6b03@nixpkgs.nixlore.dev>
 In-Reply-To: <77738@nixpkgs.nixlore.dev>
 References: <77738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77738/commits/0b2a15fdddd0494b2bfebef80d975bdd6eeb351f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77738/commits/7d64380b6b032323e6bd1378d599410f73f1c409
 X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,42 +18,42 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 18 insertions(+)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 01e3150ede13..62f9fa722d96 100644
+index 62f9fa722d96..cb934ae37525 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -6,6 +6,7 @@ basexx,,,,,
- binaryheap,,,,,vcunat
- bit32,,,,lua5_1,lblasc
- busted,,,,,
-+cassowary,,,,,marsam
+@@ -9,6 +9,7 @@ busted,,,,,
+ cassowary,,,,,marsam
  cjson,lua-cjson,,,,
  compat53,,,,,vcunat
++cosmo,,,,,marsam
  coxpcall,,,1.17.0-1,,
+ cqueues,,,,,vcunat
+ cyrussasl,,,,,vcunat
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index d95ce128b737..1090123416ef 100644
+index 1090123416ef..58af59c1971e 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -158,6 +158,23 @@ busted = buildLuarocksPackage {
+@@ -214,6 +214,23 @@ compat53 = buildLuarocksPackage {
      };
    };
  };
-+cassowary = buildLuarocksPackage {
-+  pname = "cassowary";
-+  version = "2.2-1";
++cosmo = buildLuarocksPackage {
++  pname = "cosmo";
++  version = "16.06.04-1";
 +
 +  src = fetchurl {
-+    url    = mirror://luarocks/cassowary-2.2-1.src.rock;
-+    sha256 = "0laghzk5jbap5rfd8sasnrdrbda649sfciarba8rhygm0qni1azy";
++    url    = mirror://luarocks/cosmo-16.06.04-1.src.rock;
++    sha256 = "1adrk74j0x1yzhy0xz9k80hphxdjvm09kpwpbx00sk3kic6db0ww";
 +  };
-+  propagatedBuildInputs = [ lua penlight ];
++  propagatedBuildInputs = [ lpeg ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/simoncozens/cassowary.lua";
-+    description = "The cassowary constraint solver.";
++    homepage = "http://cosmo.luaforge.net";
++    description = "Safe templates for Lua";
 +    maintainers = with maintainers; [ marsam ];
-+    license.fullName = "Apache 2";
++    license.fullName = "MIT/X11";
 +  };
 +};
- cjson = buildLuarocksPackage {
-   pname = "lua-cjson";
-   version = "2.1.0.6-1";
+ coxpcall = buildLuarocksPackage {
+   pname = "coxpcall";
+   version = "1.17.0-1";
