@@ -1,26 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/freeswitch: init
-Date: Wed, 15 Jan 2020 09:43:05 +0000
-Message-ID: <76821.rc366777675@nixpkgs.nixlore.dev>
-In-Reply-To: <76821.rc366068221@nixpkgs.nixlore.dev>
-References: <76821@nixpkgs.nixlore.dev> <76821.rc366068221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rakudo: 2017.01 -> 2020.01
+Date: Wed, 15 Jan 2020 10:24:04 +0000
+Message-ID: <76656.c574595251@nixpkgs.nixlore.dev>
+In-Reply-To: <76656@nixpkgs.nixlore.dev>
+References: <76656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76821#discussion_r366777675
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76656#issuecomment-574595251
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/freeswitch.nix b/nixos/modules/services/misc/freeswitch.nix
-> @@ -0,0 +1,102 @@
-> +{ config, lib, pkgs, ...}:
-> +with lib;
-> +let
-> +  cfg = config.services.freeswitch;
-> +  pkg = cfg.package;
-> +  configDirectory = pkgs.runCommand "freeswitch-config-d" { } ''
-> +    mkdir -p $out
-> +    cp -r ${cfg.configTemplate}/* $out
-
-Done.
+2020.01 is just around the corner, will bump when it is released.
