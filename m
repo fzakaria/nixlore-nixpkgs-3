@@ -1,33 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_openssl:_don=E2=80=99t_separate_debug_info_on_useLL?= =?utf-8?q?VM?=
-Date: Wed, 15 Jan 2020 18:17:14 +0000
-Message-ID: <77780@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_openssl:_don=E2=80=99t_separate_debug_info_on_useLL?= =?utf-8?q?VM?=
+Date: Wed, 15 Jan 2020 18:17:15 +0000
+Message-ID: <77780.patch.f23ad86d6f4f@nixpkgs.nixlore.dev>
+In-Reply-To: <77780@nixpkgs.nixlore.dev>
+References: <77780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77780/commits/f23ad86d6f4fd10a902278d6f23c4c5412ad69d5
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes #77779
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77780
-base-commit: 4872e65dfbfecf24d2a2ec606eb8c4eb277518fe
+ pkgs/development/libraries/openssl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 3016f025e9dc..0313e02484c4 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -36,7 +36,7 @@ let
+ 
+     outputs = [ "bin" "dev" "out" "man" ] ++ optional withDocs "doc";
+     setOutputFlags = false;
+-    separateDebugInfo = stdenv.cc.isGNU;
++    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
+ 
+     nativeBuildInputs = [ perl ];
+     buildInputs = stdenv.lib.optional withCryptodev cryptodev;
