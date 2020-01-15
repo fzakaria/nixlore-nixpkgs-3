@@ -1,21 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update mailman, postorius, and hyperkitty to their respective latest versions
-Date: Tue, 14 Jan 2020 22:45:56 +0000
-Message-ID: <75782.c574409725@nixpkgs.nixlore.dev>
-In-Reply-To: <75782@nixpkgs.nixlore.dev>
-References: <75782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
+Date: Wed, 15 Jan 2020 09:27:32 +0000
+Message-ID: <75827.rc366770219@nixpkgs.nixlore.dev>
+In-Reply-To: <75827.patch.ecef2975e342@nixpkgs.nixlore.dev>
+References: <75827@nixpkgs.nixlore.dev> <75827.patch.ecef2975e342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75782#issuecomment-574409725
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r366770219
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't forgot to add a comment to the patch describing what it's doing:
-```
-  # Fix for networkx 2.4, remove >1.3.1
-  fetchpatch ....
-```
+> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+> @@ -122,18 +120,28 @@ in buildPythonPackage rec {
+> [...]
+>    '';
+>  
+> +  # Use pytorch's custom configurations
+> +  dontUseCmakeConfigure = true;
+> +
+> +  BUILD_NAMEDTENSOR = true;
+> +  BUILD_DOCS = buildDocs;
+> +  USE_MKLDNN = mklSupport;
 
-Ironically, this is related to https://github.com/networkx/networkx/issues/3750
+It seems that `mkl`, `mklSupport` and MKLDNN are entangled in this derivation. However, it is possible to build MKLDNN without MKL. MKDNN *can* use an external BLAS implementation, which can be MKL.
+
+So, it seems that there should be a separate `mklDnnSupport` flag, which should probably be set to `true` by default?
