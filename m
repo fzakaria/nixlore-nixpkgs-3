@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swift: 5.0.2 -> 5.1.1
-Date: Tue, 14 Jan 2020 22:19:57 +0000
-Message-ID: <72120.r342877744@nixpkgs.nixlore.dev>
-In-Reply-To: <72120@nixpkgs.nixlore.dev>
-References: <72120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
+Date: Wed, 15 Jan 2020 02:19:54 +0000
+Message-ID: <72074.c574464521@nixpkgs.nixlore.dev>
+In-Reply-To: <72074@nixpkgs.nixlore.dev>
+References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72120#pullrequestreview-342877744
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-574464521
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff LGTM. However, the git history seems to have a lot of fixups. I don't expect this to just be a single commit, but it would be nice for a little consolidation.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches
-
-something like:
-```
-swift: refactor phase, patches, and docs
-swift: 5.0.2 -> 5.1.1
-swift: fix build and tests
-```
+https://discourse.nixos.org/t/avoiding-targets-of-past-treewide-fixes/5494/2
