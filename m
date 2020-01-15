@@ -1,32 +1,36 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "pstn" <philipp+ghpublic@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnunet: 0.12.1 -> 0.12.2
-Date: Wed, 15 Jan 2020 19:49:19 +0000
-Message-ID: <77785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnunet: 0.12.1 -> 0.12.2
+Date: Wed, 15 Jan 2020 19:49:20 +0000
+Message-ID: <77785.patch.15abc3231725@nixpkgs.nixlore.dev>
+In-Reply-To: <77785@nixpkgs.nixlore.dev>
+References: <77785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77785/commits/15abc32317255f9f6f3e1280ca998faa83521643
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Quick bump for the minor release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nixpkgs-review pr 77785`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77785
-base-commit: b713e97c304f3cdb567b62f90fd6c794da01bf47
+ pkgs/applications/networking/p2p/gnunet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/gnunet/default.nix b/pkgs/applications/networking/p2p/gnunet/default.nix
+index 5abee0108ec3..6771e6cbc45d 100644
+--- a/pkgs/applications/networking/p2p/gnunet/default.nix
++++ b/pkgs/applications/networking/p2p/gnunet/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnunet";
+-  version = "0.12.1";
++  version = "0.12.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gnunet/${pname}-${version}.tar.gz";
+-    sha256 = "0zhz3dd4mr6k7wlcxw2xclq8p8l4ia5nlg78dylyz6lbz96h2lsm";
++    sha256 = "1mwcy7fj1rpd39w7j7k3jdwlil5s889b2qlhfdggqmhigl28na5c";
+   };
+ 
+   enableParallelBuilding = true;
