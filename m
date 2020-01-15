@@ -1,61 +1,42 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bibata-cursors: 0.4.1 -> 0.4.2
-Date: Wed, 15 Jan 2020 17:19:51 +0000
-Message-ID: <77776.patch.b8eb54ff9e15@nixpkgs.nixlore.dev>
-In-Reply-To: <77776@nixpkgs.nixlore.dev>
-References: <77776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rosie init at unstable 2020-01-11
+Date: Wed, 15 Jan 2020 17:21:11 +0000
+Message-ID: <77777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77776/commits/b8eb54ff9e15768b70f5f84277a59d74af1abedf
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77777
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* py3+pillow, new deps, fix
-* drop sudo invocation (instead of gksu)
+###### Motivation for this change
+Packages request #73921. A supercharged alternative to regular expressions (regex), matching patterns against any input text.
 
-https://github.com/KaizIqbal/Bibata_Cursor/releases/tag/v0.4.2
-(although most of the notes are in the beta release tags)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+# Notes
+- Currently Rosie uses its own Lua, so I don't use luaPackages.callPackage (see https://gitlab.com/rosie-pattern-language/rosie/issues/111)
+- Using unstable branch currently, as it contains some fixes for Nix packaging (as a result of previously mentioned gitlab issue).
+- Not using fetchFromGitLab but fetchgit as we need to fetch the submodules
+- Editor plugins have some bugs:
+  - Emacs requires `(require 'rpl-mode)` before being able to `M-x rpl-mode`
+  - Not sure how/where vim plugins should be installed, I tried to replicate something like `vimPlugins.syntastic` in the output directory but couldn't get it to auto-load using `vim_configurable.customize` (neovim picks up package from `~/.nix-profile/share/nvim/site` when `nix-env -i`'d)
+
+(It pleases me that this is pull request 77777, just because it's the same digits.)
+
+Edit: fixes #73921
+
 ---
- pkgs/data/icons/bibata-cursors/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
-index a7a403726fa7..cfe65d80bd84 100644
---- a/pkgs/data/icons/bibata-cursors/default.nix
-+++ b/pkgs/data/icons/bibata-cursors/default.nix
-@@ -1,25 +1,28 @@
--{ stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen }:
-+{ stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen, python3 }:
- 
--stdenvNoCC.mkDerivation rec {
-+let
-+  py = python3.withPackages(ps: [ ps.pillow ]);
-+in stdenvNoCC.mkDerivation rec {
-   pname = "bibata-cursors";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "KaizIqbal";
-     repo = "Bibata_Cursor";
-     rev = "v${version}";
--    sha256 = "14gvpjp4gv0m59qr8wls7xs5yjx5llldyzack5kg5cg2mzk2nsml";
-+    sha256 = "1f7i5jkl21fvrr45zpcj40avkc7camjb1ddrrdlaabbplgz5mcgn";
-   };
- 
-   postPatch = ''
-     patchShebangs .
--    substituteInPlace build.sh --replace "gksu " ""
-+    substituteInPlace build.sh --replace "sudo" ""
-   '';
- 
-   nativeBuildInputs  = [
-     gnome-themes-extra
-     inkscape
-     xcursorgen
-+    py
-   ];
- 
-   buildPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/77777
+base-commit: 281e3a3c2360d1058769b8eaa286eb16a3f94f56
