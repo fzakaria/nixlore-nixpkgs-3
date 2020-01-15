@@ -1,19 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-lib: don't fail on systemd.packages duplicates
-Date: Wed, 15 Jan 2020 12:27:20 +0000
-Message-ID: <77294.r343183446@nixpkgs.nixlore.dev>
-In-Reply-To: <77294@nixpkgs.nixlore.dev>
-References: <77294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/corerad: init
+Date: Wed, 15 Jan 2020 20:57:00 +0000
+Message-ID: <77252.c574852666@nixpkgs.nixlore.dev>
+In-Reply-To: <77252@nixpkgs.nixlore.dev>
+References: <77252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77294#pullrequestreview-343183446
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#issuecomment-574852666
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine to me at least. Tested together with https://github.com/NixOS/nixpkgs/pull/76985.
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+@jonringer looks like it's been about a day with no word from @Infinisil. Merge when you're ready, please and thanks!
