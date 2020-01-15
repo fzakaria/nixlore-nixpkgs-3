@@ -1,40 +1,34 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subfinder: 2.2.4 -> 2.3.0
-Date: Wed, 15 Jan 2020 10:14:43 +0000
-Message-ID: <77748.patch.0c2eeb4a4dce@nixpkgs.nixlore.dev>
-In-Reply-To: <77748@nixpkgs.nixlore.dev>
-References: <77748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
+Date: Wed, 15 Jan 2020 10:20:50 +0000
+Message-ID: <77632.c574593869@nixpkgs.nixlore.dev>
+In-Reply-To: <77632@nixpkgs.nixlore.dev>
+References: <77632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77748/commits/0c2eeb4a4dcea062cef349ecdde9dfca1d546458
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#issuecomment-574593869
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/subfinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like anything that links against impure system frameworks still isn't reproducable, but that's somewhat to be expected.
 
-diff --git a/pkgs/tools/networking/subfinder/default.nix b/pkgs/tools/networking/subfinder/default.nix
-index cd5f2bf18cbd..70820ea03208 100644
---- a/pkgs/tools/networking/subfinder/default.nix
-+++ b/pkgs/tools/networking/subfinder/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "subfinder";
--  version = "2.2.4";
-+  version = "2.3.0";
- 
-   goPackagePath = "github.com/projectdiscovery/subfinder";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "00ni835zvgrj8gmmmpjdszrcijyd6apig8rpb4g2z3g016b6gwar";
-+    sha256 = "1vjxi2h4njakyqkfzwwaacy37kqx66j2y3k5l752z9va73gv7xv1";
-   };
- 
-   goDeps = ./deps.nix;
+```diff
+-/nix/store/1nkad14ypnqhlwn4w4rs287679y09ly3-libuv-1.34.0/lib/libuv.1.dylib:
++/nix/store/hywq7d7bmql8a1w0m28y59pim76dldav-libuv-1.34.0/lib/libuv.1.dylib:
+ Load command 0
+       cmd LC_SEGMENT_64
+   cmdsize 552
+@@ -260,7 +260,7 @@
+       cmdsize 104
+          name /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (offset 24)
+    time stamp 2 Thu Jan  1 01:00:02 1970
+-      current version 1575.23.0
++      current version 1349.8.0
+ compatibility version 150.0.0
+ Load command 11
+           cmd LC_RPATH
+```
+
+I've thought before about doing the same as Libsystem for all impure libraries we interact with, also solving some sandboxing problems, but that would be quite hard to maintain.
