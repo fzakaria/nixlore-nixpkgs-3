@@ -1,21 +1,32 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpie: 1.0.3 -> 2.0.0
-Date: Wed, 15 Jan 2020 14:40:23 +0000
-Message-ID: <77722.c574688900@nixpkgs.nixlore.dev>
-In-Reply-To: <77722@nixpkgs.nixlore.dev>
-References: <77722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 6.5.2 -> 6.5.3
+Date: Wed, 15 Jan 2020 14:43:53 +0000
+Message-ID: <77769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77722#issuecomment-574688900
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77769
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it change our test phase? Maybe there is more or better testing available.
+###### Motivation for this change
+https://github.com/grafana/grafana/releases/tag/v6.5.3
 
-I would guess it only affects people using the pypi package (like if we used fetchPypi instead of fetchFromGitHub). We currently got tests running from the `tests` folder when building the package.
+###### Things done
 
-But it seems we can remove the disabledTests. `test_current_version` doesn't seem to exist anymore and `test_error` seems to pass.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`tests/test_docs.py` seems to be skipped even with `export PATH=${docutils}/bin:$PATH`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77769
+base-commit: cd6ac55fb1b4dc75418550cdd75edc8522bf1e9b
