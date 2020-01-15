@@ -1,128 +1,80 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 85/94] bash: enable PGRP_PIPE deterministically #77055
-Date: Wed, 15 Jan 2020 08:49:55 +0000
-Message-ID: <77739.patch.996e11d92b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 86/94] x264: fix cross compilation
+Date: Wed, 15 Jan 2020 08:49:56 +0000
+Message-ID: <77739.patch.2e5051e2235f@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/996e11d92b7df39896067a969f9d4269b6e18d14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/2e5051e2235f93829f0d6531ace21e87f2a486a4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/bash/4.4.nix             |  3 ++-
- pkgs/shells/bash/5.0.nix             |  5 +++--
- pkgs/shells/bash/pgrp-pipe-4.4.patch | 29 ++++++++++++++++++++++++++
- pkgs/shells/bash/pgrp-pipe-5.0.patch | 31 ++++++++++++++++++++++++++++
- 4 files changed, 65 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/shells/bash/pgrp-pipe-4.4.patch
- create mode 100644 pkgs/shells/bash/pgrp-pipe-5.0.patch
+ pkgs/development/libraries/x264/default.nix         | 13 +++++++++----
+ .../libraries/x264/disable-arm-neon-default.patch   | 13 +++++++++++++
+ 2 files changed, 22 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/x264/disable-arm-neon-default.patch
 
-diff --git a/pkgs/shells/bash/4.4.nix b/pkgs/shells/bash/4.4.nix
-index 121368abf4c7..7ca57ac01564 100644
---- a/pkgs/shells/bash/4.4.nix
-+++ b/pkgs/shells/bash/4.4.nix
-@@ -41,9 +41,10 @@ stdenv.mkDerivation rec {
-     -DSSH_SOURCE_BASHRC
+diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
+index 9998add0d930..2757ca7704c4 100644
+--- a/pkgs/development/libraries/x264/default.nix
++++ b/pkgs/development/libraries/x264/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, nasm }:
++{ stdenv, lib, fetchurl, nasm }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "x264";
+@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1xv41z04km3rf374xk3ny7v8ibr211ph0j5am0909ln63mphc48f";
+   };
+ 
++  # Upstream ./configure greps for (-mcpu|-march|-mfpu) in CFLAGS, which in nix
++  # is put in the cc wrapper anyway.
++  patches = [ ./disable-arm-neon-default.patch ];
++
+   postPatch = ''
+     patchShebangs .
+   '';
+@@ -17,15 +21,16 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "lib" "dev" ];
+ 
+-  preConfigure = ''
++  preConfigure = lib.optionalString (stdenv.buildPlatform.isx86_64 || stdenv.hostPlatform.isi686) ''
+     # `AS' is set to the binutils assembler, but we need nasm
+     unset AS
    '';
  
--  patchFlags = [ "-p0" ];
-+  patchFlags = [ "-p0" "-T" ];
+   configureFlags = [ "--enable-shared" ]
+-    ++ stdenv.lib.optional (!stdenv.isi686) "--enable-pic";
++    ++ stdenv.lib.optional (!stdenv.isi686) "--enable-pic"
++    ++ stdenv.lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--cross-prefix=${stdenv.cc.targetPrefix}";
  
-   patches = upstreamPatches
-+    ++ [ ./pgrp-pipe-4.4.patch ]
-     ++ optional stdenv.hostPlatform.isCygwin ./cygwin-bash-4.4.11-2.src.patch
-     # https://lists.gnu.org/archive/html/bug-bash/2016-10/msg00006.html
-     ++ optional stdenv.hostPlatform.isMusl (fetchurl {
-diff --git a/pkgs/shells/bash/5.0.nix b/pkgs/shells/bash/5.0.nix
-index a06b08a5599c..05aaf39b3404 100644
---- a/pkgs/shells/bash/5.0.nix
-+++ b/pkgs/shells/bash/5.0.nix
-@@ -41,9 +41,10 @@ stdenv.mkDerivation rec {
-     -DSSH_SOURCE_BASHRC
-   '';
+-  nativeBuildInputs = [ nasm ];
++  nativeBuildInputs = lib.optional (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isi686) nasm;
  
--  patchFlags = [ "-p0" ];
-+  patchFlags = [ "-p0" "-T" ];
- 
--  patches = upstreamPatches;
-+  patches = upstreamPatches
-+    ++ [ ./pgrp-pipe-5.0.patch ];
- 
-   configureFlags = [
-     (if interactive then "--with-installed-readline" else "--disable-readline")
-diff --git a/pkgs/shells/bash/pgrp-pipe-4.4.patch b/pkgs/shells/bash/pgrp-pipe-4.4.patch
+   meta = with stdenv.lib; {
+     description = "Library for encoding H264/AVC video streams";
+diff --git a/pkgs/development/libraries/x264/disable-arm-neon-default.patch b/pkgs/development/libraries/x264/disable-arm-neon-default.patch
 new file mode 100644
-index 000000000000..ea3d7bdf92b4
+index 000000000000..6971944abb4f
 --- /dev/null
-+++ b/pkgs/shells/bash/pgrp-pipe-4.4.patch
-@@ -0,0 +1,29 @@
-+diff -u ./configure ../bash-4.4-fixed/configure
-+--- ./configure	2016-09-07 22:57:01.000000000 +0200
-++++ ../bash-4.4-fixed/configure	2020-01-08 14:10:26.316858174 +0100
-+@@ -16064,10 +16064,7 @@
-+ solaris2*)	LOCAL_CFLAGS=-DSOLARIS ;;
-+ lynxos*)	LOCAL_CFLAGS=-DRECYCLES_PIDS ;;
-+ linux*)		LOCAL_LDFLAGS=-rdynamic		 # allow dynamic loading
-+-		case "`uname -r`" in
-+-		2.[456789]*|[34]*)	$as_echo "#define PGRP_PIPE 1" >>confdefs.h
-+- ;;
-+-		esac ;;
-++		$as_echo "#define PGRP_PIPE 1" >>confdefs.h ;;
-+ *qnx6*)		LOCAL_CFLAGS="-Dqnx -Dqnx6" LOCAL_LIBS="-lncurses" ;;
-+ *qnx*)		LOCAL_CFLAGS="-Dqnx -F -3s" LOCAL_LDFLAGS="-3s" LOCAL_LIBS="-lunix -lncurses" ;;
-+ powerux*)	LOCAL_LIBS="-lgen" ;;
-+diff -u ./configure.ac ../bash-4.4-fixed/configure.ac
-+--- ./configure.ac	2016-09-07 22:56:28.000000000 +0200
-++++ ../bash-4.4-fixed/configure.ac	2016-09-07 22:56:28.000000000 +0200
-+@@ -1092,9 +1092,7 @@
-+ solaris2*)	LOCAL_CFLAGS=-DSOLARIS ;;
-+ lynxos*)	LOCAL_CFLAGS=-DRECYCLES_PIDS ;;
-+ linux*)		LOCAL_LDFLAGS=-rdynamic		 # allow dynamic loading
-+-		case "`uname -r`" in
-+-		2.[[456789]]*|[[34]]*)	AC_DEFINE(PGRP_PIPE) ;;
-+-		esac ;;
-++		AC_DEFINE(PGRP_PIPE) ;;
-+ *qnx6*)		LOCAL_CFLAGS="-Dqnx -Dqnx6" LOCAL_LIBS="-lncurses" ;;
-+ *qnx*)		LOCAL_CFLAGS="-Dqnx -F -3s" LOCAL_LDFLAGS="-3s" LOCAL_LIBS="-lunix -lncurses" ;;
-+ powerux*)	LOCAL_LIBS="-lgen" ;;
-diff --git a/pkgs/shells/bash/pgrp-pipe-5.0.patch b/pkgs/shells/bash/pgrp-pipe-5.0.patch
-new file mode 100644
-index 000000000000..2a9fa6f33c3b
---- /dev/null
-+++ b/pkgs/shells/bash/pgrp-pipe-5.0.patch
-@@ -0,0 +1,31 @@
-+diff -u ./configure ../bash-5.0-fixed/configure
-+--- ./configure	2019-01-02 15:43:31.000000000 +0100
-++++ ../bash-5.0-fixed/configure	2020-01-08 14:18:21.017296179 +0100
-+@@ -16312,11 +16312,7 @@
-+ solaris2*)	LOCAL_CFLAGS=-DSOLARIS ;;
-+ lynxos*)	LOCAL_CFLAGS=-DRECYCLES_PIDS ;;
-+ linux*)		LOCAL_LDFLAGS=-rdynamic		 # allow dynamic loading
-+-		case "`uname -r`" in
-+-		1.*|2.[0123]*)	: ;;
-+-		*)	$as_echo "#define PGRP_PIPE 1" >>confdefs.h
-+- ;;
-+-		esac ;;
-++		$as_echo "#define PGRP_PIPE 1" >>confdefs.h ;;
-+ netbsd*|openbsd*)	LOCAL_CFLAGS="-DDEV_FD_STAT_BROKEN" ;;
-+ *qnx[67]*)	LOCAL_LIBS="-lncurses" ;;
-+ *qnx*)		LOCAL_CFLAGS="-Dqnx -F -3s" LOCAL_LDFLAGS="-3s" LOCAL_LIBS="-lunix -lncurses" ;;
-+diff -u ./configure.ac ../bash-5.0-fixed/configure.ac
-+--- ./configure.ac	2019-01-02 15:39:11.000000000 +0100
-++++ ../bash-5.0-fixed/configure.ac	2019-01-02 15:39:11.000000000 +0100
-+@@ -1108,10 +1108,7 @@
-+ solaris2*)	LOCAL_CFLAGS=-DSOLARIS ;;
-+ lynxos*)	LOCAL_CFLAGS=-DRECYCLES_PIDS ;;
-+ linux*)		LOCAL_LDFLAGS=-rdynamic		 # allow dynamic loading
-+-		case "`uname -r`" in
-+-		1.*|2.[[0123]]*)	: ;;
-+-		*)	AC_DEFINE(PGRP_PIPE) ;;
-+-		esac ;;
-++		AC_DEFINE(PGRP_PIPE) ;;
-+ netbsd*|openbsd*)	LOCAL_CFLAGS="-DDEV_FD_STAT_BROKEN" ;;
-+ *qnx[[67]]*)	LOCAL_LIBS="-lncurses" ;;
-+ *qnx*)		LOCAL_CFLAGS="-Dqnx -F -3s" LOCAL_LDFLAGS="-3s" LOCAL_LIBS="-lunix -lncurses" ;;
++++ b/pkgs/development/libraries/x264/disable-arm-neon-default.patch
+@@ -0,0 +1,13 @@
++diff -Naur x264-snapshot-20190517-2245-stable-orig/configure x264-snapshot-20190517-2245-stable/configure
++--- x264-snapshot-20190517-2245-stable-orig/configure	2020-01-03 19:51:03.041037657 -0500
+++++ x264-snapshot-20190517-2245-stable/configure	2020-01-03 19:52:15.075034609 -0500
++@@ -930,9 +930,6 @@
++ fi
++ 
++ if [ $asm = auto -a $ARCH = ARM ] ; then
++-    # set flags so neon is built by default
++-    [ $compiler == CL ] || echo $CFLAGS | grep -Eq '(-mcpu|-march|-mfpu)' || CFLAGS="$CFLAGS -mcpu=cortex-a8 -mfpu=neon"
++-
++     cc_check '' '' '__asm__("add r0, r1, r2");' && define HAVE_ARM_INLINE_ASM
++     if [ $compiler = CL ] && cpp_check '' '' 'defined(_M_ARM) && _M_ARM >= 7' ; then
++         define HAVE_ARMV6
