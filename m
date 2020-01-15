@@ -1,50 +1,40 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/94] libgnomeprint: build with bison3
-Date: Wed, 15 Jan 2020 08:49:34 +0000
-Message-ID: <77739.patch.e2717ad9b7ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/94] qtwebkit: build with bison3
+Date: Wed, 15 Jan 2020 08:49:35 +0000
+Message-ID: <77739.patch.81d778466ccd@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/e2717ad9b7ed9743288e6dcafefcdced11605836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/81d778466ccd4da45af0342e860e3df85ad75585
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-2/platform/libgnomeprint/default.nix    | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix
-index 453a4459fddb..44c4469c5656 100644
---- a/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/libgnomeprint/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, pkgconfig, gtk2, gettext, libxml2, intltool, libart_lgpl
--, libgnomecups, bison2, flex }:
-+{ stdenv, fetchurl, fetchpatch, pkgconfig, gtk2, gettext, libxml2, intltool, libart_lgpl
-+, libgnomecups, bison, flex }:
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+index 542afdd55da0..1133623483af 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+@@ -2,7 +2,7 @@
+ , qtbase, qtdeclarative, qtlocation, qtmultimedia, qtsensors, qtwebchannel
+ , fontconfig, gtk2, libwebp, libxml2, libxslt
+ , sqlite, systemd, glib, gst_all_1, cmake
+-, bison2, flex, gdb, gperf, perl, pkgconfig, python2, ruby
++, bison, flex, gdb, gperf, perl, pkgconfig, python2, ruby
+ , darwin
+ , flashplayerFix ? false
+ }:
+@@ -31,7 +31,7 @@ qtModule {
+     ++ optionals (stdenv.isDarwin) (with darwin; with apple_sdk.frameworks; [ ICU OpenGL ])
+     ++ optional usingAnnulenWebkitFork hyphen;
+   nativeBuildInputs = [
+-    bison2 flex gdb gperf perl pkgconfig python2 ruby
++    bison flex gdb gperf perl pkgconfig python2 ruby
+   ] ++ optional usingAnnulenWebkitFork cmake;
  
- stdenv.mkDerivation rec {
-   name = "libgnomeprint-2.18.8";
-@@ -9,10 +9,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1034ec8651051f84d2424e7a1da61c530422cc20ce5b2d9e107e1e46778d9691";
-   };
- 
--  patches = [ ./bug653388.patch ];
-+  patches = [
-+    ./bug653388.patch
-+    # Fix compatibility with bison 3
-+    (fetchpatch {
-+      url = "https://github.com/pld-linux/libgnomeprint/raw/54c0f9c3675b86c53f6d77a5bc526ce9ef0e38cd/bison3.patch";
-+      sha256 = "1sp04jbv34i1gcwf377hhmwdsmqzig70dd06rjz1isb6zwh4y01l";
-+    })
-+  ];
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ gtk2 gettext intltool libart_lgpl libgnomecups bison2 flex ];
-+  buildInputs = [ gtk2 gettext intltool libart_lgpl libgnomecups bison flex ];
- 
-   propagatedBuildInputs = [ libxml2 ];
- 
+   cmakeFlags = optionals usingAnnulenWebkitFork ([ "-DPORT=Qt" ]
