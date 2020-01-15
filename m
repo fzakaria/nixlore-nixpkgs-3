@@ -1,35 +1,42 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/94] openssl_1_0_2: 1.0.2t -> 1.0.2u (low-severity security)
-Date: Wed, 15 Jan 2020 08:48:59 +0000
-Message-ID: <77739.patch.961d0cf9f5f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/94] rust: include the rustc-dev component
+Date: Wed, 15 Jan 2020 08:49:00 +0000
+Message-ID: <77739.patch.47681d7c5c95@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/961d0cf9f5f5e762eacb1ceda10d45cd35a81662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/47681d7c5c9529615e9f481f02d945a2c3cfe599
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #77266: CVE-2019-1551
-https://www.openssl.org/news/secadv/20191206.txt
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This enables to compile rls and rustc
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 3a5a37cc4779..118aa984c174 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -132,8 +132,8 @@ let
- in {
+See also https://github.com/rust-lang/rust/pull/64823
+---
+ pkgs/development/compilers/rust/rustc.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index e5c8a709a900..2c235a12b312 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -132,9 +132,14 @@ in stdenv.mkDerivation rec {
+   outputs = [ "out" "man" "doc" ];
+   setOutputFlags = false;
  
-   openssl_1_0_2 = common {
--    version = "1.0.2t";
--    sha256 = "1g67ra0ph7gpz6fgvv1i96d792jmd6ymci5kk53vbikszr74djql";
-+    version = "1.0.2u";
-+    sha256 = "ecd0c6ffb493dd06707d38b14bb4d8c2288bb7033735606569d8f90f89669d16";
-     patches = [
-       ./1.0.2/nix-ssl-cert-file.patch
+-  # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
+-  # and thus a transitive dependency on ncurses
+   postInstall = ''
++    # install rustc-dev components. Necessary to build rls, clippy...
++    python x.py dist rustc-dev
++    tar xf build/dist/rustc-dev*tar.gz
++    cp -r rustc-dev*/rustc-dev*/lib/* $out/lib/
++
++    # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
++    # and thus a transitive dependency on ncurses
+     find $out/lib -name "*.so" -type f -exec remove-references-to -t ${llvmShared} '{}' '+'
+   '';
  
