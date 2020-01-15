@@ -1,54 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/94] linux-pam: set sconfigdir to /etc for usage at runtime
-Date: Wed, 15 Jan 2020 08:48:32 +0000
-Message-ID: <77739.patch.f746d8eb6eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/94] fldigi: 4.1.08 -> 4.1.08.51
+Date: Wed, 15 Jan 2020 08:48:33 +0000
+Message-ID: <77739.patch.f5d270afabff@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/f746d8eb6eb75e1e3ceec9ed38b6bbb3fc78a2c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/f5d270afabff6355a318e643aa97ec49f408cdcd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So users don’t need to override the $out/etc/security files, we need
-to manually set this to /etc. Override it in the install phase so that
-we still get the example $out/etc/security files .
-
-Fixes #76713
 ---
- pkgs/os-specific/linux/pam/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/applications/radio/fldigi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index d1a035d74480..e4429cc3bd7c 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -44,9 +44,7 @@ stdenv.mkDerivation rec {
-   # which is done by dlopening $out/lib/security/pam_foo.so
-   # $out/etc was also missed: pam_env(login:session): Unable to open config file
+diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
+index bc297b791f62..900f0ed7c04a 100644
+--- a/pkgs/applications/radio/fldigi/default.nix
++++ b/pkgs/applications/radio/fldigi/default.nix
+@@ -2,12 +2,12 @@
+   libsamplerate, libpulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
  
--  preConfigure = ''
--    configureFlags="$configureFlags --includedir=$out/include/security"
--  '' + stdenv.lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
-+  preConfigure = stdenv.lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
-       # export ac_cv_search_crypt=no
-       # (taken from Alpine linux, apparently insecure but also doesn't build O:))
-       # disable insecure modules
-@@ -54,6 +52,15 @@ stdenv.mkDerivation rec {
-       sed -e 's/pam_rhosts//g' -i modules/Makefile.in
-   '';
+ stdenv.mkDerivation rec {
+-  version = "4.1.08";
++  version = "4.1.08.51";
+   pname = "fldigi";
  
-+  configureFlags = [
-+    "--includedir=${placeholder "out"}/include/security"
-+    "--enable-sconfigdir=/etc/security"
-+  ];
-+
-+  installFlags = [
-+    "SCONFIGDIR=${placeholder "out"}/etc/security"
-+  ];
-+
-   doCheck = false; # fails
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0jbk03w0wfvd9lxh1wdazim9gwxm1lkhc5xzi3h8ag7h9zx58jq0";
++    sha256 = "0wki9d19q8rkjxcd3dz3k0a395gmbnji4fxlhw6dpcyqpfw88fcs";
+   };
  
-   meta = with stdenv.lib; {
+   buildInputs = [ libXinerama gettext hamlib fltk13 libjpeg libpng portaudio
