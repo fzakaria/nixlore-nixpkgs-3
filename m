@@ -1,20 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cling: init at 0.7.0
-Date: Sat, 04 Jan 2020 03:16:15 +0000
-Message-ID: <64319.c570751932@nixpkgs.nixlore.dev>
-In-Reply-To: <64319@nixpkgs.nixlore.dev>
-References: <64319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deluge: 1.1.11 -> 2.0.3
+Date: Wed, 15 Jan 2020 04:05:30 +0000
+Message-ID: <64542.c574486239@nixpkgs.nixlore.dev>
+In-Reply-To: <64542@nixpkgs.nixlore.dev>
+References: <64542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64319#issuecomment-570751932
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64542#issuecomment-574486239
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would still like to get this working. I think the steps remaining are
+Icons seems to appear fine outside of a `nix-shell`, presumably because `hicolor-icons-theme` is in my `systemPackages`, but within a `nix-shell`, many of the icons are indeed missing.  I am not seeing any warning messages, though.
 
-1) Dig through Cling/clang options and figure out how to stop it from looking at impure paths
-2) Add all the necessary libs and symlink hacks to the derivation
-
-I don't have time in the immediate future to dig into this. Maybe I'll make another push once the exciting fix mentioned in https://github.com/jupyter-xeus/xeus-cling/issues/91 is released in Cling...
+Additionally, this behavior does not seem to be uncommon among GTK apps, so I wonder if somebody with more experience in this realm has some thoughts on the matter.
