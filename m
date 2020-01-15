@@ -1,40 +1,38 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/94] qtwebkit: build with bison3
-Date: Wed, 15 Jan 2020 08:49:35 +0000
-Message-ID: <77739.patch.81d778466ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/94] phantomjs2: build with bison3
+Date: Wed, 15 Jan 2020 08:49:36 +0000
+Message-ID: <77739.patch.47ace9a42cdf@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/81d778466ccd4da45af0342e860e3df85ad75585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/47ace9a42cdf45fd548e2f3652ff6cc36ce741e0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 4 ++--
+ pkgs/development/tools/phantomjs2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-index 542afdd55da0..1133623483af 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-@@ -2,7 +2,7 @@
- , qtbase, qtdeclarative, qtlocation, qtmultimedia, qtsensors, qtwebchannel
- , fontconfig, gtk2, libwebp, libxml2, libxslt
- , sqlite, systemd, glib, gst_all_1, cmake
--, bison2, flex, gdb, gperf, perl, pkgconfig, python2, ruby
-+, bison, flex, gdb, gperf, perl, pkgconfig, python2, ruby
- , darwin
- , flashplayerFix ? false
+diff --git a/pkgs/development/tools/phantomjs2/default.nix b/pkgs/development/tools/phantomjs2/default.nix
+index f50e7670b463..b18bd0104ce6 100644
+--- a/pkgs/development/tools/phantomjs2/default.nix
++++ b/pkgs/development/tools/phantomjs2/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, fetchpatch
+-, bison2, flex, fontconfig, freetype, gperf, icu, openssl, libjpeg
++, bison, flex, fontconfig, freetype, gperf, icu, openssl, libjpeg
+ , libpng, perl, python, ruby, sqlite, qtwebkit, qmake, qtbase
+ , darwin, writeScriptBin, cups, makeWrapper
  }:
-@@ -31,7 +31,7 @@ qtModule {
-     ++ optionals (stdenv.isDarwin) (with darwin; with apple_sdk.frameworks; [ ICU OpenGL ])
-     ++ optional usingAnnulenWebkitFork hyphen;
-   nativeBuildInputs = [
--    bison2 flex gdb gperf perl pkgconfig python2 ruby
-+    bison flex gdb gperf perl pkgconfig python2 ruby
-   ] ++ optional usingAnnulenWebkitFork cmake;
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
  
-   cmakeFlags = optionals usingAnnulenWebkitFork ([ "-DPORT=Qt" ]
+   nativeBuildInputs = [ qmake ];
+   buildInputs = [
+-    bison2 flex fontconfig freetype gperf icu openssl
++    bison flex fontconfig freetype gperf icu openssl
+     libjpeg libpng perl python ruby sqlite qtwebkit qtbase
+     makeWrapper
+   ] ++ stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
