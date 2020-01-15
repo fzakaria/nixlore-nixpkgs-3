@@ -1,10 +1,12 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.google_cloud_storage: propagate setuptools
-Date: Wed, 15 Jan 2020 09:27:04 +0000
-Message-ID: <77742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.google_cloud_storage: propagate setuptools
+Date: Wed, 15 Jan 2020 09:27:05 +0000
+Message-ID: <77742.patch.394d9c5b01cf@nixpkgs.nixlore.dev>
+In-Reply-To: <77742@nixpkgs.nixlore.dev>
+References: <77742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77742/commits/394d9c5b01cfc826cee266f687df37742c6b8a18
 X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,34 @@ Content-Transfer-Encoding: 8bit
 This is used during runtime.
 
 cc #68314
-
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/70900/commits
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77742
-base-commit: eb65d1dae626f4b149566c4cbccdad7ec24af189
+ .../python-modules/google_cloud_storage/default.nix       | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/google_cloud_storage/default.nix b/pkgs/development/python-modules/google_cloud_storage/default.nix
+index efb0c6aacd8c..bdd9049e7d40 100644
+--- a/pkgs/development/python-modules/google_cloud_storage/default.nix
++++ b/pkgs/development/python-modules/google_cloud_storage/default.nix
+@@ -6,6 +6,7 @@
+ , google_cloud_core
+ , pytest
+ , mock
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,8 +18,13 @@ buildPythonPackage rec {
+     sha256 = "8032e576e2f91a1d3de2355118040c3bcd9916e0453a6b3f64c1b42ed151690a";
+   };
+ 
++  propagatedBuildInputs = [
++    google_resumable_media
++    google_api_core
++    google_cloud_core
++    setuptools
++  ];
+   checkInputs = [ pytest mock ];
+-  propagatedBuildInputs = [ google_resumable_media google_api_core google_cloud_core ];
+ 
+   checkPhase = ''
+    pytest tests/unit
