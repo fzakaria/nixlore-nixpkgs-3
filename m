@@ -1,44 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 1.29.3 -> 1.29.4
-Date: Wed, 15 Jan 2020 12:17:58 +0000
-Message-ID: <77754.patch.ad7e2d686280@nixpkgs.nixlore.dev>
-In-Reply-To: <77754@nixpkgs.nixlore.dev>
-References: <77754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cmt: add grunt option
+Date: Wed, 15 Jan 2020 12:18:17 +0000
+Message-ID: <77755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77754/commits/ad7e2d686280be5586518d7a760d020f2ab57e54
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77755
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v1.29.4
-(cherry picked from commit 0e817dacd8e5be6cb4f5517308fd031ff1f3551e)
-Reason: Avoid an expired (unusable) release in the stable release
-(Signal-Desktop releases expire after 90 days).
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+grunt is codename for a new chromebook. Changes cmt to support it.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index c84a4725ff67..0ad7564ca211 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -58,7 +58,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.29.3"; # Please backport all updates to the stable channel.
-+  version = "1.29.4"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -68,7 +68,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1rkj6rwmwwvyd5041r96j1dxlfbmc6xsdrza43c0ykdrhfj73h11";
-+    sha256 = "1ik3fgzbjaii7a4kwkgym9yrifwnwpgnz1r05z7ljmb8bw7mksaf";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77755
+base-commit: 0e817dacd8e5be6cb4f5517308fd031ff1f3551e
