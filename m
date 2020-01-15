@@ -1,38 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/94] flyway: 6.1.2 -> 6.1.3
-Date: Wed, 15 Jan 2020 08:48:36 +0000
-Message-ID: <77739.patch.d48b34b35923@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/94] hdf5: 1.10.5 -> 1.10.6
+Date: Wed, 15 Jan 2020 08:48:37 +0000
+Message-ID: <77739.patch.7f8fb20f5725@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/d48b34b35923980d98d69581b50078e3a37b9f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/7f8fb20f5725451aa7fa963086252c31443d41b5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/flyway/default.nix | 4 ++--
+ pkgs/tools/misc/hdf5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index 047bbd171f3d..ffacb7992944 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, jre_headless, makeWrapper }:
-   let
--    version = "6.1.2";
-+    version = "6.1.3";
-   in
-     stdenv.mkDerivation {
-       pname = "flyway";
-       inherit version;
-       src = fetchurl {
-         url = "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--        sha256 = "sha256:1rh1p50mwwlmwwdlcx7pzlsrg1dcl7gdsjbi7kyz0m71fbnn0bnv";
-+        sha256 = "0hd5gkfjhxb1ny8y0pqn7vs34bqk4w5k7vcygd6iz1d57q0giwp6";
-       };
-       nativeBuildInputs = [ makeWrapper ];
-       dontBuild = true;
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 332938601901..59055e4114a7 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -16,11 +16,11 @@ assert !cpp || mpi == null;
+ let inherit (stdenv.lib) optional optionals; in
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.10.5";
++  version = "1.10.6";
+   pname = "hdf5";
+   src = fetchurl {
+     url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/${pname}-${version}/src/${pname}-${version}.tar.bz2";
+-    sha256 = "0i3g6v521vigzbx8wpd32ibsiiw92r65ca3qdbn0d8fj8f4fmmk8";
++    sha256 = "1gf38x51128hn00744358w27xgzjk0ff4wra4yxh2lk804ck1mh9";
+   };
+ 
+   passthru = {
