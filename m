@@ -1,62 +1,54 @@
-From: "magenbluten" <magenbluten@emptyspac.ee>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/94] linux config: add support for xdp sockets and ebpf jit
-Date: Wed, 15 Jan 2020 08:48:31 +0000
-Message-ID: <77739.patch.af808bd826c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/94] linux-pam: set sconfigdir to /etc for usage at runtime
+Date: Wed, 15 Jan 2020 08:48:32 +0000
+Message-ID: <77739.patch.f746d8eb6eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/af808bd826c54b13a39e6538d7b5b655de0f3ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/f746d8eb6eb75e1e3ceec9ed38b6bbb3fc78a2c7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xdp socket support (AF_XDP) is the new way of implementing high
-performance networking on linux. on arch linux and debian this is
-already enabled (checked via the links from the nixos manual).
+So users don’t need to override the $out/etc/security files, we need
+to manually set this to /etc. Override it in the install phase so that
+we still get the example $out/etc/security files .
 
-moreover, these flags are suggested by the bpf documentation at cilium:
-
-https://cilium.readthedocs.io/en/latest/bpf/#compiling-the-kernel
-
-additionally the flag `BPF_JIT_ALWAYS_ON` on was suggested to help
-spectre attack mitigations:
-
-https://github.com/torvalds/linux/commit/290af86629b25ffd1ed6232c4e9107da031705cb
+Fixes #76713
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/pam/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 736e872f1baf..f3b9cce2ff4d 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -24,6 +24,13 @@ let
-   # configuration items have to be part of a subattrs
-   flattenKConf =  nested: mapAttrs (_: head) (zipAttrs (attrValues nested));
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index d1a035d74480..e4429cc3bd7c 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -44,9 +44,7 @@ stdenv.mkDerivation rec {
+   # which is done by dlopening $out/lib/security/pam_foo.so
+   # $out/etc was also missed: pam_env(login:session): Unable to open config file
  
-+  whenPlatformHasEBPFJit =
-+    mkIf (stdenv.hostPlatform.isAarch32 ||
-+          stdenv.hostPlatform.isAarch64 ||
-+          stdenv.hostPlatform.isx86_64 ||
-+          (stdenv.hostPlatform.isPowerPC && stdenv.hostPlatform.is64bit) ||
-+          (stdenv.hostPlatform.isMips && stdenv.hostPlatform.is64bit));
+-  preConfigure = ''
+-    configureFlags="$configureFlags --includedir=$out/include/security"
+-  '' + stdenv.lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
++  preConfigure = stdenv.lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
+       # export ac_cv_search_crypt=no
+       # (taken from Alpine linux, apparently insecure but also doesn't build O:))
+       # disable insecure modules
+@@ -54,6 +52,15 @@ stdenv.mkDerivation rec {
+       sed -e 's/pam_rhosts//g' -i modules/Makefile.in
+   '';
+ 
++  configureFlags = [
++    "--includedir=${placeholder "out"}/include/security"
++    "--enable-sconfigdir=/etc/security"
++  ];
 +
-   options = {
++  installFlags = [
++    "SCONFIGDIR=${placeholder "out"}/etc/security"
++  ];
++
+   doCheck = false; # fails
  
-     debug = {
-@@ -106,7 +113,12 @@ let
-       IP_DCCP_CCID3      = no; # experimental
-       CLS_U32_PERF       = yes;
-       CLS_U32_MARK       = yes;
--      BPF_JIT            = mkIf (stdenv.hostPlatform.system == "x86_64-linux") yes;
-+      BPF_JIT            = whenPlatformHasEBPFJit yes;
-+      BPF_JIT_ALWAYS_ON  = whenPlatformHasEBPFJit yes;
-+      HAVE_EBPF_JIT      = whenPlatformHasEBPFJit yes;
-+      BPF_STREAM_PARSER  = whenAtLeast "4.19" yes;
-+      XDP_SOCKETS        = whenAtLeast "4.19" yes;
-+      XDP_SOCKETS_DIAG   = whenAtLeast "4.19" yes;
-       WAN                = yes;
-       # Required by systemd per-cgroup firewalling
-       CGROUP_BPF                  = option yes;
+   meta = with stdenv.lib; {
