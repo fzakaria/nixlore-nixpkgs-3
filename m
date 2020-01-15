@@ -1,42 +1,51 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/94] rust: include the rustc-dev component
-Date: Wed, 15 Jan 2020 08:49:00 +0000
-Message-ID: <77739.patch.47681d7c5c95@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/94] glibc: remove TODO that is now done
+Date: Wed, 15 Jan 2020 08:49:01 +0000
+Message-ID: <77739.patch.569f05222c66@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/47681d7c5c9529615e9f481f02d945a2c3cfe599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/569f05222c667e5d077149515e3d8c423a741900
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables to compile rls and rustc
-
-See also https://github.com/rust-lang/rust/pull/64823
+This was preventing a mass-rebuild by returning null. As of
+5f2d96ba2e8324fa4488fc689f324dbbb25be486 it always returns a string.
 ---
- pkgs/development/compilers/rust/rustc.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/glibc/default.nix | 20 ++++++--------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index e5c8a709a900..2c235a12b312 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -132,9 +132,14 @@ in stdenv.mkDerivation rec {
-   outputs = [ "out" "man" "doc" ];
-   setOutputFlags = false;
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 1a17595a1a32..b2afc66acc6a 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -49,20 +49,12 @@ callPackage ./common.nix { inherit stdenv; } {
+       ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "pie";
  
--  # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
--  # and thus a transitive dependency on ncurses
-   postInstall = ''
-+    # install rustc-dev components. Necessary to build rls, clippy...
-+    python x.py dist rustc-dev
-+    tar xf build/dist/rustc-dev*tar.gz
-+    cp -r rustc-dev*/rustc-dev*/lib/* $out/lib/
-+
-+    # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
-+    # and thus a transitive dependency on ncurses
-     find $out/lib -name "*.so" -type f -exec remove-references-to -t ${llvmShared} '{}' '+'
-   '';
+     NIX_CFLAGS_COMPILE = stdenv.lib.concatStringsSep " "
+-      (if !stdenv.hostPlatform.isMusl
+-        # TODO: This (returning a string or `null`, instead of a list) is to
+-        #       not trigger a mass rebuild due to the introduction of the
+-        #       musl-specific flags below.
+-        #       At next change to non-musl glibc builds, remove this `then`
+-        #       and the above condition, instead keeping only the `else` below.
+-        then (stdenv.lib.optionals withGd gdCflags)
+-        else
+-          (builtins.concatLists [
+-            (stdenv.lib.optionals withGd gdCflags)
+-            # Fix -Werror build failure when building glibc with musl with GCC >= 8, see:
+-            # https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-544307798
+-            (stdenv.lib.optional stdenv.hostPlatform.isMusl "-Wno-error=attribute-alias")
+-          ]));
++      (builtins.concatLists [
++        (stdenv.lib.optionals withGd gdCflags)
++        # Fix -Werror build failure when building glibc with musl with GCC >= 8, see:
++        # https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-544307798
++        (stdenv.lib.optional stdenv.hostPlatform.isMusl "-Wno-error=attribute-alias")
++      ]);
  
+     # When building glibc from bootstrap-tools, we need libgcc_s at RPATH for
+     # any program we run, because the gcc will have been placed at a new
