@@ -1,15 +1,60 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/94] Merge pull request #77038 from r-ryantm/auto-update/fldigi
-Date: Wed, 15 Jan 2020 08:48:53 +0000
-Message-ID: <77739.patch.e8cfcf7f36f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/94] pythonPackages.pycodestyle: improve tests
+Date: Wed, 15 Jan 2020 08:48:54 +0000
+Message-ID: <77739.patch.55e980e03177@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/e8cfcf7f36f36907d3e672728ae48fbcce38f416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/55e980e031774559051c0593de375b9481bab45f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e8cfcf7f36f36907d3e672728ae48fbcce38f416 is a merge and has no patch of its own.]
+- This commit adjust the tests to the ones that are found in the
+  tox.ini file for the specified version of the module
+- This means we'll have 3 tests in adition to the default one
+---
+ .../python-modules/pycodestyle/default.nix    | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
+index 286f42e2f30b..acaf78cc4d29 100644
+--- a/pkgs/development/python-modules/pycodestyle/default.nix
++++ b/pkgs/development/python-modules/pycodestyle/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ buildPythonPackage
++, fetchPypi
++, lib
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pycodestyle";
+@@ -6,13 +9,23 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e40a936c9a450ad81df37f549d676d127b1b66000a6c500caa2b085bc0ca976c";
++    sha256 = "0v4prb05n21bm8650v0a01k1nyqjdmkrsm3zycfxh2j5k9n962p4";
+   };
+ 
++  # https://github.com/PyCQA/pycodestyle/blob/2.5.0/tox.ini#L14
++  checkPhase = ''
++    python pycodestyle.py --max-doc-length=72 --testsuite testsuite
++    python pycodestyle.py --statistics pycodestyle.py
++    python pycodestyle.py --max-doc-length=72 --doctest
++    python setup.py test
++  '';
++
+   meta = with lib; {
+     description = "Python style guide checker (formerly called pep8)";
+     homepage = https://pycodestyle.readthedocs.io;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [
++      kamadorueda
++    ];
+   };
+ }
