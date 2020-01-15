@@ -1,37 +1,35 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/94] fldigi: 4.1.08 -> 4.1.08.51
-Date: Wed, 15 Jan 2020 08:48:33 +0000
-Message-ID: <77739.patch.f5d270afabff@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/94] firejail: 0.9.60 -> 0.9.62
+Date: Wed, 15 Jan 2020 08:48:34 +0000
+Message-ID: <77739.patch.06f9d0b944f6@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/f5d270afabff6355a318e643aa97ec49f408cdcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/06f9d0b944f6969a1fe2ff3a9b72c38373ddd970
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/fldigi/default.nix | 4 ++--
+ pkgs/os-specific/linux/firejail/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
-index bc297b791f62..900f0ed7c04a 100644
---- a/pkgs/applications/radio/fldigi/default.nix
-+++ b/pkgs/applications/radio/fldigi/default.nix
-@@ -2,12 +2,12 @@
-   libsamplerate, libpulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
- 
- stdenv.mkDerivation rec {
--  version = "4.1.08";
-+  version = "4.1.08.51";
-   pname = "fldigi";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0jbk03w0wfvd9lxh1wdazim9gwxm1lkhc5xzi3h8ag7h9zx58jq0";
-+    sha256 = "0wki9d19q8rkjxcd3dz3k0a395gmbnji4fxlhw6dpcyqpfw88fcs";
+diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+index 28528f48efb3..9ccd39d3582e 100644
+--- a/pkgs/os-specific/linux/firejail/default.nix
++++ b/pkgs/os-specific/linux/firejail/default.nix
+@@ -3,10 +3,10 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="firejail";
+-    version="0.9.60";
++    version="0.9.62";
+     name="${baseName}-${version}";
+     url="mirror://sourceforge/firejail/firejail/firejail-${version}.tar.xz";
+-    sha256="1mw2s040wbxaj4lqfm6033wxrxlnix40mqc2bsfran5sj2gxd3sh";
++    sha256="1q2silgy882fl61p5qa9f9jqkxcqnwa71jig3c729iahx4f0hs05";
    };
- 
-   buildInputs = [ libXinerama gettext hamlib fltk13 libjpeg libpng portaudio
+   buildInputs = [
+     which
