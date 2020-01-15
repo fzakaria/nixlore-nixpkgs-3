@@ -1,38 +1,40 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx-sso: 0.23.0 -> 0.24.0
-Date: Wed, 15 Jan 2020 04:52:20 +0000
-Message-ID: <77720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx-sso: 0.23.0 -> 0.24.0
+Date: Wed, 15 Jan 2020 04:52:21 +0000
+Message-ID: <77720.patch.9bb921b079a7@nixpkgs.nixlore.dev>
+In-Reply-To: <77720@nixpkgs.nixlore.dev>
+References: <77720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77720/commits/9bb921b079a761a4a2ffc6526fd3592a34d122c0
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-$ nix path-info -h -S /nix/store/c453nh6l0pirs92q416n1ll4dgww5gh5-nginx-sso-0.23.0-bin
-/nix/store/c453nh6l0pirs92q416n1ll4dgww5gh5-nginx-sso-0.23.0-bin	  48.9M
-
-$ nix path-info -h -S /nix/store/6d7js59m1hhn2v2zvn0h8aix3qlx3v9y-nginx-sso-0.24.0-bin
-/nix/store/6d7js59m1hhn2v2zvn0h8aix3qlx3v9y-nginx-sso-0.24.0-bin	  48.9M
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77720
-base-commit: 6f545410b593a0d1b78806aa878f95ee3f3d4a4a
+ pkgs/servers/nginx-sso/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+index b0ed1c973c0d..10a0c99996d7 100644
+--- a/pkgs/servers/nginx-sso/default.nix
++++ b/pkgs/servers/nginx-sso/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "nginx-sso";
+-  version = "0.23.0";
++  version = "0.24.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/Luzifer/nginx-sso";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "Luzifer";
+     repo = "nginx-sso";
+-    sha256 = "1wfk56xnjbx7cwrryrl3jy8zw7sz8akq55nsxiq2i6h3vafy4yaz";
++    sha256 = "0jkmd1hdr40i1wd3001ixjv1nminsxmwhvnhcgfqcdn5gnaradwn";
+   };
+ 
+   postInstall = ''
