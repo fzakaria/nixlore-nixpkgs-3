@@ -1,35 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/94] firejail: 0.9.60 -> 0.9.62
-Date: Wed, 15 Jan 2020 08:48:34 +0000
-Message-ID: <77739.patch.06f9d0b944f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/94] filezilla: 3.46.0 -> 3.46.3
+Date: Wed, 15 Jan 2020 08:48:35 +0000
+Message-ID: <77739.patch.2cb7f3c984d9@nixpkgs.nixlore.dev>
 In-Reply-To: <77739@nixpkgs.nixlore.dev>
 References: <77739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/06f9d0b944f6969a1fe2ff3a9b72c38373ddd970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739/commits/2cb7f3c984d9af148399cdf03cd1c9692be21609
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firejail/default.nix | 4 ++--
+ pkgs/applications/networking/ftp/filezilla/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 28528f48efb3..9ccd39d3582e 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -3,10 +3,10 @@ let
-   s = # Generated upstream information
-   rec {
-     baseName="firejail";
--    version="0.9.60";
-+    version="0.9.62";
-     name="${baseName}-${version}";
-     url="mirror://sourceforge/firejail/firejail/firejail-${version}.tar.xz";
--    sha256="1mw2s040wbxaj4lqfm6033wxrxlnix40mqc2bsfran5sj2gxd3sh";
-+    sha256="1q2silgy882fl61p5qa9f9jqkxcqnwa71jig3c729iahx4f0hs05";
+diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
+index f1b809009ad5..8bb38230d5c1 100644
+--- a/pkgs/applications/networking/ftp/filezilla/default.nix
++++ b/pkgs/applications/networking/ftp/filezilla/default.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "filezilla";
+-  version = "3.46.0";
++  version = "3.46.3";
+ 
+   src = fetchurl {
+     url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.bz2";
+-    sha256 = "0v7656p7b6w88a96wj8058b13yxbwi186l092i9whrisngnv2pnf";
++    sha256 = "15bkg9qs07h4pzkxba1gymp8f264dk0zrzd9brx48fcwm7qbzigi";
    };
-   buildInputs = [
-     which
+ 
+   configureFlags = [
