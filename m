@@ -1,20 +1,35 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/security: don't use sudo.extraRules for wheel rule
-Date: Wed, 15 Jan 2020 11:32:36 +0000
-Message-ID: <58396.c574620414@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2020 11:42:52 +0000
+Message-ID: <58396.c574623527@nixpkgs.nixlore.dev>
 In-Reply-To: <58396@nixpkgs.nixlore.dev>
 References: <58396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58396#issuecomment-574620414
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58396#issuecomment-574623527
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My sincere apologies for ghosting on this PR, people! :grimacing:   
-I forgot I'd had this open. I've rebased and pushed a change to use `mkBefore` instead.  
+@cmacrae So you are sure it needs to be like:
+```
+security.sudo.extraRules = [
+    (mkBefore {
+        ...
+    })
+];
+```
 
-I think it does need to be within the list, otherwise the resulting expression from the `mkBefore` will just be an attrset, but `extraRules` should be a list.
+instead of 
 
-EDIT: Hmm, perhaps not (given the error from the hydra build). I'll try and get this working nicely
+```
+security.sudo.extraRules = mkBefore [
+    {
+        ...
+    }
+];
+```
+?
+
+Can't remember the details anymore and I'm not familiar with these, but when I was trying to make these work, I needed to use the latter one, otherwise there was no effect. So that's why I wanted to double-check.
