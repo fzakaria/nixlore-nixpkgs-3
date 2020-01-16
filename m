@@ -1,27 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/mailman: lots of big improvements
-Date: Thu, 16 Jan 2020 23:48:36 +0000
-Message-ID: <77444.rc367707579@nixpkgs.nixlore.dev>
-In-Reply-To: <77444.patch.496dff35cb5b@nixpkgs.nixlore.dev>
-References: <77444@nixpkgs.nixlore.dev> <77444.patch.496dff35cb5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-cli-ng: init at 2.2.0
+Date: Thu, 16 Jan 2020 23:48:45 +0000
+Message-ID: <77407.rc367707613@nixpkgs.nixlore.dev>
+In-Reply-To: <77407.patch.b45c4d2d88c9@nixpkgs.nixlore.dev>
+References: <77407@nixpkgs.nixlore.dev> <77407.patch.b45c4d2d88c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77444#discussion_r367707579
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77407#discussion_r367707613
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -120,174 +122,267 @@ in {
-> [...]
-> +          '';
-> +        };
-> +      };
-> +
-> +      extraConfig = mkOption {
-> +        type = types.lines;
-> +        default = "";
-> +        description = "Extra lines for the mailman configuration file";
+> diff --git a/pkgs/applications/networking/protonvpn-cli-ng/default.nix b/pkgs/applications/networking/protonvpn-cli-ng/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, lib, fetchFromGitHub, python, python3Packages, openvpn, dialog }:
 
-I recommend not introducing such an option, because it makes backwards compatibility impossible with an eventual `settings` option.
+```suggestion
+{ stdenv, lib, fetchFromGitHub, python3Packages, openvpn, dialog }:
+```
