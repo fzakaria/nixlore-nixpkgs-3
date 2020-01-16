@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoda: provide python3Packages.yoda
-Date: Thu, 16 Jan 2020 07:03:01 +0000
-Message-ID: <77642.rc367258785@nixpkgs.nixlore.dev>
-In-Reply-To: <77642.patch.db4210c6be10@nixpkgs.nixlore.dev>
-References: <77642@nixpkgs.nixlore.dev> <77642.patch.db4210c6be10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark 3.2.0 -> 3.2.1
+Date: Thu, 16 Jan 2020 07:09:14 +0000
+Message-ID: <77805.r343708046@nixpkgs.nixlore.dev>
+In-Reply-To: <77805@nixpkgs.nixlore.dev>
+References: <77805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77642#discussion_r367258785
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77805#pullrequestreview-343708046
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
-> @@ -9,14 +9,26 @@ stdenv.mkDerivation rec {
-> [...]
->      ++ stdenv.lib.optional withRootSupport root;
->    propagatedBuildInputs = [ zlib ];
->  
->    enableParallelBuilding = true;
->  
-> +  postPatch = ''
-> +    touch pyext/yoda/*.{pyx,pxd}
-> +  '';
+Approved.
 
-can you comment why this is necessary?
-
-I'm assuming this is to fix some issue with cython?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
