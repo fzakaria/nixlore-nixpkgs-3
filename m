@@ -1,15 +1,20 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnused: 4.7 -> 4.8
-Date: Thu, 16 Jan 2020 16:52:13 +0000
-Message-ID: <77766.c575243643@nixpkgs.nixlore.dev>
-In-Reply-To: <77766@nixpkgs.nixlore.dev>
-References: <77766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsecret: 0.19.1 -> 0.20.0
+Date: Thu, 16 Jan 2020 16:53:42 +0000
+Message-ID: <77709.rc367534496@nixpkgs.nixlore.dev>
+In-Reply-To: <77709.patch.acc1d391560e@nixpkgs.nixlore.dev>
+References: <77709@nixpkgs.nixlore.dev> <77709.patch.acc1d391560e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77766#issuecomment-575243643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77709#discussion_r367534496
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to go to staging, not staging-next. The README has a description of the staging process, but tl;dr PRs should always be to either master or staging, never staging-next.
+> diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+> @@ -1,15 +1,23 @@
+> -{ stdenv, fetchurl, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
+> +{ stdenv, fetchurl, fetchpatch, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
+
+Maybe getting a bit long? Rewrap?
