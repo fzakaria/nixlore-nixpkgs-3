@@ -1,15 +1,19 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Thu, 16 Jan 2020 11:59:43 +0000
-Message-ID: <77578.c575120127@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onedrive: init
+Date: Thu, 16 Jan 2020 12:02:49 +0000
+Message-ID: <77734.c575121310@nixpkgs.nixlore.dev>
+In-Reply-To: <77734@nixpkgs.nixlore.dev>
+References: <77734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-575120127
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-575121310
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp Those are already being kept around. I'm not explicitly deleting the JSON files in `/var/lib/acme/${name}` so you can revert back pretty painlessly.
+> I don't know how to package existing services in nixos (I will find out)
+
+When I said "package files from upstream", I meant that we need to make sure our `onedrive` **package definition** should include the files from https://github.com/abraunegg/onedrive/tree/master/contrib . I assumed you are somewhat familiar with the nixpkgs packages' build system (this is where most people start) - sometimes, packages build systems "install" such files to the the prefix which is `$out` in our case. @SRGOM If almost every word / phrase I'm using here isn't understood to you, please read about this in the manual, as I can't fill for you all of the necessary gaps here and now.
+
+In general, my comment comes from the question: What does this service / module does that the package doesn't provide by it self? And if the package should provide something, I think it'd be better to leave it that way.
