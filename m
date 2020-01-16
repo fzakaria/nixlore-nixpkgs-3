@@ -1,19 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt needs update to 5.14 and more maintainers
-Date: Thu, 16 Jan 2020 15:53:48 +0000
-Message-ID: <74355.c575216484@nixpkgs.nixlore.dev>
-In-Reply-To: <74355@nixpkgs.nixlore.dev>
-References: <74355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: allow configuring cfssl API server SANs
+Date: Thu, 16 Jan 2020 18:18:58 +0000
+Message-ID: <74094.c575279586@nixpkgs.nixlore.dev>
+In-Reply-To: <74094@nixpkgs.nixlore.dev>
+References: <74094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74355#issuecomment-575216484
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74094#issuecomment-575279586
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I only checked out your fork of qtbase, but the version was only up to 5.9 leaving me curious how we got patches generated for newer versions?
-
-If the patches didn't need significant changes between versions (which is pretty likely) then the contributor who updated Nixpkgs probably didn't open a pull request to my forked modules.
-
-The problem here is that Qt 5.13 made significant changes to the build system. It will require a large effort to update the packages, possibly as much as packaging Qt in the first place. Unfortunately, I do not expect I will _ever_ have time to sit down and figure this out myself, so the packages have stagnated.
+Hey @jonringer, pinging you on this one for a review, feel free to ignore if it's too out of your depth.
