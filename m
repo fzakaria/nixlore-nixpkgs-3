@@ -1,18 +1,16 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "Mark Karpov" <markkarpov92@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Re-organize the buildkite agent module
-Date: Thu, 16 Jan 2020 15:23:43 +0000
-Message-ID: <77831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Re-organize the buildkite agent module
+Date: Thu, 16 Jan 2020 15:23:44 +0000
+Message-ID: <77831.patch.b70ea63415b5@nixpkgs.nixlore.dev>
+In-Reply-To: <77831@nixpkgs.nixlore.dev>
+References: <77831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77831/commits/b70ea63415b5eab7be772ae106ca69d00a530998
 X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Improve usability of the buildkite agent module, especially with the version 3.x of the agent.
 
 There are four changes:
 
@@ -24,21 +22,119 @@ There are four changes:
   configuration option called `tags` which mirrors `meta-data`.
 * In the previous commit it should have been `cfg.package` instead of
   `cfg.buildkite-agent`. This commit fixes that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77831
-base-commit: 33941e49f2f4b350ab5fc0f7103a6f230de01aba
+ .../buildkite-agent.nix                       | 64 +++++++++++++++----
+ 1 file changed, 50 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+index e996680bedaf..10fcb0be86fe 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+@@ -75,12 +75,30 @@ in
+       };
+ 
+       meta-data = mkOption {
+-        type = types.str;
+-        default = "";
+-        example = "queue=default,docker=true,ruby2=true";
++        type = types.attrsOf types.str;
++        default = {};
++        example = {
++          queue = "default";
++          docker = "true";
++          ruby2 = "true";
++        };
+         description = ''
+-          Meta data for the agent. This is a comma-separated list of
+-          <code>key=value</code> pairs.
++          Meta data for the agent. If you are using version 3 of buildkite
++          agent, use "tags" instead.
++        '';
++      };
++
++      tags = mkOption {
++        type = types.attrsOf types.str;
++        default = {};
++        example = {
++          queue = "default";
++          docker = "true";
++          ruby2 = "true";
++        };
++        description = ''
++          Meta data for the agent. If you are using version 2 of buildkite
++          agent, use "meta-data" instead.
+         '';
+       };
+ 
+@@ -95,7 +113,8 @@ in
+ 
+       openssh =
+         { privateKeyPath = mkOption {
+-            type = types.path;
++            type = types.nullOr types.path;
++            default = null;
+             description = ''
+               Private agent key.
+ 
+@@ -104,7 +123,8 @@ in
+             '';
+           };
+           publicKeyPath = mkOption {
+-            type = types.path;
++            type = types.nullOr types.path;
++            default = null;
+             description = ''
+               Public agent key.
+ 
+@@ -210,20 +230,36 @@ in
+         ##     don't end up in the Nix store.
+         preStart = let
+           sshDir = "${cfg.dataDir}/.ssh";
+-          metaData = if cfg.meta-data == ""
++          renderTags = xs:
++            concatStringsSep "," (mapAttrsToList (k: v: "${k}=${v}") xs);
++          metaData = if cfg.meta-data == {}
++            then ""
++            else "meta-data=\"${renderTags cfg.meta-data}\"";
++          tags = if cfg.tags == {}
+             then ""
+-            else "meta-data=${cfg.meta-data}";
++            else "tags=\"${renderTags cfg.tags}\"";
++          copyPrivateKey = if cfg.openssh.privateKeyPath == null
++            then ""
++            else ''
++            cp -f "${toString cfg.openssh.privateKeyPath}" "${sshDir}/id_rsa"
++            chmod 600 "{sshDir}"/id_rsa
++            '';
++          copyPublicKey = if cfg.openssh.publicKeyPath == null
++            then ""
++            else ''
++            cp -f "${toString cfg.openssh.publicKeyPath}"  "${sshDir}/id_rsa.pub"
++            chmod 600 "{sshDir}"/id_rsa.pub
++            '';
+         in
+           ''
+             mkdir -m 0700 -p "${sshDir}"
+-            cp -f "${toString cfg.openssh.privateKeyPath}" "${sshDir}/id_rsa"
+-            cp -f "${toString cfg.openssh.publicKeyPath}"  "${sshDir}/id_rsa.pub"
+-            chmod 600 "${sshDir}"/id_rsa*
+-
++            ${copyPrivateKey}
++            ${copyPublicKey}
+             cat > "${cfg.dataDir}/buildkite-agent.cfg" <<EOF
+             token="$(cat ${toString cfg.tokenPath})"
+             name="${cfg.name}"
+             ${metaData}
++            ${tags}
+             build-path="${cfg.dataDir}/builds"
+             hooks-path="${cfg.hooksPath}"
+             ${cfg.extraConfig}
+@@ -231,7 +267,7 @@ in
+           '';
+ 
+         serviceConfig =
+-          { ExecStart = "${cfg.buildkite-agent}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
++          { ExecStart = "${cfg.package}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
+             User = "buildkite-agent";
+             RestartSec = 5;
+             Restart = "on-failure";
