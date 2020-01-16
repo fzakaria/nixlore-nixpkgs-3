@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: symlink apache configuration to /etc/httpd/httpd.conf for use in the apachectl command
-Date: Thu, 16 Jan 2020 02:02:05 +0000
-Message-ID: <77326.merged.1579140125@nixpkgs.nixlore.dev>
-In-Reply-To: <77326@nixpkgs.nixlore.dev>
-References: <77326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.14.3 -> 1.15.0
+Date: Thu, 16 Jan 2020 02:40:43 +0000
+Message-ID: <77121.c574954718@nixpkgs.nixlore.dev>
+In-Reply-To: <77121@nixpkgs.nixlore.dev>
+References: <77121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77326
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77121#issuecomment-574954718
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7260d2eb1332b04da3db2a6093868a27bfa6ee83.
+I've been using this too, I think we're good!
