@@ -1,62 +1,101 @@
 From: "Antoine Roy-Gobeil" <antoine@plot.ly>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.dash-core-components: init at 4.6.0
-Date: Thu, 16 Jan 2020 17:50:34 +0000
-Message-ID: <77837.patch.aacf963dceb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.dash: init at 1.8.0
+Date: Thu, 16 Jan 2020 17:50:35 +0000
+Message-ID: <77837.patch.33609d16a0f0@nixpkgs.nixlore.dev>
 In-Reply-To: <77837@nixpkgs.nixlore.dev>
 References: <77837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77837/commits/aacf963dceb867200d29b464fd3f27da94333d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77837/commits/33609d16a0f0452ee68176d6396c37f8f6f6a75d
 X-GitHub-Login: antoinerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dash-table/default.nix     | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/dash-table/default.nix
+ .../python-modules/dash/default.nix           | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dash/default.nix
 
-diff --git a/pkgs/development/python-modules/dash-table/default.nix b/pkgs/development/python-modules/dash-table/default.nix
+diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
 new file mode 100644
-index 000000000000..6c5de8e72708
+index 000000000000..b813cac03d86
 --- /dev/null
-+++ b/pkgs/development/python-modules/dash-table/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/dash/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, plotly
++, flask
++, flask-compress
++, future
++, dash-core-components
++, dash-renderer
++, dash-html-components
++, dash-table
++, pytest
++, pytest-mock
++, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dash_table";
-+  version = "4.6.0";
++  pname = "dash";
++  version = "1.8.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "01wzac09ac6nr27if1liaxafzdf67x00vw1iq5vaad1147rdh36k";
++  src = fetchFromGitHub {
++    owner = "plotly";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "11skbvjlj93aw1pqx6j56h73sy9r06jwq7z5h64fd1a3d4z2gsvy";
 +  };
 +
-+  # No tests in archive
-+  doCheck = false;
++  propagatedBuildInputs = [
++    plotly
++    flask
++    flask-compress
++    future
++    dash-core-components
++    dash-renderer
++    dash-html-components
++    dash-table
++  ];
 +
-+  meta = {
-+    description = "A First-Class Interactive DataTable for Dash";
-+    homepage = https://dash.plot.ly/datatable;
++  checkInputs = [
++    pytest
++    pytest-mock
++    mock
++  ];
++
++  checkPhase = ''
++    pytest tests/unit/test_configs.py
++    pytest tests/unit/test_fingerprint.py
++    pytest tests/unit/test_import.py
++    pytest tests/unit/test_resources.py
++    pytest tests/unit/dash/
++  '';
++
++  pythonImportsCheck = [
++    "dash"
++  ];
++
++  meta = with lib; {
++    description = "Python framework for building analytical web applications";
++    homepage = https://dash.plot.ly/;
 +    license = with lib.licenses; [ mit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f35447e0a8cc..ee7ae82ed236 100644
+index ee7ae82ed236..bd79918e8f3e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2440,6 +2440,8 @@ in {
+@@ -2434,6 +2434,8 @@ in {
  
-   dash-renderer = callPackage ../development/python-modules/dash-renderer { };
+   daphne = callPackage ../development/python-modules/daphne { };
  
-+  dash-table = callPackage ../development/python-modules/dash-table { };
++  dash = callPackage ../development/python-modules/dash { };
 +
-   dateparser = callPackage ../development/python-modules/dateparser { };
+   dash-core-components = callPackage ../development/python-modules/dash-core-components { };
  
-   # Actual name of package
+   dash-html-components = callPackage ../development/python-modules/dash-html-components { };
