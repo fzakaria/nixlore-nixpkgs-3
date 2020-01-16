@@ -1,20 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsecret: 0.19.1 -> 0.20.0
-Date: Thu, 16 Jan 2020 23:27:52 +0000
-Message-ID: <77709.rc367702025@nixpkgs.nixlore.dev>
-In-Reply-To: <77709.rc367534496@nixpkgs.nixlore.dev>
-References: <77709@nixpkgs.nixlore.dev> <77709.rc367534496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluidasserts: init at 20.1.22554
+Date: Thu, 16 Jan 2020 23:31:45 +0000
+Message-ID: <77787.rc367703094@nixpkgs.nixlore.dev>
+In-Reply-To: <77787.rc367699688@nixpkgs.nixlore.dev>
+References: <77787@nixpkgs.nixlore.dev> <77787.rc367699688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77709#discussion_r367702025
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77787#discussion_r367703094
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-> @@ -1,15 +1,23 @@
-> -{ stdenv, fetchurl, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
-> +{ stdenv, fetchurl, fetchpatch, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
+> diff --git a/pkgs/development/python-modules/fluidasserts/default.nix b/pkgs/development/python-modules/fluidasserts/default.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +    azure-keyvault-keys
+> +    azure-keyvault-secrets
+> +    azure-mgmt-compute
+> +    azure-mgmt-keyvault
+> +    azure-mgmt-network
+> +    azure-mgmt-storage
+> +    azure-mgmt-web
+> +    azure-storage-file
 
-No, I’m not for one line per argument at all! But a reasonable length limit, like 80, is good for readability.
+it's used as much in both states (app and pkg), is there something we can do?
+
+if I had to choose between having the app or pkg, I'll choose to keep the pkg
