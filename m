@@ -1,15 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune: 2019.12.10 -> 2020.01.16
-Date: Thu, 16 Jan 2020 14:53:10 +0000
-Message-ID: <77827.merged.1579186390@nixpkgs.nixlore.dev>
-In-Reply-To: <77827@nixpkgs.nixlore.dev>
-References: <77827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dokuwiki: init module
+Date: Thu, 16 Jan 2020 14:55:44 +0000
+Message-ID: <77830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77827
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77830
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c000e983c9da10fd11de8ac71bc9564e751a54a.
+###### Motivation for this change
+Package DokuWiki - simple OpenSource wiki which doesn't require a database.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77830
+base-commit: e0137930f2c4e0500ad0e5cf88be64a97c4a7479
