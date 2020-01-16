@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dune_2: 2.1.2 -> 2.1.3
-Date: Thu, 16 Jan 2020 13:18:25 +0000
-Message-ID: <77824.c575146970@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 13:20:20 +0000
+Message-ID: <77824.merged.1579180820@nixpkgs.nixlore.dev>
 In-Reply-To: <77824@nixpkgs.nixlore.dev>
 References: <77824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77824#issuecomment-575146970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77824
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.dune-configurator
+Merged into master as 98c22e50cd6ebdc919d0ab08226351c9ead41539.
