@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-shell:init at 2015-05-23
-Date: Wed, 15 Jan 2020 18:12:13 +0000
-Message-ID: <73192.c574784144@nixpkgs.nixlore.dev>
-In-Reply-To: <73192@nixpkgs.nixlore.dev>
-References: <73192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackage.ovirt-engine-sdk: init at 4.3.3
+Date: Thu, 16 Jan 2020 05:52:13 +0000
+Message-ID: <73389.c574995333@nixpkgs.nixlore.dev>
+In-Reply-To: <73389@nixpkgs.nixlore.dev>
+References: <73389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73192#issuecomment-574784144
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73389#issuecomment-574995333
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok,why the check meta fails?
+yep, until they do a patch release, this package isn't usable if installed in sitepackages
