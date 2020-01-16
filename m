@@ -1,15 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.google_api_core: 0.15.0 -> 1.16.0
-Date: Thu, 16 Jan 2020 11:25:50 +0000
-Message-ID: <77814.c575108559@nixpkgs.nixlore.dev>
-In-Reply-To: <77814@nixpkgs.nixlore.dev>
-References: <77814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
+Date: Thu, 16 Jan 2020 11:29:08 +0000
+Message-ID: <77578.c575109609@nixpkgs.nixlore.dev>
+In-Reply-To: <77578@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77814#issuecomment-575108559
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-575109609
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have a commit to update `python3Packages.google_cloud_core`, which depends on this PR. Should I open a separte PR for it, or add it to this PR?
+@aanderse how do you envision that migration path? for example; would keeping around account information and private keys from simp_le around be a requirement for you?
