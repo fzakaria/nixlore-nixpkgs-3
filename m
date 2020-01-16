@@ -1,27 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geckodriver: 0.22.0 -> 0.26.0
-Date: Thu, 16 Jan 2020 21:32:23 +0000
-Message-ID: <77802.rc367661024@nixpkgs.nixlore.dev>
-In-Reply-To: <77802.rc367521814@nixpkgs.nixlore.dev>
-References: <77802@nixpkgs.nixlore.dev> <77802.rc367521814@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 21:33:36 +0000
+Message-ID: <77802.merged.1579210416@nixpkgs.nixlore.dev>
+In-Reply-To: <77802@nixpkgs.nixlore.dev>
+References: <77802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367661024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/geckodriver/default.nix b/pkgs/development/tools/geckodriver/default.nix
-> @@ -1,26 +1,30 @@
-> [...]
-> +    # Source revisions are noted alongside the binary releases:
-> +    # https://github.com/mozilla/geckodriver/releases
-> +    rev = "e9783a644016aa9b317887076618425586730d73";
-> +  in (fetchzip {
-> +    url = "https://hg.mozilla.org/mozilla-central/archive/${rev}.zip/testing";
-> +    sha256 = "0m86hqyq1jrr49jkc8mnlmx4bdq281hyxhcrrzacyv20nlqwvd8v";
-> +  }).overrideAttrs (_: {
-> +    unpackCmd = "unzip $curSrc";
-
-Looks like you’re right. :(
+Merged into master as 19e37edc78ba368a1d8ebbd04f9dca6309ec76bb.
