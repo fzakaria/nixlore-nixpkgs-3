@@ -1,27 +1,15 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geckodriver: 0.22.0 -> 0.26.0
-Date: Thu, 16 Jan 2020 16:53:55 +0000
-Message-ID: <77802.rc367534607@nixpkgs.nixlore.dev>
-In-Reply-To: <77802.rc367521588@nixpkgs.nixlore.dev>
-References: <77802@nixpkgs.nixlore.dev> <77802.rc367521588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txr: 230 -> 231
+Date: Thu, 16 Jan 2020 16:54:06 +0000
+Message-ID: <77707.merged.1579193646@nixpkgs.nixlore.dev>
+In-Reply-To: <77707@nixpkgs.nixlore.dev>
+References: <77707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367534607
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77707
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/geckodriver/default.nix b/pkgs/development/tools/geckodriver/default.nix
-> @@ -1,26 +1,30 @@
-> [...]
-> -    repo = "geckodriver";
-> -    rev = "v${version}";
-> -    sha256 = "12m95lfqwdxs2m5kjh3yrpm9w2li5m8n3fw46a2nkxyfw6c94l4b";
-> -  };
-> +  src = let
-> +    # Source revisions are noted alongside the binary releases:
-> +    # https://github.com/mozilla/geckodriver/releases
-> +    rev = "e9783a644016aa9b317887076618425586730d73";
-
-Somewhat strongly disagree, but can do.
+Merged into master as 6daba66152e69367f9d34552b0c8a53f3fd34bd1.
