@@ -1,15 +1,20 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnused: 4.7 -> 4.8
-Date: Thu, 16 Jan 2020 21:40:11 +0000
-Message-ID: <77766.merged.1579210811@nixpkgs.nixlore.dev>
-In-Reply-To: <77766@nixpkgs.nixlore.dev>
-References: <77766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsecret: 0.19.1 -> 0.20.0
+Date: Thu, 16 Jan 2020 21:42:34 +0000
+Message-ID: <77709.rc367665204@nixpkgs.nixlore.dev>
+In-Reply-To: <77709.rc367534496@nixpkgs.nixlore.dev>
+References: <77709@nixpkgs.nixlore.dev> <77709.rc367534496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77709#discussion_r367665204
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as df4ec23bc7f39d37f6b52c49732760fa9c80083b.
+> diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+> @@ -1,15 +1,23 @@
+> -{ stdenv, fetchurl, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
+> +{ stdenv, fetchurl, fetchpatch, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
+
+By whom? Not me!
