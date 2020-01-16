@@ -1,27 +1,27 @@
 From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/corerad: init
-Date: Thu, 16 Jan 2020 18:15:11 +0000
-Message-ID: <77252.rc367573388@nixpkgs.nixlore.dev>
-In-Reply-To: <77252.rc367148232@nixpkgs.nixlore.dev>
-References: <77252@nixpkgs.nixlore.dev> <77252.rc367148232@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 18:15:31 +0000
+Message-ID: <77252.rc367573568@nixpkgs.nixlore.dev>
+In-Reply-To: <77252.rc367571988@nixpkgs.nixlore.dev>
+References: <77252@nixpkgs.nixlore.dev> <77252.rc367571988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r367573388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77252#discussion_r367573568
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
-> @@ -0,0 +1,52 @@
+> @@ -0,0 +1,46 @@
 > [...]
+> +  };
 > +
-> +    config = mkOption {
-> +      example = ''
-> +        [[interfaces]]
-> +        name = "eth0"
-> +        send_advertisements = true
-> +      '';
-> +      type = types.lines;
+> +  options.services.corerad = {
+> +    enable = mkEnableOption "CoreRAD IPv6 NDP RA daemon";
+> +
+> +    configFile = mkOption {
+> +      type = types.path;
+> +      example = "${pkgs.corerad}/etc/corerad/corerad.toml";
 
-Updated.
+Ack, will revise.
