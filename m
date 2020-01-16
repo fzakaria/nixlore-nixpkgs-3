@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfsnap: init at 2.0.0-beta3
-Date: Thu, 16 Jan 2020 23:14:23 +0000
-Message-ID: <70234.c575391299@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 23:59:30 +0000
+Message-ID: <70234.c575403191@nixpkgs.nixlore.dev>
 In-Reply-To: <70234@nixpkgs.nixlore.dev>
 References: <70234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70234#issuecomment-575391299
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70234#issuecomment-575403191
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the distinction here with being called `zfsnap2` and `zfsnap`?
+Good point, there shouldn't be a reason to make it be `zfsnap2`, I changed it to just `zfsnap`
