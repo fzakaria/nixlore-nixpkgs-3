@@ -1,38 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.batteries:_2.10.0_=E2=86=92_2.11.0?=
-Date: Thu, 16 Jan 2020 16:32:27 +0000
-Message-ID: <77833.patch.f255bc66ac15@nixpkgs.nixlore.dev>
-In-Reply-To: <77833@nixpkgs.nixlore.dev>
-References: <77833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unoconv: 0.6 -> 0.8.2
+Date: Thu, 16 Jan 2020 16:35:38 +0000
+Message-ID: <77832.rc367523931@nixpkgs.nixlore.dev>
+In-Reply-To: <77832.patch.f7a17cb958d8@nixpkgs.nixlore.dev>
+References: <77832@nixpkgs.nixlore.dev> <77832.patch.f7a17cb958d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77833/commits/f255bc66ac15d9765a2963057b86810663f52f7c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77832#discussion_r367523931
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/batteries/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/text/unoconv/default.nix b/pkgs/tools/text/unoconv/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, fetchurl, python3, libreoffice-unwrapped, asciidoc, makeWrapper
+> +{ stdenv, pkgs, python3, libreoffice-unwrapped, asciidoc, makeWrapper
 
-diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
-index b0ad12dad677..1b3bb9a79812 100644
---- a/pkgs/development/ocaml-modules/batteries/default.nix
-+++ b/pkgs/development/ocaml-modules/batteries/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, ocaml, findlib, ocamlbuild, qtest, num }:
- 
--let version = "2.10.0"; in
-+let version = "2.11.0"; in
- 
- stdenv.mkDerivation {
-   name = "ocaml${ocaml.version}-batteries-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-batteries-team/batteries-included/releases/download/v${version}/batteries-${version}.tar.gz";
--    sha256 = "08ghw87d56h1a6y1nnh3x2wy9xj25jqfk5sp6ma9nsyd37babb0h";
-+    sha256 = "0swdnm9c3sd3yzzyg7yh1lkqhfikmga4fzx2416ja1q62nv26j53";
-   };
- 
-   buildInputs = [ ocaml findlib ocamlbuild qtest ];
+Don’t take `pkgs` as an input, ever — every package could be accessed using it, but there are reasons we don’t do it and use `callPackage` instead. It’s difficult to override, and I believe it’s more efficient to use `callPackage`.
+
+```suggestion
+{ stdenv, fetchFromGitHub, python3, libreoffice-unwrapped, asciidoc, makeWrapper
+```
