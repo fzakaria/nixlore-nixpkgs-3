@@ -1,27 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geckodriver: 0.22.0 -> 0.26.0
-Date: Thu, 16 Jan 2020 16:32:01 +0000
-Message-ID: <77802.rc367521814@nixpkgs.nixlore.dev>
-In-Reply-To: <77802.patch.480f351df07b@nixpkgs.nixlore.dev>
-References: <77802@nixpkgs.nixlore.dev> <77802.patch.480f351df07b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.batteries:_2.10.0_=E2=86=92_2.11.0?=
+Date: Thu, 16 Jan 2020 16:32:26 +0000
+Message-ID: <77833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367521814
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77833
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/geckodriver/default.nix b/pkgs/development/tools/geckodriver/default.nix
-> @@ -1,26 +1,30 @@
-> [...]
-> +    # Source revisions are noted alongside the binary releases:
-> +    # https://github.com/mozilla/geckodriver/releases
-> +    rev = "e9783a644016aa9b317887076618425586730d73";
-> +  in (fetchzip {
-> +    url = "https://hg.mozilla.org/mozilla-central/archive/${rev}.zip/testing";
-> +    sha256 = "0m86hqyq1jrr49jkc8mnlmx4bdq281hyxhcrrzacyv20nlqwvd8v";
-> +  }).overrideAttrs (_: {
-> +    unpackCmd = "unzip $curSrc";
+##### Motivation for this change
 
-Why is this required?
+Compatibility with OCaml 4.09.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77833
+base-commit: 9120d20766d3137f88f9de51050639d613bb9252
