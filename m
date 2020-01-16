@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.pyezminc: remove
-Date: Thu, 16 Jan 2020 20:13:07 +0000
-Message-ID: <77840.r344186010@nixpkgs.nixlore.dev>
-In-Reply-To: <77840@nixpkgs.nixlore.dev>
-References: <77840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rxv: init at 0.6.0
+Date: Thu, 16 Jan 2020 20:14:14 +0000
+Message-ID: <77641.r344186641@nixpkgs.nixlore.dev>
+In-Reply-To: <77641@nixpkgs.nixlore.dev>
+References: <77641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77840#pullrequestreview-344186010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77641#pullrequestreview-344186641
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-reasoning seems on point
-initiated by current maintainer
+diff LGTM
+commit LGTM
 
 ```
-Nothing changed
-https://github.com/NixOS/nixpkgs/pull/77840
-$ nix-shell /home/jon/.cache/nix-review/pr-77840/shell.nix
+[5 built, 40 copied (13.0 MiB), 2.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77641
+3 package were built:
+python27Packages.rxv python37Packages.rxv python38Packages.rxv
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
