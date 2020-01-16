@@ -1,27 +1,19 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geckodriver: 0.22.0 -> 0.26.0
-Date: Thu, 16 Jan 2020 18:23:09 +0000
-Message-ID: <77802.rc367576950@nixpkgs.nixlore.dev>
-In-Reply-To: <77802.rc367521814@nixpkgs.nixlore.dev>
-References: <77802@nixpkgs.nixlore.dev> <77802.rc367521814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Reduce closure gnome-shell closure
+Date: Thu, 16 Jan 2020 18:24:22 +0000
+Message-ID: <77835.r344121420@nixpkgs.nixlore.dev>
+In-Reply-To: <77835@nixpkgs.nixlore.dev>
+References: <77835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367576950
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77835#pullrequestreview-344121420
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/geckodriver/default.nix b/pkgs/development/tools/geckodriver/default.nix
-> @@ -1,26 +1,30 @@
-> [...]
-> +    # Source revisions are noted alongside the binary releases:
-> +    # https://github.com/mozilla/geckodriver/releases
-> +    rev = "e9783a644016aa9b317887076618425586730d73";
-> +  in (fetchzip {
-> +    url = "https://hg.mozilla.org/mozilla-central/archive/${rev}.zip/testing";
-> +    sha256 = "0m86hqyq1jrr49jkc8mnlmx4bdq281hyxhcrrzacyv20nlqwvd8v";
-> +  }).overrideAttrs (_: {
-> +    unpackCmd = "unzip $curSrc";
+Approved.
 
-I'm not sure if that will work? `fetchzip` explicitly calls `unpackFile` as part of `postFetch`, but it makes sense to add a comment regarding why it's there.
+LGTM
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
