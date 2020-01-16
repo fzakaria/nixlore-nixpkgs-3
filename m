@@ -1,35 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-powerlevel10k: unstable-2019-12-19 -> 1.0
-Date: Thu, 16 Jan 2020 19:37:25 +0000
-Message-ID: <77841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-powerlevel10k: unstable-2019-12-19 -> 1.0
+Date: Thu, 16 Jan 2020 19:37:26 +0000
+Message-ID: <77841.patch.67b968a9ecf6@nixpkgs.nixlore.dev>
+In-Reply-To: <77841@nixpkgs.nixlore.dev>
+References: <77841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77841/commits/67b968a9ecf6b84b2e1f63ae91c4afa6fb6f831e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to a new release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @flokli @andir
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77841
-base-commit: 7b26075b1377d18d257621f485e70af48350a512
+ pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+index d5081476efb5..5b649a3923e2 100644
+--- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+@@ -5,12 +5,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "powerlevel10k";
+-  version = "unstable-2019-12-19";
++  version = "1.0";
+   src = fetchFromGitHub {
+     owner = "romkatv";
+     repo = "powerlevel10k";
+-    rev = "8ef2b737d1f6099966a1eb16bdfc90d67b367f22";
+-    sha256 = "02b25klkyyhpdbf2vwzzbrd8hnfjpckbpjy6532ir6jqp2n2ivpj";
++    rev = "c21961b53c137253020aeffca2b132fdd6bcb116";
++    sha256 = "1jp6jhw5kb10d76zkxdv8c04s51ilmjka336bgnllya9nyqaqpxp";
+   };
+ 
+   patches = [
