@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bslizr: 1.2.2 -> 1.2.4
-Date: Thu, 16 Jan 2020 05:07:21 +0000
-Message-ID: <77730.merged.1579151241@nixpkgs.nixlore.dev>
-In-Reply-To: <77730@nixpkgs.nixlore.dev>
-References: <77730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onedrive: init
+Date: Thu, 16 Jan 2020 05:47:17 +0000
+Message-ID: <77734.c574994075@nixpkgs.nixlore.dev>
+In-Reply-To: <77734@nixpkgs.nixlore.dev>
+References: <77734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77730
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-574994075
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f0cc09ce9824e1c86d4eca29323fd06d307924c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/107
