@@ -1,45 +1,27 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fido2luks: 0.2.2 -> 0.2.3
-Date: Thu, 16 Jan 2020 13:47:47 +0000
-Message-ID: <77826.patch.860a3114f774@nixpkgs.nixlore.dev>
-In-Reply-To: <77826@nixpkgs.nixlore.dev>
-References: <77826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] FIDO2 luks support
+Date: Thu, 16 Jan 2020 13:49:29 +0000
+Message-ID: <77826.rc367426090@nixpkgs.nixlore.dev>
+In-Reply-To: <77826.patch.b02d4793234b@nixpkgs.nixlore.dev>
+References: <77826@nixpkgs.nixlore.dev> <77826.patch.b02d4793234b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826/commits/860a3114f774b87d17295e2f2650b949bf44c8d1
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#discussion_r367426090
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/fido2luks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/configuration/luks-file-systems.xml b/nixos/doc/manual/configuration/luks-file-systems.xml
+> @@ -37,4 +37,37 @@ Enter passphrase for /dev/disk/by-uuid/3f6b0024-3a44-4fde-a43a-767b872abe5d: ***
+> [...]
+> +Password:
+> +Password (again):
+> +Old password:
+> +Old password (again):
+> +Added to key to device /dev/sda2, slot: 2
+> +</screen>
+> +
+> +  To ensure that this file system is automatically decrypted using the FIDO2 compatible key, add the following to <filename>configuration.nix</filename>:
 
-diff --git a/pkgs/tools/security/fido2luks/default.nix b/pkgs/tools/security/fido2luks/default.nix
-index 0bb5a91a81a7..4682a09acf5c 100644
---- a/pkgs/tools/security/fido2luks/default.nix
-+++ b/pkgs/tools/security/fido2luks/default.nix
-@@ -7,19 +7,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fido2luks";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "shimunn";
-     repo = pname;
-     rev = version;
--    sha256 = "018qzbgmgm0f0d0c7i54nqqjbr4k5mzy1xfavi6hpifjll971wci";
-+    sha256 = "0340xp7q6f0clb7wmqpgllllwsixmsy37k1f5kj3hwvb730rz93x";
-   };
- 
-   buildInputs = [ cryptsetup ];
-   nativeBuildInputs = [ pkg-config ];
- 
--  cargoSha256 = "1kf757wxxk5h8dfbz588qw1pnyjbg5qzr7rz14i7x8rhmn5xwb74";
-+  cargoSha256 = "1i37k4ih6118z3wip2qh4jqk7ja2z0v1w8dri1lwqwlciqw17zi9";
-   verifyCargoDeps = true;
- 
-   meta = with stdenv.lib; {
+This is a great PR, thank you!  Question -- does this require tapping the physical token?
