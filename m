@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "101100" <101100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test: added verbose output for failed tests
-Date: Thu, 16 Jan 2020 18:16:03 +0000
-Message-ID: <77662.c575278513@nixpkgs.nixlore.dev>
-In-Reply-To: <77662@nixpkgs.nixlore.dev>
-References: <77662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quodlibet: fix tests
+Date: Thu, 16 Jan 2020 18:16:51 +0000
+Message-ID: <77796.c575278844@nixpkgs.nixlore.dev>
+In-Reply-To: <77796@nixpkgs.nixlore.dev>
+References: <77796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77662#issuecomment-575278513
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77796#issuecomment-575278844
+X-GitHub-Login: 101100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice and looks good for me, thanks for implementing this.
+@sauyon I wasn't able to get the build to fail with Arch in docker, but I can just disable that test if that is the only way it works for you.  Is that what you recommend?
