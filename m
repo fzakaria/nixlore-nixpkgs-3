@@ -1,41 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "101100" <101100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 1.5.1 -> 1.6.0
-Date: Thu, 16 Jan 2020 00:35:20 +0000
-Message-ID: <77797.patch.0e76e3bb480f@nixpkgs.nixlore.dev>
-In-Reply-To: <77797@nixpkgs.nixlore.dev>
-References: <77797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quodlibet: fix tests
+Date: Thu, 16 Jan 2020 00:35:47 +0000
+Message-ID: <77796.c574923588@nixpkgs.nixlore.dev>
+In-Reply-To: <77796@nixpkgs.nixlore.dev>
+References: <77796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77797/commits/0e76e3bb480f488e2803e56073dbadf2bd6c37cc
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77796#issuecomment-574923588
+X-GitHub-Login: 101100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/timescale/timescaledb/releases/tag/1.6.0
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I ran `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` but I can't tell if the output is a "pass":
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 0427de60aa52..6f0ec04cd752 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "timescaledb";
--  version = "1.5.1";
-+  version = "1.6.0";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner  = "timescale";
-     repo   = "timescaledb";
-     rev    = "refs/tags/${version}";
--    sha256 = "1mgmkc42nksfsmjg463v03rj1v8gybwlzzi515gxz6ijx8604w4c";
-+    sha256 = "0b42rhkycr4pwwa4fxnmppd3bl0xz7azvlm145rd7warlsr5h0lb";
-   };
- 
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" ];
+```
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+remote: Enumerating objects: 10, done.
+remote: Counting objects: 100% (10/10), done.
+remote: Compressing objects: 100% (5/5), done.
+remote: Total 12 (delta 5), reused 5 (delta 5), pack-reused 2
+Unpacking objects: 100% (12/12), done.
+From https://github.com/NixOS/nixpkgs
+   3c2e9fa53d2..6d24724adc1  master     -> refs/nixpkgs-review/0
+$ git worktree add /home/jasonpheard/.cache/nixpkgs-review/rev-f1ead65a6eef5033b34bd199f69348e07ad353cb-dirty/nixpkgs 6d24724adc1be6a470af80424b9aef3d00288d25
+Preparing worktree (detached HEAD 6d24724adc1)
+Updating files: 100% (20762/20762), done.
+HEAD is now at 6d24724adc1 Merge pull request #77728 from dywedir/skim
+$ nix-env -f /home/jasonpheard/.cache/nixpkgs-review/rev-f1ead65a6eef5033b34bd199f69348e07ad353cb-dirty/nixpkgs -qaP --xml --out-path --show-trace
+No diff detected, stopping review...
+$ git worktree prune
+```
