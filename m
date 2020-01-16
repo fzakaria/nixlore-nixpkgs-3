@@ -1,25 +1,33 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onedrive: init
-Date: Thu, 16 Jan 2020 04:26:18 +0000
-Message-ID: <77734.c574976142@nixpkgs.nixlore.dev>
-In-Reply-To: <77734@nixpkgs.nixlore.dev>
-References: <77734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openxray: fix build
+Date: Thu, 16 Jan 2020 04:52:53 +0000
+Message-ID: <77803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-574976142
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77803
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar  thanks for responding. I have to confess :
+###### Motivation for this change
 
-1) I don't know much about systemd in general. 
+Fix build on master
 
-2) I don't know how to package existing services in nixos (I will find out)
+###### Things done
 
-That said, this code allows multiple oned instances for the same user. So at least one of the two services is different. 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Also,  sorry I don't know what you mean by "adding it to our package". Don't modules live in diff hierarchy? (First time module writer ) 
-
-I may not be able to spend effort to package other things, sorry. I believe a service is critical hence adding.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77803
+base-commit: d5e9b7d5a7c011605d7215b88efd70ccf8643ede
