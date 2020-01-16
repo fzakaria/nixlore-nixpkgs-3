@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] FIDO2 luks support
-Date: Thu, 16 Jan 2020 13:57:12 +0000
-Message-ID: <77826.rc367430174@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 13:57:35 +0000
+Message-ID: <77826.rc367430374@nixpkgs.nixlore.dev>
 In-Reply-To: <77826.rc367426090@nixpkgs.nixlore.dev>
 References: <77826@nixpkgs.nixlore.dev> <77826.rc367426090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#discussion_r367430174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#discussion_r367430374
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  To ensure that this file system is automatically decrypted using the FIDO2 compatible key, add the following to <filename>configuration.nix</filename>:
 
-:grin:
+Looking forward to using this PR and also one-day having my secure-boot PR merged.
