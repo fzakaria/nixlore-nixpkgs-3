@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 80: sudo-1.8.28: 2 advisories
-Date: Thu, 16 Jan 2020 01:41:16 +0000
-Message-ID: <77272.c574940826@nixpkgs.nixlore.dev>
-In-Reply-To: <77272@nixpkgs.nixlore.dev>
-References: <77272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: symlink apache configuration to /etc/httpd/httpd.conf for use in the apachectl command
+Date: Thu, 16 Jan 2020 02:02:05 +0000
+Message-ID: <77326.merged.1579140125@nixpkgs.nixlore.dev>
+In-Reply-To: <77326@nixpkgs.nixlore.dev>
+References: <77326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77272#issuecomment-574940826
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77326
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The debian post on https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=947225#5 claims that `sudo-1.8.30` fixes the issues.
-
-However, I cannot find the fix in the linked changelog, nor on https://github.com/sudo-project/sudo/compare/SUDO_1_8_29...SUDO_1_8_30
+Merged into master as 7260d2eb1332b04da3db2a6093868a27bfa6ee83.
