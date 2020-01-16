@@ -1,17 +1,37 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Update Haskell package set (plus other fixes)
-Date: Thu, 16 Jan 2020 11:14:59 +0000
-Message-ID: <77812@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] spago: 0.13.0 -> 0.13.1
+Date: Thu, 16 Jan 2020 11:15:00 +0000
+Message-ID: <77812.patch.a7c1908226c8@nixpkgs.nixlore.dev>
+In-Reply-To: <77812@nixpkgs.nixlore.dev>
+References: <77812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77812/commits/a7c1908226c82982151482070a6daf48750501f9
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-01-17 [20:00 CET](http://www.thetimezoneconverter.com/?t=20:00&tz=Berlin). You can watch this live on Twitch: https://www.twitch.tv/peti343. If you'd like to chat with me (and others) during the stream, you're welcome to use the Twitch chat or join the [`#haskell4nix` voice conference](https://discord.gg/YTEa3XR).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77812
-base-commit: 4670bf59b36ab27e057d077c3b371cb1e1f352b9
+ pkgs/development/tools/purescript/spago/spago.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/purescript/spago/spago.nix b/pkgs/development/tools/purescript/spago/spago.nix
+index c85cff2f03a4..1a7ec35748ba 100644
+--- a/pkgs/development/tools/purescript/spago/spago.nix
++++ b/pkgs/development/tools/purescript/spago/spago.nix
+@@ -11,11 +11,11 @@
+ }:
+ mkDerivation {
+   pname = "spago";
+-  version = "0.13.0";
++  version = "0.13.1";
+   src = fetchgit {
+     url = "https://github.com/spacchetti/spago.git";
+-    sha256 = "158xq5zn32iwswxmpma92763hl6kzq7kb01cyvphmmlilx55b6yk";
+-    rev = "426838670ba9de4593f4c533a6947efb2d8ad4ba";
++    sha256 = "0l6sy1hz5dbnrjkvb2f44afhd48nwqx5kx1h29ns93xbbd57hci8";
++    rev = "b87858609c671d8f3dc78f858ce1d8c492bd1062";
+     fetchSubmodules = true;
+   };
+   isLibrary = true;
