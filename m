@@ -1,15 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains IDE 2019.3.1 now crashes when launched with splash
-Date: Thu, 16 Jan 2020 20:10:08 +0000
-Message-ID: <77815.c575325408@nixpkgs.nixlore.dev>
-In-Reply-To: <77815@nixpkgs.nixlore.dev>
-References: <77815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pyezminc: remove
+Date: Thu, 16 Jan 2020 20:13:07 +0000
+Message-ID: <77840.r344186010@nixpkgs.nixlore.dev>
+In-Reply-To: <77840@nixpkgs.nixlore.dev>
+References: <77840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77815#issuecomment-575325408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77840#pullrequestreview-344186010
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the only plugin that I installed was vim. However, this may be enough to cause the issues I'm seeing. It looks like upstream is aware of the issues, I'll close this ticket. Hopefully this may be useful for some people who have similar plugins as I do.
+Approved.
+
+reasoning seems on point
+initiated by current maintainer
+
+```
+Nothing changed
+https://github.com/NixOS/nixpkgs/pull/77840
+$ nix-shell /home/jon/.cache/nix-review/pr-77840/shell.nix
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
