@@ -1,35 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Reduce closure gnome-shell closure
-Date: Thu, 16 Jan 2020 17:23:14 +0000
-Message-ID: <77835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] libappindicator: add dev output for propagation
+Date: Thu, 16 Jan 2020 17:23:15 +0000
+Message-ID: <77835.patch.f5742d6592df@nixpkgs.nixlore.dev>
+In-Reply-To: <77835@nixpkgs.nixlore.dev>
+References: <77835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77835/commits/f5742d6592dfe80446900f81cd4e1138f1784f63
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-Adds a dev output to a few gnome-shell dependencies (and gtkd), preventing their propagated build inputs becoming part of eg. gnome-shell's closure. Specifically reduces gnome-shell's closure size from 1.6GB to 1.1GB.
-
-It seems like it's very common for derivations to specify propagated build inputs without having an extra output, so there's probably some really low hanging fruits here. (Might honestly be good for the propagated-build-inputs files to get a dedicated output which is automatically added?).
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77835
-base-commit: 6b5edcb71f811928d8f3848ed7e360123b8e5b4c
+ pkgs/development/libraries/libappindicator/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/libappindicator/default.nix b/pkgs/development/libraries/libappindicator/default.nix
+index e9fccaf28abf..d09684a04438 100644
+--- a/pkgs/development/libraries/libappindicator/default.nix
++++ b/pkgs/development/libraries/libappindicator/default.nix
+@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+   versionMajor = "12.10";
+   versionMinor = "0";
+ 
++  outputs = [ "out" "dev" ];
++
+   src = fetchurl {
+     url = "${meta.homepage}/${versionMajor}/${version}/+download/libappindicator-${version}.tar.gz";
+     sha256 = "17xlqd60v0zllrxp8bgq3k5a1jkj0svkqn8rzllcyjh8k0gpr46m";
