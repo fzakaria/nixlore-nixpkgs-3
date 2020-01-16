@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Renha" <Renha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackage.ovirt-engine-sdk: init at 4.3.3
-Date: Thu, 16 Jan 2020 05:52:13 +0000
-Message-ID: <73389.c574995333@nixpkgs.nixlore.dev>
-In-Reply-To: <73389@nixpkgs.nixlore.dev>
-References: <73389@nixpkgs.nixlore.dev>
+Subject: Re: NixOS RPi4 after reloading new config would still keep things from the installer config
+Date: Thu, 16 Jan 2020 11:14:36 +0000
+Message-ID: <73487.c575104714@nixpkgs.nixlore.dev>
+In-Reply-To: <73487@nixpkgs.nixlore.dev>
+References: <73487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73389#issuecomment-574995333
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73487#issuecomment-575104714
+X-GitHub-Login: Renha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, until they do a patch release, this package isn't usable if installed in sitepackages
+@cmacrae can you please provide a link to your PR?
