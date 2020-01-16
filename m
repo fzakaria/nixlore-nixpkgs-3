@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Support git send-email on Darwin
-Date: Thu, 16 Jan 2020 21:36:41 +0000
-Message-ID: <77817.c575358407@nixpkgs.nixlore.dev>
-In-Reply-To: <77817@nixpkgs.nixlore.dev>
-References: <77817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test: added verbose output for failed tests
+Date: Thu, 16 Jan 2020 21:37:43 +0000
+Message-ID: <77662.r344233393@nixpkgs.nixlore.dev>
+In-Reply-To: <77662@nixpkgs.nixlore.dev>
+References: <77662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77817#issuecomment-575358407
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77662#pullrequestreview-344233393
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did the commit message myself. :)
+Approved.
+
+Reviewed-by: tfc <tfc@users.noreply.github.com>
