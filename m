@@ -1,20 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsecret: 0.19.1 -> 0.20.0
-Date: Thu, 16 Jan 2020 16:53:42 +0000
-Message-ID: <77709.rc367534496@nixpkgs.nixlore.dev>
-In-Reply-To: <77709.patch.acc1d391560e@nixpkgs.nixlore.dev>
-References: <77709@nixpkgs.nixlore.dev> <77709.patch.acc1d391560e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geckodriver: 0.22.0 -> 0.26.0
+Date: Thu, 16 Jan 2020 16:53:55 +0000
+Message-ID: <77802.rc367534607@nixpkgs.nixlore.dev>
+In-Reply-To: <77802.rc367521588@nixpkgs.nixlore.dev>
+References: <77802@nixpkgs.nixlore.dev> <77802.rc367521588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77709#discussion_r367534496
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367534607
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-> @@ -1,15 +1,23 @@
-> -{ stdenv, fetchurl, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
-> +{ stdenv, fetchurl, fetchpatch, glib, pkgconfig, gettext, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
+> diff --git a/pkgs/development/tools/geckodriver/default.nix b/pkgs/development/tools/geckodriver/default.nix
+> @@ -1,26 +1,30 @@
+> [...]
+> -    repo = "geckodriver";
+> -    rev = "v${version}";
+> -    sha256 = "12m95lfqwdxs2m5kjh3yrpm9w2li5m8n3fw46a2nkxyfw6c94l4b";
+> -  };
+> +  src = let
+> +    # Source revisions are noted alongside the binary releases:
+> +    # https://github.com/mozilla/geckodriver/releases
+> +    rev = "e9783a644016aa9b317887076618425586730d73";
 
-Maybe getting a bit long? Rewrap?
+Somewhat strongly disagree, but can do.
