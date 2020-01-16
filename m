@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: 3.19.6 -> 3.19.12
-Date: Thu, 16 Jan 2020 16:01:11 +0000
-Message-ID: <76128.merged.1579190471@nixpkgs.nixlore.dev>
-In-Reply-To: <76128@nixpkgs.nixlore.dev>
-References: <76128@nixpkgs.nixlore.dev>
+Subject: Re: geckodriver update to 0.26
+Date: Thu, 16 Jan 2020 16:33:05 +0000
+Message-ID: <76464.c575234851@nixpkgs.nixlore.dev>
+In-Reply-To: <76464@nixpkgs.nixlore.dev>
+References: <76464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76128
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76464#issuecomment-575234851
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6bed9f7dd295d18a2cc7dd2e857688f6b927adb.
+`cargo generate-lockfile` is the command to just generate a lockfile and do nothing else.
