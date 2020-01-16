@@ -1,19 +1,31 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] topgrade: fix, add darwin Foundation framework
-Date: Thu, 16 Jan 2020 01:47:57 +0000
-Message-ID: <77700.c574942392@nixpkgs.nixlore.dev>
-In-Reply-To: <77700@nixpkgs.nixlore.dev>
-References: <77700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openscenegraph: 3.6.4 -> 3.6.5
+Date: Thu, 16 Jan 2020 02:00:49 +0000
+Message-ID: <77799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77700#issuecomment-574942392
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77799
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
-```
-63231400a31 topgrade: add maintainer, hugoreeves
-fdff4f7c79e topgrade: fix, add darwin Foundation framework
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77799
+base-commit: 0672f337c2d1d4fc9c867b4e52e9c27fba8921db
