@@ -1,19 +1,15 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] topgrade: fix, add darwin Foundation framework
-Date: Thu, 16 Jan 2020 18:11:13 +0000
-Message-ID: <77700.c575276591@nixpkgs.nixlore.dev>
-In-Reply-To: <77700@nixpkgs.nixlore.dev>
-References: <77700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test: added verbose output for failed tests
+Date: Thu, 16 Jan 2020 18:16:03 +0000
+Message-ID: <77662.c575278513@nixpkgs.nixlore.dev>
+In-Reply-To: <77662@nixpkgs.nixlore.dev>
+References: <77662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77700#issuecomment-575276591
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77662#issuecomment-575278513
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be ready to merge, new `git log --online -n 2` result.
-```
-212e7ea2f18 topgrade: add maintainer, hugoreeves
-8bef4113cef topgrade: fix, add darwin Foundation framework
-```
+Nice and looks good for me, thanks for implementing this.
