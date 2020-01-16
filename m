@@ -1,15 +1,27 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] FIDO2 luks support
-Date: Thu, 16 Jan 2020 13:49:31 +0000
-Message-ID: <77826.c575159389@nixpkgs.nixlore.dev>
-In-Reply-To: <77826@nixpkgs.nixlore.dev>
-References: <77826@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 13:50:27 +0000
+Message-ID: <77826.rc367426597@nixpkgs.nixlore.dev>
+In-Reply-To: <77826.rc367426090@nixpkgs.nixlore.dev>
+References: <77826@nixpkgs.nixlore.dev> <77826.rc367426090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#issuecomment-575159389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#discussion_r367426597
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@1000101  To test it, follow the documentation to create your credentials and configure your system then run ```nixos-rebuild switch -I nixpkgs=https://github.com/mmahut/nixpkgs/archive/fido2luks.tar.gz```.
+> diff --git a/nixos/doc/manual/configuration/luks-file-systems.xml b/nixos/doc/manual/configuration/luks-file-systems.xml
+> @@ -37,4 +37,37 @@ Enter passphrase for /dev/disk/by-uuid/3f6b0024-3a44-4fde-a43a-767b872abe5d: ***
+> [...]
+> +Password:
+> +Password (again):
+> +Old password:
+> +Old password (again):
+> +Added to key to device /dev/sda2, slot: 2
+> +</screen>
+> +
+> +  To ensure that this file system is automatically decrypted using the FIDO2 compatible key, add the following to <filename>configuration.nix</filename>:
+
+@grahamc I did test it with Trezor and it requires a confirmation.
