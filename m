@@ -1,15 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pydicom: init at 1.3.0
-Date: Thu, 16 Jan 2020 20:34:04 +0000
-Message-ID: <77839.c575334190@nixpkgs.nixlore.dev>
-In-Reply-To: <77839@nixpkgs.nixlore.dev>
-References: <77839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.googleapis_common_protos: 1.6.0 -> 1.51.0
+Date: Thu, 16 Jan 2020 20:35:03 +0000
+Message-ID: <77819.r344198035@nixpkgs.nixlore.dev>
+In-Reply-To: <77819@nixpkgs.nixlore.dev>
+References: <77819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77839#issuecomment-575334190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77819#pullrequestreview-344198035
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like darwin failure might be related to python3.8 failure, going to let it go
+google namespacing is a mess right now:
+
+```
+[50 built (24 failed), 154 copied (448.6 MiB), 80.6 MiB DL]
+error: build of '/nix/store/3iyhfbihj6kbihwhv09g2c2q543xsxgc-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/77819
+27 package failed to build:
+dvc-with-remotes python37Packages.google_cloud_automl python37Packages.google_cloud_bigquery python37Packages.google_cloud_bigtable python37Packages.google_cloud_container python37Packages.google_cloud_datastore python37Packages.google_cloud_dns python37Packages.google_cloud_error_reporting python37Packages.google_cloud_logging python37Packages.google_cloud_resource_manager python37Packages.google_cloud_runtimeconfig python37Packages.google_cloud_spanner python37Packages.google_cloud_storage python37Packages.google_cloud_translate python38Packages.google_cloud_automl python38Packages.google_cloud_bigquery python38Packages.google_cloud_bigtable python38Packages.google_cloud_container python38Packages.google_cloud_datastore python38Packages.google_cloud_dns python38Packages.google_cloud_error_reporting python38Packages.google_cloud_logging python38Packages.google_cloud_resource_manager python38Packages.google_cloud_runtimeconfig python38Packages.google_cloud_spanner python38Packages.google_cloud_storage python38Packages.google_cloud_translate
+
+48 package were built:
+python27Packages.googleapis_common_protos python27Packages.grpc_google_iam_v1 python37Packages.google_api_core python37Packages.google_cloud_asset python37Packages.google_cloud_bigquery_datatransfer python37Packages.google_cloud_core python37Packages.google_cloud_dataproc python37Packages.google_cloud_dlp python37Packages.google_cloud_firestore python37Packages.google_cloud_iot python37Packages.google_cloud_kms python37Packages.google_cloud_language python37Packages.google_cloud_monitoring python37Packages.google_cloud_pubsub python37Packages.google_cloud_redis python37Packages.google_cloud_securitycenter python37Packages.google_cloud_speech python37Packages.google_cloud_tasks python37Packages.google_cloud_texttospeech python37Packages.google_cloud_trace python37Packages.google_cloud_videointelligence python37Packages.google_cloud_vision python37Packages.google_cloud_websecurityscanner python37Packages.googleapis_common_protos python37Packages.grpc_google_iam_v1 python38Packages.google_api_core python38Packages.google_cloud_asset python38Packages.google_cloud_bigquery_datatransfer python38Packages.google_cloud_core python38Packages.google_cloud_dataproc python38Packages.google_cloud_dlp python38Packages.google_cloud_firestore python38Packages.google_cloud_iot python38Packages.google_cloud_kms python38Packages.google_cloud_language python38Packages.google_cloud_monitoring python38Packages.google_cloud_pubsub python38Packages.google_cloud_redis python38Packages.google_cloud_securitycenter python38Packages.google_cloud_speech python38Packages.google_cloud_tasks python38Packages.google_cloud_texttospeech python38Packages.google_cloud_trace python38Packages.google_cloud_videointelligence python38Packages.google_cloud_vision python38Packages.google_cloud_websecurityscanner python38Packages.googleapis_common_protos python38Packages.grpc_google_iam_v1
+```
