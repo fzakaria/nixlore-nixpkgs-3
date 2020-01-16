@@ -1,27 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: init module
-Date: Thu, 16 Jan 2020 22:50:55 +0000
-Message-ID: <77830.rc367690825@nixpkgs.nixlore.dev>
-In-Reply-To: <77830.rc367679426@nixpkgs.nixlore.dev>
-References: <77830@nixpkgs.nixlore.dev> <77830.rc367679426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf3: fix compilation to support authentication creds
+Date: Thu, 16 Jan 2020 22:53:02 +0000
+Message-ID: <77592.c575384830@nixpkgs.nixlore.dev>
+In-Reply-To: <77592@nixpkgs.nixlore.dev>
+References: <77592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77830#discussion_r367690825
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77592#issuecomment-575384830
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
-> @@ -0,0 +1,281 @@
-> [...]
-> +            options.forceSSL.default = true;
-> +            options.enableACME.default = true;
-> +          }
-> +      );
-> +      default = {forceSSL = true; enableACME = true;};
-> +      example = {
-> +        serverAliases = [
-> +          "wiki.\${config.networking.domain}"
-
-That's just an example, but I can change it if this is considered a flaw, of course.
+@Infinisil should I backport it to 19.09 as well as it's kinda not working by defined in config option?
