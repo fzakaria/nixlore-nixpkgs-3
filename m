@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluidasserts: init at 20.1.22554
-Date: Thu, 16 Jan 2020 23:38:03 +0000
-Message-ID: <77787.rc367704765@nixpkgs.nixlore.dev>
-In-Reply-To: <77787.rc367700064@nixpkgs.nixlore.dev>
-References: <77787@nixpkgs.nixlore.dev> <77787.rc367700064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Re-revert "awscli: Get rid of runtime -dev dependencies""
+Date: Thu, 16 Jan 2020 23:38:52 +0000
+Message-ID: <77686.merged.1579217932@nixpkgs.nixlore.dev>
+In-Reply-To: <77686@nixpkgs.nixlore.dev>
+References: <77686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77787#discussion_r367704765
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77686
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3242,6 +3242,8 @@ in
->      stdenv = gccStdenv;
->    };
->  
-> +  fluidasserts = with python37Packages; toPythonApplication fluidasserts;
-
-yea, I think I had the files backward in my head... toPythonApplication should be used in all-packages
+Merged into staging as aa489adfd88121f610616b92448a7a22b19f9a72.
