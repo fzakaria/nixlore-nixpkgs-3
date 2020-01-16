@@ -1,15 +1,29 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lwan: fix w/musl re:secure_getenv (fix build)
-Date: Thu, 16 Jan 2020 23:44:11 +0000
-Message-ID: <77847.c575399412@nixpkgs.nixlore.dev>
-In-Reply-To: <77847@nixpkgs.nixlore.dev>
-References: <77847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cfn-flip: 1.1.0.post1 -> 1.2.2
+Date: Thu, 16 Jan 2020 23:48:51 +0000
+Message-ID: <77788.rc367707641@nixpkgs.nixlore.dev>
+In-Reply-To: <77788.rc367696193@nixpkgs.nixlore.dev>
+References: <77788@nixpkgs.nixlore.dev> <77788.rc367696193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77847#issuecomment-575399412
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77788#discussion_r367707641
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pkgsMusl.lwan
+> diff --git a/pkgs/development/python-modules/cfn-flip/default.nix b/pkgs/development/python-modules/cfn-flip/default.nix
+> @@ -1,25 +1,55 @@
+> [...]
+> +      --cov=cfn_tools \
+> +      --cov-report term-missing \
+> +      --cov-report html
+> +  '';
+>  
+>    meta = with lib; {
+>      description = "Tool for converting AWS CloudFormation templates between JSON and YAML formats";
+>      homepage = https://github.com/awslabs/aws-cfn-template-flip;
+
+yeah without quotes it seems odd
+
+I just updated it
