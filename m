@@ -1,29 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stacer: init at 1.1.0
-Date: Thu, 16 Jan 2020 18:54:31 +0000
-Message-ID: <77808.rc367591205@nixpkgs.nixlore.dev>
-In-Reply-To: <77808.patch.8d3e9223ea1f@nixpkgs.nixlore.dev>
-References: <77808@nixpkgs.nixlore.dev> <77808.patch.8d3e9223ea1f@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 19:01:19 +0000
+Message-ID: <77808.c575296079@nixpkgs.nixlore.dev>
+In-Reply-To: <77808@nixpkgs.nixlore.dev>
+References: <77808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77808#discussion_r367591205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77808#issuecomment-575296079
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/stacer/default.nix b/pkgs/tools/admin/stacer/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    sha256 = "0qndzzkbq6abapvwq202kva8j619jdn9977sbqmmfs9zkjz4mbsd";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake qttools ];
-> +
-> +  buildInputs = [ qtcharts ];
-> +
-> +  enableParallelBuilding = true;
+The program is not completely hermetic because it tries to launch executables out of band with  https://github.com/oguzhaninan/Stacer/search?p=1&q=CommandUtil%3A%3Aexec&unscoped_q=CommandUtil%3A%3Aexec
 
-this is done by default with cmake
-```suggestion
-```
+I'm not sure if it's ok for the administration tool to have hardcoded paths to executables where appropriate, because some could be optional features or ones, as @dtzWill, don't make sense in NixOS. Example of what I recommend https://github.com/NixOS/nixpkgs/issues/65252#issuecomment-538781768. It's also cool to inject into `PATH` via the wrapper, but that's less reliable.
