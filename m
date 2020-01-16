@@ -1,31 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] saldl: init at 40
-Date: Thu, 16 Jan 2020 23:26:56 +0000
-Message-ID: <77851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zowoq
+Date: Thu, 16 Jan 2020 23:26:57 +0000
+Message-ID: <77851.patch.1d7c399f8921@nixpkgs.nixlore.dev>
+In-Reply-To: <77851@nixpkgs.nixlore.dev>
+References: <77851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77851/commits/1d7c399f892114a01ea2513ed7d941d0c51ddfcc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77851
-base-commit: bff47db0305795901da45bda974b5c6844ab65d3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6fc68933d244..f095ff0ef11e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7850,6 +7850,12 @@
+     githubId = 1069303;
+     name = "Kim Simmons";
+   };
++  zowoq = {
++    email = "59103226+zowoq@users.noreply.github.com";
++    github = "zowoq";
++    githubId = 59103226;
++    name = "zowoq";
++  };
+   zraexy = {
+     email = "zraexy@gmail.com";
+     github = "zraexy";
