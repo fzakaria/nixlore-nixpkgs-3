@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onedrive: init
-Date: Thu, 16 Jan 2020 05:47:17 +0000
-Message-ID: <77734.c574994075@nixpkgs.nixlore.dev>
-In-Reply-To: <77734@nixpkgs.nixlore.dev>
-References: <77734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
+Date: Thu, 16 Jan 2020 05:56:54 +0000
+Message-ID: <77752.r343686987@nixpkgs.nixlore.dev>
+In-Reply-To: <77752@nixpkgs.nixlore.dev>
+References: <77752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-574994075
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#pullrequestreview-343686987
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I would split this into two commits:
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/107
+```
+rust-analyzer: init at unstable-2020-01-13
+vscode-extensions.rust-analyzer: init at unstable-2020-01-13
+```
