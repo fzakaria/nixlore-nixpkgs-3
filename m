@@ -1,39 +1,57 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmatrix: 1.1 -> 1.3
-Date: Thu, 16 Jan 2020 12:54:55 +0000
-Message-ID: <77825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmatrix: 1.1 -> 1.3
+Date: Thu, 16 Jan 2020 12:54:56 +0000
+Message-ID: <77825.patch.e35533bab5fd@nixpkgs.nixlore.dev>
+In-Reply-To: <77825@nixpkgs.nixlore.dev>
+References: <77825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77825/commits/e35533bab5fd9d1e00209781be47090a83dbc617
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/M4444/TMatrix/releases/tag/v1.2, https://github.com/M4444/TMatrix/releases/tag/v1.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/a5h01236rxk6p8as0d6ca17zvpnac10m-tmatrix-1.1	  36.3M
-/nix/store/d44h8dsqabk912spn53jbsi0h7lyp95l-tmatrix-1.3   36.4M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Use installManPage from installShellFiles
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77825)
+ pkgs/applications/misc/tmatrix/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/77825
-base-commit: acca4bcbe583d7c4a990d6563c0e3aa607466ec4
+diff --git a/pkgs/applications/misc/tmatrix/default.nix b/pkgs/applications/misc/tmatrix/default.nix
+index ead8d7298e66..a20bbb762f77 100644
+--- a/pkgs/applications/misc/tmatrix/default.nix
++++ b/pkgs/applications/misc/tmatrix/default.nix
+@@ -1,22 +1,27 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, ncurses }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, installShellFiles
++, ncurses
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tmatrix";
+-  version = "1.1";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "M4444";
+     repo = "TMatrix";
+     rev = "v${version}";
+-    sha256 = "1x9drk3wdsd6vzcypk3x068sqcbgis488s9fhcpsv8xgb496rd6y";
++    sha256 = "1cvgxmdpdzpl8w4z3sh4g5pbd15rd8s1kcspi9v95yf9rydyy69s";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake installShellFiles ];
+   buildInputs = [ ncurses ];
+ 
+   postInstall = ''
+-    mkdir -p $out/share/man/man6
+-    install -m 0644 ../tmatrix.6 $out/share/man/man6
++    installManPage ../tmatrix.6
+   '';
+ 
+   meta = with lib; {
