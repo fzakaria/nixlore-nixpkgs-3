@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Reduce closure gnome-shell closure
-Date: Thu, 16 Jan 2020 18:24:22 +0000
-Message-ID: <77835.r344121420@nixpkgs.nixlore.dev>
-In-Reply-To: <77835@nixpkgs.nixlore.dev>
-References: <77835@nixpkgs.nixlore.dev>
+Subject: Re: python3.7 venv fails to create a venv
+Date: Thu, 16 Jan 2020 18:30:14 +0000
+Message-ID: <77614.c575283695@nixpkgs.nixlore.dev>
+In-Reply-To: <77614@nixpkgs.nixlore.dev>
+References: <77614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77835#pullrequestreview-344121420
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77614#issuecomment-575283695
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Yup, works again. Very odd. I had done `nix-channel --update` very recently. Guess it vanished with an update. Thanks for looking into it :)
