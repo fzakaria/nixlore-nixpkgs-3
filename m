@@ -1,28 +1,28 @@
 From: "Antoine Roy-Gobeil" <antoine@plot.ly>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.dash-renderer: init at 1.2.3
-Date: Thu, 16 Jan 2020 17:50:33 +0000
-Message-ID: <77837.patch.8b18240e8909@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.dash-core-components: init at 4.6.0
+Date: Thu, 16 Jan 2020 17:50:34 +0000
+Message-ID: <77837.patch.aacf963dceb8@nixpkgs.nixlore.dev>
 In-Reply-To: <77837@nixpkgs.nixlore.dev>
 References: <77837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77837/commits/8b18240e89094c98a3bd62359b9b91fc324e6c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77837/commits/aacf963dceb867200d29b464fd3f27da94333d12
 X-GitHub-Login: antoinerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dash-renderer/default.nix  | 23 +++++++++++++++++++
+ .../python-modules/dash-table/default.nix     | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/dash-renderer/default.nix
+ create mode 100644 pkgs/development/python-modules/dash-table/default.nix
 
-diff --git a/pkgs/development/python-modules/dash-renderer/default.nix b/pkgs/development/python-modules/dash-renderer/default.nix
+diff --git a/pkgs/development/python-modules/dash-table/default.nix b/pkgs/development/python-modules/dash-table/default.nix
 new file mode 100644
-index 000000000000..70a78453fa51
+index 000000000000..6c5de8e72708
 --- /dev/null
-+++ b/pkgs/development/python-modules/dash-renderer/default.nix
++++ b/pkgs/development/python-modules/dash-table/default.nix
 @@ -0,0 +1,23 @@
 +{ lib
 +, buildPythonPackage
@@ -30,32 +30,32 @@ index 000000000000..70a78453fa51
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dash_renderer";
-+  version = "1.2.3";
++  pname = "dash_table";
++  version = "4.6.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ccsykv24dz9xj24106aaj7f0w7x7sv7mamjbx0m6k0wyhh58vw1";
++    sha256 = "01wzac09ac6nr27if1liaxafzdf67x00vw1iq5vaad1147rdh36k";
 +  };
 +
 +  # No tests in archive
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Renderer for the Dash framework";
-+    homepage = https://dash.plot.ly/;
++    description = "A First-Class Interactive DataTable for Dash";
++    homepage = https://dash.plot.ly/datatable;
 +    license = with lib.licenses; [ mit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6600b33d699..f35447e0a8cc 100644
+index f35447e0a8cc..ee7ae82ed236 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2438,6 +2438,8 @@ in {
+@@ -2440,6 +2440,8 @@ in {
  
-   dash-html-components = callPackage ../development/python-modules/dash-html-components { };
+   dash-renderer = callPackage ../development/python-modules/dash-renderer { };
  
-+  dash-renderer = callPackage ../development/python-modules/dash-renderer { };
++  dash-table = callPackage ../development/python-modules/dash-table { };
 +
    dateparser = callPackage ../development/python-modules/dateparser { };
  
