@@ -1,29 +1,27 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluidasserts: init at 20.1.22554
-Date: Thu, 16 Jan 2020 13:57:11 +0000
-Message-ID: <77787.rc367430172@nixpkgs.nixlore.dev>
-In-Reply-To: <77787.rc367253483@nixpkgs.nixlore.dev>
-References: <77787@nixpkgs.nixlore.dev> <77787.rc367253483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] FIDO2 luks support
+Date: Thu, 16 Jan 2020 13:57:12 +0000
+Message-ID: <77826.rc367430174@nixpkgs.nixlore.dev>
+In-Reply-To: <77826.rc367426090@nixpkgs.nixlore.dev>
+References: <77826@nixpkgs.nixlore.dev> <77826.rc367426090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77787#discussion_r367430172
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#discussion_r367430174
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fluidasserts/default.nix b/pkgs/development/python-modules/fluidasserts/default.nix
-> @@ -0,0 +1,142 @@
+> diff --git a/nixos/doc/manual/configuration/luks-file-systems.xml b/nixos/doc/manual/configuration/luks-file-systems.xml
+> @@ -37,4 +37,37 @@ Enter passphrase for /dev/disk/by-uuid/3f6b0024-3a44-4fde-a43a-767b872abe5d: ***
 > [...]
-> +      --replace 'tlslite-ng==0.8.0-alpha29' 'tlslite-ng==0.7.5' \
-> +      --replace 'boto3==1.10.17' 'boto3==1.10.1' \
-> +      --replace 'cfn-flip==1.2.2' 'cfn-flip==1.1.0.post1' \
+> +Password:
+> +Password (again):
+> +Old password:
+> +Old password (again):
+> +Added to key to device /dev/sda2, slot: 2
+> +</screen>
 > +
-> +    # Functionality that will be not present for the momment
-> +    #   but that we'll work to add in the future
-> +    substituteInPlace ./setup.py \
-> +      --replace "'azure==4.0.0'," "" \
+> +  To ensure that this file system is automatically decrypted using the FIDO2 compatible key, add the following to <filename>configuration.nix</filename>:
 
-thanks ! It works like a charm
-
-once I get the change I'll update the PR
+:grin:
