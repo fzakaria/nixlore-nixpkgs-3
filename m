@@ -1,74 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bibata-extra-cursors: unstable-2018-10-28 -> 0.3, sync w/bibata-cursors
-Date: Thu, 16 Jan 2020 23:41:47 +0000
-Message-ID: <77852.patch.2d826681e833@nixpkgs.nixlore.dev>
-In-Reply-To: <77852@nixpkgs.nixlore.dev>
-References: <77852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluidasserts: init at 20.1.22554
+Date: Thu, 16 Jan 2020 23:42:11 +0000
+Message-ID: <77787.rc367705866@nixpkgs.nixlore.dev>
+In-Reply-To: <77787.patch.8f79b85c8f0f@nixpkgs.nixlore.dev>
+References: <77787@nixpkgs.nixlore.dev> <77787.patch.8f79b85c8f0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77852/commits/2d826681e83392a91c8c05fe6bef36fa5518c8e9
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77787#discussion_r367705866
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/bibata-cursors/extra.nix | 26 ++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/fluidasserts/default.nix b/pkgs/development/python-modules/fluidasserts/default.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +      test/test_cloud_aws_cloudformation_elb2.py \
+> +      test/test_cloud_aws_cloudformation_fsx.py \
+> +      test/test_cloud_aws_cloudformation_iam.py \
+> +      test/test_cloud_aws_cloudformation_kms.py \
+> +      test/test_cloud_aws_cloudformation_rds.py \
+> +      test/test_cloud_aws_cloudformation_s3.py \
+> +      test/test_cloud_aws_cloudformation_secretsmanager.py \
+> +      test/test_format_apk.py \
 
-diff --git a/pkgs/data/icons/bibata-cursors/extra.nix b/pkgs/data/icons/bibata-cursors/extra.nix
-index dc0ead649744..b9d4c22f878f 100644
---- a/pkgs/data/icons/bibata-cursors/extra.nix
-+++ b/pkgs/data/icons/bibata-cursors/extra.nix
-@@ -1,25 +1,33 @@
--{ stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen }:
-+{ stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen, python3 }:
- 
--stdenvNoCC.mkDerivation rec {
-+let
-+  py = python3.withPackages(ps: [ ps.pillow ]);
-+in stdenvNoCC.mkDerivation rec {
-   pname = "bibata-extra-cursors";
--  version = "unstable-2018-10-28";
--  
-+  version = "0.3";
-+
-   src = fetchFromGitHub {
-     owner = "KaizIqbal";
-     repo = "Bibata_Extra_Cursor";
--    rev = "66fb64b8dbe830e3f7ba2c2bdc4dacae7c438789";
--    sha256 = "1xb7v06sbxbwzd7cnghv9c55lpbbkcaf1nswdrqy87gd0bnpdd2n";
-+    rev = "v${version}";
-+    sha256 = "1bh945hvakbh985jkr6g6x0myw3k49pvn24m1clvqdv35v65nfxk";
-   };
- 
-   postPatch = ''
-     patchShebangs .
--    substituteInPlace build.sh --replace "gksu " ""
-+    substituteInPlace build.sh --replace "sudo" ""
-+
-+    # Don't generate windows cursors,
-+    # they aren't used and aren't installed
-+    # by the project's install script anyway.
-+    echo "exit 0" > w32-make.sh
-   '';
- 
-   nativeBuildInputs  = [
-     gnome-themes-extra
-     inkscape
-     xcursorgen
-+    py
-   ];
- 
-   buildPhase = ''
-@@ -28,7 +36,9 @@ stdenvNoCC.mkDerivation rec {
- 
-   installPhase = ''
-     install -dm 0755 $out/share/icons
--    cp -pr Bibata_* $out/share/icons/
-+    for x in Bibata_*; do
-+      cp -pr $x/out/X11/$x $out/share/icons/
-+    done
-   '';
- 
-   meta = with stdenvNoCC.lib; {
+you could use bash expansion to make this not so repetitive:
+```suggestion
+      test/test_format_{apk,file,jks,jwt,pdf,pkcs12,string}.py \
+```
+example:
+```
+$ echo test/test_format_{apk,file,jks,jwt,pdf,pkcs12,string}.py
+test/test_format_apk.py test/test_format_file.py test/test_format_jks.py test/test_format_jwt.py test/test_format_pdf.py test/test_format_pkcs12.py test/test_format_string.py
+```
