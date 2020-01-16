@@ -1,15 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains IDE 2019.3.1 now crashes when launched with splash
-Date: Thu, 16 Jan 2020 19:57:17 +0000
-Message-ID: <77815.c575319317@nixpkgs.nixlore.dev>
-In-Reply-To: <77815@nixpkgs.nixlore.dev>
-References: <77815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grilo: 0.3.10 -> 0.3.11
+Date: Thu, 16 Jan 2020 20:01:59 +0000
+Message-ID: <77765.c575321430@nixpkgs.nixlore.dev>
+In-Reply-To: <77765@nixpkgs.nixlore.dev>
+References: <77765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77815#issuecomment-575319317
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77765#issuecomment-575321430
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A colleague of mine had this problem on ubuntu, he heavily customized his installation with plugins, themes, toolbars etc. He then asked the jetbrains support and they told him the would provide an update. I'd suspect this has the same root cause here, so not necessarily a nix issue I'd guess.
+https://gitlab.gnome.org/GNOME/grilo/blob/grilo-0.3.11/NEWS
