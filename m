@@ -1,17 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armTrustedFirmwareTools: 2.1 -> 2.2
-Date: Thu, 16 Jan 2020 02:56:12 +0000
-Message-ID: <77727.c574958407@nixpkgs.nixlore.dev>
-In-Reply-To: <77727@nixpkgs.nixlore.dev>
-References: <77727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2019.12.25 -> 2020.01.15
+Date: Thu, 16 Jan 2020 02:58:46 +0000
+Message-ID: <77713.r343648999@nixpkgs.nixlore.dev>
+In-Reply-To: <77713@nixpkgs.nixlore.dev>
+References: <77713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77727#issuecomment-574958407
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77713#pullrequestreview-343648999
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, cross is still broken...
+Approved.
 
-@GrahamcOfBorg build ubootRockPro64 ubootPine64 ubootOdroidC2
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
