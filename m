@@ -1,20 +1,21 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "sauyon" <sauyon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] topgrade: fix, add darwin Foundation framework
-Date: Thu, 16 Jan 2020 00:54:10 +0000
-Message-ID: <77700.rc367183055@nixpkgs.nixlore.dev>
-In-Reply-To: <77700.rc367180895@nixpkgs.nixlore.dev>
-References: <77700@nixpkgs.nixlore.dev> <77700.rc367180895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quodlibet: fix tests
+Date: Thu, 16 Jan 2020 00:59:15 +0000
+Message-ID: <77796.c574929495@nixpkgs.nixlore.dev>
+In-Reply-To: <77796@nixpkgs.nixlore.dev>
+References: <77796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77700#discussion_r367183055
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77796#issuecomment-574929495
+X-GitHub-Login: sauyon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, fetchFromGitHub, rustPlatform }:
-> +{ stdenv, fetchFromGitHub, rustPlatform, darwin }:
+> I ran `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` but I can't tell if the output is a "pass":
 
-Should be resolved now. Thanks for the detailed correction and your work as a reviewer :thumbsup:
+I don't think there are packages that depend on quodlibet, so this shouldn't be an issue.
+
+> I tried running `nix path-info -S nixpkgs.quodlibet` but it seems to be using the system `nixpkgs` as it says that the package is broken. How do I run it on the git repository?
+
+I think you're missing `-I <path/to/nixpkgs>`. Let me try this out.
