@@ -1,34 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teeworlds: meta touchups, per reviewer suggestion
-Date: Thu, 16 Jan 2020 19:43:41 +0000
-Message-ID: <77842.patch.dd763ca418c3@nixpkgs.nixlore.dev>
-In-Reply-To: <77842@nixpkgs.nixlore.dev>
-References: <77842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lftp: 4.9.0 -> 4.9.1
+Date: Thu, 16 Jan 2020 19:45:14 +0000
+Message-ID: <77843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77842/commits/dd763ca418c3bb0776c7e71efb9f36670f6aa0c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77843
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/teeworlds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
-index 9e85714940c2..ff0dfad51a60 100644
---- a/pkgs/games/teeworlds/default.nix
-+++ b/pkgs/games/teeworlds/default.nix
-@@ -37,9 +37,9 @@ stdenv.mkDerivation rec {
-       Flag.  You can even design your own maps!
-     '';
- 
--    homepage = https://teeworlds.com/;
-+    homepage = "https://teeworlds.com/";
-     license = "BSD-style, see `license.txt'";
-     maintainers = with stdenv.lib.maintainers; [ astsmtl ];
--    platforms = ["x86_64-linux" "i686-linux"];
-+    platforms = stdenv.lib.platforms.linux;
-   };
- }
+https://lftp.yar.ru/news.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77843
+base-commit: 7b26075b1377d18d257621f485e70af48350a512
