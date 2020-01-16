@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geckodriver: 0.22.0 -> 0.26.0
-Date: Thu, 16 Jan 2020 18:20:49 +0000
-Message-ID: <77802.rc367575949@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2020 18:23:09 +0000
+Message-ID: <77802.rc367576950@nixpkgs.nixlore.dev>
 In-Reply-To: <77802.rc367521814@nixpkgs.nixlore.dev>
 References: <77802@nixpkgs.nixlore.dev> <77802.rc367521814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367575949
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367576950
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  }).overrideAttrs (_: {
 > +    unpackCmd = "unzip $curSrc";
 
-If you prefer it as you have it now that’s also fine.
+I'm not sure if that will work? `fetchzip` explicitly calls `unpackFile` as part of `postFetch`, but it makes sense to add a comment regarding why it's there.
