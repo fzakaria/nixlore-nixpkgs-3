@@ -1,15 +1,23 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdeFrameworks: 5.64.0 -> 5.65.0
-Date: Thu, 16 Jan 2020 15:38:59 +0000
-Message-ID: <77352.merged.1579189139@nixpkgs.nixlore.dev>
-In-Reply-To: <77352@nixpkgs.nixlore.dev>
-References: <77352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krop: Add wrapQtAppsHook.
+Date: Thu, 16 Jan 2020 15:40:15 +0000
+Message-ID: <77356.rc367489618@nixpkgs.nixlore.dev>
+In-Reply-To: <77356.patch.7d14a45b5157@nixpkgs.nixlore.dev>
+References: <77356@nixpkgs.nixlore.dev> <77356.patch.7d14a45b5157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77356#discussion_r367489618
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b5edcb71f811928d8f3848ed7e360123b8e5b4c.
+> diff --git a/pkgs/applications/graphics/krop/default.nix b/pkgs/applications/graphics/krop/default.nix
+> @@ -19,6 +19,11 @@ python3Packages.buildPythonApplication rec {
+>      ghostscript
+>    ];
+>  
+> +  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+> +  makeWrapperArgs = [
+
+It should not be necessary to set `makeWrapperArgs`, particularly because this should be the default value.
