@@ -1,35 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxctl: 1.16.0 -> 1.17.1
-Date: Thu, 16 Jan 2020 14:27:47 +0000
-Message-ID: <77829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxctl: 1.16.0 -> 1.17.1
+Date: Thu, 16 Jan 2020 14:27:48 +0000
+Message-ID: <77829.patch.8e67dcc60a1c@nixpkgs.nixlore.dev>
+In-Reply-To: <77829@nixpkgs.nixlore.dev>
+References: <77829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77829/commits/8e67dcc60a1cd7a89ad4c952419d0b8acf6d9a40
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/fluxcd/flux/releases/tag/1.17.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/77829)
+ pkgs/applications/networking/cluster/fluxctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/77829
-base-commit: 4186705a70fc99b34137abd56dfeee49a3cf34fb
+diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
+index 904eabfcda82..16472b98fddc 100644
+--- a/pkgs/applications/networking/cluster/fluxctl/default.nix
++++ b/pkgs/applications/networking/cluster/fluxctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "fluxctl";
+-  version = "1.16.0";
++  version = "1.17.1";
+ 
+   src = fetchFromGitHub {
+     owner = "weaveworks";
+     repo = "flux";
+     rev = version;
+-    sha256 = "1yk78w9cwssk5y69iapfzqf7mnrkam3w64x4zsx3zjpdmvp9dq7l";
++    sha256 = "0kp4xk1b8vxajl3cl6any9gmf3412gsahm5fvkyaclnj20yvq807";
+   };
+ 
+-  modSha256 = "17rh8yilxqv0dwljwm5ay43diwcy5pa1g2jff9wyhsh8q7sy9wln";
++  modSha256 = "0fnlnavw4l3425c9nwjkd98xihrgxi9n5yc9yv15j5xzg47qnqav";
+ 
+   subPackages = [ "cmd/fluxctl" ];
+ 
