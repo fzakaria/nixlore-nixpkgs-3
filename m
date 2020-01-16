@@ -1,20 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.33.0 -> 0.33.1
-Date: Thu, 16 Jan 2020 10:56:05 +0000
-Message-ID: <77809.r343828413@nixpkgs.nixlore.dev>
-In-Reply-To: <77809@nixpkgs.nixlore.dev>
-References: <77809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Sort the maintainer-list
+Date: Thu, 16 Jan 2020 11:05:13 +0000
+Message-ID: <77784.c575101193@nixpkgs.nixlore.dev>
+In-Reply-To: <77784@nixpkgs.nixlore.dev>
+References: <77784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77809#pullrequestreview-343828413
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77784#issuecomment-575101193
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-checked release notes, didn't build
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+I think it should have been sorted in the first place, with a CI check. But that's just personal opinion. I don't like it when things are... disorderly. But this is all just bikeshedding anyway.
