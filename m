@@ -1,15 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Thu, 16 Jan 2020 11:29:08 +0000
-Message-ID: <77578.c575109609@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Document nixos/virtualisation/docker-image.nix
+Date: Thu, 16 Jan 2020 11:34:56 +0000
+Message-ID: <77816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-575109609
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77816
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse how do you envision that migration path? for example; would keeping around account information and private keys from simp_le around be a requirement for you?
+**Describe the bug**
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/docker-image.nix
+I only stumbled by accident on this file while looking for the profile `docker-image.nix`.This file explains in its comments how to run a NixOS-based docker image.
+
+Please move the explanation to the NixOS manual.
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+-nixos/modules/virtualisation/docker-image.nix
+-manual
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77816
