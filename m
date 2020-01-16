@@ -1,27 +1,28 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geckodriver: 0.22.0 -> 0.26.0
-Date: Thu, 16 Jan 2020 18:30:22 +0000
-Message-ID: <77802.rc367580137@nixpkgs.nixlore.dev>
-In-Reply-To: <77802.rc367521588@nixpkgs.nixlore.dev>
-References: <77802@nixpkgs.nixlore.dev> <77802.rc367521588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stacer: init at 1.1.0
+Date: Thu, 16 Jan 2020 18:53:11 +0000
+Message-ID: <77808.rc367590566@nixpkgs.nixlore.dev>
+In-Reply-To: <77808.patch.8d3e9223ea1f@nixpkgs.nixlore.dev>
+References: <77808@nixpkgs.nixlore.dev> <77808.patch.8d3e9223ea1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77802#discussion_r367580137
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77808#discussion_r367590566
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/geckodriver/default.nix b/pkgs/development/tools/geckodriver/default.nix
-> @@ -1,26 +1,30 @@
+> diff --git a/pkgs/tools/admin/stacer/default.nix b/pkgs/tools/admin/stacer/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> -    repo = "geckodriver";
-> -    rev = "v${version}";
-> -    sha256 = "12m95lfqwdxs2m5kjh3yrpm9w2li5m8n3fw46a2nkxyfw6c94l4b";
-> -  };
-> +  src = let
-> +    # Source revisions are noted alongside the binary releases:
-> +    # https://github.com/mozilla/geckodriver/releases
-> +    rev = "e9783a644016aa9b317887076618425586730d73";
+> +    description = "Linux System Optimizer and Monitoring";
+> +    homepage = "https://github.com/oguzhaninan/Stacer";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ jonringer ];
+> +  };
+> +}
+> +
 
-*shrug* I'm not invested either way :p
+```suggestion
+```
