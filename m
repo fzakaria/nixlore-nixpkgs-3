@@ -1,31 +1,29 @@
-From: =?utf-8?q?=C5=81ukasz_Niemier?= <lukasz@niemier.pl>
+From: "hauleth" <hauleth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feat: support git send-email on Darwin
-Date: Thu, 16 Jan 2020 11:51:17 +0000
-Message-ID: <77817.patch.7b26ee8338c8@nixpkgs.nixlore.dev>
-In-Reply-To: <77817@nixpkgs.nixlore.dev>
-References: <77817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: from 2.24.1 -> to 2.25.0
+Date: Thu, 16 Jan 2020 11:55:02 +0000
+Message-ID: <77818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77817/commits/7b26ee8338c881bfd31f95538017d5c08b883596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77818
 X-GitHub-Login: hauleth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git-and-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index d57ffd75d7f2..2e99ca666dcd 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -46,7 +46,7 @@ let
-   gitFull = gitBase.override {
-     svnSupport = true;
-     guiSupport = true;
--    sendEmailSupport = !stdenv.isDarwin;
-+    sendEmailSupport = true;
-     withLibsecret = !stdenv.isDarwin;
-   };
- 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77818
+base-commit: 68bcd4af59a96400fffc46432d703ec9dccdf9bd
