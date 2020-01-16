@@ -1,27 +1,29 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] FIDO2 luks support
-Date: Thu, 16 Jan 2020 13:50:27 +0000
-Message-ID: <77826.rc367426597@nixpkgs.nixlore.dev>
-In-Reply-To: <77826.rc367426090@nixpkgs.nixlore.dev>
-References: <77826@nixpkgs.nixlore.dev> <77826.rc367426090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] topgrade: fix, add darwin Foundation framework
+Date: Thu, 16 Jan 2020 13:50:49 +0000
+Message-ID: <77700.rc367426808@nixpkgs.nixlore.dev>
+In-Reply-To: <77700.patch.212e7ea2f181@nixpkgs.nixlore.dev>
+References: <77700@nixpkgs.nixlore.dev> <77700.patch.212e7ea2f181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#discussion_r367426597
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77700#discussion_r367426808
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/luks-file-systems.xml b/nixos/doc/manual/configuration/luks-file-systems.xml
-> @@ -37,4 +37,37 @@ Enter passphrase for /dev/disk/by-uuid/3f6b0024-3a44-4fde-a43a-767b872abe5d: ***
-> [...]
-> +Password:
-> +Password (again):
-> +Old password:
-> +Old password (again):
-> +Added to key to device /dev/sda2, slot: 2
-> +</screen>
-> +
-> +  To ensure that this file system is automatically decrypted using the FIDO2 compatible key, add the following to <filename>configuration.nix</filename>:
+> diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
+> @@ -13,11 +13,15 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoSha256 = "1y85hl7xl60vsj3ivm6pyd6bvk39wqg25bqxfx00r9myha94iqmd";
+>  
+> +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [
 
-@grahamc I did test it with Trezor and it requires a confirmation.
+Nit: an we use `lib.optional` to make this a bit shorter?
+
+```diff
+-  buildInputs = stdenv.lib.optionals stdenv.isDarwin [
+-    Foundation
+-  ];
++  buildInputs = stdenv.lib.optional stdenv.isDarwin Foundation;
+```
