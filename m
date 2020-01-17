@@ -1,20 +1,19 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 81: vim-8.1.1967: 1 advisory
-Date: Fri, 17 Jan 2020 14:41:36 +0000
-Message-ID: <77946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.3.12 -> 2.3.13
+Date: Fri, 17 Jan 2020 15:03:03 +0000
+Message-ID: <77854.c575661658@nixpkgs.nixlore.dev>
+In-Reply-To: <77854@nixpkgs.nixlore.dev>
+References: <77854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77946
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77854#issuecomment-575661658
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
+> @alyssais & @SRGOM I'm thinking I should remove the module stuff from
+> this PR and we should just go with #77734, sound good?
 
-* [ ] [CVE-2019-20079](https://nvd.nist.gov/vuln/detail/CVE-2019-20079) CVSSv3=9.8 (nixos-19.09)
-
-Scanned versions: nixos-19.09: eb65d1dae62. May contain false positives.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77946
+That sounds good to me.  I'd be happy to merge a version bump, but
+can't very well review a module for software I don't use.
