@@ -1,38 +1,30 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlayoutdisplay: 1.1.0 -> 1.1.1
-Date: Fri, 17 Jan 2020 04:00:15 +0000
-Message-ID: <77859.patch.dab2dc8ad963@nixpkgs.nixlore.dev>
-In-Reply-To: <77859@nixpkgs.nixlore.dev>
-References: <77859@nixpkgs.nixlore.dev>
+Subject: Re: Packaging dracut
+Date: Fri, 17 Jan 2020 04:00:47 +0000
+Message-ID: <77858.c575454387@nixpkgs.nixlore.dev>
+In-Reply-To: <77858@nixpkgs.nixlore.dev>
+References: <77858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77859/commits/dab2dc8ad9631d558d74e850048b663289301190
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77858#issuecomment-575454387
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xlayoutdisplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It generates a `Makefile.inc` with:
 
-diff --git a/pkgs/tools/X11/xlayoutdisplay/default.nix b/pkgs/tools/X11/xlayoutdisplay/default.nix
-index 30903e448563..7f3d9cfda569 100644
---- a/pkgs/tools/X11/xlayoutdisplay/default.nix
-+++ b/pkgs/tools/X11/xlayoutdisplay/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xlayoutdisplay";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "alex-courtis";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0wm6a48ym0wn2w0872mfq40ghajfrg1bccj1g342w899qh5x3bc4";
-+    sha256 = "0ldqbwsryy7mqhxywdn2c2yi1mzlnl39sw8p3vx10w6q9drya9iv";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```
+  prefix ?= /usr
+  libdir ?= /usr/lib
+  datadir ?= /usr/share
+  sysconfdir ?= /usr/etc
+  sbindir ?= /usr/sbin
+  mandir ?= /usr/share/man
+  enable_documentation ?= yes
+  bindir ?= /usr/bin
+  KMOD_CFLAGS ?= -I/nix/store/7wg0l9szgl79jn1dqghr2rzxwsns97pq-kmod-26/include
+  KMOD_LIBS ?= -L/nix/store/7wg0l9szgl79jn1dqghr2rzxwsns97pq-kmod-26/lib -lkmod
+```
+
+I think a few other variables still need to be setup.
