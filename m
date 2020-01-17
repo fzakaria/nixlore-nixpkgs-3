@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] flashplayer: 32.0.0.293 -> 32.0.0.314
-Date: Fri, 17 Jan 2020 06:50:21 +0000
-Message-ID: <77821.merged.1579243821@nixpkgs.nixlore.dev>
-In-Reply-To: <77821@nixpkgs.nixlore.dev>
-References: <77821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
+Date: Fri, 17 Jan 2020 06:57:08 +0000
+Message-ID: <77853.rc367792235@nixpkgs.nixlore.dev>
+In-Reply-To: <77853.patch.ebf359129097@nixpkgs.nixlore.dev>
+References: <77853@nixpkgs.nixlore.dev> <77853.patch.ebf359129097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77821
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#discussion_r367792235
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as e2b3f8b87e15076da74e1596d19fe84d2de8320a.
+> diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+> @@ -19,13 +27,12 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    "${stdenv.lib.optionalString withALSA "alsa_backend,"}${stdenv.lib.optionalString withPulseAudio "pulseaudio_backend,"}${stdenv.lib.optionalString withPortAudio "portaudio_backend,"}"
+> +    "--features" (stdenv.lib.concatStringsSep "," features)
+>    ];
+>  
+>    nativeBuildInputs = [ pkgconfig ];
+>  
+> -  buildInputs = [ openssl ]
+> +  buildInputs = [ openssl dbus_libs ]
+
+Just use `dbus`. `dbus_libs` is a deprecated alias.
