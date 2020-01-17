@@ -1,22 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfs-tools-ng: 0.7 -> 0.8
-Date: Fri, 17 Jan 2020 13:58:42 +0000
-Message-ID: <77922.r344593826@nixpkgs.nixlore.dev>
-In-Reply-To: <77922@nixpkgs.nixlore.dev>
-References: <77922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deluge 2.0.3 and libtorrentRasterbar 1.2.5
+Date: Fri, 17 Jan 2020 14:02:03 +0000
+Message-ID: <77762.c575637503@nixpkgs.nixlore.dev>
+In-Reply-To: <77762@nixpkgs.nixlore.dev>
+References: <77762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77922#pullrequestreview-344593826
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77762#issuecomment-575637503
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The nixos module requires some serious work for deluge 2.
 
-Builds, runs, and functions (only tested on small files) on NixOS.
-
-- Removes a patch for BSD: not evaluated
-- Removes autoreconfhook
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+I have a WIP branch here https://github.com/peterhoeg/nixpkgs/commits/u/deluge that might help you.
