@@ -1,45 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luigi: 2.8.0 -> 2.8.11
-Date: Fri, 17 Jan 2020 08:23:43 +0000
-Message-ID: <77885.patch.cf0640b982b4@nixpkgs.nixlore.dev>
-In-Reply-To: <77885@nixpkgs.nixlore.dev>
-References: <77885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcsclite: 1.8.25 -> 1.8.26
+Date: Fri, 17 Jan 2020 08:27:35 +0000
+Message-ID: <77886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77885/commits/cf0640b982b457c0363a14de577a62ca3c04dcf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77886
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/luigi/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/networking/cluster/luigi/default.nix b/pkgs/applications/networking/cluster/luigi/default.nix
-index aad752643645..def13e2b9d06 100644
---- a/pkgs/applications/networking/cluster/luigi/default.nix
-+++ b/pkgs/applications/networking/cluster/luigi/default.nix
-@@ -2,19 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "luigi";
--  version = "2.8.0";
-+  version = "2.8.11";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "1869lb6flmca6s7ccws7mvyn66nvrqjky40jwf2liv9fg0lp8899";
-+    sha256 = "17nc5xrqp6hp3ayscvdpsiiga8gsfpa4whsk0n97gzk5qpndrcy2";
-   };
- 
--  # Relax version constraint
--  postPatch = ''
--    sed -i 's/<2.2.0//' setup.py
--  '';
--
--  propagatedBuildInputs = with python3Packages; [ tornado_4 python-daemon boto3 ];
-+  propagatedBuildInputs = with python3Packages; [ dateutil tornado_4 python-daemon boto3 ];
- 
-   # Requires tox, hadoop, and google cloud
-   doCheck = false;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77886
+base-commit: 39700a65ef75e473f46270e07238cabff0462631
