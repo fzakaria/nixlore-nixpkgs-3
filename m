@@ -1,27 +1,15 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
-Date: Fri, 17 Jan 2020 14:59:13 +0000
-Message-ID: <75827.rc367978272@nixpkgs.nixlore.dev>
-In-Reply-To: <75827.rc366770219@nixpkgs.nixlore.dev>
-References: <75827@nixpkgs.nixlore.dev> <75827.rc366770219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quartus: init at 19.1.0.670
+Date: Fri, 17 Jan 2020 15:34:35 +0000
+Message-ID: <75561.c575674567@nixpkgs.nixlore.dev>
+In-Reply-To: <75561@nixpkgs.nixlore.dev>
+References: <75561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#discussion_r367978272
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75561#issuecomment-575674567
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -122,18 +120,28 @@ in buildPythonPackage rec {
-> [...]
->    '';
->  
-> +  # Use pytorch's custom configurations
-> +  dontUseCmakeConfigure = true;
-> +
-> +  BUILD_NAMEDTENSOR = true;
-> +  BUILD_DOCS = buildDocs;
-> +  USE_MKLDNN = mklSupport;
-
-I'll have to double-check this -- in a former derivation, I recall them being tightly coupled in the pytorch build.
+@expipiplus1 I guess Intel has cleaned it up :)
