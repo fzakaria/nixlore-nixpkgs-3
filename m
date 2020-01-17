@@ -1,61 +1,61 @@
 From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pythonPackages.denonavr: init at 0.7.10
-Date: Fri, 17 Jan 2020 08:20:45 +0000
-Message-ID: <77883.patch.e3800779f3c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages.plexapi: init at v3.3.0
+Date: Fri, 17 Jan 2020 08:20:46 +0000
+Message-ID: <77883.patch.3313d825d9ec@nixpkgs.nixlore.dev>
 In-Reply-To: <77883@nixpkgs.nixlore.dev>
 References: <77883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77883/commits/e3800779f3c8730ce09600fcc80706b4c89c3c58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77883/commits/3313d825d9ec937c579f76260859941d96fdcbe0
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/denonavr/default.nix       | 22 +++++++++++++++++++
+ .../python-modules/plexapi/default.nix        | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/denonavr/default.nix
+ create mode 100644 pkgs/development/python-modules/plexapi/default.nix
 
-diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
+diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
 new file mode 100644
-index 000000000000..196fe74322ce
+index 000000000000..895d23d04dab
 --- /dev/null
-+++ b/pkgs/development/python-modules/denonavr/default.nix
++++ b/pkgs/development/python-modules/plexapi/default.nix
 @@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi, requests }:
++{ lib, buildPythonPackage, fetchPypi, requests, tqdm, websocket_client }:
 +
 +buildPythonPackage rec {
-+  pname = "denonavr";
-+  version = "0.7.10";
++  pname = "PlexAPI";
++  version = "3.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "15f2bln3j3z2abanzhi2xdizsvcpirba0lnfwh1m3z2k1483y3vs";
++    sha256 = "18iflcjrc9n7j1x19hfrkmxq08008w08cjrzwvgaaip8crlyp7z8";
 +  };
 +
-+  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ requests tqdm websocket_client ];
 +
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/scarface-4711/denonavr";
-+    description = "Automation Library for Denon AVR receivers.";
-+    license = licenses.mit;
++    homepage = "https://github.com/pkkid/python-plexapi";
++    description = "Python bindings for the Plex API";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ colemickens ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c94bb08078d1..90d56cabe8bc 100644
+index 90d56cabe8bc..d07190873558 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -560,6 +560,8 @@ in {
+@@ -2938,6 +2938,8 @@ in {
  
-   dendropy = callPackage ../development/python-modules/dendropy { };
+   plaster-pastedeploy = callPackage ../development/python-modules/plaster-pastedeploy {};
  
-+  denonavr = callPackage ../development/python-modules/denonavr { };
++  plexapi = callPackage ../development/python-modules/plexapi { };
 +
-   dependency-injector = callPackage ../development/python-modules/dependency-injector { };
+   plotly = callPackage ../development/python-modules/plotly { };
  
-   btchip = callPackage ../development/python-modules/btchip { };
+   plyfile = callPackage ../development/python-modules/plyfile { };
