@@ -1,29 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teeworlds: cmake instead of bam, oh joy! cleanup
-Date: Fri, 17 Jan 2020 14:40:03 +0000
-Message-ID: <77842.rc367967925@nixpkgs.nixlore.dev>
-In-Reply-To: <77842.patch.dd763ca418c3@nixpkgs.nixlore.dev>
-References: <77842@nixpkgs.nixlore.dev> <77842.patch.dd763ca418c3@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 81: bind-9.14.9: 1 advisory
+Date: Fri, 17 Jan 2020 14:41:03 +0000
+Message-ID: <77926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77842#discussion_r367967925
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77926
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
-> @@ -21,35 +21,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -  installPhase = ''
-> -    mkdir -p $out/bin $out/share/teeworlds
-> -    cp build/x86_64/release/teeworlds{,_srv} $out/bin
-> -    cp -r build/x86_64/release/data $out/share/teeworlds
-> -  '';
-> -
-> -  buildInputs = [
-> +    buildInputs = [
+[search](https://search.nix.gsc.io/?q=bind&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bind+in%3Apath&type=Code)
 
-```suggestion
-  buildInputs = [
-```
+* [x] [CVE-2019-6470](https://nvd.nist.gov/vuln/detail/CVE-2019-6470) CVSSv3=7.5 (nixos-19.09)
+
+Scanned versions: nixos-19.09: eb65d1dae62. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77926
