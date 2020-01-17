@@ -1,60 +1,60 @@
 From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pythonPackages.plexapi: init at v3.3.0
-Date: Fri, 17 Jan 2020 08:20:46 +0000
-Message-ID: <77883.patch.3313d825d9ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pythonPackages.plexauth: init at v0.0.5
+Date: Fri, 17 Jan 2020 08:20:47 +0000
+Message-ID: <77883.patch.bea9d2add83a@nixpkgs.nixlore.dev>
 In-Reply-To: <77883@nixpkgs.nixlore.dev>
 References: <77883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77883/commits/3313d825d9ec937c579f76260859941d96fdcbe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77883/commits/bea9d2add83a37324a1e63bebc4aa368bc215ea8
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plexapi/default.nix        | 22 +++++++++++++++++++
+ .../python-modules/plexauth/default.nix       | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/plexapi/default.nix
+ create mode 100644 pkgs/development/python-modules/plexauth/default.nix
 
-diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
+diff --git a/pkgs/development/python-modules/plexauth/default.nix b/pkgs/development/python-modules/plexauth/default.nix
 new file mode 100644
-index 000000000000..895d23d04dab
+index 000000000000..67baabeb7701
 --- /dev/null
-+++ b/pkgs/development/python-modules/plexapi/default.nix
++++ b/pkgs/development/python-modules/plexauth/default.nix
 @@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi, requests, tqdm, websocket_client }:
++{ lib, buildPythonPackage, fetchPypi, aiohttp }:
 +
 +buildPythonPackage rec {
-+  pname = "PlexAPI";
-+  version = "3.3.0";
++  pname = "plexauth";
++  version = "0.0.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "18iflcjrc9n7j1x19hfrkmxq08008w08cjrzwvgaaip8crlyp7z8";
++    sha256 = "0gzf5w1z5p24x08fincicbbi358i6ngjw5rc8k8nwy69bjrbk7r8";
 +  };
 +
-+  propagatedBuildInputs = [ requests tqdm websocket_client ];
++  propagatedBuildInputs = [ aiohttp ];
 +
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/pkkid/python-plexapi";
-+    description = "Python bindings for the Plex API";
-+    license = licenses.bsd3;
++    homepage = "https://github.com/jjlawren/python-plexauth/";
++    description = "Handles the authorization flow to obtain tokens from Plex.tv via external redirection";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ colemickens ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 90d56cabe8bc..d07190873558 100644
+index d07190873558..9a9150d87adc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2938,6 +2938,8 @@ in {
+@@ -2940,6 +2940,8 @@ in {
  
-   plaster-pastedeploy = callPackage ../development/python-modules/plaster-pastedeploy {};
+   plexapi = callPackage ../development/python-modules/plexapi { };
  
-+  plexapi = callPackage ../development/python-modules/plexapi { };
++  plexauth = callPackage ../development/python-modules/plexauth { };
 +
    plotly = callPackage ../development/python-modules/plotly { };
  
