@@ -1,43 +1,21 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installing any libcontainer related software (runc, podman, cri-o) bricks nixos-container
-Date: Fri, 17 Jan 2020 14:21:15 +0000
-Message-ID: <77925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teeworlds: cmake instead of bam, oh joy! cleanup
+Date: Fri, 17 Jan 2020 14:23:39 +0000
+Message-ID: <77842.r344609824@nixpkgs.nixlore.dev>
+In-Reply-To: <77842@nixpkgs.nixlore.dev>
+References: <77842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77925
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77842#pullrequestreview-344609824
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-NixOS Containers expect `/etc/containers` to be used by it. but this is a directory that is used by `libcontainer`-compatible systems like podman. More specifically it creates a file `/etc/containers/registries.conf`
+Approved.
 
-`nixos-container.pl` then hard-crashes as it expects its own `*.conf` files to live there on the following line: https://github.com/NixOS/nixpkgs/blob/a0a3f5c86ce04a820035855a081d3acb7f353201/pkgs/tools/virtualization/nixos-container/nixos-container.pl#L153  but that file but it dies instead
+Builds and runs on NixOS.
 
-**To Reproduce**
-Install something `libcontainer`-y and use it
-nixos-container is now broken
+Love the excitement in the PR.
 
-**Expected behavior**
-nixos-container should not namesquat `/etc/containers`
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77925
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
