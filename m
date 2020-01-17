@@ -1,20 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: 1.6.4 -> git-2020-01-16
-Date: Fri, 17 Jan 2020 13:36:54 +0000
-Message-ID: <77836.rc367937835@nixpkgs.nixlore.dev>
-In-Reply-To: <77836.patch.edd636f7cd25@nixpkgs.nixlore.dev>
-References: <77836@nixpkgs.nixlore.dev> <77836.patch.edd636f7cd25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.0.1 -> 5.1.0
+Date: Fri, 17 Jan 2020 13:44:04 +0000
+Message-ID: <77871.merged.1579268644@nixpkgs.nixlore.dev>
+In-Reply-To: <77871@nixpkgs.nixlore.dev>
+References: <77871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77836#discussion_r367937835
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77871
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-> @@ -1,37 +1,40 @@
-> -{ stdenv, fetchFromGitHub, kernel, libdrm }:
-> +{ stdenv, fetchFromGitHub, fetchgit, fetchpatch, kernel, libdrm }:
-
-You don't need `fetchgit`.
+Merged into master as 98ca8ee97ded58e53c7a97c7f9be270021884200.
