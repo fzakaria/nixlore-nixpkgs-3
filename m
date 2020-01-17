@@ -1,50 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 81: firefox-69.0.1: 31 advisories
-Date: Fri, 17 Jan 2020 14:41:13 +0000
-Message-ID: <77932@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 81: glib-2.60.7: 1 advisory
+Date: Fri, 17 Jan 2020 14:41:14 +0000
+Message-ID: <77933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77933
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=firefox&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=firefox+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=glib&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glib+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-11745](https://nvd.nist.gov/vuln/detail/CVE-2019-11745) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-11756](https://nvd.nist.gov/vuln/detail/CVE-2019-11756) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-11757](https://nvd.nist.gov/vuln/detail/CVE-2019-11757) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-11759](https://nvd.nist.gov/vuln/detail/CVE-2019-11759) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-11760](https://nvd.nist.gov/vuln/detail/CVE-2019-11760) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-11764](https://nvd.nist.gov/vuln/detail/CVE-2019-11764) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17005](https://nvd.nist.gov/vuln/detail/CVE-2019-17005) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17008](https://nvd.nist.gov/vuln/detail/CVE-2019-17008) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17012](https://nvd.nist.gov/vuln/detail/CVE-2019-17012) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17013](https://nvd.nist.gov/vuln/detail/CVE-2019-17013) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17015](https://nvd.nist.gov/vuln/detail/CVE-2019-17015) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17017](https://nvd.nist.gov/vuln/detail/CVE-2019-17017) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17019](https://nvd.nist.gov/vuln/detail/CVE-2019-17019) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17024](https://nvd.nist.gov/vuln/detail/CVE-2019-17024) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17025](https://nvd.nist.gov/vuln/detail/CVE-2019-17025) CVSSv3=8.8 (nixos-19.03)
-* [ ] [CVE-2019-17009](https://nvd.nist.gov/vuln/detail/CVE-2019-17009) CVSSv3=7.8 (nixos-19.03)
-* [ ] [CVE-2019-17010](https://nvd.nist.gov/vuln/detail/CVE-2019-17010) CVSSv3=7.5 (nixos-19.03)
-* [ ] [CVE-2019-17011](https://nvd.nist.gov/vuln/detail/CVE-2019-17011) CVSSv3=7.5 (nixos-19.03)
-* [ ] [CVE-2019-17014](https://nvd.nist.gov/vuln/detail/CVE-2019-17014) CVSSv3=7.4 (nixos-19.03)
-* [ ] [CVE-2019-11765](https://nvd.nist.gov/vuln/detail/CVE-2019-11765) CVSSv3=6.5 (nixos-19.03)
-* [ ] [CVE-2019-17020](https://nvd.nist.gov/vuln/detail/CVE-2019-17020) CVSSv3=6.5 (nixos-19.03)
-* [ ] [CVE-2019-17023](https://nvd.nist.gov/vuln/detail/CVE-2019-17023) CVSSv3=6.5 (nixos-19.03)
-* [ ] [CVE-2019-11762](https://nvd.nist.gov/vuln/detail/CVE-2019-11762) CVSSv3=6.1 (nixos-19.03)
-* [ ] [CVE-2019-11763](https://nvd.nist.gov/vuln/detail/CVE-2019-11763) CVSSv3=6.1 (nixos-19.03)
-* [ ] [CVE-2019-17000](https://nvd.nist.gov/vuln/detail/CVE-2019-17000) CVSSv3=6.1 (nixos-19.03)
-* [ ] [CVE-2019-17016](https://nvd.nist.gov/vuln/detail/CVE-2019-17016) CVSSv3=6.1 (nixos-19.03)
-* [ ] [CVE-2019-17022](https://nvd.nist.gov/vuln/detail/CVE-2019-17022) CVSSv3=6.1 (nixos-19.03)
-* [ ] [CVE-2019-11761](https://nvd.nist.gov/vuln/detail/CVE-2019-11761) CVSSv3=5.4 (nixos-19.03)
-* [ ] [CVE-2019-17018](https://nvd.nist.gov/vuln/detail/CVE-2019-17018) CVSSv3=5.3 (nixos-19.03)
-* [ ] [CVE-2019-17021](https://nvd.nist.gov/vuln/detail/CVE-2019-17021) CVSSv3=5.3 (nixos-19.03)
-* [ ] [CVE-2019-17002](https://nvd.nist.gov/vuln/detail/CVE-2019-17002) CVSSv3=4.3 (nixos-19.03)
+* [ ] [CVE-2020-6750](https://nvd.nist.gov/vuln/detail/CVE-2020-6750) CVSSv3=5.9 (nixos-19.09)
 
-Scanned versions: nixos-19.03: c8db7a8a16e. May contain false positives.
+Scanned versions: nixos-19.09: eb65d1dae62. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77932
+GitHub: https://github.com/NixOS/nixpkgs/issues/77933
