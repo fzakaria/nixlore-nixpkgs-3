@@ -1,41 +1,63 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lcdf-typetools: init at 2.108
-Date: Fri, 17 Jan 2020 04:52:20 +0000
-Message-ID: <77864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lcdf-typetools: init at 2.108
+Date: Fri, 17 Jan 2020 04:52:21 +0000
+Message-ID: <77864.patch.afdfd68afa4c@nixpkgs.nixlore.dev>
+In-Reply-To: <77864@nixpkgs.nixlore.dev>
+References: <77864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77864/commits/afdfd68afa4cd4bfca9bc0a1e8a9bf8436a5b946
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-"Utilities for manipulating OpenType, PostScript Type 1, and Multiple Master fonts"
-
-For example, `otfinfo`! ...which is available in texlive somewhere
-according to `command-not-found`
-(unsurprising that it needs to be told "no kpathsea" hehe).
-
-Good for use outside of tex environments, and useful enough to be a
-package IMO.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - Well, most of them. :innocent:
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77864
-base-commit: 39700a65ef75e473f46270e07238cabff0462631
+ pkgs/tools/misc/lcdf-typetools/default.nix | 24 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/lcdf-typetools/default.nix
+
+diff --git a/pkgs/tools/misc/lcdf-typetools/default.nix b/pkgs/tools/misc/lcdf-typetools/default.nix
+new file mode 100644
+index 000000000000..44f6768fd3bc
+--- /dev/null
++++ b/pkgs/tools/misc/lcdf-typetools/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, autoreconfHook }:
++
++stdenv.mkDerivation rec {
++  pname = "lcdf-typetools";
++  version = "2.108";
++
++  src = fetchFromGitHub {
++    owner = "kohler";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0a6jqaqwq43ldjjjlnsh6mczs2la9363qav7v9fyrfzkfj8kw9ad";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  configureFlags = [ "--without-kpathsea" ];
++
++  meta = with stdenv.lib; {
++    description = "Utilities for manipulating OpenType, PostScript Type 1, and Multiple Master fonts";
++    homepage = "https://www.lcdf.org/type";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ dtzWill ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c7afb8021a7..82bb62b887fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4691,6 +4691,8 @@ in
+ 
+   latexrun = callPackage ../tools/typesetting/tex/latexrun { };
+ 
++  lcdf-typetools = callPackage ../tools/misc/lcdf-typetools { };
++
+   ldapvi = callPackage ../tools/misc/ldapvi { };
+ 
+   ldns = callPackage ../development/libraries/ldns { };
