@@ -1,33 +1,37 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "leotaku" <leo.gaskin@brg-feldkirchen.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbatticon: Add wrapGAppsHook to nativeBuildInputs
-Date: Fri, 17 Jan 2020 15:11:49 +0000
-Message-ID: <77947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbatticon: Add wrapGAppsHook to nativeBuildInputs
+Date: Fri, 17 Jan 2020 15:11:50 +0000
+Message-ID: <77947.patch.5c0b9f565143@nixpkgs.nixlore.dev>
+In-Reply-To: <77947@nixpkgs.nixlore.dev>
+References: <77947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77947/commits/5c0b9f565143e27254bbff46dc193645a94ded9b
 X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In order to correctly pick up the GTK theme and icon theme, wrapGAppsHook seems to be needed. Also see issue rycee/home-manager#988.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77947
-base-commit: eeb9e749348b33143d7f2e46a10ec0a8d49597e4
+ pkgs/applications/misc/cbatticon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cbatticon/default.nix b/pkgs/applications/misc/cbatticon/default.nix
+index d6680c61eb9b..ac2948c2d6ef 100644
+--- a/pkgs/applications/misc/cbatticon/default.nix
++++ b/pkgs/applications/misc/cbatticon/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, gettext, glib, gtk3, libnotify }:
++{ stdenv, fetchFromGitHub, pkgconfig, gettext, glib, gtk3, libnotify, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cbatticon";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0ivm2dzhsa9ir25ry418r2qg2llby9j7a6m3arbvq5c3kaj8m9jr";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig gettext ];
++  nativeBuildInputs = [ pkgconfig gettext wrapGAppsHook ];
+ 
+   buildInputs =  [ glib gtk3 libnotify ];
+ 
