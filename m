@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaarli-material: Mark as broken
-Date: Thu, 16 Jan 2020 20:00:24 +0000
-Message-ID: <63121.merged.1579204824@nixpkgs.nixlore.dev>
-In-Reply-To: <63121@nixpkgs.nixlore.dev>
-References: <63121@nixpkgs.nixlore.dev>
+Subject: Re: option request: services.baloo.enable
+Date: Fri, 17 Jan 2020 14:17:49 +0000
+Message-ID: <63489.c575643632@nixpkgs.nixlore.dev>
+In-Reply-To: <63489@nixpkgs.nixlore.dev>
+References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63121
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-575643632
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f25df343984143dcbd4f2f2f5ad14e1187627349.
+baloo can indeed be disabled from the systemsettings (this has been the case for years) but it really isn't a system level setting as it very much depends on the individual users and a system level knob doesn't make much sense.
+
+If anything this should belong in home-manager.
+
+Once upstream transitions to systemd user sessions, it will be trivially easy to disable by masking the unit, but that doesn't mean we should do it here.
