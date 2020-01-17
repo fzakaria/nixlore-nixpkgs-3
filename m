@@ -1,31 +1,31 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xcape: correctly format version
-Date: Fri, 17 Jan 2020 14:03:09 +0000
-Message-ID: <77923.patch.57d90bd04c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libevdevplus: correctly format version
+Date: Fri, 17 Jan 2020 14:03:10 +0000
+Message-ID: <77923.patch.14dd35ed30d5@nixpkgs.nixlore.dev>
 In-Reply-To: <77923@nixpkgs.nixlore.dev>
 References: <77923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77923/commits/57d90bd04c399ce599257c6e90e2576fb9300ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77923/commits/14dd35ed30d53ec278779e4028a08d021f1d92dc
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xcape/default.nix | 2 +-
+ pkgs/development/libraries/libevdevplus/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/X11/xcape/default.nix b/pkgs/tools/X11/xcape/default.nix
-index 8b0c18c86184..d1b6f9b23b6d 100644
---- a/pkgs/tools/X11/xcape/default.nix
-+++ b/pkgs/tools/X11/xcape/default.nix
-@@ -3,7 +3,7 @@ libXi }:
+diff --git a/pkgs/development/libraries/libevdevplus/default.nix b/pkgs/development/libraries/libevdevplus/default.nix
+index f538aab64adf..0f2b3e052665 100644
+--- a/pkgs/development/libraries/libevdevplus/default.nix
++++ b/pkgs/development/libraries/libevdevplus/default.nix
+@@ -2,7 +2,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "xcape";
--  version = "unstable-20180301";
-+  version = "unstable-2018-03-01";
+   pname = "libevdevplus";
+-  version = "2019-10-01";
++  version = "unstable-2019-10-01";
  
-   src = fetchFromGitHub {
-     owner = "alols";
+   src  = fetchFromGitHub {
+     owner  = "YukiWorkshop";
