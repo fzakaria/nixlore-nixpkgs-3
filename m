@@ -1,52 +1,64 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3.pkgs.postorius: 1.2.4 -> 1.3.2
-Date: Fri, 17 Jan 2020 03:31:55 +0000
-Message-ID: <77857.patch.1d60211c04d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3.pkgs.authheaders: init at 0.12.1
+Date: Fri, 17 Jan 2020 03:31:56 +0000
+Message-ID: <77857.patch.68d3e89a7f12@nixpkgs.nixlore.dev>
 In-Reply-To: <77857@nixpkgs.nixlore.dev>
 References: <77857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77857/commits/1d60211c04d40e53678ae6064e661947d23edd81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77857/commits/68d3e89a7f12c8dab4b03782983beb2a99e90a6d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/mailman/postorius.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+This package is a dependency of GNU Mailman 3.3.x.
 
-diff --git a/pkgs/servers/mail/mailman/postorius.nix b/pkgs/servers/mail/mailman/postorius.nix
-index e2e729b6e670..bcb92051fc8a 100644
---- a/pkgs/servers/mail/mailman/postorius.nix
-+++ b/pkgs/servers/mail/mailman/postorius.nix
-@@ -1,23 +1,21 @@
- { stdenv, buildPythonPackage, fetchPypi, beautifulsoup4, vcrpy, mock
--, django-mailman3, mailmanclient
-+, django-mailman3, mailmanclient, readme_renderer
- }:
- 
- buildPythonPackage rec {
-   pname = "postorius";
--  version = "1.2.4";
-+  version = "1.3.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1722lnscxfl8wdigf5d80d1qmd5gblr439wa989jxlww0wkjg9fl";
-+    sha256 = "0wrm0hda7ym9qaygxirqaaii66ndmgyy7gx8wqdg07pfx14zcyja";
+Co-authored-by: Jonathan Ringer <jonringer117@gmail.com>
+---
+ .../python-modules/authheaders/default.nix    | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/authheaders/default.nix
+
+diff --git a/pkgs/development/python-modules/authheaders/default.nix b/pkgs/development/python-modules/authheaders/default.nix
+new file mode 100644
+index 000000000000..fdb478bc143b
+--- /dev/null
++++ b/pkgs/development/python-modules/authheaders/default.nix
+@@ -0,0 +1,22 @@
++{ buildPythonPackage, fetchPypi, isPy27, lib
++, authres, dnspython, dkimpy, ipaddress, publicsuffix
++}:
++
++buildPythonPackage rec {
++  pname = "authheaders";
++  version = "0.12.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0hf1p6ws3jma608pmcb5qsl58xg33wz2s51qqzi9zix0llcnyc97";
++  };
++
++  propagatedBuildInputs = [ authres dnspython dkimpy publicsuffix ]
++                          ++ lib.optional isPy27 ipaddress;
++
++  meta = {
++    description = "Python library for the generation of email authentication headers";
++    homepage = https://github.com/ValiMail/authentication-headers;
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b43898ebec98..6c0b1d3c8d2f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -224,6 +224,8 @@ in {
+     inherit (pkgs) augeas;
    };
  
--  propagatedBuildInputs = [ django-mailman3 ];
-+  propagatedBuildInputs = [ django-mailman3 readme_renderer ];
-   checkInputs = [ beautifulsoup4 vcrpy mock ];
++  authheaders = callPackage ../development/python-modules/authheaders { };
++
+   authres = callPackage ../development/python-modules/authres { };
  
--  checkPhase = ''
--    cd $NIX_BUILD_TOP/$sourceRoot
--    PYTHONPATH=.:$PYTHONPATH python example_project/manage.py test --settings=test_settings postorius
--  '';
-+  # Tries to connect to database.
-+  doCheck = false;
- 
-   meta = {
-     homepage = https://www.gnu.org/software/mailman/;
+   autograd = callPackage ../development/python-modules/autograd { };
