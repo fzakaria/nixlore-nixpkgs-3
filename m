@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usb-modeswitch: fix configurable patch
-Date: Fri, 17 Jan 2020 13:46:04 +0000
-Message-ID: <77695.merged.1579268764@nixpkgs.nixlore.dev>
-In-Reply-To: <77695@nixpkgs.nixlore.dev>
-References: <77695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onedrive: init
+Date: Fri, 17 Jan 2020 13:51:18 +0000
+Message-ID: <77734.rc367944243@nixpkgs.nixlore.dev>
+In-Reply-To: <77734.rc367881532@nixpkgs.nixlore.dev>
+References: <77734@nixpkgs.nixlore.dev> <77734.rc367881532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77695
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#discussion_r367944243
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9290d1f4cb44130fb1895fa6dc64a44609ab4632.
+> diff --git a/nixos/modules/programs/onedrive.nix b/nixos/modules/programs/onedrive.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +let
+> +  cfg = config.programs.onedrive;
+> +
+> +	onedriveLauncher =  pkgs.writeShellScriptBin
+> +		"onedrive-launcher"
+> +		''
+> +			# XDG_CONFIG_HOME is not recognized in the environment here.
+> +			if [ -f $HOME/.config/onedrive-launcher ]
+
+Gotcha, makes sense.
