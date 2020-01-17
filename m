@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsmon: 1.5 -> 1.6.1
-Date: Fri, 17 Jan 2020 06:01:36 +0000
-Message-ID: <77873.patch.9d35bc0cdff7@nixpkgs.nixlore.dev>
-In-Reply-To: <77873@nixpkgs.nixlore.dev>
-References: <77873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Sort the maintainer-list
+Date: Fri, 17 Jan 2020 06:30:34 +0000
+Message-ID: <77784.c575488791@nixpkgs.nixlore.dev>
+In-Reply-To: <77784@nixpkgs.nixlore.dev>
+References: <77784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77873/commits/9d35bc0cdff7b928d42b25ceec06b4ee08660105
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77784#issuecomment-575488791
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fsmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>> @alyssais not sure the situation you describe can happen without
+>> causing a merge conflict.
+>
+>You might be right... How come all-packages.nix is the way it is, then?
 
-diff --git a/pkgs/tools/misc/fsmon/default.nix b/pkgs/tools/misc/fsmon/default.nix
-index c731094bdd6a..e8e48d7879a7 100644
---- a/pkgs/tools/misc/fsmon/default.nix
-+++ b/pkgs/tools/misc/fsmon/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fsmon";
--  version = "1.5";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "nowsecure";
-     repo = "fsmon";
-     rev = version;
--    sha256 = "1b99cd5k2zh30sagp3f55jvj1r48scxibv7aqqc2sp82sci59npg";
-+    sha256 = "1zpac37biy8jz8234q0krn7pjggz33k0grz590ravbjgfawm1ccy";
-   };
- 
-   installPhase = ''
+1. Group by topic, in a way that is similar but slightly different from the directory structure.
+
+2. Get some entries that are close to each other because they make so much sense together (at some point it was clang+llvm when there was only initial support, I think).
+
+3. Make re-sorting prohibitively expensive because of merge conflicts and churn.
+
+4. Observe that the file is so large people just search and insert if it (locally) looks like the correct place.
+
+…
