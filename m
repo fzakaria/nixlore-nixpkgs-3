@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "johnpyp" <johnpyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapproxy: init at 1.12.0
-Date: Fri, 17 Jan 2020 05:33:17 +0000
-Message-ID: <68628.c575471873@nixpkgs.nixlore.dev>
-In-Reply-To: <68628@nixpkgs.nixlore.dev>
-References: <68628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
+Date: Fri, 17 Jan 2020 21:37:34 +0000
+Message-ID: <68938.c575804283@nixpkgs.nixlore.dev>
+In-Reply-To: <68938@nixpkgs.nixlore.dev>
+References: <68938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#issuecomment-575471873
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#issuecomment-575804283
+X-GitHub-Login: johnpyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If pyproj 2 is way different from pyproj1, we might need to keep a pyproj1 around in a separate derivation.
+Any news on when this can be merged?
