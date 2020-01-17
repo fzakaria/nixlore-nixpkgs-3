@@ -1,15 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.8.1 -> 2.8.2
-Date: Fri, 17 Jan 2020 14:31:52 +0000
-Message-ID: <77912.merged.1579271512@nixpkgs.nixlore.dev>
-In-Reply-To: <77912@nixpkgs.nixlore.dev>
-References: <77912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teeworlds: cmake instead of bam, oh joy! cleanup
+Date: Fri, 17 Jan 2020 14:40:03 +0000
+Message-ID: <77842.rc367967925@nixpkgs.nixlore.dev>
+In-Reply-To: <77842.patch.dd763ca418c3@nixpkgs.nixlore.dev>
+References: <77842@nixpkgs.nixlore.dev> <77842.patch.dd763ca418c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77912
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77842#discussion_r367967925
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e40e48d29a4d775257b5bd39c3d5e2082556dd1d.
+> diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+> @@ -21,35 +21,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -  installPhase = ''
+> -    mkdir -p $out/bin $out/share/teeworlds
+> -    cp build/x86_64/release/teeworlds{,_srv} $out/bin
+> -    cp -r build/x86_64/release/data $out/share/teeworlds
+> -  '';
+> -
+> -  buildInputs = [
+> +    buildInputs = [
+
+```suggestion
+  buildInputs = [
+```
