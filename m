@@ -1,15 +1,18 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "MasseR" <MasseR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magnetico: 0.8.1 -> 0.9.0
-Date: Fri, 17 Jan 2020 09:08:48 +0000
-Message-ID: <77887.c575539529@nixpkgs.nixlore.dev>
-In-Reply-To: <77887@nixpkgs.nixlore.dev>
-References: <77887@nixpkgs.nixlore.dev>
+Subject: Add the missing vpnc service module
+Date: Fri, 17 Jan 2020 09:11:00 +0000
+Message-ID: <77891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77887#issuecomment-575539529
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77891
+X-GitHub-Login: MasseR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test magnetico
+The vpnc service module was deprecated a while ago. I have been using a custom service definition for myself and my coworkers. I'm now trying to upstream it.
+
+The module has been working for us, but I'm not sure if it's polished enough.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77891
