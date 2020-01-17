@@ -1,19 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 0.11.8 -> 0.11.9, verifyCargoDeps
-Date: Fri, 17 Jan 2020 14:29:30 +0000
-Message-ID: <77862.r344613724@nixpkgs.nixlore.dev>
-In-Reply-To: <77862@nixpkgs.nixlore.dev>
-References: <77862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashSnippets: 1.17.3 -> 1.23.0
+Date: Fri, 17 Jan 2020 14:31:15 +0000
+Message-ID: <77863.merged.1579271475@nixpkgs.nixlore.dev>
+In-Reply-To: <77863@nixpkgs.nixlore.dev>
+References: <77863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77862#pullrequestreview-344613724
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77863
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. builds and runs fine. :+1:
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Merged into master as 2adc54dda619b3f50e62149245342e74f03b52ff.
