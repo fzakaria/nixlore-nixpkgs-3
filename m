@@ -1,33 +1,33 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/buildkite-agent: actually use services.buildkite-agent.package
-Date: Fri, 17 Jan 2020 16:21:42 +0000
-Message-ID: <77950.patch.923776727705@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/buildkite-agent: tweak TimeoutStopSec and KillMode
+Date: Fri, 17 Jan 2020 16:21:43 +0000
+Message-ID: <77950.patch.99d0f4c38064@nixpkgs.nixlore.dev>
 In-Reply-To: <77950@nixpkgs.nixlore.dev>
 References: <77950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950/commits/92377672770532ff5642e9d5e4b639db2357c053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950/commits/99d0f4c38064841dcc3a188667099e491ebc9932
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were currently just using pkgs.buildkite-agent, no matter what was
-configured in services.buildkite-agent.package
+This improves behaviour when the service is being stopped.
 ---
- .../modules/services/continuous-integration/buildkite-agent.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../services/continuous-integration/buildkite-agent.nix        | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-index 49fa4271caca..ca31865b9c29 100644
+index ca31865b9c29..3da1e5e79e21 100644
 --- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
 +++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-@@ -223,7 +223,7 @@ in
-           '';
- 
-         serviceConfig =
--          { ExecStart = "${cfg.buildkite-agent}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
-+          { ExecStart = "${cfg.package}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
-             User = "buildkite-agent";
+@@ -228,6 +228,9 @@ in
              RestartSec = 5;
              Restart = "on-failure";
+             TimeoutSec = 10;
++            # set a long timeout to give buildkite-agent a chance to finish current builds
++            TimeoutStopSec = "2 min";
++            KillMode = "mixed";
+           };
+       };
+ 
