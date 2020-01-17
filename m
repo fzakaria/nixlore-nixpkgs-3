@@ -1,15 +1,25 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split mindustry into mindustry and mindustry-server
-Date: Fri, 17 Jan 2020 14:03:45 +0000
-Message-ID: <77893.c575638140@nixpkgs.nixlore.dev>
-In-Reply-To: <77893@nixpkgs.nixlore.dev>
-References: <77893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdi: 1.6.4 -> git-2020-01-16
+Date: Fri, 17 Jan 2020 14:04:34 +0000
+Message-ID: <77836.rc367950293@nixpkgs.nixlore.dev>
+In-Reply-To: <77836.patch.edd636f7cd25@nixpkgs.nixlore.dev>
+References: <77836@nixpkgs.nixlore.dev> <77836.patch.edd636f7cd25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77893#issuecomment-575638140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77836#discussion_r367950293
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here you go.
+> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+> @@ -1,37 +1,40 @@
+> -{ stdenv, fetchFromGitHub, kernel, libdrm }:
+> +{ stdenv, fetchFromGitHub, fetchgit, fetchpatch, kernel, libdrm }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "evdi";
+> -  version = "1.6.4";
+> +  version = "-git-2019-01-16";
+
+I think we use `unstable-yyyymmdd` for date tags.
