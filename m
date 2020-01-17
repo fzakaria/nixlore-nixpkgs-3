@@ -1,15 +1,15 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onedrive: init
-Date: Fri, 17 Jan 2020 15:33:55 +0000
-Message-ID: <77734.c575674351@nixpkgs.nixlore.dev>
-In-Reply-To: <77734@nixpkgs.nixlore.dev>
-References: <77734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.11.8 -> 0.11.9, verifyCargoDeps
+Date: Fri, 17 Jan 2020 15:34:34 +0000
+Message-ID: <77862.c575674560@nixpkgs.nixlore.dev>
+In-Reply-To: <77862@nixpkgs.nixlore.dev>
+References: <77862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-575674351
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77862#issuecomment-575674560
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also adding `config.services.onedrive.package` to `environment.systemPackages`- this is because first run needs to be manual for setting up oauth by visiting link on the browser.
+Thanks!
