@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/buildkite-agent: move to v3
-Date: Fri, 17 Jan 2020 22:11:37 +0000
-Message-ID: <77950.rc368157497@nixpkgs.nixlore.dev>
-In-Reply-To: <77950.rc368083521@nixpkgs.nixlore.dev>
-References: <77950@nixpkgs.nixlore.dev> <77950.rc368083521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: init module
+Date: Fri, 17 Jan 2020 22:12:31 +0000
+Message-ID: <77830.c575815587@nixpkgs.nixlore.dev>
+In-Reply-To: <77830@nixpkgs.nixlore.dev>
+References: <77830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950#discussion_r368157497
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77830#issuecomment-575815587
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-> @@ -74,13 +74,12 @@ in
-> [...]
->        };
->  
-> -      meta-data = mkOption {
-> -        type = types.str;
-> -        default = "";
-> -        example = "queue=default,docker=true,ruby2=true";
-> +      tags = mkOption {
-> +        type = (types.attrsOf types.str);
-
-done.
+@GrahamcOfBorg test dokuwiki
