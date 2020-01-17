@@ -1,15 +1,17 @@
-From: "Alan01252" <Alan01252@users.noreply.github.com>
+From: "antoinerg" <antoinerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gns3: Fix python package not being pinned
-Date: Fri, 17 Jan 2020 16:56:00 +0000
-Message-ID: <77701.c575708582@nixpkgs.nixlore.dev>
-In-Reply-To: <77701@nixpkgs.nixlore.dev>
-References: <77701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.dash: init at 1.8.0
+Date: Fri, 17 Jan 2020 16:57:05 +0000
+Message-ID: <77837.r344713111@nixpkgs.nixlore.dev>
+In-Reply-To: <77837@nixpkgs.nixlore.dev>
+References: <77837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77701#issuecomment-575708582
-X-GitHub-Login: Alan01252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77837#pullrequestreview-344713111
+X-GitHub-Login: antoinerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you :) I learnt a lot from your commit! :)
+> there should roughly be a commit per package addition
+
+~~@jonringer I'm sorry, I wasn't aware of that. Can I rebase and force push with a proper commit log?~~ Ok so I force pushed a cleaned up commit log to fit that requirement.
