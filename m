@@ -1,17 +1,22 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bibata-{,extra-}cursors: fix, faster, smaller; bump extra variant from git -> 0.3
-Date: Fri, 17 Jan 2020 16:22:18 +0000
-Message-ID: <77852.r344690883@nixpkgs.nixlore.dev>
-In-Reply-To: <77852@nixpkgs.nixlore.dev>
-References: <77852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/buildkite-agent: move to v3
+Date: Fri, 17 Jan 2020 16:31:42 +0000
+Message-ID: <77950.rc368025627@nixpkgs.nixlore.dev>
+In-Reply-To: <77950.patch.63c310c07eb0@nixpkgs.nixlore.dev>
+References: <77950@nixpkgs.nixlore.dev> <77950.patch.63c310c07eb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77852#pullrequestreview-344690883
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950#discussion_r368025627
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+> @@ -204,38 +204,39 @@ in
+>          environment = config.networking.proxy.envVars // {
+>            HOME = cfg.dataDir;
+>            NIX_REMOTE = "daemon";
+> +          BUILDKITE_SHELL = cfg.shell;
 
-Reviewed-by: rawkode <rawkode@users.noreply.github.com>
+Why not to add `shell` configuration option to the configuration file instead?
