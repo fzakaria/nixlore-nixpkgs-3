@@ -1,15 +1,27 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bibata-{,extra-}cursors: fix, faster, smaller; bump extra variant from git -> 0.3
-Date: Fri, 17 Jan 2020 22:06:57 +0000
-Message-ID: <77852.r344867331@nixpkgs.nixlore.dev>
-In-Reply-To: <77852@nixpkgs.nixlore.dev>
-References: <77852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/buildkite-agent: move to v3
+Date: Fri, 17 Jan 2020 22:11:37 +0000
+Message-ID: <77950.rc368157497@nixpkgs.nixlore.dev>
+In-Reply-To: <77950.rc368083521@nixpkgs.nixlore.dev>
+References: <77950@nixpkgs.nixlore.dev> <77950.rc368083521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77852#pullrequestreview-344867331
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950#discussion_r368157497
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any issues with the changes. I'm not sure we should just throw away the Windows cursors, but I'm not aware of a better solution.
+> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+> @@ -74,13 +74,12 @@ in
+> [...]
+>        };
+>  
+> -      meta-data = mkOption {
+> -        type = types.str;
+> -        default = "";
+> -        example = "queue=default,docker=true,ruby2=true";
+> +      tags = mkOption {
+> +        type = (types.attrsOf types.str);
+
+done.
