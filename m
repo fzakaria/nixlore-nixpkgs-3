@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facetimehd: unstable-2016-10-09 -> unstable-2019-12-10 for kernels > 4.8
-Date: Fri, 17 Jan 2020 12:30:35 +0000
-Message-ID: <77888.c575607547@nixpkgs.nixlore.dev>
-In-Reply-To: <77888@nixpkgs.nixlore.dev>
-References: <77888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notion: 3-2017050501 -> 3-2019050101
+Date: Fri, 17 Jan 2020 12:31:15 +0000
+Message-ID: <77855.c575607757@nixpkgs.nixlore.dev>
+In-Reply-To: <77855@nixpkgs.nixlore.dev>
+References: <77855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77888#issuecomment-575607547
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77855#issuecomment-575607757
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment says
+> many thanks to look at us at NixOS community! In behalf of all, welcome to our repo :)
 
-> Also update pkgs/os-specific/linux/firmware/facetimehd-firmware/
+Thanks! I've switched to NixOS myself a few months back and I'm quite happy with it, so I plan to stick around :). Great to see this interest in having Notion on NixOS up-to-date!
