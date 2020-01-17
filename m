@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: build iris
-Date: Fri, 17 Jan 2020 04:27:39 +0000
-Message-ID: <65017.c575459156@nixpkgs.nixlore.dev>
-In-Reply-To: <65017@nixpkgs.nixlore.dev>
-References: <65017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] haskellPackages.glpk-hs: fix for ghc-8.6
+Date: Fri, 17 Jan 2020 19:41:59 +0000
+Message-ID: <64895.c575767577@nixpkgs.nixlore.dev>
+In-Reply-To: <64895@nixpkgs.nixlore.dev>
+References: <64895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65017#issuecomment-575459156
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64895#issuecomment-575767577
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this PR be reopened? It would be nice if mesa with the iris driver will be as a separate entry in all-packages.nix at least. Mesa builds for a very long time on my hardware (Celeron N4000, yes). :(
+Please submit a cleaned-up version of the change if you're still interested in fixing this issue.
