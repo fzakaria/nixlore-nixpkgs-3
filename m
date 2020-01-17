@@ -1,22 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shellFor: Refactor for consistency and cross
-Date: Fri, 17 Jan 2020 02:52:52 +0000
-Message-ID: <76349.rc367748122@nixpkgs.nixlore.dev>
-In-Reply-To: <76349.rc367721787@nixpkgs.nixlore.dev>
-References: <76349@nixpkgs.nixlore.dev> <76349.rc367721787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set major updates
+Date: Fri, 17 Jan 2020 12:58:37 +0000
+Message-ID: <76059.rc367922851@nixpkgs.nixlore.dev>
+In-Reply-To: <76059@nixpkgs.nixlore.dev>
+References: <76059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76349#discussion_r367748122
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76059#discussion_r367922851
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-> @@ -22,6 +22,8 @@ with pkgs;
->    cc-wrapper-libcxx-7 = callPackage ./cc-wrapper { stdenv = llvmPackages_7.libcxxStdenv; };
->    stdenv-inputs = callPackage ./stdenv-inputs { };
+> diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
+> @@ -8,11 +8,12 @@
 >  
-> +  haskell-shellFor = callPackage ./haskell-shellFor { };
+>  buildPythonPackage rec {
+>    pname = "gunicorn";
+> -  version = "19.9.0";
+> +  version = "20.0.4";
 
-@jmininger did we forget to commit??
+FYI this change breaks apache-airflow build:
+```
+ERROR: Could not find a version that satisfies the requirement gunicorn<20.0,>=19.5.0 (from apache-airflow==1.10.5) (from versions: none)
+ERROR: No matching distribution found for gunicorn<20.0,>=19.5.0 (from apache-airflow==1.10.5)
+```
