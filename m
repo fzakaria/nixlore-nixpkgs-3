@@ -1,27 +1,27 @@
 From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dotnet-sdk: Allow multiple packages
-Date: Fri, 17 Jan 2020 14:02:54 +0000
-Message-ID: <73262.rc367949531@nixpkgs.nixlore.dev>
-In-Reply-To: <73262.rc358906222@nixpkgs.nixlore.dev>
-References: <73262@nixpkgs.nixlore.dev> <73262.rc358906222@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2020 14:03:45 +0000
+Message-ID: <73262.rc367949945@nixpkgs.nixlore.dev>
+In-Reply-To: <73262.rc367607039@nixpkgs.nixlore.dev>
+References: <73262@nixpkgs.nixlore.dev> <73262.rc367607039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#discussion_r367949531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#discussion_r367949945
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/combine-packages-builder.sh b/pkgs/development/compilers/dotnet/combine-packages-builder.sh
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/compilers/dotnet/combinePackages.nix b/pkgs/development/compilers/dotnet/combinePackages.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +        ln -sf $sdk/sdk/$sd $out/sdk/
-> +    done
-> +    # Link NuGetFallbackFolder contents
-> +    test -d $sdk/sdk/NuGetFallbackFolder && find $sdk/sdk/NuGetFallbackFolder -type f -exec ln -sf {} $out/sdk/NuGetFallbackFolder/  \;
-> +done
-> +
-> +# Print installed components
-> +$out/bin/dotnet --info
+> +{ buildEnv, lib }:
+> +let cli = builtins.head packages;
+> +in
+> +assert lib.assertMsg ((builtins.length packages) != 0) 
+> +    ''You must include at least one package, e.g 
+> +      `with dotnetCorePackages; combinePackages {
+> +          packages = [ sdk_3_0 aspnetcore_2_1 ];
+> +       };`'' ;
 
-As mentioned further down, I have replaced the custom build script with a library function: `buildEnv`, which seams to work well.
+Thank you for the suggestions. I have updated the commits
