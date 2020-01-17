@@ -1,27 +1,50 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notion: 3-2017050501 -> 3-2019050101
-Date: Fri, 17 Jan 2020 03:58:14 +0000
-Message-ID: <77855.rc367759733@nixpkgs.nixlore.dev>
-In-Reply-To: <77855.patch.87394750e469@nixpkgs.nixlore.dev>
-References: <77855@nixpkgs.nixlore.dev> <77855.patch.87394750e469@nixpkgs.nixlore.dev>
+Subject: Packaging dracut
+Date: Fri, 17 Jan 2020 03:58:19 +0000
+Message-ID: <77858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77855#discussion_r367759733
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77858
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/notion/default.nix b/pkgs/applications/window-managers/notion/default.nix
-> @@ -1,45 +1,46 @@
-> [...]
-> +                  libX11 libXext libSM libXft xlibsWrapper
-> +                   libXinerama libXrandr ];
->  
-> -  nativeBuildInputs = [ pkgconfig ];
-> -  buildInputs = [makeWrapper xlibsWrapper lua gettext mandoc which libXinerama libXrandr libX11 ] ++ stdenv.lib.optional enableXft libXft;
-> +  preConfigure = ''cp ${./system-local-nixos.mk} system-local.mk'';
-> +
-> +  buildFlags = [ "LUA_DIR=${lua}" "PREFIX=\${out}" ];
+**Project description**
 
-Set PREFIX in makeFlags since it’s shared between installFlags and buildFlags.
+dracut enhances the initramfs/initrd. Primarily I was looking for it userspace tools like `lsinitrd`.
+
+Official github repo: https://github.com/dracutdevs/dracut (it might be a kernel mirror, or the kernel might be a mirror of the github, not sure).
+
+Anyway my progress in trying to package this was:
+
+1. Create shell.nix
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+with pkgs;
+stdenv.mkDerivation rec {
+  name = "dracut";
+  src = null;
+  nativeBuildInputs = [ pkg-config ];
+  shellHook = ''
+    echo 'Entering ${name}'
+  '';
+}
+```
+2. Then run `patchShebangs ./configure` (it has /bin/bash)
+
+3. Then run ./configure
+
+The result is:
+```
+Package libkmod was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libkmod.pc'
+to the PKG_CONFIG_PATH environment variable
+No package 'libkmod' found
+dracut needs pkg-config and libkmod >= 23.
+```
+I cannot find `libkmod` and I don't know where to even get that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/77858
