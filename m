@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Re-organize the buildkite agent module
-Date: Fri, 17 Jan 2020 17:41:21 +0000
-Message-ID: <77831.c575725056@nixpkgs.nixlore.dev>
-In-Reply-To: <77831@nixpkgs.nixlore.dev>
-References: <77831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] saldl: init at 40
+Date: Fri, 17 Jan 2020 17:56:41 +0000
+Message-ID: <77851.rc368062208@nixpkgs.nixlore.dev>
+In-Reply-To: <77851.patch.531eb30f6bbb@nixpkgs.nixlore.dev>
+References: <77851@nixpkgs.nixlore.dev> <77851.patch.531eb30f6bbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77831#issuecomment-575725056
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77851#discussion_r368062208
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you fine to close this in favor of #77950?
+> diff --git a/pkgs/tools/networking/saldl/default.nix b/pkgs/tools/networking/saldl/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    docbook_xsl
+> +    libxml2
+> +    libxslt
+> +  ];
+> +
+> +  buildInputs = [ curl libevent ];
+> +
+> +  wafConfigureFlags = [ "--saldl-version ${version} --no-werror" ];
+
+These should be grouped as one item per argument.
