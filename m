@@ -1,27 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] way-cooler: Remove
-Date: Fri, 17 Jan 2020 18:47:37 +0000
-Message-ID: <77690.rc368082514@nixpkgs.nixlore.dev>
-In-Reply-To: <77690.patch.29bb16a9cd00@nixpkgs.nixlore.dev>
-References: <77690@nixpkgs.nixlore.dev> <77690.patch.29bb16a9cd00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/buildkite-agent: move to v3
+Date: Fri, 17 Jan 2020 18:50:03 +0000
+Message-ID: <77950.rc368083521@nixpkgs.nixlore.dev>
+In-Reply-To: <77950.patch.63c310c07eb0@nixpkgs.nixlore.dev>
+References: <77950@nixpkgs.nixlore.dev> <77950.patch.63c310c07eb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77690#discussion_r368082514
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950#discussion_r368083521
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21994,7 +21994,8 @@ in
->      pythonPackages = python3Packages;
->    };
+> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+> @@ -74,13 +74,12 @@ in
+> [...]
+>        };
 >  
-> -  way-cooler = callPackage ../applications/window-managers/way-cooler {};
-> +  way-cooler = throw ("Project abandoned by its author: " +
+> -      meta-data = mkOption {
+> -        type = types.str;
+> -        default = "";
+> -        example = "queue=default,docker=true,ruby2=true";
+> +      tags = mkOption {
+> +        type = (types.attrsOf types.str);
 
 ```suggestion
-  way-cooler = throw ("way-cooler is abandoned by its author: " +
+        type = types.attrsOf types.str;
 ```
-
-else this message just confuses people
