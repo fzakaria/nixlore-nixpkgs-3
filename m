@@ -1,45 +1,65 @@
 From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] spotifyd: switch to user service
-Date: Fri, 17 Jan 2020 00:19:14 +0000
-Message-ID: <77853.patch.e42c4f61935b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spotifyd: enable dbus features
+Date: Fri, 17 Jan 2020 00:19:15 +0000
+Message-ID: <77853.patch.ebf359129097@nixpkgs.nixlore.dev>
 In-Reply-To: <77853@nixpkgs.nixlore.dev>
 References: <77853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853/commits/e42c4f61935bbd1a819dab45b1d2c1cddbe84cad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853/commits/ebf359129097ddfeb35c11ee1316a62e5a2d935c
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes playback/permission issues
+This allows you to control it directly with applications such as
+playerctl.
 
 Signed-off-by: William Casarin <jb55@jb55.com>
 ---
- nixos/modules/services/audio/spotifyd.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/spotifyd/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
-index a589153248fe..1cadb0bc2646 100644
---- a/nixos/modules/services/audio/spotifyd.nix
-+++ b/nixos/modules/services/audio/spotifyd.nix
-@@ -23,17 +23,14 @@ in
-   };
+diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+index 776c9576bb46..90672957331e 100644
+--- a/pkgs/applications/audio/spotifyd/default.nix
++++ b/pkgs/applications/audio/spotifyd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, rustPackages, pkg-config, openssl
++{ lib, fetchFromGitHub, rustPackages, pkg-config, openssl, dbus_libs
+ , withALSA ? true, alsaLib ? null
+ , withPulseAudio ? false, libpulseaudio ? null
+ , withPortAudio ? false, portaudio ? null
+@@ -7,7 +7,15 @@
+ , dbus ? null
+ }:
  
-   config = mkIf cfg.enable {
--    systemd.services.spotifyd = {
-+    systemd.user.services.spotifyd = {
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network-online.target" "sound.target" ];
-       description = "spotifyd, a Spotify playing daemon";
-       serviceConfig = {
--        ExecStart = "${pkgs.spotifyd}/bin/spotifyd --no-daemon --cache-path /var/cache/spotifyd --config-path ${spotifydConf}";
-+        ExecStart = "${pkgs.spotifyd}/bin/spotifyd --no-daemon --config-path ${spotifydConf}";
-         Restart = "always";
-         RestartSec = 12;
--        DynamicUser = true;
--        CacheDirectory = "spotifyd";
--        SupplementaryGroups = ["audio"];
-       };
-     };
-   };
+-rustPackages.rustPlatform.buildRustPackage rec {
++let
++  features = ["dbus_mpris"
++              "dbus_keyring"
++             ]
++             ++ lib.optional withALSA "alsa_backend"
++             ++ lib.optional withPulseAudio "pulseaudio_backend"
++             ++ lib.optional withPortAudio "portaudio_backend";
++
++in rustPackages.rustPlatform.buildRustPackage rec {
+   pname = "spotifyd";
+   version = "0.3.0";
+ 
+@@ -22,13 +30,12 @@ rustPackages.rustPlatform.buildRustPackage rec {
+ 
+   cargoBuildFlags = [
+     "--no-default-features"
+-    "--features"
+-    "${lib.optionalString withALSA "alsa_backend,"}${lib.optionalString withPulseAudio "pulseaudio_backend,"}${lib.optionalString withPortAudio "portaudio_backend,"}${lib.optionalString withMpris "dbus_mpris,"}${lib.optionalString withKeyring "dbus_keyring,"}"
++    "--features" (lib.concatStringsSep "," features)
+   ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl ]
++  buildInputs = [ openssl dbus_libs ]
+     ++ lib.optional withALSA alsaLib
+     ++ lib.optional withPulseAudio libpulseaudio
+     ++ lib.optional withPortAudio portaudio
