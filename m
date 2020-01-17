@@ -1,49 +1,40 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: use autoPatchelfHook, wrap properly
-Date: Fri, 17 Jan 2020 16:18:58 +0000
-Message-ID: <77850.r344685342@nixpkgs.nixlore.dev>
-In-Reply-To: <77850@nixpkgs.nixlore.dev>
-References: <77850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/buildkite-agent: move to v3
+Date: Fri, 17 Jan 2020 16:21:40 +0000
+Message-ID: <77950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77850#pullrequestreview-344685342
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This contains some of the things #77831 and #68378 (which incorporated things from #59358) aim to fix.
 
-Rebased on master to resolve a new conflict, since I had to merge https://github.com/NixOS/nixpkgs/pull/77924 first.
+#### Diff to #77831:
+ - Above PR makes specifying private and public key optional. However, public keys aren't needed at all to clone private git repos, and with only private keys left, we can simplify the config structure. This also includes the nix store import prevention mechanism suggested by @Infinisil in https://github.com/NixOS/nixpkgs/pull/68378#discussion_r322521825
+ - Instead of supporting two somewhat similar options `meta-data` and `tags`, we only support the one supported by version 3.x of the module (as 2.x is dropped here anyways - its latest release has been in January 2018))
+ - The bug of setting `cfg.package` having no effect currently is fixed as well.
 
-The change itself LGTM and should make the code more robust and readable as well, thanks :)
+#### Diff to #68378:
+ - The `cfg.extraSetup` command, which would run as root, use deprecated `PermissionsStartOnly=yes and requires fixup in preStart was dropped. We still keep `cfg.shell`, which sets `BUILDKITE_SHELL`.
+ - The multiple buildkite agent setup isn't included - I find it somewhat complex and would like to discuss a bit more about usage before adding it.
 
-However, unfortunately this seems to break Signal-Desktop on my setup:
-```bash
-$ signal-desktop
-Set Windows Application User Model ID (AUMID) { appUserModelId: 'org.whispersystems.signal-desktop' }
-NODE_ENV production
-NODE_CONFIG_DIR /nix/store/59r8ddzw0nc1fh6yvyd04rmhi2gnd74j-signal-desktop-1.29.6/lib/Signal/resources/app.asar/config
-NODE_CONFIG {}
-ALLOW_CONFIG_MUTATIONS undefined
-HOSTNAME undefined
-NODE_APP_INSTANCE undefined
-SUPPRESS_NO_CONFIG_WARNING undefined
-userData: /home/michael/.config/Signal
-config/get: Successfully read user config file
-config/get: Successfully read ephemeral config file
-Unhandled Error: Error: libstdc++.so.6: cannot open shared object file: No such file or directory
-    at process.func (electron/js2c/asar.js:138:31)
-    at process.func [as dlopen] (electron/js2c/asar.js:138:31)
-    at Object.Module._extensions..node (internal/modules/cjs/loader.js:828:18)
-    at Object.func (electron/js2c/asar.js:138:31)
-    at Object.func [as .node] (electron/js2c/asar.js:147:18)
-    at Module.load (internal/modules/cjs/loader.js:645:32)
-    at Function.Module._load (internal/modules/cjs/loader.js:560:12)
-    at Module.require (internal/modules/cjs/loader.js:685:19)
-    at require (internal/modules/cjs/helpers.js:16:16)
-    at Object.<anonymous> (/nix/store/59r8ddzw0nc1fh6yvyd04rmhi2gnd74j-signal-desktop-1.29.6/lib/Signal/resources/app.asar/node_modules/@journeyapps/sqlcipher/lib/sqlite3.js:4:15)
-```
-Can you reproduce this error or does it work fine on your system?
+###### Things done
 
-**Edit**: I guess `--prefix LD_LIBRARY_PATH : "${stdenv.cc.cc.lib}/lib"` was there to prevent this.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77950
+base-commit: ee3458392b5a82e46f6aaa29cd150e9955b7fc92
