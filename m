@@ -1,15 +1,15 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS RPi4 after reloading new config would still keep things from the installer config
-Date: Fri, 17 Jan 2020 10:24:09 +0000
-Message-ID: <73487.c575566902@nixpkgs.nixlore.dev>
-In-Reply-To: <73487@nixpkgs.nixlore.dev>
-References: <73487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop: 1.27.4 -> 1.28.0
+Date: Fri, 17 Jan 2020 12:13:15 +0000
+Message-ID: <73426.c575602550@nixpkgs.nixlore.dev>
+In-Reply-To: <73426@nixpkgs.nixlore.dev>
+References: <73426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73487#issuecomment-575566902
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73426#issuecomment-575602550
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Renha I haven't had the time to open it yet, I'm afraid. Free weekend ahead of me though, so I'll set a reminder up!
+There is a nasty bug for Signal <=1.29.5 https://github.com/signalapp/Signal-Desktop/issues/3879 that is fixed in the latest version 1.29.6. @equirosa do you have the time to bump the version up once again?
