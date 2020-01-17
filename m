@@ -1,26 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: allow configuring cfssl API server SANs
-Date: Thu, 16 Jan 2020 23:56:59 +0000
-Message-ID: <74094.rc367709734@nixpkgs.nixlore.dev>
-In-Reply-To: <74094.patch.96e561941572@nixpkgs.nixlore.dev>
-References: <74094@nixpkgs.nixlore.dev> <74094.patch.96e561941572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make symlinks that refer to the same output relative
+Date: Fri, 17 Jan 2020 15:45:29 +0000
+Message-ID: <74253.c575678991@nixpkgs.nixlore.dev>
+In-Reply-To: <74253@nixpkgs.nixlore.dev>
+References: <74253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74094#discussion_r367709734
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74253#issuecomment-575678991
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-> @@ -66,6 +67,14 @@ in
->        type = bool;
->      };
->  
-> +    cfsslAPIExtraSANs = mkOption {
-> +      description = ''
-> +        Extra x509 Subject Alternative Names to be added to the cfssl API webserver TLS cert.
-> +      '';
-> +      default = [];
-
-An example would be nice
+Woo! Sorry I didn't have the time to vet this further myself. Thanks @FRidh and @andir
