@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 1.5.1 -> 1.6.0
-Date: Fri, 17 Jan 2020 22:31:36 +0000
-Message-ID: <77797.merged.1579300296@nixpkgs.nixlore.dev>
-In-Reply-To: <77797@nixpkgs.nixlore.dev>
-References: <77797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.*: Assertion against building for Darwin
+Date: Fri, 17 Jan 2020 22:40:06 +0000
+Message-ID: <77952.c575822789@nixpkgs.nixlore.dev>
+In-Reply-To: <77952@nixpkgs.nixlore.dev>
+References: <77952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77797
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77952#issuecomment-575822789
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 281e3a3c2360d1058769b8eaa286eb16a3f94f56.
+Question to @grahamc: Is it possible to build a Linux docker image on macOS by doing it inside a Linux qemu VM? Because then this assertion might prevent people from doing that.
+
+Edit: `vmTools.runInLinuxVM` might be able to do that
