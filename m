@@ -1,20 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 81: qemu-4.2.0: 1 advisory
-Date: Fri, 17 Jan 2020 14:41:29 +0000
-Message-ID: <77943@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 81: sqlite-3.30.1: 13 advisories
+Date: Fri, 17 Jan 2020 14:41:30 +0000
+Message-ID: <77944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77944
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=sqlite&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sqlite+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-20175](https://nvd.nist.gov/vuln/detail/CVE-2019-20175) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2019-19317](https://nvd.nist.gov/vuln/detail/CVE-2019-19317) CVSSv3=9.8 (nixos-19.09)
+* [ ] [CVE-2019-19603](https://nvd.nist.gov/vuln/detail/CVE-2019-19603) CVSSv3=9.8 (nixos-19.09)
+* [ ] [CVE-2019-19646](https://nvd.nist.gov/vuln/detail/CVE-2019-19646) CVSSv3=9.8 (nixos-19.09)
+* [ ] [CVE-2019-19244](https://nvd.nist.gov/vuln/detail/CVE-2019-19244) CVSSv3=7.5 (nixos-19.09)
+* [ ] [CVE-2019-19880](https://nvd.nist.gov/vuln/detail/CVE-2019-19880) CVSSv3=7.5 (nixos-19.09)
+* [ ] [CVE-2019-19923](https://nvd.nist.gov/vuln/detail/CVE-2019-19923) CVSSv3=7.5 (nixos-19.09)
+* [ ] [CVE-2019-19925](https://nvd.nist.gov/vuln/detail/CVE-2019-19925) CVSSv3=7.5 (nixos-19.09)
+* [ ] [CVE-2019-19926](https://nvd.nist.gov/vuln/detail/CVE-2019-19926) CVSSv3=7.5 (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2019-19959](https://nvd.nist.gov/vuln/detail/CVE-2019-19959) CVSSv3=7.5 (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2019-20218](https://nvd.nist.gov/vuln/detail/CVE-2019-20218) CVSSv3=7.5 (nixos-19.09)
+* [ ] [CVE-2019-19242](https://nvd.nist.gov/vuln/detail/CVE-2019-19242) CVSSv3=5.9 (nixos-19.09)
+* [ ] [CVE-2019-19645](https://nvd.nist.gov/vuln/detail/CVE-2019-19645) CVSSv3=5.5 (nixos-19.09)
+* [ ] [CVE-2019-19924](https://nvd.nist.gov/vuln/detail/CVE-2019-19924) CVSSv3=5.3 (nixos-19.09, nixos-unstable)
 
-Scanned versions: nixos-unstable: 2628f20267d. May contain false positives.
+Scanned versions: nixos-19.09: eb65d1dae62; nixos-unstable: 2628f20267d. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/77943
+GitHub: https://github.com/NixOS/nixpkgs/issues/77944
