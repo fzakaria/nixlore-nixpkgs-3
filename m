@@ -1,33 +1,15 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Flake support
-Date: Wed, 15 Jan 2020 19:23:04 +0000
-Message-ID: <68897.rc367061295@nixpkgs.nixlore.dev>
-In-Reply-To: <68897.rc324730079@nixpkgs.nixlore.dev>
-References: <68897@nixpkgs.nixlore.dev> <68897.rc324730079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapproxy: init at 1.12.0
+Date: Fri, 17 Jan 2020 05:33:17 +0000
+Message-ID: <68628.c575471873@nixpkgs.nixlore.dev>
+In-Reply-To: <68628@nixpkgs.nixlore.dev>
+References: <68628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#discussion_r367061295
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#issuecomment-575471873
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -0,0 +1,50 @@
-> +{
-> +  epoch = 201909;
-> +
-> +  description = "A collection of packages for the Nix package manager";
-> +
-> +  outputs = { self }:
-> +    let
-> +      pkgs = import ./. { system = "x86_64-linux"; };
-
-Nope, not in pure evaluation mode.
-
-```
-$ nix eval "(builtins.currentSystem)"
-error: attribute 'currentSystem' missing, at (string):1:2
-$ nix eval --impure "(builtins.currentSystem)"
-"x86_64-linux"
-```
+If pyproj 2 is way different from pyproj1, we might need to keep a pyproj1 around in a separate derivation.
