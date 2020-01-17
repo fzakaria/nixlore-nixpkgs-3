@@ -1,17 +1,15 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rosie init at unstable 2020-01-11
-Date: Fri, 17 Jan 2020 22:58:39 +0000
-Message-ID: <77777.c575827126@nixpkgs.nixlore.dev>
-In-Reply-To: <77777@nixpkgs.nixlore.dev>
-References: <77777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.*: Assertion against building for Darwin
+Date: Fri, 17 Jan 2020 23:02:39 +0000
+Message-ID: <77952.c575828056@nixpkgs.nixlore.dev>
+In-Reply-To: <77952@nixpkgs.nixlore.dev>
+References: <77952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77777#issuecomment-575827126
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77952#issuecomment-575828056
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added platforms to be linux and darwin, I used a colleague's laptop to test it too, so it works not just builds :)
-
-Anything else?
+If you change this from buildPlatform to hostPlatform, it should allow you to still cross compile a kernel from macOS to Linux and put it in a Docker image.
