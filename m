@@ -1,40 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bashSnippets: 1.17.3 -> 1.23.0
-Date: Fri, 17 Jan 2020 04:46:58 +0000
-Message-ID: <77863.patch.029cdb762df9@nixpkgs.nixlore.dev>
-In-Reply-To: <77863@nixpkgs.nixlore.dev>
-References: <77863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lcdf-typetools: init at 2.108
+Date: Fri, 17 Jan 2020 04:52:20 +0000
+Message-ID: <77864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77863/commits/029cdb762df91948d844dcfc5fae53d6f02495b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77864
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bashSnippets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/bashSnippets/default.nix b/pkgs/applications/misc/bashSnippets/default.nix
-index b0af34ec7606..0976e7625bcf 100644
---- a/pkgs/applications/misc/bashSnippets/default.nix
-+++ b/pkgs/applications/misc/bashSnippets/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub, makeWrapper
- , curl, python, bind, iproute, bc, gitMinimal }:
- let
--  version = "1.17.3";
-+  version = "1.23.0";
-   deps = lib.makeBinPath [
-     curl
-     python
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-     owner = "alexanderepstein";
-     repo = "Bash-Snippets";
-     rev = "v${version}";
--    sha256 = "1xdjk8bjh7l6h7gdqrra1dh4wdq89wmd0jsirsvqa3bmcsb2wz1r";
-+    sha256 = "044nxgd3ic2qr6hgq5nymn3dyf5i4s8mv5z4az6jvwlrjnvbg8cp";
-   };
- 
-   buildInputs = [ makeWrapper ];
+"Utilities for manipulating OpenType, PostScript Type 1, and Multiple Master fonts"
+
+For example, `otfinfo`! ...which is available in texlive somewhere
+according to `command-not-found`
+(unsurprising that it needs to be told "no kpathsea" hehe).
+
+Good for use outside of tex environments, and useful enough to be a
+package IMO.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - Well, most of them. :innocent:
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77864
+base-commit: 39700a65ef75e473f46270e07238cabff0462631
