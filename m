@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: use autoPatchelfHook, wrap properly
-Date: Fri, 17 Jan 2020 18:37:55 +0000
-Message-ID: <77850.c575744868@nixpkgs.nixlore.dev>
-In-Reply-To: <77850@nixpkgs.nixlore.dev>
-References: <77850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: networking.services: Add vpnc module
+Date: Fri, 17 Jan 2020 18:37:56 +0000
+Message-ID: <77892.rc368078771@nixpkgs.nixlore.dev>
+In-Reply-To: <77892.patch.428dcc80a61a@nixpkgs.nixlore.dev>
+References: <77892@nixpkgs.nixlore.dev> <77892.patch.428dcc80a61a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77850#issuecomment-575744868
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77892#discussion_r368078771
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos  I believe `--prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ] }"` is needed because some node module needs it.
+> diff --git a/nixos/modules/services/networking/vpnc.nix b/nixos/modules/services/networking/vpnc.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +        Xauth username ${value.username}
+> +        Password helper ${pkgs.systemd}/bin/systemd-ask-password
+> +        Script ${pkgs.vpnc}/etc/vpnc/vpnc-script
+> +        '';
+> +    };
+> +  };
+> +  up = pkgs.writeScript "up" ''
+> +    #!${pkgs.bash}/bin/bash
+
+stdenv.shell
