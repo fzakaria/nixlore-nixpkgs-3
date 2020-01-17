@@ -1,40 +1,85 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/buildkite-agent: move to v3
-Date: Fri, 17 Jan 2020 16:21:40 +0000
-Message-ID: <77950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/buildkite-agent: stop deploying public keys, make ssh private key optional.
+Date: Fri, 17 Jan 2020 16:21:41 +0000
+Message-ID: <77950.patch.c154dd5101c8@nixpkgs.nixlore.dev>
+In-Reply-To: <77950@nixpkgs.nixlore.dev>
+References: <77950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77950/commits/c154dd5101c816f66d4c6e992d8f9a667e7e45c4
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contains some of the things #77831 and #68378 (which incorporated things from #59358) aim to fix.
-
-#### Diff to #77831:
- - Above PR makes specifying private and public key optional. However, public keys aren't needed at all to clone private git repos, and with only private keys left, we can simplify the config structure. This also includes the nix store import prevention mechanism suggested by @Infinisil in https://github.com/NixOS/nixpkgs/pull/68378#discussion_r322521825
- - Instead of supporting two somewhat similar options `meta-data` and `tags`, we only support the one supported by version 3.x of the module (as 2.x is dropped here anyways - its latest release has been in January 2018))
- - The bug of setting `cfg.package` having no effect currently is fixed as well.
-
-#### Diff to #68378:
- - The `cfg.extraSetup` command, which would run as root, use deprecated `PermissionsStartOnly=yes and requires fixup in preStart was dropped. We still keep `cfg.shell`, which sets `BUILDKITE_SHELL`.
- - The multiple buildkite agent setup isn't included - I find it somewhat complex and would like to discuss a bit more about usage before adding it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+SSH public keys aren't needed to clone private repos, and if we only
+need to configure a single attribute, there's no need for the "openssh"
+attrset anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77950
-base-commit: ee3458392b5a82e46f6aaa29cd150e9955b7fc92
+ .../buildkite-agent.nix                       | 38 ++++++++-----------
+ 1 file changed, 16 insertions(+), 22 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+index e996680bedaf..49fa4271caca 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+@@ -93,26 +93,19 @@ in
+         '';
+       };
+ 
+-      openssh =
+-        { privateKeyPath = mkOption {
+-            type = types.path;
+-            description = ''
+-              Private agent key.
++      privateSshKeyPath = mkOption {
++        type = types.path;
++        ## maximum care is taken so that secrets (ssh keys and the CI token)
++        ## don't end up in the Nix store.
++        apply = final: if final == null then null else toString final;
+ 
+-              A run-time path to the key file, which is supposed to be provisioned
+-              outside of Nix store.
+-            '';
+-          };
+-          publicKeyPath = mkOption {
+-            type = types.path;
+-            description = ''
+-              Public agent key.
++        description = ''
++          OpenSSH private key
+ 
+-              A run-time path to the key file, which is supposed to be provisioned
+-              outside of Nix store.
+-            '';
+-          };
+-        };
++          A run-time path to the key file, which is supposed to be provisioned
++          outside of Nix store.
++        '';
++      };
+ 
+       hooks = mkHookOptions [
+         { name = "checkout";
+@@ -217,7 +210,6 @@ in
+           ''
+             mkdir -m 0700 -p "${sshDir}"
+             cp -f "${toString cfg.openssh.privateKeyPath}" "${sshDir}/id_rsa"
+-            cp -f "${toString cfg.openssh.publicKeyPath}"  "${sshDir}/id_rsa.pub"
+             chmod 600 "${sshDir}"/id_rsa*
+ 
+             cat > "${cfg.dataDir}/buildkite-agent.cfg" <<EOF
+@@ -249,8 +241,10 @@ in
+     ];
+   };
+   imports = [
+-    (mkRenamedOptionModule [ "services" "buildkite-agent" "token" ]                [ "services" "buildkite-agent" "tokenPath" ])
+-    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKey" ] [ "services" "buildkite-agent" "openssh" "privateKeyPath" ])
+-    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "publicKey" ]  [ "services" "buildkite-agent" "openssh" "publicKeyPath" ])
++    (mkRenamedOptionModule [ "services" "buildkite-agent" "token" ]                    [ "services" "buildkite-agent" "tokenPath" ])
++    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKey" ]     [ "services" "buildkite-agent" "privateSshKeyPath" ])
++    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKeyPath" ] [ "services" "buildkite-agent" "privateSshKeyPath" ])
++    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKey" ]      "SSH public keys aren't necessary to clone private repos.")
++    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKeyPath" ]  "SSH public keys aren't necessary to clone private repos.")
+   ];
+ }
