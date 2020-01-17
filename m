@@ -1,17 +1,27 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onedrive: init
-Date: Fri, 17 Jan 2020 19:41:41 +0000
-Message-ID: <77734.c575767459@nixpkgs.nixlore.dev>
-In-Reply-To: <77734@nixpkgs.nixlore.dev>
-References: <77734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: upgrade to 0.104.1, add support for zwave/zha adapters, add various python modules for components
+Date: Fri, 17 Jan 2020 19:45:55 +0000
+Message-ID: <77883.rc368106741@nixpkgs.nixlore.dev>
+In-Reply-To: <77883.patch.e384a70f3c2e@nixpkgs.nixlore.dev>
+References: <77883@nixpkgs.nixlore.dev> <77883.patch.e384a70f3c2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-575767459
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77883#discussion_r368106741
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what defines the boundaries and shared regions but in this particular case, if multiple users use a single OneDrive account, no configuration on their part besides the initial oauth is required once the sysadmin enables the service. That's a strong argument in favor of having a "global " service.
+> diff --git a/pkgs/development/python-modules/flux-led/default.nix b/pkgs/development/python-modules/flux-led/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "flux_led";
+> +  version = "0.22";
+> +
+> +  nativeBuildInputs = [  ];
+> +  buildInputs = [  ];
+> +
 
-That said, I'm always curious why somebody would use home manager at all? Having packages on a multi user system, sure- but it's a bad idea as far as config management is concerned - you cannot edit a file and let things apply on the fly (unlike the dotfile + stow approach). And you don't have a "stateless" config directory anyway- things are very stateful.  Also when I open my ~/.ssh/config in vim, ProxyCommand is colored but PoxyCommand isn't. Not something home manager can give yopu.
+remove if not needed please
