@@ -1,15 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jpathy" <jpathy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 0.83.0 -> 0.84.0
-Date: Sat, 18 Jan 2020 16:03:48 +0000
-Message-ID: <77186.merged.1579363428@nixpkgs.nixlore.dev>
-In-Reply-To: <77186@nixpkgs.nixlore.dev>
-References: <77186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-analyzer: Fix to be in sync with sqlite.
+Date: Sat, 18 Jan 2020 19:51:03 +0000
+Message-ID: <77508.rc368245085@nixpkgs.nixlore.dev>
+In-Reply-To: <77508.rc365514233@nixpkgs.nixlore.dev>
+References: <77508@nixpkgs.nixlore.dev> <77508.rc365514233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77186
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77508#discussion_r368245085
+X-GitHub-Login: jpathy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5b78ca49f2ed6224945db7421160b7696e1987f1.
+> diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
+> @@ -6,11 +6,11 @@ in
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "sqlite-analyzer";
+> -  version = "3.30.0";
+> +  version = "3.30.1";
+>  
+>    src = assert version == sqlite.version; fetchurl {
+
+Sure. let's get this merged.
