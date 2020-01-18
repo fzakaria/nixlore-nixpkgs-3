@@ -1,13 +1,13 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc: 8.8.2-rc1 -> 8.8.2
-Date: Sat, 18 Jan 2020 17:09:49 +0000
-Message-ID: <77986.rc368237433@nixpkgs.nixlore.dev>
-In-Reply-To: <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
-References: <77986@nixpkgs.nixlore.dev> <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 17:12:18 +0000
+Message-ID: <77986.rc368237549@nixpkgs.nixlore.dev>
+In-Reply-To: <77986.rc368237433@nixpkgs.nixlore.dev>
+References: <77986@nixpkgs.nixlore.dev> <77986.rc368237433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368237433
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368237549
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://downloads.haskell.org/ghc/8.8.2/ghc-${version}-src.tar.xz";
 > +    sha256 = "1gl4fzakjbhd94v1saxmr9sfzgk22m1b95jq51rxm93b2g4cixl5";
 
-How can the build pass if the checksum is wrong???
+Fixed-output derivation.  If you already have a result with correct hash, no building happens and the result is re-used.  (So you don't need to download tarballs when you already have them, for example.)
