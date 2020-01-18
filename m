@@ -1,31 +1,32 @@
-From: "Susan Potter" <me@susanpotter.net>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] purescript: add maintainer mbbx6spp
-Date: Sat, 18 Jan 2020 13:22:42 +0000
-Message-ID: <77980.patch.78941c037f7a@nixpkgs.nixlore.dev>
-In-Reply-To: <77980@nixpkgs.nixlore.dev>
-References: <77980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aria2p: init at 0.7.0
+Date: Sat, 18 Jan 2020 13:27:52 +0000
+Message-ID: <77981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77980/commits/78941c037f7adffbf1ebca4181976266586c93bd
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77981
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/purescript/purescript/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Install `aria2p` tool.
 
-diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-index 65e4bb529ee1..d1797a448ad1 100644
---- a/pkgs/development/compilers/purescript/purescript/default.nix
-+++ b/pkgs/development/compilers/purescript/purescript/default.nix
-@@ -59,7 +59,7 @@ in stdenv.mkDerivation rec {
-     description = "A strongly-typed functional programming language that compiles to JavaScript";
-     homepage = http://www.purescript.org/;
-     license = licenses.bsd3;
--    maintainers = [ maintainers.justinwoo ];
-+    maintainers = [ maintainers.justinwoo maintainers.mbbx6spp ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77981
+base-commit: 40e51d2092f1011c110c895e2818636cc25d4f09
