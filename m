@@ -1,32 +1,46 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] dotnetCorePackages.sdk_3_1: 3.1.100 -> 3.1.101
-Date: Sat, 18 Jan 2020 02:12:21 +0000
-Message-ID: <77961.patch.4cd5632193bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] jellyfin: use dotnet runtime instead of sdk
+Date: Sat, 18 Jan 2020 02:12:22 +0000
+Message-ID: <77961.patch.855a4f01e4a4@nixpkgs.nixlore.dev>
 In-Reply-To: <77961@nixpkgs.nixlore.dev>
 References: <77961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77961/commits/4cd5632193bf23409a73ef48d15d7f26a3468134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77961/commits/855a4f01e4a4f4d19ce77db48626dee673d726dd
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/jellyfin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 3e013d912152..5e5c80347123 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -58,7 +58,7 @@ in rec {
-   };
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index b1116dc4a95d..6da342ae8803 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, unzip, sqlite, makeWrapper, dotnet-sdk, ffmpeg,
++{ stdenv, lib, fetchurl, unzip, sqlite, makeWrapper, dotnet-netcore, ffmpeg,
+   fontconfig, freetype }:
  
-   sdk_3_1 = buildNetCoreSdk {
--    version = "3.1.100";
--    sha512 = "0hvshwsgbm6v5hc1plzdzx8bwsdna2167fnfhxpysqs5mz7crsa4f13m4cxhrbn64lasqz2007nhdrlpgaqvgll6q8736h884aaw5sj";
-+    version = "3.1.101";
-+    sha512 = "eeee75323be762c329176d5856ec2ecfd16f06607965614df006730ed648a5b5d12ac7fd1942fe37cfc97e3013e796ef278e7c7bc4f32b8680585c4884a8a6a1";
-   };
- }
+ let
+@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    dotnet-sdk
++    dotnet-netcore
+     sqlite
+   ];
+ 
+@@ -42,7 +42,7 @@ in stdenv.mkDerivation rec {
+     install -dm 755 "$out/opt/jellyfin"
+     cp -r * "$out/opt/jellyfin"
+ 
+-    makeWrapper "${dotnet-sdk}/bin/dotnet" $out/bin/jellyfin \
++    makeWrapper "${dotnet-netcore}/bin/dotnet" $out/bin/jellyfin \
+       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
+         sqlite fontconfig freetype stdenv.cc.cc.lib
+       ]}:$out/opt/jellyfin/runtimes/${runtimeDir}/native/" \
