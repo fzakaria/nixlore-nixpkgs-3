@@ -1,35 +1,32 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] dotnetCorePackages.aspnetcore_3_0: init at 3.0.2
-Date: Sat, 18 Jan 2020 02:12:16 +0000
-Message-ID: <77961.patch.fe45f769552a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] dotnetCorePackages.netcore_3_0: init at 3.0.2
+Date: Sat, 18 Jan 2020 02:12:17 +0000
+Message-ID: <77961.patch.be2fcf343b94@nixpkgs.nixlore.dev>
 In-Reply-To: <77961@nixpkgs.nixlore.dev>
 References: <77961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77961/commits/fe45f769552a48ee74c37d0574a1b5c73be3dbb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77961/commits/be2fcf343b94f9045ff8c7543aef08cd474bc759
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/compilers/dotnet/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index a8ec8b16dd9d..a58ebc8dfcc7 100644
+index a58ebc8dfcc7..af80276c2460 100644
 --- a/pkgs/development/compilers/dotnet/default.nix
 +++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -27,6 +27,14 @@ in rec {
-     version = "2.1.803";
-     sha512 = "57d48d6ca1bd92ac348dc05220d984811c0cf005774d7afdfbbf125a842acb0a26572146ed25a7eb26f4e0404fe840b70d1e7ec1fb7c9a5c6cfe81fefc41b363";
+@@ -35,6 +35,11 @@ in rec {
+     sha512 = "84dcc2a2a9e43afbc166771153d85b19cb09f964c85c787d77b362fd1d9e076345ae153305fa9040999846a56b69041eb89282804587478b926179d2613d259d";
    };
-+
-+  # v3.0.2 (Maintenance)
-+
-+  aspnetcore_3_0 = buildAspNetCore {
+ 
++  netcore_3_0 = buildNetCore {
 +    version = "3.0.2";
-+    sha512 = "84dcc2a2a9e43afbc166771153d85b19cb09f964c85c787d77b362fd1d9e076345ae153305fa9040999846a56b69041eb89282804587478b926179d2613d259d";
++    sha512 = "c8f0e4eb220fa896c4a803a8d9d0c704ae7b8383801a977036f3089b1d779159f5a2d9293dc11ff5f4f6c76febc6f70f6cfcdff0debd3243cad5eb635f853d45";
 +  };
 +
    sdk_3_0 = buildNetCoreSdk {
