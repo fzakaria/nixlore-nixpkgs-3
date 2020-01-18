@@ -1,19 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't resume after hibernate
-Date: Sat, 18 Jan 2020 16:46:40 +0000
-Message-ID: <77584.c575916512@nixpkgs.nixlore.dev>
-In-Reply-To: <77584@nixpkgs.nixlore.dev>
-References: <77584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: 8.8.2-rc1 -> 8.8.2
+Date: Sat, 18 Jan 2020 17:09:49 +0000
+Message-ID: <77986.rc368237433@nixpkgs.nixlore.dev>
+In-Reply-To: <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
+References: <77986@nixpkgs.nixlore.dev> <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77584#issuecomment-575916512
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368237433
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Bakhtiyar,
+> diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+> @@ -86,12 +86,12 @@ let
+> [...]
+> +  version = "8.8.2";
+>    name = "${targetPrefix}ghc-${version}";
+>  
+>    src = fetchurl {
+> -    url = "https://downloads.haskell.org/ghc/8.8.2-rc1/ghc-${version}-src.tar.xz";
+> -    sha256 = "1gl4fzakjbhd94v1saxmr9sfzgk22m1b95jq51rxm93b2g4cixl4";
+> +    url = "https://downloads.haskell.org/ghc/8.8.2/ghc-${version}-src.tar.xz";
+> +    sha256 = "1gl4fzakjbhd94v1saxmr9sfzgk22m1b95jq51rxm93b2g4cixl5";
 
-Your swap devices aren't listed in titanium.nix. Could you try again after adding them? I understand you have only `/dev/nvme0n1p2` right?
-
-Failing that, can you try setting `boot.resumeDevice` to what seems appropriate and trying again?
+How can the build pass if the checksum is wrong???
