@@ -1,48 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Redo: add doc to ghc wrapper
-Date: Fri, 17 Jan 2020 22:03:19 +0000
-Message-ID: <77523.rc368155022@nixpkgs.nixlore.dev>
-In-Reply-To: <77523.rc368105541@nixpkgs.nixlore.dev>
-References: <77523@nixpkgs.nixlore.dev> <77523.rc368105541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.4.0 -> 3.4.1
+Date: Sat, 18 Jan 2020 01:19:16 +0000
+Message-ID: <77123.c575851645@nixpkgs.nixlore.dev>
+In-Reply-To: <77123@nixpkgs.nixlore.dev>
+References: <77123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77523#discussion_r368155022
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77123#issuecomment-575851645
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-> @@ -57,6 +57,8 @@ symlinkJoin {
->    # as a dedicated drv attribute, like `compiler-name`
->    name = ghc.name + "-with-packages";
->    paths = paths ++ [ghc];
-> +  extraOutputsToInstall = ["doc"];
-> +  allowCollisions = true;
+I've built a lot of the dependencies of this with `nix-review` and observed no issue do to this upgrade.
 
-I think that's due to buildEnv propagating the dependencies. Not sure how to turn that off. I'd actually prefer to set allowCollisions here regardless because that is what symlinkJoin does by default.
+Merging.
 
-For instance, compare:
-```
-{ pkgs ? import <nixpkgs> {} }:
-
-pkgs.symlinkJoin {
-  name = "test";
-  paths = [
-    (pkgs.writeTextDir "/share/doc/uuid-types-1.0.3/html/uuid-types.haddock" "a")
-    (pkgs.writeTextDir "/share/doc/uuid-types-1.0.3/html/uuid-types.haddock" "b")
-  ];
-}
-```
-vs.
-```
-{ pkgs ? import <nixpkgs> {} }:
-
-pkgs.buildEnv {
-  name = "test";
-  paths = [
-    (pkgs.writeTextDir "/share/doc/uuid-types-1.0.3/html/uuid-types.haddock" "a")
-    (pkgs.writeTextDir "/share/doc/uuid-types-1.0.3/html/uuid-types.haddock" "b")
-  ];
-}
-```
+**Edit:** Oops, I should have refreshed, it was already merged.
