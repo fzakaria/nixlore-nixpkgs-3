@@ -1,25 +1,17 @@
-From: "jpathy" <jpathy@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-analyzer: Fix to be in sync with sqlite.
-Date: Sat, 18 Jan 2020 19:51:03 +0000
-Message-ID: <77508.rc368245085@nixpkgs.nixlore.dev>
-In-Reply-To: <77508.rc365514233@nixpkgs.nixlore.dev>
-References: <77508@nixpkgs.nixlore.dev> <77508.rc365514233@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 80: sudo-1.8.28: 2 advisories
+Date: Sat, 18 Jan 2020 22:31:58 +0000
+Message-ID: <77272.c575944271@nixpkgs.nixlore.dev>
+In-Reply-To: <77272@nixpkgs.nixlore.dev>
+References: <77272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77508#discussion_r368245085
-X-GitHub-Login: jpathy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77272#issuecomment-575944271
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
-> @@ -6,11 +6,11 @@ in
->  
->  stdenv.mkDerivation rec {
->    pname = "sqlite-analyzer";
-> -  version = "3.30.0";
-> +  version = "3.30.1";
->  
->    src = assert version == sqlite.version; fetchurl {
+@ckauhaus got the upstream answer:
 
-Sure. let's get this merged.
+> I don't consider those to bevulnerabilities; sudo is doing exactly what the sudoers file is configured to permit.
