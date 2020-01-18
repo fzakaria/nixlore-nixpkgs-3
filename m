@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
-Date: Sat, 18 Jan 2020 13:04:32 +0000
-Message-ID: <75680.rc368226030@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 13:10:39 +0000
+Message-ID: <75680.rc368226273@nixpkgs.nixlore.dev>
 In-Reply-To: <75680.rc364016149@nixpkgs.nixlore.dev>
 References: <75680@nixpkgs.nixlore.dev> <75680.rc364016149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r368226030
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r368226273
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    upower
 > +    xapps
 
-Should I keep them? Is there a way to just add them into the typelib path?
+What error does it produce when omitted?
