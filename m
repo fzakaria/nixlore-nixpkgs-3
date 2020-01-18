@@ -1,29 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: init module
+Subject: Re: GNOME 3 crashes on startup when AppArmor is enabled
 Date: Sat, 18 Jan 2020 14:30:51 +0000
-Message-ID: <77830.rc368229742@nixpkgs.nixlore.dev>
-In-Reply-To: <77830.rc368226232@nixpkgs.nixlore.dev>
-References: <77830@nixpkgs.nixlore.dev> <77830.rc368226232@nixpkgs.nixlore.dev>
+Message-ID: <77968.c575903417@nixpkgs.nixlore.dev>
+In-Reply-To: <77968@nixpkgs.nixlore.dev>
+References: <77968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77830#discussion_r368229742
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77968#issuecomment-575903417
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
-> @@ -0,0 +1,290 @@
-> [...]
-> +      example = "*               @ALL               8";
-> +      description = ''
-> +        Access Control Lists: see <link xlink:href="https://www.dokuwiki.org/acl"/>
-> +        Mutually exclusive with services.dokuwiki.aclFile
-> +      '';
-> +    };
-> +
-> +    aclFile = mkOption {
-
-@mmahut yes sorry I should have provided a more complete answer. We should omit the `users` option in favor of the `usersFile` option so we don't encourage people to store credentials in the nix store. There is always the fallback that users who absolutely insist on store credentials in the nix store can write `usersFile = pkgs.writeText "bad-idea.txt" '' credentials here '';`
-
-How does this sound to you @1000101?
+Yep, it needs to launch through systemd service (as that's the only thing pointing to the «correct» executable) to acquire the correct permissions. The soft real time works for me when launching through GDM.
