@@ -1,19 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobetween: init at 0.7.0
-Date: Sat, 18 Jan 2020 01:17:44 +0000
-Message-ID: <77597.rc368194876@nixpkgs.nixlore.dev>
-In-Reply-To: <77597.patch.08421c2cb5a4@nixpkgs.nixlore.dev>
-References: <77597@nixpkgs.nixlore.dev> <77597.patch.08421c2cb5a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: suggest checking options for declarative package mgmt
+Date: Sat, 18 Jan 2020 01:20:41 +0000
+Message-ID: <77960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77597#discussion_r368194876
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77960
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gobetween/default.nix b/pkgs/servers/gobetween/default.nix
-> @@ -0,0 +1,34 @@
-> +{ buildGo112Module, fetchFromGitHub, lib, enableStatic ? false }:
+Some programs might not work without systemd services registered or do not work at full capacity without NixOS module.
 
-This should be `buildGoModule` and assign `buildGo112Module` to `buildGoModule` from within all-packages.nix
+Closes: https://github.com/NixOS/nixpkgs/issues/77959
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77960
+base-commit: 8fb62abe8af07a2d39822fcd575ebeef4b1ebe67
