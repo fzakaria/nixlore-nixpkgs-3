@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2019.10.44104 update language server to 0.4.127
-Date: Sat, 18 Jan 2020 03:08:59 +0000
-Message-ID: <77962.c575860620@nixpkgs.nixlore.dev>
-In-Reply-To: <77962@nixpkgs.nixlore.dev>
-References: <77962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l2loopback: 0.12.2 -> 0.12.3
+Date: Sat, 18 Jan 2020 04:13:44 +0000
+Message-ID: <77882.c575864679@nixpkgs.nixlore.dev>
+In-Reply-To: <77882@nixpkgs.nixlore.dev>
+References: <77882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77962#issuecomment-575860620
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77882#issuecomment-575864679
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please squash the commits and rebase
+@GrahamcOfBorg build
