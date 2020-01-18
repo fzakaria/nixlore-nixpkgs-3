@@ -1,67 +1,74 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] avarice: remove
-Date: Sat, 18 Jan 2020 16:03:46 +0000
-Message-ID: <77985.patch.1a871171ced8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] picat: 1.9-4 -> 2.8-2
+Date: Sat, 18 Jan 2020 16:03:47 +0000
+Message-ID: <77985.patch.663881991073@nixpkgs.nixlore.dev>
 In-Reply-To: <77985@nixpkgs.nixlore.dev>
 References: <77985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985/commits/1a871171ced8d30cb70bcf0febe4f43aabce0c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985/commits/663881991073908672cdae647a3dab6c5a166d50
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken for almost 2 years, doesn't build with recent
-gcc (-> incompatible with latest glibc).
 ---
- .../tools/misc/avarice/default.nix            | 24 -------------------
- pkgs/top-level/all-packages.nix               |  4 ----
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/avarice/default.nix
+ pkgs/development/compilers/picat/default.nix | 15 +++++++++------
+ pkgs/top-level/all-packages.nix              |  4 +---
+ 2 files changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/avarice/default.nix b/pkgs/development/tools/misc/avarice/default.nix
-deleted file mode 100644
-index a8f6426a3b7b..000000000000
---- a/pkgs/development/tools/misc/avarice/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, gcc, perl, libusb }:
--
--stdenv.mkDerivation rec {
--
--  name="avarice-2.13";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/avarice/${name}.tar.bz2";
--    sha256 = "0jhh1h1k5b41v2ycq8kn43nkrkh0b9l7xjmw38rak871g3z3hix1";
--  };
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ gcc perl libusb ];
--
--  meta = {
--    license = stdenv.lib.licenses.gpl2;
--    description = "Translator between GDB's remote debug protocol and the AVR JTAG ICE protocol";
--    homepage = https://sourceforge.net/projects/avarice/files/avarice/;
--    maintainers = [ stdenv.lib.maintainers.smironov ];
--    platforms = stdenv.lib.platforms.linux;
--    broken = true; # 2018-04-10
--  };
--}
--
+diff --git a/pkgs/development/compilers/picat/default.nix b/pkgs/development/compilers/picat/default.nix
+index b520a5e703c8..87af63c671a5 100644
+--- a/pkgs/development/compilers/picat/default.nix
++++ b/pkgs/development/compilers/picat/default.nix
+@@ -1,13 +1,16 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, zlib }:
+ 
+ stdenv.mkDerivation {
+-  name = "picat-1.9-4";
++  pname = "picat";
++  version = "2.8-2";
+ 
+   src = fetchurl {
+-    url = http://picat-lang.org/download/picat19_src.tar.gz;
+-    sha256 = "0wvl95gf4pjs93632g4wi0mw1glzzhjp9g4xg93ll2zxggbxibli";
++    url = http://picat-lang.org/download/picat28_src.tar.gz;
++    sha256 = "10hf2fxxbpq28gi39icr8c9wafdiy9ddfkk6l4rx7kkqyrdi7n85";
+   };
+ 
++  buildInputs = [ zlib ];
++
+   ARCH = if stdenv.hostPlatform.system == "i686-linux" then "linux32"
+          else if stdenv.hostPlatform.system == "x86_64-linux" then "linux64"
+          else throw "Unsupported system";
+@@ -16,12 +19,12 @@ stdenv.mkDerivation {
+ 
+   buildPhase = ''
+     cd emu
+-    make -f Makefile.picat.$ARCH
++    make -f Makefile.$ARCH
+   '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp picat_$ARCH $out/bin/picat
++    cp picat $out/bin/picat
+   '';
+ 
+   meta = {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 600217979002..2563bf1166ef 100644
+index 2563bf1166ef..027ef5e3e4ee 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9725,10 +9725,6 @@ in
+@@ -8727,9 +8727,7 @@ in
  
-   avrdude = callPackage ../development/tools/misc/avrdude { };
+   pforth = callPackage ../development/compilers/pforth {};
  
--  avarice = callPackage ../development/tools/misc/avarice {
--    gcc = gcc49;
+-  picat = callPackage ../development/compilers/picat {
+-    stdenv = gcc49Stdenv;
 -  };
--
-   babeltrace = callPackage ../development/tools/misc/babeltrace { };
++  picat = callPackage ../development/compilers/picat { };
  
-   bam = callPackage ../development/tools/build-managers/bam {};
+   ponyc = callPackage ../development/compilers/ponyc {
+     llvm = llvm_7;
