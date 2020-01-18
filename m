@@ -1,19 +1,25 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: 3.4.0 -> 3.4.1
-Date: Sat, 18 Jan 2020 01:19:16 +0000
-Message-ID: <77123.c575851645@nixpkgs.nixlore.dev>
-In-Reply-To: <77123@nixpkgs.nixlore.dev>
-References: <77123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-analyzer: Fix to be in sync with sqlite.
+Date: Sat, 18 Jan 2020 01:25:06 +0000
+Message-ID: <77508.rc368195632@nixpkgs.nixlore.dev>
+In-Reply-To: <77508.rc365514233@nixpkgs.nixlore.dev>
+References: <77508@nixpkgs.nixlore.dev> <77508.rc365514233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77123#issuecomment-575851645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77508#discussion_r368195632
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've built a lot of the dependencies of this with `nix-review` and observed no issue do to this upgrade.
+> diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
+> @@ -6,11 +6,11 @@ in
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "sqlite-analyzer";
+> -  version = "3.30.0";
+> +  version = "3.30.1";
+>  
+>    src = assert version == sqlite.version; fetchurl {
 
-Merging.
-
-**Edit:** Oops, I should have refreshed, it was already merged.
+@jpathy Do you want to do it as a followup PR, fixing this assertion failure first?
