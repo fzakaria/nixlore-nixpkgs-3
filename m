@@ -1,38 +1,43 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] haskell.compiler.ghc863Binary: remove llvm from buildInput
-Date: Sat, 18 Jan 2020 18:24:47 +0000
-Message-ID: <77989.patch.b57464448b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] pure: mark as broken
+Date: Sat, 18 Jan 2020 18:24:48 +0000
+Message-ID: <77989.patch.ae2a5a91ddf1@nixpkgs.nixlore.dev>
 In-Reply-To: <77989@nixpkgs.nixlore.dev>
 References: <77989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989/commits/b57464448b41068d7bc667010ac594e292e554d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989/commits/ae2a5a91ddf1923e6717ace65b5b8b92b4fd7ec4
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aarch64 binary is not used.
 ---
- pkgs/development/compilers/ghc/8.6.3-binary.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/interpreters/pure/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.6.3-binary.nix b/pkgs/development/compilers/ghc/8.6.3-binary.nix
-index 152bd5e4874c..fe576186b0e5 100644
---- a/pkgs/development/compilers/ghc/8.6.3-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.6.3-binary.nix
-@@ -1,5 +1,5 @@
- { stdenv
--, fetchurl, perl, gcc, llvm_39
-+, fetchurl, perl, gcc
- , ncurses5, gmp, glibc, libiconv
- }:
+diff --git a/pkgs/development/interpreters/pure/default.nix b/pkgs/development/interpreters/pure/default.nix
+index 764ee241aff3..19e6c93378f7 100644
+--- a/pkgs/development/interpreters/pure/default.nix
++++ b/pkgs/development/interpreters/pure/default.nix
+@@ -40,5 +40,6 @@ stdenv.mkDerivation rec {
+     platforms = with lib.platforms;
+       linux;
+     license = lib.licenses.gpl3Plus;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92d90410ee1e..cba820531a60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9325,7 +9325,7 @@ in
+   polyml57 = callPackage ../development/compilers/polyml/5.7.nix { };
  
-@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
-     or (throw "cannot bootstrap GHC on this platform"));
+   pure = callPackage ../development/interpreters/pure {
+-    llvm = llvm_35;
++    /*llvm = llvm_35;*/
+   };
+   purePackages = recurseIntoAttrs (callPackage ./pure-packages.nix {});
  
-   nativeBuildInputs = [ perl ];
--  buildInputs = stdenv.lib.optionals (stdenv.targetPlatform.isAarch32 || stdenv.targetPlatform.isAarch64) [ llvm_39 ];
- 
-   # Cannot patchelf beforehand due to relative RPATHs that anticipate
-   # the final install location/
