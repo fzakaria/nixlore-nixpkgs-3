@@ -1,15 +1,15 @@
-From: "mtreca" <mtreca@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fonts: provide opentype files for X11 bitmap fonts
-Date: Fri, 17 Jan 2020 14:01:03 +0000
-Message-ID: <75160.c575637148@nixpkgs.nixlore.dev>
-In-Reply-To: <75160@nixpkgs.nixlore.dev>
-References: <75160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] db-backup: init at 1.0
+Date: Sat, 18 Jan 2020 14:27:20 +0000
+Message-ID: <75493.c575903021@nixpkgs.nixlore.dev>
+In-Reply-To: <75493@nixpkgs.nixlore.dev>
+References: <75493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-575637148
-X-GitHub-Login: mtreca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75493#issuecomment-575903021
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@multun I think that the `fonttofsnt` package messes up foundry names when converting bdf/pcf fonts. You could try exactly matching the font name using `fc-match` but in my experience it is better to keep a single version of your font on your system.
+@filalex77 I'm just trying to figure out how this program can work in a pure environment when the package has no reference to `mysql` :man_shrugging:
