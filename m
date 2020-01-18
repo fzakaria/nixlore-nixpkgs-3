@@ -1,34 +1,57 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@ldesgoui.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chatterino2: use wrapQtAppsHook, unstable-2019-05-11 -> v2.1.7, adopt as maintainer
-Date: Sat, 18 Jan 2020 21:29:37 +0000
-Message-ID: <77994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chatterino2: import and use mkDerivation
+Date: Sat, 18 Jan 2020 21:29:38 +0000
+Message-ID: <77994.patch.7e1bca75f066@nixpkgs.nixlore.dev>
+In-Reply-To: <77994@nixpkgs.nixlore.dev>
+References: <77994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77994/commits/7e1bca75f066a2a48c726956a944b092939ed238
 X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The current `chatterino2` derivation does not provide a functioning client because of the breaking changes caused by the addition of `wrapQtAppsHook`.
-I have also updated the sources which were out of date as the project moved to a Github organisation.
-I have also added myself as a maintainer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) [NA]
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date [NA]
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This change reflects "new" requirements with the QT infrastructure,
+namely, allowing the package caller to provider a "deriver".
+https://nixos.org/nixpkgs/manual/#sec-language-qt
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77994
-base-commit: 1fc81e7b3afbaa0e80dce57a837f6f25385fe296
+ .../chatterino2/default.nix                   | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index becf828a8567..e16f5a370c55 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl }:
++{ stdenv, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl, mkDerivation }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "chatterino2";
+   version = "unstable-2019-05-11";
+   src = fetchFromGitHub {
+@@ -10,8 +10,20 @@ stdenv.mkDerivation rec {
+     sha256 = "0i2385hamhd9i7jdy906cfrd81cybw524j92l87c8pzrkxphignk";
+     fetchSubmodules = true;
+   };
+-  nativeBuildInputs = [ qmake pkgconfig ];
+-  buildInputs = [ qtbase qtsvg qtmultimedia boost openssl ];
++
++  nativeBuildInputs = [
++    qmake
++    pkgconfig
++  ];
++
++  buildInputs = [
++    qtbase
++    qtsvg
++    qtmultimedia
++    boost
++    openssl
++  ];
++
+   meta = with stdenv.lib; {
+     description = "A chat client for Twitch chat";
+     longDescription = ''
