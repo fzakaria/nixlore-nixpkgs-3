@@ -1,17 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapproxy: init at 1.12.0
-Date: Sat, 18 Jan 2020 04:38:51 +0000
-Message-ID: <68628.c575865997@nixpkgs.nixlore.dev>
-In-Reply-To: <68628@nixpkgs.nixlore.dev>
-References: <68628@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: openssl-1.1.1b: 2 advisories
+Date: Sat, 18 Jan 2020 23:06:46 +0000
+Message-ID: <68579.c575946556@nixpkgs.nixlore.dev>
+In-Reply-To: <68579@nixpkgs.nixlore.dev>
+References: <68579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#issuecomment-575865997
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68579#issuecomment-575946556
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If pyproj 2 is way different from pyproj1, we might need to keep a pyproj1 around in a separate derivation.
-
-@CMCDragonkai , OK. I will create a new PR to add support for `pyproj1 `as separate derivation.
+19.03 is out of support - we don't backport security fixes there anymore.
