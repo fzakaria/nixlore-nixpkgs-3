@@ -1,33 +1,40 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glirc: 2.33.1 -> 2.34
-Date: Sat, 18 Jan 2020 15:17:30 +0000
-Message-ID: <77984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glirc: 2.33.1 -> 2.34
+Date: Sat, 18 Jan 2020 15:17:31 +0000
+Message-ID: <77984.patch.4d49c82b93f6@nixpkgs.nixlore.dev>
+In-Reply-To: <77984@nixpkgs.nixlore.dev>
+References: <77984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77984/commits/4d49c82b93f6821baf64d3f16279ddb20db39e7e
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-glirc update needed fixed. which needed a fix for regex-tdfa_1_3_1_0
-
-###### Things done
-fixed glirc build and that regex-tdfa version
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Really this is a fix of the build because of the automatic version bump
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77984
-base-commit: f3731904910be917e51b7837fb97ea79cd6b3202
+ .../haskell-modules/configuration-common.nix           | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5605af97ddcf..8d7d2fbfd8fe 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1337,7 +1337,15 @@ self: super: {
+ 
+   # 2019-12-19 - glirc wants regex-tdfa >=1.3 which results in errors with regex-base which errors more
+   # hoping to make a proper derivation with plugins enabled and more reliable building -- kiwi
+-  glirc = doJailbreak super.glirc;
++  # 2020-01-17 - as of recently the basic doJailbreak is not enough and have to override regex-tdfa which needs an override for regex-base
++
++  glirc = doJailbreak (super.glirc.override {
++    regex-tdfa = self.regex-tdfa_1_3_1_0;
++  });
++
++  regex-tdfa_1_3_1_0 = doJailbreak (super.regex-tdfa_1_3_1_0.override {
++    regex-base = self.regex-base_0_94_0_0;
++  });
+ 
+   # apply patches from https://github.com/snapframework/snap-server/pull/126
+   # manually until they are accepted upstream
