@@ -1,15 +1,19 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
-Date: Sat, 18 Jan 2020 20:01:36 +0000
-Message-ID: <77853.c575933592@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 20:04:40 +0000
+Message-ID: <77853.c575933771@nixpkgs.nixlore.dev>
 In-Reply-To: <77853@nixpkgs.nixlore.dev>
 References: <77853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-575933592
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-575933771
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried using the web app. I can use it to control spotifyd but only because it has my credentials cached since earlier. If I start up a fresh spotifyd instance then I cannot control it using the web app (unless I connect to it in some other way first). I guess this is because the web app cannot scan the local network for Spotify Connect clients.
+> I guess this is because the web app cannot scan the local network for Spotify Connect clients.
+
+That should be normal.  It's normal that it needs the credentials to work.
+
+My problem (#71362) is that I can control it but then nothing plays.
