@@ -1,34 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] nixos/release-notes: document gcc5 removal
-Date: Sat, 18 Jan 2020 16:03:52 +0000
-Message-ID: <77985.patch.dd583e7f129c@nixpkgs.nixlore.dev>
-In-Reply-To: <77985@nixpkgs.nixlore.dev>
-References: <77985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
+Date: Sat, 18 Jan 2020 16:12:46 +0000
+Message-ID: <77578.c575913362@nixpkgs.nixlore.dev>
+In-Reply-To: <77578@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985/commits/dd583e7f129c0489c6175e4a9e0df7d968be1540
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-575913362
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2003.xml | 5 +++++
- 1 file changed, 5 insertions(+)
+I just tested migration on an existing NixOS which uses this module and it worked very smoothly. I was presented with a clear message indicating I had to specify an e-mail address in my configuration and exactly how to do so :+1: 
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index e9a1d57050c2..f268f583f097 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -452,6 +452,11 @@ users.users.me =
-      please refer to the <link xlink:href="https://www.citrix.com/de-de/support/product-lifecycle/milestones/receiver.html">support and maintenance information</link> from upstream.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <literal>gcc5</literal> and <literal>gfortran5</literal> packages have been removed.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+Has anyone else tested this yet? Aside from my optional request to make `credentialsFile` a `types.path` instead of `types.str` I think this is ready for review.
