@@ -1,31 +1,38 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Cross nixos aarch64 2018 08 05
-Date: Sat, 18 Jan 2020 23:10:24 +0000
-Message-ID: <77999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] make-ext4-fs: Fix cross compiling
+Date: Sat, 18 Jan 2020 23:10:25 +0000
+Message-ID: <77999.patch.cfb732cc8f12@nixpkgs.nixlore.dev>
+In-Reply-To: <77999@nixpkgs.nixlore.dev>
+References: <77999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77999/commits/cfb732cc8f12e385ee0fd7801bb9549bd36cd36e
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77999
-base-commit: f430ac79b87b45a79ae92ecb4733d97c2d8b997b
+ nixos/lib/make-ext4-fs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+index 35a8afae4a7a..c0d4a90111be 100644
+--- a/nixos/lib/make-ext4-fs.nix
++++ b/nixos/lib/make-ext4-fs.nix
+@@ -9,13 +9,13 @@
+ }:
+ 
+ let
+-  sdClosureInfo = pkgs.closureInfo { rootPaths = storePaths; };
++  sdClosureInfo = pkgs.buildPackages.closureInfo { rootPaths = storePaths; };
+ in
+ 
+ pkgs.stdenv.mkDerivation {
+   name = "ext4-fs.img";
+ 
+-  nativeBuildInputs = with pkgs; [e2fsprogs.bin libfaketime perl];
++  nativeBuildInputs = with pkgs.buildPackages; [e2fsprogs.bin libfaketime perl];
+ 
+   buildCommand =
+     ''
