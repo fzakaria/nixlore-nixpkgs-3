@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.8.2 -> 0.8.3
-Date: Sat, 18 Jan 2020 19:47:01 +0000
-Message-ID: <77652.c575932494@nixpkgs.nixlore.dev>
-In-Reply-To: <77652@nixpkgs.nixlore.dev>
-References: <77652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
+Date: Sat, 18 Jan 2020 19:47:59 +0000
+Message-ID: <77853.c575932560@nixpkgs.nixlore.dev>
+In-Reply-To: <77853@nixpkgs.nixlore.dev>
+References: <77853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77652#issuecomment-575932494
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-575932560
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The biggest thing here is that the ZFS-native encryption now uses hardware instructions. My SSD is finally reading faster than 20 MB/s again :D
+> I do not really understand. With the dbus features enabled spotifyd crashes immediately with that error message. Without them spotifyd runs and works well (and I control it from my phone using the official iOS app). In particular, I get sound output (but I am not sure that was what you were wondering).
+
+That is exactly what I am trying to do except it doesn't work. (Though I'm trying to control it using the web app)
