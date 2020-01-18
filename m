@@ -1,32 +1,61 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.sysv_ipc: init at 1.0.1
-Date: Sat, 18 Jan 2020 12:40:04 +0000
-Message-ID: <77977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sysv_ipc: init at 1.0.1
+Date: Sat, 18 Jan 2020 12:40:05 +0000
+Message-ID: <77977.patch.f5569144e270@nixpkgs.nixlore.dev>
+In-Reply-To: <77977@nixpkgs.nixlore.dev>
+References: <77977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77977/commits/f5569144e2707eda808f2a739086a6f9ddc01483
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Surprised we managed to do without this for so long. Sibling package to `posix_ipc`. Tests work out of the box.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/77977
-base-commit: 07b8ab4ff791dc8bcfeea643fd9a1fbedc534bbd
+ .../python-modules/sysv_ipc/default.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sysv_ipc/default.nix
+
+diff --git a/pkgs/development/python-modules/sysv_ipc/default.nix b/pkgs/development/python-modules/sysv_ipc/default.nix
+new file mode 100644
+index 000000000000..37853980f43a
+--- /dev/null
++++ b/pkgs/development/python-modules/sysv_ipc/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "sysv_ipc";
++  version = "1.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1p5lx3yz4p40rfb453m80a4hh8341yp4dki2nhhxz7bq2zfi1zwf";
++  };
++
++  meta = with stdenv.lib; {
++    description = "SysV IPC primitives (semaphores, shared memory and message queues)";
++    license = licenses.bsd3;
++    homepage = http://semanchuk.com/philip/sysv_ipc/;
++    maintainers = with maintainers; [ ris ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d402e3f07a44..d1e854b007ed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5465,6 +5465,8 @@ in {
+     inherit (pkgs) pkgconfig systemd;
+   };
+ 
++  sysv_ipc = callPackage ../development/python-modules/sysv_ipc { };
++
+   tabulate = callPackage ../development/python-modules/tabulate { };
+ 
+   tadasets = callPackage ../development/python-modules/tadasets { };
