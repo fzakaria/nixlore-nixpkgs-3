@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 80: sudo-1.8.28: 2 advisories
-Date: Sat, 18 Jan 2020 22:31:58 +0000
-Message-ID: <77272.c575944271@nixpkgs.nixlore.dev>
-In-Reply-To: <77272@nixpkgs.nixlore.dev>
-References: <77272@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 80: php-7.2.24: 5 advisories
+Date: Sat, 18 Jan 2020 22:41:18 +0000
+Message-ID: <77268.c575944843@nixpkgs.nixlore.dev>
+In-Reply-To: <77268@nixpkgs.nixlore.dev>
+References: <77268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77272#issuecomment-575944271
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77268#issuecomment-575944843
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckauhaus got the upstream answer:
-
-> I don't consider those to bevulnerabilities; sudo is doing exactly what the sudoers file is configured to permit.
+19.03 is out of support - we don't backport security fixes there anymore.
