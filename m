@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: suggest checking options for declarative package mgmt
-Date: Sat, 18 Jan 2020 03:03:06 +0000
-Message-ID: <77960.c575860239@nixpkgs.nixlore.dev>
-In-Reply-To: <77960@nixpkgs.nixlore.dev>
-References: <77960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 1.03.0 -> 1.04.1
+Date: Sat, 18 Jan 2020 03:06:18 +0000
+Message-ID: <77915.merged.1579316778@nixpkgs.nixlore.dev>
+In-Reply-To: <77915@nixpkgs.nixlore.dev>
+References: <77915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77960#issuecomment-575860239
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77915
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really sure if this would not derail [the section](https://nixos.org/nixos/manual/index.html#sec-declarative-package-mgmt) too much. Especially for something that is not relevant to the majority of packages.
+Merged into master as c438ce12a858f24c1a2479213eaab751da45fa50.
