@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc: 8.8.2-rc1 -> 8.8.2
-Date: Sat, 18 Jan 2020 18:25:55 +0000
-Message-ID: <77986.rc368241096@nixpkgs.nixlore.dev>
-In-Reply-To: <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
-References: <77986@nixpkgs.nixlore.dev> <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 18:27:53 +0000
+Message-ID: <77986.rc368241191@nixpkgs.nixlore.dev>
+In-Reply-To: <77986.rc368241096@nixpkgs.nixlore.dev>
+References: <77986@nixpkgs.nixlore.dev> <77986.rc368241096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368241096
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368241191
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://downloads.haskell.org/ghc/8.8.2/ghc-${version}-src.tar.xz";
 > +    sha256 = "1qf4nrrxn0fnfvxri5m34nx6f3x2px85xhxnypapa4j3y3dh5xvj";
 
-I got a different hash
-```
-$ nix-prefetch-url https://downloads.haskell.org/ghc/8.8.2/ghc-8.8.2-src.tar.xz
-[18.5 MiB DL]
-path is '/nix/store/7nzka6x2b5rvkjr27gdff2rhdcabdxnz-ghc-8.8.2-src.tar.xz'
-02qa6wgjpxgakg7hv4zfdlrx9k7zxa5i02wnr6y9fsv8j16sbkh1
-```
-
-And the resulting ghci starts OK.  (I did no other testing.)
+Ugh, that's strange, let me double-check.
