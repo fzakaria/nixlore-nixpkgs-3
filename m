@@ -1,15 +1,15 @@
-From: "ljli" <ljli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge remote-tracking branch 'upstream/master' into fix-libguestfs-perl
-Date: Sat, 18 Jan 2020 21:57:06 +0000
-Message-ID: <77996.patch.7bf69b6dfbd4@nixpkgs.nixlore.dev>
-In-Reply-To: <77996@nixpkgs.nixlore.dev>
-References: <77996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: init at 0.2.0
+Date: Sat, 18 Jan 2020 22:07:49 +0000
+Message-ID: <77974.merged.1579385269@nixpkgs.nixlore.dev>
+In-Reply-To: <77974@nixpkgs.nixlore.dev>
+References: <77974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77996/commits/7bf69b6dfbd4e69bdd1906732fa6e1321367fd63
-X-GitHub-Login: ljli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77974
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7bf69b6dfbd4e69bdd1906732fa6e1321367fd63 is a merge and has no patch of its own.]
+Merged into master as d5f9a98e0610f54dec5c3d2f6114b4ae3b4139dc.
