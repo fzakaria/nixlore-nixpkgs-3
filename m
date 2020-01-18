@@ -1,19 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.8.2 -> 0.8.3
-Date: Sat, 18 Jan 2020 18:57:33 +0000
-Message-ID: <77652.c575928632@nixpkgs.nixlore.dev>
-In-Reply-To: <77652@nixpkgs.nixlore.dev>
-References: <77652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: 8.8.2-rc1 -> 8.8.2
+Date: Sat, 18 Jan 2020 18:57:43 +0000
+Message-ID: <77986.rc368242699@nixpkgs.nixlore.dev>
+In-Reply-To: <77986.rc368241096@nixpkgs.nixlore.dev>
+References: <77986@nixpkgs.nixlore.dev> <77986.rc368241096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77652#issuecomment-575928632
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368242699
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the changes to work with kernel `5.4.11-hardened`
-zfsonlinux/zfs#9089 has a change that bends a systemd unit to `/dev/null/` but something else in the build tried to run `sed -i` against that, which fails.
-It sounds like the change is Debian-specific, so I am partially reverting that particular diff.
+> diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+> @@ -86,12 +86,12 @@ let
+> [...]
+> +  version = "8.8.2";
+>    name = "${targetPrefix}ghc-${version}";
+>  
+>    src = fetchurl {
+> -    url = "https://downloads.haskell.org/ghc/8.8.2-rc1/ghc-${version}-src.tar.xz";
+> -    sha256 = "1gl4fzakjbhd94v1saxmr9sfzgk22m1b95jq51rxm93b2g4cixl4";
+> +    url = "https://downloads.haskell.org/ghc/8.8.2/ghc-${version}-src.tar.xz";
+> +    sha256 = "1qf4nrrxn0fnfvxri5m34nx6f3x2px85xhxnypapa4j3y3dh5xvj";
 
-Edit: Confirmed working with `4.19.95-hardened` as well. Now my poor m3 laptop CPU is done building kernels :D
+Makes sense.
