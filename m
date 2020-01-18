@@ -1,61 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] llvm_{3,4}: re-add attributes with an error message about their removal
-Date: Sat, 18 Jan 2020 18:25:00 +0000
-Message-ID: <77989.patch.f73d7259677b@nixpkgs.nixlore.dev>
-In-Reply-To: <77989@nixpkgs.nixlore.dev>
-References: <77989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: 8.8.2-rc1 -> 8.8.2
+Date: Sat, 18 Jan 2020 18:25:55 +0000
+Message-ID: <77986.rc368241096@nixpkgs.nixlore.dev>
+In-Reply-To: <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
+References: <77986@nixpkgs.nixlore.dev> <77986.patch.42fd1d07270f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989/commits/f73d7259677b508efa5723a64ffbe0ea45634692
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368241096
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this change, expressions relying on those old LLVM versions will
-fail with a meaningful error message.
----
- nixos/doc/manual/release-notes/rl-2003.xml |  3 +++
- pkgs/top-level/aliases.nix                 | 17 +++++++++++++++++
- 2 files changed, 20 insertions(+)
+> diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+> @@ -86,12 +86,12 @@ let
+> [...]
+> +  version = "8.8.2";
+>    name = "${targetPrefix}ghc-${version}";
+>  
+>    src = fetchurl {
+> -    url = "https://downloads.haskell.org/ghc/8.8.2-rc1/ghc-${version}-src.tar.xz";
+> -    sha256 = "1gl4fzakjbhd94v1saxmr9sfzgk22m1b95jq51rxm93b2g4cixl4";
+> +    url = "https://downloads.haskell.org/ghc/8.8.2/ghc-${version}-src.tar.xz";
+> +    sha256 = "1qf4nrrxn0fnfvxri5m34nx6f3x2px85xhxnypapa4j3y3dh5xvj";
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 41cf9d5eb15f..13981c0853d6 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -536,6 +536,9 @@ auth required pam_succeed_if.so uid >= 1000 quiet
-        </listitem>
-      </itemizedlist>
-    </listitem>
-+   <listitem>
-+    <para>The LLVM versions 3.5, 3.9 and 4 (including the corresponding CLang versions) have been dropped.</para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 771e39f56350..c543af2405c3 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -540,4 +540,21 @@ mapAliases ({
-   tor-browser-bundle = throw "tor-browser-bundle was removed because it was out of date and inadequately maintained. Please use tor-browser-bundle-bin instead. See #77452.";
-   # added 2020-01-10
-   tor-browser-unwrapped = throw "tor-browser-unwrapped was removed because it was out of date and inadequately maintained. Please use tor-browser-bundle-bin instead. See #77452.";
-+
-+    /* Cleanup before 20.09 */
-+  llvm_4 = throw ''
-+    The LLVM versions 3.5, 3.9 and 4.0 have been removed in NixOS 20.03
-+    due to a lack of compatibility with glibc 2.30!
-+  '';
-+  llvm_39 = llvm_4;
-+  llvm_35 = llvm_4;
-+  lld_4 = llvm_4;
-+
-+  llvmPackages_4 = llvm_4;
-+  llvmPackages_39 = llvm_4;
-+  llvmPackages_35 = llvm_4;
-+
-+  clang_39 = llvm_4;
-+  clang_35 = llvm_4;
-+  clang_4 = llvm_4;
- })
+I got a different hash
+```
+$ nix-prefetch-url https://downloads.haskell.org/ghc/8.8.2/ghc-8.8.2-src.tar.xz
+[18.5 MiB DL]
+path is '/nix/store/7nzka6x2b5rvkjr27gdff2rhdcabdxnz-ghc-8.8.2-src.tar.xz'
+02qa6wgjpxgakg7hv4zfdlrx9k7zxa5i02wnr6y9fsv8j16sbkh1
+```
+
+And the resulting ghci starts OK.  (I did no other testing.)
