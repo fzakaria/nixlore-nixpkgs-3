@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 79: postgresql-9.6.15: 2 advisories
-Date: Sat, 18 Jan 2020 22:46:25 +0000
-Message-ID: <76020.closed.1579387585@nixpkgs.nixlore.dev>
-In-Reply-To: <76020@nixpkgs.nixlore.dev>
-References: <76020@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 79: php-7.2.24: 1 advisory
+Date: Sat, 18 Jan 2020 22:46:30 +0000
+Message-ID: <76017.c575945182@nixpkgs.nixlore.dev>
+In-Reply-To: <76017@nixpkgs.nixlore.dev>
+References: <76017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76017#issuecomment-575945182
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+19.03 is out of support - we don't backport security fixes there anymore.
