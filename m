@@ -1,13 +1,13 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc: 8.8.2-rc1 -> 8.8.2
-Date: Sat, 18 Jan 2020 18:39:21 +0000
-Message-ID: <77986.rc368241835@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 18:40:48 +0000
+Message-ID: <77986.rc368241900@nixpkgs.nixlore.dev>
 In-Reply-To: <77986.rc368241096@nixpkgs.nixlore.dev>
 References: <77986@nixpkgs.nixlore.dev> <77986.rc368241096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368241835
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77986#discussion_r368241900
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://downloads.haskell.org/ghc/8.8.2/ghc-${version}-src.tar.xz";
 > +    sha256 = "1qf4nrrxn0fnfvxri5m34nx6f3x2px85xhxnypapa4j3y3dh5xvj";
 
-I was blindsided by https://github.com/NixOS/nix/issues/1880#issuecomment-366615204, but that is for GitHub downloads. Gotcha!
+Version-control archives are typically generated dynamically and their (packed) hash changes over time, so plain `fetchurl` isn't good there.
