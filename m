@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TODO: mention nixos-option and nixos.org/nixos/options.html in manual Chapter 6
-Date: Sat, 18 Jan 2020 00:57:06 +0000
-Message-ID: <77959.c575848831@nixpkgs.nixlore.dev>
-In-Reply-To: <77959@nixpkgs.nixlore.dev>
-References: <77959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Backport: Ceph 14.2.6
+Date: Sat, 18 Jan 2020 01:14:58 +0000
+Message-ID: <77605.merged.1579310098@nixpkgs.nixlore.dev>
+In-Reply-To: <77605@nixpkgs.nixlore.dev>
+References: <77605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77959#issuecomment-575848831
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77605
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/programs-foo-enable-true-vs-systempackages-foo-is-confusing/5534/7
+Merged into release-19.09 as 63a3564987d35ffc80ae8be627d6f30e7d997ba1.
