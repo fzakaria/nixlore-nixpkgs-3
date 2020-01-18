@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: 1.03.0 -> 1.04.1
-Date: Sat, 18 Jan 2020 03:06:18 +0000
-Message-ID: <77915.merged.1579316778@nixpkgs.nixlore.dev>
-In-Reply-To: <77915@nixpkgs.nixlore.dev>
-References: <77915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.seqnmf: init at 0.1.2
+Date: Sat, 18 Jan 2020 03:07:01 +0000
+Message-ID: <77874.rc368201977@nixpkgs.nixlore.dev>
+In-Reply-To: <77874.patch.73f96037c749@nixpkgs.nixlore.dev>
+References: <77874@nixpkgs.nixlore.dev> <77874.patch.73f96037c749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77915
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77874#discussion_r368201977
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c438ce12a858f24c1a2479213eaab751da45fa50.
+> diff --git a/pkgs/development/python-modules/seqnmf/default.nix b/pkgs/development/python-modules/seqnmf/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    numpy
+> +    matplotlib
+> +    scipy
+> +    seaborn
+> +  ];
+> +
+> +  # no tests
+> +  doCheck=false;
+
+looking at https://github.com/ejolly/seqnmf, it looks like they don't have any tests, and haven't had an update in 18+ months :(
