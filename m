@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uberwriter: init at 2019-11-29 (and update dependency pypandoc to unstable)
-Date: Sat, 18 Jan 2020 22:45:57 +0000
-Message-ID: <75840.c575945145@nixpkgs.nixlore.dev>
-In-Reply-To: <75840@nixpkgs.nixlore.dev>
-References: <75840@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 79: rubygems-2.7.7.tgz: 6 advisories
+Date: Sat, 18 Jan 2020 22:45:59 +0000
+Message-ID: <76026.c575945147@nixpkgs.nixlore.dev>
+In-Reply-To: <76026@nixpkgs.nixlore.dev>
+References: <76026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75840#issuecomment-575945145
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76026#issuecomment-575945147
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bennofs yeah sure, already had a good look into it, so it probably makes sense for me to do it
+19.03 is out of support - we don't backport security fixes there anymore.
