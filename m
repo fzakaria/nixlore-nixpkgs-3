@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kubernetes: allow configuring cfssl API server SANs
-Date: Sat, 18 Jan 2020 17:24:37 +0000
-Message-ID: <74094.c575920438@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 17:41:13 +0000
+Message-ID: <74094.c575921911@nixpkgs.nixlore.dev>
 In-Reply-To: <74094@nixpkgs.nixlore.dev>
 References: <74094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74094#issuecomment-575920438
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74094#issuecomment-575921911
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please squash commits
+Done
