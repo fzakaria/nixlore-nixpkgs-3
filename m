@@ -1,29 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luckybackup: init at 0.5.0
-Date: Sat, 18 Jan 2020 21:11:53 +0000
-Message-ID: <76682.rc368248786@nixpkgs.nixlore.dev>
-In-Reply-To: <76682.rc368224074@nixpkgs.nixlore.dev>
-References: <76682@nixpkgs.nixlore.dev> <76682.rc368224074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP grpc: fix static musl build
+Date: Sat, 18 Jan 2020 21:20:55 +0000
+Message-ID: <76877.rc368249189@nixpkgs.nixlore.dev>
+In-Reply-To: <76877.patch.273c56bbc310@nixpkgs.nixlore.dev>
+References: <76877@nixpkgs.nixlore.dev> <76877.patch.273c56bbc310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76682#discussion_r368248786
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76877#discussion_r368249189
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/luckybackup/default.nix b/pkgs/tools/backup/luckybackup/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +        menu/luckybackup-su.desktop menu/luckybackup.desktop \
-> +        menu/net.luckybackup.su.policy src/functions.cpp \
-> +        src/global.cpp src/scheduleDialog.cpp; do
-> +      substituteInPlace $File --replace "/usr" "$out"
-> +    done
-> +  '';
-> +
-> +  enableParallelBuilding = true;
+> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+> @@ -27,8 +29,9 @@ stdenv.mkDerivation rec {
+>        "-DgRPC_SSL_PROVIDER=package"
+>        "-DgRPC_PROTOBUF_PROVIDER=package"
+>        "-DgRPC_GFLAGS_PROVIDER=package"
+> -      "-DBUILD_SHARED_LIBS=ON"
+> +      "-DBUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}"
 
-@aanderse OK. 
-
-Something else?
+This should not be necessary since the `makeStaticLibraries` adapter appends `-DBUILD_SHARED_LIBS=OFF` already.
