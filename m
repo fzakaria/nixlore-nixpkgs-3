@@ -1,417 +1,356 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] gcc5: remove
-Date: Sat, 18 Jan 2020 16:03:41 +0000
-Message-ID: <77985.patch.79a567c883b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] xen: remove 4.5
+Date: Sat, 18 Jan 2020 16:03:42 +0000
+Message-ID: <77985.patch.10ad9fea9f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <77985@nixpkgs.nixlore.dev>
 References: <77985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985/commits/79a567c883b1a999fb51f795f2c7c1a7cd6e0be4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985/commits/10ad9fea9f4bdf3b86edcb383198a5f0a17d2002
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest gcc5 release was in 2017[1], doesn't build with glibc 2.30[2].
-
-[1] https://gcc.gnu.org/gcc-5/
-[2] https://hydra.nixos.org/build/110408216
+Depends on a fairly old gcc, marked as insecure for ~2 years.
 ---
- pkgs/development/compilers/gcc/5/default.nix | 328 -------------------
- pkgs/top-level/all-packages.nix              |  21 --
- pkgs/top-level/static.nix                    |   1 -
- 3 files changed, 350 deletions(-)
- delete mode 100644 pkgs/development/compilers/gcc/5/default.nix
+ pkgs/applications/virtualization/xen/4.5.nix  | 261 ------------------
+ .../virtualization/xen/packages.nix           |  53 +---
+ 2 files changed, 1 insertion(+), 313 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/xen/4.5.nix
 
-diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
+diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
 deleted file mode 100644
-index f68ddc81f81f..000000000000
---- a/pkgs/development/compilers/gcc/5/default.nix
+index af4721516eca..000000000000
+--- a/pkgs/applications/virtualization/xen/4.5.nix
 +++ /dev/null
-@@ -1,328 +0,0 @@
--{ stdenv, targetPackages, fetchurl, fetchpatch, noSysDirs
--, langC ? true, langCC ? true, langFortran ? false
--, langObjC ? stdenv.targetPlatform.isDarwin
--, langObjCpp ? stdenv.targetPlatform.isDarwin
--, langJava ? false
--, langGo ? false
--, profiledCompiler ? false
--, staticCompiler ? false
--, enableShared ? true
--, enableLTO ? true
--, texinfo ? null
--, perl ? null # optional, for texi2pod (then pod2man); required for Java
--, gmp, mpfr, libmpc, gettext, which
--, libelf                      # optional, for link-time optimizations (LTO)
--, isl ? null # optional, for the Graphite optimization framework.
--, zlib ? null, boehmgc ? null
--, zip ? null, unzip ? null, pkgconfig ? null
--, gtk2 ? null, libart_lgpl ? null
--, libX11 ? null, libXt ? null, libSM ? null, libICE ? null, libXtst ? null
--, libXrender ? null, xorgproto ? null
--, libXrandr ? null, libXi ? null
--, x11Support ? langJava
--, enableMultilib ? false
--, enablePlugin ? stdenv.hostPlatform == stdenv.buildPlatform # Whether to support user-supplied plug-ins
--, name ? "gcc"
--, libcCross ? null
--, threadsCross ? null # for MinGW
--, crossStageStatic ? false
--, # Strip kills static libs of other archs (hence no cross)
--  stripped ? stdenv.hostPlatform == stdenv.buildPlatform
--          && stdenv.targetPlatform == stdenv.hostPlatform
--, gnused ? null
--, cloog # unused; just for compat with gcc4, as we override the parameter on some places
--, buildPackages
--}:
+@@ -1,261 +0,0 @@
+-{ stdenv, callPackage, fetchurl, fetchpatch, fetchgit
+-, ocaml-ng
+-, withInternalQemu ? true
+-, withInternalTraditionalQemu ? true
+-, withInternalSeabios ? true
+-, withSeabios ? !withInternalSeabios, seabios ? null
+-, withInternalOVMF ? false # FIXME: tricky to build
+-, withOVMF ? false, OVMF
+-, withLibHVM ? true
 -
--assert langJava     -> zip != null && unzip != null
--                       && zlib != null && boehmgc != null
--                       && perl != null;  # for `--enable-java-home'
+-# qemu
+-, udev, pciutils, xorg, SDL, pixman, acl, glusterfs, spice-protocol, usbredir
+-, alsaLib
+-, ... } @ args:
 -
--# LTO needs libelf and zlib.
--assert libelf != null -> zlib != null;
--
--# Make sure we get GNU sed.
--assert stdenv.hostPlatform.isDarwin -> gnused != null;
--
--# The go frontend is written in c++
--assert langGo -> langCC;
--
--# threadsCross is just for MinGW
--assert threadsCross != null -> stdenv.targetPlatform.isWindows;
+-assert withInternalSeabios -> !withSeabios;
+-assert withInternalOVMF -> !withOVMF;
 -
 -with stdenv.lib;
--with builtins;
 -
--let majorVersion = "5";
--    version = "${majorVersion}.5.0";
+-# Patching XEN? Check the XSAs at
+-# https://xenbits.xen.org/xsa/
+-# and try applying all the ones we don't have yet.
 -
--    inherit (stdenv) buildPlatform hostPlatform targetPlatform;
--
--    patches =
--      [ ../use-source-date-epoch.patch ]
--      ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
--      ++ optional noSysDirs ../no-sys-dirs.patch
--      ++ optional langFortran ../gfortran-driving.patch
--      ++ optional (targetPlatform.libc == "musl") ../libgomp-dont-force-initial-exec.patch
--      ++ optional stdenv.hostPlatform.isMusl (fetchpatch {
--        url = https://raw.githubusercontent.com/richfelker/musl-cross-make/e84b1bd1fc12a3def33111ca6df522cd6e5ec361/patches/gcc-5.3.0/0001-musl.diff;
--        sha256 = "0pppbf8myi2kjhm3z3479ihn1cm60kycfv60gj8yy1bs0pl1qcfm";
--      })
--      ++ optional (!crossStageStatic && targetPlatform.isMinGW) (fetchpatch {
--        url = "https://raw.githubusercontent.com/lhmouse/MINGW-packages/${import ../common/mfcgthreads-patches-repo.nix}/mingw-w64-gcc-git/9000-gcc-${majorVersion}-branch-Added-mcf-thread-model-support-from-mcfgthread.patch";
--        sha256 = "074bl5n27d1ksa31pvzj4vd8xd46r118k0w94gdv3s1vydg7mah0";
--      });
--
--    javaEcj = fetchurl {
--      # The `$(top_srcdir)/ecj.jar' file is automatically picked up at
--      # `configure' time.
--
--      # XXX: Eventually we might want to take it from upstream.
--      url = "ftp://sourceware.org/pub/java/ecj-4.3.jar";
--      sha256 = "0jz7hvc0s6iydmhgh5h2m15yza7p2rlss2vkif30vm9y77m97qcx";
--    };
--
--    # Antlr (optional) allows the Java `gjdoc' tool to be built.  We want a
--    # binary distribution here to allow the whole chain to be bootstrapped.
--    javaAntlr = fetchurl {
--      url = https://www.antlr.org/download/antlr-4.4-complete.jar;
--      sha256 = "02lda2imivsvsis8rnzmbrbp8rh1kb8vmq4i67pqhkwz7lf8y6dz";
--    };
--
--    xlibs = [
--      libX11 libXt libSM libICE libXtst libXrender libXrandr libXi
--      xorgproto
--    ];
--
--    javaAwtGtk = langJava && x11Support;
--
--    /* Cross-gcc settings (build == host != target) */
--    crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
--    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
--    crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
--
--in
--
--# We need all these X libraries when building AWT with GTK.
--assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
--
--stdenv.mkDerivation ({
--  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
--  inherit version;
--
--  builder = ../builder.sh;
--
--  src = fetchurl {
--    url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
--    sha256 = "11zd1hgzkli3b2v70qsm2hyqppngd4616qc96lmm9zl2kl9yl32k";
--  };
--
--  inherit patches;
--
--  outputs = [ "out" "lib" "man" "info" ];
--  setOutputFlags = false;
--  NIX_NO_SELF_RPATH = true;
--
--  libc_dev = stdenv.cc.libc_dev;
--
--  hardeningDisable = [ "format" "pie" ];
--
--  # This should kill all the stdinc frameworks that gcc and friends like to
--  # insert into default search paths.
--  prePatch = stdenv.lib.optionalString hostPlatform.isDarwin ''
--    substituteInPlace gcc/config/darwin-c.c \
--      --replace 'if (stdinc)' 'if (0)'
--
--    substituteInPlace libgcc/config/t-slibgcc-darwin \
--      --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name $lib/lib/\$(SHLIB_INSTALL_NAME)"
--
--    substituteInPlace libgfortran/configure \
--      --replace "-install_name \\\$rpath/\\\$soname" "-install_name $lib/lib/\\\$soname"
--  '';
--
--  postPatch =
--    if targetPlatform != hostPlatform || stdenv.cc.libc != null then
--      # On NixOS, use the right path to the dynamic linker instead of
--      # `/lib/ld*.so'.
--      let
--        libc = if libcCross != null then libcCross else stdenv.cc.libc;
--      in
--        (
--        '' echo "fixing the \`GLIBC_DYNAMIC_LINKER', \`UCLIBC_DYNAMIC_LINKER', and \`MUSL_DYNAMIC_LINKER' macros..."
--           for header in "gcc/config/"*-gnu.h "gcc/config/"*"/"*.h
--           do
--             grep -q _DYNAMIC_LINKER "$header" || continue
--             echo "  fixing \`$header'..."
--             sed -i "$header" \
--                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g' \
--                 -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
--           done
--        ''
--        + stdenv.lib.optionalString (targetPlatform.libc == "musl")
--        ''
--            sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
--        ''
--        )
--    else null;
--
--  inherit noSysDirs staticCompiler langJava crossStageStatic
--    libcCross crossMingw;
--
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ texinfo which gettext ]
--    ++ (optional (perl != null) perl)
--    ++ (optional javaAwtGtk pkgconfig);
--
--  # For building runtime libs
--  depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
--
--  buildInputs = [
--    gmp mpfr libmpc libelf
--    targetPackages.stdenv.cc.bintools # For linking code at run-time
--  ] ++ (optional (isl != null) isl)
--    ++ (optional (zlib != null) zlib)
--    ++ (optionals langJava [ boehmgc zip unzip ])
--    ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
--
--    # The builder relies on GNU sed (for instance, Darwin's `sed' fails with
--    # "-i may not be used with stdin"), and `stdenvNative' doesn't provide it.
--    ++ (optional hostPlatform.isDarwin gnused)
--    ;
--
--  depsTargetTarget = optional (!crossStageStatic && threadsCross != null) threadsCross;
--
--  NIX_LDFLAGS = stdenv.lib.optionalString  hostPlatform.isSunOS "-lm -ldl";
--
--  preConfigure = import ../common/pre-configure.nix {
--    inherit (stdenv) lib;
--    inherit version hostPlatform langJava langGo;
--  };
--
--  dontDisableStatic = true;
--
--  # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
--
--  configureFlags = import ../common/configure-flags.nix {
--    inherit
--      stdenv
--      targetPackages
--      crossStageStatic libcCross
--      version
--
--      gmp mpfr libmpc libelf isl
--
--      enableLTO
--      enableMultilib
--      enablePlugin
--      enableShared
--
--      langC
--      langCC
--      langFortran
--      langJava javaAwtGtk javaAntlr javaEcj
--      langGo
--      langObjC
--      langObjCpp
--      ;
--  };
--
--  targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
--
--  buildFlags = optional
--    (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
--    (if profiledCompiler then "profiledbootstrap" else "bootstrap");
--
--  dontStrip = !stripped;
--
--  doCheck = false; # requires a lot of tools, causes a dependency cycle for stdenv
--
--  installTargets = optional stripped "install-strip";
--
--  # https://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
--  ${if hostPlatform.system == "x86_64-solaris" then "CC" else null} = "gcc -m64";
--
--  # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
--  # library headers and binaries, regarless of the language being compiled.
--  #
--  # Note: When building the Java AWT GTK peer, the build system doesn't honor
--  # `--with-gmp' et al., e.g., when building
--  # `libjava/classpath/native/jni/java-math/gnu_java_math_GMP.c', so we just add
--  # them to $CPATH and $LIBRARY_PATH in this case.
--  #
--  # Likewise, the LTO code doesn't find zlib.
--  #
--  # Cross-compiling, we need gcc not to read ./specs in order to build the g++
--  # compiler (after the specs for the cross-gcc are created). Having
--  # LIBRARY_PATH= makes gcc read the specs from ., and the build breaks.
--
--  CPATH = optionals (targetPlatform == hostPlatform) (makeSearchPathOutput "dev" "include" ([]
--    ++ optional (zlib != null) zlib
--    ++ optional langJava boehmgc
--    ++ optionals javaAwtGtk xlibs
--    ++ optionals javaAwtGtk [ gmp mpfr ]
--  ));
--
--  LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath ([]
--    ++ optional (zlib != null) zlib
--    ++ optional langJava boehmgc
--    ++ optionals javaAwtGtk xlibs
--    ++ optionals javaAwtGtk [ gmp mpfr ]
--  ));
--
--  inherit
--    (import ../common/extra-target-flags.nix {
--      inherit stdenv crossStageStatic libcCross threadsCross;
--    })
--    EXTRA_TARGET_FLAGS
--    EXTRA_TARGET_LDFLAGS
--    ;
--
--  passthru = {
--    inherit langC langCC langObjC langObjCpp langFortran langGo version;
--    isGNU = true;
--  };
--
--  enableParallelBuilding = true;
--  inherit enableMultilib;
--
--  inherit (stdenv) is64bit;
--
--  meta = {
--    homepage = https://gcc.gnu.org/;
--    license = stdenv.lib.licenses.gpl3Plus;  # runtime support libraries are typically LGPLv3+
--    description = "GNU Compiler Collection, version ${version}"
--      + (if stripped then "" else " (with debugging info)");
--
--    longDescription = ''
--      The GNU Compiler Collection includes compiler front ends for C, C++,
--      Objective-C, Fortran, OpenMP for C/C++/Fortran, Java, and Ada, as well
--      as libraries for these languages (libstdc++, libgcj, libgomp,...).
--
--      GCC development is a part of the GNU Project, aiming to improve the
--      compiler used in the GNU system including the GNU/Linux variant.
--    '';
--
--    maintainers = with stdenv.lib.maintainers; [ peti ];
--
--    platforms =
--      stdenv.lib.platforms.linux ++
--      stdenv.lib.platforms.freebsd ++
--      stdenv.lib.platforms.illumos ++
--      stdenv.lib.platforms.darwin;
--    badPlatforms = [ "x86_64-darwin" ];
--  };
--}
--
--// optionalAttrs (targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt" && crossStageStatic) {
--  makeFlags = [ "all-gcc" "all-target-libgcc" ];
--  installTargets = "install-gcc install-target-libgcc";
--}
--
--// optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
--)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 45a36cddcd27..af29f8be1e7f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7949,7 +7949,6 @@ in
-   };
- 
-   gcc49Stdenv = overrideCC gccStdenv buildPackages.gcc49;
--  gcc5Stdenv = overrideCC gccStdenv buildPackages.gcc5;
-   gcc6Stdenv = overrideCC gccStdenv buildPackages.gcc6;
-   gcc7Stdenv = overrideCC gccStdenv buildPackages.gcc7;
-   gcc8Stdenv = overrideCC gccStdenv buildPackages.gcc8;
-@@ -8067,18 +8066,6 @@ in
-     cloog = if !stdenv.isDarwin then cloog_0_18_0 else null;
-   }));
- 
--  gcc5 = lowPrio (wrapCC (callPackage ../development/compilers/gcc/5 {
--    inherit noSysDirs;
--
--    # PGO seems to speed up compilation by gcc by ~10%, see #445 discussion
--    profiledCompiler = with stdenv; (!isDarwin && (isi686 || isx86_64));
--
--    libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross else null;
--
--    isl = if !stdenv.isDarwin then isl_0_14 else null;
--  }));
--
-   gcc6 = lowPrio (wrapCC (callPackage ../development/compilers/gcc/6 {
-     inherit noSysDirs;
- 
-@@ -8157,14 +8144,6 @@ in
-     profiledCompiler = false;
-   });
- 
--  gfortran5 = wrapCC (gcc5.cc.override {
--    name = "gfortran";
--    langFortran = true;
--    langCC = false;
--    langC = false;
--    profiledCompiler = false;
+-let
+-  xsaPatch = { name , sha256 }: (fetchpatch {
+-    url = "https://xenbits.xen.org/xsa/xsa${name}.patch";
+-    inherit sha256;
 -  });
 -
-   gfortran6 = wrapCC (gcc6.cc.override {
-     name = "gfortran";
-     langFortran = true;
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 3dd539e03a72..0de1db7d99b3 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -88,7 +88,6 @@ self: super: let
- in {
-   stdenv = foldl (flip id) super.stdenv staticAdapters;
-   gcc49Stdenv = foldl (flip id) super.gcc49Stdenv staticAdapters;
--  gcc5Stdenv = foldl (flip id) super.gcc5Stdenv staticAdapters;
-   gcc6Stdenv = foldl (flip id) super.gcc6Stdenv staticAdapters;
-   gcc7Stdenv = foldl (flip id) super.gcc7Stdenv staticAdapters;
-   gcc8Stdenv = foldl (flip id) super.gcc8Stdenv staticAdapters;
+-  qemuDeps = [
+-    udev pciutils xorg.libX11 SDL pixman acl glusterfs spice-protocol usbredir
+-    alsaLib
+-  ];
+-
+-  xsa = import ./xsa-patches.nix { inherit fetchpatch; };
+-in
+-
+-callPackage (import ./generic.nix (rec {
+-  version = "4.5.5";
+-
+-  meta = {
+-    knownVulnerabilities = [ "Security support ended in January 2018" ];
+-  };
+-
+-  src = fetchurl {
+-    url = "https://downloads.xenproject.org/release/xen/${version}/xen-${version}.tar.gz";
+-    sha256 = "1y74ms4yc3znf8jc3fgyq94va2y0pf7jh8m9pfqnpgklywqnw8g2";
+-  };
+-
+-  # Sources needed to build tools and firmwares.
+-  xenfiles = optionalAttrs withInternalQemu {
+-    qemu-xen = {
+-      src = fetchgit {
+-        url = https://xenbits.xen.org/git-http/qemu-xen.git;
+-        rev = "refs/tags/qemu-xen-${version}";
+-        sha256 = "014s755slmsc7xzy7qhk9i3kbjr2grxb5yznjp71dl6xxfvnday2";
+-      };
+-      buildInputs = qemuDeps;
+-      patches = [
+-        (xsaPatch {
+-          name = "197-4.5-qemuu";
+-          sha256 = "09gp980qdlfpfmxy0nk7ncyaa024jnrpzx9gpq2kah21xygy5myx";
+-        })
+-        (xsaPatch {
+-          name = "208-qemuu-4.7";
+-          sha256 = "0z9b1whr8rp2riwq7wndzcnd7vw1ckwx0vbk098k2pcflrzppgrb";
+-        })
+-        (xsaPatch {
+-          name = "209-qemuu/0001-display-cirrus-ignore-source-pitch-value-as-needed-i";
+-          sha256 = "1xvxzsrsq05fj6szjlpbgg4ia3cw54dn5g7xzq1n1dymbhv606m0";
+-        })
+-        (xsaPatch {
+-          name = "209-qemuu/0002-cirrus-add-blit_is_unsafe-call-to-cirrus_bitblt_cput";
+-          sha256 = "0avxqs9922qjfsxxlk7bh10432a526j2yyykhags8dk1bzxkpxwv";
+-        })
+-        (xsaPatch {
+-          name = "211-qemuu-4.6";
+-          sha256 = "1g090xs8ca8676vyi78b99z5yjdliw6mxkr521b8kimhf8crx4yg";
+-        })
+-        (xsaPatch {
+-          name = "216-qemuu-4.5";
+-          sha256 = "0nh5akbal93czia1gh1pzvwq7gc4zwiyr1hbyk1m6wwdmqv6ph61";
+-        })
+-      ];
+-      meta.description = "Xen's fork of upstream Qemu";
+-    };
+-  } // optionalAttrs withInternalTraditionalQemu {
+-    qemu-xen-traditional = {
+-      src = fetchgit {
+-        url = https://xenbits.xen.org/git-http/qemu-xen-traditional.git;
+-        rev = "refs/tags/xen-${version}";
+-        sha256 = "0n0ycxlf1wgdjkdl8l2w1i0zzssk55dfv67x8i6b2ima01r0k93r";
+-      };
+-      buildInputs = qemuDeps;
+-      patches = [
+-        (xsaPatch {
+-          name = "197-4.5-qemut";
+-          sha256 = "17l7npw00gyhqzzaqamwm9cawfvzm90zh6jjyy95dmqbh7smvy79";
+-        })
+-        (xsaPatch {
+-          name = "199-trad";
+-          sha256 = "0dfw6ciycw9a9s97sbnilnzhipnzmdm9f7xcfngdjfic8cqdcv42";
+-        })
+-        (xsaPatch {
+-          name = "208-qemut";
+-          sha256 = "0960vhchixp60j9h2lawgbgzf6mpcdk440kblk25a37bd6172l54";
+-        })
+-        (xsaPatch {
+-          name = "209-qemut";
+-          sha256 = "1hq8ghfzw6c47pb5vf9ngxwgs8slhbbw6cq7gk0nam44rwvz743r";
+-        })
+-        (xsaPatch {
+-          name = "211-qemut-4.5";
+-          sha256 = "1z3phabvqmxv4b5923fx63hwdg4v1fnl15zbl88873ybqn0hp50f";
+-        })
+-      ];
+-      postPatch = ''
+-        substituteInPlace xen-hooks.mak \
+-          --replace /usr/include/pci ${pciutils}/include/pci
+-      '';
+-      meta.description = "Xen's fork of upstream Qemu that uses old device model";
+-    };
+-  } // optionalAttrs withInternalSeabios {
+-    "firmware/seabios-dir-remote" = {
+-      src = fetchgit {
+-        url = https://xenbits.xen.org/git-http/seabios.git;
+-        rev = "e51488c5f8800a52ac5c8da7a31b85cca5cc95d2";
+-        #rev = "rel-1.7.5";
+-        sha256 = "0jk54ybhmw97pzyhpm6jr2x99f702kbn0ipxv5qxcbynflgdazyb";
+-      };
+-      patches = [ ./0000-qemu-seabios-enable-ATA_DMA.patch ];
+-      meta.description = "Xen's fork of Seabios";
+-    };
+-  } // optionalAttrs withInternalOVMF {
+-    "firmware/ovmf-dir-remote" = {
+-      src = fetchgit {
+-        url = https://xenbits.xen.org/git-http/ovmf.git;
+-        rev = "cb9a7ebabcd6b8a49dc0854b2f9592d732b5afbd";
+-        sha256 = "07zmdj90zjrzip74fvd4ss8n8njk6cim85s58mc6snxmqqv7gmcq";
+-      };
+-      meta.description = "Xen's fork of OVMF";
+-    };
+-  } // {
+-    # TODO: patch Xen to make this optional?
+-    "firmware/etherboot/ipxe.git" = {
+-      src = fetchgit {
+-        url = https://git.ipxe.org/ipxe.git;
+-        rev = "9a93db3f0947484e30e753bbd61a10b17336e20e";
+-        sha256 = "1ga3h1b34q0cl9azj7j9nswn7mfcs3cgfjdihrm5zkp2xw2hpvr6";
+-      };
+-      meta.description = "Xen's fork of iPXE";
+-    };
+-  } // optionalAttrs withLibHVM {
+-    xen-libhvm-dir-remote = {
+-      src = fetchgit {
+-        name = "xen-libhvm";
+-        url = https://github.com/ts468/xen-libhvm;
+-        rev = "442dcc4f6f4e374a51e4613532468bd6b48bdf63";
+-        sha256 = "9ba97c39a00a54c154785716aa06691d312c99be498ebbc00dc3769968178ba8";
+-      };
+-      buildPhase = ''
+-        make
+-        cd biospt
+-        cc -Wall -g -D_LINUX -Wstrict-prototypes biospt.c -o biospt -I../libhvm -L../libhvm -lxenhvm
+-      '';
+-      installPhase = ''
+-        make install
+-        cp biospt/biospt $out/bin/
+-      '';
+-      meta = {
+-        description = ''
+-          Helper library for reading ACPI and SMBIOS firmware values
+-          from the host system for use with the HVM guest firmware
+-          pass-through feature in Xen'';
+-        license = licenses.bsd2;
+-      };
+-    };
+-  };
+-
+-  configureFlags = []
+-    ++ optional (!withInternalQemu) "--with-system-qemu" # use qemu from PATH
+-    ++ optional (withInternalTraditionalQemu) "--enable-qemu-traditional"
+-    ++ optional (!withInternalTraditionalQemu) "--disable-qemu-traditional"
+-
+-    ++ optional (withSeabios) "--with-system-seabios=${seabios}"
+-    ++ optional (!withInternalSeabios && !withSeabios) "--disable-seabios"
+-
+-    ++ optional (withOVMF) "--with-system-ovmf=${OVMF.fd}/FV/OVMF.fd"
+-    ++ optional (withInternalOVMF) "--enable-ovmf";
+-
+-  patches = with xsa; flatten [
+-    ./0001-libxl-Spice-image-compression-setting-support-for-up.patch
+-    ./0002-libxl-Spice-streaming-video-setting-support-for-upst.patch
+-    ./0003-Add-qxl-vga-interface-support-for-upstream-qem.patch
+-    XSA_190
+-    XSA_191
+-    XSA_192
+-    XSA_193
+-    XSA_195
+-    XSA_196
+-    XSA_198
+-    XSA_200
+-    XSA_202_45
+-    XSA_204_45
+-    XSA_206_45
+-    XSA_207
+-    XSA_212
+-    XSA_213_45
+-    XSA_214
+-    XSA_215
+-    XSA_217_45
+-    XSA_218_45
+-    XSA_219_45
+-    XSA_220_45
+-    XSA_221
+-    XSA_222_45
+-    XSA_223
+-    XSA_224_45
+-    XSA_227_45
+-    XSA_230
+-    XSA_231_45
+-    XSA_232
+-    XSA_233
+-    XSA_234_45
+-    XSA_235_45
+-    XSA_236_45
+-    XSA_237_45
+-    XSA_238_45
+-    XSA_239_45
+-    XSA_240_45
+-    XSA_241
+-    XSA_242
+-    XSA_243_45
+-    XSA_244_45
+-    XSA_245
+-    XSA_246_45
+-    XSA_247_45
+-    XSA_248_45
+-    XSA_249
+-    XSA_250_45
+-    XSA_251_45
+-  ];
+-
+-  # Fix build on Glibc 2.24.
+-  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+-
+-  postPatch = ''
+-    # Avoid a glibc >= 2.25 deprecation warnings that get fatal via -Werror.
+-    sed 1i'#include <sys/sysmacros.h>' \
+-      -i tools/blktap2/control/tap-ctl-allocate.c \
+-      -i tools/libxl/libxl_device.c
+-  '';
+-
+-  passthru = {
+-    qemu-system-i386 = if withInternalQemu
+-      then "lib/xen/bin/qemu-system-i386"
+-      else throw "this xen has no qemu builtin";
+-  };
+-
+-})) ({ ocamlPackages = ocaml-ng.ocamlPackages_4_02; } // args)
+diff --git a/pkgs/applications/virtualization/xen/packages.nix b/pkgs/applications/virtualization/xen/packages.nix
+index 791a3b91818a..e30006fbcc1a 100644
+--- a/pkgs/applications/virtualization/xen/packages.nix
++++ b/pkgs/applications/virtualization/xen/packages.nix
+@@ -1,62 +1,11 @@
+ { callPackage
+-, stdenv, overrideCC, gcc49
++, stdenv, overrideCC
+ }:
+ 
+ # TODO(@oxij) on new Xen version: generalize this to generate [vanilla slim
+ # light] for each ./<version>.nix.
+ 
+ rec {
+-
+-  xen_4_5-vanilla = callPackage ./4.5.nix {
+-    # At the very least included seabios and etherboot need gcc49,
+-    # so we have to build all of it with gcc49.
+-    stdenv = overrideCC stdenv gcc49;
+-
+-    meta = {
+-      description = "vanilla";
+-      longDescription = ''
+-        Vanilla version of Xen. Uses forks of Qemu and Seabios bundled
+-        with Xen. This gives vanilla experince, but wastes space and
+-        build time: typical NixOS setup that runs lots of VMs will
+-        build three different versions of Qemu when using this (two
+-        forks and upstream).
+-      '';
+-    };
+-  };
+-
+-  xen_4_5-slim = xen_4_5-vanilla.override {
+-    withInternalQemu = false;
+-    withInternalTraditionalQemu = true;
+-    withInternalSeabios = false;
+-    withSeabios = true;
+-
+-    meta = {
+-      description = "slim";
+-      longDescription = ''
+-        Slimmed-down version of Xen that reuses nixpkgs packages as
+-        much as possible. Different parts may get out of sync, but
+-        this builds faster and uses less space than vanilla. Use with
+-        `qemu_xen` from nixpkgs.
+-      '';
+-    };
+-  };
+-
+-  xen_4_5-light = xen_4_5-vanilla.override {
+-    withInternalQemu = false;
+-    withInternalTraditionalQemu = false;
+-    withInternalSeabios = false;
+-    withSeabios = true;
+-
+-    meta = {
+-      description = "light";
+-      longDescription = ''
+-        Slimmed-down version of Xen without `qemu-traditional` (you
+-        don't need it if you don't know what it is). Use with
+-        `qemu_xen-light` from nixpkgs.
+-      '';
+-    };
+-  };
+-
+   xen_4_8-vanilla = callPackage ./4.8.nix {
+     meta = {
+       description = "vanilla";
