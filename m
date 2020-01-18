@@ -1,20 +1,17 @@
-From: "trusktr" <trusktr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TODO: mention nixos-option and nixos.org/nixos/options.html in manual Chapter 6
-Date: Sat, 18 Jan 2020 00:51:36 +0000
-Message-ID: <77959@nixpkgs.nixlore.dev>
+Subject: Re: TODO: mention nixos-option and nixos.org/nixos/options.html in manual Chapter 6
+Date: Sat, 18 Jan 2020 00:57:06 +0000
+Message-ID: <77959.c575848831@nixpkgs.nixlore.dev>
+In-Reply-To: <77959@nixpkgs.nixlore.dev>
+References: <77959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77959
-X-GitHub-Login: trusktr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77959#issuecomment-575848831
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should mention in nixos manual Chapter 6 that options can be dicovered with `nix-option` and http://nixos.org/nixos/options.html. It will help newbs learn how to discover packages more easily.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-As a new user, I was sticking everything I wanted inside of the `systemPackages` array, and I didn't not realize that `programs.foo.enable` is a better route to take because it configures many things automatically. For example, `programs.zsh.enable = true` results in `nix-zsh-completions` also being installed as well as features enabled, while writing `environment.systemPackages = [pkgs.zsh]` does not.
-
-This will be helpful to new users.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/77959
+https://discourse.nixos.org/t/programs-foo-enable-true-vs-systempackages-foo-is-confusing/5534/7
