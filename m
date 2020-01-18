@@ -1,19 +1,32 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "bailey-busc" <bailey-busc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
-Date: Sat, 18 Jan 2020 19:33:26 +0000
-Message-ID: <77853.c575931474@nixpkgs.nixlore.dev>
-In-Reply-To: <77853@nixpkgs.nixlore.dev>
-References: <77853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains-mono: init at 1.0.0
+Date: Sat, 18 Jan 2020 19:40:11 +0000
+Message-ID: <77990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-575931474
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77990
+X-GitHub-Login: bailey-busc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anderslundstedt 
+###### Motivation for this change
+Introduce JetBrains Mono font.
 
-When you are spotifyd, is there sound coming out of your raspberry pi (or speaker that is connected to it)?
+###### Things done
 
-Because I don't think the problem has anything to do with controlling spotifyd.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/77990
+base-commit: aa92851f778defaf0a3eba297a3946134e3738dc
