@@ -1,23 +1,17 @@
-From: "delan" <delan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Godot: Packaging a Godot binary and running it only displays a gray window.
-Date: Wed, 06 Nov 2019 09:32:19 +0000
-Message-ID: <21743.c550225570@nixpkgs.nixlore.dev>
-In-Reply-To: <21743@nixpkgs.nixlore.dev>
-References: <21743@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Graphical installer for NixOS
+Date: Sat, 18 Jan 2020 16:12:27 +0000
+Message-ID: <21662.c575913343@nixpkgs.nixlore.dev>
+In-Reply-To: <21662@nixpkgs.nixlore.dev>
+References: <21662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21743#issuecomment-550225570
-X-GitHub-Login: delan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-575913343
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this issue when trying to play [Hardcoded](https://yoplatz.itch.io/hardcodeddemo) after [following the usual patchelf process](https://nixos.wiki/wiki/Packaging/Binaries). @rzetterberg’s idea worked for me, though I didn’t bother writing a derivation, and I had no way to export the game because I’m not one of the authors.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-1. redownload the game to undo the changes made by patchelf
-2. chmod +x path/to/game
-3. steam-run path/to/game
-
-![Screenshot_at_2019-11-06-19-53-52](https://user-images.githubusercontent.com/465303/68286035-7c7f3680-00d4-11ea-947a-5d584145b0a0.png)
-
-![Screenshot_at_2019-11-06-20-24-41](https://user-images.githubusercontent.com/465303/68286040-7ee19080-00d4-11ea-8d95-595ba813ee48.png)
+https://discourse.nixos.org/t/is-anyone-working-on-a-gui-tool-to-manage-packages/5540/4
