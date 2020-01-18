@@ -1,31 +1,38 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] configuration-ghc-8.2.x: use default llvmPackages
-Date: Sat, 18 Jan 2020 18:24:52 +0000
-Message-ID: <77989.patch.668b3e7de49a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] rdedup: use default clang version
+Date: Sat, 18 Jan 2020 18:24:53 +0000
+Message-ID: <77989.patch.2d8d2c3fb8f4@nixpkgs.nixlore.dev>
 In-Reply-To: <77989@nixpkgs.nixlore.dev>
 References: <77989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989/commits/668b3e7de49a6e57440e855c6ea37692c37d1638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989/commits/2d8d2c3fb8f472ea1ea0e9d259f79c5f62f56a1e
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/backup/rdedup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-index 8e796aa3f1fd..045c5dc1e5b1 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-@@ -5,7 +5,7 @@ with haskellLib;
- self: super: {
+diff --git a/pkgs/tools/backup/rdedup/default.nix b/pkgs/tools/backup/rdedup/default.nix
+index bd5c10ea122c..29204417b224 100644
+--- a/pkgs/tools/backup/rdedup/default.nix
++++ b/pkgs/tools/backup/rdedup/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, rustPlatform, pkgconfig, openssl, libsodium
+-, llvmPackages, clang_39, lzma
++, llvmPackages, clang, lzma
+ , Security }:
  
-   # Suitable LLVM version.
--  llvmPackages = pkgs.llvmPackages_39;
-+  llvmPackages = pkgs.llvmPackages;
+ rustPlatform.buildRustPackage rec {
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+     ./v3.1.1-fix-Cargo.lock.patch
+   ];
  
-   # Disable GHC 8.2.x core libraries.
-   array = null;
+-  nativeBuildInputs = [ pkgconfig llvmPackages.libclang clang_39 ];
++  nativeBuildInputs = [ pkgconfig llvmPackages.libclang clang ];
+   buildInputs = [ openssl libsodium lzma ]
+     ++ (stdenv.lib.optional stdenv.isDarwin Security);
+ 
