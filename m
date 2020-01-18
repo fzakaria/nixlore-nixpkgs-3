@@ -1,20 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
-Date: Sat, 18 Jan 2020 21:19:23 +0000
-Message-ID: <77752.c575939351@nixpkgs.nixlore.dev>
-In-Reply-To: <77752@nixpkgs.nixlore.dev>
-References: <77752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: dracut: init at 049
+Date: Sat, 18 Jan 2020 21:25:30 +0000
+Message-ID: <77868.rc368249370@nixpkgs.nixlore.dev>
+In-Reply-To: <77868.patch.d617657371f2@nixpkgs.nixlore.dev>
+References: <77868@nixpkgs.nixlore.dev> <77868.patch.d617657371f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-575939351
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77868#discussion_r368249370
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arcnmx 
-That's great. But it's not easy to build two packages with features on using a single cargo command. I read the docs of rust-analyzer, and the binary `ra_cli` is development-only and seems just for benchmarks. To make it easy, I just build the language server `ra_lsp_server`.
-Also, it builds on darwin now.
+> diff --git a/pkgs/os-specific/linux/dracut/default.nix b/pkgs/os-specific/linux/dracut/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +, lz4
+> +, lzop
+> +, zstd
+> +, xz
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "dracut";
 
-@jonringer 
-Splitted.
+why name and not pname?
