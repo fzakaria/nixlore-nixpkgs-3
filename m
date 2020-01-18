@@ -1,27 +1,15 @@
 From: "101100" <101100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quodlibet: fix tests
-Date: Sat, 18 Jan 2020 17:36:22 +0000
-Message-ID: <77796.rc368238584@nixpkgs.nixlore.dev>
-In-Reply-To: <77796.rc368189562@nixpkgs.nixlore.dev>
-References: <77796@nixpkgs.nixlore.dev> <77796.rc368189562@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 17:36:51 +0000
+Message-ID: <77796.c575921528@nixpkgs.nixlore.dev>
+In-Reply-To: <77796@nixpkgs.nixlore.dev>
+References: <77796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77796#discussion_r368238584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77796#issuecomment-575921528
 X-GitHub-Login: 101100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-> @@ -35,11 +35,11 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->      runHook preCheck
-> -    env XDG_DATA_DIRS="$out/share:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS" \
-> +    env XDG_DATA_DIRS="$out/share:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_ICON_DIRS:$XDG_DATA_DIRS" \
->        HOME=$(mktemp -d) \
->        xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
->          --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-> -        py.test${stdenv.lib.optionalString (xineBackend || !withGstPlugins) " --ignore=tests/plugin/test_replaygain.py"}
-> +        py.test ${stdenv.lib.optionalString (xineBackend || !withGstPlugins) " --ignore=tests/plugin/test_replaygain.py"} --ignore=tests/quality --ignore=tests/test_operon.py
-
-...and done.
+@GrahamcOfBorg build quodlibet quodlibet-full quodlibet-xine quodlibet-xine-full quodlibet-without-gst-plugins
