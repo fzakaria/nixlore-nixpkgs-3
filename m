@@ -1,26 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sslh: make it possible (and the default) to listen on ipv6, plus regression test
-Date: Sat, 18 Jan 2020 14:18:36 +0000
-Message-ID: <77982.rc368229196@nixpkgs.nixlore.dev>
-In-Reply-To: <77982.rc368228044@nixpkgs.nixlore.dev>
-References: <77982@nixpkgs.nixlore.dev> <77982.rc368228044@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jan 2020 14:21:41 +0000
+Message-ID: <77982.r344945589@nixpkgs.nixlore.dev>
+In-Reply-To: <77982@nixpkgs.nixlore.dev>
+References: <77982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#discussion_r368229196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#pullrequestreview-344945589
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/sslh.nix b/nixos/modules/services/networking/sslh.nix
-> @@ -56,9 +60,9 @@ in
->        };
->  
->        listenAddress = mkOption {
-> -        type = types.str;
-> -        default = "0.0.0.0";
-> -        description = "Listening address or hostname.";
-> +        type = types.coercedTo types.str singleton (types.listOf types.str);
-> +        default = [ "0.0.0.0" "[::]" ];
-
-https://github.com/yrutschle/sslh/pull/161
+At any rate, lgtm but the option needs to be renamed to indicate it is a list.
