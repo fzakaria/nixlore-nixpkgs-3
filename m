@@ -1,21 +1,23 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker: explicitly load kernel modules
-Date: Sat, 18 Jan 2020 17:11:21 +0000
-Message-ID: <76487.c575919237@nixpkgs.nixlore.dev>
-In-Reply-To: <76487@nixpkgs.nixlore.dev>
-References: <76487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qpaeq: init at 13.0
+Date: Sat, 18 Jan 2020 23:25:02 +0000
+Message-ID: <76321.c575947672@nixpkgs.nixlore.dev>
+In-Reply-To: <76321@nixpkgs.nixlore.dev>
+References: <76321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76487#issuecomment-575919237
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76321#issuecomment-575947672
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it may be that veth is not the only one needed. 
+aarch64 fails with
 
-Yes, there probably are others needed but I don't know of a method to discover them. Most people aren't going to notice, even with `lockKernelModules` enabled, because they're loaded as side effects of other packages.
+```
+  0     0    0     0    0     0      0      0 --:--:--  0:00:31 --:--:--     0
+curl: (28) Failed to connect to www.freedesktop.org port 443: Connection timed out
+error: cannot download libinput-1.15.0.tar.xz from any mirror
+```
 
-> I would actually only load the modules if security.lockKernelModules is enabled. People might not use all kernel modules listed here. Or does this only white-list allowed modules instead of actually loading them?
-
-This does load them but the absence of this particular module breaks the most basic of docker usage so it needs to be loaded when the docker module is enabled.
+looks like it's just a network error, should work after restart
