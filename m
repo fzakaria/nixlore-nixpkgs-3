@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove myself from maintainers on some packages
-Date: Sun, 19 Jan 2020 17:18:55 +0000
-Message-ID: <78027.c576026112@nixpkgs.nixlore.dev>
-In-Reply-To: <78027@nixpkgs.nixlore.dev>
-References: <78027@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg Cannot load libcuda.so.1
+Date: Sun, 19 Jan 2020 17:19:14 +0000
+Message-ID: <77834.c576026132@nixpkgs.nixlore.dev>
+In-Reply-To: <77834@nixpkgs.nixlore.dev>
+References: <77834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78027#issuecomment-576026112
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77834#issuecomment-576026132
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivan Thank you for your work!
+@flokli what about the scenario where someone is not using nvidia for a display driver, but only for compute—do you know if this approach would still work? I wonder if better to just include CUDA in ffmpeg is better when NVENC is enabled
