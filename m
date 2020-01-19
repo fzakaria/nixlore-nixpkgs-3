@@ -1,10 +1,12 @@
-From: "mawis" <mawis@users.noreply.github.com>
+From: "Matthias Wimmer" <m@tthias.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rosegarden: add alsaLib as a dependency
-Date: Sun, 19 Jan 2020 13:49:15 +0000
-Message-ID: <78026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rosegarden: add alsaLib as a dependency
+Date: Sun, 19 Jan 2020 13:49:16 +0000
+Message-ID: <78026.patch.ebb3fa0f7c73@nixpkgs.nixlore.dev>
+In-Reply-To: <78026@nixpkgs.nixlore.dev>
+References: <78026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78026/commits/ebb3fa0f7c7365038a7393e6a5c90ea8e2614e13
 X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,24 +15,26 @@ Content-Transfer-Encoding: 8bit
 Without ALSA rosegarden will be built without MIDI support.
 
 Fixes #77988
-
-###### Motivation for this change
-Fixing that Rosegarden did not support MIDI, which is probably one of the most important features of Rosegarden.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78026
-base-commit: 5b5549393936d4ee0e3e8996e605dfccce70554a
+ pkgs/applications/audio/rosegarden/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/rosegarden/default.nix b/pkgs/applications/audio/rosegarden/default.nix
+index 7c4cefb6ba4b..aaceab6dc084 100644
+--- a/pkgs/applications/audio/rosegarden/default.nix
++++ b/pkgs/applications/audio/rosegarden/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, cmake, makedepend, perl, pkgconfig, qttools, wrapQtAppsHook
+-, dssi, fftwSinglePrec, ladspaH, ladspaPlugins, libjack2
++, dssi, fftwSinglePrec, ladspaH, ladspaPlugins, libjack2, alsaLib
+ , liblo, liblrdf, libsamplerate, libsndfile, lirc ? null, qtbase }:
+ 
+ stdenv.mkDerivation (rec {
+@@ -30,6 +30,7 @@ stdenv.mkDerivation (rec {
+     libsndfile
+     lirc
+     qtbase
++    alsaLib
+   ];
+ 
+   enableParallelBuilding = true;
