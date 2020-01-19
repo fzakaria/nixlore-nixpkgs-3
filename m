@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dotnet-sdk: Allow multiple packages
-Date: Sun, 19 Jan 2020 07:30:31 +0000
-Message-ID: <73262.c575975606@nixpkgs.nixlore.dev>
-In-Reply-To: <73262@nixpkgs.nixlore.dev>
-References: <73262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guake: add missing dependency on setuptools
+Date: Sun, 19 Jan 2020 13:07:44 +0000
+Message-ID: <73250.c576002870@nixpkgs.nixlore.dev>
+In-Reply-To: <73250@nixpkgs.nixlore.dev>
+References: <73250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#issuecomment-575975606
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73250#issuecomment-576002870
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-once #77961 gets merged, and I write up some documentation, the I'll probably backport this to 19.09 so they can use it as well
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/guake-failed-to-load-module-unity-gtk-module/5556/2
