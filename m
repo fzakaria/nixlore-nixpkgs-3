@@ -1,10 +1,12 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hplip: fix hplipWithPlugin
-Date: Sun, 19 Jan 2020 12:41:21 +0000
-Message-ID: <78023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hplip: fix hplipWithPlugin
+Date: Sun, 19 Jan 2020 12:41:22 +0000
+Message-ID: <78023.patch.002b38a71d72@nixpkgs.nixlore.dev>
+In-Reply-To: <78023@nixpkgs.nixlore.dev>
+References: <78023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78023/commits/002b38a71d722ae6cc1517569533c9243a6a2a50
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 The recent version bump to 3.19.12 does not have a corresponding plugin version
 This fixes it so hplipWithPlugin will install 3.19.6 instead
-
-###### Motivation for this change
-The update a few days ago broke hplipWithPlugin because the [most recent version of the plugin](https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/?C=M;O=D) does not match the most recent version of the driver.
-
-###### Things done
-made it use the last version if withPlugin is true
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78023
-base-commit: 50c3ac29ac04b79f3ff290ece687a767a6944b81
+ pkgs/misc/drivers/hplip/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+index a7e080ebce29..8a86ae44f164 100644
+--- a/pkgs/misc/drivers/hplip/default.nix
++++ b/pkgs/misc/drivers/hplip/default.nix
+@@ -12,11 +12,18 @@
+ let
+ 
+   name = "hplip-${version}";
+-  version = "3.19.12";
++  # 2020-01-19 - plugin for 3.19.12 does not exist at this time -- kiwi
++  # There is a long running issue where the plugin is not released with new versions so this happens often
++  # https://bugs.launchpad.net/hplip/+bug/1644932
++  version = if withPlugin
++    then "3.19.6"
++    else "3.19.12";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/hplip/${name}.tar.gz";
+-    sha256 = "0mdj0sqgfxjqa550adiw1gn4z9n6wcvn55slivgf0ndn5x89iwxp";
++    sha256 = if withPlugin
++      then "0vfnc6pg7wzs68qn5mlk3cyl969d8n55bydgydq2wzfikvpfvnpw"
++      else "0mdj0sqgfxjqa550adiw1gn4z9n6wcvn55slivgf0ndn5x89iwxp";
+   };
+ 
+   plugin = fetchurl {
