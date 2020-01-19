@@ -1,37 +1,33 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages/ssb-room: init at 1.1.2
-Date: Sun, 19 Jan 2020 17:56:55 +0000
-Message-ID: <78037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages/ssb-room: init at 1.1.2
+Date: Sun, 19 Jan 2020 17:56:56 +0000
+Message-ID: <78037.patch.28e98f29f447@nixpkgs.nixlore.dev>
+In-Reply-To: <78037@nixpkgs.nixlore.dev>
+References: <78037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78037/commits/28e98f29f447ce397e0c3b1e4c5e3aca44b9802d
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Add [ssb-room](https://github.com/staltz/ssb-room) package.
-
-###### Things done
-
-Ran the `./generate.sh` script after adding the package to `node-packages-v10.json`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @NinjaTrappeur
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78037
-base-commit: 76ab11518d867597956bfe758b96b011ce63eb26
+ .../node-packages/composition-v13.nix         |    2 +-
+ pkgs/development/node-packages/node-env.nix   |    2 +-
+ .../node-packages/node-packages-v10.json      |    1 +
+ .../node-packages/node-packages-v10.nix       | 7422 ++++++++---------
+ .../node-packages/node-packages-v12.nix       |  112 +-
+ .../node-packages/node-packages-v13.nix       |   90 +-
+ 6 files changed, 3805 insertions(+), 3824 deletions(-)
+
+[nixlore: this patch is 642893 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/composition-v13.nix b/pkgs/development/node-packages/composition-v13.nix
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v12.nix b/pkgs/development/node-packages/node-packages-v12.nix
+diff --git a/pkgs/development/node-packages/node-packages-v13.nix b/pkgs/development/node-packages/node-packages-v13.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/28e98f29f447ce397e0c3b1e4c5e3aca44b9802d.patch
