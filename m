@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: upgrade to 0.104.1, add support for zwave/zha adapters, add various python modules for components
-Date: Sun, 19 Jan 2020 08:22:41 +0000
-Message-ID: <77883.closed.1579422161@nixpkgs.nixlore.dev>
-In-Reply-To: <77883@nixpkgs.nixlore.dev>
-References: <77883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: 0.9.60 -> 0.9.62
+Date: Sun, 19 Jan 2020 08:35:14 +0000
+Message-ID: <77973.merged.1579422914@nixpkgs.nixlore.dev>
+In-Reply-To: <77973@nixpkgs.nixlore.dev>
+References: <77973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77883
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77973
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 47b445153529554771c1872d37976de404fc62fe.
