@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pycurl test multi_memory_mgmt_test.py fails on 19.09 upgrade
-Date: Sun, 19 Jan 2020 19:23:13 +0000
-Message-ID: <71975.closed.1579461793@nixpkgs.nixlore.dev>
-In-Reply-To: <71975@nixpkgs.nixlore.dev>
-References: <71975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pycurl: disable flakey memory tests
+Date: Sun, 19 Jan 2020 20:19:41 +0000
+Message-ID: <72039.c576042616@nixpkgs.nixlore.dev>
+In-Reply-To: <72039@nixpkgs.nixlore.dev>
+References: <72039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71975
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72039#issuecomment-576042616
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build python3Packages.pycurl
