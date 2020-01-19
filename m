@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] dotnetCorePackages updates and add missing netcore versions
-Date: Sun, 19 Jan 2020 22:30:31 +0000
-Message-ID: <77961.c576054694@nixpkgs.nixlore.dev>
-In-Reply-To: <77961@nixpkgs.nixlore.dev>
-References: <77961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
+Date: Sun, 19 Jan 2020 22:35:53 +0000
+Message-ID: <77578.c576055165@nixpkgs.nixlore.dev>
+In-Reply-To: <77578@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77961#issuecomment-576054694
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-576055165
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-passed locally for x86-64, merging
+Very nice writeup, thanks :-)
+
+We should also add a paragraph to the release notes, inside "other notable changes", saying we switched to lego, and that the TOS now need to be accepted.
