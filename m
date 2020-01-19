@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flux_led: init at v0.22
-Date: Sun, 19 Jan 2020 20:58:34 +0000
-Message-ID: <78013.rc368322252@nixpkgs.nixlore.dev>
-In-Reply-To: <78013.patch.0150bcf6493a@nixpkgs.nixlore.dev>
-References: <78013@nixpkgs.nixlore.dev> <78013.patch.0150bcf6493a@nixpkgs.nixlore.dev>
+Subject: Re: system.autoUpgrade causes high cpu and memory load
+Date: Sun, 19 Jan 2020 20:59:13 +0000
+Message-ID: <77971.c576046438@nixpkgs.nixlore.dev>
+In-Reply-To: <77971@nixpkgs.nixlore.dev>
+References: <77971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78013#discussion_r368322252
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77971#issuecomment-576046438
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flux-led/default.nix b/pkgs/development/python-modules/flux-led/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Danielhiversen";
-> +    repo = "flux_led";
-> +    rev = version;
-> +    sha256 = "1zgajlkhclyrqhkmivna4ha2lyvfpk5929s042gy59p7mzpkvjx7";
-> +  };
-> +
-> +  doCheck = true;
-
-default
-```suggestion
-```
+Yeah I would think you could just modify the `systemd.services.nixos-upgrade` service config and setup what you need.
