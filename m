@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Sun, 19 Jan 2020 23:01:56 +0000
-Message-ID: <77578.c576057456@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
+Date: Sun, 19 Jan 2020 23:04:55 +0000
+Message-ID: <77853.c576057757@nixpkgs.nixlore.dev>
+In-Reply-To: <77853@nixpkgs.nixlore.dev>
+References: <77853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-576057456
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-576057757
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And also that DNS Challenges are now possible.
+@anderslundstedt I think the issue is that playback with pulseaudio doesn't work otherwise, are you using the alsa backend? security wise it wouldn't be any different than running any other piece of software as your user.
