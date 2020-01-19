@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdvdnav: 6.0.0 -> 6.0.1
-Date: Sat, 18 Jan 2020 11:34:52 +0000
-Message-ID: <71665.merged.1579347292@nixpkgs.nixlore.dev>
-In-Reply-To: <71665@nixpkgs.nixlore.dev>
-References: <71665@nixpkgs.nixlore.dev>
+Subject: Re: pycurl test multi_memory_mgmt_test.py fails on 19.09 upgrade
+Date: Sun, 19 Jan 2020 19:23:11 +0000
+Message-ID: <71975.c576037459@nixpkgs.nixlore.dev>
+In-Reply-To: <71975@nixpkgs.nixlore.dev>
+References: <71975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71665
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71975#issuecomment-576037459
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ba889bdcbe0681b1c83c4cd9d06613ca9f87b6e8.
+Marking as duplicate of https://github.com/NixOS/nixpkgs/issues/77304
