@@ -1,64 +1,33 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.runway-python: 0.5.7 -> 0.5.9
-Date: Sun, 19 Jan 2020 16:53:05 +0000
-Message-ID: <78035.patch.cf81e06f01fa@nixpkgs.nixlore.dev>
-In-Reply-To: <78035@nixpkgs.nixlore.dev>
-References: <78035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] runwayml: 0.10.11 -> 0.10.20
+Date: Sun, 19 Jan 2020 16:55:15 +0000
+Message-ID: <78036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78035/commits/cf81e06f01fa9267f0bf5ccad0fb358e2df27da3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78036
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/runway-python/default.nix      | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/runway-python/default.nix b/pkgs/development/python-modules/runway-python/default.nix
-index 5c60b6379e93..fca11c100cf0 100644
---- a/pkgs/development/python-modules/runway-python/default.nix
-+++ b/pkgs/development/python-modules/runway-python/default.nix
-@@ -2,29 +2,38 @@
- , buildPythonPackage
- , fetchPypi
- , flask
-+, flask-compress
- , flask-cors
-+, flask-sockets
- , numpy
-+, scipy
- , pillow
- , gevent
- , wget
- , six
- , colorcet
-+, unidecode
-+, urllib3
- }:
- 
- buildPythonPackage rec {
-   pname = "runway-python";
--  version = "0.5.7";
-+  version = "0.5.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "06e0138cc4cf2ddb7304502f5c7b53269ce73679c5784c8d6b423db04d179c18";
-+    sha256 = "1d75c44008275213034977c75bc2dc6f419e7f11d087984e3faea1e0cf6da69d";
-   };
- 
--  propagatedBuildInputs = [ flask flask-cors numpy pillow gevent wget six colorcet ];
-+  propagatedBuildInputs = [ flask flask-compress flask-cors flask-sockets numpy scipy pillow gevent wget six colorcet unidecode urllib3 ];
- 
-   # tests are not packaged in the released tarball
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "runway"
-+  ];
-+
-   meta = {
-     description = "Helper library for creating Runway models";
-     homepage = https://github.com/runwayml/model-sdk;
+Update to latest stable.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78036
+base-commit: b1f7e20ca834f4b1ebf0df0da0ad2698ec65635f
