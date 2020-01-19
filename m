@@ -1,23 +1,19 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Sun, 19 Jan 2020 16:43:11 +0000
-Message-ID: <77578.rc368306886@nixpkgs.nixlore.dev>
-In-Reply-To: <77578.patch.769fbf92541d@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev> <77578.patch.769fbf92541d@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2020 16:44:37 +0000
+Message-ID: <77578.c576023075@nixpkgs.nixlore.dev>
+In-Reply-To: <77578@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r368306886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-576023075
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
-> @@ -7,7 +7,7 @@
->   <para>
->    NixOS supports automatic domain validation &amp; certificate retrieval and
->    renewal using the ACME protocol. This is currently only implemented by and
-> -  for Let's Encrypt. The alternative ACME client <literal>simp_le</literal> is
-> +  for Let's Encrypt. The alternative ACME client <literal>LEGo</literal> is
+Please expose `--key-type`, as its default might not work for everyone. Lego 3.2.0 looks like this:
 
-Where did you get that capitalisation from?
+>   --key-type value, -k value   Key type to use for private keys. Supported: rsa2048, rsa4096, rsa8192, ec256, ec384. (default: "ec384")
+
+Good job so far! Thanks for working on this.
