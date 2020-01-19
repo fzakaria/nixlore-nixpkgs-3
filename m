@@ -1,21 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocrmypdf: 9.2.0 -> 9.5.0
-Date: Sun, 19 Jan 2020 15:40:02 +0000
-Message-ID: <77494.rc368302895@nixpkgs.nixlore.dev>
-In-Reply-To: <77494.rc365650032@nixpkgs.nixlore.dev>
-References: <77494@nixpkgs.nixlore.dev> <77494.rc365650032@nixpkgs.nixlore.dev>
+Subject: Re: postgres ensurePermissions not working
+Date: Sun, 19 Jan 2020 17:03:47 +0000
+Message-ID: <77515.c576024793@nixpkgs.nixlore.dev>
+In-Reply-To: <77515@nixpkgs.nixlore.dev>
+References: <77515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77494#discussion_r368302895
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77515#issuecomment-576024793
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
-> @@ -70,8 +70,8 @@ in buildPythonApplication rec {
->  
->    postPatch = ''
->      substituteInPlace src/ocrmypdf/leptonica.py \
-
-@dtzWill poke ;-)
+Hi, @aanderse, really sorry not to follow up earlier. I apologize for not providing enough info.
+I can't share the whole NixOS configure because it is on our production server. 
+I believe the relevant part is what I have posted. 
+Maybe someone can post a working example for me to reproduce.
+Feel free to close it if there is not much to do at this moment. 
+Thank you very much!
