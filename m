@@ -1,31 +1,22 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] podman: add marsam to maintainers
-Date: Sun, 19 Jan 2020 00:25:27 +0000
-Message-ID: <78002.patch.d712be5f3edb@nixpkgs.nixlore.dev>
-In-Reply-To: <78002@nixpkgs.nixlore.dev>
-References: <78002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslinux: 2015-11-09 -> 2019-02-07
+Date: Sun, 19 Jan 2020 00:27:57 +0000
+Message-ID: <77703.r344969060@nixpkgs.nixlore.dev>
+In-Reply-To: <77703@nixpkgs.nixlore.dev>
+References: <77703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78002/commits/d712be5f3edbf84f1dc23124e3db1a8840307921
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77703#pullrequestreview-344969060
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 75bc85b745a7..dbd05e38d3fc 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -41,7 +41,7 @@ buildGoPackage rec {
-     homepage = https://podman.io/;
-     description = "A program for managing pods, containers and container images";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ vdemeester saschagrunert ];
-+    maintainers = with maintainers; [ vdemeester saschagrunert marsam ];
-     platforms = platforms.unix;
-   };
- }
+Oh, looks like your fixes as previously requested were lost. Compare with [the previous force push](https://github.com/NixOS/nixpkgs/commit/a2da91a90f2bbb25b891613b854cbfff4ca83f19). It's currently like the initial PR state.
+
+ * Version number has reverted.
+ * Revision has reverted.
+
+Likely trivial to fix :).
