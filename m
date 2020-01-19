@@ -1,31 +1,33 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: regenerate component-packages.nix (bravia-tv)
-Date: Sun, 19 Jan 2020 08:18:08 +0000
-Message-ID: <78014.patch.d0fabe4e424d@nixpkgs.nixlore.dev>
-In-Reply-To: <78014@nixpkgs.nixlore.dev>
-References: <78014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.getmac: init at 0.8.2
+Date: Sun, 19 Jan 2020 08:19:30 +0000
+Message-ID: <78015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78014/commits/d0fabe4e424d3ded5b31626d0ccf33447a778d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78015
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 22235bbd738d..070e7238bc6a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -86,7 +86,7 @@
-     "bme680" = ps: with ps; [ ]; # missing inputs: bme680 smbus-cffi
-     "bmw_connected_drive" = ps: with ps; [ ]; # missing inputs: bimmer_connected
-     "bom" = ps: with ps; [ ]; # missing inputs: bomradarloop
--    "braviatv" = ps: with ps; [ getmac]; # missing inputs: bravia-tv
-+    "braviatv" = ps: with ps; [ bravia-tv getmac];
-     "broadlink" = ps: with ps; [ broadlink];
-     "brother" = ps: with ps; [ ]; # missing inputs: brother
-     "brottsplatskartan" = ps: with ps; [ ]; # missing inputs: brottsplatskartan
+This is needed by home-assistant when the braviatv component is used.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78015
+base-commit: 21f74cc3aba4dd4c8540b35f8cd0873bef15a2d6
