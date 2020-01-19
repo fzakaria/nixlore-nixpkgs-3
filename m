@@ -1,15 +1,15 @@
-From: "blanky0230" <blanky0230@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add support for tuxedo-keyboard LED backlighting.
-Date: Sat, 18 Jan 2020 16:28:43 +0000
-Message-ID: <73885.c575915078@nixpkgs.nixlore.dev>
-In-Reply-To: <73885@nixpkgs.nixlore.dev>
-References: <73885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenmonitor: init at 1.3
+Date: Sun, 19 Jan 2020 15:24:12 +0000
+Message-ID: <73815.c576015612@nixpkgs.nixlore.dev>
+In-Reply-To: <73815@nixpkgs.nixlore.dev>
+References: <73815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73885#issuecomment-575915078
-X-GitHub-Login: blanky0230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73815#issuecomment-576015612
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @Infinisil wdyt? Please let me know if there's something more to do here :) Thank you!
+@filalex77 I've restricted the list of platforms to ``i686-linux`` and ``x86_64-linux``.
