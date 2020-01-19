@@ -1,27 +1,18 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
-Date: Sun, 19 Jan 2020 21:14:00 +0000
-Message-ID: <75680.rc368323336@nixpkgs.nixlore.dev>
-In-Reply-To: <75680.rc368226675@nixpkgs.nixlore.dev>
-References: <75680@nixpkgs.nixlore.dev> <75680.rc368226675@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2020 23:52:07 +0000
+Message-ID: <75680.c576061585@nixpkgs.nixlore.dev>
+In-Reply-To: <75680@nixpkgs.nixlore.dev>
+References: <75680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r368323336
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#issuecomment-576061585
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +      This module contains JavaScript bindings based on gobject-introspection.
-> +    '';
-> +
-> +    platforms = platforms.linux;
-> +    maintainers = [ maintainers.mkg20001 ];
-> +
-> +    knownVulnerabilities = [
-> +      "The runtime was extracted from Firefox 52, which EOL’d on September 5, 2018."
-
-What would whitelisting mean?
+Built with
+```
+ nix-build -E 'with (import ./. { config = { permittedInsecurePackages = ["spidermonkey-52.9.0" ];}; }); cinnamon.cjs'
+```
