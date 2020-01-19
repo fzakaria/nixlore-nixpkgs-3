@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] dotnetCorePackages updates and add missing netcore versions
-Date: Sun, 19 Jan 2020 20:39:00 +0000
-Message-ID: <77961.rc368320852@nixpkgs.nixlore.dev>
-In-Reply-To: <77961.rc368261325@nixpkgs.nixlore.dev>
-References: <77961@nixpkgs.nixlore.dev> <77961.rc368261325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facetimehd: unstable-2016-10-09 -> unstable-2019-12-10 for kernels > 4.8
+Date: Sun, 19 Jan 2020 20:44:40 +0000
+Message-ID: <77888.c576044918@nixpkgs.nixlore.dev>
+In-Reply-To: <77888@nixpkgs.nixlore.dev>
+References: <77888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77961#discussion_r368320852
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77888#issuecomment-576044918
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -215,7 +215,11 @@ in
->  
->    dotnetCorePackages = recurseIntoAttrs (callPackage ../development/compilers/dotnet {});
->  
-> -  dotnet-sdk = dotnetCorePackages.sdk_2_2;
-> +  dotnet-sdk = dotnetCorePackages.sdk_2_1;
-
-In another PR we can deal with the controversy of bumping dotnet-sdk to 3
+Thank you!
