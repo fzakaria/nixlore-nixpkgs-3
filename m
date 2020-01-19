@@ -1,23 +1,32 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] dotnetCorePackages updates and add missing netcore versions
-Date: Sun, 19 Jan 2020 02:46:33 +0000
-Message-ID: <77961.rc368261325@nixpkgs.nixlore.dev>
-In-Reply-To: <77961.patch.fefce7926469@nixpkgs.nixlore.dev>
-References: <77961@nixpkgs.nixlore.dev> <77961.patch.fefce7926469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pg_checksums: init at 1.0
+Date: Sun, 19 Jan 2020 02:54:15 +0000
+Message-ID: <78006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77961#discussion_r368261325
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78006
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -215,7 +215,11 @@ in
->  
->    dotnetCorePackages = recurseIntoAttrs (callPackage ../development/compilers/dotnet {});
->  
-> -  dotnet-sdk = dotnetCorePackages.sdk_2_2;
-> +  dotnet-sdk = dotnetCorePackages.sdk_2_1;
+###### Motivation for this change
+Add https://github.com/credativ/pg_checksums
 
-:thinking: Some packages might require .NET Core 3.1 while others might still use 2.1. Should we expose those to the top level directly with a version suffix to avoid confusion?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78006
+base-commit: 26f1ce12769917426f7cd90a54586cc31cb8b161
