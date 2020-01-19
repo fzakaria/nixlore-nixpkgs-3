@@ -1,17 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Sun, 19 Jan 2020 22:35:53 +0000
-Message-ID: <77578.c576055165@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Update dotnet documentation
+Date: Sun, 19 Jan 2020 22:36:18 +0000
+Message-ID: <78054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-576055165
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78054
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice writeup, thanks :-)
+Reminder for myself (or someone else if they are really interested) to update dotnet documentation. 
 
-We should also add a paragraph to the release notes, inside "other notable changes", saying we switched to lego, and that the TOS now need to be accepted.
+2 major PRs were recently merged which changes the usage pretty significantly, but enables most dotnet use cases:
+#73262 
+#77961 
+
+Related issue:
+#28294
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78054
