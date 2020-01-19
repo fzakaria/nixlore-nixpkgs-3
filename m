@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] test-driver.py: Share the shared dir between VMs
-Date: Sun, 19 Jan 2020 21:09:59 +0000
-Message-ID: <77587.closed.1579468199@nixpkgs.nixlore.dev>
-In-Reply-To: <77587@nixpkgs.nixlore.dev>
-References: <77587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosegarden: add alsaLib as a dependency
+Date: Sun, 19 Jan 2020 21:10:21 +0000
+Message-ID: <78026.c576047696@nixpkgs.nixlore.dev>
+In-Reply-To: <78026@nixpkgs.nixlore.dev>
+References: <78026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77587
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78026#issuecomment-576047696
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build rosegarden
