@@ -1,41 +1,41 @@
 From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] plexauth: init at 0.0.5
-Date: Sun, 19 Jan 2020 08:12:59 +0000
-Message-ID: <78011.patch.c2aef5989d3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] plexwebsocket: init at 0.0.6
+Date: Sun, 19 Jan 2020 08:13:00 +0000
+Message-ID: <78011.patch.b43ea90e704a@nixpkgs.nixlore.dev>
 In-Reply-To: <78011@nixpkgs.nixlore.dev>
 References: <78011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78011/commits/c2aef5989d3d73501b8d9cd7f7aa5478a42ea808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78011/commits/b43ea90e704a2117b49af4b4aa20b5f330ccd927
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plexauth/default.nix       | 31 +++++++++++++++++++
+ .../python-modules/plexwebsocket/default.nix  | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/plexauth/default.nix
+ create mode 100644 pkgs/development/python-modules/plexwebsocket/default.nix
 
-diff --git a/pkgs/development/python-modules/plexauth/default.nix b/pkgs/development/python-modules/plexauth/default.nix
+diff --git a/pkgs/development/python-modules/plexwebsocket/default.nix b/pkgs/development/python-modules/plexwebsocket/default.nix
 new file mode 100644
-index 000000000000..91407a907a44
+index 000000000000..383a37cee3fe
 --- /dev/null
-+++ b/pkgs/development/python-modules/plexauth/default.nix
++++ b/pkgs/development/python-modules/plexwebsocket/default.nix
 @@ -0,0 +1,31 @@
 +{ lib, buildPythonPackage, fetchFromGitHub, aiohttp, isPy27 }:
 +
 +buildPythonPackage rec {
-+  pname = "plexauth";
-+  version = "0.0.5";
++  pname = "plexwebsocket";
++  version = "0.0.6";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
 +    owner = "jjlawren";
-+    repo = "python-plexauth";
++    repo = "python-plexwebsocket";
 +    rev = "v${version}";
-+    sha256 = "1wbrn22iywl4ccz64r3w3f17k0r7vi2cqkqd2mrdkx5xqhscn9hz";
++    sha256 = "1sy9khxksimcmdvghg1ksk65mkiihjvhi7m7ms2kzmy7mrg3s3i7";
 +  };
 +
 +  propagatedBuildInputs = [ aiohttp ];
@@ -45,25 +45,25 @@ index 000000000000..91407a907a44
 +
 +  # at least guarantee the module can be imported
 +  pythonImportsCheck = [
-+    "plexauth"
++    "plexwebsocket"
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/jjlawren/python-plexauth/";
-+    description = "Handles the authorization flow to obtain tokens from Plex.tv via external redirection";
++    homepage = "https://github.com/jjlawren/python-plexwebsocket/";
++    description = "Async library to react to events issued over Plex websockets";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ colemickens ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ca238b5b8f6..021b4dfbd9e6 100644
+index 021b4dfbd9e6..cd69f2a2b956 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2934,6 +2934,8 @@ in {
+@@ -2936,6 +2936,8 @@ in {
  
-   plexapi = callPackage ../development/python-modules/plexapi { };
+   plexauth = callPackage ../development/python-modules/plexauth { };
  
-+  plexauth = callPackage ../development/python-modules/plexauth { };
++  plexwebsocket = callPackage ../development/python-modules/plexwebsocket { };
 +
    plotly = callPackage ../development/python-modules/plotly { };
  
