@@ -1,30 +1,33 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: home-assistant: can dial out
-Date: Sun, 19 Jan 2020 08:05:10 +0000
-Message-ID: <78009.patch.90d297c4cd03@nixpkgs.nixlore.dev>
-In-Reply-To: <78009@nixpkgs.nixlore.dev>
-References: <78009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: v0.103.1 -> 0.104.3
+Date: Sun, 19 Jan 2020 08:07:31 +0000
+Message-ID: <78010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78009/commits/90d297c4cd03994023c34b4c27d003de63dfabb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78010
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/home-assistant.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index cc113ca2d0c1..d63f38e93b8e 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -251,6 +251,7 @@ in {
-       home = cfg.configDir;
-       createHome = true;
-       group = "hass";
-+      extraGroups = [ "dialout" ];
-       uid = config.ids.uids.hass;
-     };
- 
+Upgrade `home-assistant` from 0.103.1 -> 0.104.3.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78010
+base-commit: 69d127cc81bf4896f5658fece3098627acf21dae
