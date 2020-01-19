@@ -1,36 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.runway-python: 0.5.7 -> 0.5.9
-Date: Sun, 19 Jan 2020 20:50:51 +0000
-Message-ID: <78035.rc368321659@nixpkgs.nixlore.dev>
-In-Reply-To: <78035.patch.37467335e291@nixpkgs.nixlore.dev>
-References: <78035@nixpkgs.nixlore.dev> <78035.patch.37467335e291@nixpkgs.nixlore.dev>
+Subject: Re: system.autoUpgrade causes high cpu and memory load
+Date: Sun, 19 Jan 2020 20:52:04 +0000
+Message-ID: <77971.c576045613@nixpkgs.nixlore.dev>
+In-Reply-To: <77971@nixpkgs.nixlore.dev>
+References: <77971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78035#discussion_r368321659
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77971#issuecomment-576045613
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-sockets/default.nix b/pkgs/development/python-modules/flask-sockets/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    flask
-> +    gevent
-> +    gevent-websocket
-> +  ];
-> +
+Thanks.
 
-please add comment as to why there's no tests, and use pythonImportsCheck to make sure at least importing isn't broken
-```suggestion
+For a production-machines, a builder-machine is definitely sensible.
+But for "normal" machines, this would be too much. I'll try configuring systemd; but I think this could be done directly in configurations.nix.
 
-  # upstream doesn't have any tests, single file
-  doCheck = false;
-  
-  pythonImportsCheck = [
-    "flask_sockets"
-  ];
-```
+`--no-fallback` sounds nice, but I cannot find any documentation; there's only some documentation for `--fallback` for nix-env, which should be false by default according to the documentation. Did I miss the relevant documentation, or is the documentation outdated?
+
+So, my enhancement-suggestion would be:
+- change NixOS to run autoupdate with a lower priority via "nice" by default
+- maybe add an option to "system.autoUpgrade" to limit the CPU-resources to e.g. 1 CPU (if this cannot be done with system.autoUpgrade.flags)
+- add something about this (at least for me unexpected) behaviour and solutions to the documentation.
