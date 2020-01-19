@@ -1,17 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.*: Assertion against building for Darwin
-Date: Sun, 19 Jan 2020 03:40:16 +0000
-Message-ID: <77952.c575963656@nixpkgs.nixlore.dev>
-In-Reply-To: <77952@nixpkgs.nixlore.dev>
-References: <77952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onedrive: init
+Date: Sun, 19 Jan 2020 07:07:55 +0000
+Message-ID: <77734.c575974286@nixpkgs.nixlore.dev>
+In-Reply-To: <77734@nixpkgs.nixlore.dev>
+References: <77734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77952#issuecomment-575963656
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-575974286
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah so the above link is about `moby`, which is like a container abstraction thing, the `os` parameter doesn't matter for Docker since Docker can be installed on all operating systems. The `architecture` parameter does matter for Docker, as I believe it needs to be the same between the linux binaries within docker and the architecture docker runs on. But anyways, this doesn't seem relevant for this PR, docker builds linux containers, and that's what this PR restricts it to.
+@abraunegg Thank you, clearly you've spent time worrying about stability. That `if else` check makes me want to use XDG_CONFIG_HOME but (and I forgot to update my original post) XDG_CONFIG_HOME isn't available in the systemd service. 
 
-I initially confused hostPlatform and buildPlatform, I switched it around so that it's correct.
+> Entirely headless => no XDG_CONFIG_HOME
+
+Interesting.
