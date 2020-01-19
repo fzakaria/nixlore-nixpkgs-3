@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Holi0317" <Holi0317@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ibus-rime: Init at 1.4.0
-Date: Sun, 19 Jan 2020 14:43:20 +0000
-Message-ID: <77877.rc368299237@nixpkgs.nixlore.dev>
-In-Reply-To: <77877.patch.9eb7233fae30@nixpkgs.nixlore.dev>
-References: <77877@nixpkgs.nixlore.dev> <77877.patch.9eb7233fae30@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2020 14:44:56 +0000
+Message-ID: <77877.rc368299370@nixpkgs.nixlore.dev>
+In-Reply-To: <77877.rc368299237@nixpkgs.nixlore.dev>
+References: <77877@nixpkgs.nixlore.dev> <77877.rc368299237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77877#discussion_r368299237
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77877#discussion_r368299370
+X-GitHub-Login: Holi0317
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  # Copied from Makefile as cmake will override it
 > +  installPhase = ''
 
-Whhy not use the CMake's default install phase?
+The repo (ibus-rime) provides install target in the hand-written Makefile instead of defining it in CMake.
+
+So 've got to copy that script out
+
+Maybe I'll make a PR to it later
