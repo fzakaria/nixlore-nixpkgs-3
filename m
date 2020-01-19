@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycurl: Disable tests
-Date: Sun, 19 Jan 2020 19:27:06 +0000
-Message-ID: <78043.c576037827@nixpkgs.nixlore.dev>
-In-Reply-To: <78043@nixpkgs.nixlore.dev>
-References: <78043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslinux: 2015-11-09 -> 2019-02-07
+Date: Sun, 19 Jan 2020 19:28:23 +0000
+Message-ID: <77703.r345020827@nixpkgs.nixlore.dev>
+In-Reply-To: <77703@nixpkgs.nixlore.dev>
+References: <77703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78043#issuecomment-576037827
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77703#pullrequestreview-345020827
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An attempt to fix the tests was made by @jonringer in https://github.com/NixOS/nixpkgs/pull/72039, but that failed due to more flakey tests.
+Approved.
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
