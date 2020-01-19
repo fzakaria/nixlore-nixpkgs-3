@@ -1,15 +1,25 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.denonavr: init at 0.7.10
-Date: Sun, 19 Jan 2020 23:19:28 +0000
-Message-ID: <78012.c576058965@nixpkgs.nixlore.dev>
-In-Reply-To: <78012@nixpkgs.nixlore.dev>
-References: <78012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dasher: init at 2018-04-03
+Date: Sun, 19 Jan 2020 23:21:49 +0000
+Message-ID: <78051.rc368331941@nixpkgs.nixlore.dev>
+In-Reply-To: <78051.rc368326329@nixpkgs.nixlore.dev>
+References: <78051@nixpkgs.nixlore.dev> <78051.rc368326329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78012#issuecomment-576058965
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78051#discussion_r368331941
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, fixed up. Tests run now, had to add another checkInput for it.
+> diff --git a/nixos/modules/services/desktops/gnome3/at-spi2-core.nix b/nixos/modules/services/desktops/gnome3/at-spi2-core.nix
+> @@ -18,6 +18,9 @@ with lib;
+>          description = ''
+>            Whether to enable at-spi2-core, a service for the Assistive Technologies
+>            available on the GNOME platform.
+> +
+> +          Enable this if you get the error or warning
+> +          <literal>The name org.a11y.Bus was not provided by any .service files</literal>.
+
+@jtojnar I believe a note like this used to be in the package description?
+I'm still not sure how I feel about it *shrug.
