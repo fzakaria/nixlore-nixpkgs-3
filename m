@@ -1,44 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: add `plexauth`, `plexapi`, `plexwebsocket`
-Date: Sun, 19 Jan 2020 21:56:56 +0000
-Message-ID: <78011.rc368326074@nixpkgs.nixlore.dev>
-In-Reply-To: <78011.patch.d4817077b7b1@nixpkgs.nixlore.dev>
-References: <78011@nixpkgs.nixlore.dev> <78011.patch.d4817077b7b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dasher: init at 2018-04-03
+Date: Sun, 19 Jan 2020 21:59:21 +0000
+Message-ID: <78051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78011#discussion_r368326074
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78051
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "1rzy018zcsws56mcghnphhzwj650pwj7qg6nh9z1kjvgwwjfmghf";
-> +  };
-> +
-> +  propagatedBuildInputs = [ requests tqdm websocket_client ];
-> +
-> +  doCheck = true;
-> +  checkInputs = [ pytest pillow ];
+###### Motivation for this change
 
-or disable python2.7. I'm fine with either tbh
-```suggestion
-  checkInputs = [ pytest pillow ]
-    ++ lib.optionals isPy27 [ mock ];
-```
-```
-builder for '/nix/store/babalivzngycash5y3vk2xra333q9cv1-python2.7-PlexAPI-3.2.0.drv' failed with exit code 1; last 10 log lines:
-      from mock import patch, MagicMock
-  ImportError: No module named mock
+adds dasher
 
+###### Things done
 
-  ----------------------------------------------------------------------
-  Ran 7 tests in 0.000s
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  FAILED (errors=7)
-  Test failed: <unittest.runner.TextTestResult run=7 errors=7 failures=0>
-  error: Test failed: <unittest.runner.TextTestResult run=7 errors=7 failures=0>
-```
+@grahamc you might be interested in this tool
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78051
+base-commit: 5a4b93e33c35e87c0d1c0a342de3bad0c7e754a0
