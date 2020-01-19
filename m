@@ -1,32 +1,65 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages: add `plexauth`, `plexapi`, `plexwebsocket`
-Date: Sun, 19 Jan 2020 08:12:57 +0000
-Message-ID: <78011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] plexapi: init at 3.2.0
+Date: Sun, 19 Jan 2020 08:12:58 +0000
+Message-ID: <78011.patch.d4817077b7b1@nixpkgs.nixlore.dev>
+In-Reply-To: <78011@nixpkgs.nixlore.dev>
+References: <78011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78011/commits/d4817077b7b12f02a5e0adf2f8f8c9905393bd78
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These are used by `home-assistant` when the `plex` component is used.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78011
-base-commit: f164e688a4ad2321a5a6ad9e08ec5419eb03c945
+ .../python-modules/plexapi/default.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plexapi/default.nix
+
+diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
+new file mode 100644
+index 000000000000..ed95de9ffde6
+--- /dev/null
++++ b/pkgs/development/python-modules/plexapi/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchFromGitHub, requests
++, tqdm, websocket_client, pytest, pillow, mock, isPy27 }:
++
++buildPythonPackage rec {
++  pname = "PlexAPI";
++  version = "3.2.0";
++
++  src = fetchFromGitHub {
++    owner = "pkkid";
++    repo = "python-plexapi";
++    rev = version;
++    sha256 = "1rzy018zcsws56mcghnphhzwj650pwj7qg6nh9z1kjvgwwjfmghf";
++  };
++
++  propagatedBuildInputs = [ requests tqdm websocket_client ];
++
++  checkInputs = [ pytest pillow ]
++    ++ lib.optionals isPy27 [ mock ];
++
++  meta = with lib; {
++    homepage = "https://github.com/pkkid/python-plexapi";
++    description = "Python bindings for the Plex API";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ colemickens ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d1e854b007ed..6ca238b5b8f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2932,6 +2932,8 @@ in {
+ 
+   plaster-pastedeploy = callPackage ../development/python-modules/plaster-pastedeploy {};
+ 
++  plexapi = callPackage ../development/python-modules/plexapi { };
++
+   plotly = callPackage ../development/python-modules/plotly { };
+ 
+   plyfile = callPackage ../development/python-modules/plyfile { };
