@@ -1,15 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firejail: 0.9.60 -> 0.9.62
-Date: Sun, 19 Jan 2020 08:36:36 +0000
-Message-ID: <77973.c575980182@nixpkgs.nixlore.dev>
-In-Reply-To: <77973@nixpkgs.nixlore.dev>
-References: <77973@nixpkgs.nixlore.dev>
+Subject: python3.7-aiohttp-3.6.2 fails installtests on arm
+Date: Sun, 19 Jan 2020 08:54:26 +0000
+Message-ID: <78016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77973#issuecomment-575980182
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78016
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I wonder if it makes sense for the check-meta check to produce a snippet with homepage/downloadPage/changelog for the packages mentioned in the commit messages.
+**Upstream bug**
+
+https://github.com/aio-libs/aiohttp/issues/4515
+
+**Metadata**
+ - system: `"armv7l-linux"`
+ - host os: `Linux 4.19.75, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre209226.d7627dd2df9"`
+ - channels(leaf): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information: @dotlambda
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: pkgs.pythonPackages.aiohttp
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78016
