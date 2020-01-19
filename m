@@ -1,23 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrho: 2018-04-16 -> unstable-2019-10-09
-Date: Sun, 19 Jan 2020 16:48:07 +0000
-Message-ID: <77966.rc368307150@nixpkgs.nixlore.dev>
-In-Reply-To: <77966.rc368297470@nixpkgs.nixlore.dev>
-References: <77966@nixpkgs.nixlore.dev> <77966.rc368297470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.runway-python: 0.5.7 -> 0.5.9
+Date: Sun, 19 Jan 2020 16:53:03 +0000
+Message-ID: <78035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77966#discussion_r368307150
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78035
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
-> @@ -9,13 +9,13 @@ let
->                else "linux";
->  in stdenv.mkDerivation rec {
->    pname = "distrho-ports";
-> -  version = "2018-04-16";
-> +  version = "2019-10-09";
+#### Motivation for this change
 
-Thanks, done!
+Update to latest stable. Add new dependency Flask-Sockets.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78035
+base-commit: 489f823ac7aa6074a05ccde83ad335af31a51341
