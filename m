@@ -1,19 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg Cannot load libcuda.so.1
-Date: Sun, 19 Jan 2020 22:04:18 +0000
-Message-ID: <77834.c576052409@nixpkgs.nixlore.dev>
-In-Reply-To: <77834@nixpkgs.nixlore.dev>
-References: <77834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mitmproxy: 4.0.4 -> 5.0.1
+Date: Sun, 19 Jan 2020 22:05:23 +0000
+Message-ID: <78052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77834#issuecomment-576052409
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78052
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tbenst It's not that simple, as it depends on the graphic / accelerator card being used, and we don't want to build a multitude of packages in all kinds of variations, which is why the "impure" `/run/opengl-driver(-32)/lib` is used to load whatever is enabled at runtime.
+###### Motivation for this change
+New mitmproxy release https://mitmproxy.org/posts/releases/mitmproxy5/.
 
-This obviously doesn't work on non-NixOS, as the location doesn't exist there.
+###### Things done
 
-One option for non-NixOS might be to use  https://github.com/guibou/nixGL. However, in general it's complicated, as the dynamic library used on the non-NixOS distro might be incompatible with the things built by NixOS.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78052
+base-commit: 42ca7c114ebef5cebb181d1f14615b312a80ae3f
