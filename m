@@ -1,16 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] e2fsprogs: 1.45.3 -> 1.45.4
-Date: Sun, 19 Jan 2020 20:49:28 +0000
-Message-ID: <77998.c576045357@nixpkgs.nixlore.dev>
-In-Reply-To: <77998@nixpkgs.nixlore.dev>
-References: <77998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.runway-python: 0.5.7 -> 0.5.9
+Date: Sun, 19 Jan 2020 20:50:51 +0000
+Message-ID: <78035.rc368321659@nixpkgs.nixlore.dev>
+In-Reply-To: <78035.patch.37467335e291@nixpkgs.nixlore.dev>
+References: <78035@nixpkgs.nixlore.dev> <78035.patch.37467335e291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77998#issuecomment-576045357
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78035#discussion_r368321659
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've merged release-19.09 into staging-19.09 https://github.com/NixOS/nixpkgs/commit/45931aa395075a0691351b85bc007f5248e2591e.
-For what it's worth, if the CVE isn't high problematic let's just merge it to the staging release branch.
+> diff --git a/pkgs/development/python-modules/flask-sockets/default.nix b/pkgs/development/python-modules/flask-sockets/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    flask
+> +    gevent
+> +    gevent-websocket
+> +  ];
+> +
+
+please add comment as to why there's no tests, and use pythonImportsCheck to make sure at least importing isn't broken
+```suggestion
+
+  # upstream doesn't have any tests, single file
+  doCheck = false;
+  
+  pythonImportsCheck = [
+    "flask_sockets"
+  ];
+```
