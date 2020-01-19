@@ -1,23 +1,17 @@
 From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
-Date: Sun, 19 Jan 2020 22:10:16 +0000
-Message-ID: <77853.rc368326927@nixpkgs.nixlore.dev>
-In-Reply-To: <77853.rc367802205@nixpkgs.nixlore.dev>
-References: <77853@nixpkgs.nixlore.dev> <77853.rc367802205@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jan 2020 22:10:43 +0000
+Message-ID: <77853.c576053000@nixpkgs.nixlore.dev>
+In-Reply-To: <77853@nixpkgs.nixlore.dev>
+References: <77853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#discussion_r368326927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-576053000
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
-> @@ -23,17 +23,14 @@ in
->    };
->  
->    config = mkIf cfg.enable {
-> -    systemd.services.spotifyd = {
-> +    systemd.user.services.spotifyd = {
+@NilsIrl I had the same issue, can you confirm that this fixes it for you?
 
-don't we want `wantedBy`, `after` and `description` ? why do we care to keep in sync with the package's version?
+I think this should be fine to merge once dbus is made optional + with the suggested changes by @jtojnar ?
