@@ -1,15 +1,15 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tailscale: init at 0.94-236.
-Date: Sun, 19 Jan 2020 09:35:38 +0000
-Message-ID: <78008.c575985145@nixpkgs.nixlore.dev>
-In-Reply-To: <78008@nixpkgs.nixlore.dev>
-References: <78008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslinux: 2015-11-09 -> 2019-02-07
+Date: Sun, 19 Jan 2020 09:35:52 +0000
+Message-ID: <77703.c575985168@nixpkgs.nixlore.dev>
+In-Reply-To: <77703@nixpkgs.nixlore.dev>
+References: <77703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78008#issuecomment-575985145
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77703#issuecomment-575985168
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now the package can't start in nixos, due to missing runtime dependencies. Fixing that tomorrow, but in the meantime it should still be usable from plain nix.
+I accidentally pushed the old branch, now it should be ok.
