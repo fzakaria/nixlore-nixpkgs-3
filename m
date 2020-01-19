@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.autoUpgrade causes high cpu and memory load
-Date: Sun, 19 Jan 2020 10:24:08 +0000
-Message-ID: <77971.c575989441@nixpkgs.nixlore.dev>
-In-Reply-To: <77971@nixpkgs.nixlore.dev>
-References: <77971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chatterino2: use wrapQtAppsHook, unstable-2019-05-11 -> v2.1.7, adopt as maintainer
+Date: Sun, 19 Jan 2020 11:10:21 +0000
+Message-ID: <77994.c575993677@nixpkgs.nixlore.dev>
+In-Reply-To: <77994@nixpkgs.nixlore.dev>
+References: <77994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77971#issuecomment-575989441
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77994#issuecomment-575993677
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix also supports a `--no-fallback` option which will disable local building if the binary cache fails. This should be passable to `system.autoUpgrade.flags`. Might be what you're looking for.
+I addressed requests and force-pushed changes, thank you for taking a look @worldofpeace
