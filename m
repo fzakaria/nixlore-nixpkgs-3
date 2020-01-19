@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Sun, 19 Jan 2020 16:44:37 +0000
-Message-ID: <77578.c576023075@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] test-driver.py: Share the shared dir between VMs
+Date: Sun, 19 Jan 2020 16:45:09 +0000
+Message-ID: <77587.c576023127@nixpkgs.nixlore.dev>
+In-Reply-To: <77587@nixpkgs.nixlore.dev>
+References: <77587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-576023075
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77587#issuecomment-576023127
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please expose `--key-type`, as its default might not work for everyone. Lego 3.2.0 looks like this:
-
->   --key-type value, -k value   Key type to use for private keys. Supported: rsa2048, rsa4096, rsa8192, ec256, ec384. (default: "ec384")
-
-Good job so far! Thanks for working on this.
+In fact, it's the `copy_from_vm` method in `test-driver.py` (which is invoked from that test) that needs to be updated.
