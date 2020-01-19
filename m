@@ -1,38 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] pythonPackages.pycurl: disable flakey memory tests
-Date: Sun, 19 Jan 2020 21:51:23 +0000
-Message-ID: <78050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pycurl: disable flakey memory tests
+Date: Sun, 19 Jan 2020 21:51:24 +0000
+Message-ID: <78050.patch.cc751ef8a88e@nixpkgs.nixlore.dev>
+In-Reply-To: <78050@nixpkgs.nixlore.dev>
+References: <78050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78050/commits/cc751ef8a88e8af8ee69e19984658552f6e542af
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport of #72039
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[43 built, 526 copied (1578.8 MiB), 343.7 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/78050
-22 package built:
-pyCA pyload python27Packages.blivet python27Packages.bugwarrior python27Packages.koji python27Packages.nixpart python27Packages.nixpart0 python27Packages.osc python27Packages.pycurl python27Packages.pykickstart python27Packages.rpkg python27Packages.thumbor python27Packages.urlgrabber python37Packages.bugwarrior python37Packages.nvchecker python37Packages.osc python37Packages.patator python37Packages.pycurl python37Packages.urlgrabber system-config-printer udocker virtinst
-```
-
+(cherry picked from commit 95e3e3e0a8486bd63a66cc1c4229a9965a6dfd36)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78050
-base-commit: d14cea0dec2dd59e19457180feef315054ba8c57
+ pkgs/development/python-modules/pycurl/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
+index 066e849f0aab..84c2371d0c6e 100644
+--- a/pkgs/development/python-modules/pycurl/default.nix
++++ b/pkgs/development/python-modules/pycurl/default.nix
+@@ -35,13 +35,16 @@ buildPythonPackage rec {
+     flaky
+   ];
+ 
++  # skip impure or flakey tests
+   checkPhase = ''
+     pytest tests -k "not test_ssl_in_static_libs \
+                      and not test_keyfunction \
+                      and not test_keyfunction_bogus_return \
+                      and not test_libcurl_ssl_gnutls \
+                      and not test_libcurl_ssl_nss \
+-                     and not test_libcurl_ssl_openssl"
++                     and not test_libcurl_ssl_openssl" \
++                 --ignore=tests/getinfo_test.py \
++                 --ignore=tests/memory_mgmt_test.py
+   '';
+ 
+   preConfigure = ''
