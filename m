@@ -1,22 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: 2015-11-09 -> 2019-02-07
-Date: Sun, 19 Jan 2020 00:27:57 +0000
-Message-ID: <77703.r344969060@nixpkgs.nixlore.dev>
-In-Reply-To: <77703@nixpkgs.nixlore.dev>
-References: <77703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mrsh: enable on darwin
+Date: Sun, 19 Jan 2020 00:30:26 +0000
+Message-ID: <78003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77703#pullrequestreview-344969060
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78003
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Oh, looks like your fixes as previously requested were lost. Compare with [the previous force push](https://github.com/NixOS/nixpkgs/commit/a2da91a90f2bbb25b891613b854cbfff4ca83f19). It's currently like the initial PR state.
+###### Things done
 
- * Version number has reverted.
- * Revision has reverted.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Likely trivial to fix :).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78003
+base-commit: 5f594c6a7c5e66f6ff5666f3525bf259b2e444e6
