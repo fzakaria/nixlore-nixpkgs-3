@@ -1,33 +1,65 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.getmac: init at 0.8.2
-Date: Sun, 19 Jan 2020 08:19:30 +0000
-Message-ID: <78015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.getmac: init at 0.8.2
+Date: Sun, 19 Jan 2020 08:19:31 +0000
+Message-ID: <78015.patch.9b42ec29087d@nixpkgs.nixlore.dev>
+In-Reply-To: <78015@nixpkgs.nixlore.dev>
+References: <78015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78015/commits/9b42ec29087d55d8c48fcf056a70a943ed486b77
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is needed by home-assistant when the braviatv component is used.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78015
-base-commit: 21f74cc3aba4dd4c8540b35f8cd0873bef15a2d6
+ .../python-modules/getmac/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/getmac/default.nix
+
+diff --git a/pkgs/development/python-modules/getmac/default.nix b/pkgs/development/python-modules/getmac/default.nix
+new file mode 100644
+index 000000000000..51ce0ef05031
+--- /dev/null
++++ b/pkgs/development/python-modules/getmac/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, pytest, pytest-benchmark, pytest-mock }:
++
++buildPythonPackage rec {
++  pname = "getmac";
++  version = "0.8.2";
++
++  src = fetchFromGitHub {
++    owner = "GhostofGoes";
++    repo = "getmac";
++    rev = version;
++    sha256 = "08d4iv5bjl1s4i9qhzf3pzjgj1rgbwi0x26qypf3ycgdj0a6gvh2";
++  };
++
++  checkInputs = [ pytest pytest-benchmark pytest-mock ];
++  checkPhase = ''
++    pytest --ignore tests/test_cli.py
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/GhostofGoes/getmac";
++    description = "Pure-Python package to get the MAC address of network interfaces and hosts on the local network.";
++    license = licenses.mit;
++    maintainers = with maintainers; [ colemickens ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d1e854b007ed..c00c2eafcde9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -690,6 +690,8 @@ in {
+ 
+   geoip2 = callPackage ../development/python-modules/geoip2 { };
+ 
++  getmac = callPackage ../development/python-modules/getmac { };
++
+   gidgethub = callPackage ../development/python-modules/gidgethub { };
+ 
+   gin-config = callPackage ../development/python-modules/gin-config { };
