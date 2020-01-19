@@ -1,19 +1,29 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samtools: 1.9 -> 1.10
-Date: Sun, 19 Jan 2020 20:57:14 +0000
-Message-ID: <77654.r345026019@nixpkgs.nixlore.dev>
-In-Reply-To: <77654@nixpkgs.nixlore.dev>
-References: <77654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages: add `plexauth`, `plexapi`, `plexwebsocket`
+Date: Sun, 19 Jan 2020 20:57:19 +0000
+Message-ID: <78011.rc368322150@nixpkgs.nixlore.dev>
+In-Reply-To: <78011.patch.b43ea90e704a@nixpkgs.nixlore.dev>
+References: <78011@nixpkgs.nixlore.dev> <78011.patch.b43ea90e704a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77654#pullrequestreview-345026019
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78011#discussion_r368322150
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/plexwebsocket/default.nix b/pkgs/development/python-modules/plexwebsocket/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = "python-plexwebsocket";
+> +    rev = "v${version}";
+> +    sha256 = "1sy9khxksimcmdvghg1ksk65mkiihjvhi7m7ms2kzmy7mrg3s3i7";
+> +  };
+> +
+> +  propagatedBuildInputs = [ aiohttp ];
+> +
+> +  doCheck = true;
 
-Thanks so much for the patch @jonringer
-
-Reviewed-by: mimame <mimame@users.noreply.github.com>
+default for buildPythonPackage
+```suggestion
+```
