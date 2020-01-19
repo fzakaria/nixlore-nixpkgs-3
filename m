@@ -1,31 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] motion: 4.2.2 -> 4.3.0
-Date: Sun, 19 Jan 2020 03:35:44 +0000
-Message-ID: <78007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] motion: 4.2.2 -> 4.3.0
+Date: Sun, 19 Jan 2020 03:35:45 +0000
+Message-ID: <78007.patch.115e7e56e56e@nixpkgs.nixlore.dev>
+In-Reply-To: <78007@nixpkgs.nixlore.dev>
+References: <78007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78007/commits/115e7e56e56ed0bfaf397b16171804db0496ba3f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78007
-base-commit: bea1a232c615aba177e0ef56600d5f847ad3bbd9
+ pkgs/applications/video/motion/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/motion/default.nix b/pkgs/applications/video/motion/default.nix
+index 684390d3c5c7..dafc6abdb0a3 100644
+--- a/pkgs/applications/video/motion/default.nix
++++ b/pkgs/applications/video/motion/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "motion";
+-  version = "4.2.2";
++  version = "4.3.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "Motion-Project";
+     repo   = "motion";
+-    rev    = "release-${version}";
+-    sha256 = "05c1gx75xy2hw49x6vkydvwxbr80kipsc3nr906k3hq8735svx6f";
++    rev    = "Release-${version}";
++    sha256 = "08mm7ajgs0qnrydywxxyzcll09z80crjnjkjnckdi6ljsj6s96j8";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
