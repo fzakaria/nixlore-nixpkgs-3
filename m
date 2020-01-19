@@ -1,33 +1,58 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] Remove myself from maintainers on some packages
-Date: Sun, 19 Jan 2020 14:12:56 +0000
-Message-ID: <78028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove myself from maintainers on some packages
+Date: Sun, 19 Jan 2020 14:12:57 +0000
+Message-ID: <78028.patch.14361f7b6809@nixpkgs.nixlore.dev>
+In-Reply-To: <78028@nixpkgs.nixlore.dev>
+References: <78028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78028/commits/14361f7b6809fc4ba1e1017b042f515cc2d746ca
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Removing myself from chromium, qolibri, and scream-receivers because I am not using much desktop Linux right now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78028
-base-commit: 5b9eee22acf2a0787d314357d4d3a54f33a21bbf
+ pkgs/applications/misc/qolibri/default.nix                 | 2 +-
+ pkgs/applications/networking/browsers/chromium/browser.nix | 2 +-
+ pkgs/misc/scream-receivers/default.nix                     | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/qolibri/default.nix b/pkgs/applications/misc/qolibri/default.nix
+index b7c137258fd9..c96fbab4d812 100644
+--- a/pkgs/applications/misc/qolibri/default.nix
++++ b/pkgs/applications/misc/qolibri/default.nix
+@@ -23,7 +23,7 @@ mkDerivation {
+     homepage = https://github.com/ludios/qolibri;
+     description = "EPWING reader for viewing Japanese dictionaries";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ivan ];
++    maintainers = with maintainers; [ ];
+     license = licenses.gpl2;
+   };
+ }
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index ad7fa78527cd..9622ec24cf66 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -61,7 +61,7 @@ mkChromiumDerivation (base: rec {
+   meta = {
+     description = "An open source web browser from Google";
+     homepage = http://www.chromium.org/;
+-    maintainers = with maintainers; [ bendlas ivan ];
++    maintainers = with maintainers; [ bendlas ];
+     license = if enableWideVine then licenses.unfree else licenses.bsd3;
+     platforms = platforms.linux;
+     hydraPlatforms = if channel == "stable" then ["aarch64-linux" "x86_64-linux"] else [];
+diff --git a/pkgs/misc/scream-receivers/default.nix b/pkgs/misc/scream-receivers/default.nix
+index 2ca00ccc9cea..ed988a099da9 100644
+--- a/pkgs/misc/scream-receivers/default.nix
++++ b/pkgs/misc/scream-receivers/default.nix
+@@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/duncanthrax/scream";
+     license = licenses.mspl;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.ivan ];
++    maintainers = with maintainers; [ ];
+   };
+ }
