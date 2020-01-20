@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_4_10.ocaml: init at 4.10.0+beta1
-Date: Mon, 20 Jan 2020 16:46:14 +0000
-Message-ID: <77630.merged.1579538774@nixpkgs.nixlore.dev>
-In-Reply-To: <77630@nixpkgs.nixlore.dev>
-References: <77630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
+Date: Mon, 20 Jan 2020 17:07:29 +0000
+Message-ID: <77853.c576362452@nixpkgs.nixlore.dev>
+In-Reply-To: <77853@nixpkgs.nixlore.dev>
+References: <77853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77630
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-576362452
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd5a5968682f5d9d4953219d2d92cfb96add9c06.
+@NilsIrl yes with the PR I can run spotifyd with the pulseaudio backend, that was the point of this, plus to fix the dbus controller.
