@@ -1,52 +1,38 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.16.4 -> 1.16.5
-Date: Mon, 20 Jan 2020 12:15:29 +0000
-Message-ID: <78098.patch.fda0e8f6025d@nixpkgs.nixlore.dev>
-In-Reply-To: <78098@nixpkgs.nixlore.dev>
-References: <78098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.15.6 -> 1.15.8
+Date: Mon, 20 Jan 2020 12:19:39 +0000
+Message-ID: <78099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78098/commits/fda0e8f6025d4f3dc1a143106a47a49fd8e7d7cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78099
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                             | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.15.md#changelog-since-v1157
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index f852c3ac0a3a..a5e2b3743260 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -15,13 +15,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "kubernetes";
--  version = "1.16.4";
-+  version = "1.16.5";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "05rpwmzkxhbvckcs7hspy6krdfskd8jnsn9g43fhidjvqhxyh6n3";
-+    sha256 = "12ks79sjgbd0c97pipid4j3l5fwiimaxa25rvmf2vccdrw4ngx4m";
-   };
- 
-   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1bb7da688439..9e69db9558b7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19890,7 +19890,7 @@ in
-   kubeval = callPackage ../applications/networking/cluster/kubeval { };
- 
-   kubernetes = callPackage ../applications/networking/cluster/kubernetes {
--    go = buildPackages.go_1_12;
-+    go = buildPackages.go_1_13;
-   };
- 
-   kubeseal = callPackage ../applications/networking/cluster/kubeseal { };
+###### Motivation for this change
+From the changelog:
+> Fixed a regression where the kubelet would fail to update the ready status of pods.
+
+DNS and RBAC tests run clean locally.
+Relates to #78098
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78099
+base-commit: d14cea0dec2dd59e19457180feef315054ba8c57
