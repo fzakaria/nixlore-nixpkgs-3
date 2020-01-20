@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/buildkite-agent: set StateDirectory=buildkite-agent, extend vm test
-Date: Mon, 20 Jan 2020 23:01:21 +0000
-Message-ID: <78140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/buildkite-agent: set StateDirectory=buildkite-agent
+Date: Mon, 20 Jan 2020 23:01:22 +0000
+Message-ID: <78140.patch.3b6530ba7a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <78140@nixpkgs.nixlore.dev>
+References: <78140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78140/commits/3b6530ba7a7a46bd8423eec9b9db73d4c1880ef6
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,19 @@ automatically.
 
 Let's not require the user to set it up, instead just use
 `StateDirectory=buildkite-agent` unconditionally to create it.
-
-Also, extend the VM test to create a second runner, running as a different user, and having no ssh key configured.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78140
-base-commit: ce674e534bb003206930e2fed218a00e264d1fb5
+ .../modules/services/continuous-integration/buildkite-agent.nix  | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+index 418a7bc1a468..3da506e2b2df 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+@@ -243,6 +243,7 @@ in
+         serviceConfig =
+           { ExecStart = "${cfg.package}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
+             User = cfg.user;
++            StateDirectory = "buildkite-agent";
+             RestartSec = 5;
+             Restart = "on-failure";
+             TimeoutSec = 10;
