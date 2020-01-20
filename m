@@ -1,15 +1,22 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synergy: 1.8.8 -> 1.11.0
-Date: Mon, 20 Jan 2020 14:13:47 +0000
-Message-ID: <77761.c576292186@nixpkgs.nixlore.dev>
-In-Reply-To: <77761@nixpkgs.nixlore.dev>
-References: <77761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajit: add version with gc64 enabled
+Date: Mon, 20 Jan 2020 14:21:47 +0000
+Message-ID: <77800.c576295871@nixpkgs.nixlore.dev>
+In-Reply-To: <77800@nixpkgs.nixlore.dev>
+References: <77800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77761#issuecomment-576292186
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77800#issuecomment-576295871
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Taking a look at it now, I believe the `CMakeLists.txt` file has changed since I made that patch. I don't have access to a macOS machine to test building synergy. What are your thoughts on leaving the patch there for someone in the future who is interested in fixing this? It may be useful to them even though it doesn't apply, as I suspect that removing the patch, Synergy will still not build on Darwin.
+Maybe enabling `LJ_GC64` by default is to radical for now.
+
+I suggest the following plan:
+* update luajit_2_1 to latest `2.1` branch and build it with `-DLUAJIT_DISABLE_GC64` by default
+* add flag in luajit_2_1 package E.g. `gc64` so packages like Minetest can use LJ_GC64 variant easily
+* no need to have special variant luajit_2_1_gc64 (aarch64 is always LJ_GC64, so lualijt_2_1_gc64 and luajit_2_1 will be the same, it will confuse users, in future we maybe switch LJ_GC64 to default on all supported platforms)
+
+@vcunat what do you think ?
