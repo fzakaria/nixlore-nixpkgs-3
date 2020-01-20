@@ -1,15 +1,15 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "peculiarity" <peculiarity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x2go server
-Date: Sat, 12 Oct 2019 20:48:39 +0000
-Message-ID: <25253.c541360343@nixpkgs.nixlore.dev>
-In-Reply-To: <25253@nixpkgs.nixlore.dev>
-References: <25253@nixpkgs.nixlore.dev>
+Subject: Re: Building packages for custom NIX_STORE_DIR fails
+Date: Mon, 20 Jan 2020 10:50:22 +0000
+Message-ID: <25462.c576218258@nixpkgs.nixlore.dev>
+In-Reply-To: <25462@nixpkgs.nixlore.dev>
+References: <25462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25253#issuecomment-541360343
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25462#issuecomment-576218258
+X-GitHub-Login: peculiarity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems like it was packaged recently: https://github.com/NixOS/nixpkgs/pull/65283
+I experience the same issue. What is the solution? Is there a solution to that problem apart of changing the container type ?
