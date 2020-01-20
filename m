@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib: Inherit type for doRename options
-Date: Mon, 20 Jan 2020 22:15:25 +0000
-Message-ID: <78135.merged.1579558525@nixpkgs.nixlore.dev>
-In-Reply-To: <78135@nixpkgs.nixlore.dev>
-References: <78135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update wine{unstable,staging,gecko,mono,winetricks}
+Date: Mon, 20 Jan 2020 22:16:17 +0000
+Message-ID: <78081.merged.1579558577@nixpkgs.nixlore.dev>
+In-Reply-To: <78081@nixpkgs.nixlore.dev>
+References: <78081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78135
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78081
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 774e3d8e487b4042e8c3f0d18df15519219f6752.
+Merged into master as ce674e534bb003206930e2fed218a00e264d1fb5.
