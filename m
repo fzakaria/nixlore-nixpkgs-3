@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: python: refreshing virtualenv section for venv
-Date: Mon, 20 Jan 2020 20:07:24 +0000
-Message-ID: <77569.c576414554@nixpkgs.nixlore.dev>
-In-Reply-To: <77569@nixpkgs.nixlore.dev>
-References: <77569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] gcc: remove versions 4.9 and 5
+Date: Mon, 20 Jan 2020 20:13:25 +0000
+Message-ID: <77985.c576416336@nixpkgs.nixlore.dev>
+In-Reply-To: <77985@nixpkgs.nixlore.dev>
+References: <77985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77569#issuecomment-576414554
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985#issuecomment-576416336
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have merge rights, so would be nice if someone else could do that.
+I'm not really for or against this, but I wanted to mention that Gentoo seems to carry a bunch of patches, including stuff like this [patch](https://gitweb.gentoo.org/proj/gcc-patches.git/tree/4.9.4/gentoo/100_all_avoid-ustat-glibc-2.28.patch), to fix compilation of older compilers with newer glibcs.
