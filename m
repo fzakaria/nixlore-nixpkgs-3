@@ -1,15 +1,15 @@
-From: "curiousleo" <curiousleo@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustPackages.clippy fails to compile: can't find crate fmt_macros
-Date: Mon, 20 Jan 2020 09:28:43 +0000
-Message-ID: <77358.c576185243@nixpkgs.nixlore.dev>
-In-Reply-To: <77358@nixpkgs.nixlore.dev>
-References: <77358@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.ceph: ceph-multi-node.nix test fails
+Date: Mon, 20 Jan 2020 09:56:14 +0000
+Message-ID: <77378.c576196364@nixpkgs.nixlore.dev>
+In-Reply-To: <77378@nixpkgs.nixlore.dev>
+References: <77378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77358#issuecomment-576185243
-X-GitHub-Login: curiousleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77378#issuecomment-576196364
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#77529 will land in `master` as part of #77739: https://github.com/NixOS/nixpkgs/pull/77739/files#diff-fb2bc02945c6ee61a9ea9fd6aeddd789.
+Fixed by #77587
