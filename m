@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinnamon.nemo: init at 4.4.1
-Date: Mon, 20 Jan 2020 01:30:48 +0000
-Message-ID: <77979.rc368342468@nixpkgs.nixlore.dev>
-In-Reply-To: <77979@nixpkgs.nixlore.dev>
-References: <77979@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2020 01:31:27 +0000
+Message-ID: <77979.rc368342538@nixpkgs.nixlore.dev>
+In-Reply-To: <77979.rc368342468@nixpkgs.nixlore.dev>
+References: <77979@nixpkgs.nixlore.dev> <77979.rc368342468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77979#discussion_r368342468
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77979#discussion_r368342538
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-  install_dir_typelib: join_paths(go_intr.get_pkgconfig_variable('libdir'), 'girepository-1.0'),
 > ++  install_dir_typelib: join_paths(get_option('libdir'), 'girepository-1.0'),
 
-so this is actually a compatibility issue that could be fixed with a PR to nemo. I think I could do this, it should be a pretty short patch.
+Ok, go for it ^^
