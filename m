@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raul: 2017-07-23 -> 2019-12-09
-Date: Mon, 20 Jan 2020 12:45:10 +0000
-Message-ID: <65152.c576258563@nixpkgs.nixlore.dev>
-In-Reply-To: <65152@nixpkgs.nixlore.dev>
-References: <65152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] draftsight: 2018SP2 -> 2019SP0
+Date: Mon, 20 Jan 2020 13:03:12 +0000
+Message-ID: <65065.c576264955@nixpkgs.nixlore.dev>
+In-Reply-To: <65065@nixpkgs.nixlore.dev>
+References: <65065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65152#issuecomment-576258563
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65065#issuecomment-576264955
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ingen builds now: https://github.com/NixOS/nixpkgs/pull/78102
+@Hodapp87 what's the status of this PR? Does it make sense to keep this open?
