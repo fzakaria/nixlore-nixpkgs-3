@@ -1,55 +1,37 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: IPXE cannot be built with `PRIVKEY` make flag
-Date: Mon, 20 Jan 2020 07:44:28 +0000
-Message-ID: <78079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-vm-tools: 11.0.1 -> 11.0.5
+Date: Mon, 20 Jan 2020 07:47:23 +0000
+Message-ID: <78080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78079
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78080
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Attempting to build the current ipxe with PRIVKEY makeflag (mentioned here: https://ipxe.org/crypto):
+Version bump
 
-```
-{ ipxe }:
+###### Things done
 
-let
-  clientCert = ./cert.crt;
-  clientKey = ./cert.key;
-  rootCert = ./root.crt;
-in
-  ipxe.overrideAttrs (attrs: rec {
-    name = "my-ipxe";
-    enabledOptions = attrs.enabledOptions ++ [
-      "CERT_CMD"
-      "DIGEST_CMD"
-    ];
-    makeFlags = attrs.makeFlags ++ [
-      "CERT=${clientCert}"
-      "PRIVKEY=${clientKey}"
-      "TRUST=${rootCert}"
-      "EMBED=${./init.ipxe}"
-    ];
-  })
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Results in a problem during build stating something about missing build target.
+I confirmed that automatic resolution setting, mouse, and clipboard sharing work in a NixOS VMware Workstation guest.
 
-```
-make[1]: *** No rule to make target 'bin-x86_64-efi/.private_key.der', needed by 'bin-x86_64-efi/privkey.o'.  Stop.
-```
-
-Full logs: [ipxe.txt](https://github.com/NixOS/nixpkgs/files/4084975/ipxe.txt)
-
-**To Reproduce**
-
-Try the above derivation. And try building it.
-
-My certs/keys are ECDSA format. That may be affecting this as well?
+cc @joamaki
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78079
+GitHub: https://github.com/NixOS/nixpkgs/pull/78080
+base-commit: a65f338ccbd679c1d9f6886d17758d99c80cd938
