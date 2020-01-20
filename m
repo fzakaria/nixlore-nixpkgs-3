@@ -1,27 +1,29 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinnamon.nemo: init at 4.4.1
-Date: Mon, 20 Jan 2020 01:31:27 +0000
-Message-ID: <77979.rc368342538@nixpkgs.nixlore.dev>
-In-Reply-To: <77979.rc368342468@nixpkgs.nixlore.dev>
-References: <77979@nixpkgs.nixlore.dev> <77979.rc368342468@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2020 01:31:43 +0000
+Message-ID: <77979.rc368342581@nixpkgs.nixlore.dev>
+In-Reply-To: <77979.patch.becf4017c565@nixpkgs.nixlore.dev>
+References: <77979@nixpkgs.nixlore.dev> <77979.patch.becf4017c565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77979#discussion_r368342538
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77979#discussion_r368342581
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/nemo/0001-patch-datadir.patch b/pkgs/desktops/cinnamon/nemo/0001-patch-datadir.patch
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +--- a/libnemo-extension/meson.build
-> ++++ b/libnemo-extension/meson.build
-> +@@ -64,7 +64,7 @@ gnome.generate_gir(nemo_extension_lib,
-> +   namespace: 'Nemo',
-> +   includes: [ 'Gtk-3.0', 'Gio-2.0', 'GLib-2.0', ],
-> +   include_directories: [ rootInclude, ],
-> +-  install_dir_typelib: join_paths(go_intr.get_pkgconfig_variable('libdir'), 'girepository-1.0'),
-> ++  install_dir_typelib: join_paths(get_option('libdir'), 'girepository-1.0'),
+> +, exempi
+> +, intltool
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "nemo";
+> +  version = "4.4.1";
+> +  enableParallelBuilding = true;
 
-Ok, go for it ^^
+default
+```suggestion
+```
