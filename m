@@ -1,17 +1,29 @@
-From: "scintill" <scintill@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
-Date: Sun, 08 Dec 2019 06:27:58 +0000
-Message-ID: <42117.c562917137@nixpkgs.nixlore.dev>
-In-Reply-To: <42117@nixpkgs.nixlore.dev>
-References: <42117@nixpkgs.nixlore.dev>
+Subject: Re: More sensible /run/keys behavior in NixOS
+Date: Mon, 20 Jan 2020 22:28:45 +0000
+Message-ID: <42344.c576448910@nixpkgs.nixlore.dev>
+In-Reply-To: <42344@nixpkgs.nixlore.dev>
+References: <42344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-562917137
-X-GitHub-Login: scintill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42344#issuecomment-576448910
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the activation script in a chroot in the namespace creates wrappers with the right ownership (though it also reported other errors.) Unfortunately, in the case of trying to drop to regular user with `su` or `chroot`, I then get `setgid: Invalid argument` or `chroot: failed to set supplemental groups: Operation not permitted`. I believe it has to do with the kernel checking `gid_map`, but don't understand more than that yet.
+Wow, stumbled over that just now.
 
-Edit: if you're already root in the namespace, you can also just bypass the wrapper (execute the path in e.g. `su.real`), but I ran into issues that are probably not strictly NixOS-specific, such as the above, or `sudo` bailing because it's `.so` files are not owned by root as viewed from within the namespace.
+Currently `/run/keys` is owned by `root:root`:
+
+```
+drwxr-x---  2 root  root      0 Jan 19 17:03 keys
+```
+
+This currently breaks some assumptions in the NixOS module system when not deployed with NixOps (like when deploying with morph, or autoscaling VMs at cloud providers setting up secrets in `/run/keys`).
+
+It'll also become more and more of a problem if we run less services as root, and assume users in the `keys` group have access to some secrets.
+
+I assume we might want to fix permission of the folder by adding a `tmpfiles` rule into nixpkgs - turning 2 of the three lines in nixops into a no-op.
+
+cc @johanot @aanderse @andir @arianvp @zimbatm
