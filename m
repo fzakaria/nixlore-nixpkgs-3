@@ -1,17 +1,15 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
-Date: Mon, 20 Jan 2020 12:40:45 +0000
-Message-ID: <77853.c576256936@nixpkgs.nixlore.dev>
-In-Reply-To: <77853@nixpkgs.nixlore.dev>
-References: <77853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doodle: 0.7.0 -> 0.7.1
+Date: Mon, 20 Jan 2020 12:42:28 +0000
+Message-ID: <77751.merged.1579524148@nixpkgs.nixlore.dev>
+In-Reply-To: <77751@nixpkgs.nixlore.dev>
+References: <77751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-576256936
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77751
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you run every piece of software you use as a separate user?
-
-When possible and convenient, yes. I understand that switching to a user service is currently the best solution we have for getting spotifyd to work with pulseaudio. I also understand that the extra logic required for options for different service setups might not be worth it. In that case, I am fine with that and would not object to merging this (once dbus has been made optional).
+Merged into master as 8f719737f678cddafa3cdebbe3b1c391d2c816ac.
