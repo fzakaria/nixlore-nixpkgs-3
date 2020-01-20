@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: try `with`ing spliced packages.
-Date: Fri, 17 Jan 2020 02:54:34 +0000
-Message-ID: <58327.c575441495@nixpkgs.nixlore.dev>
-In-Reply-To: <58327@nixpkgs.nixlore.dev>
-References: <58327@nixpkgs.nixlore.dev>
+Subject: Re: security.sudo.extraRules doesn't work correctly
+Date: Mon, 20 Jan 2020 09:32:54 +0000
+Message-ID: <58276.c576186958@nixpkgs.nixlore.dev>
+In-Reply-To: <58276@nixpkgs.nixlore.dev>
+References: <58276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58327#issuecomment-575441495
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58276#issuecomment-576186958
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+:mega: I've updated #58396 after a long hiatus. It works :smile: Would be nice to get this merged, if someone has the time to review :pray:
