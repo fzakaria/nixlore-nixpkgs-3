@@ -1,19 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GIMP: does not reuse already running GIMP instance
-Date: Wed, 04 Dec 2019 18:57:03 +0000
-Message-ID: <36341.c561789285@nixpkgs.nixlore.dev>
-In-Reply-To: <36341@nixpkgs.nixlore.dev>
-References: <36341@nixpkgs.nixlore.dev>
+Subject: Re: Report undeclared gio-unix-2.0 upstream
+Date: Mon, 20 Jan 2020 20:06:52 +0000
+Message-ID: <36468.c576414428@nixpkgs.nixlore.dev>
+In-Reply-To: <36468@nixpkgs.nixlore.dev>
+References: <36468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36341#issuecomment-561789285
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36468#issuecomment-576414428
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrapper should have nothing to do with this – new process would be started even without it.
+I found in https://github.com/NixOS/nixpkgs/pull/77979#discussion_r368708826 how
 
-The way this is usually implemented is that the new process will notice another instance is already running and pass its arguments to it via IPC. GApplication is common implementation of this, replacing the deprecated libunique, but GIMP predates it so it is probably not using that.
+```nix
+{
+  mesonFlags = [
+    # TODO: https://github.com/NixOS/nixpkgs/issues/36468
+    "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
+  ];
+}
+```
 
-**Edit:** GIMP indeed uses [its own implementation](https://gitlab.gnome.org/GNOME/gimp/blob/GIMP_2_10_14/app/gui/gui-unique.c#L376-434) but it looks okay. There must be some issue with your configuration. What user environment do you use?
+can be used instead of `NIX_CFLAGS_COMPILE`, which I think is superior and we should switch to it for `meson` based builds because
+
+* that way all parts of meson can see the flag, passing it to potentially more places than we do with our low-level hack
+* the flag shows up in the build logs, making it clear what's happening
