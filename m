@@ -1,25 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: solo-python is broken
-Date: Mon, 20 Jan 2020 12:00:17 +0000
-Message-ID: <78032.c576243787@nixpkgs.nixlore.dev>
-In-Reply-To: <78032@nixpkgs.nixlore.dev>
-References: <78032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajit: add version with gc64 enabled
+Date: Mon, 20 Jan 2020 12:01:32 +0000
+Message-ID: <77800.c576244270@nixpkgs.nixlore.dev>
+In-Reply-To: <77800@nixpkgs.nixlore.dev>
+References: <77800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78032#issuecomment-576243787
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77800#issuecomment-576244270
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll prepare a PR
-```
-> result/bin/solo key verify
-Please press the button on your Solo key
-Register valid
-Valid Solo Tap with firmware from SoloKeys.
-> result/bin/solo key make-credential
-Touch your authenticator to generate a credential...
-[...]
-```
-Done.
+At my [job](https://knot-resolver.cz) we've done some _brief_ testing of 2.1 beta3 on aarch64 (which only supports LJ_GC64 mode IIRC) and it seemed fine*.  I believe it's sufficient to have the builds on Hydra, and they do build already ([example](https://hydra.nixos.org/job/nixpkgs/trunk/luajitPackages.cqueues.aarch64-linux)).  Still, I'm sad to hear that reliability isn't good.  _Luckily, to me aarch64 isn't_ that _important, at least for now._
+
+\* Except for the well-known trouble with light userdata rejecting some pointers, but we worked around that somehow.
