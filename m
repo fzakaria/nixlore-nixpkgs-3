@@ -1,58 +1,32 @@
 From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: morph: deploy fails
-Date: Mon, 20 Jan 2020 13:00:46 +0000
-Message-ID: <78106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] morph: add openssh to PATH
+Date: Mon, 20 Jan 2020 13:01:31 +0000
+Message-ID: <78107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78107
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Morph doesn't work without ssh installed/present on the system.
+###### Motivation for this change
+Fixes #78106
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-shell --pure -p morph
-2. morph build something
+###### Things done
 
-**Expected behavior**
-Morph builds something
-
-**Screenshots**
-
-```
-[nix-shell:/home/b1000101]$ morph build  
-panic: Missing dependencies: nix, scp, ssh
-
-goroutine 1 [running]:
-main.init.0()
-	/build/go/src/github.com/dbcdk/morph/morph.go:212 +0x104
-```
-
-**Additional context**
-
-**Metadata**
-NicksOhAss:~$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.97, NixOS, 19.09.1914.d14cea0dec2 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.1914.d14cea0dec2"`
- - channels(b1000101): `"unstable-20.03pre209574.2628f20267d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78106
+GitHub: https://github.com/NixOS/nixpkgs/pull/78107
+base-commit: 79f86d75d460cb545a21aa4f1a0fd0e2c3a418c1
