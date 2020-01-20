@@ -1,23 +1,25 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] llvm: remove 3.5, 3.8 and 4
-Date: Mon, 20 Jan 2020 11:36:41 +0000
-Message-ID: <77989.rc368502346@nixpkgs.nixlore.dev>
-In-Reply-To: <77989.rc368281910@nixpkgs.nixlore.dev>
-References: <77989@nixpkgs.nixlore.dev> <77989.rc368281910@nixpkgs.nixlore.dev>
+Subject: Re: solo-python is broken
+Date: Mon, 20 Jan 2020 12:00:17 +0000
+Message-ID: <78032.c576243787@nixpkgs.nixlore.dev>
+In-Reply-To: <78032@nixpkgs.nixlore.dev>
+References: <78032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989#discussion_r368502346
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78032#issuecomment-576243787
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-> @@ -5,7 +5,7 @@ with haskellLib;
->  self: super: {
->  
->    # Suitable LLVM version.
-> -  llvmPackages = pkgs.llvmPackages_39;
-> +  llvmPackages = pkgs.llvmPackages;
-
-thx for reviewing, I will leave it then as is.
+I'll prepare a PR
+```
+> result/bin/solo key verify
+Please press the button on your Solo key
+Register valid
+Valid Solo Tap with firmware from SoloKeys.
+> result/bin/solo key make-credential
+Touch your authenticator to generate a credential...
+[...]
+```
+Done.
