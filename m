@@ -1,32 +1,35 @@
-From: "sdier" <sdier@users.noreply.github.com>
+From: "Scott Dier" <scott@dier.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add sdier
-Date: Mon, 20 Jan 2020 18:48:57 +0000
-Message-ID: <78124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add sdier
+Date: Mon, 20 Jan 2020 18:48:58 +0000
+Message-ID: <78124.patch.0801820a53ea@nixpkgs.nixlore.dev>
+In-Reply-To: <78124@nixpkgs.nixlore.dev>
+References: <78124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78124/commits/0801820a53ea55df3609cbaee9587304a50d8be6
 X-GitHub-Login: sdier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add sdier to maintainers file.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78124
-base-commit: 906ef87387c192f731b81890b521e8aed785a624
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6fc68933d244..dc032e5edcd9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6276,6 +6276,12 @@
+     github = "scubed2";
+     name = "Sterling Stein";
+   };
++  sdier = {
++    email = "scott@dier.name";
++    github = "sdier";
++    githubId = 11613056;
++    name = "Scott Dier";
++  };
+   sdll = {
+     email = "sasha.delly@gmail.com";
+     github = "sdll";
