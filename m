@@ -1,21 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgres ensurePermissions not working
-Date: Sun, 19 Jan 2020 21:56:57 +0000
-Message-ID: <77515.c576051768@nixpkgs.nixlore.dev>
-In-Reply-To: <77515@nixpkgs.nixlore.dev>
-References: <77515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waybar: restart service
+Date: Mon, 20 Jan 2020 00:31:02 +0000
+Message-ID: <77392.c576065416@nixpkgs.nixlore.dev>
+In-Reply-To: <77392@nixpkgs.nixlore.dev>
+References: <77392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77515#issuecomment-576051768
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77392#issuecomment-576065416
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zhen-hao no problem. What is the actual user account name? The user account name has to match between `postgresql` and the linux account.
+@doom3wasagoodgame Waybar still has known bugs that can lead to crashes e.g. Alexays/Waybar#487,  Alexays/Waybar#481 and Alexays/Waybar#433.
 
-The post start `systemd` script looks right? Can you paste some commands to show what user exists is `psql` that you use to check?
+I would remove the ```RestartSec = 5``` completely as there is no need to wait that long (the default is 100ms). By default the start rate limit stops any restarts that exceed 5 attempt per 10 seconds.
 
-Are you familiar with `postgresql` socket based authentication? Did you modify any authentication configuration with your `postgresql` instance?
-
-If there is an unsure I would love to get to the bottom of it so don't feel like you are causing me trouble. Definitely not!
+I think a ```Restart = "on-abnormal"``` would also be more in our interest, because that is really the case we want to fix here (see ```man systemd.service 5``` for details). Otherwise this change will also restart the bar multiple times on shutdown through clean signals as well as when returning clean or unclean exit codes, e.g. when the config is invalid.
