@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hakuneko: 5.0.8 -> 6.1.7
-Date: Mon, 20 Jan 2020 09:45:29 +0000
-Message-ID: <78047.c576192042@nixpkgs.nixlore.dev>
-In-Reply-To: <78047@nixpkgs.nixlore.dev>
-References: <78047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] gcc: remove versions 4.9 and 5
+Date: Mon, 20 Jan 2020 10:02:24 +0000
+Message-ID: <77985.c576198894@nixpkgs.nixlore.dev>
+In-Reply-To: <77985@nixpkgs.nixlore.dev>
+References: <77985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78047#issuecomment-576192042
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985#issuecomment-576198894
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hakuneko
+@veprbl as you gave a :-1: here: would you mind elaborating your objections about this? :)
