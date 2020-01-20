@@ -1,27 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] string-machine: init at unstable-2020-01-20
-Date: Mon, 20 Jan 2020 15:12:02 +0000
-Message-ID: <74041.rc368597091@nixpkgs.nixlore.dev>
-In-Reply-To: <74041.rc368322824@nixpkgs.nixlore.dev>
-References: <74041@nixpkgs.nixlore.dev> <74041.rc368322824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add support for tuxedo-keyboard LED backlighting.
+Date: Mon, 20 Jan 2020 20:26:48 +0000
+Message-ID: <73885.c576420461@nixpkgs.nixlore.dev>
+In-Reply-To: <73885@nixpkgs.nixlore.dev>
+References: <73885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74041#discussion_r368597091
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73885#issuecomment-576420461
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/string-machine/default.nix b/pkgs/applications/audio/string-machine/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/jpcima/string-machine;
-
-Thanks, all done.
+The merge commit should be removed from the history now
