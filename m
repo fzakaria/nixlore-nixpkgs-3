@@ -1,64 +1,46 @@
-From: "Ben Price" <ben@brprice.uk>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/opendkim: umask, extraConfig options
-Date: Mon, 20 Jan 2020 19:34:19 +0000
-Message-ID: <78126.patch.46afa661e90c@nixpkgs.nixlore.dev>
-In-Reply-To: <78126@nixpkgs.nixlore.dev>
-References: <78126@nixpkgs.nixlore.dev>
+Subject: `nixos-install` from the installation media unable to handle `builtins.fetchGit`
+Date: Mon, 20 Jan 2020 19:41:57 +0000
+Message-ID: <78127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78126/commits/46afa661e90c3bc43a1780a4636766f4b7161ee1
-X-GitHub-Login: brprice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78127
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the configFile option.
----
- nixos/modules/services/mail/opendkim.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+**Describe the bug**
+`nixos-install` when run from the installation media doesn't have access to `git` which makes it unable to resolve `builtins.fetchGit` expressions in `configuration.nix`.
 
-diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
-index eb6a426684d4..64458f0aeb45 100644
---- a/nixos/modules/services/mail/opendkim.nix
-+++ b/nixos/modules/services/mail/opendkim.nix
-@@ -10,12 +10,15 @@ let
- 
-   keyFile = "${cfg.keyPath}/${cfg.selector}.private";
- 
-+  cfgCts = optionalString (cfg.umask != null) "UMask ${cfg.umask}\n"
-+         + optionalString (cfg.extraConfig != null) cfg.extraConfig;
-+
-   args = [ "-f" "-l"
-            "-p" cfg.socket
-            "-d" cfg.domains
-            "-k" keyFile
-            "-s" cfg.selector
--         ] ++ optionals (cfg.configFile != null) [ "-x" cfg.configFile ];
-+         ] ++ optionals (cfgCts != "") [ "-x" (pkgs.writeText "opendkim.conf" cfgCts)];
- 
- in {
-   imports = [
-@@ -40,6 +43,12 @@ in {
-         description = "Socket which is used for communication with OpenDKIM.";
-       };
- 
-+      umask = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = "Umask for socket";
-+      };
-+
-       user = mkOption {
-         type = types.str;
-         default = "opendkim";
-@@ -76,8 +85,8 @@ in {
-         description = "Selector to use when signing.";
-       };
- 
--      configFile = mkOption {
--        type = types.nullOr types.path;
-+      extraConfig = mkOption {
-+        type = types.nullOr types.lines;
-         default = null;
-         description = "Additional opendkim configuration.";
-       };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Boot the installation media.
+2. Proceed with the standard installation steps (`nixos-generate-config --root /mnt` etc.).
+3. Edit `/mnt/etc/nixos/configuration.nix` so that it refers to `builtins.fetchGit { ... }` in at least one place.
+4. Run `nixos-install --root /mnt` and see it fail.
+
+**Expected behavior**
+Would be nice if I could build any complex configurations using `nixos-install`, including ones referring to `builtins.fetchGit { ... }`.
+
+**Screenshots**
+none
+
+**Additional context**
+If I run `nix-env -i git` before running `nixos-install --root /mnt`, the installation succeeds.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.7, NixOS, 20.03pre198214.4cd2cb43fb3 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+???
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78127
