@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpx: 1.3.0 -> 1.4.0
-Date: Mon, 20 Jan 2020 12:42:51 +0000
-Message-ID: <77875.merged.1579524171@nixpkgs.nixlore.dev>
-In-Reply-To: <77875@nixpkgs.nixlore.dev>
-References: <77875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: 1.20.6 -> 1.20.7
+Date: Mon, 20 Jan 2020 12:43:00 +0000
+Message-ID: <77706.c576257740@nixpkgs.nixlore.dev>
+In-Reply-To: <77706@nixpkgs.nixlore.dev>
+References: <77706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77875
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77706#issuecomment-576257740
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1ea2646c44a26d21001f4ccec4b98524f1e7b0c.
+I don't think this needs to go through staging, but it should get some testing before merging :-)
