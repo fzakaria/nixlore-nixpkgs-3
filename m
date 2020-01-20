@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 81: vim-8.1.1967: 1 advisory
-Date: Mon, 20 Jan 2020 19:18:01 +0000
-Message-ID: <77946.c576400949@nixpkgs.nixlore.dev>
-In-Reply-To: <77946@nixpkgs.nixlore.dev>
-References: <77946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dasher: init at 2018-04-03
+Date: Mon, 20 Jan 2020 19:18:06 +0000
+Message-ID: <78051.rc368695339@nixpkgs.nixlore.dev>
+In-Reply-To: <78051.patch.2513c143329f@nixpkgs.nixlore.dev>
+References: <78051@nixpkgs.nixlore.dev> <78051.patch.2513c143329f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77946#issuecomment-576400949
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78051#discussion_r368695339
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`release-19.09`: 31077dac788ce628438db42fef24a73a7fa0eb3e 7d3a3b06621d79721f47d0da6e48aed76cd2d724 d50c6b36bce941164ee10c34116ccea7e37d5b50 7cb915305d2ba69d4194814edac300adab100abf
+> diff --git a/pkgs/applications/accessibility/dasher/default.nix b/pkgs/applications/accessibility/dasher/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    wrapGAppsHook
+> +    pkgconfig
+> +    # doc generation
+> +    gnome-doc-utils
+> +    libxslt libxml2
+> +  ];
+> +
+> +  buildInputs = [
+
+we're missing `expat`. https://github.com/dasher-project/dasher/blob/9ab12462e51d17a38c0ddc7f7ffe1cb5fe83b627/configure.ac#L295
