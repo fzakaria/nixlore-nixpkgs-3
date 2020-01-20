@@ -1,15 +1,22 @@
-From: "alciono" <alciono@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ERROR: No matching distribution found for jaraco.functools (from cheroot->fava==1.11) During FAVA install on unstable NIXOS 20.03
-Date: Mon, 20 Jan 2020 12:10:05 +0000
-Message-ID: <73018.closed.1579522205@nixpkgs.nixlore.dev>
-In-Reply-To: <73018@nixpkgs.nixlore.dev>
-References: <73018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dnscrypt-proxy2 service: init
+Date: Mon, 20 Jan 2020 21:13:23 +0000
+Message-ID: <72815.rc368727444@nixpkgs.nixlore.dev>
+In-Reply-To: <72815.patch.4d034525b949@nixpkgs.nixlore.dev>
+References: <72815@nixpkgs.nixlore.dev> <72815.patch.4d034525b949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73018
-X-GitHub-Login: alciono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72815#discussion_r368727444
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -585,7 +585,7 @@
+>    ./services/networking/dhcpd.nix
+>    ./services/networking/dnscache.nix
+>    ./services/networking/dnschain.nix
+> -  ./services/networking/dnscrypt-proxy.nix
+
+Add an entry in `nixos/modules/rename.nix` to mark this module as removed
