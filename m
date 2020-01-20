@@ -1,36 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sratom: 0.6.2 -> 0.6.4
-Date: Mon, 20 Jan 2020 11:45:20 +0000
-Message-ID: <78095.patch.02e892c48dba@nixpkgs.nixlore.dev>
-In-Reply-To: <78095@nixpkgs.nixlore.dev>
-References: <78095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add hledger-web service/ module
+Date: Mon, 20 Jan 2020 11:46:10 +0000
+Message-ID: <78096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78095/commits/02e892c48dba5927fb4d7b84b50b7c1a885ea079
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78096
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/sratom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+hledger-web is already packaged and I've found it useful to add a corresponding module.
 
-diff --git a/pkgs/development/libraries/audio/sratom/default.nix b/pkgs/development/libraries/audio/sratom/default.nix
-index d7353af0d3d3..840b50d788f9 100644
---- a/pkgs/development/libraries/audio/sratom/default.nix
-+++ b/pkgs/development/libraries/audio/sratom/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sratom";
--  version = "0.6.2";
-+  version = "0.6.4";
- 
-   src = fetchurl {
-     url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
--    sha256 = "0lz883ravxjf7r9wwbx2gx9m8vhyiavxrl9jdxfppjxnsralll8a";
-+    sha256 = "0vh0biy3ngpzzgdml309c2mqz8xq9q0hlblczb4c6alhp0a8yv0l";
-   };
- 
-   nativeBuildInputs = [ pkgconfig wafHook python3 ];
+@tfc @peti
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78096
+base-commit: 9ce7db057cb9ba21edaa1a624e4586a83c2085e8
