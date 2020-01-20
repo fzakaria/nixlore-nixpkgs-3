@@ -1,33 +1,69 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tsduck: init at 3.19-1520
-Date: Mon, 20 Jan 2020 20:17:59 +0000
-Message-ID: <78131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dtapi: init at 2020.08.0
+Date: Mon, 20 Jan 2020 20:18:00 +0000
+Message-ID: <78131.patch.adf495a03b26@nixpkgs.nixlore.dev>
+In-Reply-To: <78131@nixpkgs.nixlore.dev>
+References: <78131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78131/commits/adf495a03b26c702f259dfa99fcbf59e84eb9de3
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to test video stream
-@dasJ
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78131
-base-commit: be2c00811b3fbb42b321ae497b9870b068fd4a79
+ pkgs/development/libraries/dtapi/default.nix | 30 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/dtapi/default.nix
+
+diff --git a/pkgs/development/libraries/dtapi/default.nix b/pkgs/development/libraries/dtapi/default.nix
+new file mode 100644
+index 000000000000..2af38118350a
+--- /dev/null
++++ b/pkgs/development/libraries/dtapi/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "dtapi";
++  version = "2020.08.0";
++
++  src = fetchurl {
++    url = "https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v${version}.tar.gz";
++    sha256 = "jjO5PWzlDd4gsv1+bpQcawTU1srkJwxXnbscIcwoB2s=";
++  };
++
++  postPatch = ''
++    substituteInPlace DTAPI/Include/DTAPI.h --replace /usr/include/ ""
++  '';
++
++  installPhase = ''
++    mkdir $out
++    cp License $out
++    cd DTAPI
++    cp -r Include/ Lib/ $out
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Dektec DTAPI for PCI, PCI Express cards and USB devices";
++    homepage = "https://www.dektec.com/downloads/SDK/";
++    license = with licenses; [ unfreeRedistributable ];
++    maintainers = with maintainers; [ Scriptkiddi ];
++    platforms = [ "i686-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2b9a206e1803..32e5ff8e9dc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3427,6 +3427,8 @@ in
+ 
+   buildEmscriptenPackage = callPackage ../development/em-modules/generic { };
+ 
++  dtapi = callPackage ../development/libraries/dtapi { };
++
+   carp = callPackage ../development/compilers/carp { };
+ 
+   cholmod-extra = callPackage ../development/libraries/science/math/cholmod-extra { };
