@@ -1,19 +1,25 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
-Date: Mon, 20 Jan 2020 00:58:52 +0000
-Message-ID: <77853.c576068856@nixpkgs.nixlore.dev>
-In-Reply-To: <77853@nixpkgs.nixlore.dev>
-References: <77853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages/ssb-room: init at 1.1.2
+Date: Mon, 20 Jan 2020 01:08:07 +0000
+Message-ID: <78037.rc368340115@nixpkgs.nixlore.dev>
+In-Reply-To: <78037.rc368311005@nixpkgs.nixlore.dev>
+References: <78037@nixpkgs.nixlore.dev> <78037.rc368311005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-576068856
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78037#discussion_r368340115
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which then is less secure than running that software under a separate user, right? I do not know whether it would be worth it to add options to the module for running under a separate user
+> diff --git a/pkgs/development/node-packages/composition-v13.nix b/pkgs/development/node-packages/composition-v13.nix
+> @@ -2,7 +2,7 @@
+> 
+>  {pkgs ? import <nixpkgs> {
+>      inherit system;
+> -  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-13_x"}:
+> +  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-8_x"}:
 
-do you run every piece of software you use as a separate user? I guess your concern is the author of spotifyd slipping in some code that reads secrets from your user dir? I don't understand the threat model here, its an open source project and I would hope that would be detected.
+>@marsam did you created this file manually?
 
-I'm just trying to get this software to work with pulseaudio out of the box, and would be open to suggestions if someone can get working with a `DynamicUser`
+yes, I remember changing this line with `13_x`. Sorry about that!
