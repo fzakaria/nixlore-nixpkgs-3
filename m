@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Mon, 20 Jan 2020 19:40:54 +0000
-Message-ID: <76653.rc368702561@nixpkgs.nixlore.dev>
-In-Reply-To: <76653.rc368676398@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev> <76653.rc368676398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden_rs: 1.9.1 -> 1.13.0
+Date: Mon, 20 Jan 2020 19:48:26 +0000
+Message-ID: <76673.c576409493@nixpkgs.nixlore.dev>
+In-Reply-To: <76673@nixpkgs.nixlore.dev>
+References: <76673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r368702561
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76673#issuecomment-576409493
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-> @@ -1,90 +1,63 @@
-> [...]
-> +          agda -i ${dirOf everythingFile} ${everythingFile}
-> +          runHook postBuild
-> +        '';
-> +
-> +        installPhase = if installPhase != "" then installPhase else ''
-> +          runHook preInstall
-> +          mkdir -p $out
-> +          cp -p --parents `find -name '*.agda' -or -name '*.agdai' -or -name '*.agda-lib'` $out
-
-Thanks I'll try this out
+Can we get one of the PR updated to 1.13.1 and merged please?
