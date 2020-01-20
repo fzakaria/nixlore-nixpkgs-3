@@ -1,25 +1,35 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 79.0.3945.88 -> 79.0.3945.117
-Date: Mon, 20 Jan 2020 06:14:48 +0000
-Message-ID: <77299.c576122967@nixpkgs.nixlore.dev>
-In-Reply-To: <77299@nixpkgs.nixlore.dev>
-References: <77299@nixpkgs.nixlore.dev>
+Subject: Re: postgres ensurePermissions not working
+Date: Mon, 20 Jan 2020 06:17:49 +0000
+Message-ID: <77515.c576123677@nixpkgs.nixlore.dev>
+In-Reply-To: <77515@nixpkgs.nixlore.dev>
+References: <77515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77299#issuecomment-576122967
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77515#issuecomment-576123677
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thefloweringash what do you mean by "I have yet to make it start"?
-> 
-> It built, but fails to start? You didn't try starting it so far?
+I didn't know about socket-based authentication for Postgres. I only used user/password authentication. Our authentication configuration looks like the following.
+```
+    authentication = lib.mkForce ''
+      # Generated file; do not edit!
+      # TYPE  DATABASE        USER            ADDRESS                 METHOD
+      local   all             postgres                                peer map=postgres
+      local   all             admins                                  peer map=zhen      
+      host    all             all             127.0.0.1/32            md5
+      host    all             all             ::1/128                 md5
+    '';
 
-It builds, it prints [an error][] on startup relating to having no crashpad_handler, and then it hangs. I also just realized I made a critical typo in the above (now edited): `chromiumDev` is the affected version.
+    identMap = ''
+      # MAPNAME       SYSTEM-USERNAME         PG-USERNAME
+      zhen            zhen                    admins
+      postgres        postgres                postgres
+    '';
 
-[an error]: https://gist.github.com/thefloweringash/4266d9ee1f8c24089c0a5b77660343bf
+```
 
-> How's the situation currently on master?
-
-It's apparently uncached. I've started a build but they take a few hours each. I'll report back when I have tested.
+The user `me` is not among it because it is for an app role and doesn't match a Linux user. 
+Are you saying that `ensureUsers` works only for Linux users?
