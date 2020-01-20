@@ -1,15 +1,33 @@
-From: "lucas8" <lucas8@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fanficfare: 3.13.0 -> 3.15.0
-Date: Mon, 20 Jan 2020 18:15:20 +0000
-Message-ID: <78078.c576384120@nixpkgs.nixlore.dev>
-In-Reply-To: <78078@nixpkgs.nixlore.dev>
-References: <78078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon.cinnamon-translations: init at 4.4.0
+Date: Mon, 20 Jan 2020 18:16:23 +0000
+Message-ID: <78119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78078#issuecomment-576384120
-X-GitHub-Login: lucas8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78119
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong @ 😄
+###### Motivation for this change
+
+Needed for cinnamon port
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78119
+base-commit: 66eca6fbe36d2ed561040fce4996540ad1d2a908
