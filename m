@@ -1,39 +1,58 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3-layout-manager: unstable-2019-06-19 -> unstable-2019-12-06
-Date: Mon, 20 Jan 2020 12:56:18 +0000
-Message-ID: <78105.patch.9d48da0d7bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <78105@nixpkgs.nixlore.dev>
-References: <78105@nixpkgs.nixlore.dev>
+Subject: morph: deploy fails
+Date: Mon, 20 Jan 2020 13:00:46 +0000
+Message-ID: <78106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78105/commits/9d48da0d7bbd74b4aecbf178e25042efe83fa2b0
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78106
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/layout-manager.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Morph doesn't work without ssh installed/present on the system.
 
-diff --git a/pkgs/applications/window-managers/i3/layout-manager.nix b/pkgs/applications/window-managers/i3/layout-manager.nix
-index 85d103e172aa..c7454981400d 100644
---- a/pkgs/applications/window-managers/i3/layout-manager.nix
-+++ b/pkgs/applications/window-managers/i3/layout-manager.nix
-@@ -6,13 +6,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "i3-layout-manager";
--  version = "unstable-2019-06-19";
-+  version = "unstable-2019-12-06";
- 
-   src = fetchFromGitHub {
-     owner = "klaxalk";
-     repo = pname;
--    rev = "80ade872bfd70d9c6039024097ceb8c852a2816a";
--    sha256 = "02xhyd737qwni628mjzr9i5v2kga5cq4k8m77bxm1p6kkj84nlmg";
-+    rev = "064e13959413ba2d706185478a394e5852c0dc53";
-+    sha256 = "1qm35sp1cfi3xj5j7xwa05dkb3353gwq4xh69ryc6382xx3wszg6";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-shell --pure -p morph
+2. morph build something
+
+**Expected behavior**
+Morph builds something
+
+**Screenshots**
+
+```
+[nix-shell:/home/b1000101]$ morph build  
+panic: Missing dependencies: nix, scp, ssh
+
+goroutine 1 [running]:
+main.init.0()
+	/build/go/src/github.com/dbcdk/morph/morph.go:212 +0x104
+```
+
+**Additional context**
+
+**Metadata**
+NicksOhAss:~$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.97, NixOS, 19.09.1914.d14cea0dec2 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-19.09.1914.d14cea0dec2"`
+ - channels(b1000101): `"unstable-20.03pre209574.2628f20267d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78106
