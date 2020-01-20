@@ -1,35 +1,33 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: propagate glib and dbus
-Date: Mon, 20 Jan 2020 18:18:31 +0000
-Message-ID: <78120.patch.eea30a7722cc@nixpkgs.nixlore.dev>
-In-Reply-To: <78120@nixpkgs.nixlore.dev>
-References: <78120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon.cinnamon-menus: init at 4.4.0
+Date: Mon, 20 Jan 2020 18:19:47 +0000
+Message-ID: <78121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78120/commits/eea30a7722cc44ab3ed7434633c7940c0c4396e0
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78121
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both libraries are in the pkgconfig `Requires` field and are needed by
-all downstream dependencies of this library.
----
- pkgs/development/libraries/at-spi2-core/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 84a8a6b90265..cdb172d0d21f 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -30,7 +30,9 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection makeWrapper ];
--  buildInputs = [ dbus glib libX11 libXtst libXi ];
-+  buildInputs = [ libX11 libXtst libXi ];
-+  # In atspi-2.pc dbus-1 glib-2.0
-+  propagatedBuildInputs = [ dbus glib ];
- 
-   doCheck = false; # fails with "AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?"
- 
+Needed for cinnamon port
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78121
+base-commit: 044c02f45d82ef776f1a6c4211c3e35cd103fe44
