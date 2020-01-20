@@ -1,33 +1,77 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakeshgupta4u@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyproj1: Added support for version 1.9.6
-Date: Mon, 20 Jan 2020 10:58:42 +0000
-Message-ID: <78092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Added pyproj 1.9.6
+Date: Mon, 20 Jan 2020 10:58:43 +0000
+Message-ID: <78092.patch.084a7134e6b1@nixpkgs.nixlore.dev>
+In-Reply-To: <78092@nixpkgs.nixlore.dev>
+References: <78092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78092/commits/084a7134e6b1a04353cd3d83dcfcc2b218e1aa27
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Structure for pyproj is very different from pyproj version 2 onwards, Some applications (e. g. Mapproxy) are still using old structure from pyrpoj (1.9.6). So with latest nixpkgs they doesn't work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-@CMCDragonkai @jonringer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78092
-base-commit: 489f823ac7aa6074a05ccde83ad335af31a51341
+ .../python-modules/pyproj/1.9.6.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyproj/1.9.6.nix
+
+diff --git a/pkgs/development/python-modules/pyproj/1.9.6.nix b/pkgs/development/python-modules/pyproj/1.9.6.nix
+new file mode 100644
+index 000000000000..c4eb55bb1db0
+--- /dev/null
++++ b/pkgs/development/python-modules/pyproj/1.9.6.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, python
++, nose2
++, cython
++, proj ? null
++}:
++
++buildPythonPackage (rec {
++  pname = "pyproj";
++  version = "1.9.6";
++
++  src = fetchFromGitHub {
++    owner = "pyproj4";
++    repo = "pyproj";
++    rev = "v${version}rel";
++    sha256 = "sha256:18v4h7jx4mcc0x2xy8y7dfjq9bzsyxs8hdb6v67cabvlz2njziqy";
++  };
++
++  buildInputs = [ cython ];
++
++  checkInputs = [ nose2 ];
++
++  checkPhase = ''
++    runHook preCheck
++    pushd unittest  # changing directory should ensure we're importing the global pyproj
++    ${python.interpreter} test.py && ${python.interpreter} -c "import doctest, pyproj, sys; sys.exit(doctest.testmod(pyproj)[0])"
++    popd
++    runHook postCheck
++  '';
++
++  meta = {
++    description = "Python interface to PROJ.4 library";
++    homepage = https://github.com/pyproj4/pyproj;
++    license = with lib.licenses; [ isc ];
++  };
++} // (if proj == null then {} else { PROJ_DIR = proj; }))
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d1e854b007ed..89070a651a12 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4851,6 +4851,8 @@ in {
+ 
+   pyproj = callPackage ../development/python-modules/pyproj { };
+ 
++  pyproj1 = callPackage ../development/python-modules/pyproj/1.9.6.nix { proj = null;};
++
+   pyqrcode = callPackage ../development/python-modules/pyqrcode { };
+ 
+   pyrabbit2 = callPackage ../development/python-modules/pyrabbit2 { };
