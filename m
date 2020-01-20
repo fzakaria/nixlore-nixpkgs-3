@@ -1,32 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/attrsets: Fix error in comment for getAttrFromPath
-Date: Mon, 20 Jan 2020 21:43:52 +0000
-Message-ID: <78136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/attrsets: Fix error in comment for getAttrFromPath
+Date: Mon, 20 Jan 2020 21:43:53 +0000
+Message-ID: <78136.patch.74775d1d72a2@nixpkgs.nixlore.dev>
+In-Reply-To: <78136@nixpkgs.nixlore.dev>
+References: <78136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78136/commits/74775d1d72a232c6e9f3976c3d9bd6767b57836e
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It just wasn't right!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78136
-base-commit: 3929a0fbcac5e39cfa0445f61b0358dc1eda275e
+ lib/attrsets.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 086c3d746fc1..32994432d53d 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -60,7 +60,7 @@ rec {
+       [ { name = head attrPath; value = setAttrByPath (tail attrPath) value; } ];
+ 
+ 
+-  /* Like `getAttrPath' without a default value. If it doesn't find the
++  /* Like `attrByPath' without a default value. If it doesn't find the
+      path it will throw.
+ 
+      Example:
