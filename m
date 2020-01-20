@@ -1,32 +1,44 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] morph: add openssh to PATH
-Date: Mon, 20 Jan 2020 13:01:31 +0000
-Message-ID: <78107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] morph: add openssh to PATH
+Date: Mon, 20 Jan 2020 13:01:32 +0000
+Message-ID: <78107.patch.7ccb1dbb4111@nixpkgs.nixlore.dev>
+In-Reply-To: <78107@nixpkgs.nixlore.dev>
+References: <78107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78107/commits/7ccb1dbb411191c7a3957e7fa51495177c3a50a4
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #78106
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78107
-base-commit: 79f86d75d460cb545a21aa4f1a0fd0e2c3a418c1
+ pkgs/tools/package-management/morph/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/morph/default.nix b/pkgs/tools/package-management/morph/default.nix
+index b111386fea2e..d0cd7127c50c 100644
+--- a/pkgs/tools/package-management/morph/default.nix
++++ b/pkgs/tools/package-management/morph/default.nix
+@@ -1,4 +1,4 @@
+-{ buildGoPackage, fetchFromGitHub, go-bindata, lib }:
++{ buildGoPackage, fetchFromGitHub, go-bindata, openssh, makeWrapper, lib }:
+ 
+ buildGoPackage rec {
+   pname = "morph";
+@@ -14,6 +14,7 @@ buildGoPackage rec {
+   goPackagePath = "github.com/dbcdk/morph";
+   goDeps = ./deps.nix;
+ 
++  nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ go-bindata ];
+ 
+   buildFlagsArray = ''
+@@ -29,6 +30,7 @@ buildGoPackage rec {
+   postInstall = ''
+     mkdir -p $lib
+     cp -v $src/data/*.nix $lib
++    wrapProgram $bin/bin/morph --prefix PATH : ${lib.makeBinPath [ openssh ]};
+   '';
+ 
+   outputs = [ "out" "bin" "lib" ];
