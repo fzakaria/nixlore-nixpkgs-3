@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "alciono" <alciono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: 0.8.4 -> 0.10.0
-Date: Sun, 19 Jan 2020 11:10:11 +0000
-Message-ID: <73027.c575993659@nixpkgs.nixlore.dev>
-In-Reply-To: <73027@nixpkgs.nixlore.dev>
-References: <73027@nixpkgs.nixlore.dev>
+Subject: Re: ERROR: No matching distribution found for jaraco.functools (from cheroot->fava==1.11) During FAVA install on unstable NIXOS 20.03
+Date: Mon, 20 Jan 2020 12:10:05 +0000
+Message-ID: <73018.c576247024@nixpkgs.nixlore.dev>
+In-Reply-To: <73018@nixpkgs.nixlore.dev>
+References: <73018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73027#issuecomment-575993659
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73018#issuecomment-576247024
+X-GitHub-Login: alciono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar ha of course it was! Thanks! I updated it -- it builds at least.
+**Fava is installing fine now.**
+
+Many thanks to Samuel W. Flint!
