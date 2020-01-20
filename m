@@ -1,26 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update wine{unstable,staging,gecko,mono,winetricks}
-Date: Mon, 20 Jan 2020 11:04:52 +0000
-Message-ID: <78081.rc368489881@nixpkgs.nixlore.dev>
-In-Reply-To: <78081.r345232778@nixpkgs.nixlore.dev>
-References: <78081@nixpkgs.nixlore.dev> <78081.r345232778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.1.3 -> 3.1.4
+Date: Mon, 20 Jan 2020 11:15:40 +0000
+Message-ID: <78086.r345238357@nixpkgs.nixlore.dev>
+In-Reply-To: <78086@nixpkgs.nixlore.dev>
+References: <78086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78081#discussion_r368489881
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78086#pullrequestreview-345238357
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
-> @@ -14,11 +14,10 @@ let
->    };
->  
->    vst-sdk = stdenv.mkDerivation rec {
-> -    name = "vstsdk368_08_11_2017_build_121";
-> -    src = requireFile {
-> -      name = "${name}.zip";
-> -      url = "http://www.steinberg.net/en/company/developers.html";
-> -      sha256 = "e0f235d8826d70f1ae0ae5929cd198acae1ecff74612fde5c60cbfb45c2f4a70";
+Approved.
 
-Looks like unrelated commit ;)
+Change seems fine. Currently running the (timed out) aarch64 test on the community builder just to be sure :)
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
