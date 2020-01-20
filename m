@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ser2net: init at 4.1.1 (with gensio)
-Date: Mon, 20 Jan 2020 05:10:12 +0000
-Message-ID: <77502.c576108767@nixpkgs.nixlore.dev>
-In-Reply-To: <77502@nixpkgs.nixlore.dev>
-References: <77502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 79.0.3945.88 -> 79.0.3945.117
+Date: Mon, 20 Jan 2020 06:14:48 +0000
+Message-ID: <77299.c576122967@nixpkgs.nixlore.dev>
+In-Reply-To: <77299@nixpkgs.nixlore.dev>
+References: <77299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77502#issuecomment-576108767
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77299#issuecomment-576122967
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @thefloweringash what do you mean by "I have yet to make it start"?
+> 
+> It built, but fails to start? You didn't try starting it so far?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/86
+It builds, it prints [an error][] on startup relating to having no crashpad_handler, and then it hangs. I also just realized I made a critical typo in the above (now edited): `chromiumDev` is the affected version.
+
+[an error]: https://gist.github.com/thefloweringash/4266d9ee1f8c24089c0a5b77660343bf
+
+> How's the situation currently on master?
+
+It's apparently uncached. I've started a build but they take a few hours each. I'll report back when I have tested.
