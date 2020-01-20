@@ -1,28 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinnamon.cinnamon-desktop: init at 4.4.0
-Date: Mon, 20 Jan 2020 00:42:04 +0000
-Message-ID: <78060.r345040138@nixpkgs.nixlore.dev>
-In-Reply-To: <78060@nixpkgs.nixlore.dev>
-References: <78060@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2020 00:56:51 +0000
+Message-ID: <78060.rc368339130@nixpkgs.nixlore.dev>
+In-Reply-To: <78060.rc368337047@nixpkgs.nixlore.dev>
+References: <78060@nixpkgs.nixlore.dev> <78060.rc368337047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78060#pullrequestreview-345040138
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78060#discussion_r368339130
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    intltool
+> +    pkgconfig
+> +  ];
+> +
+> +  postPatch = ''
+> +    chmod +x install-scripts/meson_install_schemas.py # patchShebangs requires executable file
+> +    patchShebangs install-scripts/meson_install_schemas.py
+> +    sed "s|/usr/share|/run/current-system/sw/share|g" -i ./schemas/*
 
-There's optional alsa support https://github.com/linuxmint/cinnamon-desktop/blob/8fa6c1e329ab5b57f4df566d332fe112b58f5bff/meson_options.txt#L5, not sure if we want that.
+It's from cinnamon-common which is the root package
 
-There's some libraries in `Requries` and I not sure if they're relevant for the `girs`
+Circular dependency if we patch this properly?
+
 ```
-cvc.pc
-Requires: gio-2.0, libpulse, libpulse-mainloop-glib, gobject-2.0
-
-cinnamon-desktop.pc
-Requires: gtk+-3.0
+maciej@mkg-lenovo:~/Projekte/nixpkgs$ readlink -f /usr/share/cinnamon/sounds/
+/nix/store/k6plfqprqx4600cz7v623knflqkzqzdi-cinnamon-common-4.4.1/share/cinnamon/sounds
 ```
 
-That's `glib` `gtk3` and `pulseaudio`.
+(also don't ask me about the dark magic that made /usr/share a thing xD)
