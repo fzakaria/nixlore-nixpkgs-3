@@ -1,69 +1,103 @@
 From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dtapi: init at 2020.08.0
-Date: Mon, 20 Jan 2020 20:18:00 +0000
-Message-ID: <78131.patch.adf495a03b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tsduck: init at 3.19-1520
+Date: Mon, 20 Jan 2020 20:18:01 +0000
+Message-ID: <78131.patch.fc36de4a3dab@nixpkgs.nixlore.dev>
 In-Reply-To: <78131@nixpkgs.nixlore.dev>
 References: <78131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78131/commits/adf495a03b26c702f259dfa99fcbf59e84eb9de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78131/commits/fc36de4a3dab781562694a1897d45bca7389764f
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dtapi/default.nix | 30 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/dtapi/default.nix
+ pkgs/tools/video/tsduck/default.nix | 64 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/tools/video/tsduck/default.nix
 
-diff --git a/pkgs/development/libraries/dtapi/default.nix b/pkgs/development/libraries/dtapi/default.nix
+diff --git a/pkgs/tools/video/tsduck/default.nix b/pkgs/tools/video/tsduck/default.nix
 new file mode 100644
-index 000000000000..2af38118350a
+index 000000000000..fa95cc58f2b1
 --- /dev/null
-+++ b/pkgs/development/libraries/dtapi/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/tools/video/tsduck/default.nix
+@@ -0,0 +1,64 @@
++{ stdenv, fetchFromGitHub, fetchurl, makeWrapper
++, dtapi, curl, linuxHeaders }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dtapi";
-+  version = "2020.08.0";
++  pname = "tsduck";
++  version = "3.19-1520";
 +
-+  src = fetchurl {
-+    url = "https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v${version}.tar.gz";
-+    sha256 = "jjO5PWzlDd4gsv1+bpQcawTU1srkJwxXnbscIcwoB2s=";
++  src = fetchFromGitHub {
++    owner = "tsduck";
++    repo = "tsduck";
++    rev = "v${version}";
++    sha256 = "1w7qq4hjk144dwqhfrkbf7qgz1i8pf8z8phyk9gwc4yd9i5rx8an";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace DTAPI/Include/DTAPI.h --replace /usr/include/ ""
++    patchShebangs .
++
++    # Provide patched dtapi
++    mkdir -p dektec/LinuxSDK/DTAPI
++    cp -r ${dtapi}/* dektec/LinuxSDK/DTAPI/
++
++    # Disable automatic downloading or unpacking of dtapi
++    sed -i 's/^dtapi:.*/dtapi:/g' dektec/Makefile
 +  '';
 +
-+  installPhase = ''
-+    mkdir $out
-+    cp License $out
-+    cd DTAPI
-+    cp -r Include/ Lib/ $out
++  buildInputs = [ curl linuxHeaders ];
++  nativeBuildInputs = [ curl makeWrapper ]; # Makefile calls curl-config
++
++  makeFlags = [
++    # Disable smartcard support, removes pcsc-lite dependency
++    "NOPCSC=1"
++    # Yes, it will not find it otherwise
++    "LDFLAGS_EXTRA=${dtapi}/Lib/GCC5.1_CXX11_ABI1/DTAPI64.o"
++  ];
++
++  installFlags = [ "SYSROOT=$(out)" ];
++
++  postInstall = ''
++    # Some LSB stuff
++    rm -r $out/etc/security
++
++    # /usr
++    mv $out/usr/* $out
++    rmdir $out/usr
++
++    # non-executables in bin
++    mkdir $out/lib
++    mv $out/bin/*.so $out/bin/*.xml $out/bin/*.names $out/lib
++
++    # Wrap to add lib to search path
++    for prog in $out/bin/*; do
++      wrapProgram "$prog" \
++        --prefix LD_LIBRARY_PATH : "$out/lib" \
++        --prefix TSPLUGINS_PATH : "$out/lib"
++    done
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Dektec DTAPI for PCI, PCI Express cards and USB devices";
-+    homepage = "https://www.dektec.com/downloads/SDK/";
-+    license = with licenses; [ unfreeRedistributable ];
++    description = "An extensible toolkit for MPEG/DVB transport streams";
++    homepage = "https://tsduck.io/";
++    license = with licenses; [ bsd2 ];
 +    maintainers = with maintainers; [ Scriptkiddi ];
-+    platforms = [ "i686-linux" "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b9a206e1803..32e5ff8e9dc7 100644
+index 32e5ff8e9dc7..d9a20296d5d4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3427,6 +3427,8 @@ in
+@@ -3380,6 +3380,8 @@ in
  
-   buildEmscriptenPackage = callPackage ../development/em-modules/generic { };
+   trompeloeil = callPackage ../development/libraries/trompeloeil { };
  
-+  dtapi = callPackage ../development/libraries/dtapi { };
++  tsduck = callPackage ../tools/video/tsduck { };
 +
-   carp = callPackage ../development/compilers/carp { };
+   uudeview = callPackage ../tools/misc/uudeview { };
  
-   cholmod-extra = callPackage ../development/libraries/science/math/cholmod-extra { };
+   uutils-coreutils = callPackage ../tools/misc/uutils-coreutils {
