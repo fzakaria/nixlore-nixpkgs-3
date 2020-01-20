@@ -1,36 +1,55 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fanficfare: 3.13.0 -> 3.15.0
-Date: Mon, 20 Jan 2020 07:38:30 +0000
-Message-ID: <78078.patch.d7e04bb44030@nixpkgs.nixlore.dev>
-In-Reply-To: <78078@nixpkgs.nixlore.dev>
-References: <78078@nixpkgs.nixlore.dev>
+Subject: IPXE cannot be built with `PRIVKEY` make flag
+Date: Mon, 20 Jan 2020 07:44:28 +0000
+Message-ID: <78079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78078/commits/d7e04bb440309233a2a35e93c90edb945ee36833
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78079
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/fanficfare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/text/fanficfare/default.nix b/pkgs/tools/text/fanficfare/default.nix
-index b01317a532ff..3f6fcbdc7100 100644
---- a/pkgs/tools/text/fanficfare/default.nix
-+++ b/pkgs/tools/text/fanficfare/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "FanFicFare";
--  version = "3.13.0";
-+  version = "3.15.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "01mrqqz2rv6abdsk80nxizsm5h68m12bqkdsjyqfzyxl0kn7zs0v";
-+    sha256 = "12nsrl8nvg52mi136m7ayvaivwjapn7ry95137ynj1njy2w990hm";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Attempting to build the current ipxe with PRIVKEY makeflag (mentioned here: https://ipxe.org/crypto):
+
+```
+{ ipxe }:
+
+let
+  clientCert = ./cert.crt;
+  clientKey = ./cert.key;
+  rootCert = ./root.crt;
+in
+  ipxe.overrideAttrs (attrs: rec {
+    name = "my-ipxe";
+    enabledOptions = attrs.enabledOptions ++ [
+      "CERT_CMD"
+      "DIGEST_CMD"
+    ];
+    makeFlags = attrs.makeFlags ++ [
+      "CERT=${clientCert}"
+      "PRIVKEY=${clientKey}"
+      "TRUST=${rootCert}"
+      "EMBED=${./init.ipxe}"
+    ];
+  })
+```
+
+Results in a problem during build stating something about missing build target.
+
+```
+make[1]: *** No rule to make target 'bin-x86_64-efi/.private_key.der', needed by 'bin-x86_64-efi/privkey.o'.  Stop.
+```
+
+Full logs: [ipxe.txt](https://github.com/NixOS/nixpkgs/files/4084975/ipxe.txt)
+
+**To Reproduce**
+
+Try the above derivation. And try building it.
+
+My certs/keys are ECDSA format. That may be affecting this as well?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78079
