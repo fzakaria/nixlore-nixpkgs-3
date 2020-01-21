@@ -1,78 +1,49 @@
-From: "kraem" <ebrin.ronnie@protonmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rar2fs: init at 1.28.0
-Date: Tue, 21 Jan 2020 17:07:53 +0000
-Message-ID: <78189.patch.04bf042e2f57@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] unrar: Install all C++ header files into the "dev" output
+Date: Tue, 21 Jan 2020 17:07:54 +0000
+Message-ID: <78189.patch.983f39cdabc7@nixpkgs.nixlore.dev>
 In-Reply-To: <78189@nixpkgs.nixlore.dev>
 References: <78189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189/commits/04bf042e2f57f6e9d452cc3ed05c5c341b00b2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189/commits/983f39cdabc774f299e1ea0d75ee3475a55384cc
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/rar2fs/default.nix | 39 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/filesystems/rar2fs/default.nix
+This is e.g. required for the rar2fs build [0], which needs at least
+version.hpp, rar.hpp, dllext.hpp, dll.hpp, and headers5.hpp.
 
-diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
-new file mode 100644
-index 000000000000..996e3c52ec29
---- /dev/null
-+++ b/pkgs/tools/filesystems/rar2fs/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, fuse
-+, unrar
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rar2fs";
-+  version = "1.28.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hasse69";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0fmdqrs5yvn89ngc26vj5ggnalpwrdm8pdcfszw1wflh78hvd8kb";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace get-version.sh \
-+      --replace "which echo" "echo"
-+  '';
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ fuse unrar ];
-+
-+  configureFlags = [
-+    "--with-unrar=${unrar.dev}/include/unrar"
-+    "--disable-static-unrar"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "FUSE file system for reading RAR archives";
-+    homepage = https://hasse69.github.io/rar2fs/;
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ kraem ];
-+    platforms = with platforms; linux ++ freebsd;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36bfc03a8785..2c765655c5a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2958,6 +2958,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+At least Gentoo does this as well [1] but most other distributions only
+install dll.hpp or no header files at all.
+
+[0]: https://github.com/NixOS/nixpkgs/pull/78189
+[1]: https://gitweb.gentoo.org/repo/gentoo.git/tree/app-arch/unrar/unrar-5.8.5.ebuild
+---
+ pkgs/tools/archivers/unrar/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/archivers/unrar/default.nix b/pkgs/tools/archivers/unrar/default.nix
+index 0fe8f2f58665..62fd02ac56d7 100644
+--- a/pkgs/tools/archivers/unrar/default.nix
++++ b/pkgs/tools/archivers/unrar/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+     make lib
+   '';
  
-+  rar2fs = callPackage ../tools/filesystems/rar2fs { };
++  outputs = [ "out" "dev" ];
 +
-   s-tar = callPackage ../tools/archivers/s-tar {};
+   installPhase = ''
+     install -Dt "$out/bin" unrar
  
-   sonota = callPackage ../tools/misc/sonota { };
+@@ -30,7 +32,8 @@ stdenv.mkDerivation rec {
+         $out/share/doc/unrar
+ 
+     install -Dm755 libunrar.so $out/lib/libunrar.so
+-    install -D dll.hpp $out/include/unrar/dll.hpp
++
++    install -Dt $dev/include/unrar/ *.hpp
+   '';
+ 
+   setupHook = ./setup-hook.sh;
