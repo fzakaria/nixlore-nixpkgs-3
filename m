@@ -1,15 +1,17 @@
-From: "mtreca" <mtreca@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uw-ttyp0: init at 1.3
-Date: Fri, 17 Jan 2020 13:57:48 +0000
-Message-ID: <74864.closed.1579269468@nixpkgs.nixlore.dev>
-In-Reply-To: <74864@nixpkgs.nixlore.dev>
-References: <74864@nixpkgs.nixlore.dev>
+Subject: Re: Xorg does not work out of the box on Intel GMA 3150 graphics
+Date: Tue, 21 Jan 2020 18:26:04 +0000
+Message-ID: <75014.c576814767@nixpkgs.nixlore.dev>
+In-Reply-To: <75014@nixpkgs.nixlore.dev>
+References: <75014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74864
-X-GitHub-Login: mtreca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75014#issuecomment-576814767
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/more-than-a-week-trying-to-run-any-de-or-wm-on-my-i686-old-notebook-can-someone-help-me-please/5580/7
