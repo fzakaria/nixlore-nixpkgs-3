@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Graphical installer for NixOS
-Date: Sat, 18 Jan 2020 16:12:27 +0000
-Message-ID: <21662.c575913343@nixpkgs.nixlore.dev>
-In-Reply-To: <21662@nixpkgs.nixlore.dev>
-References: <21662@nixpkgs.nixlore.dev>
+Subject: Re: xf86-video-intel: release is very old and possibly incompatible with current kernel; consider building from git?
+Date: Tue, 21 Jan 2020 18:21:38 +0000
+Message-ID: <21953.c576812973@nixpkgs.nixlore.dev>
+In-Reply-To: <21953@nixpkgs.nixlore.dev>
+References: <21953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-575913343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21953#issuecomment-576812973
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/is-anyone-working-on-a-gui-tool-to-manage-packages/5540/4
+https://discourse.nixos.org/t/more-than-a-week-trying-to-run-any-de-or-wm-on-my-i686-old-notebook-can-someone-help-me-please/5580/6
