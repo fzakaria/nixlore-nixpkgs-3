@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 9.4.24.v20191120 -> 9.4.25.v20191220
-Date: Tue, 21 Jan 2020 18:39:47 +0000
-Message-ID: <78196.patch.4c9242aa9bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <78196@nixpkgs.nixlore.dev>
-References: <78196@nixpkgs.nixlore.dev>
+Subject: binutils 2.33.1
+Date: Tue, 21 Jan 2020 18:46:57 +0000
+Message-ID: <78197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78196/commits/4c9242aa9bbf1a892f2b126d86f318da628091b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78197
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index 8d2340647cb4..4a3a3f2da016 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jetty";
--  version = "9.4.24.v20191120";
-+  version = "9.4.25.v20191220";
-   src = fetchurl {
-     url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
-     name = "jetty-distribution-${version}.tar.gz";
--    sha256 = "072vr8gfly2xdwxx1c771yymf145l8nv0j31liwqrih8zqvvhsd4";
-+    sha256 = "1jnx4hnvd2krsdisqwpws1qd1r0f8gm9a4sx4a8c7zqrmfd2zx1a";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
+`binutils` is currently `2.31.1` in nixpkgs master. It was released in July 2018.
+
+`2.33.1` was released in October 2019. It contains a few improvements and may also contains fix for some vulnerabilities: https://github.com/NixOS/nixpkgs/issues/63061
+
+Is there a reason to keep the old version in nixpkgs, other than a lack of manpower?
+
+I'd be happy to do this work, but I just want to be sure that I was not starting a long, difficult and redundant work. I already tried a "naive" bump of the `version` and `sha256` but it does not work, mostly because most of the patchs are not valid anymore.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78197
