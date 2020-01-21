@@ -1,36 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnugrep: 3.3 -> 3.4
-Date: Tue, 21 Jan 2020 16:50:45 +0000
-Message-ID: <78181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnugrep: 3.3 -> 3.4
+Date: Tue, 21 Jan 2020 16:50:46 +0000
+Message-ID: <78181.patch.7bf75131b77f@nixpkgs.nixlore.dev>
+In-Reply-To: <78181@nixpkgs.nixlore.dev>
+References: <78181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78181/commits/7bf75131b77fa26db2d4473a37487195c88fe161
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://savannah.gnu.org/forum/forum.php?forum_id=9640
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Been using since 2020-01-06 (apparently), so at least isn't entirely
-broken ;).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78181
-base-commit: 0881ee4c62a7b8c2df220dcb7342a2aa71a7b4b3
+ pkgs/tools/text/gnugrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index 87c8fdfd8903..7608587e3c27 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pcre, libiconv, perl }:
+ 
+-let version = "3.3"; in
++let version = "3.4"; in
+ 
+ stdenv.mkDerivation {
+   pname = "gnugrep";
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://gnu/grep/grep-${version}.tar.xz";
+-    sha256 = "055mqp6vrd0brkygmygb2673qwz409a7kyp1mzbfy6cn94f58q5r";
++    sha256 = "1yy33kiwrxrwj2nxa4fg15bvmwyghqbs8qwkdvy5phm784f7brjq";
+   };
+ 
+   # Perl is needed for testing
