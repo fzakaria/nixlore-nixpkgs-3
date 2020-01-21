@@ -1,21 +1,15 @@
-From: "curiousleo" <curiousleo@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Document how to backport a change into a release channel
-Date: Tue, 21 Jan 2020 07:14:38 +0000
-Message-ID: <77433.c576549307@nixpkgs.nixlore.dev>
-In-Reply-To: <77433@nixpkgs.nixlore.dev>
-References: <77433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-play-music-desktop-player: 4.6.1 -> 4.7.1
+Date: Tue, 21 Jan 2020 11:54:21 +0000
+Message-ID: <77280.c576648461@nixpkgs.nixlore.dev>
+In-Reply-To: <77280@nixpkgs.nixlore.dev>
+References: <77280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77433#issuecomment-576549307
-X-GitHub-Login: curiousleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77280#issuecomment-576648461
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you soooo much for doing this @curiousleo 
-
-My pleasure! I figured that after having to ask what the right `cherry-pick` incantation was I'd write it down :)
-
-> Though it's still frustrating that we have multiple documents and we have to veer away from the nixpkgs manual.
-
-Yeah
+:+1:
