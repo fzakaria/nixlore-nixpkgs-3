@@ -1,45 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ppft: re-enable tests
-Date: Tue, 21 Jan 2020 20:19:54 +0000
-Message-ID: <78209.patch.4bba042cb121@nixpkgs.nixlore.dev>
-In-Reply-To: <78209@nixpkgs.nixlore.dev>
-References: <78209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pypi2nix: 2.0.3 -> 2.0.4
+Date: Tue, 21 Jan 2020 20:20:37 +0000
+Message-ID: <78210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78209/commits/4bba042cb121aa644128f9c7a64e9c45dba8b44f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78210
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ppft/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The package received an update upstream
 
-diff --git a/pkgs/development/python-modules/ppft/default.nix b/pkgs/development/python-modules/ppft/default.nix
-index 101c10b1d12d..8731c997aa73 100644
---- a/pkgs/development/python-modules/ppft/default.nix
-+++ b/pkgs/development/python-modules/ppft/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, python
- , six
- }:
- 
-@@ -15,8 +16,12 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ six ];
- 
--  # tests no longer packages on pypi
--  doCheck = false;
-+  # darwin seems to hang
-+  doCheck = !stdenv.isDarwin;
-+  checkPhase = ''
-+    cd examples
-+    ${python.interpreter} -m ppft.tests
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Distributed and parallel python";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78210
+base-commit: a8c36dbb58bfd407123886be97c7d484a723894f
