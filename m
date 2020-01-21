@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing.nix: Sandbox the systemd service.
-Date: Tue, 21 Jan 2020 19:54:42 +0000
-Message-ID: <78134.rc369210897@nixpkgs.nixlore.dev>
-In-Reply-To: <78134.patch.ff8f2928eedd@nixpkgs.nixlore.dev>
-References: <78134@nixpkgs.nixlore.dev> <78134.patch.ff8f2928eedd@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-install` from the installation media unable to handle `builtins.fetchGit`
+Date: Tue, 21 Jan 2020 20:05:49 +0000
+Message-ID: <78127.c576857261@nixpkgs.nixlore.dev>
+In-Reply-To: <78127@nixpkgs.nixlore.dev>
+References: <78127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78134#discussion_r369210897
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78127#issuecomment-576857261
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -484,6 +484,24 @@ in {
-> [...]
-> +          MemoryDenyWriteExecute = true;
-> +          NoNewPrivileges = true;
-> +          PrivateDevices = true;
-> +          PrivateMounts = true;
-> +          PrivateTmp = true;
-> +          PrivateUsers = true;
-> +          ProtectControlGroups = true;
-> +          ProtectHostname = true;
+> @worldofpeace does it mean that the fact that `nixos-rebuild` can see `git` is only because I have it in `systemPackackes`...? :/
 
-More a curious question: Can the process change its hostname in first place, if it isn't run as root?
+By having `git` in `systemPackages` the realized configuration is resultant in a running system having `git`. In the install media you still have access to `nix-env` to install a package imperatively.
