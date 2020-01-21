@@ -1,17 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morph: add openssh to PATH
-Date: Tue, 21 Jan 2020 17:48:37 +0000
-Message-ID: <78107.c576799146@nixpkgs.nixlore.dev>
-In-Reply-To: <78107@nixpkgs.nixlore.dev>
-References: <78107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.hub: 2.13.0 -> 2.14.1
+Date: Tue, 21 Jan 2020 17:57:33 +0000
+Message-ID: <78187.merged.1579629453@nixpkgs.nixlore.dev>
+In-Reply-To: <78187@nixpkgs.nixlore.dev>
+References: <78187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78107#issuecomment-576799146
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78187
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a program requires a dependency to work (in any use case), we as ```<nixpkgs>``` should ship it with that dependency.
-
-If that dependency is too large, we can split it into different derivation (example that comes in mind is a server application with GUI support, such as bitcoin{,d}), but in case of morph the majority of use cases are going to use deploy anyway, so I feel it is okay to ship it with openssh as a dependency.
+Merged into master as 87f88b0cad451a15b91d455831651c4131f71a8d.
