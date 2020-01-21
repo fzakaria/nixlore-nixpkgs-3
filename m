@@ -1,35 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glusterfs: 7.1 -> 7.2
-Date: Tue, 21 Jan 2020 14:13:40 +0000
-Message-ID: <78165.patch.f0da790b6dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <78165@nixpkgs.nixlore.dev>
-References: <78165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: ebf2eaf515e46abd43bc798e7e4ba77bfe529218 --> 1.20.1
+Date: Tue, 21 Jan 2020 14:15:08 +0000
+Message-ID: <78150.rc369023984@nixpkgs.nixlore.dev>
+In-Reply-To: <78150.patch.c4df7fa28858@nixpkgs.nixlore.dev>
+References: <78150@nixpkgs.nixlore.dev> <78150.patch.c4df7fa28858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78165/commits/f0da790b6dc505eacd2f43bb677a3464a6b15b28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78150#discussion_r369023984
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/glusterfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
+> @@ -25,8 +25,8 @@ stdenv.mkDerivation {
+>    nativeBuildInputs = [ perl cdrkit syslinux xz openssl gnu-efi mtools ];
+>  
+>    src = fetchgit {
+> -    url = https://git.ipxe.org/ipxe.git;
+> -    sha256 = "0if3m8h1nfxy4n37cwlfbc5kand52290v80m4zvjppc81im3nr5g";
+> +    url = https://github.com/ipxe/ipxe.git;
+> +    sha256 = "sha256:0w7h7y97gj9nqvbmsg1zp6zj5mpbbpckqbbx7bpp6k3ahy5fk8zp";
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index b5fc12024b17..db5c469e63b6 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -15,10 +15,10 @@ let
-     #       The command
-     #         find /nix/store/...-glusterfs-.../ -name '*.py' -executable
-     #       can help with finding new Python scripts.
--    version = "7.1";
-+    version = "7.2";
-     name="${baseName}-${version}";
-     url="https://github.com/gluster/glusterfs/archive/v${version}.tar.gz";
--    sha256 = "11v5hwijbb08xq3dd4m6bkspa3v4vjzcnw6j1qyh0gjmc7yy4ml3";
-+    sha256 = "0v333q217rvgh6bnmq4bcafkjz2gq0p4xqmxd3carkyl1zyyp8q5";
-   };
- 
-   buildInputs = [
+Looks good to me, but why is there a `sha256:` prefix here?
