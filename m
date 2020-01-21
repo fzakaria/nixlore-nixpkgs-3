@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] health-check: 0.03.04 -> 0.03.05
-Date: Tue, 21 Jan 2020 21:49:49 +0000
-Message-ID: <78192.merged.1579643389@nixpkgs.nixlore.dev>
-In-Reply-To: <78192@nixpkgs.nixlore.dev>
-References: <78192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutagen: init at 0.10.2
+Date: Tue, 21 Jan 2020 21:52:07 +0000
+Message-ID: <78064.c576899748@nixpkgs.nixlore.dev>
+In-Reply-To: <78064@nixpkgs.nixlore.dev>
+References: <78064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78192
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78064#issuecomment-576899748
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6430f3f77e64ae677fe59bbf41da1f9d85cad4b.
+@GrahamcOfBorg build mutagen
