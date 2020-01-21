@@ -1,39 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] m4ri: 20140914 -> 20200115
-Date: Tue, 21 Jan 2020 23:47:04 +0000
-Message-ID: <78222.patch.813678058f5f@nixpkgs.nixlore.dev>
-In-Reply-To: <78222@nixpkgs.nixlore.dev>
-References: <78222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dill: enable tests
+Date: Tue, 21 Jan 2020 23:50:52 +0000
+Message-ID: <78215.c576941295@nixpkgs.nixlore.dev>
+In-Reply-To: <78215@nixpkgs.nixlore.dev>
+References: <78215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78222/commits/813678058f5f5d5ce430fd387591e7815c2b92b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78215#issuecomment-576941295
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/m4ri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+honestly, looking at the test suite, the original comment is pretty accurate. The test suite doesn't:
+- use a normal test runner like nose, pytest, or unittest
+- ran in imperative manner
+- few other things as well
 
-diff --git a/pkgs/development/libraries/science/math/m4ri/default.nix b/pkgs/development/libraries/science/math/m4ri/default.nix
-index 764901adf7b4..50e0c576e696 100644
---- a/pkgs/development/libraries/science/math/m4ri/default.nix
-+++ b/pkgs/development/libraries/science/math/m4ri/default.nix
-@@ -4,14 +4,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "20140914";
-+  version = "20200115";
-   pname = "m4ri";
- 
-   src = fetchFromBitbucket {
-     owner = "malb";
-     repo = "m4ri";
-     rev = "release-${version}";
--    sha256 = "0xfg6pffbn8r1s0y7bn9b8i55l00d41dkmhrpf7pwk53qa3achd3";
-+    sha256 = "1c17casrw6dvwj067kfcgyjjajfisz56s30wjv7fwaw55mqrny19";
-   };
- 
-   doCheck = true;
+I would recommend AGAINST using a test suite for this package, and would probably go so far as to say you shouldn't use this package in production because of it's odd import behavior. For example, the imports begin to create cycles:
+```
+ImportError while importing test module '/build/dill-0.3.1.1/tests/test_module.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/blf6jxfx5g36gp0yadm0ykr8h6fmif39-python3.7-dill-0.3.1.1/lib/python3.7/site-packages/dill/__diff.py:226: in _imp
+    mod = __import__(*args, **kwds)
+tests/test_module.py:11: in <module>
+    import test_mixins as module
+/nix/store/blf6jxfx5g36gp0yadm0ykr8h6fmif39-python3.7-dill-0.3.1.1/lib/python3.7/site-packages/dill/__diff.py:226: in _imp
+    mod = __import__(*args, **kwds)
+E   ModuleNotFoundError: No module named 'test_mixins'
+```
