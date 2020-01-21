@@ -1,20 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] michabo: mark as broken as it's abandoned by upstream
-Date: Tue, 21 Jan 2020 16:59:25 +0000
-Message-ID: <77992.c576777633@nixpkgs.nixlore.dev>
-In-Reply-To: <77992@nixpkgs.nixlore.dev>
-References: <77992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rosie init at unstable 2020-01-11
+Date: Tue, 21 Jan 2020 17:02:02 +0000
+Message-ID: <77777.rc369126487@nixpkgs.nixlore.dev>
+In-Reply-To: <77777.rc367006700@nixpkgs.nixlore.dev>
+References: <77777@nixpkgs.nixlore.dev> <77777.rc367006700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77992#issuecomment-576777633
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77777#discussion_r369126487
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maintenance mode
+> diff --git a/pkgs/tools/text/rosie/default.nix b/pkgs/tools/text/rosie/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +, libbsd
+> +, readline
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "rosie";
+> +  version = "unstable-2020-01-11";
+> +  src = fetchgit {
 
-This does not seem to be the case. Not sure if merge requests will be completely ignored or not, but as the dev put it:
-> probably should be forked
-
-Still, I don't think we should remove michabo from nixpkgs or mark it as broken. It still works with no security problems, and actually it's the only native desktop fediverse client that doesn't crash (from my experience), and that's reason enough to keep it, IMO.
+I did have an alternative, which used fetchFromGitLab/fetchFromGitHub with the submodules, perhaps I should resurrect it: https://github.com/KoviRobi/nixpkgs/commit/0dcbc21569fa58911ff29858875e4de6b7d3fe16
