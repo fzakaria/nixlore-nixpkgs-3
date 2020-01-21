@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jython: 2.7.1 -> 2.7.2b2
-Date: Tue, 21 Jan 2020 17:05:02 +0000
-Message-ID: <78186.patch.8f8c833bc1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <78186@nixpkgs.nixlore.dev>
-References: <78186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.hub: 2.13.0 -> 2.14.1
+Date: Tue, 21 Jan 2020 17:06:10 +0000
+Message-ID: <78187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78186/commits/8f8c833bc1a4091df42cf0ec6290cee40e13e84e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78187
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/jython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/jython/default.nix b/pkgs/development/interpreters/jython/default.nix
-index 0e1734565f2f..84941f9a6fa6 100644
---- a/pkgs/development/interpreters/jython/default.nix
-+++ b/pkgs/development/interpreters/jython/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   pname = "jython";
- 
--  version = "2.7.1";
-+  version = "2.7.2b2";
- 
-   src = fetchurl {
-     url = "http://search.maven.org/remotecontent?filepath=org/python/jython-standalone/${version}/jython-standalone-${version}.jar";
--    sha256 = "0jwc4ly75cna78blnisv4q8nfcn5s0g4wk7jf4d16j0rfcd0shf4";
-+    sha256 = "0mmrrydr94q2siwjynkw1gw677navmcvjvbi1jpdbp6idfx0jh6b";
-   };
- 
-   buildInputs = [ makeWrapper ];
+https://github.com/github/hub/releases/tag/v2.14.1
+https://github.com/github/hub/releases/tag/v2.14.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78187
+base-commit: 79f86d75d460cb545a21aa4f1a0fd0e2c3a418c1
