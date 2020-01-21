@@ -1,42 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pantheon.elementary-gtk-theme: 5.4.0 -> 5.4.1
-Date: Tue, 21 Jan 2020 21:14:20 +0000
-Message-ID: <78213.patch.dc18433b69fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pantheon.elementary-screenshot-tool: 1.7.0 -> 1.7.1
+Date: Tue, 21 Jan 2020 21:14:21 +0000
+Message-ID: <78213.patch.2c4ab483e12c@nixpkgs.nixlore.dev>
 In-Reply-To: <78213@nixpkgs.nixlore.dev>
 References: <78213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78213/commits/dc18433b69fdb7cec2904f4ef9745d8e379b5b3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78213/commits/2c4ab483e12c035cae3bf0a183583da088fdab34
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Improve contrast in text selections https://github.com/elementary/stylesheet/pull/572
-* Add border and background to selected image radios https://github.com/elementary/stylesheet/pull/576
+https://github.com/elementary/screenshot/releases/tag/1.7.1
 ---
- .../pantheon/artwork/elementary-gtk-theme/default.nix         | 4 ++--
+ .../pantheon/apps/elementary-screenshot-tool/default.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-index 4a42bc3d5654..25c3f2201ef1 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot-tool/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot-tool/default.nix
+index 8485a1df9f3a..befa2bbbb020 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-screenshot-tool/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-screenshot-tool/default.nix
+@@ -17,7 +17,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-gtk-theme";
--  version = "5.4.0";
-+  version = "5.4.1";
+   pname = "elementary-screenshot-tool"; # This will be renamed to "screenshot" soon. See -> https://github.com/elementary/screenshot/pull/93
+-  version = "1.7.0";
++  version = "1.7.1";
  
-   repoName = "stylesheet";
+   repoName = "screenshot";
  
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "0dh7lqc9b4ciyzbphqw071xcg742fvlc7gz9l1q3nqjsa2k6xg80";
-+    sha256 = "0fnh08wqlhvigkxp69xkdha19ny9j0hg4ycwhhwvyr0d0z47kilw";
+-    sha256 = "09jcyy4drzpfxb1blln7hyjg5b7r8w5j5v7va2qhq31y7vzczh62";
++    sha256 = "179ib2ldvhdx3hks5lqyx2cvlkk3j1qccvlfwh2yd2bl79zpk3ma";
    };
  
    passthru = {
