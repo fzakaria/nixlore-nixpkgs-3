@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.13.0 -> 3.13.1
-Date: Tue, 21 Jan 2020 00:55:07 +0000
-Message-ID: <78128.merged.1579568107@nixpkgs.nixlore.dev>
-In-Reply-To: <78128@nixpkgs.nixlore.dev>
-References: <78128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.cinnamon-menus: init at 4.4.0
+Date: Tue, 21 Jan 2020 00:56:54 +0000
+Message-ID: <78121.r345587090@nixpkgs.nixlore.dev>
+In-Reply-To: <78121@nixpkgs.nixlore.dev>
+References: <78121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78128
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78121#pullrequestreview-345587090
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 644e74f48f6ea86d3b8b768d25ef27ec0c87469b.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
