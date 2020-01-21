@@ -1,35 +1,60 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-about: init at 0.1.1
-Date: Tue, 21 Jan 2020 15:44:49 +0000
-Message-ID: <78178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-about: init at 0.1.1
+Date: Tue, 21 Jan 2020 15:44:50 +0000
+Message-ID: <78178.patch.ac6524dc7f3e@nixpkgs.nixlore.dev>
+In-Reply-To: <78178@nixpkgs.nixlore.dev>
+References: <78178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78178/commits/ac6524dc7f3e535604a748f794c1626a4179d4e4
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/EmbarkStudios/cargo-about/tree/master#generate-license-information-for-your-own-project
-:D
-
-This project is similar to [cargo-license](https://github.com/onur/cargo-license), but allows you to e.g. generate a list of licenses used in your Rust project that you can then include in your production application.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78178
-base-commit: d3a7bc5ceffa0a97f9d30fa2557bbf2b162ac0b4
+ .../cargo-about/default.nix                   | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/tools/package-management/cargo-about/default.nix
+
+diff --git a/pkgs/tools/package-management/cargo-about/default.nix b/pkgs/tools/package-management/cargo-about/default.nix
+new file mode 100644
+index 000000000000..2e1384693ec2
+--- /dev/null
++++ b/pkgs/tools/package-management/cargo-about/default.nix
+@@ -0,0 +1,22 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-about";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "EmbarkStudios";
++    repo = "cargo-about";
++    rev = "${version}";
++    sha256 = "1n9274np1ibz1s35q1qqajnwj7w4l695js9xdbga5wim18ly622m";
++  };
++
++  cargoSha256 = "0zjvvqw68y6zmjzmd22hh246422x2kxljj73vxywkl18crkakd7k";
++
++  meta = with lib; {
++    description = "Cargo plugin to generate list of all licenses for a crate";
++    homepage = "https://github.com/EmbarkStudios/cargo-about";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ evanjs ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82317127dacb..15851bde6dd7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8780,6 +8780,7 @@ in
+ 
+   defaultCrateOverrides = callPackage ../build-support/rust/default-crate-overrides.nix { };
+ 
++  cargo-about = callPackage ../tools/package-management/cargo-about { };
+   cargo-audit = callPackage ../tools/package-management/cargo-audit {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
