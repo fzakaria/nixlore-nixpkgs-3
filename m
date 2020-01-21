@@ -1,36 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groonga: 9.1.0 -> 9.1.1
-Date: Tue, 21 Jan 2020 15:09:47 +0000
-Message-ID: <78170.patch.3d302c3fb0f3@nixpkgs.nixlore.dev>
-In-Reply-To: <78170@nixpkgs.nixlore.dev>
-References: <78170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-boxes: 3.34.2 -> 3.34.3
+Date: Tue, 21 Jan 2020 15:10:42 +0000
+Message-ID: <78169.c576725769@nixpkgs.nixlore.dev>
+In-Reply-To: <78169@nixpkgs.nixlore.dev>
+References: <78169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78170/commits/3d302c3fb0f3c1acf50c5a237138667f838e17aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78169#issuecomment-576725769
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/groonga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[News](https://gitlab.gnome.org/GNOME/gnome-boxes/blob/v3.34.3/NEWS):
 
-diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
-index cfadeac5f076..d610a02ee919 100644
---- a/pkgs/servers/search/groonga/default.nix
-+++ b/pkgs/servers/search/groonga/default.nix
-@@ -7,11 +7,11 @@
- stdenv.mkDerivation rec {
- 
-   pname = "groonga";
--  version = "9.1.0";
-+  version = "9.1.1";
- 
-   src = fetchurl {
-     url    = "https://packages.groonga.org/source/groonga/${pname}-${version}.tar.gz";
--    sha256 = "11mlpnaldb6z438qdb7qjq9dxbh71l6v6lrv69fxka34izpgyhkk";
-+    sha256 = "16i5bmypawxjac6g808qgr0z3rvla6g6dr586rmwl7sbq0z2nr82";
-   };
- 
-   buildInputs = with stdenv.lib;
+> 3.34.3 - Jan 06, 2020
+> =====================
+> 
+> Changes since 3.34.2
+> 
+>   - Fix crash when input-source gsetting is not available
+>   - Enable authentication retrial in VNC
+>   - Don't use q35 machines with unknown OSes
+>   - Bundle VTE in Flatpak
+>   - Added/updated/fixed translations:
+>     - Malay
+>     - Chinese (Taiwan)
+>     - Occitan
+>
