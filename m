@@ -1,16 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: allow configuring cfssl API server SANs
-Date: Sun, 19 Jan 2020 07:38:56 +0000
-Message-ID: <74094.c575976134@nixpkgs.nixlore.dev>
-In-Reply-To: <74094@nixpkgs.nixlore.dev>
-References: <74094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: enrich systemd.nspawn.* options
+Date: Tue, 21 Jan 2020 09:47:34 +0000
+Message-ID: <74316.c576601008@nixpkgs.nixlore.dev>
+In-Reply-To: <74316@nixpkgs.nixlore.dev>
+References: <74316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74094#issuecomment-575976134
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74316#issuecomment-576601008
+X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test kubernetes.dns
-@GrahamcOfBorg test kubernetes.rbac
+@andir test is ready
