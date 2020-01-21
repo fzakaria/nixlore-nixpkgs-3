@@ -1,39 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-notes: 3.34.1 -> 3.34.2
-Date: Tue, 21 Jan 2020 14:59:15 +0000
-Message-ID: <78167.patch.38123b670da7@nixpkgs.nixlore.dev>
-In-Reply-To: <78167@nixpkgs.nixlore.dev>
-References: <78167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: Rudimentary documentation for Subversion-inside-Apache HTTP.
+Date: Tue, 21 Jan 2020 15:01:58 +0000
+Message-ID: <78168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78167/commits/38123b670da70d4bbd33d77a26cce0dfd88864ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78168
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/apps/gnome-notes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Content thanks to: Aaron Andersen
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-index 434a72341f66..7137ec7180e3 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-@@ -5,14 +5,14 @@
- , gnome3, libxml2, gsettings-desktop-schemas, tracker }:
- 
- let
--  version = "3.34.1";
-+  version = "3.34.2";
- in stdenv.mkDerivation {
-   pname = "gnome-notes";
-   inherit version;
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/bijiben/${stdenv.lib.versions.majorMinor version}/bijiben-${version}.tar.xz";
--    sha256 = "0yf2scjnn2qi40g4iqg11qc4bnspd3qcnvg5b11ign5fa3qcihzv";
-+    sha256 = "0kmhivgamnv2kk5kywrwm4af4s7663rjwh2wdri8iy1n2gmc9qpv";
-   };
- 
-   doCheck = true;
+###### Motivation for this change
+
+I couldn't figure out how to set up a Subversion WebDAV server. Aaron Anderson provided beautiful instructions, and I turned it into a documentation section.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78168
+base-commit: 832665765fe907315e5dbeef22c5a360b0ccf5b9
