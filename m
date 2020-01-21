@@ -1,35 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [19.09] firefox, firefox-bin: 72.0.1 -> 72.0.2, firefox-esr: 68.4.1esr -> 68.4.2esr
-Date: Tue, 21 Jan 2020 13:37:19 +0000
-Message-ID: <78162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox-esr: 68.4.1esr -> 68.4.2esr
+Date: Tue, 21 Jan 2020 13:37:20 +0000
+Message-ID: <78162.patch.4c138778e0e0@nixpkgs.nixlore.dev>
+In-Reply-To: <78162@nixpkgs.nixlore.dev>
+References: <78162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78162/commits/4c138778e0e0f522af6655b710344c9716c44e6a
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #78153
-
- https://www.mozilla.org/en-US/firefox/72.0.2/releasenotes/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 249e3d0ef381945d94ecd69368bb7c333ea084e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78162
-base-commit: 333c287a4f5c4cdcd65b0132833e063a52af5097
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 19a76ea56928..db24218bbc1f 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -99,10 +99,10 @@ rec {
+ 
+   firefox-esr-68 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "68.4.1esr";
++    ffversion = "68.4.2esr";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "3nqchvyr95c9xvz23z0kcqqyx8lskw0lxa3rahiagc7b71pnrk8l40c7327q1wd4y5g16lix0fg04xiy6lqjfycjsrjlfr2y6b51n4d";
++      sha512 = "1n7ssx4w5b822bq8zcv6vsy5ph1xjyj9qh6zbnknym5bc0spzk19nrkrpl8a2m26z6xj2lgw1n19gjf4ab6jpfxv3cqq4qwmm0v2fz1";
+     };
+ 
+     patches = [
