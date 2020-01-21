@@ -1,23 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinnamon.cjs: init at 4.4.0
-Date: Mon, 20 Jan 2020 21:04:59 +0000
-Message-ID: <75680.rc368725319@nixpkgs.nixlore.dev>
-In-Reply-To: <75680.rc368430667@nixpkgs.nixlore.dev>
-References: <75680@nixpkgs.nixlore.dev> <75680.rc368430667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xf86-video-intel: 2018-12-03 -> 2019-12-09
+Date: Tue, 21 Jan 2020 18:27:18 +0000
+Message-ID: <75852.c576815311@nixpkgs.nixlore.dev>
+In-Reply-To: <75852@nixpkgs.nixlore.dev>
+References: <75852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75680#discussion_r368725319
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75852#issuecomment-576815311
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-> @@ -1,5 +1,6 @@
->  { pkgs, lib }:
->  
->  lib.makeScope pkgs.newScope (self: with self; {
-> -  xapps = callPackage ./xapps {};
-> +  cjs = callPackage ./cjs { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The problem is that there are things that depend on cjs. As far as I understand it, we'd have to do this for every package that uses cjs as well.
+https://discourse.nixos.org/t/more-than-a-week-trying-to-run-any-de-or-wm-on-my-i686-old-notebook-can-someone-help-me-please/5580/7
