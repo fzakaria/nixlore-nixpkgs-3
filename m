@@ -1,27 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nest-asyncio: build without tests
-Date: Tue, 21 Jan 2020 21:35:24 +0000
-Message-ID: <78214.rc369255300@nixpkgs.nixlore.dev>
-In-Reply-To: <78214.patch.1cb8aac84775@nixpkgs.nixlore.dev>
-References: <78214@nixpkgs.nixlore.dev> <78214.patch.1cb8aac84775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.dill: enable tests
+Date: Tue, 21 Jan 2020 21:39:19 +0000
+Message-ID: <78215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78214#discussion_r369255300
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78215
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
-> @@ -14,6 +14,11 @@ buildPythonPackage rec {
->      sha256 = "7d4d7c1ca2aad0e5c2706d0222c8ff006805abfd05caa97e6127c8811d0f6adc";
->    };
->  
-> +  # tests not packaged with source dist as of 1.2.1/1.2.2, and
-> +  # can't check tests out of GitHub easily without specific commit IDs (no tagged releases)
-> +  doCheck = false;
-> +  pythonCheckImports = [ "nest_asyncio" ];
+###### Motivation for this change
 
-```suggestion
-  pythonImportsCheck = [ "nest_asyncio" ];
-```
+Tests in ``pythonPackages.dill`` were previously disabled. This enables most of the tests. Some tests were disabled, mostly because I tried to track down the errors and didn't have time to figure them out. Seems to maybe be some pathing/import issues from Nix.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78215
+base-commit: ac1e9490cdad0530b8fa9e6f9d2db0aa62efd15a
