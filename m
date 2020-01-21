@@ -1,19 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bshapr: 0.6 -> 0.7
-Date: Tue, 21 Jan 2020 00:01:38 +0000
-Message-ID: <78067.r345577067@nixpkgs.nixlore.dev>
-In-Reply-To: <78067@nixpkgs.nixlore.dev>
-References: <78067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: updated the homepage address
+Date: Tue, 21 Jan 2020 00:14:55 +0000
+Message-ID: <78137.merged.1579565695@nixpkgs.nixlore.dev>
+In-Reply-To: <78137@nixpkgs.nixlore.dev>
+References: <78137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78067#pullrequestreview-345577067
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78137
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-👍
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Merged into master as 58ef958f705a028afb01d7a00bf20e6c80d11503.
