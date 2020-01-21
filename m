@@ -1,27 +1,19 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
-Date: Tue, 21 Jan 2020 23:52:32 +0000
-Message-ID: <75210.rc369306212@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jan 2020 23:54:07 +0000
+Message-ID: <75210.c576942088@nixpkgs.nixlore.dev>
 In-Reply-To: <75210@nixpkgs.nixlore.dev>
 References: <75210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r369306212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#issuecomment-576942088
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/Use-system-font-by-default.patch b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/Use-system-font-by-default.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> + namespace {
-> +@@ -209,7 +210,7 @@ rpl::producer<> UpdatedRecentEmoji() {
-> +
-> + QString gMainFont, gSemiboldFont, gMonospaceFont;
-> + bool gSemiboldFontIsBold = false;
-> +-bool gUseSystemFont = false;
-> ++bool gUseSystemFont = Platform::IsLinux();
+> What do you mean by "package repos"? nixpkgs is a package repo, does not?
+> If you mean that I should submit them directly to the software developers, then this is in progress
+> But question is what I should do with them in the derivation
 
-This feels useful to the kotatogram-desktop repository, A PR should probably be made against it to enable Linux to use the system font
+Once the upstream package (such as kaotatogram-desktop) has merged the PRs relating to the patches, then just package the messenger as normal. But then you don't have to apply patches
