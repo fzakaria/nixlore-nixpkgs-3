@@ -1,97 +1,35 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-backends: 1.0.27 -> 1.0.28
-Date: Tue, 21 Jan 2020 18:48:44 +0000
-Message-ID: <78198.patch.58a26351c93b@nixpkgs.nixlore.dev>
-In-Reply-To: <78198@nixpkgs.nixlore.dev>
-References: <78198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Mullvad VPN module
+Date: Tue, 21 Jan 2020 18:54:56 +0000
+Message-ID: <78199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78198/commits/58a26351c93b6968b0ead3603951c922371226c4
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78199
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/sane/backends/default.nix        |  9 +++---
- .../graphics/sane/backends/generic.nix        | 31 ++++++++++++++-----
- 2 files changed, 27 insertions(+), 13 deletions(-)
+There is already a mullvad package in nixpgks, but it wasn't very well
+usable without some changes.  I've also added a pretty simple module
+to enable mullvad, without having to wrap the daemon manually.
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 4245acf716d5..6aba42d33e63 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -1,11 +1,10 @@
- { callPackage, fetchurl, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "1.0.27";
-+  version = "1.0.28";
-+
-   src = fetchurl {
--    sha256 = "1j9nbqspaj0rlgalafb5z6r606k0i22kz0rcpd744p176yzlfdr9";
--    urls = [
--      "https://alioth-archive.debian.org/releases/sane/sane-backends/${version}/sane-backends-${version}.tar.gz"
--    ];
-+    url = "https://gitlab.com/sane-project/backends/uploads/9e718daff347826f4cfe21126c8d5091/sane-backends-${version}.tar.gz";
-+    sha256 = "00yy8q9hqdf0zjxxl4d8njr9zf0hhi3a9ib23ikc2anqf8zhy9ii";
-   };
- })
-diff --git a/pkgs/applications/graphics/sane/backends/generic.nix b/pkgs/applications/graphics/sane/backends/generic.nix
-index 0e8a5f34f6c1..d3e8b417017d 100644
---- a/pkgs/applications/graphics/sane/backends/generic.nix
-+++ b/pkgs/applications/graphics/sane/backends/generic.nix
-@@ -1,6 +1,6 @@
- { stdenv
--, avahi, libjpeg, libusb1, libv4l, net-snmp, libpng
- , gettext, pkgconfig
-+, avahi, libgphoto2, libieee1284, libjpeg, libpng, libtiff, libusb1, libv4l, net-snmp
- 
- # List of { src name backend } attibute sets - see installFirmware below:
- , extraFirmware ? []
-@@ -19,15 +19,30 @@ stdenv.mkDerivation {
- 
-   outputs = [ "out" "doc" "man" ];
- 
--  configureFlags = []
--    ++ stdenv.lib.optional (avahi != null)   "--enable-avahi"
--    ++ stdenv.lib.optional (libusb1 != null) "--enable-libusb_1_0"
--    ;
-+  nativeBuildInputs = [
-+    gettext
-+    pkgconfig
-+  ];
-+
-+  buildInputs = [
-+    avahi
-+    libgphoto2
-+    libieee1284
-+    libjpeg
-+    libpng
-+    libtiff
-+    libusb1
-+    libv4l
-+    net-snmp
-+  ];
- 
--  buildInputs = [ avahi libusb1 libv4l net-snmp libpng ];
--  nativeBuildInputs = [ gettext pkgconfig ];
-   enableParallelBuilding = true;
- 
-+  configureFlags = []
-+    ++ stdenv.lib.optional (avahi != null)   "--enable-avahi"
-+    ++ stdenv.lib.optional (libusb1 != null) "--with-usb"
-+  ;
-+
-   postInstall = let
- 
-     compatFirmware = extraFirmware
-@@ -71,7 +86,7 @@ stdenv.mkDerivation {
-       video- and still-cameras, frame-grabbers, etc. For a list of supported
-       scanners, see http://www.sane-project.org/sane-backends.html.
-     '';
--    homepage = http://www.sane-project.org/;
-+    homepage = "http://www.sane-project.org/";
-     license = licenses.gpl2Plus;
- 
-     maintainers = with maintainers; [ peti ];
+I've been using this setup on my laptop for a while now.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78199
+base-commit: 87f88b0cad451a15b91d455831651c4131f71a8d
