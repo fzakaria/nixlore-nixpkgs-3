@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python virtualenv not working because of sys.prefix mismatch
-Date: Thu, 16 Jan 2020 07:21:58 +0000
-Message-ID: <66366.c575018769@nixpkgs.nixlore.dev>
-In-Reply-To: <66366@nixpkgs.nixlore.dev>
-References: <66366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Packages for the python coreapi client
+Date: Tue, 21 Jan 2020 10:47:40 +0000
+Message-ID: <66391.merged.1579603660@nixpkgs.nixlore.dev>
+In-Reply-To: <66391@nixpkgs.nixlore.dev>
+References: <66391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-575018769
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66391
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, interesting. I don't think this is an intended use case of `withPackages` function. However, i could be wrong
-
-cc @FRidh
+Merged into master as e0fa73d6927dc55167eb8339867d80dd6f02260e.
