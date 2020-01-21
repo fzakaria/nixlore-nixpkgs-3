@@ -1,17 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsduck: init at 3.19-1520
-Date: Tue, 21 Jan 2020 21:09:35 +0000
-Message-ID: <78131.r346192838@nixpkgs.nixlore.dev>
-In-Reply-To: <78131@nixpkgs.nixlore.dev>
-References: <78131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ppft: re-enable tests
+Date: Tue, 21 Jan 2020 21:14:09 +0000
+Message-ID: <78209.c576884579@nixpkgs.nixlore.dev>
+In-Reply-To: <78209@nixpkgs.nixlore.dev>
+References: <78209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78131#pullrequestreview-346192838
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78209#issuecomment-576884579
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+@GrahamcOfBorg build python27Packages.pathos python27Packages.ppft python37Packages.pathos python37Packages.ppft python38Packages.pathos python38Packages.ppft
