@@ -1,33 +1,61 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.dill: enable tests
-Date: Tue, 21 Jan 2020 21:39:19 +0000
-Message-ID: <78215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.dill: enable tests
+Date: Tue, 21 Jan 2020 21:39:20 +0000
+Message-ID: <78215.patch.215fac2ee0f2@nixpkgs.nixlore.dev>
+In-Reply-To: <78215@nixpkgs.nixlore.dev>
+References: <78215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78215/commits/215fac2ee0f2d0035d346e5902c1b66d110eb162
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tests in ``pythonPackages.dill`` were previously disabled. This enables most of the tests. Some tests were disabled, mostly because I tried to track down the errors and didn't have time to figure them out. Seems to maybe be some pathing/import issues from Nix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Disable a few failing tests, see comments for what's failing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78215
-base-commit: ac1e9490cdad0530b8fa9e6f9d2db0aa62efd15a
+ .../python-modules/dill/default.nix           | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
+index 88ffbd32e9d5..0983805780fa 100644
+--- a/pkgs/development/python-modules/dill/default.nix
++++ b/pkgs/development/python-modules/dill/default.nix
+@@ -1,7 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, python
++, isPy27
++, nose
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,15 +14,20 @@ buildPythonPackage rec {
+     sha256 = "42d8ef819367516592a825746a18073ced42ca169ab1f5f4044134703e7a049c";
+   };
+ 
+-  # Messy test suite. Even when running the tests like tox does, it fails
+-  doCheck = false;
++  # python2 can't import a test fixture
++  doCheck = !isPy27;
++  checkInputs = [ nose ];
+   checkPhase = ''
+-    for test in tests/*.py; do
+-      ${python.interpreter} $test
+-    done
++    PYTHONPATH=$PWD/tests:$PYTHONPATH
++    nosetests \
++      --ignore-files="test_classdef" \
++      --ignore-files="test_objects" \
++      --ignore-files="test_selected" \
++      --exclude="test_the_rest" \
++      --exclude="test_importable"
+   '';
+-  # Following error without setting checkPhase
+-  # TypeError: don't know how to make test from: {'byref': False, 'recurse': False, 'protocol': 3, 'fmode': 0}
++  # Tests seem to fail because of import pathing and referencing items/classes in modules.
++  # Seems to be a Nix/pathing related issue, not the codebase, so disabling failing tests.
+ 
+   meta = {
+     description = "Serialize all of python (almost)";
