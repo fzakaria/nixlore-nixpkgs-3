@@ -1,23 +1,29 @@
 From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tpm2-pkcs11: init at 1.0.1
-Date: Tue, 21 Jan 2020 14:19:20 +0000
-Message-ID: <72374.c576702341@nixpkgs.nixlore.dev>
-In-Reply-To: <72374@nixpkgs.nixlore.dev>
-References: <72374@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jan 2020 14:23:49 +0000
+Message-ID: <72374.rc369029098@nixpkgs.nixlore.dev>
+In-Reply-To: <72374.patch.e2ad8ef8cf30@nixpkgs.nixlore.dev>
+References: <72374@nixpkgs.nixlore.dev> <72374.patch.e2ad8ef8cf30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72374#issuecomment-576702341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72374#discussion_r369029098
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was lange währt, wird auch nicht besser.
+> diff --git a/pkgs/misc/tpm2-pkcs11/default.nix b/pkgs/misc/tpm2-pkcs11/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +        glibc
+> +        libyaml
+> +      ]
+> +    );
+> +  in ''
+> +    patchelf \
+> +      --set-rpath ${rpath} \
+> +      ${lib.optionalString abrmdSupport "--add-needed ${lib.makeLibraryPath [tpm2-abrmd]}/libtss2-tcti-tabrmd.so"} \
 
-*or will it?*
+Somehow, just setting the `RPATH` (or rather `RUNPATH`) to include the required TCTI shared libraries for TPM communication does not appear to work when the modified file is itself loaded as a shared library. I am quite sure this once used to work for me.
 
-After some delays, `tpm2-pkcs11` is now finally at a `1.x.x` major version, and appears to work quite well. Also, the database format (storing the private keys in encrypted form) should hopefully now be stable. I still advise to do backups.
-
-Apart from a few issues with my packaging, I've tested this pretty thoroughly and it appears to work just fine. I even pushed my last commit using the TPM. :tada: 
-
-ping @Lassulus
+However, adding the TCTIs as a `NEEDED` library appears to work. I have still included those in the shared object's `RUNPATH`. Is this the *correct* way to do this?
