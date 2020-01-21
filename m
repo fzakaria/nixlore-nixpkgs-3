@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fplll: 5.3.1 -> 5.3.2
-Date: Tue, 21 Jan 2020 15:40:06 +0000
-Message-ID: <78176.patch.17eb447f4265@nixpkgs.nixlore.dev>
-In-Reply-To: <78176@nixpkgs.nixlore.dev>
-References: <78176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libieee1284: init at 0.2.11
+Date: Tue, 21 Jan 2020 15:42:16 +0000
+Message-ID: <78177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78176/commits/17eb447f4265eec712e3c03bd9f73583f4fdc0a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78177
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fplll/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this ch
 
-diff --git a/pkgs/development/libraries/fplll/default.nix b/pkgs/development/libraries/fplll/default.nix
-index f53d55c2ca94..107635267c6f 100644
---- a/pkgs/development/libraries/fplll/default.nix
-+++ b/pkgs/development/libraries/fplll/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fplll";
--  version = "5.3.1";
-+  version = "5.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "fplll";
-     repo = "fplll";
-     rev = version;
--    sha256 = "1bzlqavbch5smra75znh4ljr490wyx5v6hax8r9rjbgk605i33ns";
-+    sha256 = "00iyz218ywspizjiimrjdcqvdqmrsb2367zyy3vkmypnf9i9l680";
-   };
- 
-   nativeBuildInputs = [
+Add [libieee1284](url), a library to query devices connected in parallel port.
+
+It is required for the following backends in `sane-backends-1.0.28`: `canon_pp`, `hpsj5s` and `mustek_pp`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78177
+base-commit: d3a7bc5ceffa0a97f9d30fa2557bbf2b162ac0b4
