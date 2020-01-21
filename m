@@ -1,15 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nest-asyncio: build without tests
-Date: Tue, 21 Jan 2020 22:38:43 +0000
-Message-ID: <78214.c576919283@nixpkgs.nixlore.dev>
-In-Reply-To: <78214@nixpkgs.nixlore.dev>
-References: <78214@nixpkgs.nixlore.dev>
+Subject: Building android apps with Gradle
+Date: Tue, 21 Jan 2020 22:46:43 +0000
+Message-ID: <78218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78214#issuecomment-576919283
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78218
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.nest-asyncio python38Packages.nest-asyncio
+@svanderburg Currently there your infrastructure which uses Ant. We at Obsidian have our https://github.com/reflex-frp/reflex-platform/tree/develop/android . It would be nice to float out the haskell-specific bits of that, and get the rest in Nixpkgs proper working with your stuff as much as possible. Any ideas?
+
+CC @matthewbauer @kmicklas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78218
