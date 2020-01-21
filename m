@@ -1,15 +1,19 @@
-From: "tviti" <tviti@users.noreply.github.com>
+From: "dwarfmaster" <dwarfmaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lispPackages: add serapeum
-Date: Tue, 21 Jan 2020 04:51:04 +0000
-Message-ID: <78146.c576516968@nixpkgs.nixlore.dev>
-In-Reply-To: <78146@nixpkgs.nixlore.dev>
-References: <78146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Renamed maintainer lucas8 -> dwarfmaster
+Date: Tue, 21 Jan 2020 06:45:56 +0000
+Message-ID: <78147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78146#issuecomment-576516968
-X-GitHub-Login: tviti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78147
+X-GitHub-Login: dwarfmaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I should add: I have my [own derivation](https://github.com/tviti/nix-cfg/tree/R-Daneel/pkgs/next) that installs Next from a personal-use fork, that builds against this OK.
+#### Things done
+
+I recently changed my github account, which broke the auto update of some packages I was maintaining (ie #78078 ), so I updated my information in the maintainer list.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78147
+base-commit: 0f7016d404d0e85b226101a462f266d1463adb4d
