@@ -1,17 +1,15 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cvxpy
-Date: Mon, 13 Jan 2020 17:15:12 +0000
-Message-ID: <59518.c573771874@nixpkgs.nixlore.dev>
-In-Reply-To: <59518@nixpkgs.nixlore.dev>
-References: <59518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lobster: init
+Date: Tue, 21 Jan 2020 19:16:32 +0000
+Message-ID: <59128.c576835863@nixpkgs.nixlore.dev>
+In-Reply-To: <59128@nixpkgs.nixlore.dev>
+References: <59128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518#issuecomment-573771874
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59128#issuecomment-576835863
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick followup -- I just built this on an `Intel i7-8665U (8) @ 4.800GHz` successfully, but got the above error when building on `Intel i9-7900X (20) @ 4.500GHz`. Both were built on NixOS, as well as x64 architectures.
-
-Let me know if I can help debug this further. I'm not quite sure what to do next.
+Current HEAD makes it easier to package this. I have a working package (on linux, but I see from this pr that darwin just needs some more deps) here: https://github.com/fgaz/nur-packages/blob/3dfb84a7b8660816ae679f20606bb2d77754b167/pkgs/lobster/default.nix
