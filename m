@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] platformio: 4.0.3 -> 4.1.0
-Date: Tue, 21 Jan 2020 07:39:21 +0000
-Message-ID: <78056.c576556238@nixpkgs.nixlore.dev>
-In-Reply-To: <78056@nixpkgs.nixlore.dev>
-References: <78056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxinator: 1.1.0 -> 1.1.4
+Date: Tue, 21 Jan 2020 07:40:33 +0000
+Message-ID: <78114.merged.1579592433@nixpkgs.nixlore.dev>
+In-Reply-To: <78114@nixpkgs.nixlore.dev>
+References: <78114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78056#issuecomment-576556238
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78114
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once this PR hit master, can we backport to stable? I'd love my `working` esphome!
+Merged into master as 5c50fe54a69a951cfe31ca4c39b53cf21d87d637.
