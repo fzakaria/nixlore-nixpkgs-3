@@ -1,15 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.runway-python: 0.5.7 -> 0.5.9
-Date: Tue, 21 Jan 2020 21:32:21 +0000
-Message-ID: <78035.c576892131@nixpkgs.nixlore.dev>
-In-Reply-To: <78035@nixpkgs.nixlore.dev>
-References: <78035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnunet: 0.12.1 -> 0.12.2
+Date: Tue, 21 Jan 2020 23:30:28 +0000
+Message-ID: <77785.c576935992@nixpkgs.nixlore.dev>
+In-Reply-To: <77785@nixpkgs.nixlore.dev>
+References: <77785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78035#issuecomment-576892131
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77785#issuecomment-576935992
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin failure unrelated
+> Ah, thank you for mentioning it.
+
+Still doesn't look right, I'm afraid.  Notice how there's no avatar
+shown next to the commits on GitHub?  You'll also need to do
+git commit --amend --reset-author to tell Git to change the metadata
+in the Author field (as opposed to just the Committer field).
