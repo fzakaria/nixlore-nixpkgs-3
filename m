@@ -1,52 +1,35 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: Add a desktop Item for joplin-desktop
-Date: Tue, 21 Jan 2020 13:36:59 +0000
-Message-ID: <78161.patch.24fc7ea6fbbf@nixpkgs.nixlore.dev>
-In-Reply-To: <78161@nixpkgs.nixlore.dev>
-References: <78161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [19.09] firefox, firefox-bin: 72.0.1 -> 72.0.2, firefox-esr: 68.4.1esr -> 68.4.2esr
+Date: Tue, 21 Jan 2020 13:37:19 +0000
+Message-ID: <78162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78161/commits/24fc7ea6fbbf86c43c9896e1cfcb00f740162a66
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78162
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/joplin-desktop/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index c4b4fdfd42e6..fd91a981e57b 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -1,8 +1,14 @@
--{ appimageTools, fetchurl, lib, gsettings-desktop-schemas, gtk3 }:
-+{ appimageTools, fetchurl, lib, gsettings-desktop-schemas, gtk3, makeDesktopItem }:
- 
- let
-   pname = "joplin-desktop";
-   version = "1.0.177";
-+  desktopItem = makeDesktopItem {
-+     name = "Joplin";
-+     exec = "joplin-desktop";
-+     type = "Application";
-+     desktopName = "Joplin";
-+  };
- in appimageTools.wrapType2 rec {
-   name = "${pname}-${version}";
-   src = fetchurl {
-@@ -18,7 +24,12 @@ in appimageTools.wrapType2 rec {
- 
-   multiPkgs = null; # no 32bit needed
-   extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
--  extraInstallCommands = "mv $out/bin/{${name},${pname}}";
-+  extraInstallCommands = ''
-+    mkdir -p $out/share/applications
-+    ln -s ${desktopItem}/share/applications/* $out/share/applications
-+    mv $out/bin/{${name},${pname}}
-+  '';
-+
- 
-   meta = with lib; {
-     description = "An open source note taking and to-do application with synchronisation capabilities";
+Backport of #78153
+
+ https://www.mozilla.org/en-US/firefox/72.0.2/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78162
+base-commit: 333c287a4f5c4cdcd65b0132833e063a52af5097
