@@ -1,15 +1,27 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 81: openssl-1.0.2u: 2 advisories
-Date: Wed, 22 Jan 2020 20:42:26 +0000
-Message-ID: <77940.c577376193@nixpkgs.nixlore.dev>
-In-Reply-To: <77940@nixpkgs.nixlore.dev>
-References: <77940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.nemo: init at 4.4.1
+Date: Wed, 22 Jan 2020 21:26:56 +0000
+Message-ID: <77979.rc369812412@nixpkgs.nixlore.dev>
+In-Reply-To: <77979.patch.becf4017c565@nixpkgs.nixlore.dev>
+References: <77979@nixpkgs.nixlore.dev> <77979.patch.becf4017c565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77940#issuecomment-577376193
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77979#discussion_r369812412
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are both related to ruby 2.3, not OpenSSL per se: https://www.debian.org/security/2018/dsa-4332  https://www.debian.org/security/2017/dsa-3966
+> diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    pkgconfig
+> +    ninja
+> +    wrapGAppsHook
+> +    cmake
+
+why do we need cmake?
