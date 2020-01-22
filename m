@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Hangups 0.4.5
-Date: Fri, 20 Dec 2019 17:29:02 +0000
-Message-ID: <44425.c568010253@nixpkgs.nixlore.dev>
-In-Reply-To: <44425@nixpkgs.nixlore.dev>
-References: <44425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] package GNOME Builder
+Date: Wed, 22 Jan 2020 22:26:57 +0000
+Message-ID: <44217.c577415571@nixpkgs.nixlore.dev>
+In-Reply-To: <44217@nixpkgs.nixlore.dev>
+References: <44217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44425#issuecomment-568010253
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#issuecomment-577415571
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-install-gnome-sdk-dev-dependencies/5599/2
