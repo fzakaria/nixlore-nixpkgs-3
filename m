@@ -1,15 +1,15 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm 1.0.M1g-alpha -> 1.0.M1h-alpha
-Date: Wed, 22 Jan 2020 20:34:58 +0000
-Message-ID: <78157.c577373399@nixpkgs.nixlore.dev>
-In-Reply-To: <78157@nixpkgs.nixlore.dev>
-References: <78157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.28.0 -> 3.31.0 (security, backport)
+Date: Wed, 22 Jan 2020 20:35:04 +0000
+Message-ID: <78321.c577373437@nixpkgs.nixlore.dev>
+In-Reply-To: <78321@nixpkgs.nixlore.dev>
+References: <78321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78157#issuecomment-577373399
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78321#issuecomment-577373437
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace can you take a glance at this?  Trivial changes to upgrade the version and tarball hashes.
+@GrahamcOfBorg test sqlite
