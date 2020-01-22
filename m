@@ -1,94 +1,54 @@
-From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] gdal: 3.0.1 -> 3.0.3
-Date: Wed, 22 Jan 2020 20:14:56 +0000
-Message-ID: <78319.patch.f2fbe40a0d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nixos/fail2ban: enable sandboxing
+Date: Wed, 22 Jan 2020 20:14:57 +0000
+Message-ID: <78319.patch.09eb2a94ab39@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/f2fbe40a0d44d226dde833b180711e4d48148d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/09eb2a94ab3978d1a1e8d69371f5bb81d924aa5c
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GDAL/OGR 3.0.3 contains bugfixes to be shipped with QGIS 3.10.2
-(https://github.com/NixOS/nixpkgs/issues/78755)
-
-See https://lists.osgeo.org/pipermail/qgis-developer/2020-January/060056.html
-and https://blog.qgis.org/2020/01/24/public-service-announcement-update-to-the-latest-point-release-now/
 ---
- .../libraries/gdal/001.3_0_1.darwin.patch     | 29 -------------------
- pkgs/development/libraries/gdal/default.nix   | 14 ++-------
- 2 files changed, 2 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/development/libraries/gdal/001.3_0_1.darwin.patch
+ nixos/modules/services/security/fail2ban.nix | 24 ++++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdal/001.3_0_1.darwin.patch b/pkgs/development/libraries/gdal/001.3_0_1.darwin.patch
-deleted file mode 100644
-index 3d34f689120f..000000000000
---- a/pkgs/development/libraries/gdal/001.3_0_1.darwin.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--diff a/swig/python/setup.py b/swig/python/setup.py
----- a/swig/python/setup.py
--+++ b/swig/python/setup.py
--@@ -268,17 +268,17 @@ class gdal_ext(build_ext):
--                     if ext.name != 'osgeo._gdalconst':
--                         ext.extra_compile_args += [cxx11_flag]
-- 
---        # Adding arch flags here if OS X and compiler is clang
---        if sys.platform == 'darwin' and [int(x) for x in os.uname()[2].split('.')] >= [11, 0, 0]:
---            # since MacOS X 10.9, clang no longer accepts -mno-fused-madd
---            # extra_compile_args.append('-Qunused-arguments')
---            clang_flag = '-Wno-error=unused-command-line-argument-hard-error-in-future'
---            if has_flag(self.compiler, clang_flag): 
---                ext.extra_compile_args += [clang_flag]
---            else:
---                clang_flag = '-Wno-error=unused-command-line-argument'
---                if has_flag(self.compiler, clang_flag):
---                    ext.extra_compile_args += [clang_flag]
--+                    # Adding arch flags here if OS X and compiler is clang
--+                    if sys.platform == 'darwin' and [int(x) for x in os.uname()[2].split('.')] >= [11, 0, 0]:
--+                        # since MacOS X 10.9, clang no longer accepts -mno-fused-madd
--+                        # extra_compile_args.append('-Qunused-arguments')
--+                        clang_flag = '-Wno-error=unused-command-line-argument-hard-error-in-future'
--+                        if has_flag(self.compiler, clang_flag): 
--+                            ext.extra_compile_args += [clang_flag]
--+                        else:
--+                            clang_flag = '-Wno-error=unused-command-line-argument'
--+                            if has_flag(self.compiler, clang_flag):
--+                                ext.extra_compile_args += [clang_flag]
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 922877f6f461..7a00a5aa94e6 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -9,27 +9,17 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "gdal";
--  version = "3.0.1";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     rev = "v${version}";
--    sha256 = "04rraqhygv8b8fy87qvdhkgx87whby9n98p3gxqr7kdrfymwnh8l";
-+    sha256 = "1rbyxmgmp27a5wvm4g70jr79bazhdl8q9rcch2b78m73njdv73xa";
-   };
- 
-   sourceRoot = "source/gdal";
- 
--  patches = [
--    ./001.3_0_1.darwin.patch
--    (fetchpatch {
--      name = "CVE-2019-17545.patch";
--      url = "https://github.com/OSGeo/gdal/commit/148115fcc40f1651a5d15fa34c9a8c528e7147bb.patch";
--      stripLen = 1;
--      sha256 = "0hai59hhvrci9xwjw4lp3wc1brn00imngmqrbbs8v9yr3b0fzbgs";
--    })
--  ];
+diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+index ba1a23f05d29..cb748c93d24e 100644
+--- a/nixos/modules/services/security/fail2ban.nix
++++ b/nixos/modules/services/security/fail2ban.nix
+@@ -250,12 +250,26 @@ in
+         Type = "simple";
+         Restart = "on-failure";
+         PIDFile = "/run/fail2ban/fail2ban.pid";
 -
-   nativeBuildInputs = [ autoreconfHook ];
+-        ReadOnlyDirectories = "/";
+-        ReadWriteDirectories = "/run/fail2ban /var/tmp /var/lib";
+-        PrivateTmp = "true";
++        # Capabilities
++        CapabilityBoundingSet = [ "CAP_AUDIT_READ" "CAP_DAC_READ_SEARCH" "CAP_NET_ADMIN" "CAP_NET_RAW" ];
++        # Security
++        NoNewPrivileges = true;
++        # Directory
+         RuntimeDirectory = "fail2ban";
+-        CapabilityBoundingSet = "CAP_DAC_READ_SEARCH CAP_NET_ADMIN CAP_NET_RAW";
++        RuntimeDirectoryMode = "0750";
++        StateDirectory = "fail2ban";
++        StateDirectoryMode = "0750";
++        LogsDirectory = "fail2ban";
++        LogsDirectoryMode = "0750";
++        # Sandboxing
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectHostname = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
+       };
+     };
  
-   buildInputs = [ unzip libjpeg libtiff libpng proj openssl sqlite
