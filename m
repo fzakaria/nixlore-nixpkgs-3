@@ -1,33 +1,62 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] renderizer: init at 2.0.5
-Date: Wed, 22 Jan 2020 21:25:17 +0000
-Message-ID: <78326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] renderizer: init at 2.0.5
+Date: Wed, 22 Jan 2020 21:25:18 +0000
+Message-ID: <78326.patch.c54ac6031087@nixpkgs.nixlore.dev>
+In-Reply-To: <78326@nixpkgs.nixlore.dev>
+References: <78326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78326/commits/c54ac60310878af93e353d5294cc21fc361970f1
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Add [renderizer](https://github.com/gomatic/renderizer).
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78326
-base-commit: 1b4c6bfc9084a81c97ac3c43eb903dc1f1202482
+ pkgs/development/tools/renderizer/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/renderizer/default.nix
+
+diff --git a/pkgs/development/tools/renderizer/default.nix b/pkgs/development/tools/renderizer/default.nix
+new file mode 100644
+index 000000000000..8ee104be436f
+--- /dev/null
++++ b/pkgs/development/tools/renderizer/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "renderizer";
++  version = "2.0.5";
++
++  src = fetchFromGitHub {
++    owner = "gomatic";
++    repo = pname;
++    rev = version;
++    sha256 = "186wcfzw60z6i59yl37rkppw8w88z5kikvsi65k4r9kwpll2z6z4";
++  };
++
++  modSha256 = "1sxg9skd5hjpg2f4wyxh5hwjrplw3b3v32gn61a9yixfk3wvi05x";
++
++  meta = with stdenv.lib; {
++    description = "CLI to render Go template text files";
++    inherit (src.meta) homepage;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ yurrriq ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c7753238f29f..8ed3eeaaf231 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25231,6 +25231,8 @@ in
+ 
+   redprl = callPackage ../applications/science/logic/redprl { };
+ 
++  renderizer = pkgs.callPackage ../development/tools/renderizer {};
++
+   retroarchBare = callPackage ../misc/emulators/retroarch {
+     inherit (darwin) libobjc;
+     inherit (darwin.apple_sdk.frameworks) AppKit Foundation;
