@@ -1,49 +1,47 @@
-From: "Matt Smith" <matt@offtopica.uk>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove 00-matt
-Date: Wed, 22 Jan 2020 21:15:19 +0000
-Message-ID: <78324.patch.a76b5a2c9452@nixpkgs.nixlore.dev>
-In-Reply-To: <78324@nixpkgs.nixlore.dev>
-References: <78324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
+Date: Wed, 22 Jan 2020 21:19:19 +0000
+Message-ID: <78189.rc369808878@nixpkgs.nixlore.dev>
+In-Reply-To: <78189.rc369551076@nixpkgs.nixlore.dev>
+References: <78189@nixpkgs.nixlore.dev> <78189.rc369551076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78324/commits/a76b5a2c94523aa947a81daed2a3e2d0b5917b99
-X-GitHub-Login: 00-matt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369808878
+X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                           | 6 ------
- pkgs/applications/networking/cluster/kubeless/default.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  buildInputs = [ fuse ];
+> +
+> +  configureFlags = [
+> +    "--with-unrar=/build/unrar/"
+> +    "--with-unrar-lib=/build/unrar/"
+> +  ];
+> +
+> +  src = fetchurl {
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2730218f48f7..1f0ead51af15 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -40,12 +40,6 @@
-   See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
-   */
- {
--  "00-matt" = {
--    name = "Matt Smith";
--    email = "matt@offtopica.uk";
--    github = "00-matt";
--    githubId = 48835712;
--  };
-   "0x4A6F" = {
-     email = "0x4A6F@shackspace.de";
-     name = "Joachim Ernst";
-diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
-index aaf183ad6667..48540bffb536 100644
---- a/pkgs/applications/networking/cluster/kubeless/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeless/default.nix
-@@ -23,7 +23,7 @@ buildGoPackage rec {
-     homepage = "https://kubeless.io";
-     description = "The Kubernetes Native Serverless Framework";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ "00-matt" ];
-+    maintainers = with maintainers; [];
-     platforms = platforms.unix;
-   };
- }
+When introducing 
+```
+  src = fetchFromGitHub {
+    owner = "hasse69";
+    repo = "rar2fs";
+    rev = "b6d1d42952d8ec7153bc1c859de88b288cf6b5d6";
+    sha256 = "0fmdqrs5yvn89ngc26vj5ggnalpwrdm8pdcfszw1wflh78hvd8kb";
+  };
+```
+ it seems the working dir is `/build/source` instead of `/build/rar2fs-1.28.0` and it can't find the configure script
+```
+configuring
+no configure script, doing nothing
+```
+as opposed to
+```
+configuring
+configure flags: --disable-static --disable-dependency-tracking --prefix=/nix/store/wbwmdlmqys0gv311iylwifjq6wd5wiy0-rar2fs-1.28.0 --with-unrar=/build/unrar/ --with-unrar-lib=/build/unrar/
+```
+
+Any thoughts?
