@@ -1,57 +1,32 @@
-From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.data_hacks: init at 0.3.1
-Date: Wed, 22 Jan 2020 15:22:24 +0000
-Message-ID: <78298.patch.b198a2ebf52e@nixpkgs.nixlore.dev>
-In-Reply-To: <78298@nixpkgs.nixlore.dev>
-References: <78298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.atlassian-python-api: init at 1.14.9
+Date: Wed, 22 Jan 2020 15:23:32 +0000
+Message-ID: <78299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78298/commits/b198a2ebf52ef7f08eaf5fe665926774c5aa8ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78299
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/data_hacks/default.nix      | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/data_hacks/default.nix
+###### Motivation for this change
+Adding Python package for atlassian-python-api
 
-diff --git a/pkgs/development/python-modules/data_hacks/default.nix b/pkgs/development/python-modules/data_hacks/default.nix
-new file mode 100644
-index 000000000000..c17971d90a7d
---- /dev/null
-+++ b/pkgs/development/python-modules/data_hacks/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPythonPackage, fetchPypi}:
-+
-+buildPythonPackage rec {
-+  pname = "data_hacks";
-+  version = "0.3.1";
-+  
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "aa047cec15f6577ef2e1d1c0de45e4fe160da0ce92c8d956636fd35c8d6efc15";
-+  };
-+    
-+  meta = with lib; {
-+    description = "Command line utilities for data analysis";
-+    homepage = "https://github.com/bitly/data_hacks";
-+    license = licenses.unlicense;
-+    maintainers = [ maintainers.arnoldfarkas ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df480391e13d..05aa4aa32a42 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -584,6 +584,8 @@ in {
- 
-   datashader = callPackage ../development/python-modules/datashader { };
- 
-+  data_hacks = callPackage ../development/python-modules/data_hacks { };
-+
-   dbf = callPackage ../development/python-modules/dbf { };
- 
-   dbfread = callPackage ../development/python-modules/dbfread { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78299
+base-commit: a58404485592b22983e080c711136c8c20a1e37b
