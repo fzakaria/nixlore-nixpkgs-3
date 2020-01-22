@@ -1,44 +1,36 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] skaffold: 1.0.1 -> 1.2.0
-Date: Wed, 22 Jan 2020 20:15:21 +0000
-Message-ID: <78319.patch.17576c51a29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] zim: 0.72.0 -> 0.72.1
+Date: Wed, 22 Jan 2020 20:15:22 +0000
+Message-ID: <78319.patch.788d97c6623e@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/17576c51a29dd43ae7f13eec4d97583a1e8e792c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/788d97c6623e0330263c94a29f1bcb9de89181f5
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/skaffold/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/office/zim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 498de0edecfc..d485ac199969 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,9 +2,9 @@
+diff --git a/pkgs/applications/office/zim/default.nix b/pkgs/applications/office/zim/default.nix
+index a9b0f526852d..075552b1ec4f 100644
+--- a/pkgs/applications/office/zim/default.nix
++++ b/pkgs/applications/office/zim/default.nix
+@@ -9,11 +9,11 @@
  
- buildGoPackage rec {
-   pname = "skaffold";
--  version = "1.0.1";
--  # rev is the 1.0.1 commit, mainly for skaffold version command output
--  rev = "934dd5ad304bef89cb3619b5b2ef53eb8cf04715";
-+  version = "1.2.0";
-+  # rev is the 1.2.0 commit, mainly for skaffold version command output
-+  rev = "80f82f42fe271aea1058f4a37776d52ab5a7c441";
+ python3Packages.buildPythonApplication rec {
+   name = "zim-${version}";
+-  version = "0.72.0";
++  version = "0.72.1";
  
-   goPackagePath = "github.com/GoogleContainerTools/skaffold";
-   subPackages = ["cmd/skaffold"];
-@@ -20,7 +20,7 @@ buildGoPackage rec {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "0pvidf8m6v56qa3dlqls55jcmjqb54spkx7xxynvhj3590pjw4qx";
-+    sha256 = "17gdxifv3n2kcmz1pvs2ni2llq30zw6dwxgy5crs97h7hjdk29fw";
+   src = fetchurl {
+     url = "https://zim-wiki.org/downloads/${name}.tar.gz";
+-    sha256 = "1n3gmg7g86s8iwcx0i7rvvfdfs1fzmc9awr9qzjd2rckw4bkxad1";
++    sha256 = "0a9h97rmp7if74p3i028cllzf9p9468psbqwcvm9009ga253dr1l";
    };
  
-   meta = {
+   buildInputs = [ gtk3 gobject-introspection wrapGAppsHook gnome3.adwaita-icon-theme ];
