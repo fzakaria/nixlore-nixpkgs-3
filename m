@@ -1,27 +1,31 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
-Date: Wed, 22 Jan 2020 18:03:44 +0000
-Message-ID: <78189.rc369716521@nixpkgs.nixlore.dev>
-In-Reply-To: <78189.rc369552296@nixpkgs.nixlore.dev>
-References: <78189@nixpkgs.nixlore.dev> <78189.rc369552296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] enum4linux: init at 0.8.9
+Date: Wed, 22 Jan 2020 18:10:49 +0000
+Message-ID: <78311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369716521
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78311
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    url = "https://github.com/hasse69/rar2fs/releases/download/v${version}/rar2fs-${version}.tar.gz";
-> +    sha256 = "02m8ihz34qnrv57lrif1qr8ch21fg66cyjmk40gafn8zngnqfwlj";
-> +  };
-> +
-> +  meta = {
-> +    description = "FUSE file system for reading RAR archives";
-> +    homepage = https://hasse69.github.io/rar2fs/;
-> +    license = licenses.unfree;
+###### Motivation for this change
+enum4linux is a perl script for smb enumeration.
+Basically it is a wrapper script around rpcclient, net, nmblookup and smbclient (those are provided by the smbclient package as far as I can see).
+It also ships as package for Kali Linux.
 
-Since the build script is dependant on **unrarsrc**-5.8.5.tar.gz from https://www.rarlab.com/rar/, that makes sense :)
+###### Things done
+
+This is my first package - so I am pretty sure that there are a lot of enhancements possible.
+
+Successfully build/installed on Ubuntu18.04 via:
+```
+$ nix-env -f $NIXPKGS -iA enum4linux
+```
+After installation I could successfully run `enum4linux`. I do have `smbclient` installed through nixpkgs, which provides the underlying tools that are used by `enum4linux`.
+Ideally, `samba` and `perl` are added as a runtime dependency, but I am not sure if I am doing that properly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78311
+base-commit: 8cd9059f9ef4a0e37695219614ea242d0a94b959
