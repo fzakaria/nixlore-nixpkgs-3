@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorrent-rasterbar: 1.1.11 -> 1.2.1
-Date: Wed, 15 Jan 2020 22:54:13 +0000
-Message-ID: <64496.closed.1579128853@nixpkgs.nixlore.dev>
-In-Reply-To: <64496@nixpkgs.nixlore.dev>
-References: <64496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] django-simple-captcha: init at 0.5.6
+Date: Wed, 22 Jan 2020 12:52:22 +0000
+Message-ID: <64523.c577166933@nixpkgs.nixlore.dev>
+In-Reply-To: <64523@nixpkgs.nixlore.dev>
+References: <64523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64496
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64523#issuecomment-577166933
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged in #76515.
