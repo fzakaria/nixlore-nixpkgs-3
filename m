@@ -1,70 +1,27 @@
-From: "Karl Fischer" <fishi0x01@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] enum4linux: init at 0.8.9
-Date: Wed, 22 Jan 2020 18:10:51 +0000
-Message-ID: <78311.patch.6e83d1687eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <78311@nixpkgs.nixlore.dev>
-References: <78311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
+Date: Wed, 22 Jan 2020 18:18:10 +0000
+Message-ID: <78189.rc369723290@nixpkgs.nixlore.dev>
+In-Reply-To: <78189.rc369550450@nixpkgs.nixlore.dev>
+References: <78189@nixpkgs.nixlore.dev> <78189.rc369550450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78311/commits/6e83d1687eb1b5ed59b2a7611832a87821f30700
-X-GitHub-Login: fishi0x01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369723290
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/enum4linux/default.nix | 31 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/security/enum4linux/default.nix
+> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +let
+> +
+> +  version = "1.28.0";
+> +
+> +  unrar-src = fetchurl {
+> +    url = "https://www.rarlab.com/rar/unrarsrc-5.8.5.tar.gz";
+> +    sha256 = "0abvz6vv8kr416fphysfbwgxc6hyf1bpnd0aczfv7j3vc8x949d7";
+> +  };
 
-diff --git a/pkgs/tools/security/enum4linux/default.nix b/pkgs/tools/security/enum4linux/default.nix
-new file mode 100644
-index 000000000000..9a7d1861d9bd
---- /dev/null
-+++ b/pkgs/tools/security/enum4linux/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchurl, makeWrapper, samba, perl, openldap }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "enum4linux";
-+  version = "0.8.9";
-+  src = fetchurl {
-+    url = "https://labs.portcullis.co.uk/download/enum4linux-${version}.tar.gz";
-+    sha256 = "41334df0cb1ba82db9e3212981340372bb355a8160073331d2a1610908a62d85";
-+  };
-+
-+  dontBuild = true;
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ samba perl openldap ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp enum4linux.pl $out/bin/enum4linux
-+
-+    wrapProgram $out/bin/enum4linux \
-+      --prefix PATH : ${stdenv.lib.makeBinPath [ samba openldap ]}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A tool for enumerating information from Windows and Samba systems";
-+    homepage = "https://labs.portcullis.co.uk/tools/enum4linux/";
-+    license = licenses.gpl2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.fishi0x01 ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bf7da13c36a..c832e2743187 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -179,6 +179,8 @@ in
- 
-   deviceTree = callPackage ../os-specific/linux/device-tree {};
- 
-+  enum4linux = callPackage ../tools/security/enum4linux {};
-+
-   device-tree_rpi = callPackage ../os-specific/linux/device-tree/raspberrypi.nix {};
- 
-   diffPlugins = (callPackage ../build-support/plugins.nix {}).diffPlugins;
+If the source is needed it should work with something like "--with-unrar=${unrar.src}" (if the store path is already extracted). I also had a look at [configure.ac](https://github.com/hasse69/rar2fs/blob/b6d1d42952d8ec7153bc1c859de88b288cf6b5d6/configure.ac#L209) and `--disable-static-unrar` probably makes sense as well as the default is to link statically (that might be why the source-code is required).
