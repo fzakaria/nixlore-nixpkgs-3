@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qview: 2.0 -> 3.0
-Date: Wed, 22 Jan 2020 23:33:31 +0000
-Message-ID: <78334.patch.5a4afd2cc434@nixpkgs.nixlore.dev>
-In-Reply-To: <78334@nixpkgs.nixlore.dev>
-References: <78334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: 2.5.1 -> 2.6.0
+Date: Wed, 22 Jan 2020 23:33:53 +0000
+Message-ID: <78335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78334/commits/5a4afd2cc43424689a4521da2c97074fb07c12ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78335
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/qview/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/qview/default.nix b/pkgs/applications/graphics/qview/default.nix
-index 0595ab2963ca..8df6ce4f80ba 100644
---- a/pkgs/applications/graphics/qview/default.nix
-+++ b/pkgs/applications/graphics/qview/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchFromGitHub, qmake}:
- stdenv.mkDerivation rec {
-   pname = "qview";
--  version = "2.0";
-+  version = "3.0";
-   src = fetchFromGitHub {
-     owner = "jurplel";
-     repo = "qView";
-     rev = version;
--    sha256 = "1s29hz44rb5dwzq8d4i4bfg77dr0v3ywpvidpa6xzg7hnnv3mhi5";
-+    sha256 = "15a91bs3wcqhgf76wzigbn10hayg628j84pq4j2vaxar94ak0vk7";
-   };
-   nativeBuildInputs = [ qmake ];
-   patchPhase = ''
+Updates buildbot to the latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78335
+base-commit: 9894a1b4c25bd0518f9fac3643c6a5e14efff2b4
