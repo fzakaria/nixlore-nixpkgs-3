@@ -1,21 +1,26 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networkingProxy: port to Python
-Date: Wed, 22 Jan 2020 08:38:29 +0000
-Message-ID: <78239.c577068502@nixpkgs.nixlore.dev>
-In-Reply-To: <78239@nixpkgs.nixlore.dev>
-References: <78239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosegarden: 19.06 -> 19.12
+Date: Wed, 22 Jan 2020 08:41:12 +0000
+Message-ID: <78082.r346417387@nixpkgs.nixlore.dev>
+In-Reply-To: <78082@nixpkgs.nixlore.dev>
+References: <78082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78239#issuecomment-577068502
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78082#pullrequestreview-346417387
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @tfc - Yep, can do for both. As a general question: for these sorts of "porting tests" PRs, would it be better to do a mechanical line-by-line translation (like I did here),
+Approved.
 
-this is what i did when the whole project began, as i don't understand how all of the tested services really work. Then a 1:1 port was the minimal feasible thing to do.
+diff/commit LGTM
 
-> or a more general rewrite?
+```
+[3 built, 4 copied (7.8 MiB), 1.5 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78082
+1 package built:
+rosegarden
+```
 
-If you are the maintainer of the service, the test, or simply happen to know how the tested service really works and ought to be tested, a rewrite that makes it better/more readable/more structured is always welcome!
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
