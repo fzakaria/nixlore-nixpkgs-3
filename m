@@ -1,21 +1,19 @@
 From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipxe: ebf2eaf515e46abd43bc798e7e4ba77bfe529218 --> 1.20.1
-Date: Wed, 22 Jan 2020 09:22:55 +0000
-Message-ID: <78150.rc369446302@nixpkgs.nixlore.dev>
-In-Reply-To: <78150.rc369416798@nixpkgs.nixlore.dev>
-References: <78150@nixpkgs.nixlore.dev> <78150.rc369416798@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2020 09:23:49 +0000
+Message-ID: <78150.c577087869@nixpkgs.nixlore.dev>
+In-Reply-To: <78150@nixpkgs.nixlore.dev>
+References: <78150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78150#discussion_r369446302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78150#issuecomment-577087869
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
-> @@ -20,14 +18,16 @@ let
->  in
->  
->  stdenv.mkDerivation {
+Hi @Mic92 , 
 
-done.
+I have added the suggested changes. 
+
+Thanks.
