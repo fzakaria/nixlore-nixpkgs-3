@@ -1,37 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-containerservice: 8.1.0 -> 8.2.0
-Date: Wed, 22 Jan 2020 11:59:08 +0000
-Message-ID: <78270.patch.1a57db92185c@nixpkgs.nixlore.dev>
-In-Reply-To: <78270@nixpkgs.nixlore.dev>
-References: <78270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd: port to Python
+Date: Wed, 22 Jan 2020 12:00:13 +0000
+Message-ID: <78241.rc369520248@nixpkgs.nixlore.dev>
+In-Reply-To: <78241.patch.2c9bff9f6ff0@nixpkgs.nixlore.dev>
+References: <78241@nixpkgs.nixlore.dev> <78241.patch.2c9bff9f6ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78270/commits/1a57db92185c4fb24a140313e70df3de193cf68a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78241#discussion_r369520248
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
+> @@ -53,50 +53,66 @@ import ./make-test.nix ({ pkgs, ... }: {
+> [...]
+> +        machine.shutdown()
+> +        machine.wait_for_unit("multi-user.target")
+> +        machine.succeed("test -e /tmp/shared/shutdown-test")
+> +
+> +    # Test settings from /etc/sysctl.d/50-default.conf are applied
+> +    with subtest("systemd sysctl settings are applied"):
+> +        machine.wait_for_unit("multi-user.target")
+> +        machine.succeed('sysctl net.core.default_qdisc | grep -q "fq_codel"')
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index 5d1e3e6e3a97..41124e448541 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "8.1.0";
-+  version = "8.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "21fabdd393ba2ff1162a490cfa0d2b72a715da8462b1645bd986241137fc771f";
-+    sha256 = "0czn781ywbwi8px54nlccsvw5s13y4wqmxhcrxkkl0y7rblqi5pr";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+        assert "fq_codel" in machine.succeed('sysctl net.core.default_qdisc"')
+```
