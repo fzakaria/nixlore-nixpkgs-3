@@ -1,17 +1,32 @@
-From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockatrice: 2017-08-31 -> 2019-08-31
-Date: Wed, 22 Jan 2020 06:19:29 +0000
-Message-ID: <78240.r346365278@nixpkgs.nixlore.dev>
-In-Reply-To: <78240@nixpkgs.nixlore.dev>
-References: <78240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Wine bump (5.0)
+Date: Wed, 22 Jan 2020 06:49:44 +0000
+Message-ID: <78246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78240#pullrequestreview-346365278
-X-GitHub-Login: spencerjanssen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78246
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Well, guess I should've waited with yesterday's bump
 
-Reviewed-by: spencerjanssen <spencerjanssen@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78246
+base-commit: f14a4d60b74625547ba7fc0572e42e9b61c0e54f
