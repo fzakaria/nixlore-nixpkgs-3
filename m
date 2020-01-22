@@ -1,134 +1,72 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.systemd: port to Python
-Date: Wed, 22 Jan 2020 06:03:41 +0000
-Message-ID: <78241.patch.2c9bff9f6ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <78241@nixpkgs.nixlore.dev>
-References: <78241@nixpkgs.nixlore.dev>
+Subject: bundler from bundlerEnv.wrappedRuby fails with uninitialized constant Bundler::FeatureFlag
+Date: Wed, 22 Jan 2020 06:10:11 +0000
+Message-ID: <78242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78241/commits/2c9bff9f6ff094841581d14c138de4d54300ddca
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78242
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd.nix | 93 +++++++++++++++++++++++++----------------
- 1 file changed, 56 insertions(+), 37 deletions(-)
+**Describe the bug**
 
-diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-index 4b71b4d67597..e5c4e0313ab3 100644
---- a/nixos/tests/systemd.nix
-+++ b/nixos/tests/systemd.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "systemd";
- 
-   machine = { lib, ... }: {
-@@ -53,50 +53,69 @@ import ./make-test.nix ({ pkgs, ... }: {
-   };
- 
-   testScript = ''
--    $machine->waitForX;
-+    import re
-+    import subprocess
-+
-+    machine.wait_for_x()
-     # wait for user services
--    $machine->waitForUnit("default.target","alice");
-+    machine.wait_for_unit("default.target", "alice")
- 
-     # Regression test for https://github.com/NixOS/nixpkgs/issues/35415
--    subtest "configuration files are recognized by systemd", sub {
--      $machine->succeed('test -e /system_conf_read');
--      $machine->succeed('test -e /home/alice/user_conf_read');
--      $machine->succeed('test -z $(ls -1 /var/log/journal)');
--    };
-+    with subtest("configuration files are recognized by systemd"):
-+        machine.succeed("test -e /system_conf_read")
-+        machine.succeed("test -e /home/alice/user_conf_read")
-+        machine.succeed("test -z $(ls -1 /var/log/journal)")
- 
-     # Regression test for https://github.com/NixOS/nixpkgs/issues/50273
--    subtest "DynamicUser actually allocates a user", sub {
--        $machine->succeed('systemd-run --pty --property=Type=oneshot --property=DynamicUser=yes --property=User=iamatest whoami | grep iamatest');
--    };
-+    with subtest("DynamicUser actually allocates a user"):
-+        assert "iamatest" in machine.succeed(
-+            "systemd-run --pty --property=Type=oneshot --property=DynamicUser=yes --property=User=iamatest whoami"
-+        )
- 
-     # Regression test for https://github.com/NixOS/nixpkgs/issues/35268
--    subtest "file system with x-initrd.mount is not unmounted", sub {
--      $machine->succeed('mountpoint -q /test-x-initrd-mount');
--      $machine->shutdown;
--      system('qemu-img', 'convert', '-O', 'raw',
--             'vm-state-machine/empty2.qcow2', 'x-initrd-mount.raw');
--      my $extinfo = `${pkgs.e2fsprogs}/bin/dumpe2fs x-initrd-mount.raw`;
--      die "File system was not cleanly unmounted: $extinfo"
--        unless $extinfo =~ /^Filesystem state: *clean$/m;
--    };
-+    with subtest("file system with x-initrd.mount is not unmounted"):
-+        machine.succeed("mountpoint -q /test-x-initrd-mount")
-+        machine.shutdown()
- 
--    subtest "systemd-shutdown works", sub {
--      $machine->shutdown;
--      $machine->waitForUnit('multi-user.target');
--      $machine->succeed('test -e /tmp/shared/shutdown-test');
--    };
-+        subprocess.check_call(
-+            [
-+                "qemu-img",
-+                "convert",
-+                "-O",
-+                "raw",
-+                "vm-state-machine/empty0.qcow2",
-+                "x-initrd-mount.raw",
-+            ]
-+        )
-+        extinfo = subprocess.check_output(
-+            [
-+                "${pkgs.e2fsprogs}/bin/dumpe2fs",
-+                "x-initrd-mount.raw",
-+            ]
-+        ).decode("utf-8")
-+        assert (
-+            re.search(r"^Filesystem state: *clean$", extinfo, re.MULTILINE) is not None
-+        ), ("File system was not cleanly unmounted: " + extinfo)
-+
-+    with subtest("systemd-shutdown works"):
-+        machine.shutdown()
-+        machine.wait_for_unit("multi-user.target")
-+        machine.succeed("test -e /tmp/shared/shutdown-test")
-+
-+    # Test settings from /etc/sysctl.d/50-default.conf are applied
-+    with subtest("systemd sysctl settings are applied"):
-+        machine.wait_for_unit("multi-user.target")
-+        assert "fq_codel" in machine.succeed("sysctl net.core.default_qdisc")
-+
-+    # Test cgroup accounting is enabled
-+    with subtest("systemd cgroup accounting is enabled"):
-+        machine.wait_for_unit("multi-user.target")
-+        assert "yes" in machine.succeed(
-+            "systemctl show testservice1.service -p IOAccounting"
-+        )
- 
--   # Test settings from /etc/sysctl.d/50-default.conf are applied
--   subtest "systemd sysctl settings are applied", sub {
--     $machine->waitForUnit('multi-user.target');
--     $machine->succeed('sysctl net.core.default_qdisc | grep -q "fq_codel"');
--   };
--
--   # Test cgroup accounting is enabled
--   subtest "systemd cgroup accounting is enabled", sub {
--     $machine->waitForUnit('multi-user.target');
--     $machine->succeed('systemctl show testservice1.service -p IOAccounting | grep -q "yes"');
--     $machine->succeed('systemctl status testservice1.service | grep -q "CPU:"');
--   };
-+        retcode, output = machine.execute("systemctl status testservice1.service")
-+        assert retcode in [0, 3]  # https://bugs.freedesktop.org/show_bug.cgi?id=77507
-+        assert "CPU:" in output
-   '';
- })
+When running `bin/bundler` from a `bundlerEnv.wrappedRuby`, it fails with the message
+```
+`<module:Bundler>': uninitialized constant Bundler::FeatureFlag (NameError)
+```
+and stack trace:
+```
+Traceback (most recent call last):
+	16: from /nix/store/35y07jj9xsdyflgdj6cs943ci97m5y2q-ruby-2.7.0/bin/bundler:23:in `<main>'
+	15: from /nix/store/35y07jj9xsdyflgdj6cs943ci97m5y2q-ruby-2.7.0/bin/bundler:23:in `load'
+	14: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/exe/bundler:4:in `<top (required)>'
+	13: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/exe/bundler:4:in `load'
+	12: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/exe/bundle:22:in `<top (required)>'
+	11: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/lib/bundler/friendly_errors.rb:124:in `with_friendly_errors'
+	10: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/exe/bundle:23:in `block in <top (required)>'
+	 9: from /nix/store/35y07jj9xsdyflgdj6cs943ci97m5y2q-ruby-2.7.0/lib/ruby/2.7.0/rubygems/core_ext/kernel_require.rb:72:in `require'
+	 8: from /nix/store/35y07jj9xsdyflgdj6cs943ci97m5y2q-ruby-2.7.0/lib/ruby/2.7.0/rubygems/core_ext/kernel_require.rb:72:in `require'
+	 7: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/lib/bundler/cli.rb:6:in `<top (required)>'
+	 6: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/lib/bundler/cli.rb:7:in `<module:Bundler>'
+	 5: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/lib/bundler/cli.rb:97:in `<class:CLI>'
+	 4: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/lib/bundler.rb:478:in `feature_flag'
+	 3: from /nix/store/35y07jj9xsdyflgdj6cs943ci97m5y2q-ruby-2.7.0/lib/ruby/2.7.0/rubygems/core_ext/kernel_require.rb:72:in `require'
+	 2: from /nix/store/35y07jj9xsdyflgdj6cs943ci97m5y2q-ruby-2.7.0/lib/ruby/2.7.0/rubygems/core_ext/kernel_require.rb:72:in `require'
+	 1: from /nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/lib/bundler/feature_flag.rb:3:in `<top (required)>'
+/nix/store/s490w5mlc4r74hqz9k2vsf1ws1r1k663-thor-1.0.1/lib/ruby/gems/2.7.0/gems/bundler-1.17.3/lib/bundler/feature_flag.rb:4:in `<module:Bundler>': uninitialized constant Bundler::FeatureFlag (NameError)
+
+```
+**To Reproduce**
+
+In the context of the [sample gist][], run
+```
+$(nix-build --no-out-link test.nix --argstr rubyAttr ruby_2_7 -A wrappedRuby)/bin/bundler exec true
+```
+This seems to be new in `ruby_2_7`, running the following with `ruby_2_6` works as expected
+```
+$(nix-build --no-out-link test.nix --argstr rubyAttr ruby_2_6 -A wrappedRuby)/bin/bundler exec true
+```
+[sample gist]: https://gist.github.com/thefloweringash/9882f775aadfa7b16daee58091bfadc7
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.13, NixOS, 20.03pre210072.8500d560a44 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(lorne): `""`
+ - channels(root): `"nixos-20.03pre210072.8500d560a44"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: bundlerEnv
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78242
