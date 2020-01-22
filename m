@@ -1,30 +1,33 @@
-From: "Eric Bailey" <yurrriq@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] renderizer: use Go's platforms
-Date: Wed, 22 Jan 2020 21:25:19 +0000
-Message-ID: <78326.patch.3baf136be714@nixpkgs.nixlore.dev>
-In-Reply-To: <78326@nixpkgs.nixlore.dev>
-References: <78326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
+Date: Wed, 22 Jan 2020 21:27:04 +0000
+Message-ID: <78189.rc369812473@nixpkgs.nixlore.dev>
+In-Reply-To: <78189.rc369551076@nixpkgs.nixlore.dev>
+References: <78189@nixpkgs.nixlore.dev> <78189.rc369551076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78326/commits/3baf136be7141d3ee6348132f8e50649b8e9a678
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369812473
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Wael Nasreddine <wael.nasreddine@gmail.com>
----
- pkgs/development/tools/renderizer/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  buildInputs = [ fuse ];
+> +
+> +  configureFlags = [
+> +    "--with-unrar=/build/unrar/"
+> +    "--with-unrar-lib=/build/unrar/"
+> +  ];
+> +
+> +  src = fetchurl {
 
-diff --git a/pkgs/development/tools/renderizer/default.nix b/pkgs/development/tools/renderizer/default.nix
-index 8ee104be436f..f33cad8da7a2 100644
---- a/pkgs/development/tools/renderizer/default.nix
-+++ b/pkgs/development/tools/renderizer/default.nix
-@@ -18,6 +18,5 @@ buildGoModule rec {
-     inherit (src.meta) homepage;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ yurrriq ];
--    platforms = platforms.unix;
-   };
- }
+Strange, this should normally work. For special-cases there is `sourceRoot` (https://nixos.org/nixpkgs/manual/#ssec-unpack-phase) but that shouldn't be required in this case (from a quick look at the GH repo).
+
+Btw: You should use `rev = "v${version}` instead of the commit hash ;)
+
+Also, it could be that `0fmdqrs5yvn89ngc26vj5ggnalpwrdm8pdcfszw1wflh78hvd8kb` is a wrong or old hash (you can use `nix-prefetch-url -A rar2fs.src` to get the correct one).
+
+If it doesn't work feel free to push the current version, then I can have a look what's going on.
