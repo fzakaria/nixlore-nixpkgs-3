@@ -1,27 +1,17 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp: git rev 2c88e8 (2019-06-09) -> 0.6.1
-Date: Wed, 22 Jan 2020 17:42:42 +0000
-Message-ID: <77975.rc369706275@nixpkgs.nixlore.dev>
-In-Reply-To: <77975.rc368224655@nixpkgs.nixlore.dev>
-References: <77975@nixpkgs.nixlore.dev> <77975.rc368224655@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow: undefined symbols in python3.7/site-packages/tensorflow_core/contrib/tensor_forest/python/ops/_model_ops.so
+Date: Wed, 22 Jan 2020 19:16:48 +0000
+Message-ID: <77626.c577341615@nixpkgs.nixlore.dev>
+In-Reply-To: <77626@nixpkgs.nixlore.dev>
+References: <77626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77975#discussion_r369706275
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77626#issuecomment-577341615
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/amp/default.nix b/pkgs/applications/editors/amp/default.nix
-> @@ -3,17 +3,16 @@
-> [...]
-> +  version = "v0.6.1";
->  
->    src = fetchFromGitHub {
->      owner = "jmacdonald";
->      repo = pname;
-> -    rev = "2c88e82a88ada8a5fd2620ef225192395a4533a2";
-> -    sha256 = "0ha1xiabq31s687gkrnszf3zc7b3sfdl79iyg5ygbc49mzvarp8c";
-> +    rev = "e49c71d85a17a8d17423c1ab73758a0f84bcb89a";
+> An package init can't really be the first bad commit. What do you do when tf doesn't build? You should probably git bisect skip then.
 
-yo sebastien, can you please check the review thingy.
+What makes you say that? It builds. The error is _at runtime_ and there is no test that would reveal this. So I would say this could definitely be broken from the very beginning.
