@@ -1,90 +1,77 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] yoda: provide python3Packages.yoda
-Date: Wed, 22 Jan 2020 20:15:10 +0000
-Message-ID: <78319.patch.4f2cf12dda02@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] fondo: 1.3.2 -> 1.3.8
+Date: Wed, 22 Jan 2020 20:15:11 +0000
+Message-ID: <78319.patch.18579eaeee35@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/4f2cf12dda02ef0a46b494bed0c1a7a7418ad62c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/18579eaeee35d000d40fe410002d5bc33d61ff07
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/calo001/fondo/releases/tag/1.3.8
 ---
- .../libraries/physics/yoda/default.nix        | 20 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  4 +++-
- pkgs/top-level/python-packages.nix            |  4 ++++
- 3 files changed, 23 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/fondo/default.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
-index c6c6f742d0bf..8ed0a2c4ae3a 100644
---- a/pkgs/development/libraries/physics/yoda/default.nix
-+++ b/pkgs/development/libraries/physics/yoda/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, python2Packages, root, makeWrapper, zlib, withRootSupport ? false }:
-+{ stdenv, fetchurl, fetchpatch, python, root, makeWrapper, zlib, withRootSupport ? false }:
+diff --git a/pkgs/applications/graphics/fondo/default.nix b/pkgs/applications/graphics/fondo/default.nix
+index 3df7ba493c0f..7b186312301d 100644
+--- a/pkgs/applications/graphics/fondo/default.nix
++++ b/pkgs/applications/graphics/fondo/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , pantheon
+ , vala
+ , pkgconfig
+@@ -15,26 +14,28 @@
+ , glib-networking
+ , libsoup
+ , libunity
++, desktop-file-utils
+ , wrapGAppsHook
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "yoda";
-@@ -9,14 +9,26 @@ stdenv.mkDerivation rec {
-     sha256 = "1ki88rscnym0vjxpfgql8m1lrc7vm1jb9w4jhw9lvv3rk84lpdng";
+   pname = "fondo";
+-  version = "1.3.2";
++  version = "1.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "calo001";
+     repo = pname;
+     rev = version;
+-    sha256 = "0w7qai261l9m7ckzxc2gj3ywa55wm6p5br1xdk7607ql44lfpgba";
++    sha256 = "126diirhmm2igxdpgfv1l20wnz5q8hadgq53d0j83ka72mfd3qg6";
    };
  
--  pythonPath = []; # python wrapper support
+   nativeBuildInputs = [
++    desktop-file-utils
+     meson
+     ninja
+-    vala
+     pkgconfig
+     python3
++    vala
+     wrapGAppsHook
+   ];
+ 
+@@ -50,14 +51,6 @@ stdenv.mkDerivation rec {
+     pantheon.granite
+   ];
+ 
+-  patches = [
+-    # Fix hardcoded FHS gsettings path
+-    (fetchpatch {
+-      url = "https://github.com/calo001/fondo/commit/98afdd834201321a3242f0b53bfba4b2ffa04a4c.patch";
+-      sha256 = "0vvgbgjja6vyrk6in3sgv8jbl4bwxkm6fhllgjzq7r65gkj4jg79";
+-    })
+-  ];
 -
--  buildInputs = with python2Packages; [ python numpy matplotlib makeWrapper ]
-+  patches = [
-+    # fixes "TypeError: expected bytes, str found" in writeYODA()
-+    (fetchpatch {
-+      url = "https://gitlab.com/hepcedar/yoda/commit/d2bbbe92912457f8a29b440cbfa0b39daf28ec34.diff";
-+      sha256 = "1x60piswpxwak61r2sdclsc8pzi1fshpkjnxlyflsa1iap77vkq8";
-+    })
-+  ];
-+
-+  nativeBuildInputs = with python.pkgs; [ cython makeWrapper ];
-+  buildInputs = [ python ]
-+    ++ (with python.pkgs; [ numpy matplotlib ])
-     ++ stdenv.lib.optional withRootSupport root;
-   propagatedBuildInputs = [ zlib ];
- 
-   enableParallelBuilding = true;
- 
-+  postPatch = ''
-+    touch pyext/yoda/*.{pyx,pxd}
-+  '';
-+
-   postInstall = ''
-     for prog in "$out"/bin/*; do
-       wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f79c8c6e87dc..6b5f63e857ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24626,7 +24626,9 @@ in
- 
-   thepeg = callPackage ../development/libraries/physics/thepeg { };
- 
--  yoda = callPackage ../development/libraries/physics/yoda { };
-+  yoda = callPackage ../development/libraries/physics/yoda {
-+    python = python2;
-+  };
-   yoda-with-root = lowPrio (yoda.override {
-     withRootSupport = true;
-   });
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 596c397505f1..955cd768c4e6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5693,6 +5693,10 @@ in {
- 
-   xxhash = callPackage ../development/python-modules/xxhash { };
- 
-+  yoda = toPythonModule (pkgs.yoda.override {
-+    inherit python;
-+  });
-+
-   youtube-dl = callPackage ../tools/misc/youtube-dl {};
- 
-   youtube-dl-light = callPackage ../tools/misc/youtube-dl {
+   postPatch = ''
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
