@@ -1,34 +1,32 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runLaTeX: add additional rerun criterion
-Date: Wed, 22 Jan 2020 20:01:11 +0000
-Message-ID: <78318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runLaTeX: add additional rerun criterion
+Date: Wed, 22 Jan 2020 20:01:12 +0000
+Message-ID: <78318.patch.bf6e07dde67c@nixpkgs.nixlore.dev>
+In-Reply-To: <78318@nixpkgs.nixlore.dev>
+References: <78318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78318/commits/bf6e07dde67c049f149b8656879e800838067a69
 X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Seems like the phrase "Please rerun LaTeX." is outputted by `biblatex`.
 When we detect this, we should actual rerun latex.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78318
-base-commit: 79bf9ef3b5bb1cf498bc7be3056e154c7a3af79f
+ pkgs/tools/typesetting/tex/nix/run-latex.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/typesetting/tex/nix/run-latex.sh b/pkgs/tools/typesetting/tex/nix/run-latex.sh
+index 3941fdcac4a4..7a5767f9c063 100644
+--- a/pkgs/tools/typesetting/tex/nix/run-latex.sh
++++ b/pkgs/tools/typesetting/tex/nix/run-latex.sh
+@@ -47,6 +47,7 @@ runLaTeX() {
+     if fgrep -q \
+         -e "LaTeX Warning: Label(s) may have changed." \
+         -e "Rerun to get citations correct." \
++        -e "Please rerun LaTeX." \
+         "$tmpFile"; then
+         runNeeded=1
+     fi
