@@ -1,37 +1,57 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-recoveryservicesbackup: 0.5.0 -> 0.6.0
-Date: Wed, 22 Jan 2020 13:50:08 +0000
-Message-ID: <78285.patch.9ca9694b1dee@nixpkgs.nixlore.dev>
-In-Reply-To: <78285@nixpkgs.nixlore.dev>
-References: <78285@nixpkgs.nixlore.dev>
+Subject: Suspend to RAM does not work
+Date: Wed, 22 Jan 2020 14:02:53 +0000
+Message-ID: <78286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78285/commits/9ca9694b1deebdd1004509017509f0adc0048e83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78286
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-recoveryservicesbackup/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-index 1f3056b90985..990f494ecedc 100644
---- a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-recoveryservicesbackup";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "0jhq8fi3dn2cncyv2rrgr4kldd254f30zgwf6p85rdgvg2p9k4hl";
-+    sha256 = "13s2k4jl8570bj6jkqzm0w29z29rl7h5i7czd3kr6vqar5wj9xjd";
-   };
- 
-   propagatedBuildInputs = [
+I recently noticed that my laptop does not sleep when i close the lid. Executing
+```console
+$ systemctl suspend
+```
+does not suspend it either.
+
+In both cases, the system seems to sleep for a short moment (about 1 second) and then to wake up.
+
+The screen gets locked, as it should (i am using GDM).
+
+**To Reproduce**
+
+Steps to reproduce the behavior:
+```console
+$ systemctl suspend
+```
+
+**Expected behavior**
+
+Should go to sleep.
+
+**Additional context**
+
+There are other similar issues reported here, but the symptoms seem different.
+
+Update 2021-03-29: **I have discovered that i have an apparently identical issue under Ubuntu** (on the same machine). I do not know if the issue should be reported somewhere else, or if something can be still fixed in NixOS.
+
+**Metadata**
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.13-hardened, NixOS, 19.09.1926.5d6da42cf79 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(alexey): `"nixos-17.03-17.03.1949.78e9665b48f, nixos-17.09-17.09.3238.e984f9e48e1"`
+ - channels(root): `"nixos-19.09.1926.5d6da42cf79"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78286
