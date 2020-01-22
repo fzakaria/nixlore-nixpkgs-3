@@ -1,36 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] zotero: 5.0.80 -> 5.0.82
-Date: Wed, 22 Jan 2020 20:15:23 +0000
-Message-ID: <78319.patch.f5eafed7e693@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] limesuite: 19.04.0 -> 20.01.0
+Date: Wed, 22 Jan 2020 20:15:24 +0000
+Message-ID: <78319.patch.0a8903dd6e67@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/f5eafed7e693c7675ae9acb3439b4e947e952767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/0a8903dd6e67b2b7a3a1222ad4f0344df077de10
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/zotero/default.nix | 4 ++--
+ pkgs/applications/radio/limesuite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index 42c5488bd5ef..f24cc014cddb 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -35,11 +35,11 @@
+diff --git a/pkgs/applications/radio/limesuite/default.nix b/pkgs/applications/radio/limesuite/default.nix
+index 4e69b11efbf7..aae062a87c7e 100644
+--- a/pkgs/applications/radio/limesuite/default.nix
++++ b/pkgs/applications/radio/limesuite/default.nix
+@@ -4,7 +4,7 @@
+ } :
  
- stdenv.mkDerivation rec {
-   pname = "zotero";
--  version = "5.0.80";
-+  version = "5.0.82";
+ let
+-  version = "19.04.0";
++  version = "20.01.0";
  
-   src = fetchurl {
-     url = "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
--    sha256 = "0a5xjliml6rwxvi450l42iw6m9mk3aahnp90sr22jyijz9qii2al";
-+    sha256 = "02a9dlsdd7dh56dwvsjskr899bqi8ijcvzc71xcjwaik6rp8xw88";
+ in stdenv.mkDerivation {
+   pname = "limesuite";
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation {
+     owner = "myriadrf";
+     repo = "LimeSuite";
+     rev = "v${version}";
+-    sha256 = "1lrjrli0ny25qwg8bw1bvbdb18hf7ffqj4ziibkgzscv3w5v0s45";
++    sha256 = "01z4idcby2lm34bbnpbp400ski7p61jjiir6sy6dalnvsl52m7vx";
    };
  
-   buildInputs= [ wrapGAppsHook gsettings-desktop-schemas gtk3 gnome3.adwaita-icon-theme dconf ];
+   enableParallelBuilding = true;
