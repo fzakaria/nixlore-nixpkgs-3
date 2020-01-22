@@ -1,40 +1,32 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatterino2: use mkDerivation from qt
-Date: Wed, 22 Jan 2020 15:11:35 +0000
-Message-ID: <78296.patch.7e0dd3833d51@nixpkgs.nixlore.dev>
-In-Reply-To: <78296@nixpkgs.nixlore.dev>
-References: <78296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.mimesis: init at 3.3.0
+Date: Wed, 22 Jan 2020 15:21:29 +0000
+Message-ID: <78297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78296/commits/7e0dd3833d51294224ac5f5d8fd375e7935f2d0e
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78297
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/chatterino2/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Adding Python package for mimesis.
 
-diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
-index becf828a8567..787d66826ef1 100644
---- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl }:
-+{ mkDerivation, lib, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "chatterino2";
-   version = "unstable-2019-05-11";
-   src = fetchFromGitHub {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
-   nativeBuildInputs = [ qmake pkgconfig ];
-   buildInputs = [ qtbase qtsvg qtmultimedia boost openssl ];
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A chat client for Twitch chat";
-     longDescription = ''
-       Chatterino is a chat client for Twitch chat. It aims to be an
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78297
+base-commit: 0751c483139a43d8e4c59b8355dabf2478f26acc
