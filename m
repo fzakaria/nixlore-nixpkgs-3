@@ -1,26 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.python-telegram-bot: 12.2.0 -> 12.3.0
-Date: Wed, 22 Jan 2020 21:42:48 +0000
-Message-ID: <78316.r346923743@nixpkgs.nixlore.dev>
-In-Reply-To: <78316@nixpkgs.nixlore.dev>
-References: <78316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
+Date: Wed, 22 Jan 2020 21:43:00 +0000
+Message-ID: <78189.rc369819649@nixpkgs.nixlore.dev>
+In-Reply-To: <78189.rc369551076@nixpkgs.nixlore.dev>
+References: <78189@nixpkgs.nixlore.dev> <78189.rc369551076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78316#pullrequestreview-346923743
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369819649
+X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  buildInputs = [ fuse ];
+> +
+> +  configureFlags = [
+> +    "--with-unrar=/build/unrar/"
+> +    "--with-unrar-lib=/build/unrar/"
+> +  ];
+> +
+> +  src = fetchurl {
 
-LGTM
+Ok so I've figured out that tools like `automake`, `autoconf` and other utilities like `which` (which is needed by `get-version.sh`, no pun intended ;) ) are not readily available when using fetchFromGitHub instead of fetchurl so the configure phase does not succeed.
 
-```
-[5 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/78316
-3 package built:
-python27Packages.python-telegram-bot python37Packages.python-telegram-bot python38Packages.python-telegram-bot
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Is there any easy fix to this?
