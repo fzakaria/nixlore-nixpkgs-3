@@ -1,15 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uboot: 2019.10 -> 2020.01
-Date: Wed, 22 Jan 2020 05:49:58 +0000
-Message-ID: <78216.merged.1579672198@nixpkgs.nixlore.dev>
-In-Reply-To: <78216@nixpkgs.nixlore.dev>
-References: <78216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockatrice: 2017-08-31 -> 2019-08-31
+Date: Wed, 22 Jan 2020 06:00:50 +0000
+Message-ID: <78240.c577022109@nixpkgs.nixlore.dev>
+In-Reply-To: <78240@nixpkgs.nixlore.dev>
+References: <78240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78216
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78240#issuecomment-577022109
+X-GitHub-Login: spencerjanssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90441b4b47fc7280de6a5bd1a228017caaa0f97f.
+Thank you for the patch.  The changes look good to me except I get a 404 trying https://github.com/Cockatrice/Cockatrice/archive/2019-08-31.tar.gz, looks like the rev isn't correct?
+
+I no longer use this package, if you or anyone else would like to take over maintainership please feel free.
