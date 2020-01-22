@@ -1,17 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cmd2: 0.9.22 -> 0.9.23
-Date: Wed, 22 Jan 2020 19:30:32 +0000
-Message-ID: <78271.r346845622@nixpkgs.nixlore.dev>
-In-Reply-To: <78271@nixpkgs.nixlore.dev>
-References: <78271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] runLaTeX: add additional rerun criterion
+Date: Wed, 22 Jan 2020 20:01:11 +0000
+Message-ID: <78318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78271#pullrequestreview-346845622
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78318
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Seems like the phrase "Please rerun LaTeX." is outputted by `biblatex`.
+When we detect this, we should actual rerun latex.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78318
+base-commit: 79bf9ef3b5bb1cf498bc7be3056e154c7a3af79f
