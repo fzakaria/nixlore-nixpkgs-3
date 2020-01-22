@@ -1,62 +1,32 @@
-From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.djangorestframework-simplejwt: init at 4.4.0
-Date: Wed, 22 Jan 2020 08:01:19 +0000
-Message-ID: <78250.patch.7699bd6403a8@nixpkgs.nixlore.dev>
-In-Reply-To: <78250@nixpkgs.nixlore.dev>
-References: <78250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.doxypypy: init at 0.8.8.6
+Date: Wed, 22 Jan 2020 08:02:32 +0000
+Message-ID: <78251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78250/commits/7699bd6403a850231088ffd09e7a5111f22871c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78251
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../djangorestframework-simplejwt/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/djangorestframework-simplejwt/default.nix
+###### Motivation for this change
+Adding doxypypy to Python packages.
 
-diff --git a/pkgs/development/python-modules/djangorestframework-simplejwt/default.nix b/pkgs/development/python-modules/djangorestframework-simplejwt/default.nix
-new file mode 100644
-index 000000000000..626d704f1d8a
---- /dev/null
-+++ b/pkgs/development/python-modules/djangorestframework-simplejwt/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, django, djangorestframework, pyjwt }:
-+
-+buildPythonPackage rec {
-+  pname = "djangorestframework_simplejwt";
-+  version = "4.4.0";
-+  
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "c315be70aa12a5f5790c0ab9acd426c3a58eebea65a77d0893248c5144a5080c";
-+  };
-+  
-+  propagatedBuildInputs = [ django djangorestframework pyjwt ];
-+  
-+  # Test raises django.core.exceptions.ImproperlyConfigured
-+  doCheck = false;
-+  
-+  meta = with lib; {
-+    description = "A minimal JSON Web Token authentication plugin for Django REST Framework";
-+    homepage = "https://github.com/davesque/django-rest-framework-simplejwt";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.arnoldfarkas ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df480391e13d..9c2e380d4418 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3324,6 +3324,8 @@ in {
- 
-   djangorestframework-jwt = callPackage ../development/python-modules/djangorestframework-jwt { };
- 
-+  djangorestframework-simplejwt = callPackage ../development/python-modules/djangorestframework-simplejwt { };
-+
-   django-raster = callPackage ../development/python-modules/django-raster { };
- 
-   django_redis = callPackage ../development/python-modules/django_redis { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78251
+base-commit: 769928e2138ce314e52423a6b6a72848d303281e
