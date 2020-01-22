@@ -1,60 +1,29 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia : added nvidia-persistenced
-Date: Wed, 22 Jan 2020 03:42:37 +0000
-Message-ID: <77054.c576994137@nixpkgs.nixlore.dev>
-In-Reply-To: <77054@nixpkgs.nixlore.dev>
-References: <77054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] package etesync-dav
+Date: Wed, 22 Jan 2020 03:47:43 +0000
+Message-ID: <76886.rc369358727@nixpkgs.nixlore.dev>
+In-Reply-To: <76886.patch.b9262d18fb2f@nixpkgs.nixlore.dev>
+References: <76886@nixpkgs.nixlore.dev> <76886.patch.b9262d18fb2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77054#issuecomment-576994137
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886#discussion_r369358727
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your machine is different. This is needed headless servers with embedded intel gpu and 4 or more gpus.
+> diff --git a/pkgs/development/python-modules/etesync/default.nix b/pkgs/development/python-modules/etesync/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    pytest
+> +  ];
+> +
+> +  checkPhase = ''
+> +    pytest tests/test_collections.py
+> +    pytest tests/test_crypto.py
+> +  '';
+> +}
 
-On 22 January 2020 12:47:07 GMT+11:00, coreyoconnor <notifications@github.com> wrote:
->Works for me: nvidia-smi consistently reports both GPUs available
->
->~~~
->Tue Jan 21 17:46:14 2020
->+-----------------------------------------------------------------------------+
->| NVIDIA-SMI 440.44       Driver Version: 440.44       CUDA Version:
->10.2     |
->|-------------------------------+----------------------+----------------------+
->| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile
->Uncorr. ECC |
->| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util
->Compute M. |
->|===============================+======================+======================|
->|   0  Tesla K10.G1.8GB    On   | 00000000:05:00.0 Off |
->  Off |
->| N/A   29C    P8    17W / 117W |      0MiB /  4037MiB |      0%
->Default |
->+-------------------------------+----------------------+----------------------+
->|   1  Tesla K10.G1.8GB    On   | 00000000:06:00.0 Off |
->  Off |
->| N/A   37C    P8    17W / 117W |      0MiB /  4037MiB |      0%
->Default |
->+-------------------------------+----------------------+----------------------+
->
->+-----------------------------------------------------------------------------+
->| Processes:                                                       GPU
->Memory |
->|  GPU       PID   Type   Process name
->Usage      |
->|=============================================================================|
->|  No running processes found
->      |
->+-----------------------------------------------------------------------------+
->
->~~~
->
->--
->You are receiving this because you were mentioned.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/77054#issuecomment-576970220
+please add meta section
 
---
-Sent from my Android device with K-9 Mail. Please excuse my brevity.
+https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md
