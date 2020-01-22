@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] package etesync-dav
-Date: Wed, 22 Jan 2020 03:48:56 +0000
-Message-ID: <76886.rc369358922@nixpkgs.nixlore.dev>
-In-Reply-To: <76886.patch.66ee18cbce30@nixpkgs.nixlore.dev>
-References: <76886@nixpkgs.nixlore.dev> <76886.patch.66ee18cbce30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgp: init at 2.7
+Date: Wed, 22 Jan 2020 07:32:07 +0000
+Message-ID: <76616.rc369404294@nixpkgs.nixlore.dev>
+In-Reply-To: <76616.rc369231421@nixpkgs.nixlore.dev>
+References: <76616@nixpkgs.nixlore.dev> <76616.rc369231421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886#discussion_r369358922
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76616#discussion_r369404294
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscrypt/default.nix b/pkgs/development/python-modules/pyscrypt/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/applications/graphics/imgp/default.nix b/pkgs/applications/graphics/imgp/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    ${python.interpreter} tests/run-tests-hash.py
-> +  '';
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/ricmoo/pyscrypt/";
-> +    description = "Pure-Python implementation of Scrypt PBKDF and scrypt file format library";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ];
+> +  propagatedBuildInputs = [ pillow ];
+> +
+> +  installFlags = [
+> +    "DESTDIR=$(out)"
+> +    "PREFIX="
+> +  ];
+> +
 
-add yourself as maintainer
+Added.
