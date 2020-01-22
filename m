@@ -1,32 +1,27 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runLaTeX: add additional rerun criterion
-Date: Wed, 22 Jan 2020 20:01:12 +0000
-Message-ID: <78318.patch.bf6e07dde67c@nixpkgs.nixlore.dev>
-In-Reply-To: <78318@nixpkgs.nixlore.dev>
-References: <78318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] platformio: 4.0.3 -> 4.1.0
+Date: Wed, 22 Jan 2020 20:05:03 +0000
+Message-ID: <78056.rc369775721@nixpkgs.nixlore.dev>
+In-Reply-To: <78056.rc368762081@nixpkgs.nixlore.dev>
+References: <78056@nixpkgs.nixlore.dev> <78056.rc368762081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78318/commits/bf6e07dde67c049f149b8656879e800838067a69
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78056#discussion_r369775721
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the phrase "Please rerun LaTeX." is outputted by `biblatex`.
-When we detect this, we should actual rerun latex.
----
- pkgs/tools/typesetting/tex/nix/run-latex.sh | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/arduino/platformio/core.nix b/pkgs/development/arduino/platformio/core.nix
+> @@ -47,25 +49,25 @@ let
+> [...]
+> +    sha256 = "10v9jw1zjfqr3wl6kills3cfp0ky7xbm1gc3z0n57wrqbc6cmz95";
+>    };
+>  
+>    propagatedBuildInputs =  [
+>      bottle click colorama git lockfile
+>      pyserial requests semantic-version
+> -    tabulate
+> +    tabulate pyelftools marshmallow2
 
-diff --git a/pkgs/tools/typesetting/tex/nix/run-latex.sh b/pkgs/tools/typesetting/tex/nix/run-latex.sh
-index 3941fdcac4a4..7a5767f9c063 100644
---- a/pkgs/tools/typesetting/tex/nix/run-latex.sh
-+++ b/pkgs/tools/typesetting/tex/nix/run-latex.sh
-@@ -47,6 +47,7 @@ runLaTeX() {
-     if fgrep -q \
-         -e "LaTeX Warning: Label(s) may have changed." \
-         -e "Rerun to get citations correct." \
-+        -e "Please rerun LaTeX." \
-         "$tmpFile"; then
-         runNeeded=1
-     fi
+Sorry, didn't notice your PR, @Mic29. Thanks! I'll incorporate your changes.
