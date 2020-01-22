@@ -1,47 +1,33 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
-Date: Wed, 22 Jan 2020 21:19:19 +0000
-Message-ID: <78189.rc369808878@nixpkgs.nixlore.dev>
-In-Reply-To: <78189.rc369551076@nixpkgs.nixlore.dev>
-References: <78189@nixpkgs.nixlore.dev> <78189.rc369551076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxqt.screengrab: 1.101 -> 2.0.0
+Date: Wed, 22 Jan 2020 21:21:05 +0000
+Message-ID: <78325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369808878
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78325
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  buildInputs = [ fuse ];
-> +
-> +  configureFlags = [
-> +    "--with-unrar=/build/unrar/"
-> +    "--with-unrar-lib=/build/unrar/"
-> +  ];
-> +
-> +  src = fetchurl {
+###### Motivation for this change
 
-When introducing 
-```
-  src = fetchFromGitHub {
-    owner = "hasse69";
-    repo = "rar2fs";
-    rev = "b6d1d42952d8ec7153bc1c859de88b288cf6b5d6";
-    sha256 = "0fmdqrs5yvn89ngc26vj5ggnalpwrdm8pdcfszw1wflh78hvd8kb";
-  };
-```
- it seems the working dir is `/build/source` instead of `/build/rar2fs-1.28.0` and it can't find the configure script
-```
-configuring
-no configure script, doing nothing
-```
-as opposed to
-```
-configuring
-configure flags: --disable-static --disable-dependency-tracking --prefix=/nix/store/wbwmdlmqys0gv311iylwifjq6wd5wiy0-rar2fs-1.28.0 --with-unrar=/build/unrar/ --with-unrar-lib=/build/unrar/
-```
+Update to version [2.0.0](https://blog.lxqt.org/2020/01/release-screengrab-2-0-0/)
 
-Any thoughts?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78325
+base-commit: 1b4c6bfc9084a81c97ac3c43eb903dc1f1202482
