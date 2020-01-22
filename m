@@ -1,15 +1,15 @@
-From: "megfault" <megfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [19.09] steam: use 32bit version of libva
-Date: Wed, 22 Jan 2020 16:10:53 +0000
-Message-ID: <73512.c577260990@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2020 17:49:50 +0000
+Message-ID: <73512.c577305526@nixpkgs.nixlore.dev>
 In-Reply-To: <73512@nixpkgs.nixlore.dev>
 References: <73512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73512#issuecomment-577260990
-X-GitHub-Login: megfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73512#issuecomment-577305526
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had that issue with Dota Underlords, reverted this commit and could finally launch the game. Steam is working fine.
+It's a FTP game, I'll try myself
