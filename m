@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-storage: 7.0.0 -> 7.1.0
-Date: Wed, 22 Jan 2020 15:44:30 +0000
-Message-ID: <78301.patch.7d582a67a0d7@nixpkgs.nixlore.dev>
-In-Reply-To: <78301@nixpkgs.nixlore.dev>
-References: <78301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino2: use mkDerivation from qt
+Date: Wed, 22 Jan 2020 15:44:37 +0000
+Message-ID: <78296.c577248250@nixpkgs.nixlore.dev>
+In-Reply-To: <78296@nixpkgs.nixlore.dev>
+References: <78296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78301/commits/7d582a67a0d79828b7bf316345ca8375469135cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78296#issuecomment-577248250
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This can also be fixed by using `mkDerivation` from `libsForQt5`, which AFAIK is the preferred approach according to the [manual](https://hydra.nixos.org/build/96804884/download/1/nixpkgs/manual.html#sec-language-qt).
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index 552b1c88792a..719e1eae3ccf 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -7,13 +7,13 @@
- }:
+```
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index becf828a856..787d66826ef 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl }:
++{ mkDerivation, lib, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl }:
  
- buildPythonPackage rec {
--  version = "7.0.0";
-+  version = "7.1.0";
-   pname = "azure-mgmt-storage";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "7f5e6b18dee267c99f08f6a716a93173bbae433c8665f5c59153fb1a963bc105";
-+    sha256 = "03yjvw1dwkwsadsv60i625mr9zpdryy7ywvh7p8fg60djszh1p5l";
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "chatterino2";
+   version = "unstable-2019-05-11";
+   src = fetchFromGitHub {
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
    };
- 
-   postInstall = if isPy3k then "" else ''
+   nativeBuildInputs = [ qmake pkgconfig ];
+   buildInputs = [ qtbase qtsvg qtmultimedia boost openssl ];
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A chat client for Twitch chat";
+     longDescription = ''
+       Chatterino is a chat client for Twitch chat. It aims to be an
+```
