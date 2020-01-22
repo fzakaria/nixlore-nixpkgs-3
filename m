@@ -1,19 +1,32 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uboot: 2019.10 -> 2020.01
-Date: Wed, 22 Jan 2020 05:01:48 +0000
-Message-ID: <78216.r346346368@nixpkgs.nixlore.dev>
-In-Reply-To: <78216@nixpkgs.nixlore.dev>
-References: <78216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Merge pull request #78238 from mrVanDalo/bitwig-3.1.2
+Date: Wed, 22 Jan 2020 05:15:34 +0000
+Message-ID: <78238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78216#pullrequestreview-346346368
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78238
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+version bump
 
-Boots on my Raspberry Pi 1B and Digilent Zybo Z7 (not yet in upstream nixpkgs), which are the only devices I can physically access right now.
+###### Things done
 
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78238
+base-commit: deb6770eb3eaf3c57f7fc337c25cc1bb2a4492be
