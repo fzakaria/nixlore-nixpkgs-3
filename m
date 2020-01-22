@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.boltons: 19.3.0 -> 20.0.0
-Date: Wed, 22 Jan 2020 11:47:48 +0000
-Message-ID: <78268.patch.dbb53a2981e9@nixpkgs.nixlore.dev>
-In-Reply-To: <78268@nixpkgs.nixlore.dev>
-References: <78268@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_gegl=5F0=5F4:_0.4.18_=E2=86=92_0.4.20?=
+Date: Wed, 22 Jan 2020 11:55:36 +0000
+Message-ID: <78269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78268/commits/dbb53a2981e916008cb8c73050d895140ed2de73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78269
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boltons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update babl & gegl.
 
-diff --git a/pkgs/development/python-modules/boltons/default.nix b/pkgs/development/python-modules/boltons/default.nix
-index 8b7139f5a627..6470b7da859d 100644
---- a/pkgs/development/python-modules/boltons/default.nix
-+++ b/pkgs/development/python-modules/boltons/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonPackage rec {
-   pname = "boltons";
--  version = "19.3.0";
-+  version = "20.0.0";
- 
-   # No tests in PyPi Tarball
-   src = fetchFromGitHub {
-     owner = "mahmoud";
-     repo = "boltons";
-     rev = version;
--    sha256 = "0pgqr2hf7lxag8nc8wnh8hpp8fd2lxccq9h0bb8lb9x8npnzhnbn";
-+    sha256 = "0scdslqi28b899i42m4c9pvhwv3kkw4wpi3n9zm5n64ggn5ngfbz";
-   };
- 
-   checkInputs = [ pytest ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+   - [x] Built and ran gimp
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78269
+base-commit: 051c3e3eb18b0cd6f9ac3ee49ad1a93f34412817
