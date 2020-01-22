@@ -1,29 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: ebf2eaf515e46abd43bc798e7e4ba77bfe529218 --> 1.20.1
-Date: Wed, 22 Jan 2020 08:11:14 +0000
-Message-ID: <78150.rc369416320@nixpkgs.nixlore.dev>
-In-Reply-To: <78150.patch.c4df7fa28858@nixpkgs.nixlore.dev>
-References: <78150@nixpkgs.nixlore.dev> <78150.patch.c4df7fa28858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fastavro: init at 0.22.9
+Date: Wed, 22 Jan 2020 08:11:30 +0000
+Message-ID: <78249.rc369416436@nixpkgs.nixlore.dev>
+In-Reply-To: <78249.rc369415581@nixpkgs.nixlore.dev>
+References: <78249@nixpkgs.nixlore.dev> <78249.rc369415581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78150#discussion_r369416320
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78249#discussion_r369416436
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
-> @@ -20,14 +18,16 @@ let
+> diff --git a/pkgs/development/python-modules/fastavro/default.nix b/pkgs/development/python-modules/fastavro/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> -  src = fetchgit {
-> -    url = https://git.ipxe.org/ipxe.git;
-> -    sha256 = "0if3m8h1nfxy4n37cwlfbc5kand52290v80m4zvjppc81im3nr5g";
-> -    inherit rev;
-> +  src = fetchFromGitHub {
-> +    owner = "ipxe";
-> +    repo = "ipxe";
-> +    rev = "v1.20.1";
+> +  cython,
+> +  flake8,
+> +  numpy,
+> +  pytest,
+> +  pytestcov,
+> +  twine,
+> +  wheel,
+> +}:
 
-```suggestion
-    rev = "v${version}";
-```
+sure, will do it - and I also need to fix the maintainer attribute
