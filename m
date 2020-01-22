@@ -1,52 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] kompose: 1.18.0 -> 1.20.0
-Date: Wed, 22 Jan 2020 20:15:35 +0000
-Message-ID: <78319.patch.cfdb6592499c@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] ocamlformat: 0.12 -> 0.13.0 (#78942)
+Date: Wed, 22 Jan 2020 20:15:36 +0000
+Message-ID: <78319.patch.5683e651803a@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/cfdb6592499c009b817b96101bde1ed7281b819d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/5683e651803a99322148b4f77f56631cb0b143a0
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kubernetes/kompose/blob/v1.20.0/CHANGELOG.md#v1200-2019-12-23
 ---
- .../networking/cluster/kompose/default.nix          | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/tools/ocaml/ocamlformat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kompose/default.nix b/pkgs/applications/networking/cluster/kompose/default.nix
-index 1a14e1ed273e..6b19cb8c43c3 100644
---- a/pkgs/applications/networking/cluster/kompose/default.nix
-+++ b/pkgs/applications/networking/cluster/kompose/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+index d599fb7ade14..b70fcc4fbf99 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoPackage rec {
-   pname = "kompose";
--  version = "1.18.0";
-+  version = "1.20.0";
+ with ocamlPackages; buildDunePackage rec {
+   pname = "ocamlformat";
+-  version = "0.12";
++  version = "0.13.0";
  
-   goPackagePath = "github.com/kubernetes/kompose";
+   minimumOCamlVersion = "4.06";
  
-@@ -10,9 +10,16 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "kubernetes";
-     repo = "kompose";
--    sha256 = "1hb4bs710n9fghphhfakwg42wjscf136dcr05zwwfg7iyqx2cipc";
-+    sha256 = "1zgxm3zcxapav4jxh1r597rmxmlxcgns1l8w632ch7d90x5ihvll";
+   src = fetchurl {
+     url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/ocamlformat-${version}.tbz";
+-    sha256 = "1zi8x597dhp2822j6j28s84yyiqppl7kykpwqqclx6ybypvlzdpj";
++    sha256 = "09y6sfkqfrgxbmphz5q8w7mdlj8fjsrkiapcx86f94dnwz6j3ajf";
    };
  
-+  nativeBuildInputs = [ installShellFiles ];
-+  postInstall = ''
-+    $bin/bin/kompose completion bash > kompose.bash
-+    $bin/bin/kompose completion zsh > kompose.zsh
-+    installShellCompletion kompose.{bash,zsh}
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A tool to help users who are familiar with docker-compose move to Kubernetes";
-     homepage = https://github.com/kubernetes/kompose;
+   buildInputs = [
