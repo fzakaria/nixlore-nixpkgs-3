@@ -1,28 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Purer extensions interface for Nemo
-Date: Wed, 22 Jan 2020 21:31:05 +0000
-Message-ID: <78327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.shodan: 1.21.1 -> 1.21.2
+Date: Wed, 22 Jan 2020 21:37:22 +0000
+Message-ID: <78322.r346920564@nixpkgs.nixlore.dev>
+In-Reply-To: <78322@nixpkgs.nixlore.dev>
+References: <78322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78327
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78322#pullrequestreview-346920564
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So installed extensions I guess will get linked at `/run/current-system/sw/lib/nemo/extensions-3.0` and NixOS will link things at `lib`.
+Approved.
 
-It's very popularized within nixos to patch file managers with extensions like
-* https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/xfce/core/thunar/thunarx_plugins_directory.patch
+```
+[6 built, 12 copied (13.0 MiB), 2.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78322
+4 package built:
+python27Packages.shodan python37Packages.shodan python38Packages.shodan theharvester
+```
 
-so we can set which directory to load extensions from via an environment variable.
-And as you've mentioned, we'd use the `symlinkJoin` wrapper 
-* https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/xfce/core/thunar/wrapper.nix
-
-and some glue in the nixos module
-https://github.com/NixOS/nixpkgs/blob/a65f338ccbd679c1d9f6886d17758d99c80cd938/nixos/modules/services/x11/desktop-managers/xfce.nix#L45
-
-_Originally posted by @worldofpeace in https://github.com/NixOS/nixpkgs/pull/77979_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/78327
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
