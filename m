@@ -1,33 +1,50 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-loki: 1.2.0 -> 1.3.0, patch distributor test
-Date: Wed, 22 Jan 2020 22:50:45 +0000
-Message-ID: <78331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-loki: 1.2.0 -> 1.3.0, patch distributor test
+Date: Wed, 22 Jan 2020 22:50:46 +0000
+Message-ID: <78331.patch.96de24cfdbf1@nixpkgs.nixlore.dev>
+In-Reply-To: <78331@nixpkgs.nixlore.dev>
+References: <78331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78331/commits/96de24cfdbf15124cb8fbb6eb83e6a106d7eb622
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/grafana/loki/releases/tag/v1.3.0
-
-###### Things done
-Patched the distributor test to succeed in our build environment.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Only include the loopback interface "lo" in the lifecycler configuration
+of the distributor test.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78331
-base-commit: 4d7faaa8e9350888c5707a4b2534ca1cb5917701
+ pkgs/servers/monitoring/loki/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index 895621d4cba6..b5e63a3aed42 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub, makeWrapper, systemd }:
+ 
+ buildGoPackage rec {
+-  version = "1.2.0";
++  version = "1.3.0";
+   pname = "grafana-loki";
+   goPackagePath = "github.com/grafana/loki";
+ 
+@@ -11,9 +11,15 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "loki";
+-    sha256 = "04ix58gb9yy5jf8fhn3k1pbwqs69k7m96cck38ymhwml1793b4k9";
++    sha256 = "0b1dpb3vh5i18467qk8kpb5ic14p4p1dfyr8hjkznf6bs7g8ka1q";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pkg/distributor/distributor_test.go --replace \
++      '"eth0", "en0", "lo0"' \
++      '"lo"'
++  '';
++
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = stdenv.lib.optionals stdenv.isLinux [ systemd.dev ];
+ 
