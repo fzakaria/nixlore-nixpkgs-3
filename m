@@ -1,33 +1,26 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
-Date: Wed, 22 Jan 2020 21:49:18 +0000
-Message-ID: <78189.rc369822514@nixpkgs.nixlore.dev>
-In-Reply-To: <78189.rc369551076@nixpkgs.nixlore.dev>
-References: <78189@nixpkgs.nixlore.dev> <78189.rc369551076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.python-dotenv: 0.10.3 -> 0.10.4
+Date: Wed, 22 Jan 2020 21:55:19 +0000
+Message-ID: <78314.r346930897@nixpkgs.nixlore.dev>
+In-Reply-To: <78314@nixpkgs.nixlore.dev>
+References: <78314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369822514
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78314#pullrequestreview-346930897
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  buildInputs = [ fuse ];
-> +
-> +  configureFlags = [
-> +    "--with-unrar=/build/unrar/"
-> +    "--with-unrar-lib=/build/unrar/"
-> +  ];
-> +
-> +  src = fetchurl {
+Approved.
 
-Ok so I've found `autoreconfHook` which seems to do the magic. :)
+LGTM
 
-I now need to figure out how to untar the `--with-unrar=${unrar.src}`
+```
+[9 built, 36 copied (50.4 MiB), 12.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78314
+5 package built:
+adafruit-ampy paperless python27Packages.python-dotenv python37Packages.python-dotenv python38Packages.python-dotenv
+```
 
-*EDIT*
-Fixed the extracting of `--with-unrar=${unrar.src}` by adding a `preConfigure` phase.
-Please tell me if there's any cleaner way.
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
