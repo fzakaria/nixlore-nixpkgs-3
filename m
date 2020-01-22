@@ -1,15 +1,23 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "bobzhang" <bobzhang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet: 0.12.1 -> 0.12.2
-Date: Wed, 22 Jan 2020 00:07:09 +0000
-Message-ID: <77785.c576945731@nixpkgs.nixlore.dev>
-In-Reply-To: <77785@nixpkgs.nixlore.dev>
-References: <77785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-platform: don't build a development binary
+Date: Wed, 22 Jan 2020 01:04:41 +0000
+Message-ID: <77726.rc369325058@nixpkgs.nixlore.dev>
+In-Reply-To: <77726.rc366734650@nixpkgs.nixlore.dev>
+References: <77726@nixpkgs.nixlore.dev> <77726.rc366734650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77785#issuecomment-576945731
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77726#discussion_r369325058
+X-GitHub-Login: bobzhang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha! The Email in the commit needs to match a validated one in the profile. I guess that's smart for security reasons. Since I don't publish my sign-up emails, I didn't use that in the commit, but I could add that public emails to my profile and now there are pretty pictures in the commit. Thanks again!
+> diff --git a/pkgs/development/compilers/bs-platform/default.nix b/pkgs/development/compilers/bs-platform/default.nix
+> @@ -23,6 +23,6 @@ in
+>      platforms = platforms.all;
+>      # Currently there is an issue with aarch build in hydra
+>      # https://github.com/BuckleScript/bucklescript/issues/4091
+> -    badPlatforms = platforms.aarch64;
+> +    # badPlatforms = platforms.aarch64;
+
+what's the error message this time?
