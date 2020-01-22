@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/roundcube: security improvements
-Date: Wed, 22 Jan 2020 20:58:25 +0000
-Message-ID: <77532.merged.1579726705@nixpkgs.nixlore.dev>
-In-Reply-To: <77532@nixpkgs.nixlore.dev>
-References: <77532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_hardkernel_4_14: 4.14.120-160 -> 4.14.165-172
+Date: Wed, 22 Jan 2020 21:47:25 +0000
+Message-ID: <77475.c577401416@nixpkgs.nixlore.dev>
+In-Reply-To: <77475@nixpkgs.nixlore.dev>
+References: <77475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77532
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77475#issuecomment-577401416
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d9e51adc37ce9d43ba273a1fa1fe6d4b9d21a21.
+Looks like there's a new update
+
+ * https://github.com/hardkernel/linux/tree/4.14.165-172
+
+Can you update, and test? Assuming you update and test on your hardware, ping me I'll merge :).
