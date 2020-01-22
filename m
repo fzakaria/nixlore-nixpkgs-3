@@ -1,31 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: use 64-bit libva
-Date: Wed, 22 Jan 2020 18:00:31 +0000
-Message-ID: <78310.patch.97fdf0c6dc25@nixpkgs.nixlore.dev>
-In-Reply-To: <78310@nixpkgs.nixlore.dev>
-References: <78310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
+Date: Wed, 22 Jan 2020 18:00:33 +0000
+Message-ID: <78189.rc369715104@nixpkgs.nixlore.dev>
+In-Reply-To: <78189.rc369550450@nixpkgs.nixlore.dev>
+References: <78189@nixpkgs.nixlore.dev> <78189.rc369550450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78310/commits/97fdf0c6dc2547827f8c43eb89c51f651281849f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369715104
+X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +let
+> +
+> +  version = "1.28.0";
+> +
+> +  unrar-src = fetchurl {
+> +    url = "https://www.rarlab.com/rar/unrarsrc-5.8.5.tar.gz";
+> +    sha256 = "0abvz6vv8kr416fphysfbwgxc6hyf1bpnd0aczfv7j3vc8x949d7";
+> +  };
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 9229f4fbc93e..fd3219d479c8 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -75,7 +75,7 @@ in buildFHSUserEnv rec {
-     xorg.libX11
-     xorg.libXfixes
-     libGL
--    pkgsi686Linux.libva
-+    libva
- 
-     # Not formally in runtime but needed by some games
-     at-spi2-atk
+I tried that but the build scripts wants the source while compiling rar2fs. Will try again :)
