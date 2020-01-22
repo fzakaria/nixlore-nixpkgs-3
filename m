@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctorj: 2.1.0 -> 2.2.0
-Date: Tue, 21 Jan 2020 23:52:27 +0000
-Message-ID: <76216.merged.1579650747@nixpkgs.nixlore.dev>
-In-Reply-To: <76216@nixpkgs.nixlore.dev>
-References: <76216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pspg: 2.6.0 -> 2.6.4
+Date: Wed, 22 Jan 2020 01:01:55 +0000
+Message-ID: <76367.merged.1579654915@nixpkgs.nixlore.dev>
+In-Reply-To: <76367@nixpkgs.nixlore.dev>
+References: <76367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76367
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 248b42757bd20595fc0c5a74fba67f2880cc4a25.
+Merged into master as 8500d560a44d279f978ae3d67e32c7abc72e5b72.
