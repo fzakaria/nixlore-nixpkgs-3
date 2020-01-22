@@ -1,38 +1,17 @@
-From: "DavHau" <42246742+DavHau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add missing kubelet dependency for container systemd service
-Date: Wed, 22 Jan 2020 19:06:11 +0000
-Message-ID: <78313.patch.6b913b0cde1d@nixpkgs.nixlore.dev>
-In-Reply-To: <78313@nixpkgs.nixlore.dev>
-References: <78313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.26.2 -> 2.26.3
+Date: Wed, 22 Jan 2020 19:07:25 +0000
+Message-ID: <78303.c577337769@nixpkgs.nixlore.dev>
+In-Reply-To: <78303@nixpkgs.nixlore.dev>
+References: <78303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78313/commits/6b913b0cde1d34f76b5140399bd1a196ad7fa7c2
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78303#issuecomment-577337769
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/docker-containers.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> Built epiphany. I'm seeing some webprocess crashes, though the problem can be reproduced in 2.26.2 too, so it doesn't look like a regression :/
 
-diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
-index 760cb9122a2f..74dd5b9dc2d1 100644
---- a/nixos/modules/virtualisation/docker-containers.nix
-+++ b/nixos/modules/virtualisation/docker-containers.nix
-@@ -164,10 +164,12 @@ let
-       };
-     };
- 
--  mkService = name: container: {
-+  mkService = name: container: rec {
-     wantedBy = [ "multi-user.target" ];
--    after = [ "docker.service" "docker.socket" ];
--    requires = [ "docker.service" "docker.socket" ];
-+    requires =
-+        [ "docker.service" "docker.socket" ] ++
-+        (if config.services.kubernetes.kubelet.enable then [ "kubelet.service" ] else []);
-+    after = requires;
-     serviceConfig = {
-       ExecStart = concatStringsSep " \\\n  " ([
-         "${pkgs.docker}/bin/docker run"
+Same, the webprocess crashes a lot. And I have a feeling it might be just in NixOS.
