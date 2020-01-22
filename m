@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Webkitgtk fails to build on master
-Date: Wed, 22 Jan 2020 16:17:04 +0000
-Message-ID: <78212.c577263974@nixpkgs.nixlore.dev>
-In-Reply-To: <78212@nixpkgs.nixlore.dev>
-References: <78212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 28.8.0 -> 28.8.1
+Date: Wed, 22 Jan 2020 16:18:19 +0000
+Message-ID: <78248.merged.1579709899@nixpkgs.nixlore.dev>
+In-Reply-To: <78248@nixpkgs.nixlore.dev>
+References: <78248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78212#issuecomment-577263974
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78248
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hourra \o/
+Merged into master as 0e1e99d42da46f77d044f27ab2cf799c0add8c40.
