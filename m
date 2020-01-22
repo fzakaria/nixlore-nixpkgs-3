@@ -1,70 +1,93 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] libtgvoip: init at unstable-2020-01-21
-Date: Wed, 22 Jan 2020 20:15:08 +0000
-Message-ID: <78319.patch.d1719ee5f577@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] kotatogram-desktop: init at 1.1.5
+Date: Wed, 22 Jan 2020 20:15:09 +0000
+Message-ID: <78319.patch.823afc50d212@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/d1719ee5f577a82d9a632180be44f9def37cf803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/823afc50d21219330bf25e299cd1bd22ff583c3d
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libtgvoip/default.nix           | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/libtgvoip/default.nix
+ .../telegram/kotatogram-desktop/default.nix   | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
 
-diff --git a/pkgs/development/libraries/libtgvoip/default.nix b/pkgs/development/libraries/libtgvoip/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
 new file mode 100644
-index 000000000000..80c6e7e204ee
+index 000000000000..862659fde8d9
 --- /dev/null
-+++ b/pkgs/development/libraries/libtgvoip/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, lib, fetchFromGitHub, pkg-config, autoreconfHook
-+, openssl, libopus, alsaLib, libpulseaudio
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -0,0 +1,54 @@
++{ mkDerivation, lib, fetchFromGitHub, pkg-config, python3, cmake, ninja
++, qtbase, qtimageformats, enchant, xdg_utils, ffmpeg, openalSoft, lzma
++, lz4, xxHash, zlib, minizip, openssl, libtgvoip, range-v3
 +}:
 +
 +with lib;
 +
-+stdenv.mkDerivation rec {
-+  pname = "libtgvoip";
-+  version = "unstable-2020-01-21";
++mkDerivation rec {
++  pname = "kotatogram-desktop";
++  version = "1.1.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "telegramdesktop";
-+    repo = "libtgvoip";
-+    rev = "ade4434f1c6efabecc3b548ca1f692f8d103d22a";
-+    sha256 = "1bhnx3sknadx7a4qk9flh356kffb02xx32grj7cj7ik4rarccgp0";
++    owner = "kotatogram";
++    repo = "kotatogram-desktop";
++    rev = "k${version}";
++    sha256 = "1j5wn3k1mr2c39szmyzm0pf720jmbllcaj40p2ydx0p3lir1s760";
++    fetchSubmodules = true;
 +  };
 +
-+  outputs = [ "out" "dev" ];
++  postPatch = ''
++    substituteInPlace Telegram/lib_spellcheck/spellcheck/platform/linux/linux_enchant.cpp \
++      --replace '"libenchant-2.so.2"' '"${enchant}/lib/libenchant-2.so.2"'
++  '';
 +
-+  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+  buildInputs = [ openssl libopus alsaLib libpulseaudio ];
-+  enableParallelBuilding = true;
++  nativeBuildInputs = [ pkg-config python3 cmake ninja ];
++
++  buildInputs = [
++    qtbase qtimageformats ffmpeg openalSoft lzma lz4 xxHash
++    zlib minizip openssl enchant libtgvoip range-v3
++  ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${xdg_utils}/bin"
++  ];
++
++  cmakeFlags = [
++    "-DTDESKTOP_API_TEST=ON"
++    "-DTDESKTOP_DISABLE_GTK_INTEGRATION=ON"
++    "-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF"
++  ];
 +
 +  meta = {
-+    description = "VoIP library for Telegram clients";
-+    license = licenses.unlicense;
++    description = "Kotatogram – experimental Telegram Desktop fork";
++    longDescription = ''
++      Unofficial desktop client for the Telegram messenger, based on Telegram Desktop.
++
++      It contains some useful (or purely cosmetic) features, but they could be unstable. A detailed list is available here: https://kotatogram.github.io/changes
++    '';
++    license = licenses.gpl3;
 +    platforms = platforms.linux;
-+    homepage = https://github.com/telegramdesktop/libtgvoip;
++    homepage = https://kotatogram.github.io;
 +    maintainers = with maintainers; [ ilya-fedin ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6abbca2153db..2bf409b209ab 100644
+index 2bf409b209ab..f79c8c6e87dc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13045,6 +13045,8 @@ in
+@@ -19914,6 +19914,8 @@ in
  
-   libtap = callPackage ../development/libraries/libtap { };
+   konversation = libsForQt5.callPackage ../applications/networking/irc/konversation { };
  
-+  libtgvoip = callPackage ../development/libraries/libtgvoip { };
++  kotatogram-desktop = qt5.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
 +
-   libtsm = callPackage ../development/libraries/libtsm { };
- 
-   libtxc_dxtn = callPackage ../development/libraries/libtxc_dxtn { };
+   krita = libsForQt5.callPackage ../applications/graphics/krita {
+     openjpeg = openjpeg_1;
+   };
