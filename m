@@ -1,45 +1,39 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webkitgtk: 2.26.2 -> 2.26.3
-Date: Wed, 22 Jan 2020 15:58:28 +0000
-Message-ID: <78303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webkitgtk: 2.26.2 -> 2.26.3
+Date: Wed, 22 Jan 2020 15:58:29 +0000
+Message-ID: <78303.patch.1dd9fb1f42c8@nixpkgs.nixlore.dev>
+In-Reply-To: <78303@nixpkgs.nixlore.dev>
+References: <78303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78303/commits/1dd9fb1f42c83ac6706e17acb06d2c83658c13c3
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-https://webkitgtk.org/2020/01/22/webkitgtk2.26.3-released.html:
-
->     Fix issues while trying to play a video on NextCloud.
->     Make sure the GL video sink uses a valid WebKit shared GL context.
->     Fix vertical alignment of text containing arabic diacritics.
->     Fix build with icu 65.1.
->     Fix page loading errors with websites using HSTS.
->     Fix web process crash when displaying a KaTeX formula.
->     Fix several crashes and rendering issues.
->
-
-The changelog doesn't mention any security fixes, but I'm guessing it's fine to target master as usual (hydra doesn't have much to do at moment anyways: https://hydra.nixos.org/queue_summary).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://webkitgtk.org/2020/01/22/webkitgtk2.26.3-released.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78303
-base-commit: 376e8a85f5f4d5517ee3949420bb14de195882a7
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index d1e171566eea..8d1129c11685 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -61,13 +61,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.26.2";
++  version = "2.26.3";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "04k5h0sid9azsqz9pyq436v1rx4lnfrhvmcgmicqb0c0g9iz103b";
++    sha256 = "04g6y0sv04d20bw401myq3k828ikysjhx383ly81vh9wji9i3mdd";
+   };
+ 
+   patches = optionals stdenv.isLinux [
