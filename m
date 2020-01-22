@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] krohnkite: 0.5 -> 0.6
-Date: Wed, 22 Jan 2020 20:15:45 +0000
-Message-ID: <78319.patch.62a31d6708c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] linuxPackages: 4.19 -> 5.4
+Date: Wed, 22 Jan 2020 20:15:46 +0000
+Message-ID: <78319.patch.1ba5e12d573d@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/62a31d6708c974a682914af02974509ba1f655d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/1ba5e12d573dc63e369e3e8bea3610595f8c0192
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's a longterm version that has been out for quite some time:
+5.4.15 and 5.5 are current.  I've been using it, so far I'm not aware
+of any issues with it.
 
-diff --git a/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix b/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix
-index 7a7c88b6bcff..c568aa8b8705 100644
---- a/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix
-+++ b/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix
-@@ -3,13 +3,13 @@
+Feature freeze for the next NixOS release is in two weeks,
+so now seems to be high time to decide the default kernel version.
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5565731123d..1d1f6c972930 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16659,7 +16659,7 @@ in
+   });
  
- mkDerivation rec {
-   pname = "krohnkite";
--  version = "0.5";
-+  version = "0.6";
+   # The current default kernel / kernel modules.
+-  linuxPackages = linuxPackages_4_19;
++  linuxPackages = linuxPackages_5_4;
+   linux = linuxPackages.kernel;
  
-   src = fetchFromGitHub {
-     owner = "esjeon";
-     repo = "krohnkite";
-     rev = "v${version}";
--    sha256 = "0i0xr5aj565dzr72zjg7wmyca2gwg9izhnri63pab5y5gp5zjqn2";
-+    sha256 = "0gib39vvnpdynyfqfrkzri67dhr4lf3zpk3njw4zzkz97c8k6psq";
-   };
- 
-   buildInputs = [
+   # Update this when adding the newest kernel major version!
