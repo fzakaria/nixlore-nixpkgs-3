@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] jump: 0.23.0 -> 0.30.0
-Date: Wed, 22 Jan 2020 20:15:14 +0000
-Message-ID: <78319.patch.a2d3a6641417@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] zabbix: 4.0.16 -> 4.0.17
+Date: Wed, 22 Jan 2020 20:15:15 +0000
+Message-ID: <78319.patch.35d9e295d94c@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/a2d3a66414178defa5790cfe4ecf29bf980c66f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/35d9e295d94c678a8a8e32cefed49418f5648300
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/jump/default.nix | 4 ++--
+ pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/jump/default.nix b/pkgs/tools/system/jump/default.nix
-index 697fc77d090a..b11177b348ca 100644
---- a/pkgs/tools/system/jump/default.nix
-+++ b/pkgs/tools/system/jump/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "jump";
--  version = "0.23.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "gsamokovarov";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1acpvg3adcjnxnz9vx7q99cvnkkvkxfdjkbh2rb6iwakx7ksaakv";
-+    sha256 = "1pp3d9xkdaqrcbzwnnask8786capdxvgq6wbpwkzkfni978vv2l4";
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 0a61ba489ebb..7b98ef930745 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -5,8 +5,8 @@ generic: {
    };
  
-   modSha256 = "1fzsm85c31vkdw80kijxmjhk8jyhjz8b21npgks2qrnizhm6iaf8";
+   v40 = generic {
+-    version = "4.0.16";
+-    sha256 = "0hjdvi0cwr9qczmkvnmmd22828hv5c587xcszp9pnap6621f3mx8";
++    version = "4.0.17";
++    sha256 = "0h699awyw3rhjkm1b84ld0sh7bbpvy4bplmcik36q1303sfrkw21";
+   };
+ 
+   v30 = generic {
