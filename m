@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.bumps: 0.7.13 -> 0.7.14
-Date: Wed, 22 Jan 2020 21:42:21 +0000
-Message-ID: <78305.r346923488@nixpkgs.nixlore.dev>
-In-Reply-To: <78305@nixpkgs.nixlore.dev>
-References: <78305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.python-telegram-bot: 12.2.0 -> 12.3.0
+Date: Wed, 22 Jan 2020 21:42:48 +0000
+Message-ID: <78316.r346923743@nixpkgs.nixlore.dev>
+In-Reply-To: <78316@nixpkgs.nixlore.dev>
+References: <78316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78305#pullrequestreview-346923488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78316#pullrequestreview-346923743
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-failure unrelated
-
 LGTM
-```
-[4 built (1 failed), 27 copied (107.0 MiB), 33.6 MiB DL]
-error: build of '/nix/store/ky09ykjdivlfpjzpb8fkksxafnix6gkr-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/78305
-1 package failed to build:
-sasview
 
+```
+[5 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78316
 3 package built:
-python27Packages.bumps python37Packages.bumps python38Packages.bumps
+python27Packages.python-telegram-bot python37Packages.python-telegram-bot python38Packages.python-telegram-bot
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
