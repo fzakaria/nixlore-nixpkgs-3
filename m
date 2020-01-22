@@ -1,15 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.26.2 -> 2.26.3
-Date: Wed, 22 Jan 2020 17:57:56 +0000
-Message-ID: <78303.c577308919@nixpkgs.nixlore.dev>
-In-Reply-To: <78303@nixpkgs.nixlore.dev>
-References: <78303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
+Date: Wed, 22 Jan 2020 18:00:00 +0000
+Message-ID: <78189.rc369714882@nixpkgs.nixlore.dev>
+In-Reply-To: <78189.rc369549336@nixpkgs.nixlore.dev>
+References: <78189@nixpkgs.nixlore.dev> <78189.rc369549336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78303#issuecomment-577308919
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369714882
+X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built epiphany. I'm seeing some webprocess crashes, though the problem can be reproduced in 2.26.2 too, so it doesn't look like a regression :/
+> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  unrar-src = fetchurl {
+> +    url = "https://www.rarlab.com/rar/unrarsrc-5.8.5.tar.gz";
+> +    sha256 = "0abvz6vv8kr416fphysfbwgxc6hyf1bpnd0aczfv7j3vc8x949d7";
+> +  };
+> +
+> +in
+> +
+> +stdenv.mkDerivation {
+
+Thanks! Will do.
