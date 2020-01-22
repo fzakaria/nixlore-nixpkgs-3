@@ -1,30 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.libnacl: 1.6.1 -> 1.7.1
-Date: Wed, 22 Jan 2020 21:48:28 +0000
-Message-ID: <78291.r346927028@nixpkgs.nixlore.dev>
-In-Reply-To: <78291@nixpkgs.nixlore.dev>
-References: <78291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
+Date: Wed, 22 Jan 2020 21:49:18 +0000
+Message-ID: <78189.rc369822514@nixpkgs.nixlore.dev>
+In-Reply-To: <78189.rc369551076@nixpkgs.nixlore.dev>
+References: <78189@nixpkgs.nixlore.dev> <78189.rc369551076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78291#pullrequestreview-346927028
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#discussion_r369822514
+X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  buildInputs = [ fuse ];
+> +
+> +  configureFlags = [
+> +    "--with-unrar=/build/unrar/"
+> +    "--with-unrar-lib=/build/unrar/"
+> +  ];
+> +
+> +  src = fetchurl {
 
-LGTM
+Ok so I've found `autoreconfHook` which seems to do the magic. :)
 
-```
-[5 built (2 failed), 23 copied (38.9 MiB), 9.5 MiB DL]
-error: build of '/nix/store/hi8961qmywinb7mgynhdyi55ha06kmrn-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/78291
-2 package failed to build:
-python37Packages.asyncssh python38Packages.asyncssh
+I now need to figure out how to untar the `--with-unrar=${unrar.src}`
 
-4 package built:
-python27Packages.libnacl python37Packages.libnacl python38Packages.libnacl tribler
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+*EDIT*
+Fixed the extracting of `--with-unrar=${unrar.src}` by adding a `preConfigure` phase.
+Please tell me if there's any cleaner way.
