@@ -1,38 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] yaru-theme: 19.10.4 -> 19.10.5
-Date: Wed, 22 Jan 2020 20:15:20 +0000
-Message-ID: <78319.patch.ae6b25e78289@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] skaffold: 1.0.1 -> 1.2.0
+Date: Wed, 22 Jan 2020 20:15:21 +0000
+Message-ID: <78319.patch.17576c51a29d@nixpkgs.nixlore.dev>
 In-Reply-To: <78319@nixpkgs.nixlore.dev>
 References: <78319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/ae6b25e782896b18c0790dc2240f212603557e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319/commits/17576c51a29dd43ae7f13eec4d97583a1e8e792c
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/yaru/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/skaffold/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
-index f83dbc3ebcc9..2c3686f63d04 100644
---- a/pkgs/data/themes/yaru/default.nix
-+++ b/pkgs/data/themes/yaru/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
+index 498de0edecfc..d485ac199969 100644
+--- a/pkgs/development/tools/skaffold/default.nix
++++ b/pkgs/development/tools/skaffold/default.nix
+@@ -2,9 +2,9 @@
  
- stdenv.mkDerivation rec {
-   pname = "yaru";
--  version = "19.10.4";
-+  version = "19.10.5";
+ buildGoPackage rec {
+   pname = "skaffold";
+-  version = "1.0.1";
+-  # rev is the 1.0.1 commit, mainly for skaffold version command output
+-  rev = "934dd5ad304bef89cb3619b5b2ef53eb8cf04715";
++  version = "1.2.0";
++  # rev is the 1.2.0 commit, mainly for skaffold version command output
++  rev = "80f82f42fe271aea1058f4a37776d52ab5a7c441";
  
-   src = fetchFromGitHub {
-     owner = "ubuntu";
-     repo = "yaru";
-     rev = version;
--    sha256 = "1dj6awlz13787783ds9mdid75rd4vvgpg52h6x19pxdga3k17s9b";
-+    sha256 = "0d53flfkb01kycchdhv72ga0qh8947bxvm5njfrrbk6rqfg0zc1v";
+   goPackagePath = "github.com/GoogleContainerTools/skaffold";
+   subPackages = ["cmd/skaffold"];
+@@ -20,7 +20,7 @@ buildGoPackage rec {
+     owner = "GoogleContainerTools";
+     repo = "skaffold";
+     rev = "v${version}";
+-    sha256 = "0pvidf8m6v56qa3dlqls55jcmjqb54spkx7xxynvhj3590pjw4qx";
++    sha256 = "17gdxifv3n2kcmz1pvs2ni2llq30zw6dwxgy5crs97h7hjdk29fw";
    };
  
-   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
+   meta = {
