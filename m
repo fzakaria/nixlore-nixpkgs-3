@@ -1,40 +1,52 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mopidy-mpris: init at 3.0.1 mopidy-somafm: init at 2.0.0 mopidy-youtube: 2.0.2 -> 3.0 mopidy-gmusic: 3.0.0 -> 4.0.0
-Date: Thu, 23 Jan 2020 13:02:00 +0000
-Message-ID: <78361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mopidy-gmusic: 3.0.0 -> 4.0.0
+Date: Thu, 23 Jan 2020 13:02:01 +0000
+Message-ID: <78361.patch.8465c5f220ab@nixpkgs.nixlore.dev>
+In-Reply-To: <78361@nixpkgs.nixlore.dev>
+References: <78361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78361/commits/8465c5f220ab4e9ac353c853beb18e0cb9522997
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mopidy-gmusic: 3.0.0 -> 4.0.0`
-`mopidy-mpris: init at 3.0.1`
-`mopidy-somafm: init at 2.0.0`
-`mopidy-youtube: 2.0.2 -> 3.0.0`
-
-###### Motivation for this change
-
-~~This changeset moves mopidy onto the python3 branch (the python2 version is EOL), and updates some plugins. Note that `mopidy-mpd` was bundled with mopidy previously, but has been extracted into its own plugin in this release.~~ This was merged in a different PR.
-
-~~This PR is slightly WIP as in I cannot figure out how to get `mopidy-youtube` to build; any help debugging this build error would be appreciated.~~ Fixed by @balsoft's comment below.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78361
-base-commit: 698e71db2c47b5d3a206c65288f88ab4320eaf1e
+ pkgs/applications/audio/mopidy/gmusic.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/gmusic.nix b/pkgs/applications/audio/mopidy/gmusic.nix
+index 3dea9156f8fc..1e5e42ac2f34 100644
+--- a/pkgs/applications/audio/mopidy/gmusic.nix
++++ b/pkgs/applications/audio/mopidy/gmusic.nix
+@@ -1,19 +1,20 @@
+-{ stdenv, fetchurl, pythonPackages, mopidy }:
++{ stdenv, python3Packages, mopidy }:
+ 
+-pythonPackages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "mopidy-gmusic";
+-  version = "3.0.0";
++  version = "4.0.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/mopidy/mopidy-gmusic/archive/v${version}.tar.gz";
+-    sha256 = "0a2s4xrrhnkv85rx4w5bj6ih9xm34jy0q71fdvbzmi827g9dw5sz";
++  src = python3Packages.fetchPypi {
++    inherit version;
++    pname = "Mopidy-GMusic";
++    sha256 = "14yswmlfs659rs3k595606m77lw9c6pjykb5pikqw21sb97haxl3";
+   };
+ 
+   propagatedBuildInputs = [
+     mopidy
+-    pythonPackages.requests
+-    pythonPackages.gmusicapi
+-    pythonPackages.cachetools
++    python3Packages.requests
++    python3Packages.gmusicapi
++    python3Packages.cachetools
+   ];
+ 
+   doCheck = false;
