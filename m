@@ -1,21 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wine bump (5.0)
-Date: Thu, 23 Jan 2020 00:07:16 +0000
-Message-ID: <78246.rc369872833@nixpkgs.nixlore.dev>
-In-Reply-To: <78246.patch.58bd46609913@nixpkgs.nixlore.dev>
-References: <78246@nixpkgs.nixlore.dev> <78246.patch.58bd46609913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd: port to Python
+Date: Thu, 23 Jan 2020 00:11:27 +0000
+Message-ID: <78241.rc369873881@nixpkgs.nixlore.dev>
+In-Reply-To: <78241.rc369520248@nixpkgs.nixlore.dev>
+References: <78241@nixpkgs.nixlore.dev> <78241.rc369520248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78246#discussion_r369872833
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78241#discussion_r369873881
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-> @@ -39,9 +39,9 @@ in rec {
->  
->    unstable = fetchurl rec {
->      # NOTE: Don't forget to change the SHA256 for staging as well.
+> diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
+> @@ -53,50 +53,66 @@ import ./make-test.nix ({ pkgs, ... }: {
+> [...]
+> +        machine.shutdown()
+> +        machine.wait_for_unit("multi-user.target")
+> +        machine.succeed("test -e /tmp/shared/shutdown-test")
+> +
+> +    # Test settings from /etc/sysctl.d/50-default.conf are applied
+> +    with subtest("systemd sysctl settings are applied"):
+> +        machine.wait_for_unit("multi-user.target")
+> +        machine.succeed('sysctl net.core.default_qdisc | grep -q "fq_codel"')
 
-it looks like you didn't change the hash to staging
+:+1:
