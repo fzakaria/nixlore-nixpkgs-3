@@ -1,86 +1,44 @@
-From: "Robert Djubek" <envy1988@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] matterhorn: init at 50200.6.0
-Date: Thu, 23 Jan 2020 18:40:39 +0000
-Message-ID: <78380.patch.bb3a93fdb5c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] ghc-8.8.x: update overrides
+Date: Thu, 23 Jan 2020 18:40:40 +0000
+Message-ID: <78380.patch.05a54d417b6e@nixpkgs.nixlore.dev>
 In-Reply-To: <78380@nixpkgs.nixlore.dev>
 References: <78380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78380/commits/bb3a93fdb5c8def0b7f91803595a0f13a354ca05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78380/commits/05a54d417b6eae61194331a238c7a07efbe2bce6
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Command line mattermost client
 ---
- .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
- .../haskell-modules/configuration-hackage2nix.yaml   |  4 ++--
- pkgs/top-level/all-packages.nix                      |  2 ++
- 3 files changed, 16 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-ghc-8.8.x.nix            | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8d7d2fbfd8fe..7596215f96dc 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1347,6 +1347,18 @@ self: super: {
-     regex-base = self.regex-base_0_94_0_0;
-   });
- 
-+  # 2020-01-19 - there were conflicting versions of brick, vty, and brick-skylighting;
-+  # multiple versions of them were being pulled in by the others which is not allowed.
-+  # There are more complicated ways of doing this but I was able to make it fairly simple -- kiwi
-+  matterhorn = doJailbreak (super.matterhorn.override {
-+    brick-skylighting = self.brick-skylighting.override {
-+      brick = self.brick_0_50_1;
-+    };
-+  });
-+
-+  # 2020-01-19 - because of QuickCheck bounds | was broken anyway and is needed for matterhorn -- kiwi
-+  Unique = doJailbreak super.Unique;
-+
-   # apply patches from https://github.com/snapframework/snap-server/pull/126
-   # manually until they are accepted upstream
-   snap-server = overrideCabal super.snap-server (drv: {
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index b4e17dd59c85..5eddabd89349 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2603,6 +2603,8 @@ package-maintainers:
-     - streaming-wai
-   kiwi:
-     - glirc
-+    - matterhorn
-+    - Unique
-   psibi:
-     - path-pieces
-     - persistent
-@@ -7173,7 +7175,6 @@ broken-packages:
-   - mathlink
-   - matrix-as-xyz
-   - matsuri
--  - matterhorn
-   - maude
-   - maxent
-   - maxent-learner-hw
-@@ -9929,7 +9930,6 @@ broken-packages:
-   - uniform-io
-   - union
-   - union-map
--  - Unique
-   - uniqueid
-   - uniquely-represented-sets
-   - units-attoparsec
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b4cba331d1a..0fc3cb522433 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13303,6 +13303,8 @@ in
- 
-   matio = callPackage ../development/libraries/matio { };
- 
-+  matterhorn = haskell.lib.justStaticExecutables haskellPackages.matterhorn;
-+
-   mbedtls = callPackage ../development/libraries/mbedtls { };
- 
-   mdds = callPackage ../development/libraries/mdds { };
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index 7198ed5ff193..f49aa03e07e0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -93,7 +93,7 @@ self: super: {
+   optparse-applicative = self.optparse-applicative_0_15_1_0;
+   pandoc = self.pandoc_2_9_1_1;
+   pandoc-types = self.pandoc-types_1_20;
+-  prettyprinter = self.prettyprinter_1_5_1;
++  prettyprinter = self.prettyprinter_1_6_0;
+   primitive = dontCheck super.primitive_0_7_0_0;  # evaluating the test suite gives an infinite recursion
+   regex-base = self.regex-base_0_94_0_0;
+   regex-compat = self.regex-compat_0_95_2_0;
+@@ -102,10 +102,9 @@ self: super: {
+   regex-tdfa = self.regex-tdfa_1_3_1_0;
+   shelly = self.shelly_1_9_0;
+   singletons = self.singletons_2_6;
+-  skylighting = self.skylighting_0_8_3;
+-  skylighting-core = self.skylighting-core_0_8_3;
++  skylighting = self.skylighting_0_8_3_2;
++  skylighting-core = self.skylighting-core_0_8_3_2;
+   sop-core = self.sop-core_0_5_0_0;
+-  tls-session-manager = self.tls-session-manager_0_0_4;
+   texmath = self.texmath_0_12;
+   th-desugar = self.th-desugar_1_10;
+   tls = self.tls_1_5_3;
