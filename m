@@ -1,15 +1,17 @@
-From: "emptyflask" <emptyflask@users.noreply.github.com>
+From: "bgx90" <bgx90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris-free: GOG integration broken due to missing dependency
-Date: Wed, 22 Jan 2020 04:26:48 +0000
-Message-ID: <65416.c577001741@nixpkgs.nixlore.dev>
-In-Reply-To: <65416@nixpkgs.nixlore.dev>
-References: <65416@nixpkgs.nixlore.dev>
+Subject: Re: GRUB silently generates wrong config (cryptsetup default is now LUKS2)
+Date: Thu, 23 Jan 2020 16:16:39 +0000
+Message-ID: <65375.c577753484@nixpkgs.nixlore.dev>
+In-Reply-To: <65375@nixpkgs.nixlore.dev>
+References: <65375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65416#issuecomment-577001741
-X-GitHub-Login: emptyflask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65375#issuecomment-577753484
+X-GitHub-Login: bgx90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `glib-networking` to `buildInputs` in `pkgs/applications/misc/lutris/default.nix` doesn't seem to have any effect. GOG import still complains about the missing lib.
+Grub recently added LUKS2 support to their master branch.
+https://www.linuxexperten.com/news/grub-boot-loader-adds-support-luks2-encrypted-disks
+https://savannah.gnu.org/bugs/?55093
