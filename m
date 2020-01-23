@@ -1,42 +1,75 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.sentry-sdk: 0.13.5 -> 0.14.0
-Date: Thu, 23 Jan 2020 02:19:20 +0000
-Message-ID: <78329.r347026968@nixpkgs.nixlore.dev>
-In-Reply-To: <78329@nixpkgs.nixlore.dev>
-References: <78329@nixpkgs.nixlore.dev>
+Subject: Running netboot with console redirect ttyS0 reports strange errors at nixos login
+Date: Thu, 23 Jan 2020 02:29:27 +0000
+Message-ID: <78345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78329#pullrequestreview-347026968
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78345
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Describe the bug**
 
+When running the `netboot.x86_64-linux` image in QEMU with console redirected to ttyS0, I see these 3 errors in a non-deterministic way:
 ```
-builder for '/nix/store/fnn7p2zsqzg1qj4l8hmxzsp3w7cvmj6m-python3.7-sentry-sdk-0.14.0.drv' failed with exit code 1; last 10 log lines:
-      from trytond.exceptions import TrytonException  # type: ignore
-  ModuleNotFoundError: No module named 'trytond'
+<<< Welcome to NixOS 19.09beta-61689.gfedcba (x86_64) - ttyS0 >>>
+The "nixos" and "root" accounts have empty passwords.
+
+Type `sudo systemctl start sshd` to start the SSH daemon.
+You then must set a password for either "root" or "nixos"
+with `passwd` to be able to login.
 
 
-    save(v)
-  ----------------------------------------------------------------------
-  Ran 1 test in 0.001s
+Run `nixos-help` or press <Alt-F8> for the NixOS manual.
 
-  FAILED (errors=1)
-  Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-  error: Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-cannot build derivation '/nix/store/i9s7mz9z8n0ii3cyl0jznfqmc8wj5wbg-env.drv': 1 dependencies couldn't be built
-[0 built (1 failed), 0.0 MiB DL]
-error: build of '/nix/store/i9s7mz9z8n0ii3cyl0jznfqmc8wj5wbg-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/78329
-1 package marked as broken and skipped:
-python38Packages.sentry-sdk
+nixos login: nixos (automatic login)
 
-1 package failed to build:
-python37Packages.sentry-sdk
-
-2 package built:
-octoprint python27Packages.sentry-sdk
+ln: failed to create symbolic link '/home/nixos/.nix-profile': File exists
+rm: cannot remove '/home/nixos/.nix-defexpr': Is a directory
+ln: failed to create symbolic link '/home/nixos/.nix-defexpr/channels_root/channels': Read-only file system
 ```
+But sometimes it will be:
+```
+<<< Welcome to NixOS 19.09beta-61689.gfedcba (x86_64) - ttyS0 >>>
+The "nixos" and "root" accounts have empty passwords.
+
+Type `sudo systemctl start sshd` to start the SSH daemon.
+You then must set a password for either "root" or "nixos"
+with `passwd` to be able to login.
+
+
+Run `nixos-help` or press <Alt-F8> for the NixOS manual.
+
+nixos login: nixos (automatic login)
+
+ln: failed to create symbolic link '/home/nixos/.nix-profile': File exists
+ln: failed to create symbolic link '/home/nixos/.nix-defexpr/channels_root/channels': Read-only file sysm
+```
+Sometimes I don't see anything. Weird errors that only occur sometimes. Not sure what's calling `ln` here.
+
+This never happens (I haven't seen it) when I don't use console redirect, and with `-vga std`.
+
+**To Reproduce**
+
+Build the image:
+```
+:b (import (pkgs.path + "/nixos/release.nix") {}).netboot.x86_64-linux
+```
+Then run it in QEMU:
+```
+qemu-system-x86_64 \
+  -smp $(nproc) \
+  -m 8G \
+  -nographic \
+  -accel kvm \
+  -device virtio-net,netdev=vmnic \
+  -netdev user,id=vmnic \
+  -kernel ./tmp/bzImage \
+  -initrd ./tmp/initrd \
+  -append "$(grep kernel ./tmp/netboot.ipxe | cut -f 3- -d ' ') console=ttyS0,115200"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78345
