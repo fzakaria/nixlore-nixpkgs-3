@@ -1,41 +1,53 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: increase parallelism on aarch64
-Date: Thu, 23 Jan 2020 06:00:19 +0000
-Message-ID: <78347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: increase parallelism on aarch64
+Date: Thu, 23 Jan 2020 06:00:20 +0000
+Message-ID: <78347.patch.9f270b37946f@nixpkgs.nixlore.dev>
+In-Reply-To: <78347@nixpkgs.nixlore.dev>
+References: <78347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78347/commits/9f270b37946f8cf181370bdbe12c45f1978123a0
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The [chromium build on hydra][] for aarch64 is regularly timing out after two days. With the [current configuration of `nix.buildCores = 2`][c2.large.arm configuration] and the chromium parallelism limit halving that, it's being run on a single core of the 32-core builder.
-
-Opening as a draft for discussion, since reconfiguring the builders to use more than 2 cores per build might be justifiable if we assume most software will make good use of them.
-
-[c2.large.arm configuration]: https://github.com/grahamc/packet-nix-builder/blob/165dd658d2232c4e96879a7e6c8579b5d56e9a13/instances/c2.large.arm.nix#L20
-
-[chromium build on hydra]: https://hydra.nixos.org/job/nixpkgs/trunk/chromium.aarch64-linux
-
-cc @grahamc
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78347
-base-commit: d1ba7dae91d691d1f14a9aa361138acef1f2ac7f
+ .../networking/browsers/chromium/common.nix   | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 31e699161968..8cb309aaa356 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -278,14 +278,24 @@ let
+     '';
+ 
+     buildPhase = let
+-      # Build paralelism: on Hydra the build was frequently running into memory
+-      # exhaustion, and even other users might be running into similar issues.
+-      # -j is halved to avoid memory problems, and -l is slightly increased
+-      # so that the build gets slight preference before others
+-      # (it will often be on "critical path" and at risk of timing out)
++      coresExpr =
++        if stdenv.isAarch64 then
++          # The hydra aarch64 builders have a lot of memory (typically 128gb) and
++          # optimize for parallelism for many builds with each build using few
++          # cores. Halving the number of cores will cause build timeouts, even with
++          # the 2 day limit.
++          "-j$NIX_BUILD_CORES -l$NIX_BUILD_CORES"
++        else
++          # Build paralelism: on Hydra the build was frequently running into memory
++          # exhaustion, and even other users might be running into similar issues.
++          # -j is halved to avoid memory problems, and -l is slightly increased
++          # so that the build gets slight preference before others
++          # (it will often be on "critical path" and at risk of timing out)
++          "-j$(( ($NIX_BUILD_CORES+1) / 2 )) -l$(( $NIX_BUILD_CORES+1 ))";
++
+       buildCommand = target: ''
+         ninja -C "${buildPath}"  \
+-          -j$(( ($NIX_BUILD_CORES+1) / 2 )) -l$(( $NIX_BUILD_CORES+1 )) \
++          ${coresExpr} \
+           "${target}"
+         (
+           source chrome/installer/linux/common/installer.include
