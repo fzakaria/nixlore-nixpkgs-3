@@ -1,20 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
-Date: Thu, 23 Jan 2020 18:13:10 +0000
-Message-ID: <78189.c577802941@nixpkgs.nixlore.dev>
-In-Reply-To: <78189@nixpkgs.nixlore.dev>
-References: <78189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qview: 2.0 -> 3.0
+Date: Thu, 23 Jan 2020 18:17:06 +0000
+Message-ID: <78334.merged.1579803426@nixpkgs.nixlore.dev>
+In-Reply-To: <78334@nixpkgs.nixlore.dev>
+References: <78334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#issuecomment-577802941
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78334
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally managed to build it without the unrar source-code, wasn't used to debugging autoconf scripts anymore.. :o :D
-Currently testing the rebuilds with `nix-review` but from a quick look at Nixpkgs it should be fine (at least mostly).
-
-@kraem could you test if everything still works as expected?
-
-cc: @ehmry as the `unrar` maintainer
+Merged into master as cb0843898b43a5640f37870996c22f50a46403da.
