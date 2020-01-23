@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-media: 2.0.0 -> 2.1.0
-Date: Thu, 23 Jan 2020 01:52:21 +0000
-Message-ID: <78278.r347019928@nixpkgs.nixlore.dev>
-In-Reply-To: <78278@nixpkgs.nixlore.dev>
-References: <78278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.boltons: 19.3.0 -> 20.0.0
+Date: Thu, 23 Jan 2020 01:52:55 +0000
+Message-ID: <78268.r347020058@nixpkgs.nixlore.dev>
+In-Reply-To: <78268@nixpkgs.nixlore.dev>
+References: <78268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78278#pullrequestreview-347019928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78268#pullrequestreview-347020058
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,10 @@ Approved.
 LGTM
 
 ```
-[5 built (1 failed), 1 copied (0.3 MiB), 0.3 MiB DL]
-error: build of '/nix/store/2arvfkfww0vlcihkv2wrgwkigk5jscb8-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/78278
-1 package failed to build:
-python38Packages.azure-mgmt-media
-
-3 package built:
-azure-cli python27Packages.azure-mgmt-media python37Packages.azure-mgmt-media
+[11 built, 2 copied (0.2 MiB), 0.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78268
+9 package built:
+python27Packages.boltons python27Packages.face python27Packages.glom python37Packages.boltons python37Packages.face python37Packages.glom python38Packages.boltons python38Packages.face python38Packages.glom
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
