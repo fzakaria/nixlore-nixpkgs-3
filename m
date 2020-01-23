@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Downgrade wine-mono
-Date: Wed, 22 Jan 2020 23:59:15 +0000
-Message-ID: <78309.c577442580@nixpkgs.nixlore.dev>
-In-Reply-To: <78309@nixpkgs.nixlore.dev>
-References: <78309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.aioresponses: 0.6.1 -> 0.6.2
+Date: Thu, 23 Jan 2020 00:02:47 +0000
+Message-ID: <78290.r346987600@nixpkgs.nixlore.dev>
+In-Reply-To: <78290@nixpkgs.nixlore.dev>
+References: <78290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78309#issuecomment-577442580
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78290#pullrequestreview-346987600
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a workaround for my specific problem, but we should keep track of the general problem of the coupled version.
+Approved.
+
+Reviewed-by: rvl <rvl@users.noreply.github.com>
