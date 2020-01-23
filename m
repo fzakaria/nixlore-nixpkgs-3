@@ -1,15 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom, atom-beta: 1.36.1 -> 1.40.0, 1.37.0-beta0 -> 1.41.0-beta0
-Date: Wed, 22 Jan 2020 11:32:36 +0000
-Message-ID: <70895.closed.1579692756@nixpkgs.nixlore.dev>
-In-Reply-To: <70895@nixpkgs.nixlore.dev>
-References: <70895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 3.47.1 -> 4.1.0
+Date: Thu, 23 Jan 2020 20:59:47 +0000
+Message-ID: <71004.c577874486@nixpkgs.nixlore.dev>
+In-Reply-To: <71004@nixpkgs.nixlore.dev>
+References: <71004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70895
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71004#issuecomment-577874486
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like this has been superseded by https://github.com/NixOS/nixpkgs/pull/77616
+
+Can someone please close this PR?
