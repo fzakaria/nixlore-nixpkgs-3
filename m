@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Don't set background to black if ~/.background-image not present
-Date: Thu, 23 Jan 2020 03:58:49 +0000
-Message-ID: <78346.rc369922268@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2020 04:20:34 +0000
+Message-ID: <78346.rc369925557@nixpkgs.nixlore.dev>
 In-Reply-To: <78346.rc369911156@nixpkgs.nixlore.dev>
 References: <78346@nixpkgs.nixlore.dev> <78346.rc369911156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78346#discussion_r369922268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78346#discussion_r369925557
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              # Use a solid black background as fallback
 > +              ${pkgs.xorg.xsetroot}/bin/xsetroot -solid black
 
-Yeah probably just removing that is a better solution. I'm mainly wondering then why it's there in the first place.
+`git blame` gave me the answer: https://github.com/NixOS/nixpkgs/pull/25101
