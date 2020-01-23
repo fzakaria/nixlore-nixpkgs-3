@@ -1,31 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using pandas-master
-Date: Thu, 23 Jan 2020 19:42:26 +0000
-Message-ID: <56183.c577842730@nixpkgs.nixlore.dev>
-In-Reply-To: <56183@nixpkgs.nixlore.dev>
-References: <56183@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 62: docker-18.09.2: 1 advisory
+Date: Thu, 23 Jan 2020 21:38:32 +0000
+Message-ID: <56359.c577888978@nixpkgs.nixlore.dev>
+In-Reply-To: <56359@nixpkgs.nixlore.dev>
+References: <56359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56183#issuecomment-577842730
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56359#issuecomment-577888978
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For sake of completeness here is a fix (note the SETUPTOOLS_SCM_PRETEND_VERSION)
+fixed in unstable with https://github.com/NixOS/nixpkgs/commit/09080380ee9406259f9ab39e07481b25b170fffb#diff-7eb1506cdd2e993fea63f74a11fbc75b , see https://github.com/docker/docker-ce/releases/tag/v18.06.2-ce
 
-```
-    pandas = python3Packages.pandas.overridePythonAttrs (oa: {
-      src = fetchFromGitHub {
-        owner = "pandas-dev";
-        repo = "pandas";
-        rev = "7ab9ff579daebd6b16c357221850f85c7e218d97";
-        sha256 = "2hhlWXljxTY5EdGOGJDUYXSw9FHJsXj/qZIApygXDcE=";
-      };
-      # to prevent "ZIP does not support timestamps before 1980"
-      SOURCE_DATE_EPOCH=315532800;
-      SETUPTOOLS_SCM_PRETEND_VERSION="0.26.0";
-      doCheck = false;
-      installCheckPhase = false;
-    });
-```
+nixos-18.09 is EOL.
+
+The vulnerability is in runc, which is also fixed since https://github.com/NixOS/nixpkgs/commit/28a2dd802464ea90047a97bb8d635bdb1353343b#diff-ead8893876b0b540e23f01bb2661d090, see https://github.com/opencontainers/runc/releases/tag/v1.0.0-rc7
