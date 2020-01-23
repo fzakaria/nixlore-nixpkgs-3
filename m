@@ -1,21 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b2sdk: Add b2sdk python module.
-Date: Thu, 23 Jan 2020 21:42:43 +0000
-Message-ID: <78116.r347627346@nixpkgs.nixlore.dev>
-In-Reply-To: <78116@nixpkgs.nixlore.dev>
-References: <78116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: 0.34.0 -> 0.40.0
+Date: Thu, 23 Jan 2020 21:45:00 +0000
+Message-ID: <78281.r347629144@nixpkgs.nixlore.dev>
+In-Reply-To: <78281@nixpkgs.nixlore.dev>
+References: <78281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78116#pullrequestreview-347627346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78281#pullrequestreview-347629144
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please add tests, checkout from github if you have to. These are important when bumping dependencies.
+Changes requested.
 
-Also, your commit message should be:
-```
-pythonPackages.b2sdk: init at 1.0.2
-```
-to conform to contributing guidelines
+until moto releases a compatible release, we cannot bump boto3 as this will break >150 packages. https://pypi.org/project/moto/
