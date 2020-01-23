@@ -1,19 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 0.11.9 -> 0.12.0
-Date: Thu, 23 Jan 2020 21:11:43 +0000
-Message-ID: <78367.r347609886@nixpkgs.nixlore.dev>
-In-Reply-To: <78367@nixpkgs.nixlore.dev>
-References: <78367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtutilities: 6.0.2 -> 6.0.3
+Date: Thu, 23 Jan 2020 21:19:56 +0000
+Message-ID: <78338.c577882030@nixpkgs.nixlore.dev>
+In-Reply-To: <78338@nixpkgs.nixlore.dev>
+References: <78338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78367#pullrequestreview-347609886
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78338#issuecomment-577882030
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-👍
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+@Martchus you are right. It's just that I barely can find the time for these kind of maintenance works and from past experience I see I can count on @r-ryantm to do the job for me so I don't mind so much. The only thing to worry about is what happens if the libraries - `qtutilities`, `cpputilities` are updated in an incompatible way that might brake `syncthingtray`?
