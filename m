@@ -1,31 +1,59 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "Patrick Winter" <patrick.winter@adfinis-sygroup.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pxview: init at 0.2.5
-Date: Thu, 23 Jan 2020 10:43:39 +0000
-Message-ID: <78352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pxlib: init at 0.6.8
+Date: Thu, 23 Jan 2020 10:43:40 +0000
+Message-ID: <78352.patch.88246c57fc15@nixpkgs.nixlore.dev>
+In-Reply-To: <78352@nixpkgs.nixlore.dev>
+References: <78352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78352/commits/88246c57fc15a8b26c3f368f7cb1888a1900a46a
 X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78352
-base-commit: 40b89a02b66f108bd8cf096634dc4a56d6c38d33
+ pkgs/development/libraries/pxlib/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/pxlib/default.nix
+
+diff --git a/pkgs/development/libraries/pxlib/default.nix b/pkgs/development/libraries/pxlib/default.nix
+new file mode 100644
+index 000000000000..2624c718d274
+--- /dev/null
++++ b/pkgs/development/libraries/pxlib/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, intltool }:
++
++stdenv.mkDerivation rec {
++  pname = "pxlib";
++  version = "0.6.8";
++  src = fetchurl {
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "1yafwz4z5h30hqvk51wpgbjlmq9f2z2znvfim87ydrfrqfjmi6sz";
++  };
++
++  nativeBuildInputs = [ intltool ];
++
++  meta = with stdenv.lib; {
++    description = "Library to read and write Paradox files";
++    homepage = "http://pxlib.sourceforge.net/";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.winpat ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2bbc121b7ac0..e665dc3362bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25878,6 +25878,8 @@ in
+ 
+   kcli = callPackage ../development/tools/kcli {};
+ 
++  pxlib = callPackage ../development/libraries/pxlib {};
++
+   unstick = callPackage ../os-specific/linux/unstick {};
+ 
+   quartus-prime-lite = callPackage ../applications/editors/quartus-prime {};
