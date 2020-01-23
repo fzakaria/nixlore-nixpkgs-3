@@ -1,35 +1,45 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: =?utf-8?q?Christian_H=C3=B6ppner?= <christian.hoppner@serokell.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/amazon-init.nix: add git/tar/gz, fix AMI configuration
-Date: Thu, 23 Jan 2020 13:20:35 +0000
-Message-ID: <78363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/amazon-init.nix: add git to amazon-init script PATH
+Date: Thu, 23 Jan 2020 13:20:36 +0000
+Message-ID: <78363.patch.52d5ce38fb84@nixpkgs.nixlore.dev>
+In-Reply-To: <78363@nixpkgs.nixlore.dev>
+References: <78363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78363/commits/52d5ce38fb84d23ab446fbeaecacf05177ae269e
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- When you specify custom channels in the AWS userdata, using a .tar.gz, or it uses fetchGit, the update will fail. Nix (still) requires these tools at runtime.
-
-- Pass the configuration through the AMI generation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78363
-base-commit: 5a4b93e33c35e87c0d1c0a342de3bad0c7e754a0
+ nixos/modules/virtualisation/amazon-init.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+index 826c78a6e7ff..d65aec0ee9fd 100644
+--- a/nixos/modules/virtualisation/amazon-init.nix
++++ b/nixos/modules/virtualisation/amazon-init.nix
+@@ -7,7 +7,7 @@ let
+     echo "attempting to fetch configuration from EC2 user data..."
+ 
+     export HOME=/root
+-    export PATH=${pkgs.lib.makeBinPath [ config.nix.package pkgs.systemd pkgs.gnugrep pkgs.gnused config.system.build.nixos-rebuild]}:$PATH
++    export PATH=${pkgs.lib.makeBinPath [ config.nix.package pkgs.systemd pkgs.gnugrep pkgs.git pkgs.gnused config.system.build.nixos-rebuild]}:$PATH
+     export NIX_PATH=nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
+ 
+     userData=/etc/ec2-metadata/user-data
+@@ -48,7 +48,7 @@ in {
+     wantedBy = [ "multi-user.target" ];
+     after = [ "multi-user.target" ];
+     requires = [ "network-online.target" ];
+- 
++
+     restartIfChanged = false;
+     unitConfig.X-StopOnRemoval = false;
+ 
+@@ -58,4 +58,3 @@ in {
+     };
+   };
+ }
+-
