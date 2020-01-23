@@ -1,22 +1,32 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Fix callout reference in appimagetools
-Date: Thu, 23 Jan 2020 19:09:57 +0000
-Message-ID: <78379.rc370302487@nixpkgs.nixlore.dev>
-In-Reply-To: <78379.patch.65ff43e8662f@nixpkgs.nixlore.dev>
-References: <78379@nixpkgs.nixlore.dev> <78379.patch.65ff43e8662f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remmina: 1.3.9 -> 1.3.10
+Date: Thu, 23 Jan 2020 19:13:16 +0000
+Message-ID: <78386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78379#discussion_r370302487
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78386
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/appimagetools.xml b/doc/builders/images/appimagetools.xml
-> @@ -80,7 +80,7 @@ appimageTools.wrapType2 { # or wrapType1
->       <varname>src</varname> specifies the AppImage file to extract.
->      </para>
->     </callout>
-> -   <callout arearefs='ex-appimageTools-wrapping-2'>
+###### Motivation for this change
+Upgrade remmina to 1.3.10
 
-It isn't a think I'm asking you to change, just something that crossed my mind. A great thing about these callouts is that they aren't inherently numbered. Concretely, these could be named `ex-appimageTools-wrapping-name`, `ex-appimageTools-wrapping-src`, `ex-appimageTools-wrapping-extraPkgs` and reduce the likelihood of mixing them up at reference time :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78386
+base-commit: 0df887dd7bb190127373c65d695f714f5200ba27
