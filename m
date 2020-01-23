@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dasher: init at 2018-04-03
-Date: Thu, 23 Jan 2020 13:51:49 +0000
-Message-ID: <78051.rc370127855@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2020 13:53:00 +0000
+Message-ID: <78051.rc370128427@nixpkgs.nixlore.dev>
 In-Reply-To: <78051.rc368695339@nixpkgs.nixlore.dev>
 References: <78051@nixpkgs.nixlore.dev> <78051.rc368695339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78051#discussion_r370127855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78051#discussion_r370128427
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [
 
-I wonder why it isn’t crashing configure.
+But that would explain why it just hangs when I try to import files.
