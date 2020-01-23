@@ -1,16 +1,15 @@
-From: "Martchus" <Martchus@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtutilities: 6.0.2 -> 6.0.3
-Date: Thu, 23 Jan 2020 21:40:31 +0000
-Message-ID: <78338.c577889765@nixpkgs.nixlore.dev>
-In-Reply-To: <78338@nixpkgs.nixlore.dev>
-References: <78338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Remove comment advising to install build tooling system-wide
+Date: Thu, 23 Jan 2020 21:41:15 +0000
+Message-ID: <78383.merged.1579815675@nixpkgs.nixlore.dev>
+In-Reply-To: <78383@nixpkgs.nixlore.dev>
+References: <78383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78338#issuecomment-577889765
-X-GitHub-Login: Martchus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78383
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the major version of c++utilities/qtutilities changes you need to rebuild syncthingtray against the new version. The soname of the libraries changes in that case. Maybe your packaging system is aware of that and automatically rebuilds syncthingtray.
-Building syncthingtray before updating also the libraries will fail with an obvious CMake error stating that e.g. c++utilities is too old.
+Merged into master as 9127ca25469b956545cf1dd78cec815cccff57b1.
