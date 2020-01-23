@@ -1,29 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "riannucci" <riannucci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.aiohttp-socks: 0.3.3 -> 0.3.4
-Date: Thu, 23 Jan 2020 01:06:47 +0000
-Message-ID: <78275.r347007171@nixpkgs.nixlore.dev>
-In-Reply-To: <78275@nixpkgs.nixlore.dev>
-References: <78275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyenchant: Fix for darwin/macOS
+Date: Thu, 23 Jan 2020 01:08:04 +0000
+Message-ID: <78341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78275#pullrequestreview-347007171
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78341
+X-GitHub-Login: riannucci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+This allows `pyenchant` to be installable on macOS again, which, in turn, will allow `pylint`
+to also be installable.
 
-failure related to aiohttp
-```
-[3 built (1 failed), 26 copied (17.7 MiB), 10.1 MiB DL]
-error: build of '/nix/store/723j33js267zbmz5fd7m2xgkfzsm8h51-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/78275
-1 package failed to build:
-python38Packages.aiohttp-socks
+###### Things done
+  * Switches dependencies to enchant-2 (enchant-1 is not building on macOS). The existing $src (2.0.0) already has compatibility with enchant-2. 
+  * Removes patch hack in favor of explicit $PYENCHANT_LIBRARY_PATH envvar
 
-2 package built:
-electrum python37Packages.aiohttp-socks
-```
+###### Testing
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+(Sorry for not ticking more boxes above; I just started using nix today and was trying to replace my use of homebrew as an exercise; I'll continue iterating on the testing items here.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78341
+base-commit: 385b9aee085b6c5af25f843eb577b14d2b029748
