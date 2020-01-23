@@ -1,58 +1,65 @@
 From: "Patrick Winter" <patrick.winter@adfinis-sygroup.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pxlib: init at 0.6.8
-Date: Thu, 23 Jan 2020 10:43:40 +0000
-Message-ID: <78352.patch.88246c57fc15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pxview: init at 0.2.5
+Date: Thu, 23 Jan 2020 10:43:41 +0000
+Message-ID: <78352.patch.9356945f912d@nixpkgs.nixlore.dev>
 In-Reply-To: <78352@nixpkgs.nixlore.dev>
 References: <78352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78352/commits/88246c57fc15a8b26c3f368f7cb1888a1900a46a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78352/commits/9356945f912dfa605ae72e908968d5fa8d7dade6
 X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pxlib/default.nix | 20 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/pxlib/default.nix
+ pkgs/development/tools/pxview/default.nix | 27 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/pxview/default.nix
 
-diff --git a/pkgs/development/libraries/pxlib/default.nix b/pkgs/development/libraries/pxlib/default.nix
+diff --git a/pkgs/development/tools/pxview/default.nix b/pkgs/development/tools/pxview/default.nix
 new file mode 100644
-index 000000000000..2624c718d274
+index 000000000000..6b11071b6fa3
 --- /dev/null
-+++ b/pkgs/development/libraries/pxlib/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchurl, intltool }:
++++ b/pkgs/development/tools/pxview/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, pkgconfig, perl, perlPackages, pxlib }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "pxlib";
-+  version = "0.6.8";
++  pname = "pxview";
++  version = "0.2.5";
 +  src = fetchurl {
-+    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "1yafwz4z5h30hqvk51wpgbjlmq9f2z2znvfim87ydrfrqfjmi6sz";
++    url = "mirror://sourceforge/pxlib/${pname}_${version}.orig.tar.gz";
++    sha256 = "1kpdqs6lvnyj02v9fbz1s427yqhgrxp7zw63rzfgiwd4iqp75139";
 +  };
 +
-+  nativeBuildInputs = [ intltool ];
++  buildInputs = [ pxlib perl ] ++ (with perlPackages; [ libxml_perl ]);
++  nativeBuildInputs = [ pkgconfig ];
++
++  configureFlags = [ "--with-pxlib=${pxlib.out}" ];
++
++  # https://sourceforge.net/p/pxlib/bugs/12/
++  LDFLAGS = "-lm";
++  hardeningDisable = [ "format" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Library to read and write Paradox files";
-+    homepage = "http://pxlib.sourceforge.net/";
++    description = "Program to convert Paradox databases";
++    homepage = "http://pxlib.sourceforge.net/pxview/";
 +    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +    maintainers = [ maintainers.winpat ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bbc121b7ac0..e665dc3362bd 100644
+index e665dc3362bd..0bd81a79b757 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25878,6 +25878,8 @@ in
+@@ -25880,6 +25880,8 @@ in
  
-   kcli = callPackage ../development/tools/kcli {};
+   pxlib = callPackage ../development/libraries/pxlib {};
  
-+  pxlib = callPackage ../development/libraries/pxlib {};
++  pxview = callPackage ../development/tools/pxview {};
 +
    unstick = callPackage ../os-specific/linux/unstick {};
  
