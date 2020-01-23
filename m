@@ -1,19 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] treewide: fix dead urls
-Date: Thu, 23 Jan 2020 18:02:42 +0000
-Message-ID: <78377.c577798714@nixpkgs.nixlore.dev>
-In-Reply-To: <78377@nixpkgs.nixlore.dev>
-References: <78377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] vvvvvv: init at 2.3-git-2a514b2
+Date: Thu, 23 Jan 2020 18:06:19 +0000
+Message-ID: <78319.rc370272785@nixpkgs.nixlore.dev>
+In-Reply-To: <78319.rc370063296@nixpkgs.nixlore.dev>
+References: <78319@nixpkgs.nixlore.dev> <78319.rc370063296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78377#issuecomment-577798714
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319#discussion_r370272785
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86info seems to be [here](https://github.com/kernelslacker/x86info) now. @kernelslacker, that's the new upstream repo, right?
-libesmtp is on [archive.org](https://web.archive.org/web/20160129202829/http://www.stafford.uklinux.net/libesmtp/download.html).
-There's a mirror of zdelta with some fixes [here](https://github.com/snej/zdelta).
+> diff --git a/pkgs/games/vvvvvv/default.nix b/pkgs/games/vvvvvv/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +      In order to install VVVVVV, you must first download the game's
+> +      data file (data.zip) as it is not released freely.
+> +      Once you have downloaded the file, place it in your current
+> +      directory, use the following command and re-run the installation:
+> +      nix-prefetch-url file://\$PWD/data.zip
+> +    '';
+> +  } else fetchurl {
+> +    url = https://thelettervsixtim.es/makeandplay/data.zip;
 
-You might also want to quote those URLs, if you're touching them, because [RFC45](https://github.com/NixOS/rfcs/blob/master/rfcs/0045-deprecate-url-syntax.md).
+There's a general exception to the license that this is distributable with the "Make and Play Edition" on Linux distributions: https://github.com/TerryCavanagh/VVVVVV/issues/20#issuecomment-577424126
