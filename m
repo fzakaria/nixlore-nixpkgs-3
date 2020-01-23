@@ -1,31 +1,29 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "Pierre Radermecker" <pierrer@pi3r.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add node.js asciidoctor-plantuml
-Date: Thu, 23 Jan 2020 19:27:30 +0000
-Message-ID: <78387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add node.js asciidoctor-plantuml
+Date: Thu, 23 Jan 2020 19:27:31 +0000
+Message-ID: <78387.patch.236d5d159692@nixpkgs.nixlore.dev>
+In-Reply-To: <78387@nixpkgs.nixlore.dev>
+References: <78387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78387/commits/236d5d159692cdee4231946808efd5ec5206bd9f
 X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78387
-base-commit: 0df887dd7bb190127373c65d695f714f5200ba27
+ .../node-packages/node-packages-v10.json      |    1 +
+ .../node-packages/node-packages-v10.nix       | 7426 ++++++++---------
+ .../node-packages/node-packages-v12.nix       |  112 +-
+ .../node-packages/node-packages-v13.nix       |   90 +-
+ 4 files changed, 3643 insertions(+), 3986 deletions(-)
+
+[nixlore: this patch is 652168 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v12.nix b/pkgs/development/node-packages/node-packages-v12.nix
+diff --git a/pkgs/development/node-packages/node-packages-v13.nix b/pkgs/development/node-packages/node-packages-v13.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/236d5d159692cdee4231946808efd5ec5206bd9f.patch
