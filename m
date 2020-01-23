@@ -1,34 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python38Packages.uvloop: disable
-Date: Thu, 23 Jan 2020 02:01:13 +0000
-Message-ID: <78343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python38Packages.uvloop: disable
+Date: Thu, 23 Jan 2020 02:01:14 +0000
+Message-ID: <78343.patch.8f6a058a5f5b@nixpkgs.nixlore.dev>
+In-Reply-To: <78343@nixpkgs.nixlore.dev>
+References: <78343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78343/commits/8f6a058a5f5b66cd67612eb766cf47843f272f54
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Tests hang, indicating race condition
-
-it's been broken for a few months, and tired of it blocking PR reviews
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78343
-base-commit: aee024905954d9e7d2aa16afa38f9ac79d2dda78
+ pkgs/development/python-modules/uvloop/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index b1fbf26e43b1..00e2c5e2a4b4 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -6,6 +6,7 @@
+ , libuv
+ , psutil
+ , isPy27
++, pythonAtLeast
+ , CoreServices
+ , ApplicationServices
+ }:
+@@ -13,7 +14,8 @@
+ buildPythonPackage rec {
+   pname = "uvloop";
+   version = "0.14.0";
+-  disabled = isPy27;
++  # python 3.8 hangs on tests, assuming it's subtly broken with race condition
++  disabled = isPy27 || pythonAtLeast "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
