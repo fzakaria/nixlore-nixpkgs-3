@@ -1,15 +1,35 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM does not work
-Date: Thu, 23 Jan 2020 15:26:33 +0000
-Message-ID: <78286.c577730743@nixpkgs.nixlore.dev>
-In-Reply-To: <78286@nixpkgs.nixlore.dev>
-References: <78286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.8.0 -> 1.9.0
+Date: Thu, 23 Jan 2020 15:30:24 +0000
+Message-ID: <78369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78286#issuecomment-577730743
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78369
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You want to look for a message similar to `Resetting rcs0 for hang on rcs0` or `Resetting chip for hang on rcs0` for the kernel issue. `journalctl | grep rcs`
+###### Motivation for this change
+
+https://github.com/matrix-org/synapse/releases/tag/v1.9.0
+
+As discussed in the [unofficial nixos-matrix channel](https://riot.im/app/#/room/#nix:matrix.org), this should be fine to backport: matrix-synapse doesn't work with rather old sqlite versions (<3.11) anymore, on master we have 3.30, on release-19.09 we have 3.28.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78369
+base-commit: 7db53cc312538bbc3c6412970796f1f7cc49b77a
