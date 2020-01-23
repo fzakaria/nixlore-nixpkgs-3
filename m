@@ -1,26 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.stripe: 2.41.0 -> 2.42.0
-Date: Thu, 23 Jan 2020 00:40:58 +0000
-Message-ID: <78332.r346999569@nixpkgs.nixlore.dev>
-In-Reply-To: <78332@nixpkgs.nixlore.dev>
-References: <78332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault: 1.3.1 -> 1.3.2
+Date: Thu, 23 Jan 2020 00:44:16 +0000
+Message-ID: <78340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78332#pullrequestreview-346999569
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78340
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-```
-[6 built, 24 copied (23.9 MiB), 4.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/78332
-4 package built:
-python27Packages.stripe python37Packages.stripe python38Packages.stripe sourcehut.metasrht
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78340
+base-commit: 55c3d1b9dfbdcfe5c43945231cce7d4f9d025fcb
