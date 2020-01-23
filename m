@@ -1,27 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rar2fs: init at 1.28.0
-Date: Thu, 23 Jan 2020 20:22:57 +0000
-Message-ID: <78189.r347582765@nixpkgs.nixlore.dev>
-In-Reply-To: <78189@nixpkgs.nixlore.dev>
-References: <78189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: use 64-bit libva
+Date: Thu, 23 Jan 2020 20:23:00 +0000
+Message-ID: <78388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78189#pullrequestreview-347582765
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78388
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+backport of #78310
 
-LGTM now, thanks for the PR :)
+closes #73512
 
-@ehmry I'll merge it tomorrow if you don't have any complaints (just in case I missed something) ;)
+###### Things done
 
-Edit: Forgot to mention: `nix-review` was successful:
-```
-6 package were build:
-pdfread rar2fs rarcrack sabnzbd unrar zod
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78388
+base-commit: e6391b4389e10a52358bd94b3031238648818b0a
