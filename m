@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "riannucci" <riannucci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.boltons: 19.3.0 -> 20.0.0
-Date: Thu, 23 Jan 2020 01:52:55 +0000
-Message-ID: <78268.r347020058@nixpkgs.nixlore.dev>
-In-Reply-To: <78268@nixpkgs.nixlore.dev>
-References: <78268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyenchant: Fix for darwin/macOS
+Date: Thu, 23 Jan 2020 01:53:56 +0000
+Message-ID: <78341.rc369899309@nixpkgs.nixlore.dev>
+In-Reply-To: <78341.rc369893351@nixpkgs.nixlore.dev>
+References: <78341@nixpkgs.nixlore.dev> <78341.rc369893351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78268#pullrequestreview-347020058
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78341#discussion_r369899309
+X-GitHub-Login: riannucci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyenchant/default.nix b/pkgs/development/python-modules/pyenchant/default.nix
+> @@ -13,25 +13,26 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  propagatedBuildInputs = [ pkgs.enchant1 ];
+> -
+> -  patchPhase = let
+> -    path_hack_script = "s|LoadLibrary(e_path)|LoadLibrary('${pkgs.enchant1}/lib/' + e_path)|";
+> -  in ''
+> -    sed -i "${path_hack_script}" enchant/_enchant.py
+> +  propagatedBuildInputs = [ pkgs.enchant2 ];
 
-LGTM
-
-```
-[11 built, 2 copied (0.2 MiB), 0.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/78268
-9 package built:
-python27Packages.boltons python27Packages.face python27Packages.glom python37Packages.boltons python37Packages.face python37Packages.glom python38Packages.boltons python38Packages.face python38Packages.glom
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Done in latest
