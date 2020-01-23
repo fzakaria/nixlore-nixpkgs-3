@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_hardkernel_4_14: 4.14.120-160 -> 4.14.165-172
-Date: Wed, 22 Jan 2020 21:47:25 +0000
-Message-ID: <77475.c577401416@nixpkgs.nixlore.dev>
-In-Reply-To: <77475@nixpkgs.nixlore.dev>
-References: <77475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 0.10.6 -> 0.11
+Date: Thu, 23 Jan 2020 01:11:23 +0000
+Message-ID: <77483.merged.1579741883@nixpkgs.nixlore.dev>
+In-Reply-To: <77483@nixpkgs.nixlore.dev>
+References: <77483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77475#issuecomment-577401416
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77483
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there's a new update
-
- * https://github.com/hardkernel/linux/tree/4.14.165-172
-
-Can you update, and test? Assuming you update and test on your hardware, ping me I'll merge :).
+Merged into master as 2cfb5f51d2a7face3e057057e3a01e37cfe647d2.
