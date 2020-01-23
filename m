@@ -1,27 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib: improve cli module
-Date: Thu, 23 Jan 2020 18:28:35 +0000
-Message-ID: <78337.rc370283125@nixpkgs.nixlore.dev>
-In-Reply-To: <78337.rc370048661@nixpkgs.nixlore.dev>
-References: <78337@nixpkgs.nixlore.dev> <78337.rc370048661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: propagate glib and dbus
+Date: Thu, 23 Jan 2020 18:31:35 +0000
+Message-ID: <78120.merged.1579804295@nixpkgs.nixlore.dev>
+In-Reply-To: <78120@nixpkgs.nixlore.dev>
+References: <78120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78337#discussion_r370283125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78120
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/cli.nix b/lib/cli.nix
-> @@ -6,50 +6,77 @@ rec {
-> [...]
-> -  toGNUCommandLine =
-> -    { renderKey ?
-> -        key: if builtins.stringLength key == 1 then "-${key}" else "--${key}"
-> +  toGNUCommandLine = {
-> +    # how to string-format the option name;
-> +    # by default one character is a short option (`-`),
-> +    # more than one characters a long option (`--`).
-> +    mkOptionName ?
-
-And internal consistency > perfect naming, always.
+Merged into staging as acdb256910f6b48f7d40465bf3f18ccc4e8bd81e.
