@@ -1,38 +1,30 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 1.3.1 -> 1.3.2
-Date: Thu, 23 Jan 2020 00:44:17 +0000
-Message-ID: <78340.patch.bce8f64c78e6@nixpkgs.nixlore.dev>
-In-Reply-To: <78340@nixpkgs.nixlore.dev>
-References: <78340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-hdinsight: 1.3.0 -> 1.4.0
+Date: Thu, 23 Jan 2020 00:47:52 +0000
+Message-ID: <78293.r347001535@nixpkgs.nixlore.dev>
+In-Reply-To: <78293@nixpkgs.nixlore.dev>
+References: <78293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78340/commits/bce8f64c78e60be71113c9b1eea86c2c15be96e2
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78293#pullrequestreview-347001535
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 11b0b067ccb8..3b209d5c0689 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "vault";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "052aj79gwmydc7ph1g567cbssqf8dsmqxad47k5hc5sc58bx7c93";
-+    sha256 = "17zymmm1r4yxwazn2qx2l01i7g91rn40h7hzgwf0pr6pwmdxvkzg";
-   };
- 
-   goPackagePath = "github.com/hashicorp/vault";
+LGTM
+
+```
+[0 built (1 failed), 0.0 MiB DL]
+error: build of '/nix/store/iccjjd5489cmnwkp82fzb7b1ag8aijn0-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/78293
+1 package failed to build:
+python38Packages.azure-mgmt-hdinsight
+
+2 package built:
+azure-cli python37Packages.azure-mgmt-hdinsight
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
