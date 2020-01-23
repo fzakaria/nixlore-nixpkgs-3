@@ -1,13 +1,13 @@
-From: "riannucci" <riannucci@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyenchant: Fix for darwin/macOS
-Date: Thu, 23 Jan 2020 22:34:55 +0000
-Message-ID: <78341.rc370391262@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jan 2020 22:40:51 +0000
+Message-ID: <78341.rc370393419@nixpkgs.nixlore.dev>
 In-Reply-To: <78341.rc370379576@nixpkgs.nixlore.dev>
 References: <78341@nixpkgs.nixlore.dev> <78341.rc370379576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78341#discussion_r370391262
-X-GitHub-Login: riannucci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78341#discussion_r370393419
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    patchPhase = let
 
-Do you mean that instead of 'patchPhase' this should be 'postPatch'?
+Yup. The default [`patchPhase`](https://github.com/NixOS/nixpkgs/blob/3a4e550944cc0cf760766111944dd24f13081be6/pkgs/stdenv/generic/setup.sh#L917-L943) does some things so replacing it is not a good idea.
