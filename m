@@ -1,197 +1,70 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] lib/cli,lib/tests/misc: somewhat more standard formatting
-Date: Thu, 23 Jan 2020 00:18:40 +0000
-Message-ID: <78337.patch.b2654c226a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] lib/cli: rename `renderX` options to `mkX`
+Date: Thu, 23 Jan 2020 00:18:41 +0000
+Message-ID: <78337.patch.e71e1be8590e@nixpkgs.nixlore.dev>
 In-Reply-To: <78337@nixpkgs.nixlore.dev>
 References: <78337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78337/commits/b2654c226a83aa4cf5948f04ea6370796a2c7055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78337/commits/e71e1be8590e0f0dcac66e8b1e09695b94362fbd
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Mirrors the naming scheme in `generators.nix`, for consistency.
+
+Also rename `key` to `k` and value to `v` to aid readability to the
+code structure.
 ---
- lib/cli.nix        | 78 +++++++++++++++++++++-------------------------
- lib/tests/misc.nix | 61 ++++++++++++++++--------------------
- 2 files changed, 62 insertions(+), 77 deletions(-)
+ lib/cli.nix | 31 ++++++++++++++-----------------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
 diff --git a/lib/cli.nix b/lib/cli.nix
-index 32d24a00ceb0..a0e85c396057 100644
+index a0e85c396057..067ee21696ab 100644
 --- a/lib/cli.nix
 +++ b/lib/cli.nix
-@@ -10,49 +10,44 @@ rec {
-      `toGNUCommandLineShell` returns an escaped shell string.
- 
-      Example:
--       toGNUCommandLine
--         { }
--         { data = builtins.toJSON { id = 0; };
--
--           X = "PUT";
--
--           retry = 3;
--
--           retry-delay = null;
--
--           url = [ "https://example.com/foo" "https://example.com/bar" ];
--
--           silent = false;
--
--           verbose = true;
--         };
--       => [ "-X" "PUT" "--data" "{\"id\":0}" "--retry" "3" "--url" "https://example.com/foo" "--url" "https://example.com/bar" "--verbose" ]
--
--       toGNUCommandLineShell
--         { }
--         { data = builtins.toJSON { id = 0; };
--
--           X = "PUT";
--
--           retry = 3;
--
--           retry-delay = null;
--
--           url = [ "https://example.com/foo" "https://example.com/bar" ];
--
--           silent = false;
--
--           verbose = true;
--         };
--       => "'-X' 'PUT' '--data' '{\"id\":0}' '--retry' '3' '--url' 'https://example.com/foo' '--url' 'https://example.com/bar' '--verbose'"
--
-+       cli.toGNUCommandLine {} {
-+         data = builtins.toJSON { id = 0; };
-+         X = "PUT";
-+         retry = 3;
-+         retry-delay = null;
-+         url = [ "https://example.com/foo" "https://example.com/bar" ];
-+         silent = false;
-+         verbose = true;
-+       }
-+       => [
-+         "-X" "PUT"
-+         "--data" "{\"id\":0}"
-+         "--retry" "3"
-+         "--url" "https://example.com/foo"
-+         "--url" "https://example.com/bar"
-+         "--verbose"
-+       ]
-+
-+       cli.toGNUCommandLineShell {} {
-+         data = builtins.toJSON { id = 0; };
-+         X = "PUT";
-+         retry = 3;
-+         retry-delay = null;
-+         url = [ "https://example.com/foo" "https://example.com/bar" ];
-+         silent = false;
-+         verbose = true;
-+       }
-+       => "'-X' 'PUT' '--data' '{\"id\":0}' '--retry' '3' '--url' 'https://example.com/foo' '--url' 'https://example.com/bar' '--verbose'";
-   */
-   toGNUCommandLineShell =
+@@ -43,29 +43,26 @@ rec {
      options: attrs: lib.escapeShellArgs (toGNUCommandLine options attrs);
  
    toGNUCommandLine =
-     { renderKey ?
--        key: if builtins.stringLength key == 1 then "-${key}" else "--${key}"
-+        key:
-+          if builtins.stringLength key == 1
-+          then "-${key}"
-+          else "--${key}"
+-    { renderKey ?
+-        key:
+-          if builtins.stringLength key == 1
+-          then "-${key}"
+-          else "--${key}"
++    { mkKey ?
++        k: if builtins.stringLength k == 1
++           then "-${k}"
++           else "--${k}"
  
-     , renderOption ?
-         key: value:
-@@ -66,11 +61,10 @@ rec {
+-    , renderOption ?
+-        key: value:
+-          if value == null
+-          then []
+-          else [ (renderKey key) (builtins.toString value) ]
++    , mkOption ?
++        k: v: if v == null
++              then []
++              else [ (mkKey k) (builtins.toString v) ]
+ 
+-    , renderBool ? key: value: lib.optional value (renderKey key)
++    , mkBool ? k: v: lib.optional v (mkKey k)
+ 
+-    , renderList ? key: value: lib.concatMap (renderOption key) value
++    , mkList ? k: v: lib.concatMap (mkOption k) v
      }:
      options:
        let
--        render = key: value:
--                 if builtins.isBool value
--            then renderBool key value
--            else if builtins.isList value
--            then renderList key value
-+        render =
-+          key: value:
-+            if      builtins.isBool value then renderBool key value
-+            else if builtins.isList value then renderList key value
-             else renderOption key value;
+-        render =
+-          key: value:
+-            if      builtins.isBool value then renderBool key value
+-            else if builtins.isList value then renderList key value
+-            else renderOption key value;
++        render = k: v:
++          if      builtins.isBool v then mkBool k v
++          else if builtins.isList v then mkList k v
++          else mkOption k v;
  
        in
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index b320839b2ac7..59ed1e507e24 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -445,45 +445,36 @@ runTests {
- # CLI
- 
-   testToGNUCommandLine = {
--    expr =
--       cli.toGNUCommandLine
--         { }
--         { data = builtins.toJSON { id = 0; };
--
--           X = "PUT";
--
--           retry = 3;
--
--           retry-delay = null;
--
--           url = [ "https://example.com/foo" "https://example.com/bar" ];
--
--           silent = false;
--
--           verbose = true;
--         };
-+    expr = cli.toGNUCommandLine {} {
-+      data = builtins.toJSON { id = 0; };
-+      X = "PUT";
-+      retry = 3;
-+      retry-delay = null;
-+      url = [ "https://example.com/foo" "https://example.com/bar" ];
-+      silent = false;
-+      verbose = true;
-+    };
- 
--    expected = [ "-X" "PUT" "--data" "{\"id\":0}" "--retry" "3" "--url" "https://example.com/foo" "--url" "https://example.com/bar" "--verbose" ];
-+    expected = [
-+      "-X" "PUT"
-+      "--data" "{\"id\":0}"
-+      "--retry" "3"
-+      "--url" "https://example.com/foo"
-+      "--url" "https://example.com/bar"
-+      "--verbose"
-+    ];
-   };
- 
-   testToGNUCommandLineShell = {
--    expr =
--       cli.toGNUCommandLineShell
--         { }
--         { data = builtins.toJSON { id = 0; };
--
--           X = "PUT";
--
--           retry = 3;
--
--           retry-delay = null;
--
--           url = [ "https://example.com/foo" "https://example.com/bar" ];
--
--           silent = false;
--
--           verbose = true;
--         };
-+    expr = cli.toGNUCommandLineShell {} {
-+      data = builtins.toJSON { id = 0; };
-+      X = "PUT";
-+      retry = 3;
-+      retry-delay = null;
-+      url = [ "https://example.com/foo" "https://example.com/bar" ];
-+      silent = false;
-+      verbose = true;
-+    };
- 
-     expected = "'-X' 'PUT' '--data' '{\"id\":0}' '--retry' '3' '--url' 'https://example.com/foo' '--url' 'https://example.com/bar' '--verbose'";
-   };
+         builtins.concatLists (lib.mapAttrsToList render options);
