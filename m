@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Don't set background to black if ~/.background-image not present
-Date: Thu, 23 Jan 2020 09:56:30 +0000
-Message-ID: <78346.rc370023193@nixpkgs.nixlore.dev>
-In-Reply-To: <78346.rc369911156@nixpkgs.nixlore.dev>
-References: <78346@nixpkgs.nixlore.dev> <78346.rc369911156@nixpkgs.nixlore.dev>
+Subject: Redshift has no effect after logout/re-login
+Date: Thu, 23 Jan 2020 10:01:15 +0000
+Message-ID: <78350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78346#discussion_r370023193
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78350
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
-> @@ -68,21 +77,18 @@ in
-> [...]
-> +          manage = "desktop";
-> +          start = d.start
-> +          + optionalString (needBGCond d) ''
-> +            if [ -e $HOME/.background-image ]; then
-> +              ${pkgs.feh}/bin/feh --bg-${cfg.wallpaper.mode} ${optionalString cfg.wallpaper.combineScreens "--no-xinerama"} $HOME/.background-image
-> +            else
-> +              # Use a solid black background as fallback
-> +              ${pkgs.xorg.xsetroot}/bin/xsetroot -solid black
+I use KDE Plasma (may be unrelated to the desktop environment though) and redshift. But after I logout and re-login there is no visible "redshift" effect anymore. If I run `systemctl --user status redshift.service` (after I logged in again) it says that it is working just fine. I have to do `systemctl --user restart redshift.service` to bring the redshift effect back. It would be good if I did not have to do that.
 
-It was LightDM & XMonad: https://github.com/NixOS/nixpkgs/pull/53843#issuecomment-565480115
+Steps to reproduce the behavior:
+1. Setup Plasma with redshift.
+2. Logout from a sesssion.
+3. Login again.
+4. Observe that the redshift effect is not visible.
+
+**Expected behavior**
+
+Redshift effect should still be there.
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.96, NixOS, 19.09.git.d126556 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3pre6895_84de821`
+ - channels(mark): `"nixos-18.09.2337.5d972dd2c94"`
+ - channels(root): `"nixos-19.03.173651.ca6b6595392"`
+ - nixpkgs: `/home/mark/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78350
