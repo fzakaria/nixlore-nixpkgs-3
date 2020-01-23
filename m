@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: 0.34.0 -> 0.40.0
-Date: Thu, 23 Jan 2020 21:45:00 +0000
-Message-ID: <78281.r347629144@nixpkgs.nixlore.dev>
-In-Reply-To: <78281@nixpkgs.nixlore.dev>
-References: <78281@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gegl=5F0=5F4:_0.4.18_=E2=86=92_0.4.20?=
+Date: Thu, 23 Jan 2020 21:48:28 +0000
+Message-ID: <78269.merged.1579816108@nixpkgs.nixlore.dev>
+In-Reply-To: <78269@nixpkgs.nixlore.dev>
+References: <78269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78281#pullrequestreview-347629144
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78269
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-until moto releases a compatible release, we cannot bump boto3 as this will break >150 packages. https://pypi.org/project/moto/
+Merged into master as 589044a71c1fe9731d3afbe1aa72658cce7daab9.
