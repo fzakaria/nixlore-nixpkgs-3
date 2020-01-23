@@ -1,50 +1,117 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] lib/cli: unexport symbols & sort with generators
-Date: Thu, 23 Jan 2020 00:18:37 +0000
-Message-ID: <78337.patch.88a7f65c834e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] lib/cli: encodeGNUCommandLine -> toGNUCommandLineShell
+Date: Thu, 23 Jan 2020 00:18:38 +0000
+Message-ID: <78337.patch.582354d3b616@nixpkgs.nixlore.dev>
 In-Reply-To: <78337@nixpkgs.nixlore.dev>
 References: <78337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78337/commits/88a7f65c834ec09ce9df0c23c9935630e17a0c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78337/commits/582354d3b6161384cf69a90f6c00d7e29382950a
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib/cli is very similar to generators, so it should follow largely the
-same interface. Similar to how generators isn’t exported, we should
-also namespace cli by default (plus “cli” is only three characters to
-type).
----
- lib/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+The semantic difference between `encode` and `to` is not apparent.
+Users are likely to confuse both functions (which leads to unexpected
+error messages about the wrong types). Like in `generators.nix`, all
+functions should be prefixed by `to`.
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 5abafe1b2acf..45530d47a532 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -37,11 +37,13 @@ let
-     licenses = callLibs ./licenses.nix;
-     systems = callLibs ./systems;
+Furthermore, converting to a string depends on the target context. In
+this case, it’s a POSIX shell, so we should name it that (compare
+`escapeShellArg` in `strings.nix`).
+
+We can later add versions that escape for embedding in e.g. python
+scripts or similar.
+---
+ lib/cli.nix        | 26 ++++++++++++++++++++++++--
+ lib/tests/misc.nix | 29 +++++++++++++++++++++++++++--
+ 2 files changed, 51 insertions(+), 4 deletions(-)
+
+diff --git a/lib/cli.nix b/lib/cli.nix
+index f47625d2f537..32d24a00ceb0 100644
+--- a/lib/cli.nix
++++ b/lib/cli.nix
+@@ -6,8 +6,29 @@ rec {
+      This helps protect against malformed command lines and also to reduce
+      boilerplate related to command-line construction for simple use cases.
  
-+    # serialization
-+    cli = callLibs ./cli.nix;
-+    generators = callLibs ./generators.nix;
++     `toGNUCommandLine` returns a list of nix strings.
++     `toGNUCommandLineShell` returns an escaped shell string.
 +
-     # misc
-     asserts = callLibs ./asserts.nix;
--    cli = callLibs ./cli.nix;
-     debug = callLibs ./debug.nix;
--    generators = callLibs ./generators.nix;
-     misc = callLibs ./deprecated.nix;
+      Example:
+-       encodeGNUCommandLine
++       toGNUCommandLine
++         { }
++         { data = builtins.toJSON { id = 0; };
++
++           X = "PUT";
++
++           retry = 3;
++
++           retry-delay = null;
++
++           url = [ "https://example.com/foo" "https://example.com/bar" ];
++
++           silent = false;
++
++           verbose = true;
++         };
++       => [ "-X" "PUT" "--data" "{\"id\":0}" "--retry" "3" "--url" "https://example.com/foo" "--url" "https://example.com/bar" "--verbose" ]
++
++       toGNUCommandLineShell
+          { }
+          { data = builtins.toJSON { id = 0; };
  
-     # domain-specific
-@@ -121,7 +123,6 @@ let
-       isOptionType mkOptionType;
-     inherit (asserts)
-       assertMsg assertOneOf;
--    inherit (cli) encodeGNUCommandLine toGNUCommandLine;
-     inherit (debug) addErrorContextToAttrs traceIf traceVal traceValFn
-       traceXMLVal traceXMLValMarked traceSeq traceSeqN traceValSeq
-       traceValSeqFn traceValSeqN traceValSeqNFn traceShowVal
+@@ -24,8 +45,9 @@ rec {
+            verbose = true;
+          };
+        => "'-X' 'PUT' '--data' '{\"id\":0}' '--retry' '3' '--url' 'https://example.com/foo' '--url' 'https://example.com/bar' '--verbose'"
++
+   */
+-  encodeGNUCommandLine =
++  toGNUCommandLineShell =
+     options: attrs: lib.escapeShellArgs (toGNUCommandLine options attrs);
+ 
+   toGNUCommandLine =
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index e47b48b5017d..b320839b2ac7 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -441,9 +441,34 @@ runTests {
+     expected  = "«foo»";
+   };
+ 
+-  testRenderOptions = {
++
++# CLI
++
++  testToGNUCommandLine = {
++    expr =
++       cli.toGNUCommandLine
++         { }
++         { data = builtins.toJSON { id = 0; };
++
++           X = "PUT";
++
++           retry = 3;
++
++           retry-delay = null;
++
++           url = [ "https://example.com/foo" "https://example.com/bar" ];
++
++           silent = false;
++
++           verbose = true;
++         };
++
++    expected = [ "-X" "PUT" "--data" "{\"id\":0}" "--retry" "3" "--url" "https://example.com/foo" "--url" "https://example.com/bar" "--verbose" ];
++  };
++
++  testToGNUCommandLineShell = {
+     expr =
+-       encodeGNUCommandLine
++       cli.toGNUCommandLineShell
+          { }
+          { data = builtins.toJSON { id = 0; };
+ 
