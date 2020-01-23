@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2.pkgs.ipython, python2.pkgs.sphinx: use proper python2 lexer
-Date: Thu, 23 Jan 2020 13:31:37 +0000
-Message-ID: <78348.r347295792@nixpkgs.nixlore.dev>
-In-Reply-To: <78348@nixpkgs.nixlore.dev>
-References: <78348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: improve cli module
+Date: Thu, 23 Jan 2020 13:35:30 +0000
+Message-ID: <78337.rc370119136@nixpkgs.nixlore.dev>
+In-Reply-To: <78337.rc370048661@nixpkgs.nixlore.dev>
+References: <78337@nixpkgs.nixlore.dev> <78337.rc370048661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78348#pullrequestreview-347295792
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78337#discussion_r370119136
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/cli.nix b/lib/cli.nix
+> @@ -6,50 +6,77 @@ rec {
+> [...]
+> -  toGNUCommandLine =
+> -    { renderKey ?
+> -        key: if builtins.stringLength key == 1 then "-${key}" else "--${key}"
+> +  toGNUCommandLine = {
+> +    # how to string-format the option name;
+> +    # by default one character is a short option (`-`),
+> +    # more than one characters a long option (`--`).
+> +    mkOptionName ?
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+This whole exercise is to make it have the same interface that is used in `generators.nix`, which uses `mk` for conversion attributes.
