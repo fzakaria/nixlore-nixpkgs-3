@@ -1,84 +1,39 @@
 From: "samlich" <1349989+samlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pymol: 2.1.0 -> 2.3.0
-Date: Fri, 24 Jan 2020 20:20:53 +0000
-Message-ID: <78437.patch.97410b59f3f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] maintainers: add samlich
+Date: Fri, 24 Jan 2020 20:20:54 +0000
+Message-ID: <78437.patch.db6ef4dccfa6@nixpkgs.nixlore.dev>
 In-Reply-To: <78437@nixpkgs.nixlore.dev>
 References: <78437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78437/commits/97410b59f3f6b04e0102f75315390877383892aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78437/commits/db6ef4dccfa6ca05c6bf368137a48f9d6b94b238
 X-GitHub-Login: samlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/chemistry/pymol/default.nix       | 33 +++++++++----------
- 1 file changed, 16 insertions(+), 17 deletions(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
-index b1bd01fb2f7f..2169aef4fc08 100644
---- a/pkgs/applications/science/chemistry/pymol/default.nix
-+++ b/pkgs/applications/science/chemistry/pymol/default.nix
-@@ -1,15 +1,10 @@
--{ stdenv, fetchurl, makeDesktopItem
-+{ lib, stdenv, fetchurl, fetchFromGitHub, makeDesktopItem
- , python3, python3Packages
--, glew, freeglut, libpng, libxml2, tk, freetype, msgpack }:
-+, glew, glm, freeglut, libpng, libxml2, tk, freetype, msgpack }:
- 
- 
--with stdenv.lib;
--
- let
-   pname = "pymol";
--  ver_maj = "2";
--  ver_min = "1";
--  version = "${ver_maj}.${ver_min}.0";
-   description = "A Python-enhanced molecular graphics tool";
- 
-   desktopItem = makeDesktopItem {
-@@ -22,15 +17,20 @@ let
-     categories = "Graphics;Education;Science;Chemistry;";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bcfc7007b6b1..acd8bbcde8fd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6181,6 +6181,16 @@
+     githubId = 6022042;
+     name = "Sam Parkinson";
    };
- in
--python3Packages.buildPythonApplication {
--  name = "pymol-${version}";
--  src = fetchurl {
--    url = "mirror://sourceforge/project/pymol/pymol/${ver_maj}/pymol-v${version}.tar.bz2";
--    sha256 = "1qpacd5w4r9a0nm5iqmkd92ym3ai00dp7v61cwd6jgakk6wfps3s";
-+python3Packages.buildPythonApplication rec {
-+  inherit pname;
-+  version = "2.3.0";
-+  src = fetchFromGitHub {
-+    owner = "schrodinger";
-+    repo = "pymol-open-source";
-+    rev = "v${version}";
-+    sha256 = "175cqi6gfmvv49i3ws19254m7ljs53fy6y82fm1ywshq2h2c93jh";
-   };
- 
--  buildInputs = [ python3Packages.numpy glew freeglut libpng libxml2 tk freetype msgpack ];
--  NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
-+  buildInputs = [ python3Packages.numpy glew glm freeglut libpng libxml2 tk freetype msgpack ];
-+  NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2 -Wno-error=format-security";
-+
-+  setupPyBuildFlags = [ "--glut" ];
- 
-   installPhase = ''
-     python setup.py install --home=$out
-@@ -40,13 +40,12 @@ python3Packages.buildPythonApplication {
- 
-   postInstall = with python3Packages; ''
-     wrapProgram $out/bin/pymol \
--      --prefix PYTHONPATH : ${makeSearchPathOutput "lib" python3.sitePackages [ Pmw tkinter ]}
-+      --prefix PYTHONPATH : ${lib.makeSearchPathOutput "lib" python3.sitePackages [ Pmw tkinter ]}
-   '';
- 
-   meta = {
-     description = description;
-     homepage = https://www.pymol.org/;
--    license = licenses.psfl;
--    broken = true;
-+    license = lib.licenses.psfl;
-   };
- }
++  samlich = {
++    email = "nixos@samli.ch";
++    github = "samlich";
++    githubId = 1349989;
++    name = "samlich";
++    keys = [{
++      longkeyid = "rsa4096/B1568953B1939F1C";
++      fingerprint = "AE8C 0836 FDF6 3FFC 9580  C588 B156 8953 B193 9F1C";
++    }];
++  };
+   samrose = {
+    email = "samuel.rose@gmail.com";
+    github = "samrose";
