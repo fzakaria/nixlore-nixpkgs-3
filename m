@@ -1,15 +1,33 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: fix case where .git is a symlink
-Date: Fri, 24 Jan 2020 14:58:31 +0000
-Message-ID: <78058.merged.1579877911@nixpkgs.nixlore.dev>
-In-Reply-To: <78058@nixpkgs.nixlore.dev>
-References: <78058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-rebar3: restore rebar3-nix-bootstrap path
+Date: Fri, 24 Jan 2020 15:04:00 +0000
+Message-ID: <78418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78058
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78418
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 402b97fa1ecae97cbbce7211de3e754b347a4a60.
+###### Motivation for this change
+
+buildRebar3 broke in https://github.com/NixOS/nixpkgs/pull/71393, this should fix it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78418
+base-commit: 274d02e4776d0b8b1884b57e7e6454223a9abb13
