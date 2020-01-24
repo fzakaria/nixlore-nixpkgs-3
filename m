@@ -1,27 +1,32 @@
-From: "riannucci" <riannucci@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyenchant: Fix for darwin/macOS
-Date: Fri, 24 Jan 2020 02:07:36 +0000
-Message-ID: <78341.rc370446975@nixpkgs.nixlore.dev>
-In-Reply-To: <78341.rc370379576@nixpkgs.nixlore.dev>
-References: <78341@nixpkgs.nixlore.dev> <78341.rc370379576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: Update CRAN and bioconductor packages
+Date: Fri, 24 Jan 2020 02:29:09 +0000
+Message-ID: <78400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78341#discussion_r370446975
-X-GitHub-Login: riannucci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78400
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyenchant/default.nix b/pkgs/development/python-modules/pyenchant/default.nix
-> @@ -13,14 +13,20 @@ buildPythonPackage rec {
->      sha256 = "fc31cda72ace001da8fe5d42f11c26e514a91fa8c70468739216ddd8de64e2a0";
->    };
->  
-> -  propagatedBuildInputs = [ pkgs.enchant1 ];
-> +  propagatedBuildInputs = [ enchant2 ];
->  
->    patchPhase = let
+###### Motivation for this change
+Update R packages
 
-Done in the latest patchset; Also realized I could consolidate the substituteInPlace invocations into a single invocation.
+###### Things done
 
-edit: extra letter
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78400
+base-commit: 385b9aee085b6c5af25f843eb577b14d2b029748
