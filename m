@@ -1,16 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.8.2 -> 0.8.3
-Date: Fri, 24 Jan 2020 12:36:41 +0000
-Message-ID: <77652.c578113908@nixpkgs.nixlore.dev>
-In-Reply-To: <77652@nixpkgs.nixlore.dev>
-References: <77652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: init module
+Date: Fri, 24 Jan 2020 12:37:14 +0000
+Message-ID: <77830.c578114048@nixpkgs.nixlore.dev>
+In-Reply-To: <77830@nixpkgs.nixlore.dev>
+References: <77830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77652#issuecomment-578113908
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77830#issuecomment-578114048
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to use the actual 0.8.3 tag that was just released.
-I built my NixOS config with this and here I am, so things seem to work :D
+@GrahamcOfBorg test dokuwiki
