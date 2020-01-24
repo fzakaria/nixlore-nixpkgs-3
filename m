@@ -1,26 +1,33 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnupg: actually use the configured gpg package
-Date: Fri, 24 Jan 2020 15:56:04 +0000
-Message-ID: <78423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnupg: actually use the configured gpg package
+Date: Fri, 24 Jan 2020 15:56:05 +0000
+Message-ID: <78423.patch.bfe1c69ede27@nixpkgs.nixlore.dev>
+In-Reply-To: <78423@nixpkgs.nixlore.dev>
+References: <78423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78423/commits/bfe1c69ede273ec56c848e424527ca8d1ffa3193
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Previously, this would ignore the `package` option if `pinentryFlavor`
 was set.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS
-- [x] Built on NixOS
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78423
-base-commit: 402b97fa1ecae97cbbce7211de3e754b347a4a60
+ nixos/modules/programs/gnupg.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+index 2d262d906579..7a3cb588ee71 100644
+--- a/nixos/modules/programs/gnupg.nix
++++ b/nixos/modules/programs/gnupg.nix
+@@ -96,7 +96,7 @@ in
+     # This overrides the systemd user unit shipped with the gnupg package
+     systemd.user.services.gpg-agent = mkIf (cfg.agent.pinentryFlavor != null) {
+       serviceConfig.ExecStart = [ "" ''
+-        ${pkgs.gnupg}/bin/gpg-agent --supervised \
++        ${cfg.package}/bin/gpg-agent --supervised \
+           --pinentry-program ${pkgs.pinentry.${cfg.agent.pinentryFlavor}}/bin/pinentry
+       '' ];
+     };
