@@ -1,19 +1,50 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfce: use sessionPackages
-Date: Fri, 24 Jan 2020 17:09:52 +0000
-Message-ID: <78421.r348098231@nixpkgs.nixlore.dev>
-In-Reply-To: <78421@nixpkgs.nixlore.dev>
-References: <78421@nixpkgs.nixlore.dev>
+Subject: Re: kubectl autocompletion does not work with ohMyZsh
+Date: Fri, 24 Jan 2020 17:10:38 +0000
+Message-ID: <78424.c578218208@nixpkgs.nixlore.dev>
+In-Reply-To: <78424@nixpkgs.nixlore.dev>
+References: <78424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78421#pullrequestreview-348098231
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78424#issuecomment-578218208
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`nix-info -m`
 
-Did not review https://git.xfce.org/xfce/xfce4-session/tree/scripts/startxfce4.in?h=xfce-4.14.0 but we were running xinitrc before too.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.89, NixOS, 19.09.1936.e6391b4389e (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-19.09.1936.e6391b4389e, nixos-unstable-20.03pre210300.05626cc86b8"`
+ - channels(gui): `"nixos-19.09.1936.e6391b4389e, nixos-unstable-20.03pre210300.05626cc86b8, nixpkgs-19.09.1936.e6391b4389e"`
+ - nixpkgs: `/home/gui/.nix-defexpr/channels/nixpkgs`
+```
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+
+`nixos-option programs.zsh.enableCompletion`
+
+```
+Value:
+true
+
+Default:
+true
+
+Example:
+
+
+Description:
+
+"Enable zsh completion for all interactive zsh shells.\n"
+
+Declared by:
+  "/home/gui/.nix-defexpr/channels/nixpkgs/nixos/modules/programs/zsh/zsh.nix"
+
+Defined by:
+  "/home/gui/.nix-defexpr/channels/nixpkgs/nixos/modules/programs/zsh/zsh.nix"
+```
