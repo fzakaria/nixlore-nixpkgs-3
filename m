@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
-Date: Fri, 24 Jan 2020 21:09:21 +0000
-Message-ID: <75210.rc370843012@nixpkgs.nixlore.dev>
-In-Reply-To: <75210.patch.b00cb91c9886@nixpkgs.nixlore.dev>
-References: <75210@nixpkgs.nixlore.dev> <75210.patch.b00cb91c9886@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2020 21:10:02 +0000
+Message-ID: <75210.rc370843228@nixpkgs.nixlore.dev>
+In-Reply-To: <75210.rc370843012@nixpkgs.nixlore.dev>
+References: <75210@nixpkgs.nixlore.dev> <75210.rc370843012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r370843012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r370843228
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl3;
 > +    platforms = platforms.linux;
 
-if you don't want to troubleshoot aarch issues
-```suggestion
-    platforms = platforms.linux;
-    badPlatforms = platforms.aarch64;
+issue seems to be an upstream issue:
+```
+/build/source/test/view/set_symmetric_difference.cpp:324:1: internal compiler error: in output_constructor_regular_field, at varasm.c:5207
+  324 | }
+      | ^
 ```
