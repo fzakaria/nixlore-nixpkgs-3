@@ -1,27 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-mono: 1.0.1 -> 1.0.2
-Date: Fri, 24 Jan 2020 14:18:51 +0000
-Message-ID: <78409.rc370655874@nixpkgs.nixlore.dev>
-In-Reply-To: <78409.rc370649617@nixpkgs.nixlore.dev>
-References: <78409@nixpkgs.nixlore.dev> <78409.rc370649617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: dont clobber src /w gen code
+Date: Fri, 24 Jan 2020 14:24:54 +0000
+Message-ID: <78414.rc370659037@nixpkgs.nixlore.dev>
+In-Reply-To: <78414.rc370647303@nixpkgs.nixlore.dev>
+References: <78414@nixpkgs.nixlore.dev> <78414.rc370647303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78409#discussion_r370655874
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78414#discussion_r370659037
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/jetbrains-mono/default.nix b/pkgs/data/fonts/jetbrains-mono/default.nix
-> @@ -1,20 +1,20 @@
-> [...]
-> -    unzip $downloadedFile
-> -    install -m444 -Dt $out/share/fonts/truetype ttf/*.ttf
-> -    install -m444 -Dt $out/share/fonts/woff/ web/woff/*.woff
-> -    install -m444 -Dt $out/share/fonts/woff2/ web/woff2/*.woff2
-> +    mkdir -p $out/share/fonts
-> +    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-> +    unzip -j $downloadedFile \*.woff -d $out/share/fonts/woff
-> +    unzip -j $downloadedFile \*.woff -d $out/share/fonts/woff2
+> diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+> @@ -140,11 +140,8 @@ in ''
+>  
+>       set -e
+>       if [[ -n "$(ls target/build/${crateName}.out)" ]]; then
 
-Fixed, thanks!
+Please make sure I didn't accidentally copy paste the wrong thing :smile:
