@@ -1,53 +1,47 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] EmptyEpsilon: 2019.11.01 -> 2020.01.15
-Date: Fri, 24 Jan 2020 13:18:29 +0000
-Message-ID: <78411.patch.a7a0d44b583c@nixpkgs.nixlore.dev>
-In-Reply-To: <78411@nixpkgs.nixlore.dev>
-References: <78411@nixpkgs.nixlore.dev>
+Subject: buildRustCrate fails to build rustversion 1.0.2
+Date: Fri, 24 Jan 2020 13:20:45 +0000
+Message-ID: <78412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78411/commits/a7a0d44b583c45119a8f2c3494c178ed7a1449f5
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78412
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/empty-epsilon/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/games/empty-epsilon/default.nix b/pkgs/games/empty-epsilon/default.nix
-index 17d503de1f75..6560db48cb34 100644
---- a/pkgs/games/empty-epsilon/default.nix
-+++ b/pkgs/games/empty-epsilon/default.nix
-@@ -2,9 +2,9 @@
- 
- let
- 
--  major = "2019";
--  minor = "11";
--  patch = "01";
-+  major = "2020";
-+  minor = "01";
-+  patch = "15";
- 
-   version = "${major}.${minor}.${patch}";
- 
-@@ -16,7 +16,7 @@ let
-       owner = "daid";
-       repo = "SeriousProton";
-       rev = "EE-${version}";
--      sha256 = "1sc1z9n99jspa8jnk0pwdzynnadvcmb3pxl5cndw3z90xjwpzivw";
-+      sha256 = "0isiy18dv22cpv7wdbvqss2afha719a7i76bvw4cs14vfsdx9s8w";
-     };
- 
-     nativeBuildInputs = [ cmake ];
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-     owner = "daid";
-     repo = "EmptyEpsilon";
-     rev = "EE-${version}";
--    sha256 = "09jizc6h7jbsp8bzv05pvb5z24zadjzjx1slj5317axsb170v81p";
-+    sha256 = "0jklfap9jd9ynhvwzr9q4icvx5yb4sqm457vcar4jads4pwsd0xk";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+`buildRustCrate` will clobber the source directory of the rustversion crate and it will subsequently fail to build with an error like this:
+
+```
+builder for '/nix/store/qzmcgmdyl3vhsj3y5gzfc1miqjxmddxn-rust_rustversion-1.0.2.drv' failed with exit code 1; last 10 log lines:
+  Building src/lib.rs (rustversion)
+  Running rustc --crate-name rustversion src/lib.rs --out-dir target/lib --emit=dep-info,link -L dependency=target/deps --cap-lints allow -C opt-level=3 -C codegen-units=16 --extern proc_macro2=/nix/store/p0aydc61mn5r4nw4l3c3zmpz1cv4dh4d-rust_proc-macro2-1.0.8-lib/lib/libproc_macro2-436ab8affb.rlib --extern quote=/nix/store/18vbqj8sj4dpnrr7dm19l2vaiail59y6-rust_quote-1.0.2-lib/lib/libquote-3ffc3269a3.rlib --extern syn=/nix/store/2mplqk67f8kfjnl1c2qnmy4md9sz2lf3-rust_syn-1.0.14-lib/lib/libsyn-121d03fbaa.rlib --cfg feature="default" --edition 2018 -C metadata=9fc8a6261b -C extra-filename=-9fc8a6261b --crate-type proc-macro -L /build/rustversion-1.0.2/target/build/rustversion.out --color always
+  error: expected one of `!` or `::`, found `{`
+   --> src/version.rs:1:9
+    |
+  1 | Version {
+    |         ^ expected one of `!` or `::`
+
+  error: aborting due to previous error
+```
+
+The reason this happens is because:
+
+1. rustversion's build script [generates `$OUT_DIR/version.rs`](https://github.com/dtolnay/rustversion/blob/b1f7dcc0374cea28af247a9828940f7303b1efa1/build/build.rs#L45);
+2. buildRustCrate [copies it over the original `src/version.rs`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/build-rust-crate/configure-crate.nix#L142-L149).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `crate2nix` a crate dependent on rustversion (or maybe rustversion itself?)
+2. `nix build`
+
+**Expected behavior**
+
+The original source file should not be replaced. I don’t believe this copying code should exist at all.
+
+cc @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78412
