@@ -1,28 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
-Date: Fri, 24 Jan 2020 17:35:59 +0000
-Message-ID: <78373.rc370755284@nixpkgs.nixlore.dev>
-In-Reply-To: <78373.rc370636791@nixpkgs.nixlore.dev>
-References: <78373@nixpkgs.nixlore.dev> <78373.rc370636791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gavrasm: init at 4.5
+Date: Fri, 24 Jan 2020 17:39:19 +0000
+Message-ID: <78217.rc370756670@nixpkgs.nixlore.dev>
+In-Reply-To: <78217.rc370594293@nixpkgs.nixlore.dev>
+References: <78217@nixpkgs.nixlore.dev> <78217.rc370594293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r370755284
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78217#discussion_r370756670
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-> @@ -44,7 +45,7 @@ in
->        };
->  
->        dataDir = mkOption {
-> -        default = "/var/lib/buildkite-agent";
-> +        default = "/var/lib/buildkite-agent-${name}";
->          description = "The workdir for the agent";
->          type = types.str;
->        };
+> diff --git a/pkgs/development/compilers/gavrasm/default.nix b/pkgs/development/compilers/gavrasm/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  
+> +  meta = with stdenv.lib; {
+> +    homepage = http://www.avr-asm-tutorial.net/gavrasm;
+> +    description = "AVR Assembler for ATMEL AVR-Processors";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ mafo ];
+> +    platforms = platforms.linux;
+> +    inherit version;
 
-Well, I'd recommend using some post-build-hook on the global nix-daemon to sign and upload to a binary cache, but hmm… I can understand you can't change this that quick.
-
-Still, what about defaulting to use `DynamicUser=true`, and `StateDirectory=buidlkite-agent-${name}`, and only use a system-wide user if both a `user` attribute and that `dataDir` attribute is set?
+OK Thx, I changed it..  (meta.version was in the `default.nix` I used as template (but that maybe wrong))
