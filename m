@@ -1,39 +1,31 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uberwriter: 2019-11-29 -> 2020-01-24
-Date: Fri, 24 Jan 2020 00:55:32 +0000
-Message-ID: <78397.patch.03aa58fed6be@nixpkgs.nixlore.dev>
-In-Reply-To: <78397@nixpkgs.nixlore.dev>
-References: <78397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cascadia-code: add variants
+Date: Fri, 24 Jan 2020 01:07:53 +0000
+Message-ID: <78398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78397/commits/03aa58fed6be430e0e2c56c2dd86d967f7ffe132
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78398
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/uberwriter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/uberwriter/default.nix b/pkgs/applications/editors/uberwriter/default.nix
-index 7fbc762730f1..48ebc79e7050 100644
---- a/pkgs/applications/editors/uberwriter/default.nix
-+++ b/pkgs/applications/editors/uberwriter/default.nix
-@@ -11,13 +11,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "uberwriter";
--  version = "unstable-2019-11-29";
-+  version = "unstable-2020-01-24";
- 
-   src = fetchFromGitHub {
-     owner  = pname;
-     repo   = pname;
--    rev    = "7606a55389f8516d9fed7927fa50ff8822ee9e38";
--    sha256 = "0ky001vs9nfvqf05h4q7fl0n8vsgim59z22i66a8sw6bqipv62sg";
-+    rev    = "0647b413407eb8789a25c353602c4ac979dc342a";
-+    sha256 = "19z52fpbf0p7dzx7q0r5pk3nn0c8z69g1hv6db0cqp61cqv5z95q";
-   };
- 
-   nativeBuildInputs = [ meson ninja cmake pkgconfig desktop-file-utils
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78398
+base-commit: c857a24d2e08da60c1661e857a5595f4e05f14c0
