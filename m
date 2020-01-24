@@ -1,28 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mtreca" <mtreca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undeprecate networking.useDHCP
-Date: Fri, 24 Jan 2020 09:44:59 +0000
-Message-ID: <75515.c578060342@nixpkgs.nixlore.dev>
-In-Reply-To: <75515@nixpkgs.nixlore.dev>
-References: <75515@nixpkgs.nixlore.dev>
+Subject: Re: fonts: provide opentype files for X11 bitmap fonts
+Date: Fri, 24 Jan 2020 10:56:34 +0000
+Message-ID: <75160.c578083372@nixpkgs.nixlore.dev>
+In-Reply-To: <75160@nixpkgs.nixlore.dev>
+References: <75160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75515#issuecomment-578060342
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-578083372
+X-GitHub-Login: mtreca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When https://github.com/NixOS/nixpkgs/issues/73595 gets fixed, I guess the plan is to run nixos-generate-config when adding/removing network interfaces? (Well, not my plan, but it seems we're heading that way.)
+@rnhmjoj I tried the font myself with awesomewm and I have the same issue. I indeed think that Pango loads the pcf/bdf version first.
 
-I tried nixos-generate-config on my machine and got this:
+I tried a disabling type1 bitmap fonts and/or bitmaps as a whole in fontconfig using
 
+```nix
+  fonts.fontconfig = {
+    allowBitmaps = false;
+    allowType1 = false;
+  };
 ```
-  networking.useDHCP = false;
-  networking.interfaces.docker0.useDHCP = true;   # wrong
-  networking.interfaces.enp2s0.useDHCP = true;
-  networking.interfaces.tun0.useDHCP = true;      # wrong
-  networking.interfaces.vboxnet0.useDHCP = true;  # wrong
-  networking.interfaces.wlp3s0.useDHCP = true;
-```
-
-So the thinking is that networking.useDHCP should be removed because it has a (hidden) blacklist, whereas without a blacklist you get that behaviour like above? I don't think that's an improvement.
+but it seems that otb fonts are still considered as bitmap fonts by fontconfig, so this doesn't work.
