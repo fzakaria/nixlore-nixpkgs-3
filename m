@@ -1,15 +1,15 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TLS on wine doesn't work inside the sandbox
-Date: Fri, 24 Jan 2020 11:23:47 +0000
-Message-ID: <78365.c578091966@nixpkgs.nixlore.dev>
-In-Reply-To: <78365@nixpkgs.nixlore.dev>
-References: <78365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: Look for root certs at $NIX_SSL_CERT_FILE
+Date: Fri, 24 Jan 2020 11:24:21 +0000
+Message-ID: <78406.c578092118@nixpkgs.nixlore.dev>
+In-Reply-To: <78406@nixpkgs.nixlore.dev>
+References: <78406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78365#issuecomment-578091966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78406#issuecomment-578092118
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #78406
+@GrahamcOfBorg build wine wineStaging wineUnstable
