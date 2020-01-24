@@ -1,29 +1,17 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: dont clobber src /w gen code
-Date: Fri, 24 Jan 2020 14:07:52 +0000
-Message-ID: <78414.rc370650455@nixpkgs.nixlore.dev>
-In-Reply-To: <78414.rc370647303@nixpkgs.nixlore.dev>
-References: <78414@nixpkgs.nixlore.dev> <78414.rc370647303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] EmptyEpsilon: 2019.11.01 -> 2020.01.15
+Date: Fri, 24 Jan 2020 14:12:56 +0000
+Message-ID: <78411.r347977798@nixpkgs.nixlore.dev>
+In-Reply-To: <78411@nixpkgs.nixlore.dev>
+References: <78411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78414#discussion_r370650455
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78411#pullrequestreview-347977798
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-> @@ -140,11 +140,8 @@ in ''
->  
->       set -e
->       if [[ -n "$(ls target/build/${crateName}.out)" ]]; then
+Approved.
 
-```sh
-if [[ -n "$(ls target/build/${crateName}.out)" && -e "${libPath}" ]]; then
-  cp -r target/build/${crateName}.out/* $(dirname ${libPath}) #*/
-fi
-```
-
-Basically.
-
-Although there's some quoting I could be fussy about, that seems off topic.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
