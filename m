@@ -1,33 +1,40 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [19.09] signal-desktop: 1.29.6 -> 1.30.0 (backport)
-Date: Fri, 24 Jan 2020 18:57:23 +0000
-Message-ID: <78428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] signal-desktop: add libappindicator-gtk3
+Date: Fri, 24 Jan 2020 18:57:24 +0000
+Message-ID: <78428.patch.1baefff581d5@nixpkgs.nixlore.dev>
+In-Reply-To: <78428@nixpkgs.nixlore.dev>
+References: <78428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78428/commits/1baefff581d5b56b419bb6a918c4cf94e27d1c75
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Would be great if someone could test this on 19.09 in case the new abstractions (like `autoPatchelfHook` behave differently on 19.09). But since both the test and build log seem fine it should most likely not cause any problems.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 17da09c2fad71da876d039e743404a8ec031943f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78428
-base-commit: 554ab637bf7f5ac68cfbf9e6dd6a12b6b459747b
+ .../networking/instant-messengers/signal-desktop/default.nix   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index f646b7793be4..599654ac23d9 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -2,7 +2,7 @@
+ , gnome2, gtk3, atk, at-spi2-atk, cairo, pango, gdk-pixbuf, glib, freetype, fontconfig
+ , dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr, libXcomposite
+ , libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss, nspr, alsaLib
+-, cups, expat, udev, libnotify, libuuid, at-spi2-core
++, cups, expat, udev, libnotify, libuuid, at-spi2-core, libappindicator-gtk3
+ # Unfortunately this also overwrites the UI language (not just the spell
+ # checking language!):
+ , hunspellDicts, spellcheckerLanguage ? null # E.g. "de_DE"
+@@ -37,6 +37,7 @@ let
+     gnome2.GConf
+     gtk3
+     pango
++    libappindicator-gtk3
+     libnotify
+     libuuid
+     libX11
