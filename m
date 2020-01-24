@@ -1,83 +1,41 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 1.29.6 -> 1.30.0
-Date: Fri, 24 Jan 2020 13:47:11 +0000
-Message-ID: <78413.patch.9cf50fa55c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <78413@nixpkgs.nixlore.dev>
-References: <78413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustCrate: dont clobber src /w gen code
+Date: Fri, 24 Jan 2020 13:51:53 +0000
+Message-ID: <78414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78413/commits/9cf50fa55c2d67be4ccea9a9b8c2f15321ca9a13
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78414
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v1.30.0
----
- .../signal-desktop/default.nix                | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+If a crate happened to have a build script that generates a file with
+the name that’s the same with another file in `src/`, this little
+snippet of code would overwrite the source with generated code…
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index bc41b0236274..4358ed8f2019 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,9 +1,8 @@
--{ stdenv, lib, fetchurl, dpkg, wrapGAppsHook
-+{ stdenv, lib, fetchurl, autoPatchelfHook, dpkg, wrapGAppsHook
- , gnome2, gtk3, atk, at-spi2-atk, cairo, pango, gdk-pixbuf, glib, freetype, fontconfig
- , dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr, libXcomposite
- , libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss, nspr, alsaLib
- , cups, expat, systemd, libnotify, libuuid, at-spi2-core, libappindicator-gtk3
--, autoPatchelfHook
- # Unfortunately this also overwrites the UI language (not just the spell
- # checking language!):
- , hunspellDicts, spellcheckerLanguage ? null # E.g. "de_DE"
-@@ -24,7 +23,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.29.6"; # Please backport all updates to the stable channel.
-+  version = "1.30.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -34,7 +33,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1s1rc4kyv0nxz5fy5ia7fflphf3izk80ks71q4wd67k1g9lvcw24";
-+    sha256 = "1gbvna40sc83s7mwip5281yn4bs0k19fj061y0xzwkvh0yk06x3i";
-   };
- 
-   nativeBuildInputs = [
-@@ -88,12 +87,20 @@ in stdenv.mkDerivation rec {
-   dontBuild = true;
-   dontConfigure = true;
-   dontPatchELF = true;
-+  # We need to run autoPatchelf manually with the "no-recurse" option, see
-+  # https://github.com/NixOS/nixpkgs/pull/78413 for the reasons.
-+  dontAutoPatchelf = true;
- 
-   installPhase = ''
-     mkdir -p $out/lib
- 
-     mv usr/share $out/share
--    mv opt/Signal $out/lib
-+    mv opt/Signal $out/lib/Signal
-+
-+    # Note: The following path contains bundled libraries:
-+    # $out/lib/Signal/resources/app.asar.unpacked/node_modules/sharp/vendor/lib/
-+    # We run autoPatchelf with the "no-recurse" option to avoid picking those
-+    # up, but resources/app.asar still requires them.
- 
-     # Symlink to bin
-     mkdir -p $out/bin
-@@ -109,6 +116,8 @@ in stdenv.mkDerivation rec {
-     # Fix the desktop link
-     substituteInPlace $out/share/applications/signal-desktop.desktop \
-       --replace /opt/Signal/signal-desktop $out/bin/signal-desktop
-+
-+    autoPatchelf --no-recurse -- $out/lib/Signal/
-   '';
- 
-   meta = {
+Having looked at the history I failed to find justification for this
+behaviour and since it makes actual crates (rustversion) fail to build,
+this snippet has to go. See ya!
+
+Fixes #78412
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+r? @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78414
+base-commit: ee28f38a4805fe22e37f4eb0a54df09eae43bcc5
