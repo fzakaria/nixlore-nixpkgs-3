@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Merge pull request #78426 from Mic92/tmpfiles
-Date: Fri, 24 Jan 2020 17:22:32 +0000
-Message-ID: <78426.rc370749489@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2020 17:22:43 +0000
+Message-ID: <78426.rc370749553@nixpkgs.nixlore.dev>
 In-Reply-To: <78426.patch.3ef51159639a@nixpkgs.nixlore.dev>
 References: <78426@nixpkgs.nixlore.dev> <78426.patch.3ef51159639a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78426#discussion_r370749489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78426#discussion_r370749553
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,9 @@ Content-Transfer-Encoding: 8bit
 >        "sysctl.d/50-default.conf".source = "${systemd}/example/sysctl.d/50-default.conf";
 >  
 > +      "tmpfiles.d/home.conf".source = "${systemd}/example/tmpfiles.d/home.conf";
+>        "tmpfiles.d/journal-nocow.conf".source = "${systemd}/example/tmpfiles.d/journal-nocow.conf";
+> +      "tmpfiles.d/portables.conf".source = "${systemd}/example/tmpfiles.d/portables.conf";
 
-https://github.com/NixOS/systemd/blob/nixos.v243.4/tmpfiles.d/home.conf
+https://github.com/NixOS/systemd/blob/nixos.v243.4/tmpfiles.d/portables.conf
+
+*Update* fixed link.
