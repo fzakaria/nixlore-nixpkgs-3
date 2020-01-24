@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-telegram-bot: fix vendored urllib patches
-Date: Fri, 24 Jan 2020 22:20:40 +0000
-Message-ID: <78434.c578325007@nixpkgs.nixlore.dev>
-In-Reply-To: <78434@nixpkgs.nixlore.dev>
-References: <78434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digibyte: init at 7.17.2
+Date: Fri, 24 Jan 2020 22:34:33 +0000
+Message-ID: <78152.merged.1579905273@nixpkgs.nixlore.dev>
+In-Reply-To: <78152@nixpkgs.nixlore.dev>
+References: <78152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78434#issuecomment-578325007
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78152
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.python-telegram-bot python37Packages.python-telegram-bot python38Packages.python-telegram-bot
+Merged into master as 6d442b1737d0bf1f705641762f099889f496c827.
