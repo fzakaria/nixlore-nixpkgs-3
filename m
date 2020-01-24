@@ -1,15 +1,16 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sile: v0.9.5.1 -> v0.10.3; adjust build process
-Date: Fri, 24 Jan 2020 14:51:51 +0000
-Message-ID: <77738.c578162097@nixpkgs.nixlore.dev>
-In-Reply-To: <77738@nixpkgs.nixlore.dev>
-References: <77738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 0.8.2 -> 0.8.3
+Date: Fri, 24 Jan 2020 15:35:33 +0000
+Message-ID: <77652.c578180363@nixpkgs.nixlore.dev>
+In-Reply-To: <77652@nixpkgs.nixlore.dev>
+References: <77652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77738#issuecomment-578162097
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77652#issuecomment-578180363
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.10.1 is out upstream. There are no changes that should affect packaging.
+Looks good to me, but can you take a look at #78415?
+We might want these two PRs to be merged together into one, as each one of them seems to have fixes the other doesn't.
