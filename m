@@ -1,15 +1,21 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.8.2 -> 0.8.3
-Date: Fri, 24 Jan 2020 13:59:13 +0000
-Message-ID: <78415.c578140985@nixpkgs.nixlore.dev>
-In-Reply-To: <78415@nixpkgs.nixlore.dev>
-References: <78415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: dont clobber src /w gen code
+Date: Fri, 24 Jan 2020 14:01:22 +0000
+Message-ID: <78414.rc370647303@nixpkgs.nixlore.dev>
+In-Reply-To: <78414.patch.503c13d66eed@nixpkgs.nixlore.dev>
+References: <78414@nixpkgs.nixlore.dev> <78414.patch.503c13d66eed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78415#issuecomment-578140985
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78414#discussion_r370647303
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible duplicate of #77652
+> diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+> @@ -140,11 +140,8 @@ in ''
+>  
+>       set -e
+>       if [[ -n "$(ls target/build/${crateName}.out)" ]]; then
+
+Don't nest two `if` with a single clause each. You can chain conditions inside `[[` with `&&`.
