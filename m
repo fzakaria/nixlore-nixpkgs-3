@@ -1,34 +1,33 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Latest python37Packages.altair fails on build due to urllib test failure
-Date: Fri, 24 Jan 2020 00:43:20 +0000
-Message-ID: <78396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uberwriter: add shared-mime-info to environment and update
+Date: Fri, 24 Jan 2020 00:55:30 +0000
+Message-ID: <78397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78396
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78397
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-On the latest nixpkgs revision 0d97ef510bdc9d66f1023f970be58fdab2eb87fa, building altair fails:
-```
-nix-repl> :b pkgs.python37Packages.altair
-builder for '/nix/store/h5s87k67szlaraffzqlpj1nvrw7drk1a-python3.7-altair-4.0.0.drv' failed with exit code 2; last 10 log lines:
-      raise URLError(err)
-  E   urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
-  =============================== warnings summary ===============================
-  /nix/store/k7iah7fy3hkcavczk413x6c9wiqkqli8-python3.7-ipython-7.10.2/lib/python3.7/site-packages/IPython/paths.py:68
-    /nix/store/k7iah7fy3hkcavczk413x6c9wiqkqli8-python3.7-ipython-7.10.2/lib/python3.7/site-packages/IPython/paths.py:68: UserWarning: IPython parent '/homeless-shelter' is not a writable location, using a temp directory.
-      " using a temp directory.".format(parent))
-  
-  -- Docs: https://docs.pytest.org/en/latest/warnings.html
-  !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-  ========================= 1 warning, 1 error in 7.84s ==========================
-[0 built (1 failed), 122 copied (688.7 MiB), 114.1 MiB DL]
-error: build of '/nix/store/h5s87k67szlaraffzqlpj1nvrw7drk1a-python3.7-altair-4.0.0.drv' failed
-```
+Fixes an issue where you'd be unable to open files, if `xdg.mime.enable = false`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78396
+GitHub: https://github.com/NixOS/nixpkgs/pull/78397
+base-commit: c857a24d2e08da60c1661e857a5595f4e05f14c0
