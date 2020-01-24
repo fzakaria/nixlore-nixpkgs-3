@@ -1,29 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.glances: fix darwin build
-Date: Fri, 24 Jan 2020 10:27:35 +0000
-Message-ID: <78404.rc370565339@nixpkgs.nixlore.dev>
-In-Reply-To: <78404.patch.93dc12a6d89e@nixpkgs.nixlore.dev>
-References: <78404@nixpkgs.nixlore.dev> <78404.patch.93dc12a6d89e@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2020 10:28:06 +0000
+Message-ID: <78404.c578074286@nixpkgs.nixlore.dev>
+In-Reply-To: <78404@nixpkgs.nixlore.dev>
+References: <78404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78404#discussion_r370565339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78404#issuecomment-578074286
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/glances/default.nix b/pkgs/development/python-modules/glances/default.nix
-> @@ -20,19 +20,38 @@ buildPythonPackage rec {
-> [...]
-> +  # scripts a workaround below is still required.
-> +  # Relevant: https://github.com/NixOS/nixpkgs/issues/24693
-> +  makeWrapperArgs = lib.optional stdenv.isDarwin [
-> +    "--set" "DYLD_FRAMEWORK_PATH" "/System/Library/Frameworks"
-> +  ];
->  
->    doCheck = true;
->    checkInputs = [ unittest2 ];
-
-```suggestion
-  checkInputs = [ unittest2  ] ++ lib.optionals stdenv.isDarwin [ psutil ];
-```
+@GrahamcOfBorg build python27Packages.glances python37Packages.glances python38Packages.glances
