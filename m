@@ -1,27 +1,29 @@
-From: "Alex Branham" <alex.branham@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: Update CRAN and bioconductor packages
-Date: Fri, 24 Jan 2020 02:29:10 +0000
-Message-ID: <78400.patch.e206c3755032@nixpkgs.nixlore.dev>
-In-Reply-To: <78400@nixpkgs.nixlore.dev>
-References: <78400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxus: init at 0.19
+Date: Fri, 24 Jan 2020 02:44:30 +0000
+Message-ID: <78264.rc370453551@nixpkgs.nixlore.dev>
+In-Reply-To: <78264.patch.57092f7ef17a@nixpkgs.nixlore.dev>
+References: <78264@nixpkgs.nixlore.dev> <78264.patch.57092f7ef17a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78400/commits/e206c375503266e23ff66b9dc078cd499b2edc53
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78264#discussion_r370453551
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/bioc-packages.nix |   14 +-
- pkgs/development/r-modules/cran-packages.nix | 3468 +++++++++---------
- pkgs/development/r-modules/default.nix       |   23 -
- 3 files changed, 1760 insertions(+), 1745 deletions(-)
+> diff --git a/pkgs/applications/graphics/fluxus/default.nix b/pkgs/applications/graphics/fluxus/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    libsndfile
+> +    libtiff
+> +    ode
+> +    openal
+> +    openssl
+> +    zlib
+> +  ];
+> +  libPath = stdenv.lib.concatStringsSep " " (map (l: l.out + "/lib") libs);
 
-[nixlore: this patch is 1832790 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e206c375503266e23ff66b9dc078cd499b2edc53.patch
+```suggestion
+  libPath = stdenv.lib.makeLibraryPath libs;
+```
