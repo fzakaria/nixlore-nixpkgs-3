@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
-Date: Fri, 24 Jan 2020 21:10:02 +0000
-Message-ID: <75210.rc370843228@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2020 21:34:46 +0000
+Message-ID: <75210.rc370852682@nixpkgs.nixlore.dev>
 In-Reply-To: <75210.rc370843012@nixpkgs.nixlore.dev>
 References: <75210@nixpkgs.nixlore.dev> <75210.rc370843012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r370843228
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r370852682
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl3;
 > +    platforms = platforms.linux;
 
-issue seems to be an upstream issue:
-```
-/build/source/test/view/set_symmetric_difference.cpp:324:1: internal compiler error: in output_constructor_regular_field, at varasm.c:5207
-  324 | }
-      | ^
-```
+> if you don't want to troubleshoot aarch issues
+
+But issue is in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/range-v3/default.nix
+This can be fixed if maintainer of range-v3 disable tests for aarch64
