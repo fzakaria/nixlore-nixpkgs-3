@@ -1,72 +1,67 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] luaPackages.digestif: scm1 -> 0.2-1
-Date: Fri, 24 Jan 2020 19:27:31 +0000
-Message-ID: <78432.patch.5365e3650da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] luaPackages.linenoise: init at 0.9-1
+Date: Fri, 24 Jan 2020 19:27:32 +0000
+Message-ID: <78432.patch.bc07d117f2ce@nixpkgs.nixlore.dev>
 In-Reply-To: <78432@nixpkgs.nixlore.dev>
 References: <78432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78432/commits/5365e3650da6127118bf26febd23dd71ca72d9e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78432/commits/bc07d117f2ce6156ddc4b383d9ec94ef714d4dda
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it's a released package so no need to specify the manifest anymore.
 ---
- maintainers/scripts/luarocks-packages.csv     |  2 +-
- .../lua-modules/generated-packages.nix        | 22 +++++--------------
- 2 files changed, 7 insertions(+), 17 deletions(-)
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 25 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 526a928438d2..49ebf3e5b422 100644
+index 49ebf3e5b422..f9b74b279e8f 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -11,7 +11,7 @@ compat53,,,,,vcunat
- coxpcall,,,1.17.0-1,,
- cqueues,,,,,vcunat
- cyrussasl,,,,,vcunat
--digestif,,http://luarocks.org/dev,,lua5_3,
-+digestif,,,,lua5_3,
- dkjson,,,,,
- fifo,,,,,
- http,,,,,vcunat
+@@ -18,6 +18,7 @@ http,,,,,vcunat
+ inspect,,,,,
+ ldoc,,,,,
+ lgi,,,,,
++linenoise,,,,,
+ ljsyscall,,,,lua5_1,lblasc
+ lpeg,,,,,vyp
+ lpeg_patterns,,,,,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 4cff22a8d41c..2a70baf8d3ce 100644
+index 2a70baf8d3ce..d1e72b41cdd5 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -266,28 +266,18 @@ cyrussasl = buildLuarocksPackage {
- };
- digestif = buildLuarocksPackage {
-   pname = "digestif";
--  version = "scm-1";
--
--  knownRockspec = (fetchurl {
--    url    = http://luarocks.org/dev/digestif-scm-1.rockspec;
--    sha256 = "18rixbni4hmrmh3qj3vpjbsphzdvchswajphc9ysm52ccpyzh687";
--  }).outPath;
--
--  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
--  "url": "git://github.com/astoff/digestif",
--  "rev": "51c321f1b68b77f648fa6adf356de48925f69fe0",
--  "date": "2019-06-08T15:03:33+02:00",
--  "sha256": "1c9cl81vfzirc325wipdy992yn20b8xv8nqzl5mdhyz8zfp84hs7",
--  "fetchSubmodules": true
--}
-- '') ["date"]) ;
-+  version = "0.2-1";
- 
-+  src = fetchurl {
-+    url    = mirror://luarocks/digestif-0.2-1.src.rock;
-+    sha256 = "03blpj5lxlhmxa4hnj21sz7sc84g96igbc7r97yb2smmlbyq8hxd";
-+  };
-   disabled = (luaOlder "5.3");
-   propagatedBuildInputs = [ lua lpeg dkjson ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/astoff/digestif/";
--    description = "Code analyzer for TeX.";
-+    description = "A code analyzer for TeX";
-     license = {
-       fullName = "MIT";
+@@ -402,6 +402,31 @@ lgi = buildLuarocksPackage {
      };
+   };
+ };
++linenoise = buildLuarocksPackage {
++  pname = "linenoise";
++  version = "0.9-1";
++
++  knownRockspec = (fetchurl {
++    url    = mirror://luarocks/linenoise-0.9-1.rockspec;
++    sha256 = "0wic8g0d066pj9k51farsvcdbnhry2hphvng68w9k4lh0zh45yg4";
++  }).outPath;
++
++  src = fetchurl {
++    url    = https://github.com/hoelzro/lua-linenoise/archive/0.9.tar.gz;
++    sha256 = "177h6gbq89arwiwxah9943i8hl5gvd9wivnd1nhmdl7d8x0dn76c";
++  };
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/hoelzro/lua-linenoise";
++    description = "A binding for the linenoise command line library";
++    license = {
++      fullName = "MIT/X11";
++    };
++  };
++};
+ ljsyscall = buildLuarocksPackage {
+   pname = "ljsyscall";
+   version = "0.12-1";
