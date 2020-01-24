@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] light: 1.2 -> 1.2.1
-Date: Fri, 24 Jan 2020 10:06:37 +0000
-Message-ID: <78374.r347852747@nixpkgs.nixlore.dev>
-In-Reply-To: <78374@nixpkgs.nixlore.dev>
-References: <78374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frama-c: 19.1 -> 20.0
+Date: Fri, 24 Jan 2020 10:08:50 +0000
+Message-ID: <78384.r347854038@nixpkgs.nixlore.dev>
+In-Reply-To: <78384@nixpkgs.nixlore.dev>
+References: <78384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78374#pullrequestreview-347852747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78384#pullrequestreview-347854038
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,12 +15,13 @@ Content-Transfer-Encoding: 8bit
 Approved.
 
 diff LGTM
+gui launches fine
 
 ```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/78374
+[4 built, 25 copied (1045.1 MiB), 194.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78384
 1 package built:
-light
+framac
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
