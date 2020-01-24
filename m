@@ -1,13 +1,13 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
-Date: Fri, 24 Jan 2020 15:30:50 +0000
-Message-ID: <78373.rc370693767@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jan 2020 15:44:51 +0000
+Message-ID: <78373.rc370701189@nixpkgs.nixlore.dev>
 In-Reply-To: <78373.rc370636791@nixpkgs.nixlore.dev>
 References: <78373@nixpkgs.nixlore.dev> <78373.rc370636791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r370693767
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r370701189
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >          type = types.str;
 >        };
 
-Yes, we use the buildkite directory to store some gc roots that are used for Continuous Delivery. We could change to a ReadWriteDirectory, but I don't think `DynamicUser` is really set up for communication with the outside world.
+Our approach to CD is arguably horrible by abusing this.
