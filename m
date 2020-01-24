@@ -1,69 +1,15 @@
-From: "sjau" <github.com@sjau.ch>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: 0.8.2 -> 0.8.3
-Date: Fri, 24 Jan 2020 13:54:45 +0000
-Message-ID: <78415.patch.88de34b160ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 0.8.2 -> 0.8.3
+Date: Fri, 24 Jan 2020 13:59:13 +0000
+Message-ID: <78415.c578140985@nixpkgs.nixlore.dev>
 In-Reply-To: <78415@nixpkgs.nixlore.dev>
 References: <78415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78415/commits/88de34b160cec2915cb8ee4f5cd08542874eeaa6
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78415#issuecomment-578140985
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index ae72aad6c077..738171bb5ec8 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -56,6 +56,22 @@ let
-         substituteInPlace ./config/zfs-build.m4       --replace "\$sysconfdir/init.d"     "$out/etc/init.d"
-         substituteInPlace ./etc/zfs/Makefile.am       --replace "\$(sysconfdir)"          "$out/etc"
-         substituteInPlace ./cmd/zed/Makefile.am       --replace "\$(sysconfdir)"          "$out/etc"
-+
-+        substituteInPlace ./contrib/initramfs/hooks/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/hooks" "$out/usr/share/initramfs-tools/hooks"
-+        substituteInPlace ./contrib/initramfs/Makefile.am \
-+          --replace "/usr/share/initramfs-tools" "$out/usr/share/initramfs-tools"
-+        substituteInPlace ./contrib/initramfs/scripts/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts" "$out/usr/share/initramfs-tools/scripts"
-+        substituteInPlace ./contrib/initramfs/scripts/local-top/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts/local-top" "$out/usr/share/initramfs-tools/scripts/local-top"
-+        substituteInPlace ./contrib/initramfs/scripts/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts" "$out/usr/share/initramfs-tools/scripts"
-+        substituteInPlace ./contrib/initramfs/scripts/local-top/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts/local-top" "$out/usr/share/initramfs-tools/scripts/local-top"
-+        substituteInPlace ./etc/systemd/system/Makefile.am \
-+          --replace '$(DESTDIR)$(systemdunitdir)' "$out"'$(DESTDIR)$(systemdunitdir)'
-+
-         substituteInPlace ./etc/systemd/system/zfs-share.service.in \
-           --replace "/bin/rm " "${coreutils}/bin/rm "
- 
-@@ -163,9 +179,9 @@ in {
-     # incompatibleKernelVersion = "4.20";
- 
-     # this package should point to the latest release.
--    version = "0.8.2";
-+    version = "0.8.3";
- 
--    sha256 = "0miax0h2wg4b2kn8n93804faajy2n1sh25knyy2hg3k77nlr4pni";
-+    sha256 = "0viql8rnqr32diapkpdsrwm6xj8vw5vi4dk2x2m7s7g0q2zdkahw";
-   };
- 
-   zfsUnstable = common {
-@@ -173,9 +189,9 @@ in {
-     # incompatibleKernelVersion = "4.19";
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "0.8.2";
-+    version = "0.8.3";
- 
--    sha256 = "0miax0h2wg4b2kn8n93804faajy2n1sh25knyy2hg3k77nlr4pni";
-+    sha256 = "0viql8rnqr32diapkpdsrwm6xj8vw5vi4dk2x2m7s7g0q2zdkahw";
-     isUnstable = true;
-   };
- }
+Possible duplicate of #77652
