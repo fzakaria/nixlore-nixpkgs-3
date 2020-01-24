@@ -1,25 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2p: init at 0.7.0
-Date: Fri, 24 Jan 2020 09:39:29 +0000
-Message-ID: <77981.rc370543933@nixpkgs.nixlore.dev>
-In-Reply-To: <77981.patch.7e8804127125@nixpkgs.nixlore.dev>
-References: <77981@nixpkgs.nixlore.dev> <77981.patch.7e8804127125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfizz: init at unstable-2020-01-19
+Date: Fri, 24 Jan 2020 09:41:46 +0000
+Message-ID: <78039.r347838832@nixpkgs.nixlore.dev>
+In-Reply-To: <78039@nixpkgs.nixlore.dev>
+References: <78039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77981#discussion_r370543933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78039#pullrequestreview-347838832
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -187,6 +187,8 @@ in {
->  
->    argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
->  
-> +  aria2p = callPackage ../development/python-modules/aria2p { inherit (pkgs) aria2; };
+Approved.
 
-you'll want the poetry from the top-level package set
-```suggestion
-  aria2p = callPackage ../development/python-modules/aria2p { inherit (pkgs) aria2 poetry; };
+diff LGTM
+
 ```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78039
+1 package built:
+sfizz
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
