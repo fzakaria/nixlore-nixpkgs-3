@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg does not work out of the box on Intel GMA 3150 graphics
-Date: Tue, 21 Jan 2020 18:26:04 +0000
-Message-ID: <75014.c576814767@nixpkgs.nixlore.dev>
-In-Reply-To: <75014@nixpkgs.nixlore.dev>
-References: <75014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnnl: init at 1.1.2
+Date: Fri, 24 Jan 2020 04:23:20 +0000
+Message-ID: <74893.c577985479@nixpkgs.nixlore.dev>
+In-Reply-To: <74893@nixpkgs.nixlore.dev>
+References: <74893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75014#issuecomment-576814767
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74893#issuecomment-577985479
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/more-than-a-week-trying-to-run-any-de-or-wm-on-my-i686-old-notebook-can-someone-help-me-please/5580/7
+@jonringer I'd like to tentatively claim that all code review comments have been addressed.  When you get a chance would you mind taking a look?
