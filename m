@@ -1,84 +1,85 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.azure-storage-file-share: init at 12.0.0
-Date: Fri, 24 Jan 2020 03:19:52 +0000
-Message-ID: <78401.patch.160159c4ea51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.pyhcl: init at 0.4.0
+Date: Fri, 24 Jan 2020 03:19:53 +0000
+Message-ID: <78401.patch.d59401b7193f@nixpkgs.nixlore.dev>
 In-Reply-To: <78401@nixpkgs.nixlore.dev>
 References: <78401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78401/commits/160159c4ea5154793bc6f8238fd12beb54748fbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78401/commits/d59401b7193f81b70142ca4715d7aec9499316e6
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-storage-file-share/default.nix      | 45 +++++++++++++++++++
+ .../python-modules/pyhcl/default.nix          | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-storage-file-share/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhcl/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
+diff --git a/pkgs/development/python-modules/pyhcl/default.nix b/pkgs/development/python-modules/pyhcl/default.nix
 new file mode 100644
-index 000000000000..78950d2971e8
+index 000000000000..e409282980d6
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/pyhcl/default.nix
+@@ -0,0 +1,46 @@
 +{ buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, isPy3k
 +, lib
 +
 +# pythonPackages
-+, azure-core
-+, cryptography
-+, msrest
-+, futures
++, coverage
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "azure-storage-file-share";
-+  version = "12.0.0";
++  pname = "pyhcl";
++  version = "0.4.0";
 +  disabled = !isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "15f5vk3vd2amggqqznx186raak9wgr57j0l1p9qa62kcl10bs9lg";
++  src = fetchFromGitHub {
++    owner = "virtuald";
++    repo = pname;
++    rev = version;
++    sha256 = "09kwm3digbwn3kmbk76jswxgwfcfchik6cfa2xbhjanh4xs893hs";
 +  };
 +
-+  propagatedBuildInputs = [
-+    azure-core
-+    cryptography
-+    msrest
++  # https://github.com/virtuald/pyhcl/blob/51a7524b68fe21e175e157b8af931016d7a357ad/setup.py#L64
++  configurePhase = ''
++    echo '__version__ = "${version}"' > ./src/hcl/version.py
++  '';
++
++  checkInputs = [
++    coverage
++    pytest
 +  ];
 +
-+  # requires checkout from monorepo
-+  doCheck = false;
-+  pythonImportsCheck = [
-+    "azure.core"
-+    "azure.storage"
-+  ];
++  # https://github.com/virtuald/pyhcl/blob/51a7524b68fe21e175e157b8af931016d7a357ad/tests/run_tests.sh#L4
++  checkPhase = ''
++    coverage run --source hcl -m pytest tests
++  '';
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure File Share Storage Client Library for Python";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    license = licenses.mit;
++    description = "HCL is a configuration language. pyhcl is a python parser for it";
++    homepage = "https://github.com/virtuald/pyhcl";
++    license = licenses.mpl20;
 +    maintainers = with maintainers; [
 +      kamadorueda
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f854138ba16..e1bd47648f04 100644
+index e1bd47648f04..c0f46503d692 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -312,6 +312,8 @@ in {
+@@ -2256,6 +2256,8 @@ in {
  
-   azure-storage-file = callPackage ../development/python-modules/azure-storage-file { };
+   python-ly = callPackage ../development/python-modules/python-ly {};
  
-+  azure-storage-file-share = callPackage ../development/python-modules/azure-storage-file-share { };
++  pyhcl = callPackage ../development/python-modules/pyhcl { };
 +
-   azure-storage-queue = callPackage ../development/python-modules/azure-storage-queue { };
+   pyhepmc = callPackage ../development/python-modules/pyhepmc { };
  
-   azure-mgmt-nspkg = callPackage ../development/python-modules/azure-mgmt-nspkg { };
+   pytest = if isPy3k then self.pytest_5 else self.pytest_4;
