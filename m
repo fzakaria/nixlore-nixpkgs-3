@@ -1,67 +1,37 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] luaPackages.linenoise: init at 0.9-1
-Date: Fri, 24 Jan 2020 19:27:32 +0000
-Message-ID: <78432.patch.bc07d117f2ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] luarocks-nix: fix generation when missing license
+Date: Fri, 24 Jan 2020 19:27:33 +0000
+Message-ID: <78432.patch.2edf9a03325f@nixpkgs.nixlore.dev>
 In-Reply-To: <78432@nixpkgs.nixlore.dev>
 References: <78432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78432/commits/bc07d117f2ce6156ddc4b383d9ec94ef714d4dda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78432/commits/2edf9a03325f0b29a217900af9785a6bfee9e5cf
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+vstruct rockspec doesnt contain a license, which made luarocks-nix
+crash. Bump luarocks nix to fix this.
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
+ pkgs/development/tools/misc/luarocks/luarocks-nix.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 49ebf3e5b422..f9b74b279e8f 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -18,6 +18,7 @@ http,,,,,vcunat
- inspect,,,,,
- ldoc,,,,,
- lgi,,,,,
-+linenoise,,,,,
- ljsyscall,,,,lua5_1,lblasc
- lpeg,,,,,vyp
- lpeg_patterns,,,,,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 2a70baf8d3ce..d1e72b41cdd5 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -402,6 +402,31 @@ lgi = buildLuarocksPackage {
-     };
+diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
+index 21611f05579b..57f200fd0fcb 100644
+--- a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
++++ b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
+@@ -4,9 +4,9 @@ luarocks.overrideAttrs(old: {
+   version = "2019-09-07";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+-    repo = "luarocks";
+-    rev = "fa7c367bcdad36768db5f19fd4fcdd9681a14429";
+-    sha256 = "0kziwfw5gqq5xsckl7qf9wasaiy8rp42h5qrcnjx07qp47a9ldx7";
++    repo = "luarocks-nix";
++    rev = "73b8772e56fd39dfffda9e3b13e9eb31e93d5cde";
++    sha256 = "00jgshygw439pbaxg7yph3ijia6nid9r1br416wdbyl5wqhlhm1y";
    };
- };
-+linenoise = buildLuarocksPackage {
-+  pname = "linenoise";
-+  version = "0.9-1";
-+
-+  knownRockspec = (fetchurl {
-+    url    = mirror://luarocks/linenoise-0.9-1.rockspec;
-+    sha256 = "0wic8g0d066pj9k51farsvcdbnhry2hphvng68w9k4lh0zh45yg4";
-+  }).outPath;
-+
-+  src = fetchurl {
-+    url    = https://github.com/hoelzro/lua-linenoise/archive/0.9.tar.gz;
-+    sha256 = "177h6gbq89arwiwxah9943i8hl5gvd9wivnd1nhmdl7d8x0dn76c";
-+  };
-+
-+  disabled = (luaOlder "5.1");
-+  propagatedBuildInputs = [ lua ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/hoelzro/lua-linenoise";
-+    description = "A binding for the linenoise command line library";
-+    license = {
-+      fullName = "MIT/X11";
-+    };
-+  };
-+};
- ljsyscall = buildLuarocksPackage {
-   pname = "ljsyscall";
-   version = "0.12-1";
+   patches = [
+     ./darwin-3.1.3.patch
