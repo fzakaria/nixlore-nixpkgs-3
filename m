@@ -1,19 +1,21 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] vvvvvv: init at 2.3-git-2a514b2
-Date: Fri, 24 Jan 2020 03:39:31 +0000
-Message-ID: <78319.r347738338@nixpkgs.nixlore.dev>
-In-Reply-To: <78319@nixpkgs.nixlore.dev>
-References: <78319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.fluidasserts: 20.1.28253 -> 20.1.33141
+Date: Fri, 24 Jan 2020 03:39:44 +0000
+Message-ID: <78401.c577978862@nixpkgs.nixlore.dev>
+In-Reply-To: <78401@nixpkgs.nixlore.dev>
+References: <78401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319#pullrequestreview-347738338
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78401#issuecomment-577978862
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> is there a way one could add tests that require network connectivity ?
 
-I tried it on NixOS, game works great!
+If the connectivity is local, then yes. If you need the internet, no; that would hinder reproducibility of the builds.
 
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+> what happens if my package depends on OS things like postgresql etc ? can I add them to propagatedBuildInputs ?
+
+If you need the postgres libraries, that would be a build input. If you want call something like `psql` at runtime, then that would be done with wrapping the executables. If you wanted postgres to be called while just being a "module", then you need to patch the source code so it calls the executable directly.
