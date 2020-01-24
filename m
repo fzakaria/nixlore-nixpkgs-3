@@ -1,15 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-13_x: 13.6.0 -> 13.7.0
-Date: Fri, 24 Jan 2020 10:12:12 +0000
-Message-ID: <78394.c578068716@nixpkgs.nixlore.dev>
-In-Reply-To: <78394@nixpkgs.nixlore.dev>
-References: <78394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrains.*: 2019.3.x -> 2019.3.x+1
+Date: Fri, 24 Jan 2020 10:13:22 +0000
+Message-ID: <78357.r347856615@nixpkgs.nixlore.dev>
+In-Reply-To: <78357@nixpkgs.nixlore.dev>
+References: <78357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78394#issuecomment-578068716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78357#pullrequestreview-347856615
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nodejs-13_x nodejs-slim-13_x
+Approved.
+
+diff LGTM
+was able to open pycharm fine
+
+```
+[33 built, 1 copied (349.3 MiB), 347.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/78357
+12 package built:
+jetbrains.clion jetbrains.datagrip jetbrains.goland jetbrains.idea-community jetbrains.idea-ultimate jetbrains.jdk jetbrains.phpstorm jetbrains.pycharm-community jetbrains.pycharm-professional jetbrains.rider jetbrains.ruby-mine jetbrains.webstorm
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
