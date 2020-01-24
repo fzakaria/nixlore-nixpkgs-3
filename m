@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sphinx: 2.2.2 -> 2.3.1
-Date: Fri, 24 Jan 2020 20:51:47 +0000
-Message-ID: <78425.c578296697@nixpkgs.nixlore.dev>
-In-Reply-To: <78425@nixpkgs.nixlore.dev>
-References: <78425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Lua for sile
+Date: Fri, 24 Jan 2020 20:52:29 +0000
+Message-ID: <78432.c578297012@nixpkgs.nixlore.dev>
+In-Reply-To: <78432@nixpkgs.nixlore.dev>
+References: <78432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78425#issuecomment-578296697
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78432#issuecomment-578297012
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, please target staging branch as this causes >1000 rebuilds
+@teto could you point me to where did my Pulseaudio Lua module got generated? I didn't find it in the diff other then in the csv file...
