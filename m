@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.09] signal-desktop: 1.29.6 -> 1.30.0 (backport)
-Date: Fri, 24 Jan 2020 18:57:46 +0000
-Message-ID: <78428.c578256512@nixpkgs.nixlore.dev>
-In-Reply-To: <78428@nixpkgs.nixlore.dev>
-References: <78428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-containers: add missing kubelet dependency for container systemd services
+Date: Fri, 24 Jan 2020 19:00:05 +0000
+Message-ID: <78313.closed.1579892405@nixpkgs.nixlore.dev>
+In-Reply-To: <78313@nixpkgs.nixlore.dev>
+References: <78313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78428#issuecomment-578256512
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78313
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test signal-desktop
+Closed without merging.
