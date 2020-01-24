@@ -1,32 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pantalaimon: init at 0.4
-Date: Fri, 24 Jan 2020 21:06:55 +0000
-Message-ID: <78226.rc370842185@nixpkgs.nixlore.dev>
-In-Reply-To: <78226.patch.acc89e85818e@nixpkgs.nixlore.dev>
-References: <78226@nixpkgs.nixlore.dev> <78226.patch.acc89e85818e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.glances: fix darwin build
+Date: Fri, 24 Jan 2020 21:09:12 +0000
+Message-ID: <78404.r348225733@nixpkgs.nixlore.dev>
+In-Reply-To: <78404@nixpkgs.nixlore.dev>
+References: <78404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78226#discussion_r370842185
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78404#pullrequestreview-348225733
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    prompt_toolkit
-> +  ] ++ lib.optional enableDbusUi [
-> +      dbus-python
-> +      notify2
-> +      pygobject3
-> +      pydbus
-> +  ];
-> +
+Approved.
 
-This may fix darwin build, please try it.
-```suggestion
+I cannot test Darwin changes (that's why I didn't reply yet, but as maintainer I probably should do it anyway) but the diff LGTM.
 
-  __darwinAllowLocalNetworking =true;
-  
-```
+So basically ACK (once squashed) and my thanks to the reviewers :)
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
