@@ -1,28 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 1.29.6 -> 1.30.0
-Date: Fri, 24 Jan 2020 16:58:04 +0000
-Message-ID: <78413.c578213462@nixpkgs.nixlore.dev>
-In-Reply-To: <78413@nixpkgs.nixlore.dev>
-References: <78413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: resync with upstream unit file
+Date: Fri, 24 Jan 2020 17:08:34 +0000
+Message-ID: <78360.rc370743417@nixpkgs.nixlore.dev>
+In-Reply-To: <78360.rc370116890@nixpkgs.nixlore.dev>
+References: <78360@nixpkgs.nixlore.dev> <78360.rc370116890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78413#issuecomment-578213462
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78360#discussion_r370743417
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe you can remove the bundled library before the patching hook runs.
-And it would use the system library.
+> diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
+> @@ -64,32 +64,38 @@ in {
+> [...]
+>          Type = "simple";
+>          User = "caddy";
+>          Group = "caddy";
+> -        Restart = "on-failure";
+> -        StartLimitInterval = 86400;
+> -        StartLimitBurst = 5;
+> +        Restart = "on-abnormal";
+> +        StartLimitIntervalSec = 14400;
 
-Considered doing this but it seems a bit dangerous to me. There could be problems due to incompatible versions (should normally not be a problem, but who knows...), we would need to add a lot (didn't count them, maybe it wouldn't be that bad) of libraries, and most importantly `resources/app.asar` (which we cannot simply patch) contains references like this one:
-```
-"libpangocairo-1.0.so":{"link":"node_modules/sharp/vendor/lib/libpangocairo-1.0.so.0.4200.4"}
-```
-which makes me assume that we cannot simply delete these files (but it might fallback to the system-libraries).
-
-Anyway, I had a look at `pkgs/build-support/setup-hooks/auto-patchelf.sh` and decided to use the `no-recourse` option for now to avoid adding and patching those libraries.
-
-That solution seems to work well so far as we mainly need to patch `signal-desktop`. But I'm open to PRs if someone finds a better solution.
-
-@GrahamcOfBorg test signal-desktop
+It won't help our SSL issue, but it's still useful to get the defaults from upstream.
