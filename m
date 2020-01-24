@@ -1,41 +1,44 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heaptrack: wrap with wrapQtAppsHook
-Date: Fri, 24 Jan 2020 20:07:34 +0000
-Message-ID: <78435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heaptrack: wrap with wrapQtAppsHook
+Date: Fri, 24 Jan 2020 20:07:35 +0000
+Message-ID: <78435.patch.30c2ac9efa64@nixpkgs.nixlore.dev>
+In-Reply-To: <78435@nixpkgs.nixlore.dev>
+References: <78435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78435/commits/30c2ac9efa641df286dab9ebdc5c27e107e84673
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes:
-```
-$  heaptrack_gui 
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-zsh: abort (core dumped)  heaptrack_gui
-```
-Please backport to 19.09.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78435
-base-commit: 07eb21ceaf7a709f3602dd755604b1ce5c53bcdf
+ pkgs/development/tools/profiling/heaptrack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/profiling/heaptrack/default.nix b/pkgs/development/tools/profiling/heaptrack/default.nix
+index 5aaf3d436ded..1e52c0e95c0a 100644
+--- a/pkgs/development/tools/profiling/heaptrack/default.nix
++++ b/pkgs/development/tools/profiling/heaptrack/default.nix
+@@ -1,10 +1,10 @@
+ {
+-  stdenv, fetchFromGitHub, cmake, extra-cmake-modules,
++  lib, mkDerivation, fetchFromGitHub, cmake, extra-cmake-modules,
+   zlib, boost, libunwind, elfutils, sparsehash,
+   qtbase, kio, kitemmodels, threadweaver, kconfigwidgets, kcoreaddons, kdiagram
+ }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "heaptrack";
+   version = "1.1.0";
+ 
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     qtbase kio kitemmodels threadweaver kconfigwidgets kcoreaddons kdiagram
+   ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Heap memory profiler for Linux";
+     homepage = https://github.com/KDE/heaptrack;
+     license = licenses.lgpl21Plus;
