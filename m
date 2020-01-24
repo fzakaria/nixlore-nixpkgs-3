@@ -1,22 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Merge pull request #78426 from Mic92/tmpfiles
-Date: Fri, 24 Jan 2020 17:35:31 +0000
-Message-ID: <78426.c578227056@nixpkgs.nixlore.dev>
-In-Reply-To: <78426@nixpkgs.nixlore.dev>
-References: <78426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
+Date: Fri, 24 Jan 2020 17:35:59 +0000
+Message-ID: <78373.rc370755284@nixpkgs.nixlore.dev>
+In-Reply-To: <78373.rc370636791@nixpkgs.nixlore.dev>
+References: <78373@nixpkgs.nixlore.dev> <78373.rc370636791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78426#issuecomment-578227056
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r370755284
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Would it be worth having some sort of test which asserts that all of the tmpfiles provided by systemd are either installed or explicitly rejected?
-> > 
-> > 
-> > Yes, but I am not quite sure how to implement that in a smart way.
-> 
-> Can't we do something similar as done with `systemd.packages`?
+> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+> @@ -44,7 +45,7 @@ in
+>        };
+>  
+>        dataDir = mkOption {
+> -        default = "/var/lib/buildkite-agent";
+> +        default = "/var/lib/buildkite-agent-${name}";
+>          description = "The workdir for the agent";
+>          type = types.str;
+>        };
 
-Right, this uses `runCommand`. I would leave this out of the scope of this pr, since we could backport this fix.
+Well, I'd recommend using some post-build-hook on the global nix-daemon to sign and upload to a binary cache, but hmm… I can understand you can't change this that quick.
+
+Still, what about defaulting to use `DynamicUser=true`, and `StateDirectory=buidlkite-agent-${name}`, and only use a system-wide user if both a `user` attribute and that `dataDir` attribute is set?
