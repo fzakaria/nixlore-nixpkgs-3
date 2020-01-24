@@ -1,29 +1,33 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: Update CRAN and bioconductor packages
-Date: Fri, 24 Jan 2020 19:14:12 +0000
-Message-ID: <78400.c578262340@nixpkgs.nixlore.dev>
-In-Reply-To: <78400@nixpkgs.nixlore.dev>
-References: <78400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.llfuse: darwin support, use in borgbackup
+Date: Fri, 24 Jan 2020 19:15:18 +0000
+Message-ID: <78429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78400#issuecomment-578262340
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78429
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build finished, looks ok to me.
+###### Motivation for this change
 
-On Fri, Jan 24, 2020, 7:06 AM Peter Simons <notifications@github.com> wrote:
+Enabling `borg mount` on macOS
 
-> Test builds are running at
-> https://hydra.nixos.org/jobset/nixpkgs/r-updates.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/78400?email_source=notifications&email_token=AC24ZCPGXOQ3JVT2QAOQ5TTQ7LKWBA5CNFSM4KLACUZ2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOEJ2S4FI#issuecomment-578104853>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AC24ZCOEMULJRE3ONMCVSWLQ7LKWBANCNFSM4KLACUZQ>
-> .
->
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78429
+base-commit: f56ca2599d9f7ea9b7cae2a97f6cce41d96b664e
