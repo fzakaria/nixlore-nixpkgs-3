@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iputils: Increase the priority to avoid collisions with inetutils
-Date: Fri, 24 Jan 2020 13:04:26 +0000
-Message-ID: <78408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iputils: Increase the priority to avoid collisions with inetutils
+Date: Fri, 24 Jan 2020 13:04:27 +0000
+Message-ID: <78408.patch.f4135f37d549@nixpkgs.nixlore.dev>
+In-Reply-To: <78408@nixpkgs.nixlore.dev>
+References: <78408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78408/commits/f4135f37d54928bb66e530463a898463bd6ba519
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,21 @@ likely prefer iputils anyway).
 Current collisions:
 collision between `/nix/store/...-iputils-20190709/bin/ping' and `/nix/store/...-inetutils-1.9.4/bin/ping'
 collision between `/nix/store/...-iputils-20190709/share/man/man8/tftpd.8.gz' and `/nix/store/...-inetutils-1.9.4/share/man/man8/tftpd.8.gz'
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78408
-base-commit: 93c7301338ac1eaf7ad7b687fa477aa86790628f
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 870723e5afbc..17147075c020 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16257,7 +16257,8 @@ in
+ 
+   iproute_mptcp = callPackage ../os-specific/linux/iproute/mptcp.nix { };
+ 
+-  iputils = callPackage ../os-specific/linux/iputils { };
++  iputils = hiPrio (callPackage ../os-specific/linux/iputils { });
++  # hiPrio for collisions with inetutils (ping and tftpd.8.gz)
+ 
+   iptables = iptables-legacy;
+   iptables-legacy = callPackage ../os-specific/linux/iptables { };
