@@ -1,33 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uberwriter: add shared-mime-info to environment and update
-Date: Fri, 24 Jan 2020 00:55:30 +0000
-Message-ID: <78397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uberwriter: add shared-mime-info to environment
+Date: Fri, 24 Jan 2020 00:55:31 +0000
+Message-ID: <78397.patch.97e9a3fdd420@nixpkgs.nixlore.dev>
+In-Reply-To: <78397@nixpkgs.nixlore.dev>
+References: <78397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78397/commits/97e9a3fdd4203c5dd4dde7553dcd4a978f03be39
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes an issue where you'd be unable to open files, if `xdg.mime.enable = false`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78397
-base-commit: c857a24d2e08da60c1661e857a5595f4e05f14c0
+ pkgs/applications/editors/uberwriter/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/uberwriter/default.nix b/pkgs/applications/editors/uberwriter/default.nix
+index ac3fb920da05..7fbc762730f1 100644
+--- a/pkgs/applications/editors/uberwriter/default.nix
++++ b/pkgs/applications/editors/uberwriter/default.nix
+@@ -2,7 +2,7 @@
+ , wrapGAppsHook, pkgconfig, desktop-file-utils
+ , appstream-glib, pythonPackages, glib, gobject-introspection
+ , gtk3, webkitgtk, glib-networking, gnome3, gspell, texlive
+-, haskellPackages}:
++, shared-mime-info, haskellPackages}:
+ 
+ let
+   pythonEnv = pythonPackages.python.withPackages(p: with p;
+@@ -41,6 +41,7 @@ in stdenv.mkDerivation rec {
+       --prefix PYTHONPATH : "$out/lib/python${pythonEnv.pythonVersion}/site-packages/"
+       --prefix PATH : "${texliveDist}/bin"
+       --prefix PATH : "${haskellPackages.pandoc-citeproc}/bin"
++      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
+     )
+   '';
+ 
