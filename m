@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.loguru: 0.4.0 -> 0.4.1
-Date: Sat, 25 Jan 2020 10:35:40 +0000
-Message-ID: <78462.c578395354@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2020 10:42:24 +0000
+Message-ID: <78462.c578395754@nixpkgs.nixlore.dev>
 In-Reply-To: <78462@nixpkgs.nixlore.dev>
 References: <78462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78462#issuecomment-578395354
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78462#issuecomment-578395754
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.aria2p
+Wow, that was quick :) thanks in advance.
