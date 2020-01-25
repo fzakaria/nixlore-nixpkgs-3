@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irqbalance: systemd service config aligned with upstream
-Date: Sat, 25 Jan 2020 02:29:25 +0000
-Message-ID: <78448.c578368300@nixpkgs.nixlore.dev>
-In-Reply-To: <78448@nixpkgs.nixlore.dev>
-References: <78448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2020.01.15 -> 2020.01.24
+Date: Sat, 25 Jan 2020 03:02:51 +0000
+Message-ID: <78433.r348306673@nixpkgs.nixlore.dev>
+In-Reply-To: <78433@nixpkgs.nixlore.dev>
+References: <78433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78448#issuecomment-578368300
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78433#pullrequestreview-348306673
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@snicket2100 would you mind, modifying the package to install the package to `$out/lib/systemd/system` and use the `systemd.packages` so that we use the upstream service directly? You can also use `sed` to fix up the path in the ExecStart line.
+Approved.
+
+Checked changelog, upstream commits and upstream diff sanity.
+
+Indeed previous versions of `youtube-dl` are broken for me on YouTube, and this fixes it.
+
+Merging.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
