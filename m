@@ -1,39 +1,68 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/networkd: add vrfConfig option for netdevs, add simple test
-Date: Sat, 25 Jan 2020 17:00:51 +0000
-Message-ID: <78476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/networkd: add `vrfConfig` option to netdevs
+Date: Sat, 25 Jan 2020 17:00:52 +0000
+Message-ID: <78476.patch.bc130855a7d6@nixpkgs.nixlore.dev>
+In-Reply-To: <78476@nixpkgs.nixlore.dev>
+References: <78476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78476/commits/bc130855a7d683618157362cb83fdf42caa5cb1a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR consists of two changes:
-
-* ``add `vrfConfig` option to netdevs``: This change adds the `VRF.Table` option to netdev units in networkd. Although this affects just one option, I figured that this might still be helpful e.g. for accessibility and to point users to further resources about VRFs from our manual.
-
-* `add test for VRF configurations`: This change adds a VM test which setups a small network where a VM communicates with other machines through a VRF. I decided to add this for two reasons:
-    * As I didn't find too many resources about VRFs, I figured that this might be helpful for some people to get started (IMHO many VM-tests also serve as some kind of usage example).
-    * On a Linux 5.4-kernel I had some issues with VRFs as it wasn't possible to SSH to an IP which is routed through the VRF. I think that such a test may help us to catch such regressions e.g. when updating the default kernel.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78476
-base-commit: ad3f0d9829119b611350a9be1c226fb625f1f310
+ nixos/modules/system/boot/networkd.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 56a9d6b11380..a684238a2ada 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -55,6 +55,11 @@ let
+     (assertMacAddress "MACAddress")
+   ];
+ 
++  checkVRF = checkUnitConfig "VRF" [
++    (assertOnlyFields [ "Table" ])
++    (assertMinimum "Table" 0)
++  ];
++
+   # NOTE The PrivateKey directive is missing on purpose here, please
+   # do not add it to this list. The nix store is world-readable let's
+   # refrain ourselves from providing a footgun.
+@@ -349,6 +354,21 @@ let
+       '';
+     };
+ 
++    vrfConfig = mkOption {
++      default = {};
++      example = { Table = 2342; };
++      type = types.addCheck (types.attrsOf unitOption) checkVRF;
++      description = ''
++        Each attribute in this set specifies an option in the
++        <literal>[VRF]</literal> section of the unit. See
++        <citerefentry><refentrytitle>systemd.netdev</refentrytitle>
++        <manvolnum>5</manvolnum></citerefentry> for details.
++        A detailed explanation about how VRFs work can be found in the
++        <link xlink:href="https://www.kernel.org/doc/Documentation/networking/vrf.txt">kernel
++        docs</link>.
++      '';
++    };
++
+     wireguardConfig = mkOption {
+       default = {};
+       example = {
+@@ -844,6 +864,11 @@ let
+             [Xfrm]
+             ${attrsToSection def.xfrmConfig}
+ 
++          ''}
++          ${optionalString (def.vrfConfig != { }) ''
++            [VRF]
++            ${attrsToSection def.vrfConfig}
++
+           ''}
+           ${optionalString (def.wireguardConfig != { }) ''
+             [WireGuard]
