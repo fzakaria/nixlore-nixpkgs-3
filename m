@@ -1,24 +1,15 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] ghc: update 8.10.1 pre-release to rc1
-Date: Sat, 25 Jan 2020 14:24:52 +0000
-Message-ID: <78466.c578410374@nixpkgs.nixlore.dev>
-In-Reply-To: <78466@nixpkgs.nixlore.dev>
-References: <78466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg_original: 9c -> 9d
+Date: Sat, 25 Jan 2020 14:26:35 +0000
+Message-ID: <78201.merged.1579962395@nixpkgs.nixlore.dev>
+In-Reply-To: <78201@nixpkgs.nixlore.dev>
+References: <78201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78466#issuecomment-578410374
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78201
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point! Let me see...
-
-On 1/25/20, Dennis Gosnell <notifications@github.com> wrote:
-> @ggreif Could you target the `haskell-updates` branch for this instead of
-> `master`?
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/78466#issuecomment-578410266
+Merged into master as 10331439a8ddd82424f2f3e3d03efa5dfdc419af.
