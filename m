@@ -1,15 +1,17 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grass: Fails to build with "MySQL includes directory [...] does not exist." on NixOS 19.09
-Date: Fri, 24 Jan 2020 14:47:56 +0000
-Message-ID: <72772.c578160443@nixpkgs.nixlore.dev>
-In-Reply-To: <72772@nixpkgs.nixlore.dev>
-References: <72772@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
+Date: Sat, 25 Jan 2020 04:35:59 +0000
+Message-ID: <72828.c578376199@nixpkgs.nixlore.dev>
+In-Reply-To: <72828@nixpkgs.nixlore.dev>
+References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72772#issuecomment-578160443
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-578376199
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grass now builds successfully both on master and in release-19.09. There is still an error when running it, but that doesn't seem to be related to the build error?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/steps-towards-even-more-pr-automation/5634/1
