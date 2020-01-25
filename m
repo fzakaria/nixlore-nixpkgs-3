@@ -1,111 +1,36 @@
-From: "GRBurst" <GRBurst@protonmail.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/amdgpu-fan: init
-Date: Sat, 25 Jan 2020 16:40:07 +0000
-Message-ID: <78474.patch.1c789b1c29bc@nixpkgs.nixlore.dev>
-In-Reply-To: <78474@nixpkgs.nixlore.dev>
-References: <78474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dart: 2.0.0 -> 2.7.1 (stable) + 2.0.0 -> 2.8.0-dev.10.0 (dev)
+Date: Sat, 25 Jan 2020 16:57:56 +0000
+Message-ID: <78475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78474/commits/1c789b1c29bc5eac120f22b4421ab3c1e39848f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78475
 X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/hardware/amdgpu-fan.nix  | 73 +++++++++++++++++++
- 2 files changed, 74 insertions(+)
- create mode 100644 nixos/modules/services/hardware/amdgpu-fan.nix
+###### Motivation for this change
+I recently built an app using `flutter`. I ran into multiple issues, one being that the current version of `dart` in nixos is not compatible with the newest `flutter` version. Currently, adding support for `flutter` is discussed in this issue #36759 and it looks promising to get added into the nixos ecosystem :-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6734929b9d4e..40de4ae3e8d8 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -332,6 +332,7 @@
-   ./services/games/terraria.nix
-   ./services/hardware/acpid.nix
-   ./services/hardware/actkbd.nix
-+  ./services/hardware/amdgpu-fan.nix
-   ./services/hardware/bluetooth.nix
-   ./services/hardware/bolt.nix
-   ./services/hardware/brltty.nix
-diff --git a/nixos/modules/services/hardware/amdgpu-fan.nix b/nixos/modules/services/hardware/amdgpu-fan.nix
-new file mode 100644
-index 000000000000..5bdff6b2bfc1
---- /dev/null
-+++ b/nixos/modules/services/hardware/amdgpu-fan.nix
-@@ -0,0 +1,73 @@
-+{ config, lib, pkgs, ... }:
-+with lib;
-+
-+let
-+  cfg = config.services.amdgpu-fan;
-+  pkg = pkgs.amdgpu-fan;
-+  amdgpuFanConfigFile = pkgs.writeText "amdgpu-fan.yml" ''
-+    # speed matrix
-+    # -[temp(*C), speed(0-100%)]
-+    ${cfg.speed_matrix}
-+
-+    # optional list of cards
-+    ${cfg.cards}
-+  '';
-+
-+in
-+{
-+
-+  options.services.amdgpu-fan = {
-+    enable = mkEnableOption "Python daemon for controlling the fans on amdgpu cards";
-+
-+    speed_matrix = mkOption {
-+      type = types.lines;
-+      default = ''
-+        - [0, 0]
-+        - [40, 30]
-+        - [60, 50]
-+        - [80, 100]
-+      '';
-+      example = ''
-+        - [0, 0]
-+        - [20, 20]
-+        - [40, 60]
-+        - [60, 100]
-+      '';
-+      description = ''
-+            Define fan speed for different temperatures using a speed matrix
-+      '';
-+    };
-+
-+    cards = mkOption {
-+      type = types.lines;
-+      default = "";
-+      example = ''
-+        cards:
-+        - card0
-+      '';
-+      description = ''
-+            Define cards that can be controlled. This can be any card returned from:
-+            `ls /sys/class/drm | grep "^card[[:digit:]]$"`
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+
-+    environment.systemPackages = [ pkg ];
-+    environment.etc."amdgpu-fan.yml".source = amdgpuFanConfigFile;
-+
-+    systemd.services.amdgpu-fan =  {
-+      description = "amdgpu fan controller";
-+      wantedBy = [ "default.target" ];
-+      serviceConfig = {
-+        ExecStart = "${pkg}/bin/amdgpu-fan";
-+        Restart = "always";
-+      };
-+      restartTriggers = [ amdgpuFanConfigFile ];
-+    };
-+
-+  };
-+}
-+
-+
+In order to be able to build the app, I had to update the dart version. There is another issue complaining about the old version of dart in #78183 and another pull request which is outdated again #60607
+
+Please do not hesitate to reply, since I would be happy having this updated in the nixos packages.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78475
+base-commit: d25ac92fe52f37dff75cfe919b0b73ba22c3ee67
