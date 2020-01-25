@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: Fix plugin url and hash
-Date: Sat, 25 Jan 2020 09:48:41 +0000
-Message-ID: <78257.c578392424@nixpkgs.nixlore.dev>
-In-Reply-To: <78257@nixpkgs.nixlore.dev>
-References: <78257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unoconv: fixing sha256
+Date: Sat, 25 Jan 2020 09:57:52 +0000
+Message-ID: <78460.merged.1579946272@nixpkgs.nixlore.dev>
+In-Reply-To: <78460@nixpkgs.nixlore.dev>
+References: <78460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78257#issuecomment-578392424
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78460
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 Hm, your system is trying to build the old version with the new hash, for some reason...
+Merged into master as fdb5f5d827adfc7394823704226a0849c2a30d3c.
