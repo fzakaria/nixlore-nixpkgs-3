@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sile: v0.9.5.1 -> v0.10.3; adjust build process
-Date: Sat, 25 Jan 2020 20:09:40 +0000
-Message-ID: <77738.c578438860@nixpkgs.nixlore.dev>
-In-Reply-To: <77738@nixpkgs.nixlore.dev>
-References: <77738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-wlrobs: 20191008 -> 20200111
+Date: Sat, 25 Jan 2020 21:00:07 +0000
+Message-ID: <77565.rc370955692@nixpkgs.nixlore.dev>
+In-Reply-To: <77565.patch.f0baa13bec31@nixpkgs.nixlore.dev>
+References: <77565@nixpkgs.nixlore.dev> <77565.patch.f0baa13bec31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77738#issuecomment-578438860
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77565#discussion_r370955692
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/applications/video/obs-studio/wlrobs.nix b/pkgs/applications/video/obs-studio/wlrobs.nix
+> @@ -5,28 +5,33 @@
+> [...]
+>  
+>    installPhase = ''
+>      mkdir -p $out/share/obs/obs-plugins/wlrobs/bin/64bit
+>      cp ./libwlrobs.so $out/share/obs/obs-plugins/wlrobs/bin/64bit/
+>    '';
+>  
+> +  mesonFlags = [
+> +    "-Duse_dmabuf=${if dmabufSupport then "true" else "false"}"
+
+What does this do, and why do we default it to off?
