@@ -1,15 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
-Date: Sat, 25 Jan 2020 21:56:14 +0000
-Message-ID: <75210.c578446460@nixpkgs.nixlore.dev>
-In-Reply-To: <75210@nixpkgs.nixlore.dev>
-References: <75210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: add tests
+Date: Sat, 25 Jan 2020 22:03:19 +0000
+Message-ID: <75117.c578446921@nixpkgs.nixlore.dev>
+In-Reply-To: <75117@nixpkgs.nixlore.dev>
+References: <75117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#issuecomment-578446460
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75117#issuecomment-578446921
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to k1.1.5 based on v1.9.8
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/108
