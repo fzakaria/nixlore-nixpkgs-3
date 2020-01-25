@@ -1,15 +1,17 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxus: init at 0.19
-Date: Sat, 25 Jan 2020 20:39:51 +0000
-Message-ID: <78264.c578441172@nixpkgs.nixlore.dev>
-In-Reply-To: <78264@nixpkgs.nixlore.dev>
-References: <78264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Lua for sile
+Date: Sat, 25 Jan 2020 20:41:17 +0000
+Message-ID: <78432.c578441265@nixpkgs.nixlore.dev>
+In-Reply-To: <78432@nixpkgs.nixlore.dev>
+References: <78432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78264#issuecomment-578441172
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78432#issuecomment-578441265
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review!
+> If you don't beat me to it, I will prepare sthg next week.
+
+What do you mean by "beat me to it" and "sthg"? I noticed you still didn't merge here the pulseaudio and perhaps other updates to lua's generated package set right?
