@@ -1,27 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PBIS AD login integration
-Date: Sat, 25 Jan 2020 12:50:54 +0000
-Message-ID: <78351.rc370931906@nixpkgs.nixlore.dev>
-In-Reply-To: <78351.patch.e5bafdb33516@nixpkgs.nixlore.dev>
-References: <78351@nixpkgs.nixlore.dev> <78351.patch.e5bafdb33516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mill: 0.5.6 -> 0.6.0
+Date: Sat, 25 Jan 2020 12:59:24 +0000
+Message-ID: <78465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78351#discussion_r370931906
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78465
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/pbis.nix b/nixos/modules/services/security/pbis.nix
-> @@ -0,0 +1,148 @@
-> [...]
-> +      postStart = with cfg.domainJoin; ''
-> +        ${pbis}/bin/pbis-status | grep "Unknown" >/dev/null && {
-> +          ${pbis}/bin/domainjoin-cli join ${toString extraOptions} \
-> +            ${escapeShellArg domain} \
-> +            ${escapeShellArg userName} \
-> +            ${optionalString (passwordPath != null) "$(cat ${passwordPath})"} \
-> +            >/dev/null 2>&1 || true
-> +            # ^ignore errors: pbis's stateful behavior (change PAM module and conf) cause some errors
+###### Motivation for this change
 
-Is there any indication in return code we could use to differentiate expected errors as opposed to detrimental errors?
+###### Things done
+
+- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ x] Ensured that relevant documentation is up to date
+- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78465
+base-commit: 1ee3c7b405f669dea3328f71249e7ef74823fc09
