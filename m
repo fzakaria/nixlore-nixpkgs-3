@@ -1,33 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.loguru: 0.4.0 -> 0.4.1
-Date: Sat, 25 Jan 2020 10:20:48 +0000
-Message-ID: <78462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.loguru: 0.4.0 -> 0.4.1
+Date: Sat, 25 Jan 2020 10:20:49 +0000
+Message-ID: <78462.patch.c6e8760b4a2e@nixpkgs.nixlore.dev>
+In-Reply-To: <78462@nixpkgs.nixlore.dev>
+References: <78462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78462/commits/c6e8760b4a2eb64cfe2c6b9fdc758bbdc12ab349
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/78459
-cc: @sjau
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78462
-base-commit: 4f99a64db4c1d991e910a2a055e655b2a3c7c1b7
+ pkgs/development/python-modules/loguru/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/loguru/default.nix b/pkgs/development/python-modules/loguru/default.nix
+index ceb9f841a461..c12084f008ec 100644
+--- a/pkgs/development/python-modules/loguru/default.nix
++++ b/pkgs/development/python-modules/loguru/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "loguru";
+-  version = "0.4.0";
++  version = "0.4.1";
+   
+   disabled = isPy27;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d5ddf363b7e0e562652f283f74a89bf35601baf16b70f2cd2736a2f8c6638748";
++    sha256 = "a6101fd435ac89ba5205a105a26a6ede9e4ddbb4408a6e167852efca47806d11";
+   };
+ 
+   checkInputs = [ pytestCheckHook colorama ];
+ 
+   disabledTests = [ "test_time_rotation_reopening" "test_file_buffering" ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ "test_rotation_and_retention" "test_rotation_and_retention_timed_file" "test_renaming" ];
++    ++ stdenv.lib.optionals stdenv.isDarwin [ "test_rotation_and_retention" "test_rotation_and_retention_timed_file" "test_renaming" "test_await_complete_inheritance" ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/Delgan/loguru;
