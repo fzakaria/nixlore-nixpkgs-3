@@ -1,31 +1,36 @@
-From: "Jean-Philippe Braun" <eon@patapon.info>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-postfix-exporter: fix typo
-Date: Sat, 25 Jan 2020 15:03:57 +0000
-Message-ID: <78469.patch.a63f916b879e@nixpkgs.nixlore.dev>
-In-Reply-To: <78469@nixpkgs.nixlore.dev>
-References: <78469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heaptrack: use wrapQtAppsHook
+Date: Sat, 25 Jan 2020 15:05:19 +0000
+Message-ID: <78470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78469/commits/a63f916b879eb4fd1fbbb5b361afd86e726ab797
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78470
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/postfix.nix        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-index f40819e826b0..d50564717eaf 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-@@ -74,7 +74,7 @@ in
-                                           then "--systemd.slice ${cfg.systemd.slice}"
-                                           else "--systemd.unit ${cfg.systemd.unit}")
-           ++ optional (cfg.systemd.enable && (cfg.systemd.journalPath != null))
--                       "--systemd.jounal_path ${cfg.systemd.journalPath}"
-+                       "--systemd.journal_path ${cfg.systemd.journalPath}"
-           ++ optional (!cfg.systemd.enable) "--postfix.logfile_path ${cfg.logfilePath}")}
-       '';
-     };
+This fixes
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78470
+base-commit: 6e6c16f90e318dc6994c502185ca930ff6e5603a
