@@ -1,33 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin: fix build on darwin
-Date: Sat, 25 Jan 2020 08:22:00 +0000
-Message-ID: <78454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin: fix build on darwin
+Date: Sat, 25 Jan 2020 08:22:01 +0000
+Message-ID: <78454.patch.d47671b9f6a8@nixpkgs.nixlore.dev>
+In-Reply-To: <78454@nixpkgs.nixlore.dev>
+References: <78454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78454/commits/d47671b9f6a826e00d88e6e9f107ad0a28e09b8c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes https://github.com/NixOS/nixpkgs/issues/76986
-cc: @wereHamster
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78454
-base-commit: f56ca2599d9f7ea9b7cae2a97f6cce41d96b664e
+ pkgs/applications/blockchains/bitcoin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
+index 2fa8ea6467c1..c1143f898e28 100644
+--- a/pkgs/applications/blockchains/bitcoin.nix
++++ b/pkgs/applications/blockchains/bitcoin.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, autoreconfHook, openssl, db48, boost, zeromq, rapidcheck
++{ stdenv, fetchurl, pkgconfig, autoreconfHook, openssl, db48, boost, zeromq, rapidcheck, hexdump
+ , zlib, miniupnpc, qtbase ? null, qttools ? null, wrapQtAppsHook ? null, utillinux, python3, qrencode, libevent
+ , withGui }:
+ 
+@@ -31,6 +31,7 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs =
+     [ pkgconfig autoreconfHook ]
++    ++ optional stdenv.isDarwin hexdump
+     ++ optional withGui wrapQtAppsHook;
+   buildInputs = [ openssl db48 boost zlib zeromq
+                   miniupnpc libevent]
+@@ -75,7 +76,6 @@ in stdenv.mkDerivation rec {
+     homepage = http://www.bitcoin.org/;
+     maintainers = with maintainers; [ roconnor AndersonTorres ];
+     license = licenses.mit;
+-    # bitcoin needs hexdump to build, which doesn't seem to build on darwin at the moment.
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
