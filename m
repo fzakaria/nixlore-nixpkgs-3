@@ -1,40 +1,27 @@
-From: =?utf-8?q?Ferry_J=C3=A9r=C3=A9mie?= <ferryjeremie@free.fr>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guake needs locale, not gettext for i18n
-Date: Sat, 25 Jan 2020 15:08:03 +0000
-Message-ID: <78471.patch.6cdfdf8a651a@nixpkgs.nixlore.dev>
-In-Reply-To: <78471@nixpkgs.nixlore.dev>
-References: <78471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] ghc: update 8.10.1 pre-release to rc1
+Date: Sat, 25 Jan 2020 15:29:15 +0000
+Message-ID: <78466.c578415533@nixpkgs.nixlore.dev>
+In-Reply-To: <78466@nixpkgs.nixlore.dev>
+References: <78466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78471/commits/6cdfdf8a651a6c7593d215475b062106cdd835d6
-X-GitHub-Login: mothsART
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78466#issuecomment-578415533
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/guake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sorry for that, I had a slight confusion with the remotes on my side,
+which made me panic a bit. Now I know how to fix such a situation for
+sure. Keeping learning.
 
-diff --git a/pkgs/applications/misc/guake/default.nix b/pkgs/applications/misc/guake/default.nix
-index d403ddc8b26c..df0dcb51b819 100644
---- a/pkgs/applications/misc/guake/default.nix
-+++ b/pkgs/applications/misc/guake/default.nix
-@@ -1,7 +1,7 @@
- { stdenv
- , fetchFromGitHub
- , python3
--, gettext
-+, locale
- , gobject-introspection
- , wrapGAppsHook
- , gtk3
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-   strictDeps = false;
- 
-   nativeBuildInputs = [
--    gettext
-+    locale
-     gobject-introspection
-     wrapGAppsHook
-     python3.pkgs.pip
+Thanks for the constructive feedback!
+
+On 1/25/20, Peter Simons <notifications@github.com> wrote:
+> Please dont just close the PR. This issue could have been fixed.
+>
+> --
+> You are receiving this because you were mentioned.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/78466#issuecomment-578412962
