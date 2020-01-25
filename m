@@ -1,83 +1,111 @@
 From: "GRBurst" <GRBurst@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.amdgpu-fan: init at 0.0.6
-Date: Sat, 25 Jan 2020 16:40:06 +0000
-Message-ID: <78474.patch.464f70750480@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/amdgpu-fan: init
+Date: Sat, 25 Jan 2020 16:40:07 +0000
+Message-ID: <78474.patch.1c789b1c29bc@nixpkgs.nixlore.dev>
 In-Reply-To: <78474@nixpkgs.nixlore.dev>
 References: <78474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78474/commits/464f70750480f7ac047ea955d77c198b23341af3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78474/commits/1c789b1c29bc5eac120f22b4421ab3c1e39848f3
 X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amdgpu-fan/default.nix     | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/amdgpu-fan/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/hardware/amdgpu-fan.nix  | 73 +++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/amdgpu-fan.nix
 
-diff --git a/pkgs/development/python-modules/amdgpu-fan/default.nix b/pkgs/development/python-modules/amdgpu-fan/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6734929b9d4e..40de4ae3e8d8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -332,6 +332,7 @@
+   ./services/games/terraria.nix
+   ./services/hardware/acpid.nix
+   ./services/hardware/actkbd.nix
++  ./services/hardware/amdgpu-fan.nix
+   ./services/hardware/bluetooth.nix
+   ./services/hardware/bolt.nix
+   ./services/hardware/brltty.nix
+diff --git a/nixos/modules/services/hardware/amdgpu-fan.nix b/nixos/modules/services/hardware/amdgpu-fan.nix
 new file mode 100644
-index 000000000000..7ddce4a08453
+index 000000000000..5bdff6b2bfc1
 --- /dev/null
-+++ b/pkgs/development/python-modules/amdgpu-fan/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, numpy, pyyaml, setuptools }:
++++ b/nixos/modules/services/hardware/amdgpu-fan.nix
+@@ -0,0 +1,73 @@
++{ config, lib, pkgs, ... }:
++with lib;
 +
-+buildPythonPackage rec {
-+  pname = "amdgpu-fan";
-+  version = "0.0.6";
++let
++  cfg = config.services.amdgpu-fan;
++  pkg = pkgs.amdgpu-fan;
++  amdgpuFanConfigFile = pkgs.writeText "amdgpu-fan.yml" ''
++    # speed matrix
++    # -[temp(*C), speed(0-100%)]
++    ${cfg.speed_matrix}
 +
-+  src = fetchFromGitHub {
-+    owner = "chestm007";
-+    repo = pname;
-+    rev = version;
-+    sha512 = "33bqbg6hp4y0pa5nc4jwk4dfsip48p14kdd3jvbww5bf4wn4z3acqzzcrszrx1yc5gmn3744hg49a1fv67mqncn3nl9kp6hmlnwv0lb";
-+  };
-+
-+  doCheck = false;
-+
-+  propagatedBuildInputs = [ numpy pyyaml ];
-+  buildInputs = [ setuptools ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py --replace 'PROJECTVERSION' '${version}'
++    # optional list of cards
++    ${cfg.cards}
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "Python controller for amdgpu fan";
-+    homepage = "https://github.com/chestm007/amdgpu-fan";
-+    maintainers = with maintainers; [ grburst ];
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
++in
++{
++
++  options.services.amdgpu-fan = {
++    enable = mkEnableOption "Python daemon for controlling the fans on amdgpu cards";
++
++    speed_matrix = mkOption {
++      type = types.lines;
++      default = ''
++        - [0, 0]
++        - [40, 30]
++        - [60, 50]
++        - [80, 100]
++      '';
++      example = ''
++        - [0, 0]
++        - [20, 20]
++        - [40, 60]
++        - [60, 100]
++      '';
++      description = ''
++            Define fan speed for different temperatures using a speed matrix
++      '';
++    };
++
++    cards = mkOption {
++      type = types.lines;
++      default = "";
++      example = ''
++        cards:
++        - card0
++      '';
++      description = ''
++            Define cards that can be controlled. This can be any card returned from:
++            `ls /sys/class/drm | grep "^card[[:digit:]]$"`
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++    environment.systemPackages = [ pkg ];
++    environment.etc."amdgpu-fan.yml".source = amdgpuFanConfigFile;
++
++    systemd.services.amdgpu-fan =  {
++      description = "amdgpu fan controller";
++      wantedBy = [ "default.target" ];
++      serviceConfig = {
++        ExecStart = "${pkg}/bin/amdgpu-fan";
++        Restart = "always";
++      };
++      restartTriggers = [ amdgpuFanConfigFile ];
++    };
++
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0679f2ddd73b..f897b5152ca0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -764,6 +764,8 @@ in
- 
-   alttab = callPackage ../tools/X11/alttab { };
- 
-+  amdgpu-fan = with python3Packages; toPythonApplication amdgpu-fan;
 +
-   amule = callPackage ../tools/networking/p2p/amule { };
- 
-   amuleDaemon = appendToName "daemon" (amule.override {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 677973d1a618..060f57f6346d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -147,6 +147,8 @@ in {
- 
-   alerta-server = callPackage ../development/python-modules/alerta-server { };
- 
-+  amdgpu-fan = callPackage ../development/python-modules/amdgpu-fan { };
 +
-   androguard = callPackage ../development/python-modules/androguard { };
- 
-   phonenumbers = callPackage ../development/python-modules/phonenumbers { };
