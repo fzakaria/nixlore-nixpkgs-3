@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
-Date: Sat, 25 Jan 2020 04:35:59 +0000
-Message-ID: <72828.c578376199@nixpkgs.nixlore.dev>
-In-Reply-To: <72828@nixpkgs.nixlore.dev>
-References: <72828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dnscrypt-proxy2 service: init
+Date: Sat, 25 Jan 2020 13:32:47 +0000
+Message-ID: <72815.rc370933715@nixpkgs.nixlore.dev>
+In-Reply-To: <72815.rc368727444@nixpkgs.nixlore.dev>
+References: <72815@nixpkgs.nixlore.dev> <72815.rc368727444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-578376199
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72815#discussion_r370933715
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -585,7 +585,7 @@
+>    ./services/networking/dhcpd.nix
+>    ./services/networking/dnscache.nix
+>    ./services/networking/dnschain.nix
+> -  ./services/networking/dnscrypt-proxy.nix
 
-https://discourse.nixos.org/t/steps-towards-even-more-pr-automation/5634/1
+Shouldn't that be done via an import in dnscrypt-proxy2.nix?
