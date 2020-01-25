@@ -1,17 +1,17 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] ghc: update 8.10.1 pre-release to rc1
-Date: Sat, 25 Jan 2020 14:50:26 +0000
-Message-ID: <78466.c578412297@nixpkgs.nixlore.dev>
-In-Reply-To: <78466@nixpkgs.nixlore.dev>
-References: <78466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.llfuse: darwin support, use in borgbackup
+Date: Sat, 25 Jan 2020 14:52:31 +0000
+Message-ID: <78429.r348329295@nixpkgs.nixlore.dev>
+In-Reply-To: <78429@nixpkgs.nixlore.dev>
+References: <78429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78466#issuecomment-578412297
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78429#pullrequestreview-348329295
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ggreif Could you target the `haskell-updates` branch for this instead of `master`?
+Approved.
 
-#78468 @cdepillabout
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
