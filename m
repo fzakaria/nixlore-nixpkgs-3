@@ -1,19 +1,41 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati_unfree: don't build with kernel 4.14
-Date: Thu, 16 Jan 2020 01:46:41 +0000
-Message-ID: <36802.c574942097@nixpkgs.nixlore.dev>
-In-Reply-To: <36802@nixpkgs.nixlore.dev>
-References: <36802@nixpkgs.nixlore.dev>
+Subject: Re: package request: flutter
+Date: Sat, 25 Jan 2020 17:00:22 +0000
+Message-ID: <36759.c578422986@nixpkgs.nixlore.dev>
+In-Reply-To: <36759@nixpkgs.nixlore.dev>
+References: <36759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36802#issuecomment-574942097
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36759#issuecomment-578422986
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it happens, I did plow through getting this to build with 4.19 a month or two ago ... and then ordered a new GPU anyway a few weeks later, so never got around to making a PR!  :-/
+I came across this issue and ran into more issues, especially because the nixos `dart` version is not compatible with the `flutter` version.
 
-The raw commits are here if you want to take a look: https://github.com/jerith666/nixpkgs/compare/ed2a4a8d19e...e2f91a8cc89
+For anyone interested, I was able to successfully build a small `flutter` app using this `default.nix`:
+```nix
+{ }:
 
-I'd be more than happy if you wanted to rebase, cleanup, and make a PR out of them!
+let
+
+  projectName = "MyApp";
+
+  pkgs = import <nixpkgs> { };
+  flutterPkgs = (import (builtins.fetchTarball "https://github.com/babariviere/nixpkgs/archive/flutter-init.tar.gz")  {});
+  dartPkgs    = (import (builtins.fetchTarball "https://github.com/GRBurst/nixpkgs/archive/dart.tar.gz")              {});
+in
+  pkgs.stdenv.mkDerivation {
+    name = "${projectName}";
+    buildInputs = with pkgs; [
+      flutterPkgs.flutter
+      dartPkgs.dart
+      android-studio
+      git
+    ];
+
+    shellHook=''
+      echo -e "\e[0;32mWelcome to ${projectName} Development\e[m"
+    '';
+  }
