@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Lua for sile
-Date: Sat, 25 Jan 2020 20:41:17 +0000
-Message-ID: <78432.c578441265@nixpkgs.nixlore.dev>
-In-Reply-To: <78432@nixpkgs.nixlore.dev>
-References: <78432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xfce: use sessionPackages
+Date: Sat, 25 Jan 2020 20:48:21 +0000
+Message-ID: <78421.r348344718@nixpkgs.nixlore.dev>
+In-Reply-To: <78421@nixpkgs.nixlore.dev>
+References: <78421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78432#issuecomment-578441265
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78421#pullrequestreview-348344718
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you don't beat me to it, I will prepare sthg next week.
+Approved.
 
-What do you mean by "beat me to it" and "sthg"? I noticed you still didn't merge here the pulseaudio and perhaps other updates to lua's generated package set right?
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
