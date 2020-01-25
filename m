@@ -1,77 +1,66 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] date: init at v2.4.1
-Date: Sat, 25 Jan 2020 09:28:16 +0000
-Message-ID: <78458.patch.1aec384e7e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <78458@nixpkgs.nixlore.dev>
-References: <78458@nixpkgs.nixlore.dev>
+Subject: Flexget 3.1.11 causing crash
+Date: Sat, 25 Jan 2020 09:28:49 +0000
+Message-ID: <78459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78458/commits/1aec384e7e8c93e06df4973c10dd35046735f89e
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78459
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/date/default.nix | 38 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/date/default.nix
+**Describe the bug**
+I just tried to update my system today. It updated Flexget from 3.0.31 to 3.1.11. Installation went smooth but flexget ultimatively crashes when running.
 
-diff --git a/pkgs/development/libraries/date/default.nix b/pkgs/development/libraries/date/default.nix
-new file mode 100644
-index 000000000000..e4bef0fc3ddc
---- /dev/null
-+++ b/pkgs/development/libraries/date/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, fetchpatch
-+, cmake, ninja, curl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "date";
-+  version = "unstable-2019-01-16";
-+
-+  src = fetchFromGitHub {
-+    owner = "HowardHinnant";
-+    repo = "date";
-+    rev = "9a0ee2542848ab8625984fc8cdbfb9b5414c0082";
-+    sha256 = "0yxsn0hj22n61bjywysxqgfv7hj5xvsl6isma95fl8xrimpny083";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/HowardHinnant/date/pull/538.patch";
-+      sha256 = "0k06a73jsdhpl293q2s51hr0ziyczfz3j7b13w36x2wppm6n71z5";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake ninja ];
-+
-+  buildInputs = [ curl ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_TZ_LIB=true"
-+    "-DBUILD_SHARED_LIBS=true"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/HowardHinnant/date";
-+    description = "A date and time library based on the C++11/14/17 <chrono> header";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a07b8bd8ee7..f995b8dc8975 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11190,6 +11190,8 @@ in
-     kerberos = if stdenv.isFreeBSD then libheimdal else kerberos;
-   };
- 
-+  date = callPackage ../development/libraries/date {  };
-+
-   # Make bdb5 the default as it is the last release under the custom
-   # bsd-like license
-   db = db5;
+**To Reproduce**
+Steps to reproduce the behavior:
+
+1. Install flexget
+2. Configure it
+3. Run it
+
+**Expected behavior**
+No crash
+
+**Actual behavior**
+```
+TypeError: opt() got an unexpected keyword argument 'colors'
+Traceback (most recent call last):
+  File "/nix/store/srkk4yrh8qmgbma8pghxbnbds7di854f-FlexGet-3.1.11/lib/python3.7/site-packages/flexget/task.py", line 521, in __run_plugin
+    result = method(*args, **kwargs)
+  File "/nix/store/srkk4yrh8qmgbma8pghxbnbds7di854f-FlexGet-3.1.11/lib/python3.7/site-packages/flexget/event.py", line 20, in __call__
+    return self.func(*args, **kwargs)
+  File "/nix/store/srkk4yrh8qmgbma8pghxbnbds7di854f-FlexGet-3.1.11/lib/python3.7/site-packages/flexget/plugins/filter/quality.py", line 34, in on_task_filter
+    entry.reject('%s does not match quality requirement %s' % (entry['quality'], reqs))
+  File "/nix/store/srkk4yrh8qmgbma8pghxbnbds7di854f-FlexGet-3.1.11/lib/python3.7/site-packages/flexget/entry.py", line 174, in reject
+    self.run_hooks('reject', reason=reason, **kwargs)
+  File "/nix/store/srkk4yrh8qmgbma8pghxbnbds7di854f-FlexGet-3.1.11/lib/python3.7/site-packages/flexget/entry.py", line 102, in run_hooks
+    func(self, **kwargs)
+  File "/nix/store/srkk4yrh8qmgbma8pghxbnbds7di854f-FlexGet-3.1.11/lib/python3.7/site-packages/flexget/plugins/operate/verbose.py", line 32, in verbose_details
+    task_logger.opt(colors=True).verbose(f"{act.log_markup}: {{}}", msg)
+TypeError: opt() got an unexpected keyword argument 'colors'
+```
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.97, NixOS, 20.03.git.88de34b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(hyper): `""`
+ - channels(root): `"nixos-20.03pre200231.7827d3f4497"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78459
