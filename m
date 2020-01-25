@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebank: 5.2.8 -> 5.3.1
-Date: Sat, 25 Jan 2020 16:28:04 +0000
-Message-ID: <78195.merged.1579969684@nixpkgs.nixlore.dev>
-In-Reply-To: <78195@nixpkgs.nixlore.dev>
-References: <78195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.25 -> 2.0.36
+Date: Sat, 25 Jan 2020 16:38:36 +0000
+Message-ID: <78473.r348333894@nixpkgs.nixlore.dev>
+In-Reply-To: <78473@nixpkgs.nixlore.dev>
+References: <78473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78195
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78473#pullrequestreview-348333894
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfbb444ab4e086d8f175fb8869080581c0bbb4a5.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
