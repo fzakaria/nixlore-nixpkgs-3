@@ -1,33 +1,32 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft: no `GPUCache` in current directory
-Date: Sat, 25 Jan 2020 09:04:46 +0000
-Message-ID: <78456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft: no `GPUCache` in current directory
+Date: Sat, 25 Jan 2020 09:04:47 +0000
+Message-ID: <78456.patch.a84047b0c7f5@nixpkgs.nixlore.dev>
+In-Reply-To: <78456@nixpkgs.nixlore.dev>
+References: <78456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78456/commits/a84047b0c7f5e5299cca403ed2c0696c3796929f
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Current minecraft-launcher will create a directory `GPUCache` in CWD and keep it when exited, which is annoying when run in home or desktop.
-So this patch will run `cd /tmp` before starting it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78456
-base-commit: 476a4fa40d8086cf7b68c65a271f19162eef23dd
+ pkgs/games/minecraft/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+index f71a0e4fd20e..7baabf5a43db 100644
+--- a/pkgs/games/minecraft/default.nix
++++ b/pkgs/games/minecraft/default.nix
+@@ -112,7 +112,8 @@ in
+ 
+     makeWrapper $out/opt/minecraft-launcher/minecraft-launcher $out/bin/minecraft-launcher \
+       --prefix LD_LIBRARY_PATH : ${envLibPath} \
+-      --prefix PATH : ${stdenv.lib.makeBinPath [ jre ]}
++      --prefix PATH : ${stdenv.lib.makeBinPath [ jre ]} \
++      --run "cd /tmp" # Do not create `GPUCache` in current directory
+   '';
+ 
+   preFixup = ''
