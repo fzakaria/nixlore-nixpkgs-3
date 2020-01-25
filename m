@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obs-wlrobs: 20191008 -> 20200111
-Date: Sat, 25 Jan 2020 21:00:07 +0000
-Message-ID: <77565.rc370955692@nixpkgs.nixlore.dev>
-In-Reply-To: <77565.patch.f0baa13bec31@nixpkgs.nixlore.dev>
-References: <77565@nixpkgs.nixlore.dev> <77565.patch.f0baa13bec31@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jan 2020 21:02:11 +0000
+Message-ID: <77565.rc370955812@nixpkgs.nixlore.dev>
+In-Reply-To: <77565.rc370955692@nixpkgs.nixlore.dev>
+References: <77565@nixpkgs.nixlore.dev> <77565.rc370955692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77565#discussion_r370955692
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77565#discussion_r370955812
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  mesonFlags = [
 > +    "-Duse_dmabuf=${if dmabufSupport then "true" else "false"}"
 
-What does this do, and why do we default it to off?
+It's a new back-end (that is supposed to have better performance). It doesn't support all the features (such as resizing and moving on obs) and it isn't enabled by default by meson so I disabled it.
