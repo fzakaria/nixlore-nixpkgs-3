@@ -1,39 +1,31 @@
-From: "rkoe" <rkoe@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: several packages are brokten due to Qt
-Date: Sun, 26 Jan 2020 11:06:14 +0000
-Message-ID: <78527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foxtrotgps
+Date: Sun, 26 Jan 2020 11:08:47 +0000
+Message-ID: <78436.rc370990443@nixpkgs.nixlore.dev>
+In-Reply-To: <78436.patch.f18604531390@nixpkgs.nixlore.dev>
+References: <78436@nixpkgs.nixlore.dev> <78436.patch.f18604531390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78527
-X-GitHub-Login: rkoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78436#discussion_r370990443
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There are currently many broken packages, due to the Qt-plugin/wrapper-problem:
+> diff --git a/pkgs/applications/misc/foxtrotgps/default.nix b/pkgs/applications/misc/foxtrotgps/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    libexif
+> +    sqlite.dev
+> +    (python3Packages.python.withPackages (pythonPackages: with python3Packages;
+> +    [ beautifulsoup4 feedparser sqlalchemy ]))
+> +    ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''
 
+Maybe that would look better in the online pacakge list (https://nixos.org/nixos/packages.html)?
+```suggestion
+    description = "GPS/GIS application optimized for small screens"
+    longDescription = ''
 ```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-```
-
-This affects
-- aqemu
-- boomerang
-- (snowman; fixed by #78382)
-- ... and probably *every Qt-using package* which was not adapted to the last Qt-wrapper-change
-
-Can't this be fixed for *all* packages? It does not make much sense to open an issue for every affected package...
-(And can such changes in the future please NOT break lots of packages?)
-
-**Metadata**
-- system: `"x86_64-linux"`
-- host os: `Linux 4.19.93, NixOS, 19.09....
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.3`
-- channels(root): `"nixos-19.09.1907.63a3564987d"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/78527
