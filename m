@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: mark `units` option as internal
-Date: Fri, 17 Jan 2020 19:47:57 +0000
-Message-ID: <74624.c575769708@nixpkgs.nixlore.dev>
-In-Reply-To: <74624@nixpkgs.nixlore.dev>
-References: <74624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] BuildRustCrate: Fixing compilation issue on Darwin
+Date: Sun, 26 Jan 2020 01:04:53 +0000
+Message-ID: <74664.c578458583@nixpkgs.nixlore.dev>
+In-Reply-To: <74664@nixpkgs.nixlore.dev>
+References: <74664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74624#issuecomment-575769708
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74664#issuecomment-578458583
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp do you have any further objections? This is stale for a while now :sweat_smile:
+(triage) is this still relevant?
