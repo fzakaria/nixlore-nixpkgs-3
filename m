@@ -1,61 +1,188 @@
 From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.limesurvey: Port to python
-Date: Sun, 26 Jan 2020 14:49:01 +0000
-Message-ID: <78555.patch.4df1df986d4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.proxy: Port to python
+Date: Sun, 26 Jan 2020 14:49:02 +0000
+Message-ID: <78555.patch.ee2acd6c6c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <78555@nixpkgs.nixlore.dev>
 References: <78555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78555/commits/4df1df986d4a4bb3a72555ba59e1828ce19b594b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78555/commits/ee2acd6c6c6d8c8a43fa2a5c125e777c9b5576f3
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/limesurvey.nix | 29 +++++++++++++++++------------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ nixos/tests/proxy.nix | 143 ++++++++++++++++++++----------------------
+ 1 file changed, 68 insertions(+), 75 deletions(-)
 
-diff --git a/nixos/tests/limesurvey.nix b/nixos/tests/limesurvey.nix
-index ad66ada106b7..7228fcb83315 100644
---- a/nixos/tests/limesurvey.nix
-+++ b/nixos/tests/limesurvey.nix
-@@ -1,21 +1,26 @@
--import ./make-test.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "limesurvey";
-   meta.maintainers = [ pkgs.stdenv.lib.maintainers.aanderse ];
+diff --git a/nixos/tests/proxy.nix b/nixos/tests/proxy.nix
+index 3859d429c21b..6a14a9af59ae 100644
+--- a/nixos/tests/proxy.nix
++++ b/nixos/tests/proxy.nix
+@@ -1,97 +1,90 @@
+-import ./make-test.nix ({ pkgs, ...} :
++import ./make-test-python.nix ({ pkgs, ...} :
  
--  machine =
--    { ... }:
--    { services.limesurvey.enable = true;
--      services.limesurvey.virtualHost.hostName = "example.local";
--      services.limesurvey.virtualHost.adminAddr = "root@example.local";
+ let
 -
--      # limesurvey won't work without a dot in the hostname
--      networking.hosts."127.0.0.1" = [ "example.local" ];
-+  machine = { ... }: {
-+    services.limesurvey = {
+-  backend =
+-    { pkgs, ... }:
+-
+-    { services.httpd.enable = true;
+-      services.httpd.adminAddr = "foo@example.org";
+-      services.httpd.virtualHosts.localhost.documentRoot = "${pkgs.valgrind.doc}/share/doc/valgrind/html";
+-      networking.firewall.allowedTCPPorts = [ 80 ];
++  backend = { pkgs, ... }: {
++    services.httpd = {
 +      enable = true;
-+      virtualHost = {
-+        hostName = "example.local";
-+        adminAddr = "root@example.local";
++      adminAddr = "foo@example.org";
++      virtualHosts.localhost.documentRoot = "${pkgs.valgrind.doc}/share/doc/valgrind/html";
+     };
+-
+-in
+-
+-{
++    networking.firewall.allowedTCPPorts = [ 80 ];
++  };
++in {
+   name = "proxy";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ eelco ];
+   };
+ 
+-  nodes =
+-    { proxy =
+-        { nodes, ... }:
+-
+-        { services.httpd.enable = true;
+-          services.httpd.adminAddr = "bar@example.org";
+-          services.httpd.extraModules = [ "proxy_balancer" "lbmethod_byrequests" ];
+-          services.httpd.extraConfig = ''
+-            ExtendedStatus on
++  nodes = {
++    proxy = { nodes, ... }: {
++      services.httpd = {
++        enable = true;
++        adminAddr = "bar@example.org";
++        extraModules = [ "proxy_balancer" "lbmethod_byrequests" ];
++        extraConfig = ''
++          ExtendedStatus on
++        '';
++        virtualHosts.localhost = {
++          extraConfig = ''
++            <Location /server-status>
++              Require all granted
++              SetHandler server-status
++            </Location>
++
++            <Proxy balancer://cluster>
++              Require all granted
++              BalancerMember http://${nodes.backend1.config.networking.hostName} retry=0
++              BalancerMember http://${nodes.backend2.config.networking.hostName} retry=0
++            </Proxy>
++
++            ProxyStatus       full
++            ProxyPass         /server-status !
++            ProxyPass         /       balancer://cluster/
++            ProxyPassReverse  /       balancer://cluster/
++
++            # For testing; don't want to wait forever for dead backend servers.
++            ProxyTimeout      5
+           '';
+-          services.httpd.virtualHosts.localhost = {
+-            extraConfig = ''
+-              <Location /server-status>
+-                Require all granted
+-                SetHandler server-status
+-              </Location>
+-
+-              <Proxy balancer://cluster>
+-                Require all granted
+-                BalancerMember http://${nodes.backend1.config.networking.hostName} retry=0
+-                BalancerMember http://${nodes.backend2.config.networking.hostName} retry=0
+-              </Proxy>
+-
+-              ProxyStatus       full
+-              ProxyPass         /server-status !
+-              ProxyPass         /       balancer://cluster/
+-              ProxyPassReverse  /       balancer://cluster/
+-
+-              # For testing; don't want to wait forever for dead backend servers.
+-              ProxyTimeout      5
+-            '';
+-          };
+-
+-          networking.firewall.allowedTCPPorts = [ 80 ];
+         };
+-
+-      backend1 = backend;
+-      backend2 = backend;
+-
+-      client = { ... }: { };
 +      };
++      networking.firewall.allowedTCPPorts = [ 80 ];
      };
  
-+    # limesurvey won't work without a dot in the hostname
-+    networking.hosts."127.0.0.1" = [ "example.local" ];
-+  };
+-  testScript =
+-    ''
+-      startAll;
++    backend1 = backend;
++    backend2 = backend;
 +
-   testScript = ''
--    startAll;
++    client = { ... }: { };
++  };
+ 
+-      $proxy->waitForUnit("httpd");
+-      $backend1->waitForUnit("httpd");
+-      $backend2->waitForUnit("httpd");
+-      $client->waitForUnit("network.target");
++  testScript = ''
 +    start_all()
  
--    $machine->waitForUnit('phpfpm-limesurvey.service');
--    $machine->succeed('curl http://example.local/') =~ /The following surveys are available/ or die;
-+    machine.wait_for_unit("phpfpm-limesurvey.service")
-+    assert "The following surveys are available" in machine.succeed(
-+        "curl http://example.local/"
-+    )
-   '';
+-      # With the back-ends up, the proxy should work.
+-      $client->succeed("curl --fail http://proxy/");
++    proxy.wait_for_unit("httpd")
++    backend1.wait_for_unit("httpd")
++    backend2.wait_for_unit("httpd")
++    client.wait_for_unit("network.target")
+ 
+-      $client->succeed("curl --fail http://proxy/server-status");
++    # With the back-ends up, the proxy should work.
++    client.succeed("curl --fail http://proxy/")
+ 
+-      # Block the first back-end.
+-      $backend1->block;
++    client.succeed("curl --fail http://proxy/server-status")
+ 
+-      # The proxy should still work.
+-      $client->succeed("curl --fail http://proxy/");
++    # Block the first back-end.
++    backend1.block()
+ 
+-      $client->succeed("curl --fail http://proxy/");
++    # The proxy should still work.
++    client.succeed("curl --fail http://proxy/")
++    client.succeed("curl --fail http://proxy/")
+ 
+-      # Block the second back-end.
+-      $backend2->block;
++    # Block the second back-end.
++    backend2.block()
+ 
+-      # Now the proxy should fail as well.
+-      $client->fail("curl --fail http://proxy/");
++    # Now the proxy should fail as well.
++    client.fail("curl --fail http://proxy/")
+ 
+-      # But if the second back-end comes back, the proxy should start
+-      # working again.
+-      $backend2->unblock;
+-      $client->succeed("curl --fail http://proxy/");
+-    '';
++    # But if the second back-end comes back, the proxy should start
++    # working again.
++    backend2.unblock()
++    client.succeed("curl --fail http://proxy/")
++  '';
  })
