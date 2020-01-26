@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_hardkernel_4_14: 4.14.120-160 -> 4.14.165-172
-Date: Sat, 25 Jan 2020 23:50:37 +0000
-Message-ID: <77475.merged.1579996237@nixpkgs.nixlore.dev>
-In-Reply-To: <77475@nixpkgs.nixlore.dev>
-References: <77475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gmmlib: 19.3.4 -> 19.4.1
+Date: Sun, 26 Jan 2020 01:19:41 +0000
+Message-ID: <77066.merged.1580001581@nixpkgs.nixlore.dev>
+In-Reply-To: <77066@nixpkgs.nixlore.dev>
+References: <77066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77475
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77066
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5afd503a9c52fc6fa89e0c8cab304b96871afe79.
+Merged into master as 5eaeb08701d184bd9a22721ae5d718e004b40f3d.
