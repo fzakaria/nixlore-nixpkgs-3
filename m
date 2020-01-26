@@ -1,41 +1,37 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] samba: 4.11.3 -> 4.11.5
-Date: Sun, 26 Jan 2020 21:07:26 +0000
-Message-ID: <78574.patch.00610756df9a@nixpkgs.nixlore.dev>
-In-Reply-To: <78574@nixpkgs.nixlore.dev>
-References: <78574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tautulli: 2.1.39 -> 2.1.42
+Date: Sun, 26 Jan 2020 21:11:22 +0000
+Message-ID: <78575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78574/commits/00610756df9a235f2de907a18cd8fded638d24e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78575
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a security release in order to address the following defects:
+###### Motivation for this change
 
-- CVE-2019-14902: Replication of ACLs set to inherit down a subtree on AD Directory not automatic.
-- CVE-2019-14907: Crash after failed character conversion at log level 3 or above.
-- CVE-2019-19344: Use after free during DNS zone scavenging in Samba AD DC.
+Update to latest version.
+
+###### Things done
+
+Tested on my media server with latest plex.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @csingley @ryantm
+
 ---
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 80f97e9b601b..27139ed846c1 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -20,11 +20,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "samba";
--  version = "4.11.3";
-+  version = "4.11.5";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    sha256 = "0id1n7774cchbiql2d6jjdi38aq582nlg1b3xm2hnvjl9nhy9jqs";
-+    sha256 = "0gyr773dl0krcra6pvyp8i9adj3r16ihrrm2b71c0974cbzrkqpk";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/78575
+base-commit: ae6bb48e0a625d7b66804040191e4f7cba933077
