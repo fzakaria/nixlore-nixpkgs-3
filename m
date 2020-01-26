@@ -1,40 +1,34 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.bustle: fix building on Hydra
-Date: Sun, 26 Jan 2020 15:37:47 +0000
-Message-ID: <78559.patch.25b2c9eafe05@nixpkgs.nixlore.dev>
-In-Reply-To: <78559@nixpkgs.nixlore.dev>
-References: <78559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hll2340dw brother: added driver to cups
+Date: Sun, 26 Jan 2020 15:51:32 +0000
+Message-ID: <78560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78559/commits/25b2c9eafe0563a68f507c4057d46fb36db367c2
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78560
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bustle is proclaiming OtherLicense even though the code is licensed under LGPL 2.1+. This causes cabal2nix to set hydraPlatforms = stdenv.lib.platforms.none in hackage-packages.nix for the package.
+###### Motivation for this change
+I wanted to print using my Brother hl-l23dw using cups. I've printed a test-page from the localhost:631 page and conclude that this is working!
 
-Lets let's unset the attribute and fix the license.
+I think it is safe to just 'merge' ;-)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index bed195386b7f..efceb709031c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -608,6 +608,14 @@ self: super: {
-     (bustle: bustle.override { hgettext = null; })
-     (bustle: disableCabalFlag bustle "hgettext")
- 
-+    # Bustle specifies OtherLicense even though the code is actually LGPL
-+    # https://gitlab.freedesktop.org/bustle/bustle/merge_requests/17
-+    (bustle: bustle.overrideAttrs (attrs: {
-+      meta = builtins.removeAttrs attrs.meta [ "hydraPlatforms" ] // {
-+        license = pkgs.lib.licenses.lgpl21Plus;
-+      };
-+    }))
-+
-     # Install icons, metadata and cli program.
-     (bustle: overrideCabal bustle (drv: {
-       buildDepends = [ pkgs.libpcap ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/78560
+base-commit: adceae79aa8386dcec54be1c57a0893db1fdd341
