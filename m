@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-checksums: 0.1.3 -> 0.1.5
-Date: Sun, 26 Jan 2020 01:00:53 +0000
-Message-ID: <74112.merged.1580000453@nixpkgs.nixlore.dev>
-In-Reply-To: <74112@nixpkgs.nixlore.dev>
-References: <74112@nixpkgs.nixlore.dev>
+Subject: Re: Anydesk package fails to install: Source 404
+Date: Sun, 26 Jan 2020 07:14:37 +0000
+Message-ID: <74248.c578474815@nixpkgs.nixlore.dev>
+In-Reply-To: <74248@nixpkgs.nixlore.dev>
+References: <74248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74112
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74248#issuecomment-578474815
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42b8090a017490d98b5997bd00fcb8a82f28a2b2.
+Can you update it to 
+
+> https://download.anydesk.com/linux/generic-linux/anydesk-4.0.1-amd64.tar.gz
+
+ instead of 
+> https://download.anydesk.com/linux/anydesk-4.0.1-amd64.tar.gz
