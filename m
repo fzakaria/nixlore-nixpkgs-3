@@ -1,15 +1,19 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deluge 2.0.3 and libtorrentRasterbar 1.2.5
-Date: Sun, 26 Jan 2020 13:02:15 +0000
-Message-ID: <77762.c578499768@nixpkgs.nixlore.dev>
-In-Reply-To: <77762@nixpkgs.nixlore.dev>
-References: <77762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/ec2: return to passing state
+Date: Sun, 26 Jan 2020 15:11:24 +0000
+Message-ID: <77570.c578510907@nixpkgs.nixlore.dev>
+In-Reply-To: <77570@nixpkgs.nixlore.dev>
+References: <77570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77762#issuecomment-578499768
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77570#issuecomment-578510907
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and hicolor icon theme as well for the logs to stop spamming about missing icons
+cc @flokli @worldofpeace 
+
+plz merge, this unblocks the python port
+
+@thefloweringash are you maybe interested in doing the python port, too?
