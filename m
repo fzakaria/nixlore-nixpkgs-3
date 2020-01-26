@@ -1,15 +1,16 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snabb: 2018.01.2 -> 2019.11
-Date: Sun, 26 Jan 2020 12:23:18 +0000
-Message-ID: <77906.merged.1580041398@nixpkgs.nixlore.dev>
-In-Reply-To: <77906@nixpkgs.nixlore.dev>
-References: <77906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deluge 2.0.3 and libtorrentRasterbar 1.2.5
+Date: Sun, 26 Jan 2020 12:58:16 +0000
+Message-ID: <77762.c578499485@nixpkgs.nixlore.dev>
+In-Reply-To: <77762@nixpkgs.nixlore.dev>
+References: <77762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77906
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77762#issuecomment-578499485
+X-GitHub-Login: svalaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcf7dd278eb1e9d276b7b65eca935b65136e1067.
+Do the toolbar icons appear in this pr? I had to add adwaita icon theme for them in my pr (I didn't see this one before)
+edit : I'm not running gnome, just xmonad, so they're not available by default
