@@ -1,17 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sequoia fails at checkPhase
-Date: Fri, 24 Jan 2020 20:55:48 +0000
-Message-ID: <70646.c578298329@nixpkgs.nixlore.dev>
-In-Reply-To: <70646@nixpkgs.nixlore.dev>
-References: <70646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodesPackages.insect: init at 5.4.0
+Date: Sun, 26 Jan 2020 03:14:35 +0000
+Message-ID: <70652.rc370970584@nixpkgs.nixlore.dev>
+In-Reply-To: <70652.patch.c9d385ee327e@nixpkgs.nixlore.dev>
+References: <70652@nixpkgs.nixlore.dev> <70652.patch.c9d385ee327e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70646#issuecomment-578298329
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70652#discussion_r370970584
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe repackaging sequoia with crate2nix could be an option?
+> diff --git a/pkgs/development/node-packages/default-v10.nix b/pkgs/development/node-packages/default-v10.nix
+> @@ -31,6 +31,10 @@ nodePackages // {
+>      '';
+>    };
+>  
+> +  insect = nodePackages.insect.override {
+> +    buildInputs = [ nodePackages.pulp nodePackages.bower pkgs.purescript ];
+> +  };
 
-@erictapen I'm not sure I have enough time to have a good view on this. What's most important about `sequoia` specifically, is the fact we use upstream's `Makefile` to install many other files that should be part of the package's output - files such as `.so` libraries, ZSH/Bash completion files and headers. So I'm not sure how will this go together with the `crate2nix` approach.
+```suggestion
+  insect = nodePackages.insect.override (drv: {
+    nativeBuildInputs = drv.nativeBuildInputs or [] ++ [ pkgs.psc-package pkgs.purescript nodePackages.pulp ];
+  });
+```
