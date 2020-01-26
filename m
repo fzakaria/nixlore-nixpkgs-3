@@ -1,15 +1,16 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnugrep: 3.3 -> 3.4
-Date: Sun, 26 Jan 2020 19:17:30 +0000
-Message-ID: <78181.c578533435@nixpkgs.nixlore.dev>
-In-Reply-To: <78181@nixpkgs.nixlore.dev>
-References: <78181@nixpkgs.nixlore.dev>
+Subject: Re: ParaView with additional python-packages
+Date: Sun, 26 Jan 2020 19:35:34 +0000
+Message-ID: <78438.c578535060@nixpkgs.nixlore.dev>
+In-Reply-To: <78438@nixpkgs.nixlore.dev>
+References: <78438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78181#issuecomment-578533435
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78438#issuecomment-578535060
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build/work fine (NixOS). But needs more extensive testing.
+Maybe calling wrapWrapper with `--prefix` instead of `--set` in the paraview derivation.
+A cleaner solution might be to implement `withPackages` in paraview likewise wthin python.
