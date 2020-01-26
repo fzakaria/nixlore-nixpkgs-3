@@ -1,33 +1,62 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Lua for sile
-Date: Sun, 26 Jan 2020 16:43:38 +0000
-Message-ID: <78565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.cassowary: init at 2.2-1
+Date: Sun, 26 Jan 2020 16:43:39 +0000
+Message-ID: <78565.patch.d21ce9692e3e@nixpkgs.nixlore.dev>
+In-Reply-To: <78565@nixpkgs.nixlore.dev>
+References: <78565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78565/commits/d21ce9692e3eba34bbb0bb2f1b6dd3a5a06c0867
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-forgot to add cassowary in the previous PR.
-Also tried to move pulseaudio to the conventional package. @doronbehar could you check I haven't broken the package, there is a warning aobut a missing  folder
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78565
-base-commit: c2be816ca8b97f8d038495e354d263674099c30c
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 20 ++++++++++++++++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 01e3150ede13..506b44d2b272 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -6,6 +6,7 @@ basexx,,,,,
+ binaryheap,,,,,vcunat
+ bit32,,,,lua5_1,lblasc
+ busted,,,,,
++cassowary,,,,,
+ cjson,lua-cjson,,,,
+ compat53,,,,,vcunat
+ coxpcall,,,1.17.0-1,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 9afd8ab6a6ef..062bf0dde851 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -153,9 +153,23 @@ busted = buildLuarocksPackage {
+   meta = with stdenv.lib; {
+     homepage = "http://olivinelabs.com/busted/";
+     description = "Elegant Lua unit testing.";
+-    license = {
+-      fullName = "MIT <http://opensource.org/licenses/MIT>";
+-    };
++    license.fullName = "MIT <http://opensource.org/licenses/MIT>";
++  };
++};
++cassowary = buildLuarocksPackage {
++  pname = "cassowary";
++  version = "2.2-1";
++
++  src = fetchurl {
++    url    = mirror://luarocks/cassowary-2.2-1.src.rock;
++    sha256 = "0laghzk5jbap5rfd8sasnrdrbda649sfciarba8rhygm0qni1azy";
++  };
++  propagatedBuildInputs = [ lua penlight ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/simoncozens/cassowary.lua";
++    description = "The cassowary constraint solver.";
++    license.fullName = "Apache 2";
+   };
+ };
+ cjson = buildLuarocksPackage {
