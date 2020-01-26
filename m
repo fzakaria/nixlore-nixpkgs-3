@@ -1,15 +1,15 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 3.47.1 -> 4.1.0
-Date: Thu, 23 Jan 2020 22:12:08 +0000
-Message-ID: <71004.closed.1579817528@nixpkgs.nixlore.dev>
-In-Reply-To: <71004@nixpkgs.nixlore.dev>
-References: <71004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node updater improvements
+Date: Sun, 26 Jan 2020 01:09:25 +0000
+Message-ID: <70974.c578458806@nixpkgs.nixlore.dev>
+In-Reply-To: <70974@nixpkgs.nixlore.dev>
+References: <70974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71004
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70974#issuecomment-578458806
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(triage) ping
