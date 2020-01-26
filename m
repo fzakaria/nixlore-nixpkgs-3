@@ -1,24 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "utsl42" <utsl42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] file: fix download url for CVE-2019-18218
-Date: Sun, 26 Jan 2020 20:37:25 +0000
-Message-ID: <78479.rc371027665@nixpkgs.nixlore.dev>
-In-Reply-To: <78479.rc370997550@nixpkgs.nixlore.dev>
-References: <78479@nixpkgs.nixlore.dev> <78479.rc370997550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: use systemd tmpfiles instead of preStart
+Date: Sun, 26 Jan 2020 21:31:27 +0000
+Message-ID: <78419.c578545437@nixpkgs.nixlore.dev>
+In-Reply-To: <78419@nixpkgs.nixlore.dev>
+References: <78419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78479#discussion_r371027665
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78419#issuecomment-578545437
+X-GitHub-Login: utsl42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-> @@ -15,7 +15,11 @@ stdenv.mkDerivation rec {
->    patches = [
->      (fetchpatch {
->        name = "CVE-2019-18218.patch";
-> -      url = "https://sources.debian.org/data/main/f/file/1:5.37-6/debian/patches/cherry-pick.FILE5_37-67-g46a8443f.limit-the-number-of-elements-in-a-vector-found-by-oss-fuzz.patch";
-> +      urls = [
-> +        "https://release.debian.org/proposed-updates/stretch_diffs/file_5.30-1+deb9u3.debdiff"
+> Is anything ever written to `${stateDir}/webapp`? Maybe we should make the permissions on that `0500` to ensure it remains pure? 🤔 if that would work...
+> 
+> What do you think about that?
 
-@nh2 There is no master PR. There, the patch in question was removed in 25fb1a02a35bf024c9d909b7629d1ca653f6cfe0.
+I really don't know if anything is written there. My guess is no, but given that I'm brand new to NixOS, I figured I'd try a minimal change. ;)
+
+I'm more concerned that it seems that upgrading unifi will redo the symlink (which is good), but not restart the systemd unit, leaving it in a state where the old backend is running, but with upgraded html.
+
+But at least this change makes it so it will start up. I don't know how much of a pain it is, but given that this is broken for new installs of unifi, I'd favor backporting to 19.09.
