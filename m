@@ -1,47 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libqalculate: 3.6.0 -> 3.7.0
-Date: Sun, 26 Jan 2020 07:06:09 +0000
-Message-ID: <78511.patch.0fee572f237f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qalculate-gtk: 3.6.0 -> 3.7.0
+Date: Sun, 26 Jan 2020 07:06:10 +0000
+Message-ID: <78511.patch.8161fe21e0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <78511@nixpkgs.nixlore.dev>
 References: <78511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78511/commits/0fee572f237f38cf93c8fa7fb961efe18bc2bddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78511/commits/8161fe21e0b505bd323a431be0bfc2386958d744
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libqalculate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/math/qalculate-gtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-index d369eebd88fd..dd6e3cbe9526 100644
---- a/pkgs/development/libraries/libqalculate/default.nix
-+++ b/pkgs/development/libraries/libqalculate/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
+index 0a300a15d014..8370685f00a1 100644
+--- a/pkgs/applications/science/math/qalculate-gtk/default.nix
++++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libqalculate";
+   pname = "qalculate-gtk";
 -  version = "3.6.0";
 +  version = "3.7.0";
  
    src = fetchFromGitHub {
      owner = "qalculate";
-     repo = "libqalculate";
+     repo = "qalculate-gtk";
      rev = "v${version}";
--    sha256 = "0qfdgxb46c18cp43z67n986xhj6x0sa95hryq42spf1p5ymbylqy";
-+    sha256 = "0g3047lwd0rh0dds196iija3kq06mhkh6y8x5whcbv3s0db66h18";
+-    sha256 = "1b20sjkv853lqii0dpqg10rgcka3cs57zriihyd463n7dq3hsim5";
++    sha256 = "1zzvxkpman75lxhhvyggwzvrlc6v0rd5ak76rmcny51i4xirmrc0";
    };
  
-   outputs = [ "out" "dev" "doc" ];
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   '';
- 
    patchPhase = ''
--    substituteInPlace libqalculate/Calculator.cc \
-+    substituteInPlace libqalculate/Calculator-plot.cc \
-       --replace 'commandline = "gnuplot"' 'commandline = "${gnuplot}/bin/gnuplot"' \
-       --replace '"gnuplot - ' '"${gnuplot}/bin/gnuplot - '
-   '' + stdenv.lib.optionalString stdenv.cc.isClang ''
