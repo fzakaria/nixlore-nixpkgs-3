@@ -1,27 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] XP-PEN G430 Driver: init at 20190820
-Date: Sun, 26 Jan 2020 00:53:04 +0000
-Message-ID: <76180.rc370966133@nixpkgs.nixlore.dev>
-In-Reply-To: <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
-References: <76180@nixpkgs.nixlore.dev> <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
+Date: Sun, 26 Jan 2020 01:02:21 +0000
+Message-ID: <76420.c578458464@nixpkgs.nixlore.dev>
+In-Reply-To: <76420@nixpkgs.nixlore.dev>
+References: <76420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76180#discussion_r370966133
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-578458464
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xp-pen-g430/default.nix b/pkgs/misc/drivers/xp-pen-g430/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  unpackPhase = ''
-> +    tar -xzf Linux_Pentablet_V1.3.0.0.tar.gz
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp Linux_Pentablet_V1.3.0.0/Pentablet_Driver Linux_Pentablet_V1.3.0.0/config.xml $out/bin
+@babariviere hi, thanks. Do you have  any problem with `android_sdk.accept_license` by doing the above? 
 
-huh, shouldn’t this be in `share/doc` or something, for the xml
+Let me try your solution.
