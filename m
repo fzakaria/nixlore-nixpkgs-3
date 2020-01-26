@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foxtrotgps
-Date: Sun, 26 Jan 2020 00:23:43 +0000
-Message-ID: <78436.c578456459@nixpkgs.nixlore.dev>
-In-Reply-To: <78436@nixpkgs.nixlore.dev>
-References: <78436@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading Bazel to 2.0 breaks tensorflowWithCuda
+Date: Sun, 26 Jan 2020 00:33:00 +0000
+Message-ID: <78472.c578456923@nixpkgs.nixlore.dev>
+In-Reply-To: <78472@nixpkgs.nixlore.dev>
+References: <78472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78436#issuecomment-578456459
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78472#issuecomment-578456923
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa Sure!
+cc @timokau @FRidh @jonringer (some of the people who were active on the recent PR upgrading tensorflow to 2.0: https://github.com/NixOS/nixpkgs/pull/70910)
+
+Also, this issue seems to be a duplicate of https://github.com/NixOS/nixpkgs/issues/77771, so can probably be closed in favor of that one.
