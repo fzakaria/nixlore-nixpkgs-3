@@ -1,15 +1,15 @@
-From: "kolloch" <kolloch@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running tests with buildRustCrate
-Date: Sun, 26 Jan 2020 14:10:07 +0000
-Message-ID: <59177.c578505347@nixpkgs.nixlore.dev>
-In-Reply-To: <59177@nixpkgs.nixlore.dev>
-References: <59177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lobster: init
+Date: Sun, 26 Jan 2020 16:05:10 +0000
+Message-ID: <59128.c578516182@nixpkgs.nixlore.dev>
+In-Reply-To: <59128@nixpkgs.nixlore.dev>
+References: <59128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59177#issuecomment-578505347
-X-GitHub-Login: kolloch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59128#issuecomment-578516182
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir This is basically done, isn't it?
+I added myself as a maintainer in #78562, even though I cannot directly test on darwin
