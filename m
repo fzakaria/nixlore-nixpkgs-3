@@ -1,91 +1,184 @@
 From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.ihatemoney: Port to python
-Date: Sun, 26 Jan 2020 14:53:03 +0000
-Message-ID: <78556.patch.8f6f418e424d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.keymap: Port to python
+Date: Sun, 26 Jan 2020 14:53:04 +0000
+Message-ID: <78556.patch.5ae9820ea4f9@nixpkgs.nixlore.dev>
 In-Reply-To: <78556@nixpkgs.nixlore.dev>
 References: <78556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78556/commits/8f6f418e424d891477d2ead07192b55c22b63c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78556/commits/5ae9820ea4f90fc4966837ec1cd577dcd469ead7
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ihatemoney.nix | 59 ++++++++++++++++++++------------------
- 1 file changed, 31 insertions(+), 28 deletions(-)
+ nixos/tests/keymap.nix | 114 ++++++++++++++++++++++++-----------------
+ 1 file changed, 66 insertions(+), 48 deletions(-)
 
-diff --git a/nixos/tests/ihatemoney.nix b/nixos/tests/ihatemoney.nix
-index 14db17fe5e67..7df0ea0b691f 100644
---- a/nixos/tests/ihatemoney.nix
-+++ b/nixos/tests/ihatemoney.nix
-@@ -1,13 +1,5 @@
--{ system ? builtins.currentSystem
--, config ? {}
--, pkgs ? import ../.. { inherit system config; }
--}:
--
+diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
+index 2b4c1ab7b052..09d5d2a6c9e1 100644
+--- a/nixos/tests/keymap.nix
++++ b/nixos/tests/keymap.nix
+@@ -3,14 +3,13 @@
+   pkgs ? import ../.. { inherit system config; }
+ }:
+ 
+-with import ../lib/testing.nix { inherit system pkgs; };
++with import ../lib/testing-python.nix { inherit system pkgs; };
+ 
  let
--  inherit (import ../lib/testing.nix { inherit system pkgs; }) makeTest;
--in
--map (
--  backend: makeTest {
-+  f = backend: import ./make-test-python.nix ({ pkgs, ... }: {
-     name = "ihatemoney-${backend}";
-     machine = { lib, ... }: {
-       services.ihatemoney = {
-@@ -30,23 +22,34 @@ map (
-       };
-     };
+   readyFile  = "/tmp/readerReady";
+   resultFile = "/tmp/readerResult";
+ 
+   testReader = pkgs.writeScript "test-input-reader" ''
+-    #!${pkgs.stdenv.shell}
+     rm -f ${resultFile} ${resultFile}.tmp
+     logger "testReader: START: Waiting for $1 characters, expecting '$2'."
+     touch ${readyFile}
+@@ -27,56 +26,75 @@ let
+   '';
+ 
+ 
+-  mkKeyboardTest = layout: { extraConfig ? {}, tests }: with pkgs.lib; let
+-    combinedTests = foldAttrs (acc: val: acc ++ val) [] (builtins.attrValues tests);
+-    perlStr = val: "'${escape ["'" "\\"] val}'";
+-    lq = length combinedTests.qwerty;
+-    le = length combinedTests.expect;
+-    msg = "length mismatch between qwerty (${toString lq}) and expect (${toString le}) lists!";
+-    send   = concatMapStringsSep ", " perlStr combinedTests.qwerty;
+-    expect = if (lq == le) then concatStrings combinedTests.expect else throw msg;
+-
+-  in makeTest {
++  mkKeyboardTest = layout: { extraConfig ? {}, tests }: with pkgs.lib; makeTest {
+     name = "keymap-${layout}";
+ 
++    machine.console.keyMap = mkOverride 900 layout;
+     machine.services.xserver.desktopManager.xterm.enable = false;
+-    machine.i18n.consoleKeyMap = mkOverride 900 layout;
+     machine.services.xserver.layout = mkOverride 900 layout;
+     machine.imports = [ ./common/x11.nix extraConfig ];
+ 
      testScript = ''
--      $machine->waitForOpenPort(8000);
--      $machine->waitForUnit("uwsgi.service");
--      my $return = $machine->succeed("curl -X POST http://localhost:8000/api/projects -d 'name=yay&id=yay&password=yay&contact_email=yay\@example.com'");
--      die "wrong project id $return" unless "\"yay\"\n" eq $return;
--      my $timestamp = $machine->succeed("stat --printf %Y /var/lib/ihatemoney/secret_key");
--      my $owner = $machine->succeed("stat --printf %U:%G /var/lib/ihatemoney/secret_key");
--      die "wrong ownership for the secret key: $owner, is uwsgi running as the right user ?" unless $owner eq "ihatemoney:ihatemoney";
--      $machine->shutdown();
--      $machine->start();
--      $machine->waitForOpenPort(8000);
--      $machine->waitForUnit("uwsgi.service");
--      # check that the database is really persistent
--      print $machine->succeed("curl --basic -u yay:yay http://localhost:8000/api/projects/yay");
--      # check that the secret key is really persistent
--      my $timestamp2 = $machine->succeed("stat --printf %Y /var/lib/ihatemoney/secret_key");
--      die unless $timestamp eq $timestamp2;
--      $machine->succeed("curl http://localhost:8000 | grep ihatemoney");
-+      machine.wait_for_open_port(8000)
-+      machine.wait_for_unit("uwsgi.service")
+-
+-      sub mkTest ($$) {
+-        my ($desc, $cmd) = @_;
+-
+-        subtest $desc, sub {
+-          # prepare and start testReader
+-          $machine->execute("rm -f ${readyFile} ${resultFile}");
+-          $machine->succeed("$cmd ${testReader} ${toString le} ".q(${escapeShellArg expect} & ));
+-
+-          if ($desc eq "Xorg keymap") {
+-            # make sure the xterm window is open and has focus
+-            $machine->waitForWindow(qr/testterm/);
+-            $machine->waitUntilSucceeds("${pkgs.xdotool}/bin/xdotool search --sync --onlyvisible --class testterm windowfocus --sync");
+-          }
+-
+-          # wait for reader to be ready
+-          $machine->waitForFile("${readyFile}");
+-          $machine->sleep(1);
+-
+-          # send all keys
+-          foreach ((${send})) { $machine->sendKeys($_); };
+-
+-          # wait for result and check
+-          $machine->waitForFile("${resultFile}");
+-          $machine->succeed("grep -q 'PASS:' ${resultFile}");
+-        };
+-      };
+-
+-      $machine->waitForX;
+-
+-      mkTest "VT keymap", "openvt -sw --";
+-      mkTest "Xorg keymap", "DISPLAY=:0 xterm -title testterm -class testterm -fullscreen -e";
++      import json
++      import shlex
 +
-+      assert '"yay"' in machine.succeed(
-+          "curl -X POST http://localhost:8000/api/projects -d 'name=yay&id=yay&password=yay&contact_email=yay\@example.com'"
-+      )
-+      owner, timestamp = machine.succeed(
-+          "stat --printf %U:%G___%Y /var/lib/ihatemoney/secret_key"
-+      ).split("___")
-+      assert "ihatemoney:ihatemoney" == owner
 +
-+      with subtest("Restart machine and service"):
-+          machine.shutdown()
-+          machine.start()
-+          machine.wait_for_open_port(8000)
-+          machine.wait_for_unit("uwsgi.service")
++      def run_test_case(cmd, xorg_keymap, test_case_name, inputs, expected):
++          with subtest(test_case_name):
++              assert len(inputs) == len(expected)
++              machine.execute("rm -f ${readyFile} ${resultFile}")
 +
-+      with subtest("check that the database is really persistent"):
-+          machine.succeed("curl --basic -u yay:yay http://localhost:8000/api/projects/yay")
++              # set up process that expects all the keys to be entered
++              machine.succeed(
++                  "{} {} {} {} &".format(
++                      cmd,
++                      "${testReader}",
++                      len(inputs),
++                      shlex.quote("".join(expected)),
++                  )
++              )
 +
-+      with subtest("check that the secret key is really persistent"):
-+          timestamp2 = machine.succeed("stat --printf %Y /var/lib/ihatemoney/secret_key")
-+          assert timestamp == timestamp2
++              if xorg_keymap:
++                  # make sure the xterm window is open and has focus
++                  machine.wait_for_window("testterm")
++                  machine.wait_until_succeeds(
++                      "${pkgs.xdotool}/bin/xdotool search --sync --onlyvisible "
++                      "--class testterm windowfocus --sync"
++                  )
 +
-+      assert "ihatemoney" in machine.succeed("curl http://localhost:8000")
++              # wait for reader to be ready
++              machine.wait_for_file("${readyFile}")
++              machine.sleep(1)
++
++              # send all keys
++              for key in inputs:
++                  machine.send_key(key)
++
++              # wait for result and check
++              machine.wait_for_file("${resultFile}")
++              machine.succeed("grep -q 'PASS:' ${resultFile}")
++
++
++      with open("${pkgs.writeText "tests.json" (builtins.toJSON tests)}") as json_file:
++          tests = json.load(json_file)
++
++      keymap_environments = {
++          "VT Keymap": "openvt -sw --",
++          "Xorg Keymap": "DISPLAY=:0 xterm -title testterm -class testterm -fullscreen -e",
++      }
++
++      machine.wait_for_x()
++
++      for keymap_env_name, command in keymap_environments.items():
++          with subtest(keymap_env_name):
++              for test_case_name, test_data in tests.items():
++                  run_test_case(
++                      command,
++                      False,
++                      test_case_name,
++                      test_data["qwerty"],
++                      test_data["expect"],
++                  )
      '';
--  }
--) [ "sqlite" "postgresql" ]
-+  });
-+in {
-+  ihatemoney-sqlite = f "sqlite";
-+  ihatemoney-postgresql = f "postgresql";
-+}
+   };
+ 
+@@ -89,7 +107,7 @@ in pkgs.lib.mapAttrs mkKeyboardTest {
+       altgr.expect = [ "~"       "#"       "{"       "["       "|"       ];
+     };
+ 
+-    extraConfig.i18n.consoleKeyMap = "azerty/fr";
++    extraConfig.console.keyMap = "azerty/fr";
+     extraConfig.services.xserver.layout = "fr";
+   };
+ 
+@@ -99,7 +117,7 @@ in pkgs.lib.mapAttrs mkKeyboardTest {
+       homerow.expect = [ "a" "r" "s" "t" "n" "e" "i" "o"         ];
+     };
+ 
+-    extraConfig.i18n.consoleKeyMap = "colemak/colemak";
++    extraConfig.console.keyMap = "colemak/colemak";
+     extraConfig.services.xserver.layout = "us";
+     extraConfig.services.xserver.xkbVariant = "colemak";
+   };
+@@ -151,7 +169,7 @@ in pkgs.lib.mapAttrs mkKeyboardTest {
+       altgr.expect = [ "@" "|"    "{" "[" "]" "}" ];
+     };
+ 
+-    extraConfig.i18n.consoleKeyMap = "de";
++    extraConfig.console.keyMap = "de";
+     extraConfig.services.xserver.layout = "de";
+   };
+ }
