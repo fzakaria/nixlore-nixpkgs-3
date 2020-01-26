@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] file: fix download url for CVE-2019-18218
-Date: Sun, 26 Jan 2020 13:10:54 +0000
-Message-ID: <78479.r348378551@nixpkgs.nixlore.dev>
-In-Reply-To: <78479@nixpkgs.nixlore.dev>
-References: <78479@nixpkgs.nixlore.dev>
+Subject: Re: Declarative printer configuration fails if printer unavailable
+Date: Sun, 26 Jan 2020 13:14:52 +0000
+Message-ID: <78535.c578500787@nixpkgs.nixlore.dev>
+In-Reply-To: <78535@nixpkgs.nixlore.dev>
+References: <78535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78479#pullrequestreview-348378551
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78535#issuecomment-578500787
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beyond the one comment about 1 of the 3 URLs being likely accidentally wrong, this change looks good to merge to me.
+ping @florianjacob ... though to be honest this sounds like it is working as expected.
