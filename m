@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] correction on Guake i18n : guake use C locales (not gettext directly)
-Date: Sun, 26 Jan 2020 00:15:39 +0000
-Message-ID: <78488.c578456007@nixpkgs.nixlore.dev>
-In-Reply-To: <78488@nixpkgs.nixlore.dev>
-References: <78488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: update 8.10.1 pre-release to announced rc1
+Date: Sun, 26 Jan 2020 00:20:01 +0000
+Message-ID: <78468.c578456253@nixpkgs.nixlore.dev>
+In-Reply-To: <78468@nixpkgs.nixlore.dev>
+References: <78468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78488#issuecomment-578456007
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78468#issuecomment-578456253
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/guake-failed-to-load-module-unity-gtk-module/5556/6
+@ggreif Thanks for updating this
