@@ -1,86 +1,85 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins: update
-Date: Sun, 26 Jan 2020 22:10:23 +0000
-Message-ID: <78579.patch.fa039e2e788a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.vim-instant-markdown: init at 2020-02-27
+Date: Sun, 26 Jan 2020 22:10:24 +0000
+Message-ID: <78579.patch.e92d6519eaa7@nixpkgs.nixlore.dev>
 In-Reply-To: <78579@nixpkgs.nixlore.dev>
 References: <78579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78579/commits/fa039e2e788a4db001d63787505314bc5b3d0660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78579/commits/e92d6519eaa7cecedcd9f47320c8e0a3878d6471
 X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/overrides.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 3 files changed, 25 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index e3714edc0aef..f2d5a1c35373 100644
+index f2d5a1c35373..d7ef4cacf433 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4647,12 +4647,12 @@ let
- 
-   vim-go = buildVimPluginFrom2Nix {
-     pname = "vim-go";
--    version = "2020-06-09";
-+    version = "2020-06-13";
-     src = fetchFromGitHub {
-       owner = "fatih";
-       repo = "vim-go";
--      rev = "354774cd7aea891cf553c34d79582be3346c1615";
--      sha256 = "0pqmm6s50vxs9788f6avgwrdp1vi5mv3lzrxi2nxqdxvrcxngk93";
-+      rev = "33bf26891ce43ab688a48d100a79b0a51fd38678";
-+      sha256 = "08m9h2xbxw98b9y9lmrvi28lm5bgj0222c0i2zmhdixcxjfp72bv";
-     };
-     meta.homepage = "https://github.com/fatih/vim-go/";
+@@ -4945,6 +4945,18 @@ let
+     meta.homepage = "https://github.com/henrik/vim-indexed-search/";
    };
-@@ -5044,12 +5044,12 @@ let
  
-   vim-jsdoc = buildVimPluginFrom2Nix {
-     pname = "vim-jsdoc";
--    version = "2020-06-09";
-+    version = "2020-06-14";
-     src = fetchFromGitHub {
-       owner = "heavenshell";
-       repo = "vim-jsdoc";
--      rev = "3b88595805ac7c0499dc05bc8aa5cc7909c6f5b7";
--      sha256 = "04yjjcfmaby466krqzmvwg0cb2ydri6pj49x48z15h4s9ac47p66";
-+      rev = "f541124a50410c39b1534a098600a20a7ad0661f";
-+      sha256 = "1ldk9gh6k2qmdiy4am3rl63pkywk221lz4c4wbwp6kzs0imlhb7f";
-     };
-     meta.homepage = "https://github.com/heavenshell/vim-jsdoc/";
-   };
-@@ -6532,12 +6532,12 @@ let
++  vim-instant-markdown = buildVimPluginFrom2Nix {
++    pname = "vim-instant-markdown";
++    version = "2020-02-27";
++    src = fetchFromGitHub {
++      owner = "suan";
++      repo = "vim-instant-markdown";
++      rev = "2d5324edf171dd0cd2e1eb995fd77816ee3bb959";
++      sha256 = "0yw9rdx2f8s8g8d5p2yh485kyg9cy77d7ymf2h32npg8qmm9vrmj";
++    };
++    meta.homepage = "https://github.com/suan/vim-instant-markdown/";
++  };
++
+   vim-ipython = buildVimPluginFrom2Nix {
+     pname = "vim-ipython";
+     version = "2015-06-23";
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index d9a68b90041e..2ad3e584dc09 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -34,6 +34,9 @@
  
-   vim-visual-multi = buildVimPluginFrom2Nix {
-     pname = "vim-visual-multi";
--    version = "2020-06-08";
-+    version = "2020-06-14";
-     src = fetchFromGitHub {
-       owner = "mg979";
-       repo = "vim-visual-multi";
--      rev = "f972b5357af0e5c9b840f8e82eceb313891ef8b2";
--      sha256 = "0ngvl4ikd45d1nhfpnpp003mfwx9mv5ywgk9mi5fjn2bc9a2y4l7";
-+      rev = "507c498c7dac31c396ed64bfddcd92551a93669d";
-+      sha256 = "0jq1ywz4fwlln93qwwxl28dlq43c5vaybhi1y365hcn03nz526cc";
-     };
-     meta.homepage = "https://github.com/mg979/vim-visual-multi/";
-   };
-@@ -6832,12 +6832,12 @@ let
+ # fruzzy dependency
+ , nim
++
++# vim-instant-markdown dependency
++, curl
+ }:
  
-   vista-vim = buildVimPluginFrom2Nix {
-     pname = "vista-vim";
--    version = "2020-06-06";
-+    version = "2020-06-13";
-     src = fetchFromGitHub {
-       owner = "liuchengxu";
-       repo = "vista.vim";
--      rev = "bfd70f620d30dc756d8ae57056b7a67a3fbbff22";
--      sha256 = "1a60qbswwdl58pqg6d9llj4l96h9vz7vp99s7ji0zjg8vzzklyxm";
-+      rev = "afd66d3413fde08bde752b74c370b8745538f034";
-+      sha256 = "1pkk2g9654w5diryc7rqwaz6sw35jzq7ksl8xbrs2qaavqp74wnq";
-     };
-     meta.homepage = "https://github.com/liuchengxu/vista.vim/";
-   };
+ self: super: {
+@@ -633,6 +636,15 @@ self: super: {
+     '';
+   });
+ 
++  vim-instant-markdown = super.vim-instant-markdown.overrideAttrs(old: {
++    dependencies = with super; [ nodePackages.instant-markdown-d curl ];
++    buildPhase = ''
++      substituteInPlace after/ftplugin/markdown/instant-markdown.vim \
++        --replace 'instant-markdown-d' '${nodePackages.instant-markdown-d}/bin/instant-markdown-d' \
++        --replace 'curl' '${curl}/bin/curl'
++    '';
++  });
++
+   vim-metamath = super.vim-metamath.overrideAttrs(old: {
+     preInstall = "cd vim";
+   });
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index e22ddc50ddd1..4afd4fd4f55e 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -452,6 +452,7 @@ solarnz/arcanist.vim
+ sonph/onehalf
+ stefandtw/quickfix-reflector.vim
+ stephpy/vim-yaml
++suan/vim-instant-markdown
+ sunaku/vim-dasht
+ svermeulen/vim-subversive
+ t9md/vim-choosewin
