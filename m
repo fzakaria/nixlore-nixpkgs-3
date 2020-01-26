@@ -1,25 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anarchism: init at 15.3-1
-Date: Sun, 26 Jan 2020 13:28:24 +0000
-Message-ID: <77009.c578501953@nixpkgs.nixlore.dev>
-In-Reply-To: <77009@nixpkgs.nixlore.dev>
-References: <77009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sway: 1.2 -> 1.4, wlroots: 0.8.1 -> 0.10.0
+Date: Sun, 26 Jan 2020 16:50:53 +0000
+Message-ID: <76787.c578520606@nixpkgs.nixlore.dev>
+In-Reply-To: <76787@nixpkgs.nixlore.dev>
+References: <76787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77009#issuecomment-578501953
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76787#issuecomment-578520606
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I have always found it strange that Debian packages this. Can't someone just browse the website?
+@NilsIrl normally/officially you can only update it system-wide (i.e. update the channel and `nixos-rebuild`). Using Sway from `nixos-unstable` on a system based on the stable channel is not really supported in general (it often works anyway, but might result in such problems/incompatibilities).
 
-Good point. It's probably intended for offline use. When the system crashes (and the internet is down) you might remember that anarchism can help to organize groups and want to study it.
-
-Same can apply for the NixOS manual or man pages. I actually never used the installed manual.
-
->If this does fit nixpkgs, the C++ Annotations would be another good candidate.
-
-I don't think we have rules for that, so it's a topic that can be discussed. It falls under the category documentation. I think if it's useful and people would use it, just package it.
-
-It seems to exists only as debian package (and derivations): https://repology.org/project/c%2B%2B-annotations/versions
+You could upgrade Mesa independently via setting `hardware.opengl.package` to an appropriate value (see `nixos/modules/hardware/opengl.nix`) but that could cause other problems. And there are also other hacks available (e.g. `$LD_LIBRARY_PATH`).
