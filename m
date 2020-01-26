@@ -1,35 +1,37 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipgrab: 3.8.7 -> 3.8.10
-Date: Sun, 26 Jan 2020 22:44:54 +0000
-Message-ID: <78582.patch.60b672c8feb8@nixpkgs.nixlore.dev>
-In-Reply-To: <78582@nixpkgs.nixlore.dev>
-References: <78582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/display-managers/auto: remove
+Date: Sun, 26 Jan 2020 22:46:40 +0000
+Message-ID: <78583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78582/commits/60b672c8feb89266865d364a14ad3f053c39158a
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78583
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/clipgrab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This module allows root autoLogin, so we would break that for users, but they shouldn't be using it anyways. This gives the impression like auto is some special display manager, when it's just lightdm and special pam rules to allow root autoLogin. It was created for NixOS's testing
+so I believe this is where it belongs.
 
-diff --git a/pkgs/applications/video/clipgrab/default.nix b/pkgs/applications/video/clipgrab/default.nix
-index c0075d506728..547c3d86b2fe 100644
---- a/pkgs/applications/video/clipgrab/default.nix
-+++ b/pkgs/applications/video/clipgrab/default.nix
-@@ -5,10 +5,10 @@
- 
- mkDerivation rec {
-   pname = "clipgrab";
--  version = "3.8.7";
-+  version = "3.8.10";
- 
-   src = fetchurl {
--    sha256 = "1mjkq487w168537qzw4pd010lp25vm1s2zji6cykcaa2cxcd6p7p";
-+    sha256 = "1r9rsyiqzpyd0i4w08hhwmjdxawf613kmkvr5fhja8jrlf880cj0";
-     # The .tar.bz2 "Download" link is a binary blob, the source is the .tar.gz!
-     url = "https://download.clipgrab.org/${pname}-${version}.tar.gz";
-   };
+cc @hedning @jtojnar as we discussed this https://github.com/NixOS/nixpkgs/pull/53843
+
+###### Things done
+
+I need to check the tests in NixOS still work properly that might rely on auto being enabled but don't have the correct imports or something.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78583
+base-commit: 7adffb14cd129e919ccba8a7a285d409065d4357
