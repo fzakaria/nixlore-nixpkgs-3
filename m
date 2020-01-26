@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mwic: 0.7.7 -> 0.7.8
-Date: Sun, 26 Jan 2020 13:20:35 +0000
-Message-ID: <78234.c578501260@nixpkgs.nixlore.dev>
-In-Reply-To: <78234@nixpkgs.nixlore.dev>
-References: <78234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.30.1 -> 3.31.0 (security)
+Date: Sun, 26 Jan 2020 13:21:55 +0000
+Message-ID: <78320.c578501364@nixpkgs.nixlore.dev>
+In-Reply-To: <78320@nixpkgs.nixlore.dev>
+References: <78320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78234#issuecomment-578501260
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78320#issuecomment-578501364
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current stable enchant doesn't support Python 3.7+ https://github.com/pyenchant/pyenchant/blob/master/website/content/changelog.rst
+The tests timed out/failed because dependencies apparently don't currently build on `staging`.
