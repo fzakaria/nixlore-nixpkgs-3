@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnugrep: 3.3 -> 3.4
-Date: Sun, 26 Jan 2020 23:03:24 +0000
-Message-ID: <78181.c578552479@nixpkgs.nixlore.dev>
-In-Reply-To: <78181@nixpkgs.nixlore.dev>
-References: <78181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/dnscrypt-proxy2: init
+Date: Sun, 26 Jan 2020 23:25:20 +0000
+Message-ID: <78543.rc371036973@nixpkgs.nixlore.dev>
+In-Reply-To: <78543.patch.92d689d66bf6@nixpkgs.nixlore.dev>
+References: <78543@nixpkgs.nixlore.dev> <78543.patch.92d689d66bf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78181#issuecomment-578552479
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78543#discussion_r371036973
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Standard NixOS test suite probably exercises grep well.
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    }];
+> +
+> +    networking.nameservers = lib.mkDefault [ "127.0.0.1" ];
+> +
+> +    systemd.services.dnscrypt-proxy2 = let
+> +      configuration = if cfg.configFile == null
+> +                      then toml
+> +                      else cfg.configFile;
+
+please use 2 space indentation per documentation
