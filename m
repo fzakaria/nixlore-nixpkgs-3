@@ -1,36 +1,37 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-server: 1.14.4 -> 1.15.2
-Date: Sun, 26 Jan 2020 07:35:23 +0000
-Message-ID: <78514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-server: 1.14.4 -> 1.15.2
+Date: Sun, 26 Jan 2020 07:35:24 +0000
+Message-ID: <78514.patch.8bb3c727956a@nixpkgs.nixlore.dev>
+In-Reply-To: <78514@nixpkgs.nixlore.dev>
+References: <78514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78514/commits/8bb3c727956ab957d5eaed46eed177b2814d9b88
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Switch to the latest version of `minecraft-server`: https://www.minecraft.net/en-us/download/server/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/78514)
+ pkgs/games/minecraft-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/78514
-base-commit: c2be816ca8b97f8d038495e354d263674099c30c
+diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
+index 2fde729e935e..4751660af3ad 100644
+--- a/pkgs/games/minecraft-server/default.nix
++++ b/pkgs/games/minecraft-server/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, jre }:
+ stdenv.mkDerivation {
+   pname = "minecraft-server";
+-  version = "1.14.4";
++  version = "1.15.2";
+ 
+   src = fetchurl {
+-    url    = "https://launcher.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar";
+-    sha256 = "0aapiwgx9bmnwgmrra9459qfl9bw8q50sja4lhhr64kf7amyvkay";
++    url    = "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar";
++    sha256 = "12kynrpxgcdg8x12wcvwkxka0fxgm5siqg8qq0nnmv0443f8dkw0";
+   };
+ 
+   preferLocalBuild = true;
