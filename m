@@ -1,15 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] vvvvvv: init at 2.3-git-2a514b2
-Date: Sun, 26 Jan 2020 15:09:26 +0000
-Message-ID: <78319.c578510576@nixpkgs.nixlore.dev>
-In-Reply-To: <78319@nixpkgs.nixlore.dev>
-References: <78319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.10.0 -> 0.11.0
+Date: Sun, 26 Jan 2020 15:11:40 +0000
+Message-ID: <78537.merged.1580051500@nixpkgs.nixlore.dev>
+In-Reply-To: <78537@nixpkgs.nixlore.dev>
+References: <78537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78319#issuecomment-578510576
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78537
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be worked around by mounting something else over proc after `unshare -rm`, but that's pretty hacky.
+Merged into master as 1e1182664397b7f7293ec9a6f2532fce702eff2d.
