@@ -1,22 +1,19 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jython: 2.7.1 -> 2.7.2b2
-Date: Sun, 26 Jan 2020 01:02:00 +0000
-Message-ID: <78186.r348353295@nixpkgs.nixlore.dev>
-In-Reply-To: <78186@nixpkgs.nixlore.dev>
-References: <78186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "aws-checksums: 0.1.3 -> 0.1.5"
+Date: Sun, 26 Jan 2020 01:05:53 +0000
+Message-ID: <78490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78186#pullrequestreview-348353295
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78490
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#74112
 
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] ran nix-review without any failures
-* [x] ran and tested the binaries
+I prematurely merged it, sorry about that. It breaks `aws-sdk-cpp`
 
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78490
+base-commit: 42b8090a017490d98b5997bd00fcb8a82f28a2b2
