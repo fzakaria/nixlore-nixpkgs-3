@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexibee: 2019.3.1.3 -> 2020.1.0.3
-Date: Sun, 26 Jan 2020 20:49:01 +0000
-Message-ID: <78572.patch.db9966b505c1@nixpkgs.nixlore.dev>
-In-Reply-To: <78572@nixpkgs.nixlore.dev>
-References: <78572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lzbench: 20170208 -> 1.8
+Date: Sun, 26 Jan 2020 21:03:16 +0000
+Message-ID: <78573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78572/commits/db9966b505c13cd4c3668dce2450bc06fd735244
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78573
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/flexibee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/flexibee/default.nix b/pkgs/applications/office/flexibee/default.nix
-index c215b9ef637d..dcf083792ff2 100644
---- a/pkgs/applications/office/flexibee/default.nix
-+++ b/pkgs/applications/office/flexibee/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, makeWrapper, jre }:
- 
- let
--  version = "2019.3.1.3";
-+  version = "2020.1.0.3";
-   majorVersion = builtins.substring 0 6 version;
- in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://download.flexibee.eu/download/${majorVersion}/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0jfj0vmrwa05ga4rhqn0sapad06mq0pampmkr75vail2289zkga2";
-+    sha256 = "1fji2n0c0wrw6wq44ddvwzimvy5ydkaxq7zncsdbmz0l4zam0j06";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Version bump.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78573
+base-commit: d571ad2748fd039f8fa58a7ed198c35bfccd1ef2
