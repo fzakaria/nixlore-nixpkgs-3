@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
-Date: Mon, 27 Jan 2020 20:00:44 +0000
-Message-ID: <72074.c578925799@nixpkgs.nixlore.dev>
-In-Reply-To: <72074@nixpkgs.nixlore.dev>
-References: <72074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Introduce NixOPS plugin structure
+Date: Mon, 27 Jan 2020 20:56:41 +0000
+Message-ID: <72266.c578948719@nixpkgs.nixlore.dev>
+In-Reply-To: <72266@nixpkgs.nixlore.dev>
+References: <72266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-578925799
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72266#issuecomment-578948719
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It would be better to follow the same API model as python.withPackages / terraform.withPlugins etc:
 
-https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/1
+```
+nixops.withPlugins (nixopsPlugins: with nixopsPlugins; [ plugin1 plugin2 ]);
+```
+
+Terraform has an additionally very useful `terraformFull` which has all the nixpkgs-defined Terraform plugins included.
