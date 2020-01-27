@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/alertmanager: Fix startup
-Date: Mon, 27 Jan 2020 23:35:35 +0000
-Message-ID: <78643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/alertmanager: Fix startup
+Date: Mon, 27 Jan 2020 23:35:36 +0000
+Message-ID: <78643.patch.9414f03d97c6@nixpkgs.nixlore.dev>
+In-Reply-To: <78643@nixpkgs.nixlore.dev>
+References: <78643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78643/commits/9414f03d97c6f6ce57dae792a8e25d4931594acf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Fixed a problem with quotation marks introduced in commit
 23d5d9bbe9aab982d17ad92c0d9da291d01f60c7 merged with #78358.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78643
-base-commit: e5a015bd85f6d1578702aaa7e710b028775c76aa
+ nixos/modules/services/monitoring/prometheus/alertmanager.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+index 2e8433fbc888..4534d150885e 100644
+--- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
++++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+@@ -157,8 +157,8 @@ in {
+         wantedBy = [ "multi-user.target" ];
+         after    = [ "network.target" ];
+         preStart = ''
+-           ${lib.getBin pkgs.envsubst}/bin/envsubst -o /tmp/alert-manager-substituted.yaml" \
+-                                                    -i ${alertmanagerYml}"
++           ${lib.getBin pkgs.envsubst}/bin/envsubst -o "/tmp/alert-manager-substituted.yaml" \
++                                                    -i "${alertmanagerYml}"
+         '';
+         serviceConfig = {
+           Restart  = "always";
