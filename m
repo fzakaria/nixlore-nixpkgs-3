@@ -1,37 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] knot-resolver: 4.3.0 -> 5.0.0 -> 5.0.1
-Date: Mon, 27 Jan 2020 19:19:23 +0000
-Message-ID: <78628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] knot-resolver: enable checks on aarch64
+Date: Mon, 27 Jan 2020 19:19:24 +0000
+Message-ID: <78628.patch.e980e7a3abd9@nixpkgs.nixlore.dev>
+In-Reply-To: <78628@nixpkgs.nixlore.dev>
+References: <78628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78628/commits/e980e7a3abd9eb3800fced85ee136c7a8ec8ce21
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://gitlab.labs.nic.cz/knot/knot-resolver/tags/v5.0.0
-
-The service needed lots of changes.  A few smaller changes are added into the PR, e.g. replacement for PR #72014.  See the commit messages for details.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after):
-   negligible increase (9576 bytes)
-- [ ] N/A Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-- [x] _Tested the NixOS service with various combinations of options._
-
+The cqueues fix is in nixpkgs already, so it works now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78628
-base-commit: f36cf5638095c1e3f078206657e226ecfbed18e2
+ pkgs/servers/dns/knot-resolver/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index 953d8ebcbae6..150d2b7a9f13 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -60,8 +60,7 @@ unwrapped = stdenv.mkDerivation rec {
+     rm "$out"/lib/libkres.a
+   '';
+ 
+-  # aarch64: see https://github.com/wahern/cqueues/issues/223
+-  doInstallCheck = with stdenv; hostPlatform == buildPlatform && !hostPlatform.isAarch64;
++  doInstallCheck = with stdenv; hostPlatform == buildPlatform;
+   installCheckInputs = [ cmocka which cacert ];
+   installCheckPhase = ''
+     meson test --print-errorlogs
