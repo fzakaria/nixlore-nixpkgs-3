@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.01.15 -> 2020.01.24
-Date: Mon, 27 Jan 2020 12:20:35 +0000
-Message-ID: <78433.c578722407@nixpkgs.nixlore.dev>
-In-Reply-To: <78433@nixpkgs.nixlore.dev>
-References: <78433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.25 -> 2.0.36
+Date: Mon, 27 Jan 2020 12:24:35 +0000
+Message-ID: <78473.c578723695@nixpkgs.nixlore.dev>
+In-Reply-To: <78473@nixpkgs.nixlore.dev>
+References: <78473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78433#issuecomment-578722407
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78473#issuecomment-578723695
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 Could you cherry-pick this to stable? :-)
+Security fixes, but I'm not familiar with the backporting procedure.
