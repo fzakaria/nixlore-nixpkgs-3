@@ -1,34 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/display-managers/auto: remove
-Date: Mon, 27 Jan 2020 01:40:36 +0000
-Message-ID: <78583.rc371045274@nixpkgs.nixlore.dev>
-In-Reply-To: <78583.patch.c95612a5a2d4@nixpkgs.nixlore.dev>
-References: <78583@nixpkgs.nixlore.dev> <78583.patch.c95612a5a2d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.bustle: fix building on Hydra
+Date: Mon, 27 Jan 2020 01:48:31 +0000
+Message-ID: <78559.rc371045979@nixpkgs.nixlore.dev>
+In-Reply-To: <78559.patch.25b2c9eafe05@nixpkgs.nixlore.dev>
+References: <78559@nixpkgs.nixlore.dev> <78559.patch.25b2c9eafe05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78583#discussion_r371045274
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78559#discussion_r371045979
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/common/x11.nix b/nixos/tests/common/x11.nix
-> @@ -1,9 +1,14 @@
->  { lib, ... }:
->  
-> -{ services.xserver.enable = true;
-> +{
-> +  imports = [
-> +    ./auto.nix
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -602,28 +602,34 @@ self: super: {
+> [...]
+> -    '';
+> -  });
+> +  bustle = pkgs.lib.pipe super.bustle [
+> +    # Do not build hgettext as it is broken
+> +    # https://gitlab.freedesktop.org/bustle/bustle/issues/13
+> +    (bustle: bustle.override { hgettext = null; })
+> +    (bustle: disableCabalFlag bustle "hgettext")
+> +    (bustle: bustle.overrideAttrs (attrs: { meta = builtins.removeAttrs attrs.meta [ "hydraPlatforms" ]; }))
 
-This is better than before but I would much rather do something like
+(*edit*: The following is incorrect.  See my next message.)
 
-```nix
-imports = [
-  (import ./common/auto-login.nix { user = "alice"; })
-];
-```
+I don't know anything about `bustle`, but my guess is that `hydraPlatforms` being set to `none` is a bug in `hackage2nix`.
 
-at each individual modules.
+`hydraPlatforms` is set to `none` automatically by `hackage2nix`/`cabal2nix` when the package is marked broken.  However, the `hydraPlatforms` setting should be removed automatically when the package is marked unbroken.
 
-But it would not be idiomatic and I am not sure if it would not affect the performance negatively.
+In this case, it appears that the package was marked unbroken, but the `hydraPlatforms` setting was not removed.
+
+I feel like I've seen something like this happen before, but I don't remember the underlying cause.
+
+Maybe @peti has an idea what could be going on here?
