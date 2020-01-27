@@ -1,15 +1,17 @@
-From: "demyanrogozhin" <demyanrogozhin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particl-core: 0.17.1.2 -> 0.18.1.3
-Date: Sat, 25 Jan 2020 01:34:19 +0000
-Message-ID: <67799.closed.1579916059@nixpkgs.nixlore.dev>
-In-Reply-To: <67799@nixpkgs.nixlore.dev>
-References: <67799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Default gcc to gcc9
+Date: Mon, 27 Jan 2020 20:00:42 +0000
+Message-ID: <68029.c578925788@nixpkgs.nixlore.dev>
+In-Reply-To: <68029@nixpkgs.nixlore.dev>
+References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67799
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029#issuecomment-578925788
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/1
