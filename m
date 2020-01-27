@@ -1,37 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fmnxl" <fmnxl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.mozdevice: 3.0.6 -> 3.0.7
-Date: Mon, 27 Jan 2020 18:46:09 +0000
-Message-ID: <78622.patch.98a2a833157e@nixpkgs.nixlore.dev>
-In-Reply-To: <78622@nixpkgs.nixlore.dev>
-References: <78622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] androidenv: add emulator v29.3.6
+Date: Mon, 27 Jan 2020 18:53:48 +0000
+Message-ID: <78623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78622/commits/98a2a833157edaf5097f3309616cbdbada8ae296
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78623
+X-GitHub-Login: fmnxl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/marionette-harness/mozdevice.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Android SDK packages are getting out of date. The bash script to automatically generate the packages derivation seems to be broken, and I will attempt to fix it in the near future.
 
-diff --git a/pkgs/development/python-modules/marionette-harness/mozdevice.nix b/pkgs/development/python-modules/marionette-harness/mozdevice.nix
-index 9b5216899367..9f1a682c2ce3 100644
---- a/pkgs/development/python-modules/marionette-harness/mozdevice.nix
-+++ b/pkgs/development/python-modules/marionette-harness/mozdevice.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "mozdevice";
--  version = "3.0.6";
-+  version = "3.0.7";
-   format = "wheel";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1gw2lk16fz2n1953i29hgw47s2h0c6z911zzg8am1in8qq2318xv";
-+    sha256 = "1n7l3drdh3rm3320v98c9hhh37ljk9l861hyw18psca7jdd717n5";
-     format = "wheel";
-   };
- 
+###### Things done
+
+- Adds an updated version of the android emulator (v29.3.6)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] ~Ensured that relevant documentation is up to date~ N/A
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78623
+base-commit: a58404485592b22983e080c711136c8c20a1e37b
