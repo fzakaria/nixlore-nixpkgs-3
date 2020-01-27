@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.bustle: fix building on Hydra
-Date: Mon, 27 Jan 2020 01:20:53 +0000
-Message-ID: <78559.rc371043517@nixpkgs.nixlore.dev>
-In-Reply-To: <78559.rc371031243@nixpkgs.nixlore.dev>
-References: <78559@nixpkgs.nixlore.dev> <78559.rc371031243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers/auto: remove
+Date: Mon, 27 Jan 2020 01:24:08 +0000
+Message-ID: <78583.rc371043796@nixpkgs.nixlore.dev>
+In-Reply-To: <78583.patch.c95612a5a2d4@nixpkgs.nixlore.dev>
+References: <78583@nixpkgs.nixlore.dev> <78583.patch.c95612a5a2d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78559#discussion_r371043517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78583#discussion_r371043796
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -602,28 +602,34 @@ self: super: {
+> diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
+> @@ -85,11 +85,14 @@
 > [...]
-> +          sha256 = "0v9cvbmrma5jcqcg1narpm1549h0cg8mr6i00qxmq0x6hs04dnwa";
-> +        })
-> +        (pkgs.fetchpatch {
-> +          url = "https://gitlab.freedesktop.org/bustle/bustle/commit/aae6843f51f54679d440fb3813e61355dc8406b9.patch";
-> +          sha256 = "1a8hr38hd1gdkqhsy56hyl7njw8ci79iigr81aalkb7hn4ckvh2a";
-> +        })
-> +      ];
-> +      postInstall = ''
+>  </programlisting>
+> -  And, finally, to enable auto-login for a user <literal>johndoe</literal>:
+> +  Every display-manager in NixOS supports auto-login, here's an example
+> +  using lightdm for a user <literal>alice</literal>:
+>  <programlisting>
+> -<xref linkend="opt-services.xserver.displayManager.auto.enable"/> = true;
+> -<xref linkend="opt-services.xserver.displayManager.auto.user"/> = "johndoe";
+> +  <xref linkend="opt-services.xserver.displayManager.lightdm.enable"/> = true;
 
-We still want to use Haskell install phase since the makefile only covers non-Haskell parts.
+Code listings should not be extra indented.
