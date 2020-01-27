@@ -1,15 +1,15 @@
-From: "golddranks" <golddranks@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling glibc for aarch64 on macOS fails
-Date: Mon, 27 Jan 2020 05:51:18 +0000
-Message-ID: <78590.c578601051@nixpkgs.nixlore.dev>
-In-Reply-To: <78590@nixpkgs.nixlore.dev>
-References: <78590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradm: 3.1-201608131257 -> 3.1-201903191516
+Date: Mon, 27 Jan 2020 07:22:49 +0000
+Message-ID: <78586.merged.1580109769@nixpkgs.nixlore.dev>
+In-Reply-To: <78586@nixpkgs.nixlore.dev>
+References: <78586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78590#issuecomment-578601051
-X-GitHub-Login: golddranks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78586
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, when I set `separateDebugInfo` to `false`, the build succeeds. So there's something wrong with that step.
+Merged into master as 7b819104a216615c1aba6dbcb1cf2bb7ec788c27.
