@@ -1,45 +1,73 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.nibabel: 3.0.0 -> 3.0.1
-Date: Mon, 27 Jan 2020 16:24:01 +0000
-Message-ID: <78618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.nibabel: 3.0.0 -> 3.0.1
+Date: Mon, 27 Jan 2020 16:24:02 +0000
+Message-ID: <78618.patch.be588ef091c3@nixpkgs.nixlore.dev>
+In-Reply-To: <78618@nixpkgs.nixlore.dev>
+References: <78618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78618/commits/be588ef091c3613c3a861a1bd94dd8adaa465f64
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pythonPackages.pydicom: 1.3.0 -> 1.4.1
-
-for pydicom: adds python 3.8 support (previously broken)
-
-for nibabel:
 - this unbreaks the package due to erroring tests in 3.0.0
 - remove obsolete (mostly Python2-related) deps
 - add deps to support MINC, DICOM, and SPM formats
 - only build on x64 due to a dtype bug on Arm64
-
-Refresh of  #77472.
-
-Depending package `nilearn` still fails to build for unrelated reasons [edit: fix pushed].  Also seems to be some issue with Nipype tests taking a long time/hanging with Python 3.8, but this was never building before.  Will investigate these separately.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78618
-base-commit: faab2914f3c3ef888e0826ee7a58e2f55d120d22
+ .../python-modules/nibabel/default.nix        | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+index 979f12c8d985..3a907bc8ca02 100644
+--- a/pkgs/development/python-modules/nibabel/default.nix
++++ b/pkgs/development/python-modules/nibabel/default.nix
+@@ -1,31 +1,28 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPy3k
+ , isPy27
+-, bz2file
+-, mock
+ , nose
++, pytest
+ , numpy
+-, six
++, h5py
++, pydicom
++, scipy
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "nibabel";
+-  version = "3.0.0";
++  version = "3.0.1";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0f5bc325c9cb203c6f0ab876ba1a5ada811284bb3a4c5d063eeaafaefbad873d";
++    sha256 = "08nlny8vzkpjpyb0q943cq57m2s4wndm86chvd3d5qvar9z6b36k";
+   };
+ 
+-  propagatedBuildInputs = [
+-    numpy
+-    six
+-  ] ++ lib.optional (!isPy3k) bz2file;
++  propagatedBuildInputs = [ numpy scipy h5py pydicom ];
+ 
+-  checkInputs = [ nose mock ];
++  checkInputs = [ nose pytest ];
+ 
+   checkPhase = ''
+     nosetests
+@@ -36,5 +33,6 @@ buildPythonPackage rec {
+     description = "Access a multitude of neuroimaging data formats";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ashgillman ];
++    platforms = platforms.x86_64;  # https://github.com/nipy/nibabel/issues/861
+   };
+ }
