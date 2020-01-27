@@ -1,46 +1,38 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 6.5.3 -> 6.6.0
-Date: Mon, 27 Jan 2020 14:46:50 +0000
-Message-ID: <78612.patch.c24688e78786@nixpkgs.nixlore.dev>
-In-Reply-To: <78612@nixpkgs.nixlore.dev>
-References: <78612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faust: 2.5.23 -> 2.20.2
+Date: Mon, 27 Jan 2020 14:47:27 +0000
+Message-ID: <78613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78612/commits/c24688e787863c3b050bbaa838a118868f23354e
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78613
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 183bbc73f5db..1148f6ca25e1 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "grafana";
--  version = "6.5.3";
-+  version = "6.6.0";
- 
-   goPackagePath = "github.com/grafana/grafana";
- 
-@@ -12,12 +12,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "1ks951b3ar1wdpbxn8ak74m8zh02d3lbmk6mphwni68c019ymahi";
-+    sha256 = "0pdhi3lrcfyr60cs93dqskkwlbn7ic4jngaksa3y6kicy6z1nmgz";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "1gjj0h7kz4lan00ka5kg901l3nyzswnjfr0slqy08bl4svqpizh2";
-+    sha256 = "1xp92kbvgyb3pl0sslwdn6bai41ym0yr26wp8qj39rvqamsh86g2";
-   };
- 
-   postPatch = ''
+Some faust scripts only work in nix-shell, see https://github.com/NixOS/nixpkgs/issues/78610.
+In the current faust, one script is broken altogether, this PR fixes that.
+Some scripts still don't work in normal shell though...
+
+I'm using llvm_9 cause the default, llvm_7, didn't work.
+All the others work, so I figured I'd use the newest.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78613
+base-commit: 3946ade5513c57530ea3c9be9e13c5b1beafaa1b
