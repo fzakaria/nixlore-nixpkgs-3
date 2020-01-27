@@ -1,38 +1,59 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.pydicom: 1.3.0 -> 1.4.1
-Date: Mon, 27 Jan 2020 16:24:03 +0000
-Message-ID: <78618.patch.88f631fc5253@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.nilearn: unbreak package
+Date: Mon, 27 Jan 2020 16:24:04 +0000
+Message-ID: <78618.patch.55e691ccedb8@nixpkgs.nixlore.dev>
 In-Reply-To: <78618@nixpkgs.nixlore.dev>
 References: <78618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78618/commits/88f631fc5253eb1861aeea106a52efaa00ab8e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78618/commits/55e691ccedb8f2dbb1b263f5e86968923c58c960
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- routine update; unbreaks with Python 3.8 (not supported before 1.4.1)
 ---
- pkgs/development/python-modules/pydicom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/nilearn/default.nix          | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
-index d281193be231..639bd99da33b 100644
---- a/pkgs/development/python-modules/pydicom/default.nix
-+++ b/pkgs/development/python-modules/pydicom/default.nix
-@@ -8,12 +8,12 @@
- }:
+diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+index 9158ee77e508..a379f236f3f0 100644
+--- a/pkgs/development/python-modules/nilearn/default.nix
++++ b/pkgs/development/python-modules/nilearn/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, buildPythonPackage, fetchPypi, nose, nibabel, numpy, scikitlearn
+-, scipy, matplotlib }:
++{ stdenv, buildPythonPackage, fetchPypi, pytest
++, nibabel, numpy, pandas, scikitlearn, scipy, matplotlib, joblib }:
  
  buildPythonPackage rec {
--  version = "1.3.0";
-+  version = "1.4.1";
-   pname = "pydicom";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1j11lsykqbnw9d6gzgj6kfn6lawvm5d9azd9palj3l1xhj0hlnsq";
-+    sha256 = "0ki4736h6mp77733rsrwicl8pyig39idywzcmwvw3nzi2r1yc7w8";
+   pname = "nilearn";
+@@ -10,19 +10,24 @@ buildPythonPackage rec {
+     sha256 = "07eb764f2b7b39b487f806a067e394d8ebffff21f57cd1ecdb5c4030b7210210";
    };
  
-   propagatedBuildInputs = [ numpy pillow ];
++  postPatch = ''
++    substituteInPlace setup.py --replace "required_packages.append('sklearn')" ""
++  '';
++  # https://github.com/nilearn/nilearn/issues/2288
++
+   # disable some failing tests
+   checkPhase = ''
+-    nosetests nilearn/tests \
+-    -e test_cache_mixin_with_expand_user -e test_clean_confounds -e test_detrend \
+-    -e test_clean_detrending -e test_high_variance_confounds
++    pytest nilearn/tests -k 'not test_cache_mixin_with_expand_user'  # accesses ~/
+   '';
+ 
+-  checkInputs = [ nose ];
++  checkInputs = [ pytest ];
+ 
+   propagatedBuildInputs = [
++    joblib
+     matplotlib
+     nibabel
+     numpy
++    pandas
+     scikitlearn
+     scipy
+   ];
