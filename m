@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd_clientlib: 2.17 -> 2.18
-Date: Mon, 27 Jan 2020 08:59:18 +0000
-Message-ID: <78594.patch.f38dd91c2c35@nixpkgs.nixlore.dev>
-In-Reply-To: <78594@nixpkgs.nixlore.dev>
-References: <78594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] litecoin: move to qt5 and add zeromq supoort
+Date: Mon, 27 Jan 2020 09:23:33 +0000
+Message-ID: <78595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78594/commits/f38dd91c2c35bd440034d26531bd9cd72f96bd62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78595
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/clientlib.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mpd/clientlib.nix b/pkgs/servers/mpd/clientlib.nix
-index c6b36fed8eb8..f19d3a1e18a1 100644
---- a/pkgs/servers/mpd/clientlib.nix
-+++ b/pkgs/servers/mpd/clientlib.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, meson, ninja, fixDarwinDylibNames }:
- 
- stdenv.mkDerivation rec {
--  version = "2.17";
-+  version = "2.18";
-   pname = "libmpdclient";
- 
-   src = fetchFromGitHub {
-     owner  = "MusicPlayerDaemon";
-     repo   = "libmpdclient";
-     rev    = "v${version}";
--    sha256 = "0458zq12ph1pbm9mcbdj8mm31iq3yzzc1aq9fhfwz341zwpwcp21";
-+    sha256 = "0p2dw3jwyl34azzvr9bm7q6ni8v4ix9qr5lig62xskvrrbjfc4a6";
-   };
- 
-   nativeBuildInputs = [ meson ninja ]
+Fixes https://hydra.nixos.org/build/110857741
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78595
+base-commit: e59dcf8ccec439f54dc52ffd5832610fc3f6c9c2
