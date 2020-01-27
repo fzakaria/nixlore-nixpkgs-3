@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mc: /bin/rm does not exist
-Date: Mon, 27 Jan 2020 15:37:46 +0000
-Message-ID: <78349.merged.1580139466@nixpkgs.nixlore.dev>
-In-Reply-To: <78349@nixpkgs.nixlore.dev>
-References: <78349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
+Date: Mon, 27 Jan 2020 16:32:19 +0000
+Message-ID: <78373.rc371346511@nixpkgs.nixlore.dev>
+In-Reply-To: <78373.patch.e242eccb0b79@nixpkgs.nixlore.dev>
+References: <78373@nixpkgs.nixlore.dev> <78373.patch.e242eccb0b79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78349
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r371346511
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291dac48cf83794dc47bbf830df2457890f9bf7c.
+> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+> @@ -240,22 +255,18 @@ in
+> [...]
+>    imports = [
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "token" ]                    [ "services" "buildkite-agent" "tokenPath" ])
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKey" ]     [ "services" "buildkite-agent" "privateSshKeyPath" ])
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKeyPath" ] [ "services" "buildkite-agent" "privateSshKeyPath" ])
+> -    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKey" ]      "SSH public keys aren't necessary to clone private repos.")
+> -    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKeyPath" ]  "SSH public keys aren't necessary to clone private repos.")
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "meta-data"]                 [ "services" "buildkite-agent" "tags" ])
+> +    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
+
+It should be relatively easy to make this backwards compatible with [`mkChangedOptionModule`](https://github.com/NixOS/nixpkgs/blob/faab2914f3c3ef888e0826ee7a58e2f55d120d22/lib/modules.nix#L727-L749), which will also issue a warning when the old option is used.
