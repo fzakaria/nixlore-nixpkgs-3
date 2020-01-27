@@ -1,33 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bitlbee: don't assign list to users.groups
-Date: Mon, 27 Jan 2020 00:26:53 +0000
-Message-ID: <78585.patch.b53c45992934@nixpkgs.nixlore.dev>
-In-Reply-To: <78585@nixpkgs.nixlore.dev>
-References: <78585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejabberd: 19.09.1 -> 20.01
+Date: Mon, 27 Jan 2020 00:27:56 +0000
+Message-ID: <78576.merged.1580084876@nixpkgs.nixlore.dev>
+In-Reply-To: <78576@nixpkgs.nixlore.dev>
+References: <78576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78585/commits/b53c45992934998d23072ead8749a4aeca26c166
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78576
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Warns about loaOf deprecation warning.
----
- nixos/modules/services/networking/bitlbee.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/bitlbee.nix b/nixos/modules/services/networking/bitlbee.nix
-index 54fe70f7ccc0..01a16698384a 100644
---- a/nixos/modules/services/networking/bitlbee.nix
-+++ b/nixos/modules/services/networking/bitlbee.nix
-@@ -168,8 +168,7 @@ in
-         createHome = true;
-       };
- 
--      users.groups = singleton {
--        name = "bitlbee";
-+      users.groups.bitlbee = {
-         gid = config.ids.gids.bitlbee;
-       };
- 
+Merged into master as d571ad2748fd039f8fa58a7ed198c35bfccd1ef2.
