@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dero: 0.11.6 -> 0.11.7
-Date: Mon, 27 Jan 2020 10:44:50 +0000
-Message-ID: <78499.merged.1580121890@nixpkgs.nixlore.dev>
-In-Reply-To: <78499@nixpkgs.nixlore.dev>
-References: <78499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2020.01.15 -> 2020.01.24
+Date: Mon, 27 Jan 2020 12:20:35 +0000
+Message-ID: <78433.c578722407@nixpkgs.nixlore.dev>
+In-Reply-To: <78433@nixpkgs.nixlore.dev>
+References: <78433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78499
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78433#issuecomment-578722407
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec1c46e2e587e5b4b793aa93359318b22985d5ab.
+@nh2 Could you cherry-pick this to stable? :-)
