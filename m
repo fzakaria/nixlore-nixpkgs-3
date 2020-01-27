@@ -1,31 +1,38 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skopeo: 0.1.39 -> 0.1.40
-Date: Mon, 27 Jan 2020 22:09:13 +0000
-Message-ID: <78638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skopeo: 0.1.39 -> 0.1.40
+Date: Mon, 27 Jan 2020 22:09:14 +0000
+Message-ID: <78638.patch.2ada48002e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <78638@nixpkgs.nixlore.dev>
+References: <78638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78638/commits/2ada48002e9f6b17a32ab2b6ef15bf2285271aa8
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78638
-base-commit: 5e46d5a7b59d69e7b86239195f58d26277ae0370
+ pkgs/development/tools/skopeo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index e36f34bb10c4..e283c3bd02f3 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "0.1.39";
++  version = "0.1.40";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "containers";
+     repo = "skopeo";
+-    sha256 = "1jkxmvh079pd9j4aa39ilmclwafnjs0yqdiigwh8cj7yf97x4vsi";
++    sha256 = "1bagirzdzjhicn5dr691092ac3q6lhz3xngjzgqiqkxnvpz7p6cn";
+   };
+ 
+   defaultPolicyFile = runCommand "skopeo-default-policy.json" {} "cp ${src}/default-policy.json $out";
