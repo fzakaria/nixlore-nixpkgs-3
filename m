@@ -1,53 +1,29 @@
-From: "Alexander Bakker" <ab@alexbakker.me>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hexchat: 2.14.2 -> 2.14.3
-Date: Mon, 27 Jan 2020 19:05:16 +0000
-Message-ID: <78626.patch.75b3072644e7@nixpkgs.nixlore.dev>
-In-Reply-To: <78626@nixpkgs.nixlore.dev>
-References: <78626@nixpkgs.nixlore.dev>
+Subject: tigervnc fails to compile
+Date: Mon, 27 Jan 2020 19:17:22 +0000
+Message-ID: <78627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78626/commits/75b3072644e7763faf3a9955d2c06bda2d20c8ec
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78627
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/hexchat/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+```
+ixos-upgrade-start[2034]: building '/nix/store/hz0m1vx241ad7jmpr6622z0g7wa73yww-nixos-manual.desktop.drv'...
+ixos-upgrade-start[2034]: builder for '/nix/store/0l4663xbxbm2fa1sh26rbmmgcdj7gdzn-tigervnc-1.10.1.drv' failed with exit code 2; last 1>
+ixos-upgrade-start[2034]:     CC       Xvnc-stubs.o
+ixos-upgrade-start[2034]:     CXXLD    Xvnc
+ixos-upgrade-start[2034]:   /nix/store/x5m45fcnky99r0k41kmdwmjb7zw5k4z4-binutils-2.31.1/bin/ld: ../../os/.libs/libos.a(inputthread.o): >
+ixos-upgrade-start[2034]:   /build/source/unix/xserver/os/inputthread.c:321: undefined reference to `ddxInputThreadInit'
+ixos-upgrade-start[2034]:   collect2: error: ld returned 1 exit status
+ixos-upgrade-start[2034]:   make[2]: *** [Makefile:846: Xvnc] Error 1
+ixos-upgrade-start[2034]:   make[2]: Leaving directory '/build/source/unix/xserver/hw/vnc'
+ixos-upgrade-start[2034]:   make[1]: *** [Makefile:624: all-recursive] Error 1
+ixos-upgrade-start[2034]:   make[1]: Leaving directory '/build/source/unix/xserver/hw'
+ixos-upgrade-start[2034]:   make: *** [Makefile:824: all-recursive] Error 1
+```
 
-diff --git a/pkgs/applications/networking/irc/hexchat/default.nix b/pkgs/applications/networking/irc/hexchat/default.nix
-index 7dd3792a3cb3..263cf23c17ff 100644
---- a/pkgs/applications/networking/irc/hexchat/default.nix
-+++ b/pkgs/applications/networking/irc/hexchat/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hexchat";
--  version = "2.14.2";
-+  version = "2.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "hexchat";
-     repo = "hexchat";
-     rev = "v${version}";
--    sha256 = "1kz81xfis0bw2cfd6ndw32jdzdl5azk9ixqj4a3lginmlj6fs45a";
-+    sha256 = "08kvp0dcn3bvmlqcfp9312075bwkqkpa8m7zybr88pfp210gfl85";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig ];
-@@ -24,14 +24,6 @@ stdenv.mkDerivation rec {
-     isocodes
-   ];
- 
--  patches = [
--    #https://github.com/hexchat/hexchat/issues/2237
--    (fetchpatch {
--      url = "https://src.fedoraproject.org/rpms/hexchat/raw/8a08a0c8a8da503b18f2fbb15194c5f3728a689a/f/0001-Python-plugin-Call-EndInterpreter-when-deinit-ing-th.patch";
--      sha256 = "1199dj3wvjqj6h5vlm7lzhaax84j9ki6an8y8fs4rww27iq0lk8g";
--    })
--  ];
--
-   #hexchat and hexchat-text loads enchant spell checking library at run time and so it needs to have route to the path
-   postPatch = ''
-     sed -i "s,libenchant-2.so.2,${enchant2}/lib/libenchant-2.so.2,g" src/fe-gtk/sexy-spell-entry.c
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78627
