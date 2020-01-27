@@ -1,18 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: add test and additional config options [WIP]
-Date: Mon, 27 Jan 2020 14:37:07 +0000
-Message-ID: <68884.c578777688@nixpkgs.nixlore.dev>
-In-Reply-To: <68884@nixpkgs.nixlore.dev>
-References: <68884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.34
+Date: Mon, 27 Jan 2020 20:00:46 +0000
+Message-ID: <68608.c578925813@nixpkgs.nixlore.dev>
+In-Reply-To: <68608@nixpkgs.nixlore.dev>
+References: <68608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68884#issuecomment-578777688
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-578925813
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is one pending issue:
-    The thing I would love some input on is how we handle migration in case a custom dataDir was set in the past.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Secondly, I believe that tests are python only now, so those tests should be rewritten in python.
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/1
