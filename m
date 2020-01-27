@@ -1,17 +1,33 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.0.9 -> 2.0.10
-Date: Mon, 27 Jan 2020 22:42:06 +0000
-Message-ID: <78637.r349027168@nixpkgs.nixlore.dev>
-In-Reply-To: <78637@nixpkgs.nixlore.dev>
-References: <78637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timetable: 1.0.9 -> 1.1.0
+Date: Mon, 27 Jan 2020 22:43:10 +0000
+Message-ID: <78641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78637#pullrequestreview-349027168
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78641
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+release notes: https://github.com/lainsce/timetable/releases/tag/1.1.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78641
+base-commit: 40f3bf66f6117de01a5f7278baa87090b4f984a1
