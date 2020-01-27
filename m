@@ -1,15 +1,18 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libirecovery: 2019-01-28 -> 2020-01-14, idevicerestore: 2019-02-14 -> 2019-12-26
-Date: Mon, 27 Jan 2020 12:58:56 +0000
-Message-ID: <78577.c578735279@nixpkgs.nixlore.dev>
-In-Reply-To: <78577@nixpkgs.nixlore.dev>
-References: <78577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.14.9 -> 9.14.10
+Date: Mon, 27 Jan 2020 13:02:42 +0000
+Message-ID: <78561.c578736472@nixpkgs.nixlore.dev>
+In-Reply-To: <78561@nixpkgs.nixlore.dev>
+References: <78561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78577#issuecomment-578735279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78561#issuecomment-578736472
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Changelog: https://downloads.isc.org/isc/bind9/9.14.10/RELEASE-NOTES-bind-9.14.10.html
+
+> * Fixed a GeoIP2 lookup bug which was triggered when certain libmaxminddb versions were used. [GL #1552]
+> * Fixed several possible race conditions discovered by ThreadSanitizer.
