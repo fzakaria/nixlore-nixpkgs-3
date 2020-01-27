@@ -1,23 +1,49 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.bustle: fix building on Hydra
-Date: Mon, 27 Jan 2020 01:55:12 +0000
-Message-ID: <78559.c578568527@nixpkgs.nixlore.dev>
-In-Reply-To: <78559@nixpkgs.nixlore.dev>
-References: <78559@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2020 02:14:23 +0000
+Message-ID: <78559.rc371048384@nixpkgs.nixlore.dev>
+In-Reply-To: <78559.rc371045979@nixpkgs.nixlore.dev>
+References: <78559@nixpkgs.nixlore.dev> <78559.rc371045979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78559#issuecomment-578568527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78559#discussion_r371048384
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should not it be okay to merge this to master and then possibly merge master to haskell-updates since this is just overrides change?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -602,28 +602,34 @@ self: super: {
+> [...]
+> -    '';
+> -  });
+> +  bustle = pkgs.lib.pipe super.bustle [
+> +    # Do not build hgettext as it is broken
+> +    # https://gitlab.freedesktop.org/bustle/bustle/issues/13
+> +    (bustle: bustle.override { hgettext = null; })
+> +    (bustle: disableCabalFlag bustle "hgettext")
+> +    (bustle: bustle.overrideAttrs (attrs: { meta = builtins.removeAttrs attrs.meta [ "hydraPlatforms" ]; }))
 
-The way the Haskell stuff works in nixpkgs is that updates to the files in `pkgs/development/haskell-modules` generally go to the `haskell-updates` branch.
+I think I figured out what is going on here.
 
-Once a week, @peti cleans up the branch, makes sure nothing too major has stopped working, and merges `haskell-updates` into `master`. (He usually does it live if you're interested in watching: https://discourse.nixos.org/t/please-join-the-new-weekly-haskell-updates-video-livestream/4420)
+`bustle` has a license set as `OtherLicense`:
 
-Cleaning up the `haskell-updates` branch can be quite an annoying process, so we try to make it as easy as possible for him.  By putting all the haskell-related changes on `haskell-updates`, we can make sure there are no merge conflicts when the `haskell-updates` branch merges back into `master`.
+https://gitlab.freedesktop.org/bustle/bustle/blob/27ac836202028d1a9e4f18fff21d10aff802b04b/bustle.cabal#L8
 
-So while it would be possible to merge this into `master` (and then into `haskell-updates`), I'd prefer not to create an extra step that @peti has to remember to do.
+However, bustle's actual license is some combination of LGPL and GPL:
+
+https://gitlab.freedesktop.org/bustle/bustle/blob/27ac836202028d1a9e4f18fff21d10aff802b04b/LICENSE
+
+`hackage2nix` sets `hydraPlatforms` to `none` by default for `OtherLicense`:
+
+https://github.com/NixOS/cabal2nix/blob/b942b6aedd11852f6dc995bea944ca1c39ccc200/src/Distribution/Nixpkgs/Haskell/FromCabal.hs#L111
+
+----------------------
+
+So I think the correct solution here is to send a PR to `cabal2nix` overriding the `hdyraPlatforms` setting for `bustle`.
+
+Here's the function this needs to be added to:
+
+https://github.com/NixOS/cabal2nix/blob/b942b6aedd11852f6dc995bea944ca1c39ccc200/src/Distribution/Nixpkgs/Haskell/FromCabal/PostProcess.hs#L72-L77
+
+@jtojnar Could you send this PR?  If you don't know Haskell, I can try to put together a PR for this.
