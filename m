@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Don't set background to black if ~/.background-image not present
-Date: Mon, 27 Jan 2020 13:56:02 +0000
-Message-ID: <78346.c578757314@nixpkgs.nixlore.dev>
-In-Reply-To: <78346@nixpkgs.nixlore.dev>
-References: <78346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.25 -> 2.0.36
+Date: Mon, 27 Jan 2020 13:59:16 +0000
+Message-ID: <78473.c578758690@nixpkgs.nixlore.dev>
+In-Reply-To: <78473@nixpkgs.nixlore.dev>
+References: <78473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78346#issuecomment-578757314
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78473#issuecomment-578758690
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, thanks. I think the most important thing here is that the default behavior is to do nothing. So if the user doesn't have a `.background-image`, NixOS doesn't do anything special.
+Thanks!
+
+Where can I read up on the backporting procedure?
