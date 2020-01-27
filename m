@@ -1,50 +1,27 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vivaldi: fix patched paths
-Date: Sat, 25 Jan 2020 19:57:23 +0000
-Message-ID: <72207.c578437975@nixpkgs.nixlore.dev>
-In-Reply-To: <72207@nixpkgs.nixlore.dev>
-References: <72207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
+Date: Mon, 27 Jan 2020 17:32:42 +0000
+Message-ID: <72060.rc371380335@nixpkgs.nixlore.dev>
+In-Reply-To: <72060.patch.7684537e3336@nixpkgs.nixlore.dev>
+References: <72060@nixpkgs.nixlore.dev> <72060.patch.7684537e3336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72207#issuecomment-578437975
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r371380335
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll just assume Widevine is correctly installed since I still can't seem to be able to watch Twitch streams. Widevine changes are mainly to fix the metadata issues in `chrome://components`, as it now shows the version correctly
-```
-Widevine Content Decryption Module - Version: 4.10.1582.1
-Status - Up-to-date
-```
-ffmpeg changes are just fixing it so the file appears in the directory correctly `"$HERE/libffmpeg.so.${VIVALDI_VERSION%\.*\.*}"` from
-```
-if [ -e "/var/opt/vivaldi-snapshot/media-codecs-$CODECS_VERSION/libffmpeg.so" ]; then
-  if [ -n "$LD_PRELOAD" ]; then
-    export LD_PRELOAD="$LD_PRELOAD:/var/opt/vivaldi-snapshot/media-codecs-$CODECS_VERSION/libffmpeg.so"
-  else
-    export LD_PRELOAD="/var/opt/vivaldi-snapshot/media-codecs-$CODECS_VERSION/libffmpeg.so"
-  fi
-  export VIVALDI_FFMPEG_FOUND=YES
-  # Allow a way for third party maintainers to provide a suitable file
-elif [ -e "$HERE/libffmpeg.so.${VIVALDI_VERSION%\.*\.*}" ]; then
-  if [ -n "$LD_PRELOAD" ]; then
-    export LD_PRELOAD="$LD_PRELOAD:$HERE/libffmpeg.so.${VIVALDI_VERSION%\.*\.*}"
-  else
-    export LD_PRELOAD="$HERE/libffmpeg.so.${VIVALDI_VERSION%\.*\.*}"
-  fi
-  export VIVALDI_FFMPEG_FOUND=YES
-elif [ -e "$HOME/.local/lib/vivaldi-snapshot/media-codecs-$CODECS_VERSION/libffmpeg.so" ]; then
-  if [ -n "$LD_PRELOAD" ]; then
-    export LD_PRELOAD="$LD_PRELOAD:$HOME/.local/lib/vivaldi-snapshot/media-codecs-$CODECS_VERSION/libffmpeg.so"
-  else
-    export LD_PRELOAD="$HOME/.local/lib/vivaldi-snapshot/media-codecs-$CODECS_VERSION/libffmpeg.so"
-  fi
-  export VIVALDI_FFMPEG_FOUND=YES
-else
-  echo "'Proprietary media' support is not installed. Fix this by running:" >&2
-  echo "    $HERE/update-ffmpeg" >&2
-  export VIVALDI_FFMPEG_FOUND=NO
-fi
-```
-so this PR should be fine now.
+> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+> @@ -0,0 +1,226 @@
+> [...]
+> +
+> +      systemd.services.sanoid = {
+> +        description = "Sanoid snapshot service";
+> +        serviceConfig = {
+> +          ExecStartPre = map (pool: lib.escapeShellArgs [
+> +            "+/run/booted-system/sw/bin/zfs" "allow"
+> +            cfg.user "snapshot,destroy" pool
+> +          ]) pools;
+
+Nice! What's the status on being able to use `DynamicUser` now? I see you're including patches for `--cache-dir` and `--run-dir`, yet those options aren't passed anywhere. Also I see `zfs allow` here but not in `syncoid`. The ideal situation would be to get rid of all `user` and `group` options and switch to `DynamicUser`. Combining this with `zfs allow` also has the benefit of not needing a user with permanent permissions, since the service user will be only temporary.
