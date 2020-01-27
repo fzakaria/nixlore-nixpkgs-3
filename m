@@ -1,19 +1,27 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-rebar3: restore rebar3-nix-bootstrap path
-Date: Mon, 27 Jan 2020 13:34:04 +0000
-Message-ID: <78418.c578748399@nixpkgs.nixlore.dev>
-In-Reply-To: <78418@nixpkgs.nixlore.dev>
-References: <78418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/dnscrypt-proxy2: init
+Date: Mon, 27 Jan 2020 13:45:18 +0000
+Message-ID: <78543.rc371246533@nixpkgs.nixlore.dev>
+In-Reply-To: <78543.rc371036973@nixpkgs.nixlore.dev>
+References: <78543@nixpkgs.nixlore.dev> <78543.rc371036973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78418#issuecomment-578748399
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78543#discussion_r371246533
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-He is right, the problematic line is https://github.com/NixOS/nixpkgs/pull/71393/files#diff-177ea02978ffc72f964033695c5e023eL8
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    }];
+> +
+> +    networking.nameservers = lib.mkDefault [ "127.0.0.1" ];
+> +
+> +    systemd.services.dnscrypt-proxy2 = let
+> +      configuration = if cfg.configFile == null
+> +                      then toml
+> +                      else cfg.configFile;
 
-It may make more sense to revert that line change. Would you mind @yorickvP ? instead of hardcoding a path ?
-
-Long term we probably need to rethink how this work, but one thing at a time.
+Does this look good? https://github.com/NixOS/nixpkgs/pull/78543/commits/fb868cc9d7cd5be68ea3b2e1ee3e7a7f55528dc7
