@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: breeze icons missing in digikam, qt5ct
-Date: Mon, 27 Jan 2020 14:48:25 +0000
-Message-ID: <78225.c578783620@nixpkgs.nixlore.dev>
-In-Reply-To: <78225@nixpkgs.nixlore.dev>
-References: <78225@nixpkgs.nixlore.dev>
+Subject: Re: Chromium and Google Chrome need new maintainers
+Date: Mon, 27 Jan 2020 14:54:53 +0000
+Message-ID: <78450.c578786617@nixpkgs.nixlore.dev>
+In-Reply-To: <78450@nixpkgs.nixlore.dev>
+References: <78450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78225#issuecomment-578783620
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78450#issuecomment-578786617
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qt5ct` should look in each entry of `XDG_DATA_DIRS` for icon themes. Does your `XDG_DATA_DIRS` include `$HOME/.nix-profile/share`? That is where icon themes installed with `nix-env` will go. If that entry is not present in `XDG_DATA_DIRS`, then I think your shell is probably not configured correctly. If that entry _is_ present, then there is probably a bug in `qt5ct` if it isn't respecting that variable.
+I see myself mentioned because I am listed as the maintainer for Google Chrome, but after my initial commit I have not done any maintenance nor testing (other than using it), so if there is someone out there willing to maintain the Google Chrome package, please do not hesitate to replace my name for yours in the list of maintainers.
