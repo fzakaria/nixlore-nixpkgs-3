@@ -1,15 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/ec2: return to passing state
-Date: Mon, 27 Jan 2020 00:04:55 +0000
-Message-ID: <77570.merged.1580083495@nixpkgs.nixlore.dev>
-In-Reply-To: <77570@nixpkgs.nixlore.dev>
-References: <77570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] gcc: remove versions 4.9 and 5
+Date: Mon, 27 Jan 2020 02:52:23 +0000
+Message-ID: <77985.c578575565@nixpkgs.nixlore.dev>
+In-Reply-To: <77985@nixpkgs.nixlore.dev>
+References: <77985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77570
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985#issuecomment-578575565
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92c91c0923d7845463f6a05fa387afefd98b59dd.
+My thoughts:
+
+It's a small relief that I don't have to manage gcc out of tree for now.
+
+It's good we reduced the in-nixpkgs use of older GCCs.
+
+A net positive I think.
