@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libx86emu: 2.4 -> 2.6
-Date: Mon, 27 Jan 2020 09:26:53 +0000
-Message-ID: <78596.patch.674cfeb30f99@nixpkgs.nixlore.dev>
-In-Reply-To: <78596@nixpkgs.nixlore.dev>
-References: <78596@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_coqPackages=5F8=5F11.coq:_8.11+=CE=B21_=E2=86=92_8.?= =?utf-8?q?11.0?=
+Date: Mon, 27 Jan 2020 09:29:04 +0000
+Message-ID: <78597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78596/commits/674cfeb30f990ea7902ad7adf47e6c19ee99979f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78597
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libx86emu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libx86emu/default.nix b/pkgs/development/libraries/libx86emu/default.nix
-index cef2c6aeb1bb..35d45845ce62 100644
---- a/pkgs/development/libraries/libx86emu/default.nix
-+++ b/pkgs/development/libraries/libx86emu/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libx86emu";
--  version = "2.4";
-+  version = "2.6";
- 
-   src = fetchFromGitHub {
-     owner = "wfeldt";
-     repo = "libx86emu";
-     rev = version;
--    sha256 = "0r55ij8f5mab2kg6kvy5n2bw6avzp75nsxigbzy7dgik9zwsxvr4";
-+    sha256 = "1a43xrgxyl1bawcyf4qnvasgjrmnl1npzlz07yz90vyg56x5c102";
-   };
- 
-   nativeBuildInputs = [ perl ];
+Release !
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78597
+base-commit: e328078fe0867c432be6f14bc200f9932617783e
