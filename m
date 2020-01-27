@@ -1,33 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_coqPackages=5F8=5F11.coq:_8.11+=CE=B21_=E2=86=92_8.?= =?utf-8?q?11.0?=
-Date: Mon, 27 Jan 2020 09:29:04 +0000
-Message-ID: <78597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] coqPackages.tlc: disable for Coq > 8.10
+Date: Mon, 27 Jan 2020 09:29:05 +0000
+Message-ID: <78597.patch.1702244a084c@nixpkgs.nixlore.dev>
+In-Reply-To: <78597@nixpkgs.nixlore.dev>
+References: <78597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78597/commits/1702244a084c3e7d82b138515c978f8af971dbe8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Release !
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78597
-base-commit: e328078fe0867c432be6f14bc200f9932617783e
+ pkgs/development/coq-modules/tlc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
+index 119261f412b1..8a10dc388db4 100644
+--- a/pkgs/development/coq-modules/tlc/default.nix
++++ b/pkgs/development/coq-modules/tlc/default.nix
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+   };
+ 
+   passthru = {
+-    compatibleCoqVersions = v: stdenv.lib.versionAtLeast v "8.6";
++    compatibleCoqVersions = stdenv.lib.flip builtins.elem [ "8.6" "8.7" "8.8" "8.9" "8.10" ];
+   };
+ }
