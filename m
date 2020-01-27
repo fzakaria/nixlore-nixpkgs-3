@@ -1,27 +1,15 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Mon, 27 Jan 2020 21:36:31 +0000
-Message-ID: <77578.rc371495733@nixpkgs.nixlore.dev>
-In-Reply-To: <77578.rc371495518@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev> <77578.rc371495518@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2020 21:37:33 +0000
+Message-ID: <77578.c578965425@nixpkgs.nixlore.dev>
+In-Reply-To: <77578@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r371495733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-578965425
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -204,27 +229,48 @@ in
-> [...]
-> +                apath = "/var/lib/${lpath}";
-> +                spath = "/var/lib/acme/.lego";
->                  rights = if data.allowKeysForGroup then "750" else "700";
-> -                cmdline = [ "-v" "-d" data.domain "--default_root" data.webroot "--valid_min" cfg.validMin ]
-> -                          ++ optionals (data.email != null) [ "--email" data.email ]
-> -                          ++ concatMap (p: [ "-f" p ]) data.plugins
-> -                          ++ concatLists (mapAttrsToList (name: root: [ "-d" (if root == null then name else "${name}:${root}")]) data.extraDomains)
-> +                email = if data.email == null then cfg.email else data.email;
-
-Then you don't need the `if` expression here.   `data.email` defaults to `cfg.email` (which might be `null` too. See my above question)
+Left a few comments. Could you have a look? apart from that this is still missing a NixOS VM test asserting that the DNS challenge works. I think it's important we test all aspects of this module as bugs can be a bit catastrophic. Do you need help with that?
