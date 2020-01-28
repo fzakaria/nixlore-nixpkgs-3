@@ -1,37 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpxsee: 7.19 -> 7.20
-Date: Tue, 28 Jan 2020 20:54:02 +0000
-Message-ID: <78730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpxsee: 7.19 -> 7.20
+Date: Tue, 28 Jan 2020 20:54:03 +0000
+Message-ID: <78730.patch.47715b2824a9@nixpkgs.nixlore.dev>
+In-Reply-To: <78730@nixpkgs.nixlore.dev>
+References: <78730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78730/commits/47715b2824a97597e44abb44b8f03359673f21f2
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```sh
-$ nix path-info -Sh /nix/store/dgbjk5iza5mlm7297a69gdkc39ni8fci-gpxsee-7.19
-/nix/store/dgbjk5iza5mlm7297a69gdkc39ni8fci-gpxsee-7.19	281.9M
-$ nix path-info -Sh /nix/store/znwvvmayzcpbgfz14swfp4ppmzj53q7q-gpxsee-7.20
-/nix/store/znwvvmayzcpbgfz14swfp4ppmzj53q7q-gpxsee-7.20	282.0M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78730
-base-commit: be529459740c5dad2da7e51b89524357ba9ef080
+ pkgs/applications/misc/gpxsee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index 9a4e765a1d67..d3dcdd29e568 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "gpxsee";
+-  version = "7.19";
++  version = "7.20";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = version;
+-    sha256 = "0mfmj0g6q6p2i6bd64ik1hq2l1ddqxnc6i9m30dnfl4v1zyvlc38";
++    sha256 = "08scvhhdadzz9iydhpkn2k618bgw26z09y6nydi3hi8fc3xfnb8d";
+   };
+ 
+   nativeBuildInputs = [ qmake ];
