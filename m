@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang_7,clang_8,clang_9: fix compilation of HIP-code
-Date: Tue, 28 Jan 2020 04:21:38 +0000
-Message-ID: <78308.c579072492@nixpkgs.nixlore.dev>
-In-Reply-To: <78308@nixpkgs.nixlore.dev>
-References: <78308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine bump (5.0)
+Date: Tue, 28 Jan 2020 04:26:56 +0000
+Message-ID: <78246.c579073576@nixpkgs.nixlore.dev>
+In-Reply-To: <78246@nixpkgs.nixlore.dev>
+References: <78246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78308#issuecomment-579072492
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78246#issuecomment-579073576
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooops, should go to staging, will revert & apply in staging.
+@avnik @tadeokondrak Can y'all take a look? :)
