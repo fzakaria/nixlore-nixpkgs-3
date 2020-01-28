@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] knot-resolver: 4.3.0 -> 5.0.0 -> 5.0.1
-Date: Tue, 28 Jan 2020 20:36:27 +0000
-Message-ID: <78628.c579443499@nixpkgs.nixlore.dev>
-In-Reply-To: <78628@nixpkgs.nixlore.dev>
-References: <78628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200121 -> 0.0.20200128
+Date: Tue, 28 Jan 2020 20:50:07 +0000
+Message-ID: <78726.r349691817@nixpkgs.nixlore.dev>
+In-Reply-To: <78726@nixpkgs.nixlore.dev>
+References: <78726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78628#issuecomment-579443499
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78726#pullrequestreview-349691817
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder whether to put all the changes into this single PR, but it probably doesn't really matter, given the (expected) number of reviewers.
+Approved.
+
+lgtm :cat: :sparkles:
+
+Reviewed-by: d-xo <d-xo@users.noreply.github.com>
