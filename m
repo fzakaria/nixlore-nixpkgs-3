@@ -1,67 +1,34 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "xfoxawy" <xfoxawy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] users-groups: add test for environment.skel option
-Date: Tue, 28 Jan 2020 00:58:01 +0000
-Message-ID: <78648.patch.f894883d9d09@nixpkgs.nixlore.dev>
-In-Reply-To: <78648@nixpkgs.nixlore.dev>
-References: <78648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sendgrid-python: init at 6.1.1
+Date: Tue, 28 Jan 2020 01:00:49 +0000
+Message-ID: <78649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648/commits/f894883d9d091afbe9e693f5ee840c7ef6ca312c
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78649
+X-GitHub-Login: xfoxawy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/environment-skel.nix | 29 +++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/environment-skel.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 33c6441dbc80..34d34866b5a6 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -83,6 +83,7 @@ in
-   ejabberd = handleTest ./xmpp/ejabberd.nix {};
-   elk = handleTestOn ["x86_64-linux"] ./elk.nix {};
-   env = handleTest ./env.nix {};
-+  environmentSkel = handleTest ./environment-skel.nix {};
-   etcd = handleTestOn ["x86_64-linux"] ./etcd.nix {};
-   etcd-cluster = handleTestOn ["x86_64-linux"] ./etcd-cluster.nix {};
-   fancontrol = handleTest ./fancontrol.nix {};
-diff --git a/nixos/tests/environment-skel.nix b/nixos/tests/environment-skel.nix
-new file mode 100644
-index 000000000000..0081e0abbda9
---- /dev/null
-+++ b/nixos/tests/environment-skel.nix
-@@ -0,0 +1,29 @@
-+import ./make-test-python.nix ({ pkgs, ...} : {
-+  name = "environment-skel";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ mkg20001 ];
-+  };
-+
-+  nodes = {
-+    machine = { config, lib, pkgs, ... }: {
-+      users.users.testuser = {
-+        isNormalUser = true;
-+        home = "/home/testuser";
-+        createHome = true;
-+      };
-+
-+      environment.etc.skel.source = pkgs.runCommand "homecontent" {} ''
-+        mkdir -p $out/new-directory
-+        touch $out/new-file
-+      '';
-+    };
-+  };
-+
-+  testScript = {nodes, ...}: ''
-+    machine.start()
-+    machine.wait_for_unit("default.target")
-+
-+    machine.succeed("test -d /home/testuser/new-directory")
-+    machine.succeed("test -f /home/testuser/new-file")
-+  '';
-+})
+###### Motivation for this change
+Sendgrid is famous email service provider, my company depend on the python lib to send emails.
+
+###### Things done
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78649
+base-commit: d91d400a847a74be32042301af37453e712f37bc
