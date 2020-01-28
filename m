@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-gold: init at 0.15.2
-Date: Tue, 28 Jan 2020 10:15:13 +0000
-Message-ID: <78282.merged.1580206513@nixpkgs.nixlore.dev>
-In-Reply-To: <78282@nixpkgs.nixlore.dev>
-References: <78282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Don't set background to black if ~/.background-image not present
+Date: Tue, 28 Jan 2020 10:52:30 +0000
+Message-ID: <78346.r349283614@nixpkgs.nixlore.dev>
+In-Reply-To: <78346@nixpkgs.nixlore.dev>
+References: <78346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78282
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78346#pullrequestreview-349283614
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d4dba08a2f93067ead23dbfc96811612a703719.
+Approved.
+
+Looks good!
+
+Reviewed-by: mkaito <mkaito@users.noreply.github.com>
