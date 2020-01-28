@@ -1,60 +1,32 @@
-From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.inotify: init at 0.2.10
-Date: Tue, 28 Jan 2020 09:42:16 +0000
-Message-ID: <78676.patch.fa256b53bf60@nixpkgs.nixlore.dev>
-In-Reply-To: <78676@nixpkgs.nixlore.dev>
-References: <78676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.mimesis: init at 3.3.0
+Date: Tue, 28 Jan 2020 09:42:56 +0000
+Message-ID: <78677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78676/commits/fa256b53bf6066f6fe5071f8163cfd115caea250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78677
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/inotify/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/inotify/default.nix
+###### Motivation for this change
+Make 'mimesis' Python package available in Nix.
 
-diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
-new file mode 100644
-index 000000000000..50a5b87de79e
---- /dev/null
-+++ b/pkgs/development/python-modules/inotify/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi, nose }:
-+
-+buildPythonPackage rec {
-+  pname = "inotify";
-+  version = "0.2.10";
-+  
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "974a623a338482b62e16d4eb705fb863ed33ec178680fc3e96ccdf0df6c02a07";
-+  };
-+    
-+  propagatedBuildInputs = [ nose ];
-+	
-+  meta = with lib; {
-+    description = "Adapter to Linux kernel support for inotify directory-watching";
-+    homepage = "https://github.com/dsoprea/PyInotify";
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.arnoldfarkas ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df480391e13d..4d2538057148 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -777,6 +777,8 @@ in {
- 
-   imutils = callPackage ../development/python-modules/imutils { };
- 
-+  inotify = callPackage ../development/python-modules/inotify { };
-+
-   inotify-simple = callPackage ../development/python-modules/inotify-simple { };
- 
-   intake = callPackage ../development/python-modules/intake { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78677
+base-commit: e328078fe0867c432be6f14bc200f9932617783e
