@@ -1,41 +1,51 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pythonPackages.django-configurations: fix build
-Date: Tue, 28 Jan 2020 14:46:19 +0000
-Message-ID: <78711.patch.c0c65aa75cc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pythonPackages.django-sesame: fix build
+Date: Tue, 28 Jan 2020 14:46:20 +0000
+Message-ID: <78711.patch.465e592d3c6e@nixpkgs.nixlore.dev>
 In-Reply-To: <78711@nixpkgs.nixlore.dev>
 References: <78711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78711/commits/c0c65aa75cc6e8830a5283239071f2b72832bd20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78711/commits/465e592d3c6e3243169452f7fe88ad3e12c33e23
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-configurations/default.nix         | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/django-sesame/default.nix       | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-configurations/default.nix b/pkgs/development/python-modules/django-configurations/default.nix
-index c31036c18148..37646e905067 100644
---- a/pkgs/development/python-modules/django-configurations/default.nix
-+++ b/pkgs/development/python-modules/django-configurations/default.nix
-@@ -9,6 +9,7 @@
- , django-cache-url
- , six
- , django
-+, setuptools_scm
- }:
+diff --git a/pkgs/development/python-modules/django-sesame/default.nix b/pkgs/development/python-modules/django-sesame/default.nix
+index e7de9c824a1f..cdf737061ba9 100644
+--- a/pkgs/development/python-modules/django-sesame/default.nix
++++ b/pkgs/development/python-modules/django-sesame/default.nix
+@@ -1,21 +1,21 @@
+-{ lib, buildPythonPackage, fetchPypi
++{ lib, buildPythonPackage, fetchFromGitHub
+ , django }:
  
  buildPythonPackage rec {
-@@ -20,7 +21,9 @@ buildPythonPackage rec {
-     sha256 = "9e3bcea1355ac50a4c9f854f751d214cb17e5f8adf18405a4488d0a1e8945915";
+   pname = "django-sesame";
+   version = "1.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "e68bad4a6ef44322380f1f01d009f9d3cb55d1ffef0b669574b511db5ab0c6c0";
++  src = fetchFromGitHub {
++    owner = "aaugustin";
++    repo = pname;
++    rev = version;
++    sha256 = "0k8s44zn2jmasp0w064vrx685fn4pbmdfx8qmhkab1hd5ys6pi44";
    };
  
--  checkInputs = [ django-discover-runner mock dj-database-url dj-email-url dj-search-url django-cache-url six ];
-+  buildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ six ];
-+  checkInputs = [ django-discover-runner mock dj-database-url dj-email-url dj-search-url django-cache-url ];
+   checkInputs = [ django ];
  
    checkPhase = ''
-     export PYTHONPATH=.:$PYTHONPATH
+-    PYTHONPATH="$(pwd):$PYTHONPATH" \
+-    DJANGO_SETTINGS_MODULE=sesame.test_settings \
+-      django-admin test sesame
++    make test
+   '';
+ 
+   meta = with lib; {
