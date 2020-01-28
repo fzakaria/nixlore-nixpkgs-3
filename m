@@ -1,15 +1,17 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 4.19 -> 5.4
-Date: Tue, 28 Jan 2020 17:14:17 +0000
-Message-ID: <78713.c579357569@nixpkgs.nixlore.dev>
-In-Reply-To: <78713@nixpkgs.nixlore.dev>
-References: <78713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_10: init at 1.10.0
+Date: Tue, 28 Jan 2020 17:14:48 +0000
+Message-ID: <78599.r349554690@nixpkgs.nixlore.dev>
+In-Reply-To: <78599@nixpkgs.nixlore.dev>
+References: <78599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713#issuecomment-579357569
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78599#pullrequestreview-349554690
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll add that I've had no problems with the 5.4 kernel on my laptop. In fact I've been using `linuxPackages_latest` for some time since the 4.20 kernel had some updates that benefited my hardware. So I think this update would help folks with newer hardware.
+Approved.
+
+Reviewed-by: ankhers <ankhers@users.noreply.github.com>
