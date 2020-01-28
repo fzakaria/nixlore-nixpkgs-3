@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.9.0 -> 1.9.1
-Date: Tue, 28 Jan 2020 21:47:40 +0000
-Message-ID: <78716.r349727577@nixpkgs.nixlore.dev>
-In-Reply-To: <78716@nixpkgs.nixlore.dev>
-References: <78716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 7.19 -> 7.20
+Date: Tue, 28 Jan 2020 21:57:12 +0000
+Message-ID: <78730.c579476678@nixpkgs.nixlore.dev>
+In-Reply-To: <78730@nixpkgs.nixlore.dev>
+References: <78730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78716#pullrequestreview-349727577
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78730#issuecomment-579476678
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+Thanks!
