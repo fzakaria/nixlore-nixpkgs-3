@@ -1,15 +1,19 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.yq: init at 2.10.0
-Date: Tue, 28 Jan 2020 18:10:28 +0000
-Message-ID: <78696.c579381891@nixpkgs.nixlore.dev>
-In-Reply-To: <78696@nixpkgs.nixlore.dev>
-References: <78696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages: 4.19 -> 5.4
+Date: Tue, 28 Jan 2020 18:17:47 +0000
+Message-ID: <78713.r349596485@nixpkgs.nixlore.dev>
+In-Reply-To: <78713@nixpkgs.nixlore.dev>
+References: <78713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78696#issuecomment-579381891
-X-GitHub-Login: arnoldfarkas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713#pullrequestreview-349596485
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I started to generate Nix expressions for a large number of modules, and the name of the input file (where the modules were listed) suggested that these are python modules for import and not commandline tools. I will have to review the entire list, since in another PR I mentioned powerline-shell which is also a commandline tool so should go into tools instead.
+Approved.
+
+I was going to do the same, ensure we stick with the "current latest LTS at the moment of release" we've been doing.
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
