@@ -1,91 +1,76 @@
 From: "Mohammed Kamal" <xfoxawy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] address reviewers comments
-Date: Tue, 28 Jan 2020 01:00:52 +0000
-Message-ID: <78649.patch.d65fdc7dac74@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] address reviewers comments
+Date: Tue, 28 Jan 2020 01:00:53 +0000
+Message-ID: <78649.patch.4d359455d0f4@nixpkgs.nixlore.dev>
 In-Reply-To: <78649@nixpkgs.nixlore.dev>
 References: <78649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78649/commits/d65fdc7dac74c799c34d48ef4587a637402482aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78649/commits/4d359455d0f4fa5bba8993bfaccea59bb97a3f67
 X-GitHub-Login: xfoxawy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  5 +++
- .../python-modules/sendgrid/default.nix       |  2 +-
- .../sendgrid/helpers/inbound/config.yml       | 34 -------------------
- 3 files changed, 6 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/development/python-modules/sendgrid/sendgrid/helpers/inbound/config.yml
+ maintainers/maintainer-list.nix                      | 1 +
+ pkgs/development/python-modules/sendgrid/default.nix | 6 ++++--
+ pkgs/top-level/python-packages.nix                   | 4 ++--
+ 3 files changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 08db4549733d..b12df2169caa 100644
+index b12df2169caa..ead595b0a3b4 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -7522,6 +7522,11 @@
-     githubId = 5121426;
-     name = "Albert Safin";
-   };
-+  xfoxawy = {
-+    email = "xfoxawy@gmail.com";
-+    github = "xfoxawy";
-+    name = "Mohammed Kamal";
-+  }
+@@ -7525,6 +7525,7 @@
+   xfoxawy = {
+     email = "xfoxawy@gmail.com";
+     github = "xfoxawy";
++    githubId = 5111856;
+     name = "Mohammed Kamal";
+   }
    y0no = {
-     email = "y0no@y0no.fr";
-     github = "y0no";
 diff --git a/pkgs/development/python-modules/sendgrid/default.nix b/pkgs/development/python-modules/sendgrid/default.nix
-index 65193036b877..b378b27d0307 100644
+index b378b27d0307..9cc87380ba07 100644
 --- a/pkgs/development/python-modules/sendgrid/default.nix
 +++ b/pkgs/development/python-modules/sendgrid/default.nix
-@@ -9,7 +9,7 @@
- , mock
- , codecov
- , coverage
--,fetchurl
-+, fetchurl
- }:
+@@ -21,13 +21,15 @@ buildPythonPackage rec {
+     sha256 = "5ad98598c13b8cf5545d20f6fb6ecf967a08b48e3e175affabd82cfc71522d01";
+   };
+ 
+-  doCheck = false; # fails due to missing file sendgrid/helpers/inbound/config.yml, https://github.com/sendgrid/sendgrid-python/issues/868
++ checkPhase = ''
++  test --ignore=tests/test_app.py
++ '';
   
- buildPythonPackage rec {
-diff --git a/pkgs/development/python-modules/sendgrid/sendgrid/helpers/inbound/config.yml b/pkgs/development/python-modules/sendgrid/sendgrid/helpers/inbound/config.yml
-deleted file mode 100644
-index db870d53a406..000000000000
---- a/pkgs/development/python-modules/sendgrid/sendgrid/helpers/inbound/config.yml
-+++ /dev/null
-@@ -1,34 +0,0 @@
--# Incoming Parse endpoint
--endpoint: '/inbound'
--
--# Port to listen on
--port: 5000
--
--# Flask debug mode
--# Set this to False in production
--# Reference: http://flask.pocoo.org/docs/0.11/api/#flask.Flask.run
--debug_mode: True
--
--# List all Incoming Parse fields you would like parsed
--# Reference: https://sendgrid.com/docs/Classroom/Basics/Inbound_Parse_Webhook/setting_up_the_inbound_parse_webhook.html
--keys:
-- - from
-- - attachments
-- - headers
-- - text
-- - envelope
-- - to
-- - html
-- - sender_ip
-- - attachment-info
-- - subject
-- - dkim
-- - SPF
-- - charsets
-- - content-ids
-- - spam_report
-- - spam_score
-- - email
--
--# URL that the sender will POST to
--host: 'http://127.0.0.1:5000/inbound'
-\ No newline at end of file
+  propagatedBuildInputs = [ flask pyyaml six pytest mock codecov coverage python-http-client];
+  
+   meta = with lib; {
+     description = "Twilio SendGrid library for Python";
+-    homepage = https://pypi.org/project/sendgrid/;
++    homepage = "https://github.com/sendgrid/sendgrid-python";
+     license = licenses.mit;
+     maintainers = with maintainers; [ xfoxawy ];
+   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 70fe06c309bd..a56185810fa6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4918,7 +4918,7 @@ in {
+     doCheck = false;
+   });
+ 
+-  python-http-client = callPackage ../development/python-modules/python-http-client {};
++  python-http-client = callPackage ../development/python-modules/python-http-client { };
+ 
+   rabbitpy = callPackage ../development/python-modules/rabbitpy { };
+ 
+@@ -6227,7 +6227,7 @@ in {
+ 
+   send2trash = callPackage ../development/python-modules/send2trash { };
+ 
+-  sendgrid = callPackage ../development/python-modules/sendgrid {};
++  sendgrid = callPackage ../development/python-modules/sendgrid { };
+ 
+   sigtools = callPackage ../development/python-modules/sigtools { };
+ 
