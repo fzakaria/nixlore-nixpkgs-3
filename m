@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add Frostman
-Date: Tue, 28 Jan 2020 22:26:37 +0000
-Message-ID: <78722.c579491930@nixpkgs.nixlore.dev>
-In-Reply-To: <78722@nixpkgs.nixlore.dev>
-References: <78722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sendgrid-python: init at 6.1.1
+Date: Tue, 28 Jan 2020 22:27:47 +0000
+Message-ID: <78649.rc372094348@nixpkgs.nixlore.dev>
+In-Reply-To: <78649.patch.ecf04a07a09a@nixpkgs.nixlore.dev>
+References: <78649@nixpkgs.nixlore.dev> <78649.patch.ecf04a07a09a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78722#issuecomment-579491930
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78649#discussion_r372094348
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Frostman :sparkles: Hope to see you contributing sometime in the near future.
+> diff --git a/pkgs/development/python-modules/python-http-client/default.nix b/pkgs/development/python-modules/python-http-client/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> + 
+> + propagatedBuildInputs = [ mock ];
+> + 
+> +  meta = with lib; {
+> +    description = "Twilio SendGrid Quickly and easily access any RESTful or RESTful-like API";
+> +    homepage = https://pypi.org/project/python-http-client/;
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ xfoxawy ];
+
+I don't see `xfoxawy` in the [maintainers/maintainer-list.nix](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix). Please add it in a separate commit.
