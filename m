@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Don't set background to black if ~/.background-image not present
-Date: Tue, 28 Jan 2020 15:42:44 +0000
-Message-ID: <78346.merged.1580226164@nixpkgs.nixlore.dev>
-In-Reply-To: <78346@nixpkgs.nixlore.dev>
-References: <78346@nixpkgs.nixlore.dev>
+Subject: Re: Suspend to RAM does not work
+Date: Tue, 28 Jan 2020 15:58:01 +0000
+Message-ID: <78286.c579318324@nixpkgs.nixlore.dev>
+In-Reply-To: <78286@nixpkgs.nixlore.dev>
+References: <78286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78346
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78286#issuecomment-579318324
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 766b78841f2342e325e0d801c01ab9d652150a67.
+I have just tried to reproduce the issue, but the suspend worked properly (on `nixos-19.09.1965.274e095f761`). I'll try to test a bit more before closing the issue.
