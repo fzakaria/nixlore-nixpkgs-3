@@ -1,15 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] BuildRustCrate: Fixing compilation issue on Darwin
-Date: Sun, 26 Jan 2020 09:24:53 +0000
-Message-ID: <74664.c578484722@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2020 14:04:56 +0000
+Message-ID: <74664.c579260812@nixpkgs.nixlore.dev>
 In-Reply-To: <74664@nixpkgs.nixlore.dev>
 References: <74664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74664#issuecomment-578484722
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74664#issuecomment-579260812
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I just fixed the comments (thanks @matthewbauer, and sorry for the delay).
+Can you give us some kind of description for those various other things that you added? The `.rmeta` addition (which is now the default) has what kind of consequences? I haven't really found a use-case for them thus I am eager to learn about it.
