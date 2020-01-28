@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.14.4 -> 1.15.2
-Date: Tue, 28 Jan 2020 09:00:46 +0000
-Message-ID: <78514.merged.1580202046@nixpkgs.nixlore.dev>
-In-Reply-To: <78514@nixpkgs.nixlore.dev>
-References: <78514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-gold: init at 0.15.2
+Date: Tue, 28 Jan 2020 10:15:13 +0000
+Message-ID: <78282.merged.1580206513@nixpkgs.nixlore.dev>
+In-Reply-To: <78282@nixpkgs.nixlore.dev>
+References: <78282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78514
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78282
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e328078fe0867c432be6f14bc200f9932617783e.
+Merged into master as 8d4dba08a2f93067ead23dbfc96811612a703719.
