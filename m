@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_10: init at 1.10.0
-Date: Tue, 28 Jan 2020 23:45:02 +0000
-Message-ID: <78599.merged.1580255102@nixpkgs.nixlore.dev>
-In-Reply-To: <78599@nixpkgs.nixlore.dev>
-References: <78599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200121 -> 0.0.20200128
+Date: Tue, 28 Jan 2020 23:48:12 +0000
+Message-ID: <78726.c579527623@nixpkgs.nixlore.dev>
+In-Reply-To: <78726@nixpkgs.nixlore.dev>
+References: <78726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78599
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78726#issuecomment-579527623
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22b99bb905e13a113ed327e3ea8743f8676f44f.
+@Ma27 From your lnk to the mailing list, this is just a compat update for kernels >= 5.5, so I don't think this requires a backport to stable.
