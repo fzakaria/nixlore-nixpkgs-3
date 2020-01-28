@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] knot-resolver: 4.3.0 -> 5.0.0 -> 5.0.1
-Date: Tue, 28 Jan 2020 18:04:34 +0000
-Message-ID: <78628.c579379386@nixpkgs.nixlore.dev>
-In-Reply-To: <78628@nixpkgs.nixlore.dev>
-References: <78628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.yq: init at 2.10.0
+Date: Tue, 28 Jan 2020 18:10:28 +0000
+Message-ID: <78696.c579381891@nixpkgs.nixlore.dev>
+In-Reply-To: <78696@nixpkgs.nixlore.dev>
+References: <78696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78628#issuecomment-579379386
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78696#issuecomment-579381891
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: upstream and packages on other distros now use the "knot-resolver" name on more places, e.g. `/var/cache/knot-resolver/` instead of `/var/cache/kresd/`, user/group name and `/etc/knot-resolver/`.  The cost/benefit ratio of doing such changes didn't seem very favorable to me, so I didn't touch those &ndash; at least for now.  _Well, moving `/etc/` stuff is easy on NixOS, but users can't edit it anyway and they might not have motivation to even read from there, so it's perhaps unimportant._
+Thanks, I started to generate Nix expressions for a large number of modules, and the name of the input file (where the modules were listed) suggested that these are python modules for import and not commandline tools. I will have to review the entire list, since in another PR I mentioned powerline-shell which is also a commandline tool so should go into tools instead.
