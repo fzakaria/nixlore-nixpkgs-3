@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: allow usage of preConfigure again
-Date: Mon, 04 Nov 2019 21:22:32 +0000
-Message-ID: <19639.c549552984@nixpkgs.nixlore.dev>
-In-Reply-To: <19639@nixpkgs.nixlore.dev>
-References: <19639@nixpkgs.nixlore.dev>
+Subject: Re: installed terminfo does not load correctly when logging in to a zsh user over ssh
+Date: Tue, 28 Jan 2020 06:31:31 +0000
+Message-ID: <19785.c579100948@nixpkgs.nixlore.dev>
+In-Reply-To: <19785@nixpkgs.nixlore.dev>
+References: <19785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19639#issuecomment-549552984
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19785#issuecomment-579100948
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reopened nixos/rfcs#32 to move towards fixing this generically.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/error-with-terminfo-when-running-bash-with-nix-run-on-nixos/5660/1
