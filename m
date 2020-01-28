@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-rebar3: restore rebar3-nix-bootstrap path
-Date: Tue, 28 Jan 2020 11:41:41 +0000
-Message-ID: <78418.c579206186@nixpkgs.nixlore.dev>
-In-Reply-To: <78418@nixpkgs.nixlore.dev>
-References: <78418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_7,clang_8,clang_9: fix compilation of HIP-code
+Date: Tue, 28 Jan 2020 12:03:05 +0000
+Message-ID: <78308.c579213489@nixpkgs.nixlore.dev>
+In-Reply-To: <78308@nixpkgs.nixlore.dev>
+References: <78308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78418#issuecomment-579206186
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78308#issuecomment-579213489
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, will do that later today. This is used inside https://gitlab.com/transumption/mix-to-nix/, which will have to be rewritten in the long run, indeed. Another rebar3 upgrade broke the hex registries anyways.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/clang-tries-to-execute-llvm-link-with-wrong-path/5420/2
