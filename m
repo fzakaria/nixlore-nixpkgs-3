@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bene1618" <bene1618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Add background option to dhcpcd
-Date: Mon, 27 Jan 2020 16:23:54 +0000
-Message-ID: <58526.r348795357@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2020 11:35:53 +0000
+Message-ID: <58526.closed.1580211353@nixpkgs.nixlore.dev>
 In-Reply-To: <58526@nixpkgs.nixlore.dev>
 References: <58526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#pullrequestreview-348795357
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526
+X-GitHub-Login: bene1618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks good to me once the commits are squashed
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Closed without merging.
