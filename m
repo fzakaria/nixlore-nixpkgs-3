@@ -1,78 +1,87 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hickle: init at 3.4.5
-Date: Tue, 28 Jan 2020 22:13:57 +0000
-Message-ID: <78733.patch.e92393e52341@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pywick: init at 0.5.6
+Date: Tue, 28 Jan 2020 22:13:58 +0000
+Message-ID: <78733.patch.6d507656a357@nixpkgs.nixlore.dev>
 In-Reply-To: <78733@nixpkgs.nixlore.dev>
 References: <78733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78733/commits/e92393e52341bcc0dd235ceb1de357189eec123d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78733/commits/6d507656a357f95d9e76a8c61971c6a771072d1f
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hickle/default.nix         | 39 +++++++++++++++++++
+ .../python-modules/pywick/default.nix         | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/hickle/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywick/default.nix
 
-diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
+diff --git a/pkgs/development/python-modules/pywick/default.nix b/pkgs/development/python-modules/pywick/default.nix
 new file mode 100644
-index 000000000000..8d45970294c7
+index 000000000000..c675686ef833
 --- /dev/null
-+++ b/pkgs/development/python-modules/hickle/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pywick/default.nix
+@@ -0,0 +1,48 @@
 +{ buildPythonPackage
-+, fetchPypi
-+, h5py
-+, numpy
-+, dill
-+, astropy
-+, scipy
-+, pandas
++, fetchFromGitHub
++, pythonOlder
 +, pytest
-+, pytestcov
-+, pytestrunner
-+, coveralls
++, h5py
++, hickle
++, numpy
++, pandas
++, pillow
++, six
++, pytorch
++, torchvision
++, tqdm
 +, lib
 +}:
 +
 +buildPythonPackage rec {
-+  pname   = "hickle";
-+  version = "3.4.5";
++  pname   = "pywick";
++  version = "0.5.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1d1qj3yl7635lgkqacz9r8fyhv71396l748ww4wy05ibpignjm2x";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "achaiah";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1gmlifnv9kji0d1jwg1pa8d96zg48w17qg0sgxwy1y1jf3hn37bm";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace requirements_test.txt \
-+      --replace 'astropy<3.1;' 'astropy;' --replace 'astropy<3.0;' 'astropy;'
++  propagatedBuildInputs = [
++    h5py hickle numpy pandas pillow six pytorch torchvision tqdm
++  ];
++
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    runHook preCheck
++    pytest tests/
++    runHook postCheck
 +  '';
 +
-+  propagatedBuildInputs = [ h5py numpy dill ];
-+  checkInputs = [ pytest pytestcov pytestrunner coveralls scipy pandas astropy ];
-+
 +  meta = {
-+    description = "Serialize Python data to HDF5";
-+    homepage = "https://github.com/telegraphic/hickle";
++    description = "High-level training framework for Pytorch";
++    homepage = "https://github.com/achaiah/pywick";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 18b014bff86e..f3abbf7a2293 100644
+index f3abbf7a2293..06be4660cd78 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2717,6 +2717,8 @@ in {
+@@ -1306,6 +1306,8 @@ in {
  
-   hbmqtt = callPackage ../development/python-modules/hbmqtt { };
+   pywebpush = callPackage ../development/python-modules/pywebpush { };
  
-+  hickle = callPackage ../development/python-modules/hickle { };
++  pywick = callPackage ../development/python-modules/pywick { };
 +
-   hiro = callPackage ../development/python-modules/hiro {};
+   pyxml = disabledIf isPy3k (callPackage ../development/python-modules/pyxml{ });
  
-   hglib = callPackage ../development/python-modules/hglib {};
+   pyvcd = callPackage ../development/python-modules/pyvcd { };
