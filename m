@@ -1,34 +1,33 @@
 From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error with insecure maven repo
-Date: Tue, 28 Jan 2020 10:31:33 +0000
-Message-ID: <78702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesos: Fix insecure Maven domain
+Date: Tue, 28 Jan 2020 10:39:26 +0000
+Message-ID: <78703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78703
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When _pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh_ try to retrieve the pom files from Maven is failing because the insecure server was changed to a new domain since 15 January 2020. [Central Repository is Moving to HTTPS](https://blog.sonatype.com/central-repository-moving-to-https)
+###### Motivation for this change
+Maven insecure domain was changed.
+Closes: #78702
+###### Things done
+Fix Maven insecure domain for mesos derivation.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1.  nix-build -A pkgs.mesos
-
-**Expected behavior**
-Mesos derivation must be build.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-- system: `"x86_64-darwin"`
- - host os: `Darwin 18.7.0, macOS 10.14.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.1`
- - channels(juan_pablo_gomez): `"nixpkgs-20.03pre207234.ec29bb50bf4"`
- - nixpkgs: `/Users/juan_pablo_gomez/.nix-defexpr/channels/nixpkgs
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [*] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ *] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78702
+GitHub: https://github.com/NixOS/nixpkgs/pull/78703
+base-commit: 274e095f761b2da76a376d105c41591739350b14
