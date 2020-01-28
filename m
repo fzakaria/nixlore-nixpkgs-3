@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JeffreyBenjaminBrown" <JeffreyBenjaminBrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pynvim: 0.4.0 -> 0.4.1
-Date: Tue, 28 Jan 2020 05:21:16 +0000
-Message-ID: <78658.patch.482f8ef875c8@nixpkgs.nixlore.dev>
-In-Reply-To: <78658@nixpkgs.nixlore.dev>
-References: <78658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Adds the libmonome package, but an older version
+Date: Tue, 28 Jan 2020 05:25:40 +0000
+Message-ID: <78659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78658/commits/482f8ef875c826450f0d931c22d58706eebd3107
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78659
+X-GitHub-Login: JeffreyBenjaminBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynvim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  as described here:
+    [libmonome on Github](https://github.com/monome/libmonome)
+    [installation instructions](https://monome.org/docs/serialosc/linux/)
 
-diff --git a/pkgs/development/python-modules/pynvim/default.nix b/pkgs/development/python-modules/pynvim/default.nix
-index a4765434f74e..93cba65ae5e7 100644
---- a/pkgs/development/python-modules/pynvim/default.nix
-+++ b/pkgs/development/python-modules/pynvim/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "pynvim";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1mp9ajsgrb9k2f3s8g7vdflj5mg02ii0d0wk4n6dmvjx52rqpzbi";
-+    sha256 = "0n2cx22lrmbq7xk7356lyn6k77ryqvkxplw9k0fglk35ckb1isam";
-   };
- 
-   nativeBuildInputs = [
+  It lets you control a [monome](https://monome.org/)
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78659
+base-commit: f14a4d60b74625547ba7fc0572e42e9b61c0e54f
