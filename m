@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] correction on Guake i18n : guake use C locales (not gettext directly)
-Date: Tue, 28 Jan 2020 21:02:30 +0000
-Message-ID: <78488.c579454255@nixpkgs.nixlore.dev>
-In-Reply-To: <78488@nixpkgs.nixlore.dev>
-References: <78488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine bump (5.0)
+Date: Tue, 28 Jan 2020 22:32:28 +0000
+Message-ID: <78246.merged.1580250748@nixpkgs.nixlore.dev>
+In-Reply-To: <78246@nixpkgs.nixlore.dev>
+References: <78246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78488#issuecomment-579454255
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78246
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please describe the problem this is supposed to fix? The current consensus is that `LOCALE_ARCHIVE` is supposed to be set impurely by the environment (e. g. NixOS) unless other locales than `C.utf-8` is explicitly needed.
-
-I am also not sure what the CHARSET environment variable is supposed to do but passing language code to it feels weird.
+Merged into master as 16f239a00b707abe1c9e0ab59691ee4baf25088d.
