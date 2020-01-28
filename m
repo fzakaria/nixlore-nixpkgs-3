@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM does not work
-Date: Tue, 28 Jan 2020 15:58:01 +0000
-Message-ID: <78286.c579318324@nixpkgs.nixlore.dev>
-In-Reply-To: <78286@nixpkgs.nixlore.dev>
-References: <78286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] platformio: 4.0.3 -> 4.1.0
+Date: Tue, 28 Jan 2020 16:12:11 +0000
+Message-ID: <78056.c579327809@nixpkgs.nixlore.dev>
+In-Reply-To: <78056@nixpkgs.nixlore.dev>
+References: <78056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78286#issuecomment-579318324
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78056#issuecomment-579327809
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just tried to reproduce the issue, but the suspend worked properly (on `nixos-19.09.1965.274e095f761`). I'll try to test a bit more before closing the issue.
+please please backport to stable :+1:
