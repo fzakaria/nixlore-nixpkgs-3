@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] platformio: 4.0.3 -> 4.1.0
-Date: Tue, 28 Jan 2020 15:14:30 +0000
-Message-ID: <78056.merged.1580224470@nixpkgs.nixlore.dev>
-In-Reply-To: <78056@nixpkgs.nixlore.dev>
-References: <78056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: fix systemctl completion
+Date: Tue, 28 Jan 2020 15:16:57 +0000
+Message-ID: <78422.c579294655@nixpkgs.nixlore.dev>
+In-Reply-To: <78422@nixpkgs.nixlore.dev>
+References: <78422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78056
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78422#issuecomment-579294655
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7b45fdfdc1537ab0d4e232a800e344f954e03c5.
+> Exactly the same, this one has a better comment, let’s merge that.
+
+Resolved in private conversation: This was based on a misunderstanding, and #77951 is the preferred one. They both contain the same information—save for the note of what release is expected to contain this—but split differently across the nixpkgs tree and the commit message. Closing this PR.
