@@ -1,32 +1,57 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.argparse: init at 1.4.0
-Date: Tue, 28 Jan 2020 09:38:00 +0000
-Message-ID: <78672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.argparse: init at 1.4.0
+Date: Tue, 28 Jan 2020 09:38:01 +0000
+Message-ID: <78672.patch.a8ba6a1b11fa@nixpkgs.nixlore.dev>
+In-Reply-To: <78672@nixpkgs.nixlore.dev>
+References: <78672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78672/commits/a8ba6a1b11fa675c917ba3f9645bfcb441e5ba6e
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding argparse to Python packages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78672
-base-commit: e328078fe0867c432be6f14bc200f9932617783e
+ .../python-modules/argparse/default.nix        | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/argparse/default.nix
+
+diff --git a/pkgs/development/python-modules/argparse/default.nix b/pkgs/development/python-modules/argparse/default.nix
+new file mode 100644
+index 000000000000..87483a767c9b
+--- /dev/null
++++ b/pkgs/development/python-modules/argparse/default.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "argparse";
++  version = "1.4.0";
++  
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "62b089a55be1d8949cd2bc7e0df0bddb9e028faefc8c32038cc84862aefdd6e4";
++  };
++  
++  meta = with lib; {
++    description = "Create user friendly commandline interfaces";
++    homepage = https://github.com/ThomasWaldmann/argparse/;
++    license = licenses.psfl;
++    maintainers = [ maintainers.arnoldfarkas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index df480391e13d..3c0b5ff0a5d6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -189,6 +189,8 @@ in {
+ 
+   aria2p = callPackage ../development/python-modules/aria2p { inherit (pkgs) aria2 poetry; };
+ 
++  argparse = callPackage ../development/python-modules/argparse { };
++
+   arviz = callPackage ../development/python-modules/arviz { };
+ 
+   asana = callPackage ../development/python-modules/asana { };
