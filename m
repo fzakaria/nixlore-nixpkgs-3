@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/dnscrypt-proxy2: init
-Date: Tue, 28 Jan 2020 18:09:34 +0000
-Message-ID: <78543.c579381543@nixpkgs.nixlore.dev>
-In-Reply-To: <78543@nixpkgs.nixlore.dev>
-References: <78543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/docker-containers.nix: enhance functionality
+Date: Tue, 28 Jan 2020 18:10:38 +0000
+Message-ID: <78366.c579381958@nixpkgs.nixlore.dev>
+In-Reply-To: <78366@nixpkgs.nixlore.dev>
+References: <78366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78543#issuecomment-579381543
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78366#issuecomment-579381958
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized I made a mistake in implementing NixOS/rfcs#42 in line 6
+@GrahamcOfBorg test docker-containers
