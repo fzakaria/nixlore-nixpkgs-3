@@ -1,17 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/ec2: return to passing state
-Date: Tue, 28 Jan 2020 02:59:44 +0000
-Message-ID: <77570.c579056980@nixpkgs.nixlore.dev>
-In-Reply-To: <77570@nixpkgs.nixlore.dev>
-References: <77570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] llvm: remove 3.5, 3.8 and 4
+Date: Tue, 28 Jan 2020 04:30:41 +0000
+Message-ID: <77989.r349125517@nixpkgs.nixlore.dev>
+In-Reply-To: <77989@nixpkgs.nixlore.dev>
+References: <77989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77570#issuecomment-579056980
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989#pullrequestreview-349125517
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This looks a bit scary to me, would have preferred for this to be in two separate PRs... Did you verify the EC2 stuff still works? Also wonder about the images spitted out by hydra...
-
-This PR is only updating tests. The EC2 changes that broke the tests, including the default image type changing, were part of #62042.
+I would prefer to wait for 20.03 branching before removing things to give a little bit more time for people still using these.
