@@ -1,52 +1,31 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "talkara" <talkara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xpra 2.x is EOL
-Date: Tue, 28 Jan 2020 13:51:26 +0000
-Message-ID: <78707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.robotframework-requests: 0.6.2 -> 0.6.3
+Date: Tue, 28 Jan 2020 14:02:11 +0000
+Message-ID: <78708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78707
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78708
+X-GitHub-Login: talkara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-> If your distributor ships an older version or an EOL version, you should complain to them for not updating a package with known bugs and serious vulnerabilities (more info here: wiki/Packaging/DistributionPackages).
+###### Motivation for this change
 
-| Version | EOL Date |
-| --- | --- |
-| v0.14.x | 2017-01 (was LTS) |
-| v0.15.x | 2016-02 |
-| v0.16.x | 2016-03 |
-| v0.17.x | 2016-10 |
-| v2.0.x | 2017-07 |
-| v2.1.x | 2017-12 |
-| v2.2.x | 2018-05 |
-| v2.3.x | 2018-10 |
-| v2.4.x | 2019-03 |
-| v2.5.x | 2019-09 |
+###### Things done
 
-NixOS currently has Xpra 2.5.3.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`                                                                                                                  
- - host os: `Linux 5.3.1, NixOS, 20.03pre194293.2436c27541b (Markhor)`                                                                       
- - multi-user?: `yes`                                                                                                                        
- - sandbox: `yes`                                                                                                                            
- - version: `nix-env (Nix) 2.3`                                                                                                              
- - channels(root): `"unstable-20.03pre208413.e1eedf29e5d, nixos-20.03pre194293.2436c27541b"`                                                 
- - channels(leo60228): `"unstable-20.03pre207249.7e8454fb856, nixos-19.03.172361.cf3e277dd0b"`                                               
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`                                                                             
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: xpra
-# a list of nixos modules affected by the problem
-module: xpra
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78707
+GitHub: https://github.com/NixOS/nixpkgs/pull/78708
+base-commit: b47ec9a6b3e63e74018352fa8fee61576a0f5ced
