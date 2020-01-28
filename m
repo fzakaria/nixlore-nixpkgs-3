@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: 1.6.4 -> git-2020-01-16
-Date: Tue, 28 Jan 2020 14:10:28 +0000
-Message-ID: <77836.merged.1580220628@nixpkgs.nixlore.dev>
-In-Reply-To: <77836@nixpkgs.nixlore.dev>
-References: <77836@nixpkgs.nixlore.dev>
+Subject: Re: Update dotnet documentation
+Date: Tue, 28 Jan 2020 17:11:41 +0000
+Message-ID: <78054.c579356410@nixpkgs.nixlore.dev>
+In-Reply-To: <78054@nixpkgs.nixlore.dev>
+References: <78054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77836
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78054#issuecomment-579356410
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3c9f32869d7c80185f4f69c050d5268b116dbb6.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/making-a-package-getting-path-x-is-not-valid-error/5664/6
