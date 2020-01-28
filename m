@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "foxit64" <foxit64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.bustle: fix building on Hydra
-Date: Tue, 28 Jan 2020 14:20:02 +0000
-Message-ID: <78559.merged.1580221202@nixpkgs.nixlore.dev>
-In-Reply-To: <78559@nixpkgs.nixlore.dev>
-References: <78559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Merge pull request #78601 from foxit64/master
+Date: Tue, 28 Jan 2020 14:20:42 +0000
+Message-ID: <78601.rc371829470@nixpkgs.nixlore.dev>
+In-Reply-To: <78601.rc371792386@nixpkgs.nixlore.dev>
+References: <78601@nixpkgs.nixlore.dev> <78601.rc371792386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78559
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78601#discussion_r371829470
+X-GitHub-Login: foxit64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 67f498cb13f3973e7ef86423357db5d61a13c138.
+> diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+> @@ -27,6 +27,6 @@ buildGoPackage rec {
+>      description = "The plugin-driven server agent for collecting & reporting metrics.";
+>      license = licenses.mit;
+>      homepage = https://www.influxdata.com/time-series-platform/telegraf/;
+> -    maintainers = with maintainers; [ mic92 roblabla ];
+> +    maintainers = with maintainers; [ mic92 roblabla foxit64 ];
+
+Done! https://github.com/NixOS/nixpkgs/pull/78709
