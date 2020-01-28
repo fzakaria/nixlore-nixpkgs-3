@@ -1,15 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: dont clobber src /w gen code
-Date: Tue, 28 Jan 2020 14:31:34 +0000
-Message-ID: <78414.closed.1580221894@nixpkgs.nixlore.dev>
-In-Reply-To: <78414@nixpkgs.nixlore.dev>
-References: <78414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] platformio: 4.0.3 -> 4.1.0
+Date: Tue, 28 Jan 2020 15:14:30 +0000
+Message-ID: <78056.merged.1580224470@nixpkgs.nixlore.dev>
+In-Reply-To: <78056@nixpkgs.nixlore.dev>
+References: <78056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78414
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78056
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f7b45fdfdc1537ab0d4e232a800e344f954e03c5.
