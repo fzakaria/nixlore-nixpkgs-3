@@ -1,43 +1,24 @@
-From: "vanceism7" <vanceism7@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
-Date: Tue, 28 Jan 2020 00:48:07 +0000
-Message-ID: <76420.c579027116@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2020 01:13:31 +0000
+Message-ID: <76420.c579033299@nixpkgs.nixlore.dev>
 In-Reply-To: <76420@nixpkgs.nixlore.dev>
 References: <76420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-579027116
-X-GitHub-Login: vanceism7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-579033299
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
-> import nixpkgs {
->   config = {
->     android_sdk.accept_license = true;
->   };
-> }
-> ```
-I think this is the best solution if you're trying to create a build environment. I plugged it into my shell.nix like so and everything fired off without a hitch
+@babariviere Hi! thank you for your answer, yet I still can't make it works. I really want to avoid using `<nixpkgs>` in my development environment. If you have time, would you mind to take a look my code here: https://github.com/Rizary/flutter-template/blob/master/shell.nix.
+
+This is a very simple template for flutter that I created. every time I run `nix-shell` it still cause an error:
 ```
-with import <nixpkgs> {  
-  config = {  
-    android_sdk.accept_license = true;  
-  }; 
-}; 
- 
-let  
-  flutter = (import (builtins.fetchTarball 
-    "https://github.com/babariviere/nixpkgs/archive/flutter-init.tar.gz") {}).flutter; # this will be replaced when merged into NixOS 
- 
-in  
-pkgs.mkShell { 
-  buildInputs = [  
-    flutter  
-  ]; 
- 
-  ANDROID_HOME = "${pkgs.androidsdk_9_0}/libexec/android-sdk";
-}
+error: You must accept the Android Software Development Kit License Agreement at
+https://developer.android.com/studio/terms
+by setting nixpkgs config option 'android_sdk.accept_license = true;'
+
+(use '--show-trace' to show detailed location information)
 ```
-Thanks everyone for all your hard work on this!
