@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pyspotify: 2.1.2 -> 2.1.3
-Date: Tue, 28 Jan 2020 00:20:47 +0000
-Message-ID: <78645.patch.5a3156c1c6b6@nixpkgs.nixlore.dev>
-In-Reply-To: <78645@nixpkgs.nixlore.dev>
-References: <78645@nixpkgs.nixlore.dev>
+Subject: RFP: Brother J890DW Printer Drivers
+Date: Tue, 28 Jan 2020 00:22:48 +0000
+Message-ID: <78646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78645/commits/5a3156c1c6b6ba69e39e1c398b77a76146b3ba82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78646
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyspotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Printer drivers for the Brother J890DW Printer
 
-diff --git a/pkgs/development/python-modules/pyspotify/default.nix b/pkgs/development/python-modules/pyspotify/default.nix
-index c30b8ee891a6..e329d4f7b6e0 100644
---- a/pkgs/development/python-modules/pyspotify/default.nix
-+++ b/pkgs/development/python-modules/pyspotify/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyspotify";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchurl {
-     url = "https://github.com/mopidy/pyspotify/archive/v${version}.tar.gz";
--    sha256 = "0g3dvwpaz7pqrdx53kyzkh31arlmdzz1hb7jp8m488lbsf47w6nd";
-+    sha256 = "1y1zqkqi9jz5m9bb2z7wmax7g40c1snm3c6di6b63726qrf26rb7";
-   };
- 
-   propagatedBuildInputs = [ cffi ];
+**Metadata**
+
+* homepage URL: https://support.brother.com/g/b/downloadlist.aspx?c=eu_ot&lang=en&prod=mfcj890dw_eu_as&os=128
+* source URL: proprietary
+* license: unfree
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78646
