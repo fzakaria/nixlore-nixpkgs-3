@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graphite-web: use django-2.0
-Date: Wed, 15 Jan 2020 08:17:03 +0000
-Message-ID: <52799.closed.1579076223@nixpkgs.nixlore.dev>
-In-Reply-To: <52799@nixpkgs.nixlore.dev>
-References: <52799@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate can cause huge closures
+Date: Tue, 28 Jan 2020 12:49:57 +0000
+Message-ID: <53026.c579230122@nixpkgs.nixlore.dev>
+In-Reply-To: <53026@nixpkgs.nixlore.dev>
+References: <53026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52799
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53026#issuecomment-579230122
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@lopsided98 can you test this again on a current nixpkgs master? I think the out/lib split I added some time ago might solve this issue.
