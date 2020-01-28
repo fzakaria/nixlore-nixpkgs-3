@@ -1,87 +1,93 @@
 From: "JeffreyBenjaminBrown" <jeffbrown.the@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Adds the libmonome package, as described here: https://github.com/monome/libmonome https://monome.org/docs/serialosc/linux/ It lets you control a monome, as described here: https://monome.org/
-Date: Tue, 28 Jan 2020 05:25:41 +0000
-Message-ID: <78659.patch.789140d27ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add a broken recipe for serialosc.
+Date: Tue, 28 Jan 2020 05:25:42 +0000
+Message-ID: <78659.patch.2bbd13181199@nixpkgs.nixlore.dev>
 In-Reply-To: <78659@nixpkgs.nixlore.dev>
 References: <78659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78659/commits/789140d27ec72d4543af18048fc4d249ac80d65c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78659/commits/2bbd131811991bec9ae6b296b5cd1441640c306c
 X-GitHub-Login: JeffreyBenjaminBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libmonome/default.nix           | 48 +++++++++++++++++++
+ .../libraries/serialosc/default.nix           | 54 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/libraries/libmonome/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/libraries/serialosc/default.nix
 
-diff --git a/pkgs/development/libraries/libmonome/default.nix b/pkgs/development/libraries/libmonome/default.nix
+diff --git a/pkgs/development/libraries/serialosc/default.nix b/pkgs/development/libraries/serialosc/default.nix
 new file mode 100644
-index 000000000000..1bea1c372822
+index 000000000000..d63289a9cf29
 --- /dev/null
-+++ b/pkgs/development/libraries/libmonome/default.nix
-@@ -0,0 +1,48 @@
-+# PITFALL: If you'd prefer not to run this with `sudo` (which is sensible),
-+# you'll need to make sure the user has access to the monome.
-+# When the user does not, running `monomeserial`
-+# will result in something like:
-+#   [jeff@jbb-dell:~]$ monomeserial
-+#   libmonome: could not open monome device: Permission denied
-+#   failed to open /dev/ttyUSB0
-+# In that case, run `ls -l <device path>`
-+# (e.g., for the example above, `ls -l /dev/ttyUSB0`)
-+# to find the name of the group that owns the device,
-+# and add it to the user's `extraGroups` in the appropriate `.nix` file.
++++ b/pkgs/development/libraries/serialosc/default.nix
+@@ -0,0 +1,54 @@
++# PITFALL: Depends on libmonome, which is available from this repo, or from
++# [my fork of nixpkgs](https://github.com/JeffreyBenjaminBrown/nixpkgs),
++# but which is not yet part of the nixpkgs master branch.
 +
-+# MAYBE A PROBLEM, but I'm guessing not:
-+# The [installation instructions at monome.org](https://monome.org/docs/serialosc/raspbian/)
-+# indicate that you should use `liblo-dev`, which is a Debian package.
-+# This package instead depends on `liblo`.
-+# When I view the Debian package:
-+#   https://packages.debian.org/jessie/liblo-dev
-+# it looks like all it contains is liblo 0.28-3:
-+#   dep: liblo7 (= 0.28-3)
-+# "liblo" in nixpkgs (currently) installs liblo 0.29:
-+#   https://nixos.org/nixos/packages.html?channel=nixos-19.03&query=liblo
-+
-+# I found no wafHook documentation,
-+# so I aped this file from the nixpkgs repo:
-+# pkgs/tools/networking/weighttp/default.nix
-+
-+
-+{ stdenv, libudev, liblo, fetchgit, python3, wafHook}:
++{ stdenv, libmonome, liblo, fetchgit, python3, wafHook, libudev, udev, systemd, avahi-compat, avahi }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libmonome";
-+  version = "v1.4.2";
++  name = "serialosc";
++  version = "v1.4.1";
 +
 +  src = fetchgit {
-+    url = https://github.com/monome/libmonome.git;
-+    rev = version;
-+    # date = 2018-04-30T17:26:39-04:00;
-+    sha256 = "17g4m17ibpcwyxzh4pqpd7h7xk146ay130jlk3zjjn23fypwahhi";
++    # Once, it seemed to finish, and I don't know how! Then it crashed with:
++    # Switched to a new branch 'fetchgit'
++    # removing `.git'...
++    # hash mismatch in fixed-output derivation '/nix/store/5zj802wfjd0ima92lpzzsqdjqvrnrwf9-serialosc':
++    # wanted: sha256:1vqcxi32wc4pklbddllflkaigkfvd4ykwrjqccayvrk10dx1sna3
++    # got:    sha256:1zmzjasv21ix7i7s58a31k0025ji32hv2jm2ww6s0xhjmr5ax34j
++
++    # This way it [[gets pretty far]].
++    # The fetchSubmodules value I set again seems to have no effect.
++    url = https://github.com/monome/serialosc.git;
++    rev = "v1.4.1";
++    sha256 = "1zmzjasv21ix7i7s58a31k0025ji32hv2jm2ww6s0xhjmr5ax34j";
++
++    # For this I duplicated the serialosc repo including all submodules.
++    # It seems to behave just like the [[gets pretty far]] config.
++    # url = https://github.com/JeffreyBenjaminBrown/serialosc-nix-cheat;
++    # sha256 = "1pm49yqimpard9x2qbma1gyxlmv5bk0kwppn5djnfklgp636km1n";
++
++    # This is currently the hash of master.
++    # Gives me "Submodules aren't initialized!"
++    # url = https://github.com/monome/serialosc.git;
++    # sha256 = "0hc8jpn4vbv52g9rnqprfjybbhvj6dzra5rkdyq9g6h4fqpqlrwm";
++
++    # If I use what prefetch gives me, it always fails, with
++    # "Submodules aren't initialized!"
++    # url = https://github.com/monome/serialosc.git;
++    # sha256 = "1vqcxi32wc4pklbddllflkaigkfvd4ykwrjqccayvrk10dx1sna3";
++    # I've tried fetchSubmodules = false, true, or omitted.
 +  };
 +
 +  nativeBuildInputs = [ wafHook ];
 +  buildInputs = [
++    avahi
++    avahi-compat
 +    liblo
++    libmonome
++    libudev
 +    libudev
 +    python3
++    systemd
++    udev
 +  ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aedba5c21b7b..e81710ded338 100644
+index e81710ded338..70c2f37fa35b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12558,6 +12558,8 @@ in
+@@ -8905,6 +8905,8 @@ in
  
-   liblo = callPackage ../development/libraries/liblo { };
+   serialdv = callPackage ../development/libraries/serialdv {  };
  
-+  libmonome = callPackage ../development/libraries/libmonome { };
++  serialosc = callPackage ../development/libraries/serialosc { };
 +
-   liblscp = callPackage ../development/libraries/liblscp { };
+   serpent = callPackage ../development/compilers/serpent { };
  
-   libe-book = callPackage ../development/libraries/libe-book {};
+   shmig = callPackage ../development/tools/database/shmig { };
