@@ -1,33 +1,56 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ninja: 1.9.0 -> 1.10.0
-Date: Tue, 28 Jan 2020 14:41:18 +0000
-Message-ID: <78710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ninja: 1.9.0 -> 1.10.0
+Date: Tue, 28 Jan 2020 14:41:19 +0000
+Message-ID: <78710.patch.bc107d3cfbc5@nixpkgs.nixlore.dev>
+In-Reply-To: <78710@nixpkgs.nixlore.dev>
+References: <78710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78710/commits/bc107d3cfbc50d454faac40d47ca88e1a25f53c5
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/ninja-build/ninja/releases
-List of changes: https://github.com/ninja-build/ninja/compare/v1.9.0...08ecbd6c15800a791163d2b133dae0e9f0bb418a
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78710
-base-commit: e8907eaea3ce5d905d1024db12b705943b5d9223
+ .../tools/build-managers/ninja/default.nix    | 20 ++-----------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+index 7001510d52d6..9702a1979030 100644
+--- a/pkgs/development/tools/build-managers/ninja/default.nix
++++ b/pkgs/development/tools/build-managers/ninja/default.nix
+@@ -4,31 +4,15 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "ninja";
+-  version = "1.9.0";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ninja-build";
+     repo = "ninja";
+     rev = "v${version}";
+-    sha256 = "1q0nld3g0d210zmdjyjzjz2xb2bw1s58gj6zsx7p8q30yh0wg610";
++    sha256 = "1fbzl7mrcrwp527sgkc1npfl3k6bbpydpiq98xcf1a1hkrx0z5x4";
+   };
+ 
+-  patches = [
+-    # Make builds reproducible by generating the same IDs from the same inputs.
+-    (fetchpatch {
+-      name = "consistent-doc-ids";
+-      url = "https://github.com/ninja-build/ninja/commit/9aa947471fcfc607bec6d92a1a6eed5c692edbaf.patch";
+-      sha256 = "0zsg46jflsh644jccrcgyfalr7fkzrv041kyi8644nyk923gcrl9";
+-    })
+-    # https://github.com/ninja-build/ninja/issues/1510 - fix w/musl, possibly BSDs?
+-    #
+-    (fetchpatch {
+-      name = "fix-issue-1510.patch";
+-      url = https://github.com/makepost/ninja/commit/567815df38a2ff54ad7478a90bd75c91e434236a.patch;
+-      sha256 = "0zd0xyi7h2066nw1dsk76c7yf71b0f7v4p5nljda7jxi01vpdh69";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ python3 re2c ] ++ optionals buildDocs [ asciidoc docbook_xml_dtd_45 docbook_xsl libxslt.bin ];
+ 
+   buildPhase = ''
