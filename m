@@ -1,15 +1,16 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: 1.6.4 -> git-2020-01-16
-Date: Tue, 28 Jan 2020 08:00:37 +0000
-Message-ID: <77836.c579125228@nixpkgs.nixlore.dev>
-In-Reply-To: <77836@nixpkgs.nixlore.dev>
-References: <77836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] llvm: remove 3.5, 3.8 and 4
+Date: Tue, 28 Jan 2020 08:36:20 +0000
+Message-ID: <77989.c579136748@nixpkgs.nixlore.dev>
+In-Reply-To: <77989@nixpkgs.nixlore.dev>
+References: <77989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77836#issuecomment-579125228
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989#issuecomment-579136748
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg *ping*
+I certainly see your point :)
+But in that case you'd suggest to delay the glibc update to 20.09 as well, right?
