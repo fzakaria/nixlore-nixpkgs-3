@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/94] Staging next
-Date: Tue, 28 Jan 2020 13:03:30 +0000
-Message-ID: <77739.merged.1580216610@nixpkgs.nixlore.dev>
-In-Reply-To: <77739@nixpkgs.nixlore.dev>
-References: <77739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdi: 1.6.4 -> git-2020-01-16
+Date: Tue, 28 Jan 2020 14:10:19 +0000
+Message-ID: <77836.c579263112@nixpkgs.nixlore.dev>
+In-Reply-To: <77836@nixpkgs.nixlore.dev>
+References: <77836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77739
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77836#issuecomment-579263112
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7562c2112dce7bc778c2de07ee72de2502141faa.
+All good!
