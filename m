@@ -1,100 +1,63 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet: add framework doc
-Date: Tue, 28 Jan 2020 18:22:03 +0000
-Message-ID: <78719.patch.fe63ad5e9daa@nixpkgs.nixlore.dev>
-In-Reply-To: <78719@nixpkgs.nixlore.dev>
-References: <78719@nixpkgs.nixlore.dev>
+Subject: dockerTools.buildImage: chokes on large images
+Date: Tue, 28 Jan 2020 18:23:36 +0000
+Message-ID: <78720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78719/commits/fe63ad5e9daa3de25ca6f6cb825f962987af9a3a
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78720
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/dotnet.section.md | 75 ++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 doc/languages-frameworks/dotnet.section.md
+**Describe the bug**
 
-diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-new file mode 100644
-index 000000000000..c56f4728bed8
---- /dev/null
-+++ b/doc/languages-frameworks/dotnet.section.md
-@@ -0,0 +1,75 @@
-+# Dotnet
-+
-+## Local Development Workflow
-+
-+For local development, it's recommended to use nix-shell to create a dotnet environment:
-+
-+```
-+# shell.nix
-+with import <nixpkgs> {};
-+
-+mkShell {
-+  name = "dotnet-env";
-+  buildInputs = [
-+    dotnet-sdk_3
-+  ];
-+}
-+```
-+
-+### Using many sdks in a workflow
-+
-+It's very likely that more than one sdk will be needed on a given project. Dotnet provides several different frameworks (E.g dotnetcore, aspnetcore, etc.) as well as many versions for a given framework. Normally, dotnet is able to fetch a framework and install it relative to the executable. However, this would mean writing to the nix store in nixpkgs, which is read-only. To support the many-sdk use case, one can compose an environment using `dotnetCorePackages.combinePackages`:
-+
-+```
-+with import <nixpkgs> {};
-+
-+mkShell {
-+  name = "dotnet-env";
-+  buildInputs = [
-+    (with dotnetCorePackages; combinePackages [
-+      sdk_3_1
-+      sdk_3_0
-+      sdk_2_1
-+    ])
-+  ];
-+}
-+```
-+
-+This will produce a dotnet installation that has the dotnet 3.1, 3.0, and 2.1 sdk. The first sdk listed will have it's cli utility present in the resulting environment. Example info output:
-+
-+```
-+$ dotnet --info
-+.NET Core SDK (reflecting any global.json):
-+ Version:   3.1.101
-+ Commit:    b377529961
-+
-+...
-+
-+.NET Core SDKs installed:
-+  2.1.803 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/sdk]
-+  3.0.102 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/sdk]
-+  3.1.101 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/sdk]
-+
-+.NET Core runtimes installed:
-+  Microsoft.AspNetCore.All 2.1.15 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/shared/Microsoft.AspNetCore.All]
-+  Microsoft.AspNetCore.App 2.1.15 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/shared/Microsoft.AspNetCore.App]
-+  Microsoft.AspNetCore.App 3.0.2 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/shared/Microsoft.AspNetCore.App]
-+  Microsoft.AspNetCore.App 3.1.1 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/shared/Microsoft.AspNetCore.App]
-+  Microsoft.NETCore.App 2.1.15 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/shared/Microsoft.NETCore.App]
-+  Microsoft.NETCore.App 3.0.2 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/shared/Microsoft.NETCore.App]
-+  Microsoft.NETCore.App 3.1.1 [/nix/store/iiv98i2jdi226dgh4jzkkj2ww7f8jgpd-dotnet-core-combined/shared/Microsoft.NETCore.App]
-+```
-+
-+## dotnet-sdk vs dotnetCorePackages.sdk
-+
-+The `dotnetCorePackages.sdk_X_Y` is preferred over the old dotnet-sdk as both major and minor version are very important for a dotnet environment. If a given minor version isn't present (or was changed), then this will likely break your ability to build a project.
-+
-+## dotnetCorePackages.sdk vs dotnetCorePackages.netcore vs dotnetCorePackages.aspnetcore
-+
-+The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given version. The `netcore` and `aspnetcore` packages are meant to serve as minimal runtimes to deploy alongside already built applications.
-+
-+## Packaging a Dotnet Application
-+
-+Ideally, we would like to build against the sdk, then only have the dotnet runtime available in the runtime closure.
-+
-+TODO: Create closure-friendly way to package dotnet applications
+I cannot use images from docker hub that are over 1GB. 
+
+I think the problem is that `vmTools.runInLinuxVM` does not have enough space. I think we need to change https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/docker/default.nix#L159 so that users can pass `diskSize` in to buildImage as an argument. `diskSize` is specitied multiple times in this file and does not appear to derive from the same variable. Changing default to 5GB seems reasonable as well.
+
+**To Reproduce**
+Eg for the below:
+```nix
+let
+  pkgs = import ./nixpkgs.nix;
+  python-env = pkgs.python3.buildEnv.override {
+    extraLibs = with pkgs.python3Packages; [
+      pytorch
+    ];
+  };
+
+  # generate with:
+  # > nix-prefetch-docker 10.2-cudnn7-runtime-ubuntu18.04
+  cudaImage = pkgs.dockerTools.pullImage {
+    imageName = "nvidia/cuda";
+    imageDigest = "sha256:a3c7a33d2cf7daddea491862499e47828808debf07f26cb18893a9410e3d72a0";
+    sha256 = "1d2kbcbbj6a596b4kj6jg8yaqfyr1dcshz1dsq7kp09nggq4cc2n";
+    finalImageName = "nvidia/cuda";
+    finalImageTag = "10.2-cudnn7-runtime-ubuntu18.04";
+  };
+
+in
+pkgs.dockerTools.buildImage {
+  name = "pytorch"; 
+  fromImage = cudaImage;
+  contents = python-env;
+  runAsRoot = '' 
+    #!${pkgs.runtimeShell}
+    mkdir -p /data
+  '';
+  config = { 
+
+    Cmd = [ "/bin/python" ];
+    WorkingDir = "/data";
+    Volumes = {
+      "/data" = {};
+    };
+  };
+}
+```
+Maintainer information:
+@grahamc @nlewo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78720
