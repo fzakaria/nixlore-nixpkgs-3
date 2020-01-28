@@ -1,31 +1,36 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ConfigArgParse: 0.15.2 -> 1.0
-Date: Tue, 28 Jan 2020 10:13:20 +0000
-Message-ID: <78701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ConfigArgParse: 0.15.2 -> 1.0
+Date: Tue, 28 Jan 2020 10:13:21 +0000
+Message-ID: <78701.patch.6c1ee5a83bdc@nixpkgs.nixlore.dev>
+In-Reply-To: <78701@nixpkgs.nixlore.dev>
+References: <78701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78701/commits/6c1ee5a83bdc0494f3b9d42a6b854dfc201b3150
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78701
-base-commit: 0d34bd22bef51ce4f122e328e1b98dd177e0fcd5
+ pkgs/development/python-modules/configargparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/configargparse/default.nix b/pkgs/development/python-modules/configargparse/default.nix
+index 82a3aac6e1d3..e2532f23709c 100644
+--- a/pkgs/development/python-modules/configargparse/default.nix
++++ b/pkgs/development/python-modules/configargparse/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ConfigArgParse";
+-  version = "0.15.2";
++  version = "1.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "558738aff623d6667aa5b85df6093ad3828867de8a82b66a6d458fb42567beb3";
++    sha256 = "0cvinm7bb03qfjpq2zhfacm0qs4ip4378nvya8x41p4wpi2q4dxz";
+   };
+ 
+   # no tests in tarball
