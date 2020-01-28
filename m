@@ -1,51 +1,17 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] pythonPackages.django-sesame: fix build
-Date: Tue, 28 Jan 2020 14:46:20 +0000
-Message-ID: <78711.patch.465e592d3c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <78711@nixpkgs.nixlore.dev>
-References: <78711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_10: init at 1.10.0
+Date: Tue, 28 Jan 2020 14:47:47 +0000
+Message-ID: <78599.r349431650@nixpkgs.nixlore.dev>
+In-Reply-To: <78599@nixpkgs.nixlore.dev>
+References: <78599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78711/commits/465e592d3c6e3243169452f7fe88ad3e12c33e23
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78599#pullrequestreview-349431650
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-sesame/default.nix       | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-sesame/default.nix b/pkgs/development/python-modules/django-sesame/default.nix
-index e7de9c824a1f..cdf737061ba9 100644
---- a/pkgs/development/python-modules/django-sesame/default.nix
-+++ b/pkgs/development/python-modules/django-sesame/default.nix
-@@ -1,21 +1,21 @@
--{ lib, buildPythonPackage, fetchPypi
-+{ lib, buildPythonPackage, fetchFromGitHub
- , django }:
- 
- buildPythonPackage rec {
-   pname = "django-sesame";
-   version = "1.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "e68bad4a6ef44322380f1f01d009f9d3cb55d1ffef0b669574b511db5ab0c6c0";
-+  src = fetchFromGitHub {
-+    owner = "aaugustin";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0k8s44zn2jmasp0w064vrx685fn4pbmdfx8qmhkab1hd5ys6pi44";
-   };
- 
-   checkInputs = [ django ];
- 
-   checkPhase = ''
--    PYTHONPATH="$(pwd):$PYTHONPATH" \
--    DJANGO_SETTINGS_MODULE=sesame.test_settings \
--      django-admin test sesame
-+    make test
-   '';
- 
-   meta = with lib; {
+Reviewed-by: couchemar <couchemar@users.noreply.github.com>
