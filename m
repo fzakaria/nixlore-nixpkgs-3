@@ -1,23 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/docker-containers.nix: enhance functionality
-Date: Tue, 28 Jan 2020 08:03:30 +0000
-Message-ID: <78366.rc371652694@nixpkgs.nixlore.dev>
-In-Reply-To: <78366.rc371130708@nixpkgs.nixlore.dev>
-References: <78366@nixpkgs.nixlore.dev> <78366.rc371130708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.14.4 -> 1.15.2
+Date: Tue, 28 Jan 2020 09:00:46 +0000
+Message-ID: <78514.merged.1580202046@nixpkgs.nixlore.dev>
+In-Reply-To: <78514@nixpkgs.nixlore.dev>
+References: <78514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78366#discussion_r371652694
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78514
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
-> @@ -153,6 +163,24 @@ let
->            example = "/var/lib/hello_world";
->          };
->  
-> +        containerDependencies = mkOption {
-
-So, ok. Let's do it.
-One last thing here: what about naming this option `dependsOn` since this is the nomenclature used in docker-compose file?
+Merged into master as e328078fe0867c432be6f14bc200f9932617783e.
