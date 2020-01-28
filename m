@@ -1,29 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.bustle: fix building on Hydra
-Date: Tue, 28 Jan 2020 10:43:01 +0000
-Message-ID: <78559.rc371727692@nixpkgs.nixlore.dev>
-In-Reply-To: <78559.rc371045979@nixpkgs.nixlore.dev>
-References: <78559@nixpkgs.nixlore.dev> <78559.rc371045979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 5.4.15 -> 5.5.0
+Date: Tue, 28 Jan 2020 11:19:44 +0000
+Message-ID: <78704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78559#discussion_r371727692
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78704
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -602,28 +602,34 @@ self: super: {
-> [...]
-> -    '';
-> -  });
-> +  bustle = pkgs.lib.pipe super.bustle [
-> +    # Do not build hgettext as it is broken
-> +    # https://gitlab.freedesktop.org/bustle/bustle/issues/13
-> +    (bustle: bustle.override { hgettext = null; })
-> +    (bustle: disableCabalFlag bustle "hgettext")
-> +    (bustle: bustle.overrideAttrs (attrs: { meta = builtins.removeAttrs attrs.meta [ "hydraPlatforms" ]; }))
+#### Motivation for this change
 
-> In this case, it appears that the package was marked unbroken, but the `hydraPlatforms` setting was not removed.
+Update `linux-stable` to `5.5.0`since it has been released.
 
-The license might be a problem, indeed. Another problem is the system dependency on `gio-unix` which `hackage2nix` cannot resolve because we have no package of that name. We should probably add an appropriate name mapping to https://github.com/NixOS/cabal2nix/blob/master/src/Distribution/Nixpkgs/Haskell/FromCabal/Name.hs to remedy that issue. I can do that, but someone would have to tell me what that name should be mapped to, because I don't know.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78704
+base-commit: 69d127cc81bf4896f5658fece3098627acf21dae
