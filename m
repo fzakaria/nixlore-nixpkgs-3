@@ -1,38 +1,36 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages: 4.19 -> 5.4
-Date: Tue, 28 Jan 2020 15:38:09 +0000
-Message-ID: <78713.patch.3aa308a680d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos release notes: document linuxPackages update
+Date: Tue, 28 Jan 2020 15:38:10 +0000
+Message-ID: <78713.patch.bba954f34e2f@nixpkgs.nixlore.dev>
 In-Reply-To: <78713@nixpkgs.nixlore.dev>
 References: <78713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713/commits/3aa308a680d8d30893d036d1ef84958048d03879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713/commits/bba954f34e2fbfbc0c166eb31ad92264d4231f0d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a longterm version that has been out for quite some time:
-5.4.15 and 5.5 are current.  I've been using it, so far I'm not aware
-of any issues with it.
-
-Feature freeze for the next NixOS release is in two weeks,
-so now seems to be high time to decide the default kernel version.
-https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2003.xml | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5565731123d..1d1f6c972930 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16659,7 +16659,7 @@ in
-   });
- 
-   # The current default kernel / kernel modules.
--  linuxPackages = linuxPackages_4_19;
-+  linuxPackages = linuxPackages_5_4;
-   linux = linuxPackages.kernel;
- 
-   # Update this when adding the newest kernel major version!
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index e9a1d57050c2..1567070d1b8a 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -23,6 +23,13 @@
+      Support is planned until the end of October 2020, handing over to 20.09.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     Linux kernel is updated to branch 5.4 by default (from 4.19).
++     Users of Intel GPUs may prefer to explicitly set branch to 4.19 to avoid some regressions.
++     <programlisting>boot.kernelPackages = pkgs.linuxPackages_4_19;</programlisting>
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      Postgresql for NixOS service now defaults to v11.
