@@ -1,20 +1,37 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 4.19 -> 5.4
-Date: Tue, 28 Jan 2020 22:08:05 +0000
-Message-ID: <78713.c579481531@nixpkgs.nixlore.dev>
-In-Reply-To: <78713@nixpkgs.nixlore.dev>
-References: <78713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pywick: init at 0.5.6
+Date: Tue, 28 Jan 2020 22:13:56 +0000
+Message-ID: <78733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713#issuecomment-579481531
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78733
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 
-> Just wanted to point out 5.4 behaves weird when using VRFs (just run the test from #78476 with `linuxPackages_5_4`). 
+python3Packages.hickle: init at 3.4.5
 
-If this is the same thing that @WilliButz showed me in Munich then you should probably file an upstream kernel issue about it.
+###### Motivation for this change
 
-Besides that I am also in favor of upgrading to this kernel as it has been working flawlessly on my systems for a while now.
+###### Things done
+
+Add a package.
+
+Package `hickle` has a test dependency on `astropy<3.1` which I have lifted since Nixpkgs contains `astropy==4.0`.  The tests pass, but this doesn't mean that I warrant that all `astropy` data can be used with this package.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78733
+base-commit: 7666bf47c79c3af0bf61ec86f248d125eee7bec1
