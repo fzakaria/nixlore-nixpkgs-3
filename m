@@ -1,57 +1,32 @@
-From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.mimesis: init at 3.3.0
-Date: Tue, 28 Jan 2020 09:42:57 +0000
-Message-ID: <78677.patch.233a2d940b38@nixpkgs.nixlore.dev>
-In-Reply-To: <78677@nixpkgs.nixlore.dev>
-References: <78677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.nbconflux: init at 0.7.0
+Date: Tue, 28 Jan 2020 09:43:44 +0000
+Message-ID: <78678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78677/commits/233a2d940b38ef6133a47838be30b991ed67595f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78678
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mimesis/default.nix         | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/mimesis/default.nix
+###### Motivation for this change
+Make 'nbconflux' Python package available in Nix.
 
-diff --git a/pkgs/development/python-modules/mimesis/default.nix b/pkgs/development/python-modules/mimesis/default.nix
-new file mode 100644
-index 000000000000..383cbd15b89a
---- /dev/null
-+++ b/pkgs/development/python-modules/mimesis/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPythonPackage, fetchPypi}:
-+
-+buildPythonPackage rec {
-+  pname = "mimesis";
-+  version = "3.3.0";
-+  
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "4b8fc414bd101109615fa8b6ad49f1811199e2745a4e9ef527193a4ab69637fc";
-+  };
-+    
-+  meta = with lib; {
-+    description = "Fake data generator";
-+    homepage = "https://github.com/lk-geimfari/mimesis";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.arnoldfarkas ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df480391e13d..1d151bd063bf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -845,6 +845,8 @@ in {
- 
-   maxminddb = callPackage ../development/python-modules/maxminddb { };
- 
-+  mimesis = callPackage ../development/python-modules/mimesis { };
-+  
-   mininet-python = (toPythonModule (pkgs.mininet.override{ inherit python; })).py;
- 
-   mkl-service = callPackage ../development/python-modules/mkl-service { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78678
+base-commit: e328078fe0867c432be6f14bc200f9932617783e
