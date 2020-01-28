@@ -1,59 +1,32 @@
-From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.spavro: init at 1.1.22
-Date: Tue, 28 Jan 2020 09:54:07 +0000
-Message-ID: <78688.patch.f2366f448e04@nixpkgs.nixlore.dev>
-In-Reply-To: <78688@nixpkgs.nixlore.dev>
-References: <78688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sphinx-autodoc-annotation: init at 1.0-1
+Date: Tue, 28 Jan 2020 09:54:41 +0000
+Message-ID: <78689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78688/commits/f2366f448e04cc4c6ea8beae23b7686a912c7d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78689
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/spavro/default.nix         | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/spavro/default.nix
+###### Motivation for this change
+Make 'sphinx-autodoc-annotation' Python package available in Nix.
 
-diff --git a/pkgs/development/python-modules/spavro/default.nix b/pkgs/development/python-modules/spavro/default.nix
-new file mode 100644
-index 000000000000..25591ad8b583
---- /dev/null
-+++ b/pkgs/development/python-modules/spavro/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, six }:
-+
-+buildPythonPackage rec {
-+  pname = "spavro";
-+  version = "1.1.22";
-+  
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "14f3643cb17dfa5550dc20e114c56c92c31408c050726f5429ccbcedda60fc79";
-+  };
-+  
-+  propagatedBuildInputs = [ six ];
-+  
-+  meta = with lib; {
-+    description = "(SP)eedier AVRO implementation using Cython";
-+    homepage = "http://github.com/pluralsight/spavro";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.arnoldfarkas ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df480391e13d..ff78ddb09856 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1394,6 +1394,8 @@ in {
- 
-   sparse = callPackage ../development/python-modules/sparse { };
- 
-+  spavro =  callPackage ../development/python-modules/spavro { };
-+
-   spglib = callPackage ../development/python-modules/spglib { };
- 
-   sshpubkeys = callPackage ../development/python-modules/sshpubkeys { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78689
+base-commit: 0d34bd22bef51ce4f122e328e1b98dd177e0fcd5
