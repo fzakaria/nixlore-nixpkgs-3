@@ -1,17 +1,15 @@
-From: "cstich" <cstich@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia-1.3.0 version bump
-Date: Mon, 27 Jan 2020 18:17:33 +0000
-Message-ID: <74338.c578881769@nixpkgs.nixlore.dev>
-In-Reply-To: <74338@nixpkgs.nixlore.dev>
-References: <74338@nixpkgs.nixlore.dev>
+Subject: Re: `ls` from `coreutils` doesn't colorize orphaned symlinks, should this be changed?
+Date: Tue, 28 Jan 2020 05:44:32 +0000
+Message-ID: <74317.c579090149@nixpkgs.nixlore.dev>
+In-Reply-To: <74317@nixpkgs.nixlore.dev>
+References: <74317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74338#issuecomment-578881769
-X-GitHub-Login: cstich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74317#issuecomment-579090149
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Building with the bundled dependencies, then (over time) checking which of them can be replaced with system ones sounds like a good plan.
-
-Cool. I also just managed to build 1.3.1, so I can put together a pull request in the next couple of days.
+I like this idea. After playing with it a little bit I went ahead and created a PR, since I think it deserves more than a 1-liner. There are bound to be those who want it toggleable.
