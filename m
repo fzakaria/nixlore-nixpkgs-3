@@ -1,21 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] llvm: remove 3.5, 3.8 and 4
-Date: Tue, 28 Jan 2020 22:48:29 +0000
-Message-ID: <77989.c579503847@nixpkgs.nixlore.dev>
-In-Reply-To: <77989@nixpkgs.nixlore.dev>
-References: <77989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: home-assistant: can dial out
+Date: Tue, 28 Jan 2020 23:03:58 +0000
+Message-ID: <78009.merged.1580252638@nixpkgs.nixlore.dev>
+In-Reply-To: <78009@nixpkgs.nixlore.dev>
+References: <78009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989#issuecomment-579503847
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78009
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would prefer to wait for 20.03 branching before removing things to give a little bit more time for people still using these.
-
-I'm for sure not the resident expert on these things in this particular PR, but when it comes to 20.03 it seems to shaping up like a lot of package removals.
-
-Also noted that this PR could use some `throws` in `aliases.nix` to point that the packages have been removed (and to use newer versions).
-
-I'm also with @Ma27 with what you think about glibc 2.30.
+Merged into master as 6464a3b4557e48487aa88bd628a862739b2429da.
