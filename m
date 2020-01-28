@@ -1,15 +1,18 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 5.4.15 -> 5.5.0
-Date: Tue, 28 Jan 2020 22:38:18 +0000
-Message-ID: <78704.c579498530@nixpkgs.nixlore.dev>
-In-Reply-To: <78704@nixpkgs.nixlore.dev>
-References: <78704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] users-groups: add skel support via environment.etc.skel
+Date: Tue, 28 Jan 2020 22:42:54 +0000
+Message-ID: <78648.c579500932@nixpkgs.nixlore.dev>
+In-Reply-To: <78648@nixpkgs.nixlore.dev>
+References: <78648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78704#issuecomment-579498530
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-579500932
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NeQuissimus who's been handling kernel updates for a while.
+I recall having to do some funny interesting things without skel in NixOS
+* https://github.com/NixOS/nixpkgs/blob/595f3799830691b06b2377a0cc3ac12a905bb077/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix#L28
+
+But I'm not sure how I feel about it being here. I don't see much of managing anything in the users homedir in NixOS. I'm wondering why it was never included in the first place.
