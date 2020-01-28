@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "divi255" <divi255@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.4.1 -> 68.4.2
-Date: Mon, 27 Jan 2020 23:24:40 +0000
-Message-ID: <78452.c579004463@nixpkgs.nixlore.dev>
-In-Reply-To: <78452@nixpkgs.nixlore.dev>
-References: <78452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libow: 3.2p1 -> 3.2p3
+Date: Tue, 28 Jan 2020 00:05:56 +0000
+Message-ID: <78510.r349059899@nixpkgs.nixlore.dev>
+In-Reply-To: <78510@nixpkgs.nixlore.dev>
+References: <78510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78452#issuecomment-579004463
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78510#pullrequestreview-349059899
+X-GitHub-Login: divi255
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The early version of the release notes mentioned “Various security fixes”, but corresponding Security Advisories did not exist.
+Approved.
+
+Reviewed-by: divi255 <divi255@users.noreply.github.com>
