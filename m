@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 5.4.15 -> 5.5.0
-Date: Tue, 28 Jan 2020 22:33:11 +0000
-Message-ID: <78704.c579495632@nixpkgs.nixlore.dev>
-In-Reply-To: <78704@nixpkgs.nixlore.dev>
-References: <78704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 79.0.3945.117 -> 79.0.3945.130
+Date: Tue, 28 Jan 2020 22:34:16 +0000
+Message-ID: <78584.merged.1580250856@nixpkgs.nixlore.dev>
+In-Reply-To: <78584@nixpkgs.nixlore.dev>
+References: <78584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78704#issuecomment-579495632
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78584
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I go ahead and drop 5.4.x?
-
-No! 5.4 is an LTS. We keep all LTS until EOL'd.
-
-EDIT: I should even add, we always *init new major kernels*, never "upgrade" new major kernel versions, and we only drop at EOL time.
+Merged into master as 595f3799830691b06b2377a0cc3ac12a905bb077.
