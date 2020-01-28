@@ -1,17 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustCrate: do not overlay OUT_PATH on src/
-Date: Tue, 28 Jan 2020 14:34:54 +0000
-Message-ID: <78706.c579274459@nixpkgs.nixlore.dev>
-In-Reply-To: <78706@nixpkgs.nixlore.dev>
-References: <78706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ninja: 1.9.0 -> 1.10.0
+Date: Tue, 28 Jan 2020 14:41:18 +0000
+Message-ID: <78710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78706#issuecomment-579274459
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78710
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should also fix #74071. Just hoping that nothing depends on the old, odd behavior. Good luck! :)
+###### Motivation for this change
+https://github.com/ninja-build/ninja/releases
+List of changes: https://github.com/ninja-build/ninja/compare/v1.9.0...08ecbd6c15800a791163d2b133dae0e9f0bb418a
 
-One of my short-term goals is going to be a `topN` rust crates build against latest crate2nix & buildRustCrate to have a bit more visibility on the impact of such changes. I compiled a few projects with this change and they all didn't fail. I am very confident (right now) that this change will not break more then what was broken before.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78710
+base-commit: e8907eaea3ce5d905d1024db12b705943b5d9223
