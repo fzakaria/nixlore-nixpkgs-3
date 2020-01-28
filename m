@@ -1,17 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calibre 4.x requires PyQtWebEngine for ebook reader
-Date: Tue, 28 Jan 2020 20:03:29 +0000
-Message-ID: <78642.c579429673@nixpkgs.nixlore.dev>
-In-Reply-To: <78642@nixpkgs.nixlore.dev>
-References: <78642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: Fix insecure Maven domain
+Date: Tue, 28 Jan 2020 20:06:43 +0000
+Message-ID: <78703.c579431072@nixpkgs.nixlore.dev>
+In-Reply-To: <78703@nixpkgs.nixlore.dev>
+References: <78703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78642#issuecomment-579429673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78703#issuecomment-579431072
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @domenkozar @pSub @AndersonTorres
-
-We probably also need to switch from `pyqt5_with_qtwebkit` to `pyqt5`.
+@jpgu-epam Please target the "master" branch instead of "nixos-19.09".
