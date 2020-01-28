@@ -1,33 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 1.9.0 -> 1.9.1
-Date: Tue, 28 Jan 2020 16:59:14 +0000
-Message-ID: <78716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.9.0 -> 1.9.1
+Date: Tue, 28 Jan 2020 16:59:15 +0000
+Message-ID: <78716.patch.1f828b8e24f1@nixpkgs.nixlore.dev>
+In-Reply-To: <78716@nixpkgs.nixlore.dev>
+References: <78716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78716/commits/1f828b8e24f1087b3349d7d587ad2c372e5bdbd3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/matrix-org/synapse/releases/tag/v1.9.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78716
-base-commit: 9300e2038d15b1f9639e119e26d6f4b7e523d56f
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 608ac6028f41..295881b03a33 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -23,11 +23,11 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ghmxzk2njid7d7ccggda8a9zx4dg1r59n5ymp8f2n9kxz7z2rj2";
++    sha256 = "13csf18dchm75vw251a7h57diag94vw6rhg8kkkbpi35cibn0cz2";
+   };
+ 
+   patches = [
