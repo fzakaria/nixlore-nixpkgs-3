@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: 79.0.3945.117 -> 79.0.3945.130
-Date: Tue, 28 Jan 2020 22:34:16 +0000
-Message-ID: <78584.merged.1580250856@nixpkgs.nixlore.dev>
-In-Reply-To: <78584@nixpkgs.nixlore.dev>
-References: <78584@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option intermittently fails
+Date: Tue, 28 Jan 2020 22:36:10 +0000
+Message-ID: <78705.c579497439@nixpkgs.nixlore.dev>
+In-Reply-To: <78705@nixpkgs.nixlore.dev>
+References: <78705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78584
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78705#issuecomment-579497439
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 595f3799830691b06b2377a0cc3ac12a905bb077.
+@chkno
