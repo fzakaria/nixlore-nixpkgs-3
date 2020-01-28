@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litecoin: move to qt5 and add zeromq supoort
-Date: Tue, 28 Jan 2020 10:14:50 +0000
-Message-ID: <78595.merged.1580206490@nixpkgs.nixlore.dev>
-In-Reply-To: <78595@nixpkgs.nixlore.dev>
-References: <78595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.yq: init at 2.10.0
+Date: Tue, 28 Jan 2020 10:16:31 +0000
+Message-ID: <78696.c579174311@nixpkgs.nixlore.dev>
+In-Reply-To: <78696@nixpkgs.nixlore.dev>
+References: <78696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78595
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78696#issuecomment-579174311
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3acc5b418943dd87b5b51b11fc8a7d3779ad3250.
+pkgs/development/tools/yq/default.nix
