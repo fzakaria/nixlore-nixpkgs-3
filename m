@@ -1,32 +1,39 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlink: 1.3.0 -> 1.3.1
-Date: Tue, 28 Jan 2020 07:19:58 +0000
-Message-ID: <78668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlink: 1.3.0 -> 1.3.1
+Date: Tue, 28 Jan 2020 07:19:59 +0000
+Message-ID: <78668.patch.8d2544975860@nixpkgs.nixlore.dev>
+In-Reply-To: <78668@nixpkgs.nixlore.dev>
+References: <78668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78668/commits/8d254497586074668506d3c9c57601a243b90a6f
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78668
-base-commit: d8cb4ed910cecad75d788f34edc7df9af03a397f
+ pkgs/applications/video/streamlink/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
+index ce22d8bed279..cf10bd223a14 100644
+--- a/pkgs/applications/video/streamlink/default.nix
++++ b/pkgs/applications/video/streamlink/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, pythonPackages, fetchFromGitHub, rtmpdump, ffmpeg }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  version = "1.3.0";
++  version = "1.3.1";
+   pname = "streamlink";
+ 
+   src = fetchFromGitHub {
+     owner = "streamlink";
+     repo = "streamlink";
+     rev = version;
+-    sha256 = "0f4qwwa5pxd4igvxq1qadqpphazlbs3c3cr29ybks2x5wajrvwah";
++    sha256 = "0scc0mzvy56b1l6iyvrzb28l8vzrxpfkn4lcwr8nnyjb7ams2xms";
+   };
+ 
+   checkInputs = with pythonPackages; [ pytest mock requests-mock freezegun ];
