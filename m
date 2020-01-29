@@ -1,25 +1,19 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "drewboardman" <drewboardman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh: "No user exists for uid"
-Date: Sat, 21 Dec 2019 13:39:00 +0000
-Message-ID: <31762.c568181822@nixpkgs.nixlore.dev>
-In-Reply-To: <31762@nixpkgs.nixlore.dev>
-References: <31762@nixpkgs.nixlore.dev>
+Subject: Re: can't load .so/.DLL for: /nix/store .... GLIBC_PRIVATE not defined in file libc.so.6 with link time reference)
+Date: Wed, 29 Jan 2020 22:22:40 +0000
+Message-ID: <31846.c579989180@nixpkgs.nixlore.dev>
+In-Reply-To: <31846@nixpkgs.nixlore.dev>
+References: <31846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31762#issuecomment-568181822
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31846#issuecomment-579989180
+X-GitHub-Login: drewboardman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Experiencing this on Nixos 19.09 with something like:
+I'm getting this same error, but only on my test files:
+
+```shell
+"can't load .so/.DLL for: /nix/store/681354n3k44r8z90m35hm8945vsp95h1-glibc-2.27/lib/libpthread.so (/nix/store/681354n3k44r8z90m35hm8945vsp95h1-glibc-2.27/lib/libpthread.so.0: undefined symbol: __libc_vfork, version GLIBC_PRIVATE)"
 ```
-{
-  nixpkgs ? import <nixpkgs> {}
-}:(import (nixpkgs.pkgs.fetchgitPrivate {
-        url = "ssh://git@gitlab.com/trycatchchris/blog.git";
-        rev = "4d127272689a5bc172e82529132b91e5943bb16f";
-        sha256 = "04dqda1rdf18fv037vi2vw4apx9zgwdr29rz0gmrw8amgvycdz6v";
-      }) {})
-```
-Though it worked the other day?
