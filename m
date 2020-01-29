@@ -1,27 +1,32 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
-Date: Wed, 29 Jan 2020 19:33:53 +0000
-Message-ID: <78772.rc372587996@nixpkgs.nixlore.dev>
-In-Reply-To: <78772.rc372501418@nixpkgs.nixlore.dev>
-References: <78772@nixpkgs.nixlore.dev> <78772.rc372501418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: 0.8.0 -> 0.9.0
+Date: Wed, 29 Jan 2020 20:05:45 +0000
+Message-ID: <78782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#discussion_r372587996
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78782
+X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    pytorch # Optional extra
-> +    qiskit-terra
-> +    qiskit-ignis
-> +    quandl
-> +    scikitlearn
-> +  ];
-> +
-> +  # Tests take about 12 mins to run on 8-core, parallelized. Not sure if worth running or not.
+###### Motivation for this change
+https://github.com/nushell/nushell/releases/tag/0.9.0
 
-stestr theoretically runs them multi-threaded, unless nix does some behind-the-scenes magic to make that not happen.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78782
+base-commit: afa36de49d6a20adb57976be659f210032f20684
