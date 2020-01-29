@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mynewt-newt: 1.3.0 -> 1.7.0, use buildGoModule
-Date: Tue, 28 Jan 2020 23:52:44 +0000
-Message-ID: <77516.r349785583@nixpkgs.nixlore.dev>
-In-Reply-To: <77516@nixpkgs.nixlore.dev>
-References: <77516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/docker-containers: daemonize docker run and handle restarts by docker
+Date: Wed, 29 Jan 2020 05:46:30 +0000
+Message-ID: <77479.rc372199154@nixpkgs.nixlore.dev>
+In-Reply-To: <77479.patch.6a79c61655f4@nixpkgs.nixlore.dev>
+References: <77479@nixpkgs.nixlore.dev> <77479.patch.6a79c61655f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77516#pullrequestreview-349785583
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77479#discussion_r372199154
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
+> @@ -204,8 +209,8 @@ let
+>  
+>      serviceConfig = {
+>        ExecStart = concatStringsSep " \\\n  " ([
+> -        "${pkgs.docker}/bin/docker run"
+> -        "--rm"
+> +        "${pkgs.docker}/bin/docker run -d"
+
+I'm not sure about daemonizing the container.  One of the nice things about keeping it in the foreground is that systemd can know when the container crashes and report it in `systemctl status` output, making these services behave somewhat more like normal systemd units.  What do you think?
