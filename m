@@ -1,19 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] opensmtpd: apply patch for CVE-2020-7247.patch
-Date: Wed, 29 Jan 2020 09:36:59 +0000
-Message-ID: <78752.c579672447@nixpkgs.nixlore.dev>
-In-Reply-To: <78752@nixpkgs.nixlore.dev>
-References: <78752@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F10.ocaml:_4.10.0+?= =?utf-8?q?=CE=B21_=E2=86=92_4.10.0+=CE=B22?=
+Date: Wed, 29 Jan 2020 09:37:20 +0000
+Message-ID: <78715.c579672569@nixpkgs.nixlore.dev>
+In-Reply-To: <78715@nixpkgs.nixlore.dev>
+References: <78715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78752#issuecomment-579672447
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78715#issuecomment-579672569
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those who don't want to wait for the channel to move forward:
-```
-export NIX_PATH='nixpkgs=https://github.com/NixOS/nixpkgs/archive/e4105b542a0c6828d24e99494ae8b434616429e6.tar.gz:nixos-config=/etc/nixos/configuration.nix'
-nixos-rebuild switch/boot/...
-```
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_10.ocaml
