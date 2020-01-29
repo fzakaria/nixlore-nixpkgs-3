@@ -1,76 +1,39 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-review: xml.etree.ElementTree.ParseError: no element found: line 81451, column 0
-Date: Wed, 29 Jan 2020 21:57:31 +0000
-Message-ID: <78785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.buildLayeredImage: store all paths passed in final layer
+Date: Wed, 29 Jan 2020 22:05:08 +0000
+Message-ID: <78786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78785
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78786
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`nix-review` doesn't seem to run for some reason.
+###### Motivation for this change
+Fixes #78744
 
-**To Reproduce**
-cd nixpkgs
-nix-review pr 78784
-```
-$ nix-review pr 78784
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/78784/head:refs/nixpkgs-review/1
-Depuis https://github.com/NixOS/nixpkgs
- + 6e34d1453b0...6bd06d96b18 refs/pull/78784/head -> refs/nixpkgs-review/1  (mise à jour forcée)
-$ git worktree add /home/bbigras2/.cache/nixpkgs-review/pr-78784/nixpkgs 274d02e4776d0b8b1884b57e7e6454223a9abb13
-Préparation de l'arbre de travail (HEAD détachée 274d02e4776)
-Mise à jour des fichiers: 100% (20861/20861), fait.
-HEAD est maintenant à 274d02e4776 vimPlugins.vim-prosession: init at 2019-11-01
-$ nix-env -f /home/bbigras2/.cache/nixpkgs-review/pr-78784/nixpkgs -qaP --xml --out-path --show-trace
-$ git worktree prune
-Traceback (most recent call last):
-  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/bin/.nix-review-wrapped", line 9, in <module>
-    sys.exit(main())
-  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/__init__.py", line 10, in main
-    cli.main(command, args)
-  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/cli/__init__.py", line 155, in main
-    args.func(args)
-  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/cli/pr.py", line 54, in pr_command
-    contexts.append((pr, review.build_pr(pr)))
-  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/review.py", line 131, in build_pr
-    return self.build_commit(base_rev, pr_rev)
-  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/review.py", line 82, in build_commit
-    base_packages = list_packages(str(self.worktree_dir()))
-  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/review.py", line 168, in list_packages
-    for (event, elem) in context:
-  File "/nix/store/s7vw8y02cqzx8bnjxl4bkhlnwvz6ws1s-python3-3.7.6/lib/python3.7/xml/etree/ElementTree.py", line 1228, in iterator
-    root = pullparser._close_and_return_root()
-  File "/nix/store/s7vw8y02cqzx8bnjxl4bkhlnwvz6ws1s-python3-3.7.6/lib/python3.7/xml/etree/ElementTree.py", line 1275, in _close_and_return_root
-    root = self._parser.close()
-xml.etree.ElementTree.ParseError: no element found: line 81451, column 0
-```
-**Expected behavior**
+My previous change broke when there are more packages than the maximum
+number of layers. I had assumed that the `store-path-to-layer.sh` was
+only ever passed a single store path, but that is not the case if
+there are multiple packages going into the final layer. To fix this, we
+loop through the paths going into the final layer, appending them to the
+tar file and making sure they end up at the right path.
 
-**Screenshots**
+###### Things done
 
-**Additional context**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.97, NixOS, 20.03pre210233.d1ba7dae91d (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03pre210639.e59dcf8ccec, nixos-hardware"`
- - channels(bbigras2): `"home-manager, nixos-19.09-19.09.1776.b926503738c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78785
+GitHub: https://github.com/NixOS/nixpkgs/pull/78786
+base-commit: af9bb2af8f01a1638bbd2f57b60df494ac0720e9
