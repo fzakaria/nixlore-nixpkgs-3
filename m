@@ -1,69 +1,38 @@
-From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
+From: "TrevtheForthDev" <TrevtheForthDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upgrade super-user-spark
-Date: Wed, 29 Jan 2020 23:49:28 +0000
-Message-ID: <78790.patch.a67e5e2c4cd6@nixpkgs.nixlore.dev>
-In-Reply-To: <78790@nixpkgs.nixlore.dev>
-References: <78790@nixpkgs.nixlore.dev>
+Subject: Dwarf Fortress Package is vastly behind, update.sh just creates empty game.json file
+Date: Wed, 29 Jan 2020 23:51:52 +0000
+Message-ID: <78791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78790/commits/a67e5e2c4cd628083c7c0648d79463760944858d
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78791
+X-GitHub-Login: TrevtheForthDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/super_user_spark/default.nix         | 28 ++++++++++---------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+**Describe the bug**
+Dwarf Fortress 0.47.01 was released today, and I was quite excited to play it
+only to remember I'd likely have to package it. Ready to just throw a new hash in and be
+done with it, I didn't realize I'd be spending my entire evening sitting there manually throwing hashes
+in when an `update.sh` script was supposed to handle that all on it's own. I also realized that the last
+version of Dwarf Fortress on NixOS was 0.44, is that not quite old by now?
 
-diff --git a/pkgs/applications/misc/super_user_spark/default.nix b/pkgs/applications/misc/super_user_spark/default.nix
-index 8102375479be..e467262dcb14 100644
---- a/pkgs/applications/misc/super_user_spark/default.nix
-+++ b/pkgs/applications/misc/super_user_spark/default.nix
-@@ -1,11 +1,12 @@
--{ mkDerivation, fetchgit, aeson, aeson-pretty, base, bytestring, directory
--, filepath, hspec, hspec-core, HUnit, mtl, optparse-applicative
--, parsec, process, pureMD5, QuickCheck, shelly, stdenv, text
--, transformers, unix
-+{ mkDerivation, aeson, aeson-pretty, base, bytestring, directory
-+, filepath, fetchgit, genvalidity, genvalidity-hspec, genvalidity-hspec-aeson
-+, genvalidity-path, hashable, hspec, hspec-core, mtl
-+, optparse-applicative, parsec, path, path-io, process, QuickCheck
-+, stdenv, text, transformers, unix, validity, validity-path
- }:
- mkDerivation {
-   pname = "super-user-spark";
--  version = "0.3.2.0-dev";
-+  version = "0.4.0.4";
-   src = fetchgit {
-     url = "https://github.com/NorfairKing/super-user-spark";
-     sha256 = "0akyc51bghzkk8j75n0i8v8rrsklidwvljhx3aibxfbkqp33372g";
-@@ -14,19 +15,20 @@ mkDerivation {
-   isLibrary = true;
-   isExecutable = true;
-   libraryHaskellDepends = [
--    aeson aeson-pretty base bytestring directory filepath mtl
--    optparse-applicative parsec process pureMD5 shelly text
--    transformers unix
-+    aeson aeson-pretty base bytestring directory filepath hashable mtl
-+    optparse-applicative parsec path path-io process text unix validity
-+    validity-path
-   ];
-   executableHaskellDepends = [ base ];
-   testHaskellDepends = [
--    aeson aeson-pretty base bytestring directory filepath hspec
--    hspec-core HUnit mtl optparse-applicative parsec process pureMD5
--    QuickCheck shelly text transformers unix
-+    aeson aeson-pretty base bytestring directory filepath genvalidity
-+    genvalidity-hspec genvalidity-hspec-aeson genvalidity-path hashable
-+    hspec hspec-core mtl optparse-applicative parsec path path-io
-+    process QuickCheck text transformers unix validity validity-path
-   ];
--  jailbreak = true;
-+  homepage = "https://github.com/NorfairKing/super-user-spark";
-   description = "Configure your dotfile deployment with a DSL";
-   license = stdenv.lib.licenses.mit;
--  homepage = https://github.com/NorfairKing/super-user-spark;
-   maintainers = [ stdenv.lib.maintainers.badi ];
- }
-+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Clone Nix Repo
+2. `nix-shell -p jq nix coreutils curl`
+3. `sh update.sh`
+3. `cat game.json`
+**Expected behavior**
+Functioning update script
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.13, NixOS, 19.09.1926.5d6da42cf79 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78791
