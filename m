@@ -1,70 +1,32 @@
-From: "Benedikt Hunger" <bene@aqtiv.de>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dhcpcd: Add option for dhcpcd waiting behaviour
-Date: Wed, 29 Jan 2020 06:05:27 +0000
-Message-ID: <78745.patch.0767de3dc840@nixpkgs.nixlore.dev>
-In-Reply-To: <78745@nixpkgs.nixlore.dev>
-References: <78745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] vulkan: 1.1 -> 1.2
+Date: Wed, 29 Jan 2020 07:14:12 +0000
+Message-ID: <78746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78745/commits/0767de3dc840352ba6d334d6320ce89ef832410e
-X-GitHub-Login: bene1618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78746
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/dhcpcd.nix | 27 +++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Broad ecosystem update for the minor version bump. Definitely want this for the next NixOS release.
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index c217ccaa405a..b32aef8a50d0 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -59,6 +59,16 @@ let
-       # Use the list of allowed interfaces if specified
-       ${optionalString (allowInterfaces != null) "allowinterfaces ${toString allowInterfaces}"}
- 
-+      # Immediately fork to background if specified, otherwise wait for IP address to be assigned
-+      ${{
-+        background = "background";
-+        any = "waitip";
-+        ipv4 = "waitip 4";
-+        ipv6 = "waitip 6";
-+        both = "waitip 4\nwaitip 6";
-+        if-carrier-up = "";
-+      }.${cfg.wait}}
-+
-       ${cfg.extraConfig}
-     '';
- 
-@@ -146,6 +156,21 @@ in
-       '';
-     };
- 
-+    networking.dhcpcd.wait = mkOption {
-+      type = types.enum [ "background" "any" "ipv4" "ipv6" "both" "if-carrier-up" ];
-+      default = "any";
-+      description = ''
-+        This option specifies when the dhcpcd service will fork to background.
-+        If set to "background", dhcpcd will fork to background immediately.
-+        If set to "ipv4" or "ipv6", dhcpcd will wait for the corresponding IP
-+        address to be assigned. If set to "any", dhcpcd will wait for any type
-+        (IPv4 or IPv6) to be assigned. If set to "both", dhcpcd will wait for
-+        both an IPv4 and an IPv6 address before forking.
-+        The option "if-carrier-up" is equivalent to "any" if either ethernet
-+        is plugged nor WiFi is powered, and to "background" otherwise.
-+      '';
-+    };
-+
-   };
- 
- 
-@@ -177,7 +202,7 @@ in
-         serviceConfig =
-           { Type = "forking";
-             PIDFile = "/run/dhcpcd.pid";
--            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd -w --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
-+            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
-             ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
-             Restart = "always";
-           };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78746
+base-commit: 0fce2522e1814ccaab6375335d7d6314d5d0a6c1
