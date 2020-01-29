@@ -1,27 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
-Date: Wed, 29 Jan 2020 16:50:49 +0000
-Message-ID: <78772.rc372503795@nixpkgs.nixlore.dev>
-In-Reply-To: <78772.r350238184@nixpkgs.nixlore.dev>
-References: <78772@nixpkgs.nixlore.dev> <78772.r350238184@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2020 16:51:24 +0000
+Message-ID: <78772.rc372504113@nixpkgs.nixlore.dev>
+In-Reply-To: <78772.patch.df0533590112@nixpkgs.nixlore.dev>
+References: <78772@nixpkgs.nixlore.dev> <78772.patch.df0533590112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#discussion_r372503795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#discussion_r372504113
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+> @@ -1,65 +1,51 @@
 > [...]
-> +    marshmallow-polyfield
-> +    matplotlib
-> +    networkx
-> +    ply
-> +    psutil
-> +    scipy
-> +    sympy
-> +  ] ++ (if useOptionals then optionals else []);
+> +    qiskit-aer
+> +    qiskit-ignis
+> +    qiskit-ibmq-provider
+>    ];
+>  
+> -  # Pypi's tarball doesn't contain tests
+> -  doCheck = false;
+> +  doCheck = true;
 
-generally optional dependencies are left up to the user to install.
+```suggestion
+```
