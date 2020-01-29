@@ -1,18 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
-Date: Wed, 29 Jan 2020 19:52:27 +0000
-Message-ID: <77752.c579930595@nixpkgs.nixlore.dev>
-In-Reply-To: <77752@nixpkgs.nixlore.dev>
-References: <77752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] llvm: remove 3.5, 3.8 and 4
+Date: Wed, 29 Jan 2020 20:26:15 +0000
+Message-ID: <77989.c579943544@nixpkgs.nixlore.dev>
+In-Reply-To: <77989@nixpkgs.nixlore.dev>
+References: <77989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-579930595
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989#issuecomment-579943544
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Rebased and updated to unstable-2020-01-29.
-- Make the vscode extension to use `unstable-` prefixed version of rust-analyzer, since it is also unstable.
-- Add maintainers.
-- Some tiny fixes.
+Rebased and switched base to master.
