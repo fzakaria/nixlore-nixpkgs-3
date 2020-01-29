@@ -1,15 +1,15 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "neirenoir" <neirenoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: store all paths passed in final layer
-Date: Wed, 29 Jan 2020 22:18:54 +0000
-Message-ID: <78786.c579987750@nixpkgs.nixlore.dev>
-In-Reply-To: <78786@nixpkgs.nixlore.dev>
-References: <78786@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan has stopped working altogether (amdgpu?)
+Date: Wed, 29 Jan 2020 22:23:01 +0000
+Message-ID: <78657.c579989298@nixpkgs.nixlore.dev>
+In-Reply-To: <78657@nixpkgs.nixlore.dev>
+References: <78657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78786#issuecomment-579987750
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78657#issuecomment-579989298
+X-GitHub-Login: neirenoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Great idea! Done.
+Pinging @Ralith since he is the Vulkan maintainer
