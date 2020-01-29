@@ -1,19 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support non-Linux kernels in NixOS
-Date: Tue, 31 Dec 2019 00:23:21 +0000
-Message-ID: <26850.c569835305@nixpkgs.nixlore.dev>
-In-Reply-To: <26850@nixpkgs.nixlore.dev>
-References: <26850@nixpkgs.nixlore.dev>
+Subject: Re: How to add my .vimrc straight to config file?
+Date: Wed, 29 Jan 2020 22:13:42 +0000
+Message-ID: <26754.c579985698@nixpkgs.nixlore.dev>
+In-Reply-To: <26754@nixpkgs.nixlore.dev>
+References: <26754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26850#issuecomment-569835305
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26754#issuecomment-579985698
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Systemd on non-Linux might be a pretty tough project by itself, I suspect.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, it is:
-
-https://uglyman.kremlin.cc/gitweb/gitweb.cgi?p=systembsd.git
+https://discourse.nixos.org/t/how-should-i-install-software/5668/12
