@@ -1,15 +1,27 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsniff: Unbreak the build (trivial pull request)
-Date: Wed, 29 Jan 2020 04:23:07 +0000
-Message-ID: <78410.c579584891@nixpkgs.nixlore.dev>
-In-Reply-To: <78410@nixpkgs.nixlore.dev>
-References: <78410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-image: Fix Raspberry Pi 4 image builder
+Date: Wed, 29 Jan 2020 04:23:45 +0000
+Message-ID: <78090.rc372182403@nixpkgs.nixlore.dev>
+In-Reply-To: <78090.rc369749627@nixpkgs.nixlore.dev>
+References: <78090@nixpkgs.nixlore.dev> <78090.rc369749627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78410#issuecomment-579584891
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78090#discussion_r372182403
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @bjornfor for the quick review and merge :-) Very much appreciated. Thank you for your work on NixOS! 💚
+> diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
+> @@ -18,14 +18,22 @@
+> [...]
+>      firmwareSize = 128;
+> -    # This is a hack to avoid replicating config.txt from boot.loader.raspberryPi
+> -    populateFirmwareCommands =
+> -      "${config.system.build.installBootLoader} ${config.system.build.toplevel} -d ./firmware";
+> -    # As the boot process is done entirely in the firmware partition.
+> -    populateRootCommands = "";
+> +    # /var/empty is needed for some services, such as sshd
+> +    populateRootCommands = "mkdir -p ./files/var/empty";
+
+Yeah that sounds right, might need this for the other rpi images too.
