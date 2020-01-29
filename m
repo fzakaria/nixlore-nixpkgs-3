@@ -1,27 +1,31 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
-Date: Wed, 29 Jan 2020 22:38:02 +0000
-Message-ID: <78772.rc372670269@nixpkgs.nixlore.dev>
-In-Reply-To: <78772.rc372503132@nixpkgs.nixlore.dev>
-References: <78772@nixpkgs.nixlore.dev> <78772.rc372503132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agenda: init at 1.0.12
+Date: Wed, 29 Jan 2020 22:38:37 +0000
+Message-ID: <78723.rc372670486@nixpkgs.nixlore.dev>
+In-Reply-To: <78723.patch.008eb7cb75b8@nixpkgs.nixlore.dev>
+References: <78723@nixpkgs.nixlore.dev> <78723.patch.008eb7cb75b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#discussion_r372670269
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78723#discussion_r372670486
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/applications/office/agenda/default.nix b/pkgs/applications/office/agenda/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +    cp -r $src/test $out
-> +  '';
-> +  checkPhase = ''
-> +    runHook preCheck
+> +  passthru = {
+> +    updateScript = pantheon.updateScript {
+> +      attrPath = pname;
+> +    };
+> +  };
 > +
-> +    cd $out && eval "stestr run"
-> +
-> +    runHook postCheck
+> +  meta = with stdenv.lib; {
+> +    description = "A simple, fast, no-nonsense to-do (task) list for elementary OS";
 
-Is there a shortcut for getting back to the build source directory (if using fetchFromGitHub: /build/source, but if using fetchPypi: /build/$pname-$version). Most of my issues are because it feels inconsistent where the tests are run from (i.e. what ``pwd`` returns). Sometimes it's $out, sometimes it's /build/source.
+```suggestion
+    description = "A simple, fast, no-nonsense to-do (task) list designed for elementary OS";
+```
+
+I believe a lot of the descriptions have that `designed for elementary OS`, so it would help with `nix search`
