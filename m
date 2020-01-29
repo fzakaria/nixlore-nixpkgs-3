@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
-Date: Wed, 29 Jan 2020 16:26:51 +0000
-Message-ID: <78772.rc372488963@nixpkgs.nixlore.dev>
-In-Reply-To: <78772.r350238184@nixpkgs.nixlore.dev>
-References: <78772@nixpkgs.nixlore.dev> <78772.r350238184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200121 -> 0.0.20200128
+Date: Wed, 29 Jan 2020 16:27:43 +0000
+Message-ID: <78726.c579840792@nixpkgs.nixlore.dev>
+In-Reply-To: <78726@nixpkgs.nixlore.dev>
+References: <78726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#discussion_r372488963
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78726#issuecomment-579840792
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dlx/default.nix b/pkgs/development/python-modules/dlx/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  # This package contains no tests
-> +  doCheck = false;
-> +  pythonImportsCheck = [ "dlx" ];
-> +
-> +  meta = {
-> +    description = ''
-> +      Implementation of Donald Knuth's Dancing Links algorithm.
-> +    '';
-
-one line please
+Valid argument. So +1 for a backport from me as I don't expect the update to break anything on stable.
