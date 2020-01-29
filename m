@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
-Date: Tue, 28 Jan 2020 16:53:05 +0000
-Message-ID: <70910.c579347693@nixpkgs.nixlore.dev>
-In-Reply-To: <70910@nixpkgs.nixlore.dev>
-References: <70910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node updater improvements
+Date: Wed, 29 Jan 2020 14:27:19 +0000
+Message-ID: <70974.rc372412517@nixpkgs.nixlore.dev>
+In-Reply-To: <70974.rc371741151@nixpkgs.nixlore.dev>
+References: <70974@nixpkgs.nixlore.dev> <70974.rc371741151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910#issuecomment-579347693
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70974#discussion_r372412517
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we document a way to get tensorflow_1, then I'm fine with merging. Still unfortunate about the major breakage
+> diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
+> @@ -1,10 +1,16 @@
+> [...]
+>  
+> -rm -f node-env.nix
+> -node2nix --nodejs-10 -i node-packages-v10.json -o node-packages-v10.nix -c composition-v10.nix
+> -node2nix --nodejs-12 -i node-packages-v12.json -o node-packages-v12.nix -c composition-v12.nix
+> -node2nix --nodejs-13 -i node-packages-v13.json -o node-packages-v13.nix -c composition-v13.nix
+> +set -x
+> +cd "$NODE_NIXPKGS_PATH/pkgs/development/node-packages"
+> +rm -f /node-env.nix
+
+bad ! I fixed the missing dot ./node-env.nix
