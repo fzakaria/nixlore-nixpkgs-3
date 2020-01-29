@@ -1,23 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.TimeDate: fix tests that fail as of 2020
-Date: Wed, 29 Jan 2020 10:07:29 +0000
-Message-ID: <78757.rc372291459@nixpkgs.nixlore.dev>
-In-Reply-To: <78757.patch.a9db788440d6@nixpkgs.nixlore.dev>
-References: <78757@nixpkgs.nixlore.dev> <78757.patch.a9db788440d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenpower: 0.1.5 -> 0.1.10
+Date: Wed, 29 Jan 2020 10:10:31 +0000
+Message-ID: <78753.c579685139@nixpkgs.nixlore.dev>
+In-Reply-To: <78753@nixpkgs.nixlore.dev>
+References: <78753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78757#discussion_r372291459
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78753#issuecomment-579685139
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -18720,6 +18720,8 @@ let
->        url = mirror://cpan/authors/id/G/GB/GBARR/TimeDate-2.30.tar.gz;
->        sha256 = "11lf54akr9nbivqkjrhvkmfdgkbhw85sq0q4mak56n6bf542bgbm";
->      };
-> +    # https://rt.cpan.org/Public/Bug/Display.html?id=124509
-> +    patches = [ ../development/perl-modules/timedate-2020.patch ];
-
-Can we please use ```fetchPatch``` from https://github.com/atoomic/perl-TimeDate/commit/4b67ccbdc1846620470ca524a5f3e2afd7b33f66 ?
+@GrahamcOfBorg build linuxPackages.zenpower
