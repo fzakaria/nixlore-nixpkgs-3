@@ -1,49 +1,20 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: enable on darwin
-Date: Wed, 29 Jan 2020 10:17:48 +0000
-Message-ID: <78758.patch.581f28ef3c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <78758@nixpkgs.nixlore.dev>
-References: <78758@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 82: e2fsprogs-1.45.4: 1 advisory
+Date: Wed, 29 Jan 2020 10:31:51 +0000
+Message-ID: <78759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78758/commits/581f28ef3c9bf6e4ff8f816e756c9ddd410f815f
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78759
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+[search](https://search.nix.gsc.io/?q=e2fsprogs&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=e2fsprogs+in%3Apath&type=Code)
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index d3dcdd29e568..d3d732f410fe 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, lib, fetchFromGitHub, qmake, qttools }:
-+{ stdenv, mkDerivation, lib, fetchFromGitHub, qmake, qttools }:
- 
- mkDerivation rec {
-   pname = "gpxsee";
-@@ -18,6 +18,12 @@ mkDerivation rec {
-     lrelease lang/*.ts
-   '';
- 
-+  postInstall = lib.optionalString stdenv.isDarwin ''
-+    mkdir -p $out/Applications
-+    mv GPXSee.app $out/Applications
-+    wrapQtApp $out/Applications/GPXSee.app/Contents/MacOS/GPXSee
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
-@@ -29,6 +35,6 @@ mkDerivation rec {
-     '';
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ womfoo sikmir ];
--    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
-   };
- }
+* [x] [CVE-2019-5188](https://nvd.nist.gov/vuln/detail/CVE-2019-5188) CVSSv3=6.7 (nixos-unstable)
+
+Scanned versions: nixos-unstable: 2628f20267d. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78759
