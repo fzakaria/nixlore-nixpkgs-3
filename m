@@ -1,33 +1,38 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chrome-token-signing: 1.0.7 -> 1.1.0
-Date: Wed, 29 Jan 2020 09:34:46 +0000
-Message-ID: <78756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chrome-token-signing: 1.0.7 -> 1.1.0
+Date: Wed, 29 Jan 2020 09:34:47 +0000
+Message-ID: <78756.patch.0cc1f3e697f2@nixpkgs.nixlore.dev>
+In-Reply-To: <78756@nixpkgs.nixlore.dev>
+References: <78756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78756/commits/0cc1f3e697f2f2571143da51aca2400e3f496bbc
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating the package and adding ```meta```.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78756
-base-commit: 6ec88282af2da75435be87d2c25e276283da1a4a
+ pkgs/tools/security/chrome-token-signing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/chrome-token-signing/default.nix b/pkgs/tools/security/chrome-token-signing/default.nix
+index 76c845e7a99e..cfb223c18122 100644
+--- a/pkgs/tools/security/chrome-token-signing/default.nix
++++ b/pkgs/tools/security/chrome-token-signing/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "chrome-token-signing";
+-  version = "1.0.7";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-eid";
+     repo = "chrome-token-signing";
+     rev = "v${version}";
+-    sha256 = "1icbr5gyf7qqk1qjgcrf6921ws84j5h8zrpzw5mirq4582l5gsav";
++    sha256 = "1bksh7xrgqfmyrl04l0fri4ldigb1vkzff32n89bnl44nd42bgcr";
+   };
+ 
+   buildInputs = [ qmake pcsclite pkgconfig ];
