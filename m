@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] knot-resolver: 4.3.0 -> 5.0.0 -> 5.0.1
-Date: Wed, 29 Jan 2020 15:52:06 +0000
-Message-ID: <78628.c579823139@nixpkgs.nixlore.dev>
-In-Reply-To: <78628@nixpkgs.nixlore.dev>
-References: <78628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200121 -> 0.0.20200128
+Date: Wed, 29 Jan 2020 15:53:57 +0000
+Message-ID: <78726.c579824031@nixpkgs.nixlore.dev>
+In-Reply-To: <78726@nixpkgs.nixlore.dev>
+References: <78726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78628#issuecomment-579823139
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78726#issuecomment-579824031
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The IDs don't need to be fixed. [...]
-
-Whenever the IDs change, the file ownership won't match anymore.  I think ownership can be force-changed by switching to "e" rule in tmpfiles, but overall I wonder about cost/benefit ratio.
+Ah I guess I misunderstood you. The thing is, we usually backport wireguard versions and I'm not a big fan of skipping versions in that case in general as this means that whoever needs to backport the next version, gets to resolve a merge-conflict.
