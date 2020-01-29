@@ -1,27 +1,23 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] users-groups: add skel support via environment.etc.skel
-Date: Wed, 29 Jan 2020 21:30:51 +0000
-Message-ID: <78648.rc372640640@nixpkgs.nixlore.dev>
-In-Reply-To: <78648.patch.f894883d9d09@nixpkgs.nixlore.dev>
-References: <78648@nixpkgs.nixlore.dev> <78648.patch.f894883d9d09@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2020 21:36:04 +0000
+Message-ID: <78648.c579970991@nixpkgs.nixlore.dev>
+In-Reply-To: <78648@nixpkgs.nixlore.dev>
+References: <78648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#discussion_r372640640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-579970991
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/environment-skel.nix b/nixos/tests/environment-skel.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  name = "environment-skel";
-> +  meta = with pkgs.stdenv.lib.maintainers; {
-> +    maintainers = [ mkg20001 ];
-> +  };
-> +
-> +  nodes = {
-> +    machine = { config, lib, pkgs, ... }: {
-> +      users.users.testuser = {
+Would it be possible to get this to use /etc/skel? For instance, I might have some configuration like:
 
-shouldn't copySkel be set?
+```
+environment.etc."skel/.bashrc".text = ''
+  export NIX_PATH="..."
+'';
+```
+
+And would like it to work equally well with "immutableUsers" and useradd and pam_mkhomedir.
