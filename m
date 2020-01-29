@@ -1,37 +1,19 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rec-mode
-Date: Wed, 29 Jan 2020 02:14:29 +0000
-Message-ID: <78742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell generic-builder: Fix package conf handling
+Date: Wed, 29 Jan 2020 02:36:15 +0000
+Message-ID: <78738.r349831980@nixpkgs.nixlore.dev>
+In-Reply-To: <78738@nixpkgs.nixlore.dev>
+References: <78738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78742
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78738#pullrequestreview-349831980
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-The [main page for GNU Recutils](https://www.gnu.org/software/recutils/) advertises an advanced Emacs mode with the following features:
-- Navigation mode and editing mode.
-- Field folding.
-- Visual edition of fields driven by types.
-- User manual.
+Nice work munging around with the stuff. We should raise the issue upstream that they ought to migrate to more standardized encodings.
 
-…as well as Org mode integration:
-- Read data from recfiles into a table in an org-mode buffer in Emacs.
-- Publish the resulting data.
-
-Unfortunately `rec-mode.el` and `ob-rec.el` are not provided in the `recutils` package provided by
-nixpkgs. They should be in `recutils/share/recutils/etc/`, but the only file there is `FSD.rec`. See
-source linked below.
-
-**Metadata**
-
-* homepage URL: https://www.gnu.org/software/recutils/
-* source URL: http://ftp.gnu.org/gnu/recutils/
-* license: GPL 3+
-* platforms: Unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/78742
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
