@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] node updater improvements
-Date: Wed, 29 Jan 2020 14:27:19 +0000
-Message-ID: <70974.rc372412517@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2020 21:09:05 +0000
+Message-ID: <70974.rc372630523@nixpkgs.nixlore.dev>
 In-Reply-To: <70974.rc371741151@nixpkgs.nixlore.dev>
 References: <70974@nixpkgs.nixlore.dev> <70974.rc371741151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70974#discussion_r372412517
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70974#discussion_r372630523
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +cd "$NODE_NIXPKGS_PATH/pkgs/development/node-packages"
 > +rm -f /node-env.nix
 
-bad ! I fixed the missing dot ./node-env.nix
+so close ;)
