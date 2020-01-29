@@ -1,35 +1,52 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.TimeDate: fix tests that fail as of 2020
-Date: Wed, 29 Jan 2020 09:40:00 +0000
-Message-ID: <78757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.TimeDate: fix tests that fail as of 2020
+Date: Wed, 29 Jan 2020 09:40:01 +0000
+Message-ID: <78757.patch.a9db788440d6@nixpkgs.nixlore.dev>
+In-Reply-To: <78757@nixpkgs.nixlore.dev>
+References: <78757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78757/commits/a9db788440d67fc752187364dae0a3b0478b14d8
 X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-TimeDate tests in 19.09 fail as of 2020: https://hydra.nixos.org/job/nixpkgs/nixpkgs-19.09-darwin/perl530Packages.TimeDate.x86_64-darwin.
-
-This has been fixed on master, this PR cherrypicks that change.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 336155cf3f88a80fe4a48d273eeaef43d5322cf6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78757
-base-commit: e4105b542a0c6828d24e99494ae8b434616429e6
+ pkgs/development/perl-modules/timedate-2020.patch | 12 ++++++++++++
+ pkgs/top-level/perl-packages.nix                  |  2 ++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/timedate-2020.patch
+
+diff --git a/pkgs/development/perl-modules/timedate-2020.patch b/pkgs/development/perl-modules/timedate-2020.patch
+new file mode 100644
+index 000000000000..ea4d8307f03a
+--- /dev/null
++++ b/pkgs/development/perl-modules/timedate-2020.patch
+@@ -0,0 +1,12 @@
++Index: TimeDate-2.30/t/getdate.t
++===================================================================
++--- TimeDate-2.30.orig/t/getdate.t
+++++ TimeDate-2.30/t/getdate.t
++@@ -156,7 +156,7 @@ Jul 22 10:00:00 UTC 2002         ;102733200
++ !;
++ 
++ require Time::Local;
++-my $offset = Time::Local::timegm(0,0,0,1,0,70);
+++my $offset = Time::Local::timegm(0,0,0,1,0,1970);
++ 
++ @data = split(/\n/, $data);
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index fd20bb8f2f27..702c4eb9f217 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -18720,6 +18720,8 @@ let
+       url = mirror://cpan/authors/id/G/GB/GBARR/TimeDate-2.30.tar.gz;
+       sha256 = "11lf54akr9nbivqkjrhvkmfdgkbhw85sq0q4mak56n6bf542bgbm";
+     };
++    # https://rt.cpan.org/Public/Bug/Display.html?id=124509
++    patches = [ ../development/perl-modules/timedate-2020.patch ];
+   };
+ 
+   TimeDuration = buildPerlPackage {
