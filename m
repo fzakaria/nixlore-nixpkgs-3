@@ -1,44 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dino: fix rendering of logo in about window
-Date: Wed, 29 Jan 2020 23:45:57 +0000
-Message-ID: <78789.patch.091b710c3f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <78789@nixpkgs.nixlore.dev>
-References: <78789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-user-spark: 0.3.2.0 -> 0.4.0.4
+Date: Wed, 29 Jan 2020 23:49:27 +0000
+Message-ID: <78790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78789/commits/091b710c3f4f5138afcec281f1a21a203366820c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78790
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously:
+###### Motivation for this change
 
-** (dino:7442): CRITICAL **: 00:35:22.373: file /build/source/main/src/ui/unified_window.vala: line 86: uncaught error: Unrecognized image file format (gdk-pixbuf-error-quark, 3)
+###### Things done
 
-(dino:7442): Gtk-WARNING **: 00:35:22.601: Found an icon but could not load it. Most likely gdk-pixbuf does not provide SVG support.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Waiting for CI to see if this works. if there is CI ... Not sure how to build this locally.
+
 ---
- .../networking/instant-messengers/dino/default.nix             | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-index 7167ad725585..8928814e9670 100644
---- a/pkgs/applications/networking/instant-messengers/dino/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
-@@ -3,7 +3,7 @@
- , gobject-introspection, gnome3, glib, gdk-pixbuf, gtk3, glib-networking
- , xorg, libXdmcp, libxkbcommon
- , libnotify, libsoup, libgee, utillinux, libselinux, libsepol, libpsl, brotli
--, libsignal-protocol-c
-+, librsvg, libsignal-protocol-c
- , libgcrypt
- , epoxy
- , at-spi2-core
-@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
-     libpsl
-     brotli
-     libsignal-protocol-c
-+    librsvg
-   ];
- 
-   meta = with stdenv.lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/78790
+base-commit: b7c59cc7dc4dd951e8a3ba5fdee0306733e165c9
