@@ -1,23 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.TimeDate: fix tests that fail as of 2020
-Date: Wed, 29 Jan 2020 10:49:55 +0000
-Message-ID: <78757.rc372312168@nixpkgs.nixlore.dev>
-In-Reply-To: <78757.rc372291459@nixpkgs.nixlore.dev>
-References: <78757@nixpkgs.nixlore.dev> <78757.rc372291459@nixpkgs.nixlore.dev>
+Subject: Re: Error with insecure maven repo
+Date: Wed, 29 Jan 2020 10:50:24 +0000
+Message-ID: <78702.c579700247@nixpkgs.nixlore.dev>
+In-Reply-To: <78702@nixpkgs.nixlore.dev>
+References: <78702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78757#discussion_r372312168
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78702#issuecomment-579700247
+X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -18720,6 +18720,8 @@ let
->        url = mirror://cpan/authors/id/G/GB/GBARR/TimeDate-2.30.tar.gz;
->        sha256 = "11lf54akr9nbivqkjrhvkmfdgkbhw85sq0q4mak56n6bf542bgbm";
->      };
-> +    # https://rt.cpan.org/Public/Bug/Display.html?id=124509
-> +    patches = [ ../development/perl-modules/timedate-2020.patch ];
-
-See: https://github.com/NixOS/nixpkgs/pull/78765
+New PR to master #78764
