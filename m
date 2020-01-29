@@ -1,39 +1,31 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.imbalanced-learn requires scikit-learn>=0.22, fails to install
-Date: Wed, 29 Jan 2020 23:13:01 +0000
-Message-ID: <78788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dino: 2019-10-28 -> 0.1.0
+Date: Wed, 29 Jan 2020 23:45:53 +0000
+Message-ID: <78789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78788
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78789
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-python3Packages.imbalanced-learn requires scikit-learn>=0.22 but nixpkgs currently has 0.21.3:
+###### Motivation for this change
 
-```
-ERROR: Could not find a version that satisfies the requirement scikit-learn>=0.22 (from imbalanced-learn==0.6.1) (from versions: none)
-ERROR: No matching distribution found for scikit-learn>=0.22 (from imbalanced-learn==0.6.1)
-```
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 3.10.0-957.21.2.el7.x86_64, Red Hat Enterprise Linux Server, 7.6 (Maipo)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.1`
- - channels(user): `"nixpkgs-20.03pre203317.8bb98968edf"`
- - nixpkgs: `/u/user/.nix-defexpr/channels/nixpkgs`
+###### Things done
 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python3Packages.imbalanced-learn
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78788
+GitHub: https://github.com/NixOS/nixpkgs/pull/78789
+base-commit: a8ea4f0d33fb655e32a9cd66d6c1e7542d9c536e
