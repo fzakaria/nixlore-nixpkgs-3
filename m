@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.3.12 -> 2.3.13
-Date: Wed, 29 Jan 2020 04:58:29 +0000
-Message-ID: <77854.c579592799@nixpkgs.nixlore.dev>
-In-Reply-To: <77854@nixpkgs.nixlore.dev>
-References: <77854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add myself as vim plugins codeowner
+Date: Wed, 29 Jan 2020 07:51:18 +0000
+Message-ID: <77806.merged.1580284278@nixpkgs.nixlore.dev>
+In-Reply-To: <77806@nixpkgs.nixlore.dev>
+References: <77806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77854#issuecomment-579592799
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77806
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/steps-to-find-a-commit-with-cached-version-of-package/5674/1
+Merged into master as 0e4a7d9f2513a8571228851fce449743ff325753.
