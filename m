@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "FredeHoey" <FredeHoey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrome-token-signing: 1.0.7 -> 1.1.0
-Date: Wed, 29 Jan 2020 09:35:04 +0000
-Message-ID: <78497.closed.1580290504@nixpkgs.nixlore.dev>
-In-Reply-To: <78497@nixpkgs.nixlore.dev>
-References: <78497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seasocks: 1.4.2 -> 1.4.3
+Date: Wed, 29 Jan 2020 09:53:09 +0000
+Message-ID: <78526.r349979897@nixpkgs.nixlore.dev>
+In-Reply-To: <78526@nixpkgs.nixlore.dev>
+References: <78526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78497
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78526#pullrequestreview-349979897
+X-GitHub-Login: FredeHoey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Seems to be working
