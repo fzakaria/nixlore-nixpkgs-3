@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexdino: use pname
-Date: Wed, 29 Jan 2020 04:49:04 +0000
-Message-ID: <78503.merged.1580273344@nixpkgs.nixlore.dev>
-In-Reply-To: <78503@nixpkgs.nixlore.dev>
-References: <78503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchcargo: use flat tar.gz file for vendored src instead of recursive hash dir
+Date: Wed, 29 Jan 2020 05:04:36 +0000
+Message-ID: <78501.c579594205@nixpkgs.nixlore.dev>
+In-Reply-To: <78501@nixpkgs.nixlore.dev>
+References: <78501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78503
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78501#issuecomment-579594205
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 269a0569b70778d54ebd5823f7129afb9c3f63bd.
+Nice, I'll play around with the idea of creating an entirely different `fetchcargo` helper and leaving the old one modified and see how it looks.  Either way I intend to get us back to just having 1 standard way of doing things and hope to delete the legacy behavior once ported, but tactically your suggestion might be superior.
