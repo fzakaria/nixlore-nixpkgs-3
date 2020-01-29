@@ -1,16 +1,15 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PBIS AD login integration
-Date: Wed, 29 Jan 2020 13:05:01 +0000
-Message-ID: <78351.c579746351@nixpkgs.nixlore.dev>
-In-Reply-To: <78351@nixpkgs.nixlore.dev>
-References: <78351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seasocks: 1.4.2 -> 1.4.3
+Date: Wed, 29 Jan 2020 13:35:42 +0000
+Message-ID: <78526.merged.1580304942@nixpkgs.nixlore.dev>
+In-Reply-To: <78526@nixpkgs.nixlore.dev>
+References: <78526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78351#issuecomment-579746351
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78526
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I'm happy to hear that, too.
-Package is messy but I hope it should work like a charm :)
+Merged into master as 938dbb26b8d9ff4a9db0dc300798e80aced61e1c.
