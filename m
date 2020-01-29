@@ -1,27 +1,26 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.untangle: init at 1.1.1
-Date: Wed, 29 Jan 2020 09:58:37 +0000
-Message-ID: <78693.rc372286989@nixpkgs.nixlore.dev>
-In-Reply-To: <78693.patch.986f0004f7cd@nixpkgs.nixlore.dev>
-References: <78693@nixpkgs.nixlore.dev> <78693.patch.986f0004f7cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] knot-resolver: 4.3.0 -> 5.0.0 -> 5.0.1
+Date: Wed, 29 Jan 2020 10:07:21 +0000
+Message-ID: <78628.c579683972@nixpkgs.nixlore.dev>
+In-Reply-To: <78628@nixpkgs.nixlore.dev>
+References: <78628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78693#discussion_r372286989
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78628#issuecomment-579683972
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/untangle/default.nix b/pkgs/development/python-modules/untangle/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "e7cfa1ad57707e6b74cfea8b9fc50f7cbe9bbaf18401cc9d72192002bcd80bcb";
-> +  };
-> +  
-> +  meta = with lib; {
-> +    description = "Convert XML documents into Python objects";
-> +    homepage = "http://github.com/stchris//untangle";
+> Right, if it would make it more difficult to give kresd read access to ACME certs, I don't think we want to go that way. So I'll get new fixed IDs, I suppose.
+> 
 
-Double slash here
+The IDs don't need to be fixed. They can also be allocated at activation time, however a user/group name should be allocated for `chown()` to work.
+
+> There should be no "user data" in the cache directory. I know we don't precisely follow FHS or similar, but still.
+> 
+> > `/var/cache/` Flushing this directory should have no effect on operation of programs, except for increased runtimes necessary to rebuild these caches.
+> 
+> Still, if there are any doubts, not touching the old cache is the easiest approach.
+
+Looks fine, I would just add a comment when to remove these tmpfile rules. For example NixOS 21.09.
