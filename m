@@ -1,15 +1,29 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM does not work
-Date: Wed, 29 Jan 2020 15:06:27 +0000
-Message-ID: <78286.c579797734@nixpkgs.nixlore.dev>
-In-Reply-To: <78286@nixpkgs.nixlore.dev>
-References: <78286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] operator-sdk: init at 0.18.2
+Date: Wed, 29 Jan 2020 16:10:18 +0000
+Message-ID: <78451.rc372478640@nixpkgs.nixlore.dev>
+In-Reply-To: <78451.patch.5458f54a8301@nixpkgs.nixlore.dev>
+References: <78451@nixpkgs.nixlore.dev> <78451.patch.5458f54a8301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78286#issuecomment-579797734
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78451#discussion_r372478640
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a Wake-on-LAN issue. You can try unloading the driver module before suspending (like [here](https://forums.fedoraforum.org/showthread.php?293457-Suspend-with-Intel-Network-adapter-broken-PM-Device-0000-00-19-0-failed-to-suspend)) or try disabling WoL (possibly through BIOS).
+> diff --git a/pkgs/development/tools/operator-sdk/default.nix b/pkgs/development/tools/operator-sdk/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  name = "operator-sdk";
+> +  version = "0.15.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "operator-framework";
+> +    repo = "operator-sdk";
+
+```suggestion
+    repo = pname;
+```
