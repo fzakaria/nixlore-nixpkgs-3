@@ -1,26 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] knot-resolver: 4.3.0 -> 5.0.0 -> 5.0.1
-Date: Wed, 29 Jan 2020 10:07:21 +0000
-Message-ID: <78628.c579683972@nixpkgs.nixlore.dev>
-In-Reply-To: <78628@nixpkgs.nixlore.dev>
-References: <78628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.TimeDate: fix tests that fail as of 2020
+Date: Wed, 29 Jan 2020 10:07:29 +0000
+Message-ID: <78757.rc372291459@nixpkgs.nixlore.dev>
+In-Reply-To: <78757.patch.a9db788440d6@nixpkgs.nixlore.dev>
+References: <78757@nixpkgs.nixlore.dev> <78757.patch.a9db788440d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78628#issuecomment-579683972
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78757#discussion_r372291459
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right, if it would make it more difficult to give kresd read access to ACME certs, I don't think we want to go that way. So I'll get new fixed IDs, I suppose.
-> 
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -18720,6 +18720,8 @@ let
+>        url = mirror://cpan/authors/id/G/GB/GBARR/TimeDate-2.30.tar.gz;
+>        sha256 = "11lf54akr9nbivqkjrhvkmfdgkbhw85sq0q4mak56n6bf542bgbm";
+>      };
+> +    # https://rt.cpan.org/Public/Bug/Display.html?id=124509
+> +    patches = [ ../development/perl-modules/timedate-2020.patch ];
 
-The IDs don't need to be fixed. They can also be allocated at activation time, however a user/group name should be allocated for `chown()` to work.
-
-> There should be no "user data" in the cache directory. I know we don't precisely follow FHS or similar, but still.
-> 
-> > `/var/cache/` Flushing this directory should have no effect on operation of programs, except for increased runtimes necessary to rebuild these caches.
-> 
-> Still, if there are any doubts, not touching the old cache is the easiest approach.
-
-Looks fine, I would just add a comment when to remove these tmpfile rules. For example NixOS 21.09.
+Can we please use ```fetchPatch``` from https://github.com/atoomic/perl-TimeDate/commit/4b67ccbdc1846620470ca524a5f3e2afd7b33f66 ?
