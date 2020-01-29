@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnugp22: try to fix dates (r13y)
-Date: Wed, 29 Jan 2020 18:16:09 +0000
-Message-ID: <78781.c579889885@nixpkgs.nixlore.dev>
-In-Reply-To: <78781@nixpkgs.nixlore.dev>
-References: <78781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
+Date: Wed, 29 Jan 2020 18:24:34 +0000
+Message-ID: <78772.c579893324@nixpkgs.nixlore.dev>
+In-Reply-To: <78772@nixpkgs.nixlore.dev>
+References: <78772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78781#issuecomment-579889885
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#issuecomment-579893324
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar suggested https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=806494;filename=gnupg.diff.txt;msg=5 but after checking, that patch is already applied for 2.2.
+honestly, a package for each PR isn't a terrible idea: limits scope, makes edits easy, faster to review
