@@ -1,15 +1,21 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 82: qemu-4.2.0: 2 advisories
-Date: Wed, 29 Jan 2020 10:31:58 +0000
-Message-ID: <78762.c579693585@nixpkgs.nixlore.dev>
-In-Reply-To: <78762@nixpkgs.nixlore.dev>
-References: <78762@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 82: virglrenderer-0.7.0: 2 advisories
+Date: Wed, 29 Jan 2020 10:31:59 +0000
+Message-ID: <78763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78762#issuecomment-579693585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78763
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #77943
+[search](https://search.nix.gsc.io/?q=virglrenderer&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=virglrenderer+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-8002](https://nvd.nist.gov/vuln/detail/CVE-2020-8002) CVSSv3=5.5 (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2020-8003](https://nvd.nist.gov/vuln/detail/CVE-2020-8003) CVSSv3=5.5 (nixos-19.09, nixos-unstable)
+
+Scanned versions: nixos-19.09: eb65d1dae62; nixos-unstable: 2628f20267d. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78763
