@@ -1,27 +1,15 @@
 From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnunet-gtk: init at 0.12.0
-Date: Wed, 29 Jan 2020 16:33:53 +0000
-Message-ID: <77828.rc372493673@nixpkgs.nixlore.dev>
-In-Reply-To: <77828.patch.652fc66c4d8d@nixpkgs.nixlore.dev>
-References: <77828@nixpkgs.nixlore.dev> <77828.patch.652fc66c4d8d@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2020 16:35:43 +0000
+Message-ID: <77828.c579844735@nixpkgs.nixlore.dev>
+In-Reply-To: <77828@nixpkgs.nixlore.dev>
+References: <77828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77828#discussion_r372493673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77828#issuecomment-579844735
 X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/gnunet-gtk/default.nix b/pkgs/applications/networking/p2p/gnunet-gtk/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  patchPhase = "patchShebangs pixmaps/icon-theme-installer";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "GNUnet GTK User Interface";
-> +    homepage = https://github.com/ajf8/transmission-remote-gtk;
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers;[ pstn ];
-> +    platforms = platforms.linux;
-
-should be platforms.gnu ++ platforms.linux (same as gnunet)
+Ah, I realize I should have used the "suggest changes" option for GitHub instead. Oh well.
