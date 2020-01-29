@@ -1,48 +1,76 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lego: 3.2.0 -> 3.3.0
-Date: Wed, 29 Jan 2020 21:52:46 +0000
-Message-ID: <78784.patch.3922c927ab55@nixpkgs.nixlore.dev>
-In-Reply-To: <78784@nixpkgs.nixlore.dev>
-References: <78784@nixpkgs.nixlore.dev>
+Subject: nix-review: xml.etree.ElementTree.ParseError: no element found: line 81451, column 0
+Date: Wed, 29 Jan 2020 21:57:31 +0000
+Message-ID: <78785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78784/commits/3922c927ab55b1525e9a156da53b3e6b4be6aec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78785
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lego/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+**Describe the bug**
+`nix-review` doesn't seem to run for some reason.
 
-diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-index fa7c3876a283..48daaa418bb4 100644
---- a/pkgs/tools/admin/lego/default.nix
-+++ b/pkgs/tools/admin/lego/default.nix
-@@ -2,18 +2,22 @@
- 
- buildGoModule rec {
-   pname = "lego";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-acme";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1djvwyjg30f9bj61pf3y2k2w055pj39v0sif4rjqg8cz0j382a2z";
-+    sha256 = "135zz5gp5vqqwmz3701n5xfvz9yxzm4m53q3dbj9vfc8xkcxn44n";
-   };
- 
--  modSha256 = "0k3p11cji3p4nzr8aia8hp01wyx1qfx84259dwbfwg1b32ln8rkc";
-+  modSha256 = "0jirpfd427317px0fd630bmi3li6zc5vihydwmwbj0qsfvhn4qm4";
-   subPackages = [ "cmd/lego" ];
- 
-+  buildFlagsArray = [
-+    "-ldflags=-X main.version=${version}"
-+  ];
-+
-   meta = with lib; {
-     description = "Let's Encrypt client and ACME library written in Go";
-     license = licenses.mit;
+**To Reproduce**
+cd nixpkgs
+nix-review pr 78784
+```
+$ nix-review pr 78784
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/78784/head:refs/nixpkgs-review/1
+Depuis https://github.com/NixOS/nixpkgs
+ + 6e34d1453b0...6bd06d96b18 refs/pull/78784/head -> refs/nixpkgs-review/1  (mise à jour forcée)
+$ git worktree add /home/bbigras2/.cache/nixpkgs-review/pr-78784/nixpkgs 274d02e4776d0b8b1884b57e7e6454223a9abb13
+Préparation de l'arbre de travail (HEAD détachée 274d02e4776)
+Mise à jour des fichiers: 100% (20861/20861), fait.
+HEAD est maintenant à 274d02e4776 vimPlugins.vim-prosession: init at 2019-11-01
+$ nix-env -f /home/bbigras2/.cache/nixpkgs-review/pr-78784/nixpkgs -qaP --xml --out-path --show-trace
+$ git worktree prune
+Traceback (most recent call last):
+  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/bin/.nix-review-wrapped", line 9, in <module>
+    sys.exit(main())
+  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/__init__.py", line 10, in main
+    cli.main(command, args)
+  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/cli/__init__.py", line 155, in main
+    args.func(args)
+  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/cli/pr.py", line 54, in pr_command
+    contexts.append((pr, review.build_pr(pr)))
+  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/review.py", line 131, in build_pr
+    return self.build_commit(base_rev, pr_rev)
+  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/review.py", line 82, in build_commit
+    base_packages = list_packages(str(self.worktree_dir()))
+  File "/nix/store/c0h5vgxmzqij44gndw6s46q7gmwmchbd-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/review.py", line 168, in list_packages
+    for (event, elem) in context:
+  File "/nix/store/s7vw8y02cqzx8bnjxl4bkhlnwvz6ws1s-python3-3.7.6/lib/python3.7/xml/etree/ElementTree.py", line 1228, in iterator
+    root = pullparser._close_and_return_root()
+  File "/nix/store/s7vw8y02cqzx8bnjxl4bkhlnwvz6ws1s-python3-3.7.6/lib/python3.7/xml/etree/ElementTree.py", line 1275, in _close_and_return_root
+    root = self._parser.close()
+xml.etree.ElementTree.ParseError: no element found: line 81451, column 0
+```
+**Expected behavior**
+
+**Screenshots**
+
+**Additional context**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.97, NixOS, 20.03pre210233.d1ba7dae91d (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03pre210639.e59dcf8ccec, nixos-hardware"`
+ - channels(bbigras2): `"home-manager, nixos-19.09-19.09.1776.b926503738c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/78785
