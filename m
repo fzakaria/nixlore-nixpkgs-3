@@ -1,15 +1,19 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
-Date: Wed, 29 Jan 2020 18:24:34 +0000
-Message-ID: <78772.c579893324@nixpkgs.nixlore.dev>
-In-Reply-To: <78772@nixpkgs.nixlore.dev>
-References: <78772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.regex 2019.12.20 -> 2020.8.1
+Date: Wed, 29 Jan 2020 18:34:33 +0000
+Message-ID: <78754.r350332677@nixpkgs.nixlore.dev>
+In-Reply-To: <78754@nixpkgs.nixlore.dev>
+References: <78754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#issuecomment-579893324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78754#pullrequestreview-350332677
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-honestly, a package for each PR isn't a terrible idea: limits scope, makes edits easy, faster to review
+commit message should be:
+
+```
+pythonPackages.regex: 2019.12.20 -> 2020.8.1
+```
