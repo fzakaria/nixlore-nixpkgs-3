@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.5.3 -> 6.6.0
-Date: Wed, 29 Jan 2020 13:07:13 +0000
-Message-ID: <78612.merged.1580303233@nixpkgs.nixlore.dev>
-In-Reply-To: <78612@nixpkgs.nixlore.dev>
-References: <78612@nixpkgs.nixlore.dev>
+Subject: Re: upgrade QGIS to 3.10.2
+Date: Wed, 29 Jan 2020 13:07:21 +0000
+Message-ID: <78755.c579747156@nixpkgs.nixlore.dev>
+In-Reply-To: <78755@nixpkgs.nixlore.dev>
+References: <78755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78612
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78755#issuecomment-579747156
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9e215214cb5734a3b7ddc6904f8efdf25b18af.
+I'll file a PR for GDAL -> 3.0.3 soon (currently running `nixpkgs-review`).
+
+proj 6.3.0 however seems to break the tests of Python package `pyproj`.
