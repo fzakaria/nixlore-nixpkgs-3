@@ -1,51 +1,33 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: upgrade QGIS to 3.10.2
-Date: Wed, 29 Jan 2020 09:34:04 +0000
-Message-ID: <78755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chrome-token-signing: 1.0.7 -> 1.1.0
+Date: Wed, 29 Jan 2020 09:34:46 +0000
+Message-ID: <78756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78755
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78756
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both, [nixos-19.09](https://nixos.org/nixos/packages.html?attr=qgis&channel=nixos-19.09&query=qgis) and [nixos-unstable currently ship QGIS 3.10.**1**](https://nixos.org/nixos/packages.html?attr=qgis&channel=nixos-unstable&query=qgis).
+###### Motivation for this change
 
-In their blog Post ["Public Service Announcement: Update to the latest point release now"](http://blog.qgis.org/2020/01/24/public-service-announcement-update-to-the-latest-point-release-now/), the QGIS core developers recommend all QGIS 3.10.x users to update to QGIS 3.10.**2** as soon as possible:
+Updating the package and adding ```meta```.
 
-> QGIS users who have adopted the 3.10 version when initially released at the end of October 2019 have likely noticed a sharp drop in reliability. The underlying issues have now been addressed in 3.10.2, all users are advised to update *now*.
+###### Things done
 
-Some of the fixes were in QGIS itself, some in the underlying libraries GDAL/OGR and PROJ. So these should be upgraded as well:
-
-> When QGIS 3.10 was first released in the end of October 2019, a pair of libraries – namely GDAL and PROJ – were updated to their next-generation versions. [...]
->
-> The update of these crucial libraries led to a number of regressions. While we expected some issues to arise, the seriousness of the disruption caught us off guard. Yet, it was also somewhat inevitable: QGIS is the first large GIS project to expose these next-generation libraries to the masses. The large number of QGIS users across the globe were essentially stress testing both new code within QGIS as well as the libraries themselves.
-
-("next-generation versions" probably refers to a change in the major versions.)
-
-The versions that should be used are
-
-* GDAL/OGR 3.0.3
-* PROJ 6.3.0
-
-as I've figured out in [my [QGIS-Developer] mailing list post here](https://lists.osgeo.org/pipermail/qgis-developer/2020-January/060056.html).
-
-Both nixos-19.09 and nixos-unstable currently ship PROJ 6.1.1 and GDAL/OGR 3.0.1.
-
-Thus, I see the following things to do:
-
-- [x] `gdal`: 3.0.1 -> 3.0.3 on `master` (PR #78774)
-- [x] `proj`: 6.1.1 -> 6.3.0 on `master` (PR #83317)
-- [x] `qgis`: 3.10.1 -> 3.10.2 on `master` (PR #83317)
-
-- [x] `gdal`: 3.0.1 -> 3.0.3 on `release-19.09` (PR #79257)
-- [ ] `proj`: 6.1.1 -> 6.3.0 on `release-19.09`
-- [ ] `qgis`: 3.10.1 -> 3.10.2 on `release-19.09`
-
-/cc qgis maintainer @lsix
-/cc gdal maintainer @MarcWeber
-/cc proj maintainer @vbgl
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78755
+GitHub: https://github.com/NixOS/nixpkgs/pull/78756
+base-commit: 6ec88282af2da75435be87d2c25e276283da1a4a
