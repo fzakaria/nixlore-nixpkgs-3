@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.dill: enable tests
-Date: Wed, 29 Jan 2020 16:57:38 +0000
-Message-ID: <78215.rc372507793@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jan 2020 16:57:49 +0000
+Message-ID: <78215.rc372507903@nixpkgs.nixlore.dev>
 In-Reply-To: <78215.patch.215fac2ee0f2@nixpkgs.nixlore.dev>
 References: <78215@nixpkgs.nixlore.dev> <78215.patch.215fac2ee0f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78215#discussion_r372507793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78215#discussion_r372507903
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -  # Messy test suite. Even when running the tests like tox does, it fails
 > -  doCheck = false;
 > +  doCheck = true;
+> +  checkInputs = [ nose ];
+> +  PYTHONPATH = [ "./tests" ]; # required for finding some test modules
 
-default
 ```suggestion
 ```
