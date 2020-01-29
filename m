@@ -1,34 +1,36 @@
-From: "mfsch" <mfsch@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing dependency for `calcurse` package: `oauth2client`
-Date: Wed, 29 Jan 2020 08:30:45 +0000
-Message-ID: <78751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] opensmtpd: apply patch for CVE-2020-7247.patch
+Date: Wed, 29 Jan 2020 08:33:28 +0000
+Message-ID: <78752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78751
-X-GitHub-Login: mfsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78752
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Backport the fix included in the bump from 6.6.1p1 -> 6.6.2p1.
 
-The `calcurse` package needs the Python 3 library `oauth2client` in order to set up synchronization with Google Calendar as described [here](https://github.com/lfos/calcurse/tree/master/contrib/caldav). I’ve been able to fix it on my system using `overrideAttrs` to add it to `postInstall`, but I’m not sure how the proper version would look to add to the package repository since I’ve just started with Nix. Maybe someone with more experience can add the fix?
+Master PR: https://github.com/NixOS/nixpkgs/pull/78741
 
-### Steps to reproduce
+###### Motivation for this change
+CVE-2020-7247
 
-- Install the `calcurse` package and run `calcurse-caldav` configured for OAuth2.
-- Obtain `NameError: name 'OAuth2WebServerFlow' is not defined`.
+###### Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.14, NixOS, 19.09.1965.274e095f761 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(mfsch): `"nixpkgs-20.03pre210689.3fd22de7c23"`
- - channels(root): `"nixos-19.09.1965.274e095f761"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78751
+GitHub: https://github.com/NixOS/nixpkgs/pull/78752
+base-commit: 6d9a4a615ee2706047c2cec3acc61d2cfbffdb0b
