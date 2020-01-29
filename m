@@ -1,17 +1,28 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {edk2, OVMF}: 201905 -> 201911
-Date: Wed, 29 Jan 2020 16:38:07 +0000
-Message-ID: <78777.c579845868@nixpkgs.nixlore.dev>
-In-Reply-To: <78777@nixpkgs.nixlore.dev>
-References: <78777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
+Date: Wed, 29 Jan 2020 16:38:20 +0000
+Message-ID: <78772.rc372496404@nixpkgs.nixlore.dev>
+In-Reply-To: <78772.r350238184@nixpkgs.nixlore.dev>
+References: <78772@nixpkgs.nixlore.dev> <78772.r350238184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78777#issuecomment-579845868
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#discussion_r372496404
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The resulting OVMF binary seems to be working well for passing through a GPU to a Windows QEMU VM.
+> diff --git a/pkgs/development/python-modules/pproxy/default.nix b/pkgs/development/python-modules/pproxy/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    pycryptodome
+> +    uvloop
+> +  ];
+> +
+> +  doCheck = true;
 
-@GrahamcOfBorg build OVMF
+```suggestion
+```
