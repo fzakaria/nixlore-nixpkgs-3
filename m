@@ -1,23 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] users-groups: add skel support via environment.etc.skel
-Date: Wed, 29 Jan 2020 21:36:04 +0000
-Message-ID: <78648.c579970991@nixpkgs.nixlore.dev>
-In-Reply-To: <78648@nixpkgs.nixlore.dev>
-References: <78648@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage truncates oversized closures
+Date: Wed, 29 Jan 2020 21:37:26 +0000
+Message-ID: <78744.c579971452@nixpkgs.nixlore.dev>
+In-Reply-To: <78744@nixpkgs.nixlore.dev>
+References: <78744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-579970991
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78744#issuecomment-579971452
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to get this to use /etc/skel? For instance, I might have some configuration like:
-
-```
-environment.etc."skel/.bashrc".text = ''
-  export NIX_PATH="..."
-'';
-```
-
-And would like it to work equally well with "immutableUsers" and useradd and pam_mkhomedir.
+Oh, I see. It passes multiple paths to the script when there are more than max layers. I didn't realize that. Should be a relatively simple fix.
