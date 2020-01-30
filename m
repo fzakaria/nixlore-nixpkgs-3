@@ -1,49 +1,15 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] poetry2nix: 1.2.0 -> 1.2.1
-Date: Thu, 30 Jan 2020 07:14:57 +0000
-Message-ID: <78814.patch.1282b60452b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] Merge pull request #77538 from adisbladis/poetry2nix-1_2_1
+Date: Thu, 30 Jan 2020 07:14:58 +0000
+Message-ID: <78814.patch.100012e55bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/1282b60452b32d625d537fd26c17f76b28208c24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/100012e55bc2a82fc680cba31a426ad38ead6fab
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/poetry2nix/poetry2nix/lib.nix       | 20 ++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-index 3d0b80c4c5ab..559c3051a73a 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-@@ -30,7 +30,25 @@ let
-     in
-       (builtins.foldl' combine initial tokens).state;
- 
--  readTOML = path: builtins.fromTOML (builtins.readFile path);
-+  fromTOML = toml: if builtins.hasAttr "fromTOML" builtins then builtins.fromTOML toml else
-+    builtins.fromJSON (
-+      builtins.readFile (
-+        pkgs.runCommand "from-toml"
-+          {
-+            inherit toml;
-+            allowSubstitutes = false;
-+            preferLocalBuild = true;
-+          }
-+          ''
-+            ${pkgs.remarshal}/bin/remarshal \
-+              -if toml \
-+              -i <(echo "$toml") \
-+              -of json \
-+              -o $out
-+          ''
-+      )
-+    );
-+  readTOML = path: fromTOML (builtins.readFile path);
- 
-   #
-   # Returns the appropriate manylinux dependencies and string representation for the file specified
+[nixlore: commit 100012e55bc2a82fc680cba31a426ad38ead6fab is a merge and has no patch of its own.]
