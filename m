@@ -1,42 +1,19 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.9.9 -> 1.9.10
-Date: Thu, 30 Jan 2020 09:50:52 +0000
-Message-ID: <78835.patch.540818a69262@nixpkgs.nixlore.dev>
-In-Reply-To: <78835@nixpkgs.nixlore.dev>
-References: <78835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: store all paths passed in final layer
+Date: Thu, 30 Jan 2020 09:50:58 +0000
+Message-ID: <78786.c580173517@nixpkgs.nixlore.dev>
+In-Reply-To: <78786@nixpkgs.nixlore.dev>
+References: <78786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78835/commits/540818a6926231a845d707c67716a3587f55e52a
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78786#issuecomment-580173517
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@purefn Thanks for you quick fix!
+The test is not working as expected. 
+It will be easier to write it when https://github.com/NixOS/nixpkgs/pull/78834 is merged since we could build an image with 2 layers.
 
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index 34cfe868c0b3..f7f0aaf603ef 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.9.9";
-+  version = "1.9.10";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "00fhqn0b9grqz8iigzbijg7b1va58vccjb15fpy6yfr301z3ib1q";
-+    sha256 = "0pm8gfr4g7rbax6vzxv6lklpx83mxghah7fyvpk3jqvm1mq299ln";
-   };
- 
--  modSha256 = "1rn1x3qc23wfcx9c61sw1sc6iqwvv2b9pv006lk1az4zbwh09dbm";
-+  modSha256 = "0zar9nvx2nk6kyijp8df3y2rzxvg0mccj6b3skhzf8y9c27hvrsg";
- 
-   subPackages = [
-     "cmd/abigen"
+If we want to quickly fix this issue, we could only merge the  fix (without the test) and I could work on a test tomorrow, once #78834 is merged.
