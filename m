@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking-interfaces: change preferTempAddress to allow disabling temp addresses
-Date: Thu, 30 Jan 2020 13:46:15 +0000
-Message-ID: <78843.c580260299@nixpkgs.nixlore.dev>
-In-Reply-To: <78843@nixpkgs.nixlore.dev>
-References: <78843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x264: fix on ARM
+Date: Thu, 30 Jan 2020 13:46:28 +0000
+Message-ID: <78846.c580260406@nixpkgs.nixlore.dev>
+In-Reply-To: <78846@nixpkgs.nixlore.dev>
+References: <78846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78843#issuecomment-580260299
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78846#issuecomment-580260406
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test networking.scripted.privacy networking.networkd.privacy
+Hmm... would it make sense to merge this to staging instead?
