@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sweber83" <sweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] glibc: 2.27 -> 2.30 WIP
-Date: Mon, 27 Jan 2020 21:22:48 +0000
-Message-ID: <66528.c578959200@nixpkgs.nixlore.dev>
-In-Reply-To: <66528@nixpkgs.nixlore.dev>
-References: <66528@nixpkgs.nixlore.dev>
+Subject: Re: samba smbd started before network is ready
+Date: Thu, 30 Jan 2020 13:59:26 +0000
+Message-ID: <66520.c580265824@nixpkgs.nixlore.dev>
+In-Reply-To: <66520@nixpkgs.nixlore.dev>
+References: <66520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66528#issuecomment-578959200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66520#issuecomment-580265824
+X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+After having another look at this issue, it seems this will be fixed, once networkd is the default networking implementation.
+Then one can rely on systemd-networkd-wait-online.service to wait for the dhcp ip address.
+https://github.com/NixOS/nixpkgs/issues/10001
 
-https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/4
+Closing for now.
