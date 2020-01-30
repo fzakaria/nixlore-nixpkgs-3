@@ -1,21 +1,17 @@
-From: "acarrico" <acarrico@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: breeze icons missing in digikam, qt5ct
-Date: Thu, 30 Jan 2020 03:30:18 +0000
-Message-ID: <78225.c580067643@nixpkgs.nixlore.dev>
-In-Reply-To: <78225@nixpkgs.nixlore.dev>
-References: <78225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mopidy-mpris: init at 3.0.1 mopidy-somafm: init at 2.0.0 mopidy-youtube: 2.0.2 -> 3.0 mopidy-gmusic: 3.0.0 -> 4.0.0
+Date: Thu, 30 Jan 2020 06:09:52 +0000
+Message-ID: <78361.c580098797@nixpkgs.nixlore.dev>
+In-Reply-To: <78361@nixpkgs.nixlore.dev>
+References: <78361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78225#issuecomment-580067643
-X-GitHub-Login: acarrico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78361#issuecomment-580098797
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How should nixpkgs users know to include ```$HOME/.nix-profile/share``` in ```XDG_DATA_DIRS```?
+unfortunately, you cannot have different versions of the same package in `python-modules`, you could try bumping that which is still compatibly with v2.0.
 
-```XDG_DATA_DIRS``` isn't mentioned in [7. Environment Variables](https://nixos.org/nix/manual/#ch-env-variables), and it isn't configured automatically when ```/etc/profile.d/nix.sh``` sources ```/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh```.
-
-A carefully reading of [2.6. Declarative Package Management](https://nixos.org/nixpkgs/manual/#sec-declarative-package-management) suggests writing ```packageOverides``` to create a ```myProfile``` derivation to fix up missing manual/info pages. I guess this would work for the missing icons too.
-
-In the short term, maybe XDG_DATA_DIRS should be mentioned in one of these sections of the manuals. Am I overlooking a better mechanism?
+The other option would be to disable the other packages, however, I don't like the idea of adding packages that are already broken.
