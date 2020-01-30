@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixosTests.gnome3: port to python
-Date: Thu, 30 Jan 2020 16:09:40 +0000
-Message-ID: <76157.rc373042859@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2020 22:51:49 +0000
+Message-ID: <76157.rc373237018@nixpkgs.nixlore.dev>
 In-Reply-To: <76157.rc372990874@nixpkgs.nixlore.dev>
 References: <76157@nixpkgs.nixlore.dev> <76157.rc372990874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76157#discussion_r373042859
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76157#discussion_r373237018
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          machine.wait_until_succeeds(
 > +              "${wmClass} | grep -q 'gnome-terminal-server'"
 
-Can you align the comment to the reality? And then i give my thumbs up for review.
+Done
