@@ -1,38 +1,36 @@
-From: "Benjamin Esham" <benjamin@esham.io>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftformat: 0.44.0 -> 0.44.2
-Date: Thu, 30 Jan 2020 03:32:32 +0000
-Message-ID: <78807.patch.66bcc484acf5@nixpkgs.nixlore.dev>
-In-Reply-To: <78807@nixpkgs.nixlore.dev>
-References: <78807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dino: 2019-10-28 -> 0.1.0
+Date: Thu, 30 Jan 2020 03:36:19 +0000
+Message-ID: <78789.rc372745716@nixpkgs.nixlore.dev>
+In-Reply-To: <78789.patch.091b710c3f4f@nixpkgs.nixlore.dev>
+References: <78789@nixpkgs.nixlore.dev> <78789.patch.091b710c3f4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78807/commits/66bcc484acf58d3ac92016bdfd5ece0e31b506d4
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78789#discussion_r372745716
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/swiftformat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -51,12 +52,19 @@ stdenv.mkDerivation {
+> [...]
+>      dbus
+>      icu
+> +    utillinux
+> +    libselinux
+> +    libsepol
+> +    libpsl
+> +    brotli
+> +    libsignal-protocol-c
 
-diff --git a/pkgs/development/tools/swiftformat/default.nix b/pkgs/development/tools/swiftformat/default.nix
-index e87728b1a30e..ac4502b05ab7 100644
---- a/pkgs/development/tools/swiftformat/default.nix
-+++ b/pkgs/development/tools/swiftformat/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swiftformat";
--  version = "0.44.0";
-+  version = "0.44.2";
- 
-   src = fetchFromGitHub {
-     owner = "nicklockwood";
-     repo = "SwiftFormat";
-     rev = "${version}";
--    sha256 = "13s6syzpxklkv07s1dzdccnqz6p316rrhjpxg8y8dy19ynj5jzvg";
-+    sha256 = "17g4w8kmkrhcp7lrfi525ck9jhcm96d0nn93yadacdjcdnchmih1";
-   };
- 
-   preConfigure = "LD=$CC";
+These (except `libsignal-protocol-c`) are private dependencies of the actual dependencies that should neither be propagated nor added manually to dino. For example, libpsl and brotli come from libsoup-2.4.pc:
+```
+Requires: glib-2.0 >=  2.38, gobject-2.0 >=  2.38, gio-2.0 >=  2.38
+Requires.private: libxml-2.0, sqlite3, libpsl >=  0.20, libbrotlidec, zlib
+```
+(To be precise, `glib` uses `utillinuxMinimal` rather than `utillinux`.)
+
+The warnings we see, such as `Package 'mount', required by 'gio-2.0', not found`, come from CMake running both `pkg-config --libs` and `pkg-config --static --libs` to populate both `<XXX>_LIBRARIES` and `<XXX>_STATIC_LIBRARIES` ([docs](https://cmake.org/cmake/help/v3.16/module/FindPkgConfig.html)), but dino has no use for the latter. Currently these warnings can not be disabled: https://gitlab.kitware.com/cmake/cmake/issues/18158
+
+(They could be prevented by pruning `Requires.private` from shared-only libraries akin to #51767, although it can not be detected if a library is shared-only from the .pc file alone, and this is just a warning.)
