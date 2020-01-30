@@ -1,26 +1,28 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.5.1 -> 10.6.0
-Date: Thu, 30 Jan 2020 15:10:47 +0000
-Message-ID: <78775.rc373006061@nixpkgs.nixlore.dev>
-In-Reply-To: <78775.rc372679705@nixpkgs.nixlore.dev>
-References: <78775@nixpkgs.nixlore.dev> <78775.rc372679705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/network-manager: updates
+Date: Thu, 30 Jan 2020 15:16:12 +0000
+Message-ID: <78838.rc373009507@nixpkgs.nixlore.dev>
+In-Reply-To: <78838.patch.cbce59a9cc35@nixpkgs.nixlore.dev>
+References: <78838@nixpkgs.nixlore.dev> <78838.patch.cbce59a9cc35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78775#discussion_r373006061
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78838#discussion_r373009507
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-> @@ -64,7 +69,10 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->    nativeBuildInputs =  [ cmake ];
-> -  buildInputs = [ clhep expat zlib libGLU libGL xlibsWrapper libXmu ]
-> +
-> +  # Because you compile against Geant4, it's useful to have all the libs you'd
-> +  # want available
-> +  propagatedBuildInputs = [ clhep expat zlib libGLU libGL xlibsWrapper libXmu findutils ]
+> diff --git a/nixos/doc/manual/configuration/network-manager.xml b/nixos/doc/manual/configuration/network-manager.xml
+> @@ -28,17 +28,22 @@
+>    <command>nmtui</command> (curses-based terminal user interface). See their
+>    manual pages for details on their usage. Some desktop environments (GNOME,
+>    KDE) have their own configuration tools for NetworkManager. On XFCE, there is
+> -  no configuration tool for NetworkManager by default: by adding
+> -  `networkmanagerapplet` to the list of system packages, the
+> +  no configuration tool for NetworkManager by default: by enabling <xref linkend="opt-programs.nm-applet.enable"/>, the
+>    graphical applet will be installed and will launch automatically when XFCE is
 
-I apologize.  That was quite sloppy on my part.  I did see the shell hook message, but only with overriding `enableQt = true`, and it seems to come from a different package.
+```suggestion
+   graphical applet will be installed and will launch automatically when the graphical session is is
+```
+It's not specific to XFCE but can be used without a DE even.
