@@ -1,31 +1,49 @@
-From: "Jos van Bakel" <jos@codeaddict.org>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixos/gitea: fix typo
-Date: Thu, 30 Jan 2020 07:15:14 +0000
-Message-ID: <78814.patch.a171244455da@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] ultrastardx: 2017.8.0 -> 2019-01-07
+Date: Thu, 30 Jan 2020 07:15:15 +0000
+Message-ID: <78814.patch.502c16e591fb@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/a171244455da222c1188011897c46175ac14628c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/502c16e591fbd70a1398704f422e68a51d6dc0ab
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+follow up of the fix provided in https://github.com/UltraStar-Deluxe/USDX/issues/462
+to use pkg-config to find lua.
 ---
- nixos/modules/services/misc/gitea.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/ultrastardx/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 258476dd9feb..38910a5a005d 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -364,7 +364,7 @@ in
-           ''}
-           sed -e "s,#secretkey#,$KEY,g" \
-               -e "s,#dbpass#,$DBPASS,g" \
--              -e "s,#jwtsecet#,$JWTSECET,g" \
-+              -e "s,#jwtsecret#,$JWTSECRET,g" \
-               -e "s,#mailerpass#,$MAILERPASSWORD,g" \
-               -i ${runConfig}
-           chmod 640 ${runConfig} ${secretKey} ${jwtSecret}
+diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
+index 1c40d8f5800f..feaf6cabf32a 100644
+--- a/pkgs/games/ultrastardx/default.nix
++++ b/pkgs/games/ultrastardx/default.nix
+@@ -12,21 +12,19 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "ultrastardx";
+-  version = "2017.8.0";
++  version = "unstable-2019-01-07";
+   src = fetchFromGitHub {
+     owner = "UltraStar-Deluxe";
+     repo = "USDX";
+-    rev = "v${version}";
+-    sha256 = "1zp0xfwzci3cjmwx3cprcxvm60cik5cvhvrz9n4d6yb8dv38nqzm";
++    rev = "3df142590f29db1505cc58746af9f8cf7cb4a6a5";
++    sha256 = "EpwGKK9B8seF7gRwo3kCeSzFQQW1p8rP4HXeu8/LoyA=";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [ fpc libpng ] ++ sharedLibs;
+ 
+-  # https://github.com/UltraStar-Deluxe/USDX/issues/462
+   postPatch = ''
+     substituteInPlace src/config.inc.in \
+-      --subst-var-by lua_LIB_NAME liblua.so \
+       --subst-var-by libpcre_LIBNAME libpcre.so.1
+   '';
+ 
