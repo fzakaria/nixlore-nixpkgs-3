@@ -1,54 +1,53 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] imlib2: Fix license, remove global with
-Date: Thu, 30 Jan 2020 20:53:15 +0000
-Message-ID: <78914.patch.f24da7d026f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] imlib2: Add webp support
+Date: Thu, 30 Jan 2020 20:53:16 +0000
+Message-ID: <78914.patch.c4e1887ffbff@nixpkgs.nixlore.dev>
 In-Reply-To: <78914@nixpkgs.nixlore.dev>
 References: <78914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78914/commits/f24da7d026f192fdac1ef166cfc7b9c93aaa3d03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78914/commits/c4e1887ffbffd88dce730d2328f8a42a4fde0192
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+And better document why id3 is there
+
+In addition, review function signature formatting.
 ---
- pkgs/development/libraries/imlib2/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/imlib2/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 9fb15ae01bc1..ef535bbd86e8 100644
+index ef535bbd86e8..36b1063531e4 100644
 --- a/pkgs/development/libraries/imlib2/default.nix
 +++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -2,8 +2,9 @@
- , freetype, libid3tag
- , x11Support ? true, xlibsWrapper ? null }:
+@@ -1,6 +1,11 @@
+-{ stdenv, fetchurl, libjpeg, libtiff, giflib, libpng, bzip2, pkgconfig
+-, freetype, libid3tag
+-, x11Support ? true, xlibsWrapper ? null }:
++{ stdenv, fetchurl
++# Image file formats
++, libjpeg, libtiff, giflib, libpng, libwebp
++# imlib2 can load images from ID3 tags.
++, libid3tag
++, freetype , bzip2, pkgconfig
++, x11Support ? true, xlibsWrapper ? null
++}:
  
--with stdenv.lib;
--
-+let
-+  inherit (stdenv.lib) optional;
-+in
- stdenv.mkDerivation rec {
-   pname = "imlib2";
-   version = "1.6.1";
-@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
-     moveToOutput bin/imlib2-config "$dev"
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Image manipulation library";
- 
-     longDescription = ''
-@@ -47,8 +48,8 @@ stdenv.mkDerivation rec {
-       easily, without sacrificing speed.
-     '';
- 
--    homepage = http://docs.enlightenment.org/api/imlib2/html;
--    license = licenses.free;
-+    homepage = "https://docs.enlightenment.org/api/imlib2/html";
-+    license = licenses.mit;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ spwhitt ];
+ let
+   inherit (stdenv.lib) optional;
+@@ -14,8 +19,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0v8n3dswx7rxqfd0q03xwc7j2w1mv8lv18rdxv487a1xw5vklfad";
    };
+ 
+-  buildInputs = [ libjpeg libtiff giflib libpng bzip2 freetype libid3tag ]
+-    ++ optional x11Support xlibsWrapper;
++  buildInputs = [
++    libjpeg libtiff giflib libpng libwebp
++    bzip2 freetype libid3tag
++  ] ++ optional x11Support xlibsWrapper;
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
