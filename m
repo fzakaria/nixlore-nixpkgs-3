@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaru-theme: 19.10.4 -> 19.10.5
-Date: Thu, 30 Jan 2020 19:48:43 +0000
-Message-ID: <78905.patch.62f6ac810876@nixpkgs.nixlore.dev>
-In-Reply-To: <78905@nixpkgs.nixlore.dev>
-References: <78905@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Update Haskell package set to LTS 14.22 (plus other fixes)
+Date: Thu, 30 Jan 2020 19:50:20 +0000
+Message-ID: <78906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78905/commits/62f6ac810876ea7e11389d7a2f8ab4faaeaeeb91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78906
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/yaru/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-01-31 [21:00 CET](http://www.thetimezoneconverter.com/?t=21:00&tz=Berlin). You can watch this live on Twitch: https://www.twitch.tv/peti343. If you'd like to chat with me (and others) during the stream, you're welcome to use the Twitch chat or join the [`#haskell4nix` voice conference](https://discord.gg/YTEa3XR).
 
-diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
-index f83dbc3ebcc9..2c3686f63d04 100644
---- a/pkgs/data/themes/yaru/default.nix
-+++ b/pkgs/data/themes/yaru/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yaru";
--  version = "19.10.4";
-+  version = "19.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "ubuntu";
-     repo = "yaru";
-     rev = version;
--    sha256 = "1dj6awlz13787783ds9mdid75rd4vvgpg52h6x19pxdga3k17s9b";
-+    sha256 = "0d53flfkb01kycchdhv72ga0qh8947bxvm5njfrrbk6rqfg0zc1v";
-   };
- 
-   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
+## TODO
+
+- [x] https://github.com/NixOS/nixpkgs/pull/78738
+- [x] Check changes to `bustle`.
+- [ ] Try to revive `haskell-ci` build.
+- [x] Try `policeman`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78906
+base-commit: aeec2e7a3adcd4c8ae5e317a8b74a1bcd14171b8
