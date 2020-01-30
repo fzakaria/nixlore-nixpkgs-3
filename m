@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
-Date: Thu, 30 Jan 2020 22:11:36 +0000
-Message-ID: <78373.rc373221484@nixpkgs.nixlore.dev>
-In-Reply-To: <78373.rc371346511@nixpkgs.nixlore.dev>
-References: <78373@nixpkgs.nixlore.dev> <78373.rc371346511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/dnscrypt-proxy2: init
+Date: Thu, 30 Jan 2020 22:57:14 +0000
+Message-ID: <78543.c580501219@nixpkgs.nixlore.dev>
+In-Reply-To: <78543@nixpkgs.nixlore.dev>
+References: <78543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r373221484
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78543#issuecomment-580501219
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-> @@ -240,22 +255,18 @@ in
-> [...]
->    imports = [
-> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "token" ]                    [ "services" "buildkite-agent" "tokenPath" ])
-> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKey" ]     [ "services" "buildkite-agent" "privateSshKeyPath" ])
-> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKeyPath" ] [ "services" "buildkite-agent" "privateSshKeyPath" ])
-> -    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKey" ]      "SSH public keys aren't necessary to clone private repos.")
-> -    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKeyPath" ]  "SSH public keys aren't necessary to clone private repos.")
-> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "meta-data"]                 [ "services" "buildkite-agent" "tags" ])
-> +    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ohh good point, didn't think of that. Okay so a `mkRenamedOptionModule` won't work, but a `mkChangedOptionModule` should still be possible with a `legacy` attribute (or similar) and by defaulting its `dataDir` to `/var/lib/buildkite-agent`
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/8
