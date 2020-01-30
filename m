@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden_rs-vault: 2.12.0 -> 2.12.0b
-Date: Thu, 30 Jan 2020 14:56:37 +0000
-Message-ID: <77865.merged.1580396197@nixpkgs.nixlore.dev>
-In-Reply-To: <77865@nixpkgs.nixlore.dev>
-References: <77865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] llvm: remove 3.5, 3.8 and 4
+Date: Thu, 30 Jan 2020 19:22:43 +0000
+Message-ID: <77989.c580413073@nixpkgs.nixlore.dev>
+In-Reply-To: <77989@nixpkgs.nixlore.dev>
+References: <77989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77865
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77989#issuecomment-580413073
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1972c34097b6820409b906b0b13d17b7571a216c.
+@worldofpeace re-added those attributes and assigned those to a `throw`-expression. Also rebased onto latest master and added a release-notes entry.
+
+Anything else to add? :)
