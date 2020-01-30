@@ -1,34 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3ipc: 1.6.0 -> 2.1.1
-Date: Thu, 30 Jan 2020 01:11:11 +0000
-Message-ID: <78783.rc372715523@nixpkgs.nixlore.dev>
-In-Reply-To: <78783.patch.0e0ea456a527@nixpkgs.nixlore.dev>
-References: <78783@nixpkgs.nixlore.dev> <78783.patch.0e0ea456a527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [wip] nixos/lsb.nix: init
+Date: Thu, 30 Jan 2020 01:18:33 +0000
+Message-ID: <78798.rc372717271@nixpkgs.nixlore.dev>
+In-Reply-To: <78798.patch.052e19b32f90@nixpkgs.nixlore.dev>
+References: <78798@nixpkgs.nixlore.dev> <78798.patch.052e19b32f90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78783#discussion_r372715523
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78798#discussion_r372717271
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/i3ipc/default.nix b/pkgs/development/python-modules/i3ipc/default.nix
-> @@ -5,13 +5,13 @@
+> diff --git a/nixos/modules/config/lsb.nix b/nixos/modules/config/lsb.nix
+> @@ -0,0 +1,128 @@
 > [...]
-> +  version = "2.1.1";
->  
->    src = fetchFromGitHub {
->      owner  = "acrisci";
->      repo   = "i3ipc-python";
->      rev    = "v${version}";
-> -    sha256 = "0sb525wvwcnikjaqzha94xr97r1gjys30csmaj17swlxgyczxvq5";
-> +    sha256 = "0vnvi8wqm3mzcmc49mzb4327sv8kw33gdykrsdkpj5bj24xdk432";
+> +      xdg_utils xorg.xrandr fontconfig cups
+> +
+> +      # Imaging
+> +      foomatic_filters ghostscript
+> +    ];
+> +
+> +    environment.ld-linux = true;
+> +  } // lib.mkIf config.environment.lsb.enableDesktop {
 
-```suggestion
-    sha256 = "10zpbiw1gcndn439g1vxcdkxllwp02qcmaal4w7hi2rzgaw1xkdk";
-```
-```
-hash mismatch in fixed-output derivation '/nix/store/dj2kvaib8d0zk3yc9k11gjiwlxwqksy6-source':
-  wanted: sha256:0vnvi8wqm3mzcmc49mzb4327sv8kw33gdykrsdkpj5bj24xdk432
-  got:    sha256:10zpbiw1gcndn439g1vxcdkxllwp02qcmaal4w7hi2rzgaw1xkdk
-```
+Do not use `//` with NixOS modules, see https://github.com/NixOS/nixpkgs/pull/72949.
