@@ -1,36 +1,87 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] pythonPackages.hcloud: 1.6.2 -> 1.6.3
-Date: Thu, 30 Jan 2020 07:14:35 +0000
-Message-ID: <78814.patch.2a7e228c0c54@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.discordpy: 1.2.4 -> 1.2.5, enable, add import checks
+Date: Thu, 30 Jan 2020 07:14:36 +0000
+Message-ID: <78814.patch.27582b603550@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/2a7e228c0c54d97a24caceff3041367ddd4d3f1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/27582b6035507f7322bec4421a1700c2ae450e85
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/discordpy/default.nix      | 37 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
-index fdc6f4e59cc5..bb57c0fbf96f 100644
---- a/pkgs/development/python-modules/hcloud/default.nix
-+++ b/pkgs/development/python-modules/hcloud/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index b25f0b121567..971b811a221f 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, fetchPypi
++, fetchFromGitHub
+ , buildPythonPackage
+ , pythonOlder
+ , withVoice ? true, libopus
+@@ -10,34 +10,45 @@
  
  buildPythonPackage rec {
-   pname = "hcloud";
--  version = "1.6.2";
-+  version = "1.6.3";
+   pname = "discord.py";
+-  version = "1.2.4";
++  version = "1.2.5";
++  disabled = pythonOlder "3.5.3";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1x18yqxa6a884j0ip92kgl5s8c77z6f4pvnq6q4lzisyffkyq6c7";
-+    sha256 = "0idm73k144lk4aw07r8gwxlb0281j09d6l16a0nrn82r36lwq9fy";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3e044d84f0bb275d173e2d958cb4a579e525707f90e3e8a15c59901f79e80663";
++  # only distributes wheels on pypi now
++  src = fetchFromGitHub {
++    owner = "Rapptz";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "17l6mlfi9ikqndpmi4pwlvb53g132cycyfm9nzdyiqr96k8ly4ig";
    };
  
-   propagatedBuildInputs = [ future requests python-dateutil ];
+-  propagatedBuildInputs = [ aiohttp websockets pynacl ];
++  propagatedBuildInputs = [ aiohttp websockets ];
+   patchPhase = ''
+     substituteInPlace "requirements.txt" \
+-      --replace "aiohttp>=1.0.0,<1.1.0" "aiohttp"
++      --replace "aiohttp>=3.3.0,<3.6.0" "aiohttp~=3.3" \
++      --replace "websockets>=6.0,<7.0" "websockets>=6"
+   '' + lib.optionalString withVoice ''
+     substituteInPlace "discord/opus.py" \
+       --replace "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus.so.0'"
+   '';
+ 
+-  disabled = pythonOlder "3.5";
+ 
+-  # No tests in archive
++  # only have integration tests with discord
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "discord"
++    "discord.file"
++    "discord.member"
++    "discord.user"
++    "discord.state"
++    "discord.guild"
++    "discord.webhook"
++    "discord.ext.commands.bot"
++  ];
++
+   meta = {
+     description = "A python wrapper for the Discord API";
+     homepage    = "https://discordpy.rtfd.org/";
+     license     = lib.licenses.mit;
+-
+-    # discord.py requires websockets<4.0
+-    # See https://github.com/Rapptz/discord.py/issues/973
+-    broken = true;
+   };
+ }
