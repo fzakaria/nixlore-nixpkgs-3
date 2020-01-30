@@ -1,27 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ecos: init at 2.0.7.post1
-Date: Thu, 30 Jan 2020 18:36:33 +0000
-Message-ID: <78882.rc373121608@nixpkgs.nixlore.dev>
-In-Reply-To: <78882.patch.36cea1ca64c8@nixpkgs.nixlore.dev>
-References: <78882@nixpkgs.nixlore.dev> <78882.patch.36cea1ca64c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.science.math.scs: 2.0.2 -> 2.1.1
+Date: Thu, 30 Jan 2020 18:36:48 +0000
+Message-ID: <78896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78882#discussion_r373121608
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78896
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +, scipy
-> +  # check inputs
-> +, nose
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "ecos";
-> +  version = "2.0.7.post1";
+###### Motivation for this change
 
-we should avoid dev releases, if there's an import patch, then I would rather that be facilitated through `patches` and `fetchpatch` of the commits
+Add dependency for upcoming qiskit #78772
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78896
+base-commit: bf4169178ec8c9d8c9947ae4ee7f018093a6e77f
