@@ -1,61 +1,37 @@
-From: "jD91mZM2" <me@krake.one>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] rnix-lsp: init at 0.1.0 (#77549)
-Date: Thu, 30 Jan 2020 07:15:12 +0000
-Message-ID: <78814.patch.09f0bc828eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] gnome3.seahorse: 3.34 -> 3.34.1 (#77543)
+Date: Thu, 30 Jan 2020 07:15:13 +0000
+Message-ID: <78814.patch.a9d3d63eaae7@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/09f0bc828eb4acc10374496ed9a0a34eb88da61d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/a9d3d63eaae778aa8b32c609b09e3f7bf9a9a7df
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/seahorse/blob/3.34.1/NEWS
 ---
- pkgs/development/tools/rnix-lsp/default.nix | 22 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/rnix-lsp/default.nix
+ pkgs/desktops/gnome-3/apps/seahorse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rnix-lsp/default.nix b/pkgs/development/tools/rnix-lsp/default.nix
-new file mode 100644
-index 000000000000..37a1955ce8b2
---- /dev/null
-+++ b/pkgs/development/tools/rnix-lsp/default.nix
-@@ -0,0 +1,22 @@
-+{ callPackage, lib, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "rnix-lsp";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nix-community";
-+    repo = "rnix-lsp";
-+    rev = "v${version}";
-+
-+    sha256 = "0fy620c34kxl27sd62x9mj0555bcdmnmbsxavmyiwb497z1m9wnn";
-+  };
-+
-+  cargoSha256 = "1wm5m7b6zr6wg1k59rmqis1zp9i2990p7y0ml852hxv34an7pp5d";
-+
-+  meta = with lib; {
-+    description = "A work-in-progress language server for Nix, with syntax checking and basic completion";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jD91mZM2 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef9ebc140504..cb964570e350 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10485,6 +10485,8 @@ in
+diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+index c6d5b22f9348..315968fde651 100644
+--- a/pkgs/desktops/gnome-3/apps/seahorse/default.nix
++++ b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+@@ -26,11 +26,11 @@
  
-   rman = callPackage ../development/tools/misc/rman { };
+ stdenv.mkDerivation rec {
+   pname = "seahorse";
+-  version = "3.34";
++  version = "3.34.1";
  
-+  rnix-lsp = callPackage ../development/tools/rnix-lsp { };
-+
-   rolespec = callPackage ../development/tools/misc/rolespec { };
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "16sfnqrdlr5xx6kixx2ln1mva7nngjlw1k3f5n454vyaigffjh2v";
++    sha256 = "19c2zylwgycb5q9hal8rmflc2sywc5c2grpsfsq3rf37i9lfwynw";
+   };
  
-   rr = callPackage ../development/tools/analysis/rr { };
+   doCheck = true;
