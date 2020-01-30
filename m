@@ -1,33 +1,36 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-manager-qt: 1.1.3 -> 1.1.4
-Date: Thu, 30 Jan 2020 15:25:03 +0000
-Message-ID: <78864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-manager-qt: 1.1.3 -> 1.1.4
+Date: Thu, 30 Jan 2020 15:25:04 +0000
+Message-ID: <78864.patch.6a043cacab1d@nixpkgs.nixlore.dev>
+In-Reply-To: <78864@nixpkgs.nixlore.dev>
+References: <78864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78864/commits/6a043cacab1d6492a5e663062097536b0168a6fa
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78864
-base-commit: b5da8e879cbbc850a9010b4b62355840ad08bdce
+ pkgs/tools/misc/yubikey-manager-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+index 810c2f49a5ec..7fa0e70cd2ef 100644
+--- a/pkgs/tools/misc/yubikey-manager-qt/default.nix
++++ b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+@@ -20,11 +20,11 @@ let inherit (stdenv) lib; in
+ 
+ stdenv.mkDerivation rec {
+   pname = "yubikey-manager-qt";
+-  version = "1.1.3";
++  version = "1.1.4";
+ 
+   src = fetchurl {
+     url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
+-    sha256 = "087ms9i0n3rm8a0hvc4a2dk3rffbm6rmgz0m8gbjk6g37iml6nb7";
++    sha256 = "0rbr72741q7fqkr9qmvgj2mi6192ayz7bl935q2bsnqils4wsa3f";
+   };
+ 
+   nativeBuildInputs = [ wrapQtAppsHook python3.pkgs.wrapPython qmake ];
