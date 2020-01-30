@@ -1,43 +1,36 @@
-From: "Rickard Nilsson" <rickynils@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/62] pkgs/coreutils: Disable the df skip-rootfs test
-Date: Thu, 30 Jan 2020 23:22:02 +0000
-Message-ID: <78928.patch.28f2dcc8b741@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/62] x264: 20190517-2245 -> 20191217-2245
+Date: Thu, 30 Jan 2020 23:22:03 +0000
+Message-ID: <78928.patch.caf40c4d9cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/28f2dcc8b741049cf35d44775f1493d583cb719e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/caf40c4d9cb11c1eeb6ca39cdeee49168d8c9e76
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the sandbox built for https://nixbuild.net, the coreutils build fails
-because a failure in the df skip-rootfs test. The test failure is triggered by
-the existance of a rootfs file system. However, I think that the test is faulty,
-and I have reported it upstream in
-https://lists.gnu.org/archive/html/bug-coreutils/2019-12/msg00000.html.
-
-Disabling the test makes the coreutils build work in the nixbuild.net sandbox,
-and I can't think of any negative impact disabling it can have. In normal nix
-setups and in the normal nix sandbox, this test is not exercised anyway, since
-there is no rootfs visible.
 ---
- pkgs/tools/misc/coreutils/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/x264/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 519a33c60d69..1294c6758f48 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -52,6 +52,10 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
+index 2757ca7704c4..e22163968f2a 100644
+--- a/pkgs/development/libraries/x264/default.nix
++++ b/pkgs/development/libraries/x264/default.nix
+@@ -2,11 +2,11 @@
  
-     sed '2i print "Skipping env -S test";  exit 77;' -i ./tests/misc/env-S.pl
+ stdenv.mkDerivation rec {
+   pname = "x264";
+-  version = "20190517-2245";
++  version = "20191217-2245";
  
-+    # Fails on systems with a rootfs. Looks like a bug in the test, see
-+    # https://lists.gnu.org/archive/html/bug-coreutils/2019-12/msg00000.html
-+    sed '2i print "Skipping df skip-rootfs test"; exit 77' -i ./tests/df/skip-rootfs.sh
-+
-     # these tests fail in the unprivileged nix sandbox (without nix-daemon) as we break posix assumptions
-     for f in ./tests/chgrp/{basic.sh,recurse.sh,default-no-deref.sh,no-x.sh,posix-H.sh}; do
-       sed '2i echo Skipping chgrp && exit 77' -i "$f"
+   src = fetchurl {
+     url = "https://download.videolan.org/x264/snapshots/x264-snapshot-${version}-stable.tar.bz2";
+-    sha256 = "1xv41z04km3rf374xk3ny7v8ibr211ph0j5am0909ln63mphc48f";
++    sha256 = "0q214q4rhbhigyx3dfhp6d5v5gzln01cxccl153ps5ih567mqjdj";
+   };
+ 
+   # Upstream ./configure greps for (-mcpu|-march|-mfpu) in CFLAGS, which in nix
