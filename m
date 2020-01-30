@@ -1,34 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update xfce docs
-Date: Thu, 30 Jan 2020 10:47:06 +0000
-Message-ID: <78839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/doc/xfce: drop polkit mention
+Date: Thu, 30 Jan 2020 10:47:07 +0000
+Message-ID: <78839.patch.dd229f425efb@nixpkgs.nixlore.dev>
+In-Reply-To: <78839@nixpkgs.nixlore.dev>
+References: <78839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78839/commits/dd229f425efb6999e4c2dca0208e390fec66afc4
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The module has basically been rewrote and things aren't like they were.
-The one bit of these docs that I think might be misleading/pointless is the troubleshooting section.
-I'm not sure any of that is valid/relevant anymore.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We install a polkit agent automatically no
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78839
-base-commit: 8539d5f48f9de4ba428d2ca6687712db1d9cb2b7
+ nixos/doc/manual/configuration/xfce.xml | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
+index 7d2862f8b31f..6090d8831978 100644
+--- a/nixos/doc/manual/configuration/xfce.xml
++++ b/nixos/doc/manual/configuration/xfce.xml
+@@ -40,15 +40,6 @@
+    into your <emphasis>configuration.nix</emphasis>.
+   </para>
+  </simplesect>
+- <simplesect xml:id="sec-xfce-polkit">
+-  <title>Polkit Authentication Agent</title>
+-  <para>
+-   There is no authentication agent automatically installed alongside Xfce. To
+-   allow mounting of local (non-removable) filesystems, you will need to
+-   install one. Installing <emphasis>polkit_gnome</emphasis>, a rebuild, logout
+-   and login did the trick.
+-  </para>
+- </simplesect>
+  <simplesect xml:id="sec-xfce-troubleshooting">
+   <title>Troubleshooting</title>
+   <para>
