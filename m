@@ -1,15 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/62] Merge pull request #78574 from bachp/samba-4.11.5
-Date: Thu, 30 Jan 2020 23:21:53 +0000
-Message-ID: <78928.patch.6f1095b0bacc@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/62] pciutils: 3.6.2 -> 3.6.4
+Date: Thu, 30 Jan 2020 23:21:54 +0000
+Message-ID: <78928.patch.9ca9776d684e@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/6f1095b0bacc2d71da7f5b548d450fcccc8d0efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/9ca9776d684e9eef6719c62cef4f5e2b9b08ac83
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6f1095b0bacc2d71da7f5b548d450fcccc8d0efa is a merge and has no patch of its own.]
+---
+ pkgs/tools/system/pciutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+index b773529a0d77..51cfaf9f333c 100644
+--- a/pkgs/tools/system/pciutils/default.nix
++++ b/pkgs/tools/system/pciutils/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, zlib, kmod, which }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "pciutils-3.6.2"; # with release-date database
++  name = "pciutils-3.6.4"; # with release-date database
+ 
+   src = fetchurl {
+     url = "mirror://kernel/software/utils/pciutils/${name}.tar.xz";
+-    sha256 = "1wwkpglvvr1sdj2gxz9khq507y02c4px48njy25divzdhv4jwifv";
++    sha256 = "0mb0f2phdcmp4kfiqsszn2k6nlln0w160ffzrjjv4bbfjwrgfzzn";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
