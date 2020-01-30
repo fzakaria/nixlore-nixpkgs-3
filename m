@@ -1,44 +1,54 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubernetes-helm: 3.0.1 -> 3.0.3 and improve build meta
-Date: Thu, 30 Jan 2020 00:40:59 +0000
-Message-ID: <78796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubernetes-helm: 3.0.1 -> 3.0.3 and improve build meta
+Date: Thu, 30 Jan 2020 00:41:00 +0000
+Message-ID: <78796.patch.171982e2a9f5@nixpkgs.nixlore.dev>
+In-Reply-To: <78796@nixpkgs.nixlore.dev>
+References: <78796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78796/commits/171982e2a9f576d2a3f035dbba22e4300616d456
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update K8s Helm to the latest version. Both 3.0.2 and 3.0.3 are patch releases with some important fixes. Additionally, I'd like to add myself to maintainers as I'm using it quite extensively and can help to keep its package up to date and supported.
-
-https://github.com/helm/helm/releases/tag/v3.0.2
-https://github.com/helm/helm/releases/tag/v3.0.3
-
-Fix to `ldflags` is needed to get correct `helm version` output:
-```
-$ helm version
-version.BuildInfo{Version:"v3.0.3", GitCommit:"", GitTreeState:"", GoVersion:"go1.13.6"}
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/78796)
+ pkgs/applications/networking/cluster/helm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/78796
-base-commit: 06fb4faffde6542ac9f73aff9b04b1fd2a11cc09
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 45b6e9dcf334..318253f2c43d 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,19 +2,19 @@
+ 
+ buildGoModule rec {
+   pname = "helm";
+-  version = "3.0.1";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "0l5rmmrb6b57w1szwp6g7ad3xv0pgvc394mzjr4bi3bzcjsn7wny";
++    sha256 = "1gdrm3zz7524c8v3g128drfzdyalxlipbzxmwhalm7px4p5z4n0j";
+   };
+-  modSha256 = "0xjzzwmq3i77anb7w2qfnz7vc0gxq02lylj0xs6dzwl543winshm";
++  modSha256 = "1kmm6yb03g9lsz380rvf32j4icp3rcq7ixxcgsxfgpwqvq08zkn6";
+ 
+   goPackagePath = "k8s.io/helm";
+   subPackages = [ "cmd/helm" ];
+-  buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.gitCommit=v${version}" ];
++  buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version}" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
+@@ -27,6 +27,6 @@ buildGoModule rec {
+     homepage = https://github.com/kubernetes/helm;
+     description = "A package manager for kubernetes";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert ];
++    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman ];
+   };
+ }
