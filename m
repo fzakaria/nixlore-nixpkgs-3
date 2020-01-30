@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "gustavderdrache" <gustavderdrache@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elementary-planner: init at 2.1.1
-Date: Thu, 30 Jan 2020 14:42:33 +0000
-Message-ID: <78859.rc372988105@nixpkgs.nixlore.dev>
-In-Reply-To: <78859.patch.6c2fec5941f0@nixpkgs.nixlore.dev>
-References: <78859@nixpkgs.nixlore.dev> <78859.patch.6c2fec5941f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: store all paths passed in final layer
+Date: Thu, 30 Jan 2020 14:43:41 +0000
+Message-ID: <78786.c580285865@nixpkgs.nixlore.dev>
+In-Reply-To: <78786@nixpkgs.nixlore.dev>
+References: <78786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78859#discussion_r372988105
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78786#issuecomment-580285865
+X-GitHub-Login: gustavderdrache
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    libgee
-> +    json-glib
-> +    sqlite
-> +    libsoup
-> +    gtk3
-> +    pantheon.granite
-> +    webkitgtk
-> +    appstream
-
-where do we need appstream?
+If we want to avoid that bug, why not package `bashInteractive` instead of `bash` in the image and increase `maxLayers`? `bashInteractive` has readline in its closure so there will be a few extra layers to work with in the test case.
