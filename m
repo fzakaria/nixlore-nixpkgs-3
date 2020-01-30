@@ -1,15 +1,16 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runLaTeX: add additional rerun criterion
-Date: Thu, 30 Jan 2020 19:05:21 +0000
-Message-ID: <78318.merged.1580411121@nixpkgs.nixlore.dev>
-In-Reply-To: <78318@nixpkgs.nixlore.dev>
-References: <78318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfpc: Fix gstreamer video playback issue #73321
+Date: Thu, 30 Jan 2020 19:07:56 +0000
+Message-ID: <78125.c580406599@nixpkgs.nixlore.dev>
+In-Reply-To: <78125@nixpkgs.nixlore.dev>
+References: <78125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78125#issuecomment-580406599
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9508d07ac3c21c4ddf3ea5931935cb3edb4c508d.
+@KnairdA
+If you are sure that this fixes the problem for you (you confirm that it doesn't work for you without this patch), then let's merge this PR.
