@@ -1,51 +1,47 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] xcfun: init TODO
-Date: Thu, 30 Jan 2020 16:03:43 +0000
-Message-ID: <78872.patch.b781a5ca81fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] xcfun: init at 1.0.0
+Date: Thu, 30 Jan 2020 16:03:44 +0000
+Message-ID: <78872.patch.7863033662b5@nixpkgs.nixlore.dev>
 In-Reply-To: <78872@nixpkgs.nixlore.dev>
 References: <78872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78872/commits/b781a5ca81fb78bd1aa23a00efbd45e7a1dc8286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78872/commits/7863033662b564f4234ae667360c1e17c991c835
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/xcfun/default.nix          | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/xcfun/default.nix
+Exchange-correlation functionals with arbitrary order derivatives.
 
-diff --git a/pkgs/development/python-modules/xcfun/default.nix b/pkgs/development/python-modules/xcfun/default.nix
+Library dependency of pythonPackages.pyscf.
+---
+ pkgs/development/libraries/xcfun/default.nix | 44 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/libraries/xcfun/default.nix
+
+diff --git a/pkgs/development/libraries/xcfun/default.nix b/pkgs/development/libraries/xcfun/default.nix
 new file mode 100644
-index 000000000000..97029c6d8928
+index 000000000000..b44950b77a68
 --- /dev/null
-+++ b/pkgs/development/python-modules/xcfun/default.nix
-@@ -0,0 +1,84 @@
-+{ lib
-+, buildPythonPackage
++++ b/pkgs/development/libraries/xcfun/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
 +, fetchFromGitHub
 +, cmake
-+, gfortran
 +, perl
-+, pybind11
 +, bzip2
-+, numpy
-+  # Check Inputs
-+, pytestCheckHook
-+, pytestcov
 +}:
 +
-+# TODO: replace w/ derivation, non-python
-+buildPythonPackage rec {
++stdenv.mkDerivation rec {
 +  pname = "xcfun";
-+  version = "1.X";
++  version = "1.0.X";
++
 +  src = fetchFromGitHub {
 +    owner = "dftlibs";
 +    repo = pname;
-+    rev = "stable-1.x"; # TODO
++    rev = "4436c86f905119628a5155c27b347f31d576f5af"; # tip of stable-1.X
 +    sha256 = "0b53f11pr0xydiz6hqn0crymahkhrhh5yi96xr8gglj0j8rk7p1v";
 +  };
 +
@@ -58,49 +54,16 @@ index 000000000000..97029c6d8928
 +    bzip2
 +  ];
 +
-+  propagatedBuildInputs = [
-+    numpy
-+    pybind11
-+  ];
-+
 +  cmakeFlags = [
 +    "-DBUILD_TESTING=ON"
 +  ];
-+  postConfigure = ''
-+    cd ..
-+  '';
-+  # setupPyBuildFlags = [
-+  #   "--cmake-options='-DENABLE_TESTALL=ON'"
-+  # ];
-+  # dontUseCmakeConfigure = true;
-+  # dontUseSetuptoolsBuild = true;
-+  preBuild = ''
-+    pushd build
-+    make
-+    popd
-+  '';
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pytestcov
-+  ];
-+  dontUseSetuptoolsCheck = true;  # unittest doesn't know how to "test" built C libraries
-+  preCheck = ''
-+    # Run C tests
-+    # pushd ./testsuite
-+    # ctest
-+    # patchShebangs ./xc-run_testsuite
-+    # ./xc-run_testsuite
-+    # popd
-+    pushd build
++  doCheck = true;
++  checkPhase = ''
 +    ctest --progress
-+    popd
-+
-+    # Move compiled library to test dir
-+    cp ./dist/tmpbuild/pylibxc/pylibxc/libxc.so ./pylibxc/
 +  '';
 +
-+  meta = with lib; {
++  meta = with stdenv.lib; {
 +    description = "Exchange-correlation functionals with arbitrary order derivatives";
 +    homepage = "https://xcfun.readthedocs.io/en/latest/";
 +    downloadPage = "https://github.com/dftlibs/xcfun/releases";
@@ -108,16 +71,16 @@ index 000000000000..97029c6d8928
 +    maintainers = with maintainers; [ drewrisinger ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6cadeed1ac3..b2ee087e9c7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6116,6 +6116,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b18b36b4633..bab70989962c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14717,6 +14717,8 @@ in
  
-   xcaplib = callPackage ../development/python-modules/xcaplib { };
+   xcbutilxrm = callPackage ../servers/x11/xorg/xcb-util-xrm.nix { };
  
-+  xcfun = callPackage ../development/python-modules/xcfun { };
++  xcfun = callPackage ../development/libraries/xcfun { };
 +
-   xlib = callPackage ../development/python-modules/xlib { };
+   xdo = callPackage ../tools/misc/xdo { };
  
-   yappi = callPackage ../development/python-modules/yappi { };
+   xineLib = callPackage ../development/libraries/xine-lib { };
