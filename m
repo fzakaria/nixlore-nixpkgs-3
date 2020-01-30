@@ -1,38 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] zsh-autosuggestions: 0.6.3 -> 0.6.4
-Date: Thu, 30 Jan 2020 07:14:38 +0000
-Message-ID: <78814.patch.2e63e9c433be@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] cinnamon.xapps: 1.6.8 -> 1.6.10
+Date: Thu, 30 Jan 2020 07:14:39 +0000
+Message-ID: <78814.patch.f38fe4691d2a@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/2e63e9c433be105e7308e9f8dfb0df205634f4ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/f38fe4691d2a89ed38b44ead8e45945bda887d49
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/zsh/zsh-autosuggestions/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/xapps/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/zsh/zsh-autosuggestions/default.nix b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
-index 4e00fee3d27f..8c9c65c24e44 100644
---- a/pkgs/shells/zsh/zsh-autosuggestions/default.nix
-+++ b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
+index f63ab3cedd8c..dce9d6f666a4 100644
+--- a/pkgs/desktops/cinnamon/xapps/default.nix
++++ b/pkgs/desktops/cinnamon/xapps/default.nix
+@@ -20,7 +20,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "zsh-autosuggestions";
--  version = "0.6.3";
-+  version = "0.6.4";
+   pname = "xapps";
+-  version = "1.6.8";
++  version = "1.6.10";
  
-   src = fetchFromGitHub {
-     owner = "zsh-users";
-     repo = "zsh-autosuggestions";
-     rev = "v${version}";
--    sha256 = "1h8h2mz9wpjpymgl2p7pc146c1jgb3dggpvzwm9ln3in336wl95c";
-+    sha256 = "0h52p2waggzfshvy1wvhj4hf06fmzd44bv6j18k3l9rcx6aixzn6";
+   outputs = [ "out" "dev" ];
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "09f77vsydv8r6r43py8hrpq7pb4a1pfivy19zgijjy2241i7059v";
++    sha256 = "1jkxvqv9fxf9il5qfyddn4j4nkxgbxlil8vizbx99xz0kafb81vp";
    };
  
-   buildInputs = [ zsh ];
+   # TODO: https://github.com/NixOS/nixpkgs/issues/36468
