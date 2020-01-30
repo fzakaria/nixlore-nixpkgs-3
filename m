@@ -1,42 +1,37 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rake: associated Gem is not exposed
-Date: Thu, 30 Jan 2020 21:22:27 +0000
-Message-ID: <78900.c580466014@nixpkgs.nixlore.dev>
-In-Reply-To: <78900@nixpkgs.nixlore.dev>
-References: <78900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_speechd:_0.8.8_=E2=86=92_0.9.1?=
+Date: Thu, 30 Jan 2020 21:29:00 +0000
+Message-ID: <78918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78900#issuecomment-580466014
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78918
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `rake` derivation is only useful for its executable when you want to execute a Rakefile.
-To get a Ruby that can find rake, use this:
+###### Motivation for this change
+0.9.0: https://lists.nongnu.org/archive/html/speechd-discuss/2019-01/msg00058.html
+0.9.1: https://lists.nongnu.org/archive/html/speechd-discuss/2019-05/msg00000.html
 
-    nix-shell -p 'ruby.withPackages (p: [ p.rake ])' --run 'ruby -rrake -e "p Rake::VERSION"'
+Drops intltool and adds systemd service :tada:
 
-Or for use in nix-shell:
+###### Things done
 
-```nix
-let
-  pkgs = import (fetchTarball {
-    url = https://github.com/nixos/nixpkgs-channels/archive/690dd986b2349d2c9cd6437e820954ed400f37f7.tar.gz;
-    sha256 = "0p7amn7raw5rahyxw3jq21378n7i7ld4122hm5dddlbcvmpw60p0";
-  }) {};
-in pkgs.mkShell {
-  buildInputs = [
-    (pkgs.ruby.withPackages (p: [ p.rake ]))
-  ];
-}
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The `ruby.withPackages` will wrap Ruby with the appropriate `GEM_PATH` from a large selection of gems:
+cc @berce
 
-```
-[nix-shell:~]$ cat $(which ruby)
-#! /nix/store/715fljdrspphbdk255r729zxp4w7lcgk-bash-4.4-p23/bin/bash -e
-export GEM_PATH='/nix/store/vcm0inyl5y59168ah5g7wy8z5bcfm2rm-ruby-gems/lib/ruby/gems/2.6.0'
-exec "/nix/store/nni62pjp1f43x06hdd8mbxzspx7nsdqx-ruby-2.6.5/bin/ruby"  "$@"
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78918
+base-commit: 29d8a1c3f657de60bb35b9b293f0594a7d202daf
