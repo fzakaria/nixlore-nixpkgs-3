@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/62] Merge staging into staging-next
-Date: Thu, 30 Jan 2020 23:22:10 +0000
-Message-ID: <78928.patch.5cc0468a206c@nixpkgs.nixlore.dev>
-In-Reply-To: <78928@nixpkgs.nixlore.dev>
-References: <78928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: Don't fetch from cgit URLs with unstable hashes
+Date: Thu, 30 Jan 2020 23:30:31 +0000
+Message-ID: <78799.c580510820@nixpkgs.nixlore.dev>
+In-Reply-To: <78799@nixpkgs.nixlore.dev>
+References: <78799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/5cc0468a206c93ff246605a18eff562619d5a3b7
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78799#issuecomment-580510820
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5cc0468a206c93ff246605a18eff562619d5a3b7 is a merge and has no patch of its own.]
+@GrahamcOfBorg build gnupatch
