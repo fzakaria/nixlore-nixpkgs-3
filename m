@@ -1,38 +1,54 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] imlib2: 1.5.1 -> 1.6.1
-Date: Thu, 30 Jan 2020 20:53:14 +0000
-Message-ID: <78914.patch.614ed6602b13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] imlib2: Fix license, remove global with
+Date: Thu, 30 Jan 2020 20:53:15 +0000
+Message-ID: <78914.patch.f24da7d026f1@nixpkgs.nixlore.dev>
 In-Reply-To: <78914@nixpkgs.nixlore.dev>
 References: <78914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78914/commits/614ed6602b132a0d6fd550068401d34085c6612b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78914/commits/f24da7d026f192fdac1ef166cfc7b9c93aaa3d03
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/imlib2/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/imlib2/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 2576580908a3..9fb15ae01bc1 100644
+index 9fb15ae01bc1..ef535bbd86e8 100644
 --- a/pkgs/development/libraries/imlib2/default.nix
 +++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -5,11 +5,12 @@
- with stdenv.lib;
+@@ -2,8 +2,9 @@
+ , freetype, libid3tag
+ , x11Support ? true, xlibsWrapper ? null }:
  
+-with stdenv.lib;
+-
++let
++  inherit (stdenv.lib) optional;
++in
  stdenv.mkDerivation rec {
--  name = "imlib2-1.5.1";
-+  pname = "imlib2";
-+  version = "1.6.1";
+   pname = "imlib2";
+   version = "1.6.1";
+@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
+     moveToOutput bin/imlib2-config "$dev"
+   '';
  
-   src = fetchurl {
--    url = "mirror://sourceforge/enlightenment/${name}.tar.bz2";
--    sha256 = "1bms2iwmvnvpz5jqq3r52glarqkafif47zbh1ykz8hw85d2mfkps";
-+    url = "mirror://sourceforge/enlightenment/${pname}-${version}.tar.bz2";
-+    sha256 = "0v8n3dswx7rxqfd0q03xwc7j2w1mv8lv18rdxv487a1xw5vklfad";
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Image manipulation library";
+ 
+     longDescription = ''
+@@ -47,8 +48,8 @@ stdenv.mkDerivation rec {
+       easily, without sacrificing speed.
+     '';
+ 
+-    homepage = http://docs.enlightenment.org/api/imlib2/html;
+-    license = licenses.free;
++    homepage = "https://docs.enlightenment.org/api/imlib2/html";
++    license = licenses.mit;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ spwhitt ];
    };
- 
-   buildInputs = [ libjpeg libtiff giflib libpng bzip2 freetype libid3tag ]
