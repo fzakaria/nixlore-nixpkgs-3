@@ -1,33 +1,36 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] krita: set -Wno-deprecated-copy for gcc
-Date: Thu, 30 Jan 2020 07:14:34 +0000
-Message-ID: <78814.patch.66dde827fb85@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pythonPackages.hcloud: 1.6.2 -> 1.6.3
+Date: Thu, 30 Jan 2020 07:14:35 +0000
+Message-ID: <78814.patch.2a7e228c0c54@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/66dde827fb85691b0ea8a734fe5689716517d689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/2a7e228c0c54d97a24caceff3041367ddd4d3f1a
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the build log length to fix the build on the Hydra.
 ---
- pkgs/applications/graphics/krita/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/hcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 52397ac33c4f..3cc4834d756e 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -28,7 +28,8 @@ mkDerivation rec {
-     python3Packages.pyqt5
-   ] ++ lib.optional (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) vc;
+diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
+index fdc6f4e59cc5..bb57c0fbf96f 100644
+--- a/pkgs/development/python-modules/hcloud/default.nix
++++ b/pkgs/development/python-modules/hcloud/default.nix
+@@ -12,11 +12,11 @@
  
--  NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ];
-+  NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ]
-+    ++ lib.optional stdenv.cc.isGNU "-Wno-deprecated-copy";
+ buildPythonPackage rec {
+   pname = "hcloud";
+-  version = "1.6.2";
++  version = "1.6.3";
  
-   cmakeFlags = [
-     "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1x18yqxa6a884j0ip92kgl5s8c77z6f4pvnq6q4lzisyffkyq6c7";
++    sha256 = "0idm73k144lk4aw07r8gwxlb0281j09d6l16a0nrn82r36lwq9fy";
+   };
+ 
+   propagatedBuildInputs = [ future requests python-dateutil ];
