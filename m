@@ -1,19 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Thu, 30 Jan 2020 14:14:30 +0000
-Message-ID: <78810.c580272335@nixpkgs.nixlore.dev>
-In-Reply-To: <78810@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
+Date: Thu, 30 Jan 2020 14:20:31 +0000
+Message-ID: <78772.rc372974685@nixpkgs.nixlore.dev>
+In-Reply-To: <78772.rc372494433@nixpkgs.nixlore.dev>
+References: <78772@nixpkgs.nixlore.dev> <78772.rc372494433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-580272335
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#discussion_r372974685
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Do both not use a `packages.json`. It thought that this could be read by npm as well.
-> 
-> Yes and no, the mastodon repository contains a yarn.lock file with extra version information that can not be described in the original package.json format. NPM added a package-lock.json file to support the same thing, but it is incompatible with the yarn.lock format.
+> diff --git a/pkgs/development/python-modules/ibmquantumexperience/default.nix b/pkgs/development/python-modules/ibmquantumexperience/default.nix
+> @@ -1,33 +0,0 @@
+> [...]
+> -, fetchPypi
+> -, requests
+> -, requests_ntlm
+> -}:
+> -
+> -buildPythonPackage rec {
+> -  pname = "IBMQuantumExperience";
+> -  version = "2.0.4";
 
-So it won't capture the some indirect dependencies pinnings? Does this matter in our case though?
+``ibmquantumexperience`` package was deprecated a year ago in favor of ``qiskit-ibmq-provider``, and ``ibmquantumexperience`` is unused in-tree.
+
+https://github.com/QISKit/qiskit-api-py
