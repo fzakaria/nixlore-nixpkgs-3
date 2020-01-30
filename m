@@ -1,53 +1,30 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] imlib2: Add webp support
-Date: Thu, 30 Jan 2020 20:53:16 +0000
-Message-ID: <78914.patch.c4e1887ffbff@nixpkgs.nixlore.dev>
-In-Reply-To: <78914@nixpkgs.nixlore.dev>
-References: <78914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Restic fixes: pruning, process substitution (take 2)
+Date: Thu, 30 Jan 2020 20:55:03 +0000
+Message-ID: <78886.rc373188370@nixpkgs.nixlore.dev>
+In-Reply-To: <78886.patch.5ad71cfe84a4@nixpkgs.nixlore.dev>
+References: <78886@nixpkgs.nixlore.dev> <78886.patch.5ad71cfe84a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78914/commits/c4e1887ffbffd88dce730d2328f8a42a4fde0192
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886#discussion_r373188370
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And better document why id3 is there
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -134,25 +162,41 @@ in
+> [...]
+>            resticCmd = "${pkgs.restic}/bin/restic${extraOptions}";
+> +          filesFromTmpFile = "/run/restic-backups-${name}/includes";
+> +          backupPaths = if (backup.dynamicFilesFrom == null)
+> +                        then concatStringsSep " " backup.paths
+> +                        else "--files-from ${filesFromTmpFile}";
+> +          pruneCmd = optional (builtins.length backup.pruneOpts > 0) [
+> +            ( resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts) )
+> +            ( resticCmd + " check" )
 
-In addition, review function signature formatting.
----
- pkgs/development/libraries/imlib2/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+I'm not 100% sure but I think check is not needed when running prune.
+Check https://forum.restic.net/t/should-i-run-restic-check/1227
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index ef535bbd86e8..36b1063531e4 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -1,6 +1,11 @@
--{ stdenv, fetchurl, libjpeg, libtiff, giflib, libpng, bzip2, pkgconfig
--, freetype, libid3tag
--, x11Support ? true, xlibsWrapper ? null }:
-+{ stdenv, fetchurl
-+# Image file formats
-+, libjpeg, libtiff, giflib, libpng, libwebp
-+# imlib2 can load images from ID3 tags.
-+, libid3tag
-+, freetype , bzip2, pkgconfig
-+, x11Support ? true, xlibsWrapper ? null
-+}:
- 
- let
-   inherit (stdenv.lib) optional;
-@@ -14,8 +19,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0v8n3dswx7rxqfd0q03xwc7j2w1mv8lv18rdxv487a1xw5vklfad";
-   };
- 
--  buildInputs = [ libjpeg libtiff giflib libpng bzip2 freetype libid3tag ]
--    ++ optional x11Support xlibsWrapper;
-+  buildInputs = [
-+    libjpeg libtiff giflib libpng libwebp
-+    bzip2 freetype libid3tag
-+  ] ++ optional x11Support xlibsWrapper;
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+but it seems some people might want to run check --read-data from time to time.
