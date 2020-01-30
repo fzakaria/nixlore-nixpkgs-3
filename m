@@ -1,39 +1,25 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] WIP: run shell tests
-Date: Thu, 30 Jan 2020 16:17:29 +0000
-Message-ID: <78876.patch.bec66839d71d@nixpkgs.nixlore.dev>
-In-Reply-To: <78876@nixpkgs.nixlore.dev>
-References: <78876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sympy: 1.5 -> 1.5.1
+Date: Thu, 30 Jan 2020 16:18:44 +0000
+Message-ID: <78866.r350954203@nixpkgs.nixlore.dev>
+In-Reply-To: <78866@nixpkgs.nixlore.dev>
+References: <78866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78876/commits/bec66839d71d59795b1f1fe57513f7ec475d3e92
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78866#pullrequestreview-350954203
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/subunit/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/subunit/default.nix b/pkgs/development/python-modules/subunit/default.nix
-index 03d0b27722ba..21e258bd0b8e 100644
---- a/pkgs/development/python-modules/subunit/default.nix
-+++ b/pkgs/development/python-modules/subunit/default.nix
-@@ -26,9 +26,14 @@ buildPythonPackage {
-   checkPhase = ''
-     # Not very necessary. This test isn't actually currently run
-     substituteInPlace python/iso8601/test_iso8601.py --replace "import iso8601" "import subunit.iso8601 as iso8601"
-+    export SHELL_SHARE=./shell/share/
-+    patchShebangs ./shell/tests/*.sh
-+    # this SHOULD run all tests in python/subunit/tests, but only runs ./shell/tests/*
-+    ${python.interpreter} -m unittest all_tests.py
- 
--    ${python.interpreter} -m unittest all_tests.py # theoretically this should run all tests, but doesn't work. /bin/sh can't source paths
--    pytest --pyargs subunit.tests # This has ~30 fails, most down to some classes missing "option" attribute.
-+    # Use pyargs b/c tests are in site-packages/subunit/tests/...
-+    # This has ~30 fails, most down to some classes missing "option" attribute. Don't know cause of others
-+    pytest --pyargs subunit.tests
-   '';
- 
-   meta = pkgs.subunit.meta;
+For future reference:
+- Its nicer to make cleanups in a separate commit from the update.
+- If you ping me in a commit message github will notify me every time you (or probably someone else) push or force-push that commit to a repository. I didn't know that myself yet. Bit of an annoying feature.
+
+Otherwise LGTM and the nitpick isn't important enough to hold back. Thanks a lot!
+
+Edidt: Waiting for ofBorg before merging.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
