@@ -1,51 +1,55 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dwarf-fortress-packages.unfuck: add 0.47.0.1 release
-Date: Thu, 30 Jan 2020 19:16:54 +0000
-Message-ID: <78901.patch.94834b59695e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dwarf-fortress-packages.dwarf-therapist: 41.0.2 -> 41.1.2
+Date: Thu, 30 Jan 2020 19:16:55 +0000
+Message-ID: <78901.patch.bc4728fd5833@nixpkgs.nixlore.dev>
 In-Reply-To: <78901@nixpkgs.nixlore.dev>
 References: <78901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78901/commits/94834b59695e928cb07e6652504483ab5d1c322e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78901/commits/bc4728fd58336f5754aeba291d36b2e7e852d9ee
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dwarf-fortress/unfuck.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/games/dwarf-fortress/dwarf-therapist/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/unfuck.nix b/pkgs/games/dwarf-fortress/unfuck.nix
-index c4d01b3ff392..0bbc2b649e25 100644
---- a/pkgs/games/dwarf-fortress/unfuck.nix
-+++ b/pkgs/games/dwarf-fortress/unfuck.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub, cmake
- , libGL, libSM, SDL, SDL_image, SDL_ttf, glew, openalSoft
- , ncurses, glib, gtk2, libsndfile, zlib
--, dfVersion
-+, dfVersion, pkg-config
- }:
+diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+index bcef336f342a..388aaefc9606 100644
+--- a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
++++ b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+@@ -3,17 +3,17 @@
  
- with lib;
-@@ -32,6 +32,10 @@ let
-       unfuckRelease = "0.44.12";
-       sha256 = "1kszkb1d1vll8p04ja41nangsaxb5lv4p3xh2jhmsmipfixw7nvz";
-     };
-+    "0.47.01" = {
-+      unfuckRelease = "0.47.01";
-+      sha256 = "11xvb3qh4crdf59pwfwpi73rzm3ysd1r1xp2k1jp7527jmqapk4k";
-+    };
+ stdenv.mkDerivation rec {
+   pname = "dwarf-therapist";
+-  version = "41.0.2";
++  version = "41.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Dwarf-Therapist";
+     repo = "Dwarf-Therapist";
+     rev = "v${version}";
+-    sha256 = "0cvnk1dkszh7q7viv3i1v3ifzv1w0xyz69mifa1cbvbi47z2dh0d";
++    sha256 = "1qyyny2v4wxqs4ar02s8aawaxnkibz5aa5xgjm421k6v04iqxgcl";
    };
  
-   release = if hasAttr dfVersion unfuck-releases
-@@ -54,7 +58,7 @@ stdenv.mkDerivation {
-     "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
-   ];
+-  buildInputs = [ qtbase qtdeclarative ];
+   nativeBuildInputs = [ texlive cmake ninja ];
++  buildInputs = [ qtbase qtdeclarative ];
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [
-     libSM SDL SDL_image SDL_ttf glew openalSoft
-     ncurses gtk2 libsndfile zlib libGL
+   installPhase = if stdenv.isDarwin then ''
+     mkdir -p $out/Applications
+@@ -22,9 +22,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Tool to manage dwarves in a running game of Dwarf Fortress";
+-    maintainers = with maintainers; [ the-kenny abbradar bendlas numinit ];
++    maintainers = with maintainers; [ the-kenny abbradar bendlas numinit jonringer ];
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    homepage = https://github.com/Dwarf-Therapist/Dwarf-Therapist;
++    homepage = "https://github.com/Dwarf-Therapist/Dwarf-Therapist";
+   };
+ }
