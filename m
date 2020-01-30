@@ -1,31 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steem: init at 0.20.6
-Date: Wed, 08 Jan 2020 00:57:43 +0000
-Message-ID: <51197.rc364022823@nixpkgs.nixlore.dev>
-In-Reply-To: <51197.patch.344aa57a13ea@nixpkgs.nixlore.dev>
-References: <51197@nixpkgs.nixlore.dev> <51197.patch.344aa57a13ea@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Bitwarden Client (GUI & CLI) & Server
+Date: Thu, 30 Jan 2020 14:17:45 +0000
+Message-ID: <51212.c580273792@nixpkgs.nixlore.dev>
+In-Reply-To: <51212@nixpkgs.nixlore.dev>
+References: <51212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51197#discussion_r364022823
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51212#issuecomment-580273792
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/steem/default.nix b/pkgs/applications/altcoins/steem/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  revDate = "Wed Oct 24 10:51:32 2018";
-> +  sha256 = "1ylhp74myxy2ixlxrj8pfm0vfby15hzzr85ymwmlc0vba4si6in0";
-> +  fcRev = "EmbeddedInSteemRepo";
-> +  fcRevDate = revDate;
-> +
-> +  pythonJinja = python3.withPackages (pypkgs: [pypkgs.jinja2]);
-> +
-> +in stdenv.mkDerivation {
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-in stdenv.mkDerivation rec {
-```
-
-so you can self reference `version` within the attr set.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/87
