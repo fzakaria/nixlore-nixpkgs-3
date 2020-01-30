@@ -1,51 +1,33 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.subunit: enable tests
-Date: Thu, 30 Jan 2020 16:22:46 +0000
-Message-ID: <78877.patch.c39e4cb61826@nixpkgs.nixlore.dev>
-In-Reply-To: <78877@nixpkgs.nixlore.dev>
-References: <78877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pylatexenc: init at 2.1
+Date: Thu, 30 Jan 2020 16:25:40 +0000
+Message-ID: <78878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78877/commits/c39e4cb618267fa676314bc0b70f059245da7789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78878
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable & run tests built into the subunit package.
----
- pkgs/development/python-modules/subunit/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/subunit/default.nix b/pkgs/development/python-modules/subunit/default.nix
-index eeef94e6c765..3c159412fd79 100644
---- a/pkgs/development/python-modules/subunit/default.nix
-+++ b/pkgs/development/python-modules/subunit/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage
- , pkgs
-+, python
- , testtools
- , testscenarios
- }:
-@@ -9,7 +10,6 @@ buildPythonPackage {
-   src = pkgs.subunit.src;
- 
-   propagatedBuildInputs = [ testtools ];
--  checkInputs = [ testscenarios ];
-   nativeBuildInputs = [ pkgs.pkgconfig ];
-   buildInputs = [ pkgs.check pkgs.cppunit ];
- 
-@@ -17,6 +17,12 @@ buildPythonPackage {
-     sed -i 's/version=VERSION/version="${pkgs.subunit.version}"/' setup.py
-   '';
- 
-+  checkInputs = [ python testscenarios ];
-+  pythonImportsCheck = [ "subunit" ];
-+  checkPhase = ''
-+    ${python.interpreter} all_tests.py
-+  '';
-+
-   meta = pkgs.subunit.meta;
- 
- }
+Add dependency for upcoming qiskit package #78772 @jonringer
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78878
+base-commit: 30a4f9e86959f992df3a970d75214173e3530778
