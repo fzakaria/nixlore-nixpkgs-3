@@ -1,64 +1,18 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.Babel: Fix build with Nix < 2.3. Fixes #75676
-Date: Thu, 30 Jan 2020 03:41:51 +0000
-Message-ID: <78808.patch.ff3fb9f6f6d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Babel: Fix build with Nix < 2.3
+Date: Thu, 30 Jan 2020 03:43:38 +0000
+Message-ID: <78808.c580070072@nixpkgs.nixlore.dev>
 In-Reply-To: <78808@nixpkgs.nixlore.dev>
 References: <78808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78808/commits/ff3fb9f6f6d84d0d074a4732c8a01fd0dd83b0a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78808#issuecomment-580070072
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/Babel/default.nix          | 27 +++++++++++++++----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+I've tested the build against `master` for both
 
-diff --git a/pkgs/development/python-modules/Babel/default.nix b/pkgs/development/python-modules/Babel/default.nix
-index 1aafee5bec49..d700a07b275f 100644
---- a/pkgs/development/python-modules/Babel/default.nix
-+++ b/pkgs/development/python-modules/Babel/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildPythonPackage, fetchPypi, pytz, pytest, freezegun, glibcLocales }:
-+{ stdenv, lib, buildPythonPackage, fetchPypi, fetchpatch, pytz, pytest, freezegun, glibcLocales }:
- 
- buildPythonPackage rec {
-   pname = "Babel";
-@@ -9,14 +9,31 @@ buildPythonPackage rec {
-     sha256 = "e86135ae101e31e2c8ec20a4e0c5220f4eed12487d5cf3f78be7e98d3a57fc28";
-   };
- 
-+  patches = [
-+    # The following 2 patches fix the test suite failing on nix < 2.3 with
-+    # Python < 3 because those nix versions do not run in a pseudoterminal,
-+    # which makes Python 2 not set the default encoding to UTF-8, and the
-+    # Babel code crashes when printing a warning in that case.
-+    # See #75676 and https://github.com/python-babel/babel/pull/691.
-+    # It is important to fix this because otherwise Babel is not buildable
-+    # with older nix versions (e.g. on machines used as --builders).
-+    # TODO: Remove at release > 2.8.0.
-+    (fetchpatch {
-+      name = "Babel-Introduce-invariant-that-invalid_pofile-takes-unicode-line.patch";
-+      url = "https://github.com/python-babel/babel/commit/f4f6653e6aa053724d2c6dc0ee71dcb928013352.patch";
-+      sha256 = "1kyknwn9blspcf9yxmgdiaxdii1dnkblyhcflqwhxyl1mss1dxv5";
-+    })
-+    (fetchpatch {
-+      name = "Babel-Fix-unicode-printing-error-on-Python-2-without-TTY.patch";
-+      url = "https://github.com/python-babel/babel/commit/da7f31143847659b6b74d802618b03438aceb350.patch";
-+      sha256 = "09yny8614knr8ngrrddmqzkxk70am135rccv2ncc6dji4xbqbfln";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ pytz ];
- 
-   checkInputs = [ pytest freezegun ];
- 
--  # Note that a test will fail with an encoding error on Python 2 with Nix < 2.3
--  # due to https://github.com/NixOS/nixpkgs/pull/75676#issuecomment-579008837.
--  # TODO: Remove the above comment when we use a version that includes the fix
--  #       from https://github.com/python-babel/babel/pull/691
-   doCheck = !stdenv.isDarwin;
- 
-   meta = with lib; {
+* `pythonPackages.Babel`
+* `pkgsMusl.pythonPackages.Babel`
