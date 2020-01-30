@@ -1,26 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.5.1 -> 10.6.0
-Date: Thu, 30 Jan 2020 18:41:43 +0000
-Message-ID: <78775.rc373124271@nixpkgs.nixlore.dev>
-In-Reply-To: <78775.rc372679705@nixpkgs.nixlore.dev>
-References: <78775@nixpkgs.nixlore.dev> <78775.rc372679705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.scs: init at 2.1.1
+Date: Thu, 30 Jan 2020 18:42:24 +0000
+Message-ID: <78897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78775#discussion_r373124271
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78897
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-> @@ -64,7 +69,10 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->    nativeBuildInputs =  [ cmake ];
-> -  buildInputs = [ clhep expat zlib libGLU libGL xlibsWrapper libXmu ]
-> +
-> +  # Because you compile against Geant4, it's useful to have all the libs you'd
-> +  # want available
-> +  propagatedBuildInputs = [ clhep expat zlib libGLU libGL xlibsWrapper libXmu findutils ]
+###### Motivation for this change
 
-I must say I'm surprised by what they do in their configuration file. Usually, those are supposed to hold the hardcoded values. Instead, they lookup bunch of dependencies, which, I guess, supposed to be used by the caller. This is strange.
+Add dependency for qiskit (cvxpy's dependency).
+Python interface for C Splitting Cone Solver. C Package in tree at ``lib.science.math.scs``.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78897
+base-commit: 30a4f9e86959f992df3a970d75214173e3530778
