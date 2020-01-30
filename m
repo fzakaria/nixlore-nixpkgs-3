@@ -1,16 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfpc: Fix gstreamer video playback issue #73321
-Date: Thu, 30 Jan 2020 19:07:56 +0000
-Message-ID: <78125.c580406599@nixpkgs.nixlore.dev>
-In-Reply-To: <78125@nixpkgs.nixlore.dev>
-References: <78125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update Haskell package set to LTS 14.21 (plus other fixes)
+Date: Thu, 30 Jan 2020 19:53:03 +0000
+Message-ID: <78380.c580425540@nixpkgs.nixlore.dev>
+In-Reply-To: <78380@nixpkgs.nixlore.dev>
+References: <78380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78125#issuecomment-580406599
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78380#issuecomment-580425540
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KnairdA
-If you are sure that this fixes the problem for you (you confirm that it doesn't work for you without this patch), then let's merge this PR.
+Next week, we will merge https://github.com/NixOS/nixpkgs/pull/78906.
