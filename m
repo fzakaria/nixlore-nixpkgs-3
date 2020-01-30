@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/62] libinput: 1.14.3 -> 1.15.0
-Date: Thu, 30 Jan 2020 23:21:11 +0000
-Message-ID: <78928.patch.7a71a86a031a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/62] poppler: 0.83.0 -> 0.84.0
+Date: Thu, 30 Jan 2020 23:21:12 +0000
+Message-ID: <78928.patch.d1dfbfd8d97c@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/7a71a86a031ace10e868b3577837d070b54e4800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/d1dfbfd8d97c5a36cfcdf2bc26f883437ac3a4e8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libinput/default.nix | 4 ++--
+ pkgs/development/libraries/poppler/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 8d48082e1d9c..5cbf7c9145db 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,11 +27,11 @@ in
- with stdenv.lib;
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index eb1e9ec732ff..f3e33d7616fb 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -12,11 +12,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.14.3";
-+  version = "1.15.0";
+   name = "poppler-${suffix}-${version}";
+-  version = "0.83.0"; # beware: updates often break cups-filters build
++  version = "0.84.0"; # beware: updates often break cups-filters build
  
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/libinput/${pname}-${version}.tar.xz";
--    sha256 = "1dy58j8dvr7ri34bx0lppmh5638m956azgwk501w373hi42kmsqg";
-+    sha256 = "1qa3b2fd4pv8ysf0mgwnyhqv9v48zgy3sy0q3a3vxcmwcvpizgxz";
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "16vr1g5qsqwyxfnyikqw37i04x9zpp45far2x90c7qbijw6nap38";
++    sha256 = "0ccp2gx05cz5y04k5pgbyi4ikyq60nafa7x2yx4aaf1vfkd318f7";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   outputs = [ "out" "dev" ];
