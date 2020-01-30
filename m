@@ -1,33 +1,48 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.science.math.scs: 2.0.2 -> 2.1.1
-Date: Thu, 30 Jan 2020 18:36:48 +0000
-Message-ID: <78896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libraries.science.math.scs: 2.0.2 -> 2.1.1
+Date: Thu, 30 Jan 2020 18:36:49 +0000
+Message-ID: <78896.patch.c13bf84d45c1@nixpkgs.nixlore.dev>
+In-Reply-To: <78896@nixpkgs.nixlore.dev>
+References: <78896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78896/commits/c13bf84d45c1dbc0011d393efd2e4c867016ea01
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add dependency for upcoming qiskit #78772
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78896
-base-commit: bf4169178ec8c9d8c9947ae4ee7f018093a6e77f
+ pkgs/development/libraries/science/math/scs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/scs/default.nix b/pkgs/development/libraries/science/math/scs/default.nix
+index 51a72585c0cf..db808b093fee 100644
+--- a/pkgs/development/libraries/science/math/scs/default.nix
++++ b/pkgs/development/libraries/science/math/scs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "scs";
+-  version = "2.0.2";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cvxgrp";
+     repo = "scs";
+-    rev = "v${version}";
+-    sha256 = "17lbcmcsniqlyzgbzmjipfd0rrk25a8hzh7l5wl2wp1iwsd8c3a9";
++    rev = version;
++    sha256 = "14g5m3lcvrbwpq1bq0liq00jh0gm1947lg3z4jfsp43f6p5alb20";
+   };
+ 
+   # Actually link and add libgfortran to the rpath
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     longDescription = ''
+       Numerical optimization package for solving large-scale convex cone problems
+     '';
+-    homepage = https://github.com/cvxgrp/scs;
++    homepage = "https://github.com/cvxgrp/scs";
+     license = licenses.mit;
+     platforms = platforms.all;
+     maintainers = [ maintainers.bhipple ];
