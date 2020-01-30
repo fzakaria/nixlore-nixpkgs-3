@@ -1,15 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Thu, 30 Jan 2020 15:35:42 +0000
-Message-ID: <78810.c580310265@nixpkgs.nixlore.dev>
-In-Reply-To: <78810@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sympy: 1.5 -> 1.5.1
+Date: Thu, 30 Jan 2020 15:38:50 +0000
+Message-ID: <78866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-580310265
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78866
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But on the other hand we also need to keep nixpkgs usuable. This packages adds 435.2KB of data to nixpkgs that everyone needs to download (Our node-packages.nix is 2.6M with all our packages). I get regularly complaints of people not being able to run `nixpkgs-review` with local evaluation because lack of RAM.
+###### Motivation for this change
+
+Fix core regressions in 1.5. Changelog: https://github.com/sympy/sympy/wiki/Release-Notes-for-1.5.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Cleaned up the meta section a bit
+
+cc @ @timokau @lovek323 @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78866
+base-commit: b5da8e879cbbc850a9010b4b62355840ad08bdce
