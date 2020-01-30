@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixosTests.gnome3: port to python
-Date: Thu, 30 Jan 2020 14:47:06 +0000
-Message-ID: <76157.rc372990874@nixpkgs.nixlore.dev>
-In-Reply-To: <76157.patch.7651fcfe48c7@nixpkgs.nixlore.dev>
-References: <76157@nixpkgs.nixlore.dev> <76157.patch.7651fcfe48c7@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2020 14:56:04 +0000
+Message-ID: <76157.rc372996724@nixpkgs.nixlore.dev>
+In-Reply-To: <76157.rc372990874@nixpkgs.nixlore.dev>
+References: <76157@nixpkgs.nixlore.dev> <76157.rc372990874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76157#discussion_r372990874
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76157#discussion_r372996724
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          machine.wait_until_succeeds(
 > +              "${wmClass} | grep -q 'gnome-terminal-server'"
 
-somehow this output does not match the comment.
+yep, that's a copy and paste error for the comment. Under wayland it's a different wmclass
