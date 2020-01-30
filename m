@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "t184256" <t184256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious "bash: hash: hashing disabled" when activating virtualenv
-Date: Tue, 14 Jan 2020 20:56:04 +0000
-Message-ID: <69396.c574370098@nixpkgs.nixlore.dev>
-In-Reply-To: <69396@nixpkgs.nixlore.dev>
-References: <69396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dash: init at 1.3.0
+Date: Thu, 30 Jan 2020 14:07:53 +0000
+Message-ID: <69110.c580269558@nixpkgs.nixlore.dev>
+In-Reply-To: <69110@nixpkgs.nixlore.dev>
+References: <69110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69396#issuecomment-574370098
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69110#issuecomment-580269558
+X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix has been merged upstream. Lets see where/when it trickles down.
+Seems like it's obsoleted by https://github.com/NixOS/nixpkgs/pull/77837
