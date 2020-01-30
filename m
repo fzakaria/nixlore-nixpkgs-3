@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WiP] gtk-doc: patch the on-line DocBook XSL paths to the local
-Date: Thu, 23 Jan 2020 22:23:39 +0000
-Message-ID: <56504.c577906259@nixpkgs.nixlore.dev>
-In-Reply-To: <56504@nixpkgs.nixlore.dev>
-References: <56504@nixpkgs.nixlore.dev>
+Subject: Re: lightdm can't start a GNOME wayland session
+Date: Thu, 30 Jan 2020 10:54:03 +0000
+Message-ID: <56342.c580197966@nixpkgs.nixlore.dev>
+In-Reply-To: <56342@nixpkgs.nixlore.dev>
+References: <56342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56504#issuecomment-577906259
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56342#issuecomment-580197966
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status on this? If there's no interest anymore we should close this
+LightDM can now start wayland sessions, it needed a patch upstream that I provided
+* https://github.com/NixOS/nixpkgs/commit/2cb421afb977e2be7ca8694996c1fb39200ead03
+
+However it is broken with GNOME still. Haven't had time to debug it.
