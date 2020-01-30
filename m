@@ -1,31 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/62] Staging next
-Date: Thu, 30 Jan 2020 23:21:08 +0000
-Message-ID: <78928@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/62] cppunit: 1.14.0 -> 1.15.0
+Date: Thu, 30 Jan 2020 23:21:09 +0000
+Message-ID: <78928.patch.2fdb7f4f977e@nixpkgs.nixlore.dev>
+In-Reply-To: <78928@nixpkgs.nixlore.dev>
+References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/2fdb7f4f977e33a3d1fe4685fb45f88b58bdf255
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78928
-base-commit: 6ea79d2707e099fc5e35b22b7713a95e80def99d
+ pkgs/development/libraries/cppunit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cppunit/default.nix b/pkgs/development/libraries/cppunit/default.nix
+index 76fd6db18b05..b006b0911f14 100644
+--- a/pkgs/development/libraries/cppunit/default.nix
++++ b/pkgs/development/libraries/cppunit/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cppunit";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchurl {
+     url = "https://dev-www.libreoffice.org/src/${pname}-${version}.tar.gz";
+-    sha256 = "1027cyfx5gsjkdkaf6c2wnjh68882grw8n672018cj3vs9lrhmix";
++    sha256 = "08j9hc11yl07ginsf282pshn6zpy96yhzf7426sfn10f8gdxyq8w";
+   };
+ 
+   meta = with stdenv.lib; {
