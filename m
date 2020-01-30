@@ -1,31 +1,29 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/doc/xfce: claiify where xfce packages are
-Date: Thu, 30 Jan 2020 10:47:10 +0000
-Message-ID: <78839.patch.1687c355e729@nixpkgs.nixlore.dev>
-In-Reply-To: <78839@nixpkgs.nixlore.dev>
-References: <78839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.0.1 -> 3.0.3
+Date: Thu, 30 Jan 2020 10:47:45 +0000
+Message-ID: <78774.r350731620@nixpkgs.nixlore.dev>
+In-Reply-To: <78774@nixpkgs.nixlore.dev>
+References: <78774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78839/commits/1687c355e729b9adef5dcd4c10968104521353d1
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78774#pullrequestreview-350731620
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/xfce.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-index 295a515ea832..a81a327c09b6 100644
---- a/nixos/doc/manual/configuration/xfce.xml
-+++ b/nixos/doc/manual/configuration/xfce.xml
-@@ -28,7 +28,7 @@
-  <para>
-   Some Xfce programs are not installed automatically. To install them manually
-   (system wide), put them into your
--  <xref linkend="opt-environment.systemPackages"/>.
-+  <xref linkend="opt-environment.systemPackages"/> from <literal>pkgs.xfce</literal>.
-  </para>
-  <simplesect xml:id="sec-xfce-thunar-plugins">
-   <title>Thunar Plugins</title>
+All good for me. Thanks for the PR !
+
+Everything builds fine (except for mysql-workbench which is also broken on master)
+
+```
+1 package failed to build:
+mysql-workbench
+
+26 package built:
+gdal grass libLAS mapnik merkaartor openorienteering-mapper perl528Packages.Tirex perl530Packages.Tirex postgresqlPackages.postgis python27Packages.cartopy python27Packages.python-mapnik python27Packages.tilestache python27Packages.worldengine python37Packages.cartopy python37Packages.gdal python37Packages.python-mapnik worldengine-cli python38Packages.cartopy python38Packages.gdal python38Packages.python-mapnik python38Packages.worldengine qgis qgis-unwrapped qlandkartegt qmapshack saga
+```
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
