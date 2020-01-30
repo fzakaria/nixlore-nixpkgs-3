@@ -1,10 +1,12 @@
-From: "kouk" <kouk@users.noreply.github.com>
+From: "Konstantinos Koukopoulos" <koukopoulos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: 1.15.0 -> 1.15.1
-Date: Thu, 30 Jan 2020 08:07:16 +0000
-Message-ID: <78821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: 1.15.0 -> 1.15.1
+Date: Thu, 30 Jan 2020 08:07:17 +0000
+Message-ID: <78821.patch.bd3fd03e654e@nixpkgs.nixlore.dev>
+In-Reply-To: <78821@nixpkgs.nixlore.dev>
+References: <78821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78821/commits/bd3fd03e654e97a75f5ef36df65fc399cadfa09b
 X-GitHub-Login: kouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Upgrade the kops_1_15 attribute of kops to bring in the newest patch release (1.15.1) which includes many important bug fixes.
 Full release notes here: https://github.com/kubernetes/kops/releases/tag/v1.15.1
-
-###### Motivation for this change
-
-The current version lacks a bugfix that was breaking my workflow: https://github.com/kubernetes/kops/pull/8377
-The newest version brings in this bugfix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78821
-base-commit: 23593e42c8d2f3172816fd37213a4fa0e1dca8f0
+ pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index 267f25f8bb58..e3b82152e6fa 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -67,7 +67,7 @@ in rec {
+   };
+ 
+   kops_1_15 = mkKops {
+-    version = "1.15.0";
+-    sha256 = "0sjas8pn0njl767b1y15g7cci2q3kxkxwmgr0wvs7vi3n1s1sf9d";
++    version = "1.15.1";
++    sha256 = "0iq2bqq6zv6sk2psar33c3smnz79rk5v623qx4kr5h47wnqvrfvj";
+   };
+ }
