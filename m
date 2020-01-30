@@ -1,34 +1,66 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: fix bracketed-paste-magic
-Date: Thu, 30 Jan 2020 07:46:32 +0000
-Message-ID: <78819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: fix bracketed-paste-magic
+Date: Thu, 30 Jan 2020 07:46:33 +0000
+Message-ID: <78819.patch.8f5af404d26c@nixpkgs.nixlore.dev>
+In-Reply-To: <78819@nixpkgs.nixlore.dev>
+References: <78819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78819/commits/8f5af404d26c54c238d32e12a007a622c931496e
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix this error (Used putty/kitty):
-`bracketed-paste-magic:zle:47: not enough arguments for -U`
-
-http://www.zsh.org/mla/workers/2019/msg00808.html
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78819
-base-commit: d72905c58b23193c65e5822ff55ef6c5eebba571
+ pkgs/shells/zsh/bracketed-paste-magic.patch | 22 +++++++++++++++++++++
+ pkgs/shells/zsh/default.nix                 |  7 +++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/shells/zsh/bracketed-paste-magic.patch
+
+diff --git a/pkgs/shells/zsh/bracketed-paste-magic.patch b/pkgs/shells/zsh/bracketed-paste-magic.patch
+new file mode 100644
+index 000000000000..f22f6489ce7a
+--- /dev/null
++++ b/pkgs/shells/zsh/bracketed-paste-magic.patch
+@@ -0,0 +1,22 @@
++diff --git a/Functions/Zle/bracketed-paste-magic b/Functions/Zle/bracketed-paste-magic
++index 4baae82..840091b 100644
++--- a/Functions/Zle/bracketed-paste-magic
+++++ b/Functions/Zle/bracketed-paste-magic
++@@ -162,7 +162,7 @@ bracketed-paste-magic() {
++ 
++ 	# There are active widgets.  Reprocess $PASTED as keystrokes.
++ 	NUMERIC=1
++-	zle -U - $PASTED
+++	zle -U - "$PASTED"
++ 
++ 	# Just in case there are active undo widgets
++ 
++@@ -212,7 +212,7 @@ bracketed-paste-magic() {
++     # Arrange to display highlighting if necessary
++     if [[ -z $zle_highlight || -n ${(M)zle_highlight:#paste:*} ]]; then
++ 	zle -R
++-	zle .read-command && zle -U - $KEYS
+++	zle .read-command && zle -U - "$KEYS"
++     fi
++ }
++ 
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 0a26b8a78210..52bd3c71858e 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -18,6 +18,13 @@ stdenv.mkDerivation {
+     sha256 = "1s3yww0mzgvpc48kp0x868mm3gbna42sbgzya0nknj0x5hn2jq3j";
+   };
+ 
++  patches = [
++    # Bracketed-paste-magic error in Putty due to empty $PASTED variable
++    # http://www.zsh.org/mla/workers/2019/msg00808.html
++    # This patch included in the next version
++    ./bracketed-paste-magic.patch
++  ];
++
+   buildInputs = [ ncurses pcre ];
+ 
+   configureFlags = [
