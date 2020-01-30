@@ -1,88 +1,107 @@
 From: "Happy River" <happyriver93@runbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] maintainers: add happy-river
-Date: Thu, 30 Jan 2020 05:17:26 +0000
-Message-ID: <78810.patch.c623b59deb6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] mastodon: add override mechanism for src
+Date: Thu, 30 Jan 2020 05:17:27 +0000
+Message-ID: <78810.patch.13e38e33782b@nixpkgs.nixlore.dev>
 In-Reply-To: <78810@nixpkgs.nixlore.dev>
 References: <78810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810/commits/c623b59deb6ddc7c9f3f187f029d7558ca552d39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810/commits/13e38e33782b3b2b44dd718f3a03d21fb6c111ff
 X-GitHub-Login: happy-river
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix              | 6 ++++++
- nixos/modules/services/web-apps/mastodon.nix | 2 ++
- nixos/tests/mastodon/package-tests.nix       | 2 +-
- nixos/tests/mastodon/webserver.nix           | 2 +-
- pkgs/servers/mastodon/default.nix            | 2 +-
- 5 files changed, 11 insertions(+), 3 deletions(-)
+ pkgs/servers/mastodon/default.nix | 51 ++++++++++++++++++++-----------
+ 1 file changed, 34 insertions(+), 17 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4660b7a1cada..2654fd61874b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3260,6 +3260,12 @@
-     githubId = 4336207;
-     name = "Rohit Goswami";
-   };
-+  happy-river = {
-+    email = "happyriver93@runbox.com";
-+    github = "happy-river";
-+    githubId = 54728477;
-+    name = "Happy River";
-+  };
-   haslersn = {
-     email = "haslersn@fius.informatik.uni-stuttgart.de";
-     github = "haslersn";
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 8085cc3184fb..19a9b30217dd 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -523,4 +523,6 @@ in {
-     users.groups.mastodon = lib.mkIf (cfg.group == "mastodon") { };
-   };
- 
-+  meta.maintainers = with lib.maintainers; [ happy-river ];
-+
- }
-diff --git a/nixos/tests/mastodon/package-tests.nix b/nixos/tests/mastodon/package-tests.nix
-index fd60942d8eb5..ffcb11378d1b 100644
---- a/nixos/tests/mastodon/package-tests.nix
-+++ b/nixos/tests/mastodon/package-tests.nix
-@@ -4,7 +4,7 @@ import ../make-test-python.nix ({ pkgs, ...} :
- {
-   name = "mastodon-package-tests";
-   meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [];
-+    maintainers = [ happy-river ];
-   };
- 
-   nodes = let
-diff --git a/nixos/tests/mastodon/webserver.nix b/nixos/tests/mastodon/webserver.nix
-index 5e8cc57e9592..54b2bf82e47e 100644
---- a/nixos/tests/mastodon/webserver.nix
-+++ b/nixos/tests/mastodon/webserver.nix
-@@ -10,7 +10,7 @@ import ../make-test-python.nix ({ pkgs, ...} : let
- in {
-   name = "mastodon-webserver";
-   meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [];
-+    maintainers = [ happy-river ];
-   };
- 
-   nodes = let
 diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-index b7f1b12a9ad9..e307a4132d28 100644
+index e307a4132d28..1a74acf398a4 100644
 --- a/pkgs/servers/mastodon/default.nix
 +++ b/pkgs/servers/mastodon/default.nix
-@@ -74,6 +74,6 @@ in stdenv.mkDerivation {
-     description = "Self-hosted, globally interconnected microblogging software based on ActivityPub";
-     homepage = "https://joinmastodon.org";
-     license = licenses.agpl3;
--    maintainers = with maintainers; [ petabyteboy ];
-+    maintainers = with maintainers; [ petabyteboy happy-river ];
+@@ -1,27 +1,38 @@
+ { nodejs-slim, mkYarnPackage, fetchFromGitHub, bundlerEnv,
+-  stdenv, yarn, callPackage, imagemagick, ffmpeg, file, ... }:
++  stdenv, yarn, callPackage, imagemagick, ffmpeg, file,
++
++  # Allow building a fork or custom version of Mastodon:
++  pname ? "mastodon",
++  version ? import ./version.nix,
++  srcOverride ? null,
++  dependenciesDir ? ./.,  # Should contain gemset.nix, yarn.nix and package.json.
++
++  ... }:
+ 
+ let
+-  version = import ./version.nix;
+-  src = callPackage ./source-patched.nix {};
++in stdenv.mkDerivation rec {
++  inherit pname version;
++
++  # Using overrideAttrs on src does not build the gems and modules with the overridden src.
++  # Putting the callPackage up in the arguments list also does not work.
++  src = if srcOverride != null then srcOverride else callPackage ./source-patched.nix {};
+ 
+   mastodon-gems = bundlerEnv {
+-    name = "mastodon-gems-${version}";
++    name = "${pname}-gems-${version}";
+     inherit version;
+     gemdir = src;
+-    gemset = ./gemset.nix;
++    gemset = dependenciesDir + "/gemset.nix";
    };
- }
+ 
+   mastodon-js-modules = mkYarnPackage {
+-    pname = "mastodon-modules";
+-    yarnNix = ./yarn.nix;
+-    packageJSON = ./package.json;
+-    inherit src;
+-    inherit version;
++    pname = "${pname}-modules";
++    yarnNix = dependenciesDir + "/yarn.nix";
++    packageJSON = dependenciesDir + "/package.json";
++    inherit src version;
+   };
+ 
+   mastodon-assets = stdenv.mkDerivation {
+-    pname = "mastodon-assets";
++    pname = "${pname}-assets";
+     inherit src version;
+ 
+     buildInputs = [
+@@ -29,7 +40,13 @@ let
+     ];
+ 
+     buildPhase = ''
+-      cp -r ${mastodon-js-modules}/libexec/*/mastodon/node_modules "node_modules"
++      # Support Mastodon forks which don't call themselves 'mastodon' or which
++      # omit the organization name from package.json.
++      if [ "$(ls ${mastodon-js-modules}/libexec/* | grep node_modules)" ]; then
++          cp -r ${mastodon-js-modules}/libexec/*/node_modules node_modules
++      else
++          cp -r ${mastodon-js-modules}/libexec/*/*/node_modules node_modules
++      fi
+       chmod -R u+w node_modules
+       rake assets:precompile
+     '';
+@@ -41,14 +58,14 @@ let
+     '';
+   };
+ 
+-in stdenv.mkDerivation {
+-  pname = "mastodon";
+-  inherit src version;
+-
+   passthru.updateScript = ./update.sh;
+ 
+   buildPhase = ''
+-    ln -s ${mastodon-js-modules}/libexec/*/mastodon/node_modules node_modules
++    if [ "$(ls ${mastodon-js-modules}/libexec/* | grep node_modules)" ]; then
++        ln -s ${mastodon-js-modules}/libexec/*/node_modules node_modules
++    else
++        ln -s ${mastodon-js-modules}/libexec/*/*/node_modules node_modules
++    fi
+     ln -s ${mastodon-assets}/public/assets public/assets
+     ln -s ${mastodon-assets}/public/packs public/packs
+ 
