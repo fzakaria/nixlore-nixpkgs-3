@@ -1,48 +1,18 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libraries.science.math.scs: 2.0.2 -> 2.1.1
-Date: Thu, 30 Jan 2020 18:36:49 +0000
-Message-ID: <78896.patch.c13bf84d45c1@nixpkgs.nixlore.dev>
-In-Reply-To: <78896@nixpkgs.nixlore.dev>
-References: <78896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dino: 2019-10-28 -> 0.1.0
+Date: Thu, 30 Jan 2020 18:37:42 +0000
+Message-ID: <78789.c580393483@nixpkgs.nixlore.dev>
+In-Reply-To: <78789@nixpkgs.nixlore.dev>
+References: <78789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78896/commits/c13bf84d45c1dbc0011d393efd2e4c867016ea01
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78789#issuecomment-580393483
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/scs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Interestingly I didn't run into that about dialog issue. It just shows
+> here. What platform are you running this on?
 
-diff --git a/pkgs/development/libraries/science/math/scs/default.nix b/pkgs/development/libraries/science/math/scs/default.nix
-index 51a72585c0cf..db808b093fee 100644
---- a/pkgs/development/libraries/science/math/scs/default.nix
-+++ b/pkgs/development/libraries/science/math/scs/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scs";
--  version = "2.0.2";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "cvxgrp";
-     repo = "scs";
--    rev = "v${version}";
--    sha256 = "17lbcmcsniqlyzgbzmjipfd0rrk25a8hzh7l5wl2wp1iwsd8c3a9";
-+    rev = version;
-+    sha256 = "14g5m3lcvrbwpq1bq0liq00jh0gm1947lg3z4jfsp43f6p5alb20";
-   };
- 
-   # Actually link and add libgfortran to the rpath
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     longDescription = ''
-       Numerical optimization package for solving large-scale convex cone problems
-     '';
--    homepage = https://github.com/cvxgrp/scs;
-+    homepage = "https://github.com/cvxgrp/scs";
-     license = licenses.mit;
-     platforms = platforms.all;
-     maintainers = [ maintainers.bhipple ];
+NixOS.
