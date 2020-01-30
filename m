@@ -1,87 +1,42 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.discordpy: 1.2.4 -> 1.2.5, enable, add import checks
-Date: Thu, 30 Jan 2020 07:14:36 +0000
-Message-ID: <78814.patch.27582b603550@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] vimPlugins.LanguageClient-neovim: 0.1.155 -> 0.1.156
+Date: Thu, 30 Jan 2020 07:14:37 +0000
+Message-ID: <78814.patch.6dafc78a56e2@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/27582b6035507f7322bec4421a1700c2ae450e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/6dafc78a56e25a2e19130d498217f913a9e14188
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/discordpy/default.nix      | 37 ++++++++++++-------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+ pkgs/misc/vim-plugins/overrides.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
-index b25f0b121567..971b811a221f 100644
---- a/pkgs/development/python-modules/discordpy/default.nix
-+++ b/pkgs/development/python-modules/discordpy/default.nix
-@@ -1,5 +1,5 @@
- { lib
--, fetchPypi
-+, fetchFromGitHub
- , buildPythonPackage
- , pythonOlder
- , withVoice ? true, libopus
-@@ -10,34 +10,45 @@
- 
- buildPythonPackage rec {
-   pname = "discord.py";
--  version = "1.2.4";
-+  version = "1.2.5";
-+  disabled = pythonOlder "3.5.3";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "3e044d84f0bb275d173e2d958cb4a579e525707f90e3e8a15c59901f79e80663";
-+  # only distributes wheels on pypi now
-+  src = fetchFromGitHub {
-+    owner = "Rapptz";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "17l6mlfi9ikqndpmi4pwlvb53g132cycyfm9nzdyiqr96k8ly4ig";
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 6cde4d6695ac..fc3d295e6ee1 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -55,16 +55,16 @@ self: super: {
    };
  
--  propagatedBuildInputs = [ aiohttp websockets pynacl ];
-+  propagatedBuildInputs = [ aiohttp websockets ];
-   patchPhase = ''
-     substituteInPlace "requirements.txt" \
--      --replace "aiohttp>=1.0.0,<1.1.0" "aiohttp"
-+      --replace "aiohttp>=3.3.0,<3.6.0" "aiohttp~=3.3" \
-+      --replace "websockets>=6.0,<7.0" "websockets>=6"
-   '' + lib.optionalString withVoice ''
-     substituteInPlace "discord/opus.py" \
-       --replace "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus.so.0'"
-   '';
+   LanguageClient-neovim = let
+-    version = "0.1.155";
++    version = "0.1.156";
+     LanguageClient-neovim-src = fetchurl {
+       url = "https://github.com/autozimu/LanguageClient-neovim/archive/${version}.tar.gz";
+-      sha256 = "0v9n450iwgvm1d4qwv742bjam3p747cvyrkapkgxy7n1ar8rz50i";
++      sha256 = "0bf2va6lpgw7wqpwpfidijbzphhvw48hyc2b529qv12vwgnd1shq";
+     };
+     LanguageClient-neovim-bin = rustPlatform.buildRustPackage {
+       name = "LanguageClient-neovim-bin";
+       src = LanguageClient-neovim-src;
  
--  disabled = pythonOlder "3.5";
+-      cargoSha256 = "139sj1aq0kr4r4qzhgcn2hb4dyvp5wxjz7bxbm0bbh9bv2pr98jq";
++      cargoSha256 = "1w8g7pxwnjqp9zi47h4lz2mcg5daldsk5z72h8cjj750wng8a82c";
+       buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
  
--  # No tests in archive
-+  # only have integration tests with discord
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "discord"
-+    "discord.file"
-+    "discord.member"
-+    "discord.user"
-+    "discord.state"
-+    "discord.guild"
-+    "discord.webhook"
-+    "discord.ext.commands.bot"
-+  ];
-+
-   meta = {
-     description = "A python wrapper for the Discord API";
-     homepage    = "https://discordpy.rtfd.org/";
-     license     = lib.licenses.mit;
--
--    # discord.py requires websockets<4.0
--    # See https://github.com/Rapptz/discord.py/issues/973
--    broken = true;
-   };
- }
+       # FIXME: Use impure version of CoreFoundation because of missing symbols.
