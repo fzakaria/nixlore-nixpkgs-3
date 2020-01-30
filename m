@@ -1,52 +1,63 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <vn.mcsinyx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] ms-sys: avoid the build timestamp from leaking into the manpage
-Date: Thu, 30 Jan 2020 07:15:05 +0000
-Message-ID: <78814.patch.b0ec8d6d2a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] alure2: init at unstable-2020-01-09
+Date: Thu, 30 Jan 2020 07:15:06 +0000
+Message-ID: <78814.patch.86c0e79add90@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/b0ec8d6d2a1787bf0b73052da6c3f485f610b3a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/86c0e79add90cf54280a9f7f08e8c857f8d4882d
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also proposed upstream as https://sourceforge.net/p/ms-sys/patches/8/
 ---
- pkgs/tools/misc/ms-sys/default.nix                   |  2 ++
- .../ms-sys/manpages-without-build-timestamps.patch   | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch
+ pkgs/development/libraries/alure2/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/alure2/default.nix
 
-diff --git a/pkgs/tools/misc/ms-sys/default.nix b/pkgs/tools/misc/ms-sys/default.nix
-index 2607cf6f300a..0a862834dfb7 100644
---- a/pkgs/tools/misc/ms-sys/default.nix
-+++ b/pkgs/tools/misc/ms-sys/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     url = "mirror://sourceforge/ms-sys/${pname}-${version}.tar.gz";
-     sha256 = "06xqpm2s9cg8fj7a1822wmh3p4arii0sifssazg1gr6i7xg7kbjz";
-   };
-+  # TODO: Remove with next release, see https://sourceforge.net/p/ms-sys/patches/8/
-+  patches = [ ./manpages-without-build-timestamps.patch ];
- 
-   nativeBuildInputs = [ gettext ];
- 
-diff --git a/pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch b/pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch
+diff --git a/pkgs/development/libraries/alure2/default.nix b/pkgs/development/libraries/alure2/default.nix
 new file mode 100644
-index 000000000000..7b031cb34f1a
+index 000000000000..91919873fa63
 --- /dev/null
-+++ b/pkgs/tools/misc/ms-sys/manpages-without-build-timestamps.patch
-@@ -0,0 +1,12 @@
-+diff -u ms-sys-2.6.0/Makefile ms-sys-2.6.0-fixed/Makefile
-+--- ms-sys-2.6.0/Makefile	2015-09-27 20:39:45.000000000 +0200
-++++ ms-sys-2.6.0-fixed/Makefile2020-01-06 16:43:55.181477511 +0100
-+@@ -121,7 +121,7 @@
++++ b/pkgs/development/libraries/alure2/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, cmake, openal, libvorbis, opusfile, libsndfile }:
 +
-+ $(DESTDIR)$(MANDIR)/%: $(MAN)/$(dir $(*D))/$(*F)
-+ 	install -D -m 644 $(MAN)/$(dir $(*D))$(*F) $@
-+-	gzip -f $@
-++	gzip -n -f $@
++stdenv.mkDerivation rec {
++  pname = "alure2";
++  version = "unstable-2020-01-09";
 +
-+ #$(DESTDIR)$(MANDIR)/%: $(MAN)/$(*F)
-+ #	echo t: $<
++  src = fetchFromGitHub {
++    owner = "kcat";
++    repo = "alure";
++    rev = "4b7b58d3f0de444d6f26aa705704deb59145f586";
++    sha256 = "0ds18hhy2wpvx498z5hcpzfqz9i60ixsi0cjihyvk20rf4qy12vg";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ openal libvorbis opusfile libsndfile ];
++
++  meta = with stdenv.lib; {
++    description = "A utility library for OpenAL, providing a C++ API and managing common tasks that include file loading, caching, and streaming";
++    homepage = "https://github.com/kcat/alure";
++    license = licenses.zlib;
++    platforms = platforms.linux;
++    maintainers  = with maintainers; [ McSinyx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87169b5296ce..b8611006fca8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10616,6 +10616,8 @@ in
+ 
+   alure = callPackage ../development/libraries/alure { };
+ 
++  alure2 = callPackage ../development/libraries/alure2 { };
++
+   agg = callPackage ../development/libraries/agg { };
+ 
+   allegro = allegro4;
