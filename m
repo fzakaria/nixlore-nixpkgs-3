@@ -1,27 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
-Date: Thu, 30 Jan 2020 18:34:12 +0000
-Message-ID: <78779.rc373120461@nixpkgs.nixlore.dev>
-In-Reply-To: <78779.patch.74a0d4dc3cc2@nixpkgs.nixlore.dev>
-References: <78779@nixpkgs.nixlore.dev> <78779.patch.74a0d4dc3cc2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ecos: init at 2.0.7.post1
+Date: Thu, 30 Jan 2020 18:36:33 +0000
+Message-ID: <78882.rc373121608@nixpkgs.nixlore.dev>
+In-Reply-To: <78882.patch.36cea1ca64c8@nixpkgs.nixlore.dev>
+References: <78882@nixpkgs.nixlore.dev> <78882.patch.36cea1ca64c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#discussion_r373120461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78882#discussion_r373121608
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +    repo = "cirq";
-> +    rev = "v${version}";
-> +    sha256 = "0lhr2dka7vpz9xd6akxphrcv2b3ni2cgjywpc1r7qpqa5mrq1q7f";
-> +  };
+> +, scipy
+> +  # check inputs
+> +, nose
+> +}:
 > +
-> +  # Cirq 0.6 requires networkx==2.3 only for qiskit dependency/test, force this to avoid networkx version conflicts
-> +  prePatch = ''
-> +    substituteInPlace requirements.txt --replace "networkx==2.3" "networkx"
+> +buildPythonPackage rec {
+> +  pname = "ecos";
+> +  version = "2.0.7.post1";
 
-this will cause a failure likely, network==2.4 introduced a regression where they removed `Digraph.node` attribute
+we should avoid dev releases, if there's an import patch, then I would rather that be facilitated through `patches` and `fetchpatch` of the commits
