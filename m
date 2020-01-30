@@ -1,34 +1,42 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: 1.9.9 -> 1.9.10
-Date: Thu, 30 Jan 2020 09:50:51 +0000
-Message-ID: <78835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: 1.9.9 -> 1.9.10
+Date: Thu, 30 Jan 2020 09:50:52 +0000
+Message-ID: <78835.patch.540818a69262@nixpkgs.nixlore.dev>
+In-Reply-To: <78835@nixpkgs.nixlore.dev>
+References: <78835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78835/commits/540818a6926231a845d707c67716a3587f55e52a
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `go-ethereum` to the latest release.
-- https://github.com/ethereum/go-ethereum/releases/tag/v1.9.10
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78835
-base-commit: 8539d5f48f9de4ba428d2ca6687712db1d9cb2b7
+ pkgs/applications/blockchains/go-ethereum.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
+index 34cfe868c0b3..f7f0aaf603ef 100644
+--- a/pkgs/applications/blockchains/go-ethereum.nix
++++ b/pkgs/applications/blockchains/go-ethereum.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "go-ethereum";
+-  version = "1.9.9";
++  version = "1.9.10";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "00fhqn0b9grqz8iigzbijg7b1va58vccjb15fpy6yfr301z3ib1q";
++    sha256 = "0pm8gfr4g7rbax6vzxv6lklpx83mxghah7fyvpk3jqvm1mq299ln";
+   };
+ 
+-  modSha256 = "1rn1x3qc23wfcx9c61sw1sc6iqwvv2b9pv006lk1az4zbwh09dbm";
++  modSha256 = "0zar9nvx2nk6kyijp8df3y2rzxvg0mccj6b3skhzf8y9c27hvrsg";
+ 
+   subPackages = [
+     "cmd/abigen"
