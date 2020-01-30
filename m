@@ -1,101 +1,37 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/tests/restic.nix: add test
-Date: Thu, 30 Jan 2020 17:10:47 +0000
-Message-ID: <78886.patch.42adda1ec488@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] restic: reference nixos test
+Date: Thu, 30 Jan 2020 17:10:48 +0000
+Message-ID: <78886.patch.447207114fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <78886@nixpkgs.nixlore.dev>
 References: <78886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886/commits/42adda1ec4884e2118d59826f1294d4eadeab642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886/commits/447207114fa11f37b5b51eb8526b9530695b9c83
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/restic.nix    | 63 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 nixos/tests/restic.nix
+ pkgs/tools/backup/restic/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 89426865e1ac..e1ffe22e4b14 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -249,6 +249,7 @@ in
-   radicale = handleTest ./radicale.nix {};
-   redis = handleTest ./redis.nix {};
-   redmine = handleTest ./redmine.nix {};
-+  restic = handleTest ./restic.nix {};
-   roundcube = handleTest ./roundcube.nix {};
-   rspamd = handleTest ./rspamd.nix {};
-   rss2email = handleTest ./rss2email.nix {};
-diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
-new file mode 100644
-index 000000000000..67bb7f1933d6
---- /dev/null
-+++ b/nixos/tests/restic.nix
-@@ -0,0 +1,63 @@
-+import ./make-test-python.nix (
-+  { pkgs, ... }:
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index 26f05d419545..1eb02e9a4834 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
+ 
+ buildGoPackage rec {
+   pname = "restic";
+@@ -18,6 +18,8 @@ buildGoPackage rec {
+     go run build.go
+   '';
+ 
++  passthru.tests.restic = nixosTests.restic;
 +
-+    let
-+      password = "some_password";
-+      repository = "/tmp/restic-backup";
-+      passwordFile = pkgs.writeText "password" "correcthorsebatterystaple";
-+    in
-+      {
-+        name = "restic";
-+
-+        meta = with pkgs.stdenv.lib.maintainers; {
-+          maintainers = [ bbigras ];
-+        };
-+
-+        nodes = {
-+          server =
-+            { ... }:
-+              {
-+                services.restic.backups = {
-+                  remotebackup = {
-+                    inherit repository;
-+                    passwordFile = "${passwordFile}";
-+                    initialize = true;
-+                    paths = [ "/opt" ];
-+                    pruneOpts = [
-+                      "--keep-daily 2"
-+                      "--keep-weekly 1"
-+                      "--keep-monthly 1"
-+                      "--keep-yearly 99"
-+                    ];
-+                  };
-+                };
-+              };
-+        };
-+
-+        testScript = ''
-+          server.start()
-+          server.wait_for_unit("dbus.socket")
-+          server.fail(
-+              "${pkgs.restic}/bin/restic -r ${repository} -p ${passwordFile} snapshots"
-+          )
-+          server.succeed(
-+              "mkdir -p /opt",
-+              "touch /opt/some_file",
-+              "timedatectl set-time '2016-12-13 13:45'",
-+              "systemctl start restic-backups-remotebackup.service",
-+              '${pkgs.restic}/bin/restic -r ${repository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
-+              "timedatectl set-time '2017-12-13 13:45'",
-+              "systemctl start restic-backups-remotebackup.service",
-+              "timedatectl set-time '2018-12-13 13:45'",
-+              "systemctl start restic-backups-remotebackup.service",
-+              "timedatectl set-time '2018-12-14 13:45'",
-+              "systemctl start restic-backups-remotebackup.service",
-+              "timedatectl set-time '2018-12-15 13:45'",
-+              "systemctl start restic-backups-remotebackup.service",
-+              "timedatectl set-time '2018-12-16 13:45'",
-+              "systemctl start restic-backups-remotebackup.service",
-+              '${pkgs.restic}/bin/restic -r ${repository} -p ${passwordFile} snapshots -c | grep -e "^4 snapshot"',
-+          )
-+        '';
-+      }
-+)
+   installPhase = ''
+     mkdir -p \
+       $bin/bin \
