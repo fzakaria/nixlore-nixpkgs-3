@@ -1,33 +1,58 @@
-From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] actkbd: fixed the description of the `services.actkbd.bindings` option
-Date: Thu, 30 Jan 2020 07:14:44 +0000
-Message-ID: <78814.patch.1657acd5d417@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] rx: 0.3.0 -> 0.3.1
+Date: Thu, 30 Jan 2020 07:14:45 +0000
+Message-ID: <78814.patch.df7ed4382cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/1657acd5d417eac96e44b8d670988872192ddc0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/df7ed4382cc1997b93c7178ab249cd73e9cc65c3
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The description referred to `<option>sound.enableMediaKeys</option>`,
-which is actually called `<option>sound.mediaKeys.enable</option>`.
 ---
- nixos/modules/services/hardware/actkbd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/graphics/rx/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/actkbd.nix b/nixos/modules/services/hardware/actkbd.nix
-index 4168140b287a..daa407ca1f0e 100644
---- a/nixos/modules/services/hardware/actkbd.nix
-+++ b/nixos/modules/services/hardware/actkbd.nix
-@@ -83,7 +83,7 @@ in
+diff --git a/pkgs/applications/graphics/rx/default.nix b/pkgs/applications/graphics/rx/default.nix
+index cc5d00d64ecc..f2b56b578b6e 100644
+--- a/pkgs/applications/graphics/rx/default.nix
++++ b/pkgs/applications/graphics/rx/default.nix
+@@ -1,22 +1,22 @@
+ { stdenv, rustPlatform, fetchFromGitHub, makeWrapper
+ , cmake, pkgconfig
+ , xorg ? null
+-, vulkan-loader ? null }:
++, libGL ? null }:
  
-           See <command>actkbd</command> <filename>README</filename> for documentation.
+ with stdenv.lib;
  
--          The example shows a piece of what <option>sound.enableMediaKeys</option> does when enabled.
-+          The example shows a piece of what <option>sound.mediaKeys.enable</option> does when enabled.
-         '';
-       };
+ rustPlatform.buildRustPackage rec {
+   pname = "rx";
+-  version = "0.3.0";
++  version = "0.3.1";
  
+   src = fetchFromGitHub {
+     owner = "cloudhead";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0mhpq9x54d884ydmfv1358sgc4jc7bghfx2y0k7p879hyyxr52v1";
++    sha256 = "1byaxbhd3q49473kcdd52rvn3xq7bmy8bdx3pz0jiw96bclzhcgq";
+   };
+ 
+-  cargoSha256 = "0fnrgijfkvapj1yyy9grnqh2vkciisf029af0gfwyzsxzdi62gg5";
++  cargoSha256 = "173jfjvdag97f6jvfg366hjk9v3cz301cbzpcahy51rbf1cip1w1";
+ 
+   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
+ 
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
+   postInstall = optional stdenv.isLinux ''
+     mkdir -p $out/share/applications
+     cp $src/rx.desktop $out/share/applications
+-    wrapProgram $out/bin/rx --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
++    wrapProgram $out/bin/rx --prefix LD_LIBRARY_PATH : ${libGL}/lib
+   '';
+ 
+   meta = {
