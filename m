@@ -1,42 +1,40 @@
 From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lfe: add message to OTP version assertion
-Date: Thu, 30 Jan 2020 18:27:31 +0000
-Message-ID: <78895.patch.b0cd8806127f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lfe: pin 1.2.1 to R19
+Date: Thu, 30 Jan 2020 18:27:32 +0000
+Message-ID: <78895.patch.99a8a991b471@nixpkgs.nixlore.dev>
 In-Reply-To: <78895@nixpkgs.nixlore.dev>
 References: <78895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78895/commits/b0cd8806127fa30d0f55e60e351dabe945c30688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78895/commits/99a8a991b471bbb2988e71d7999ea804f4d8d080
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/lfe/generic-builder.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lfe/generic-builder.nix b/pkgs/development/interpreters/lfe/generic-builder.nix
-index 6e74229e1e88..5df491e72d3a 100644
---- a/pkgs/development/interpreters/lfe/generic-builder.nix
-+++ b/pkgs/development/interpreters/lfe/generic-builder.nix
-@@ -9,7 +9,7 @@
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2feb885ba5dd..9002d8fbef7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9069,15 +9069,14 @@ in
+   inherit (beam.interpreters)
+     erlang erlangR18 erlangR19 erlangR20 erlangR21 erlangR22
+     erlang_odbc erlang_javac erlang_odbc_javac erlang_nox erlang_basho_R16B02
+-    elixir elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7 elixir_1_6
+-    lfe lfe_1_2;
++    elixir elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7 elixir_1_6;
  
- let
--  inherit (stdenv.lib) getVersion versionAtLeast versions;
-+  inherit (stdenv.lib) assertMsg getVersion versionAtLeast versions;
+   inherit (beam.packages.erlang)
+     rebar rebar3
+     fetchHex beamPackages
+     relxExe;
  
-   mainVersion = versions.major (getVersion erlang);
+-  inherit (beam.packages.erlangR19) cuter;
++  inherit (beam.packages.erlangR19) cuter lfe lfe_1_2;
  
-@@ -25,7 +25,9 @@ let
-   };
+   groovy = callPackage ../development/interpreters/groovy { };
  
- in
--assert versionAtLeast maximumOTPVersion mainVersion;
-+assert (assertMsg (versionAtLeast maximumOTPVersion mainVersion)) ''
-+  LFE ${version} is supported on OTP <=${maximumOTPVersion}, not ${mainVersion}.
-+'';
- 
- buildRebar3 {
-   name = baseName;
