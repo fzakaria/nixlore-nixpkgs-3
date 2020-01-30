@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/62] python: pytest: 5.3.2 -> 5.3.5
-Date: Thu, 30 Jan 2020 23:22:06 +0000
-Message-ID: <78928.patch.c67ea834c167@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/62] python: numpy: 1.18.0 -> 1.18.1
+Date: Thu, 30 Jan 2020 23:22:07 +0000
+Message-ID: <78928.patch.98efcba8df7a@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/c67ea834c1678b919e15e695bee7a16bdd103e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/98efcba8df7aa81f549897d492a69f4d951f3351
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest/default.nix | 4 ++--
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 48b6e89a10ea..bb44cebad914 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -3,7 +3,7 @@
- , atomicwrites, mock, writeText, pathlib2, wcwidth, packaging, isPyPy, python
- }:
- buildPythonPackage rec {
--  version = "5.3.2";
-+  version = "5.3.5";
-   pname = "pytest";
- 
-   disabled = !isPy3k;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index bdd766968851..92bcb131ab19 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -27,13 +27,13 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.18.0";
++  version = "1.18.1";
+   format = "pyproject.toml";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6b571215b5a790f9b41f19f3531c53a45cf6bb8ef2988bc1ff9afb38270b25fa";
-+    sha256 = "0d5fe9189a148acc3c3eb2ac8e1ac0742cb7618c084f3d228baaec0c254b318d";
+     extension = "zip";
+-    sha256 = "a9d72d9abaf65628f0f31bbb573b7d9304e43b1e6bbae43149c17737a42764c4";
++    sha256 = "b6ff59cee96b454516e47e7721098e6ceebef435e3e21ac2d6c3b8b02628eb77";
    };
  
-   checkInputs = [ hypothesis mock ];
+   nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
