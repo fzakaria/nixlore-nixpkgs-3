@@ -1,32 +1,48 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/62] v8: remove duplicate libs, cflags entries
-Date: Thu, 30 Jan 2020 23:21:58 +0000
-Message-ID: <78928.patch.3eb6e3f5ef24@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/62] iproute: 5.4.0 -> 5.5.0
+Date: Thu, 30 Jan 2020 23:21:59 +0000
+Message-ID: <78928.patch.f77edab9c7ba@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/3eb6e3f5ef2409f7a3407a8b286f52c81e8982c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/f77edab9c7baf4e8e5f780f3df199fde09aedaac
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an oversight, and unnecessary in the .pc file.
----
- pkgs/development/libraries/v8/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+"Most of the fixes have been related to single (and json) formatting.
+Thank you to Aya, Jakub, Jiri, and Ron for the work to get devlink
+improved." [0]
 
-diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
-index a02e540173d8..60e856e61dfe 100644
---- a/pkgs/development/libraries/v8/default.nix
-+++ b/pkgs/development/libraries/v8/default.nix
-@@ -121,8 +121,6 @@ stdenv.mkDerivation rec {
-     Version: ${version}
-     Libs: -L$out/lib -lv8 -pthread
-     Cflags: -I$out/include
--    Libs: -L$out/lib -lpulse
--    Cflags: -I$out/include
-     EOF
-   '';
+File changes (additions/removals):
+None
+
+nix path-info -S:
+5.4.0 46705272
+5.5.0 46726136
+
+[0]: https://marc.info/?l=linux-netdev&m=158013364425477
+---
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index b8b46b33e96c..8e753121b7f0 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
  
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.4.0";
++  version = "5.5.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1bl6c3af7wbgi6nqjfm32fkhqh63iphkg2g11f1srifll1ham5zy";
++    sha256 = "0ywg70f98wgfai35jl47xzpjp45a6n7crja4vc8ql85cbi1l7ids";
+   };
+ 
+   preConfigure = ''
