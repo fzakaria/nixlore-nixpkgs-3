@@ -1,48 +1,37 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/62] iproute: 5.4.0 -> 5.5.0
-Date: Thu, 30 Jan 2020 23:21:59 +0000
-Message-ID: <78928.patch.f77edab9c7ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/62] cmake: 3.16.2 -> 3.16.3
+Date: Thu, 30 Jan 2020 23:22:00 +0000
+Message-ID: <78928.patch.6e6615dfcc07@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/f77edab9c7baf4e8e5f780f3df199fde09aedaac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/6e6615dfcc077f1bd580552803286f1e39930f6b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Most of the fixes have been related to single (and json) formatting.
-Thank you to Aya, Jakub, Jiri, and Ron for the work to get devlink
-improved." [0]
-
-File changes (additions/removals):
-None
-
-nix path-info -S:
-5.4.0 46705272
-5.5.0 46726136
-
-[0]: https://marc.info/?l=linux-netdev&m=158013364425477
 ---
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index b8b46b33e96c..8e753121b7f0 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "5.4.0";
-+  version = "5.5.0";
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 93e75a855d3d..33d762dbe92c 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
+           + lib.optionalString useNcurses "-cursesUI"
+           + lib.optionalString withQt5 "-qt5UI"
+           + lib.optionalString useQt4 "-qt4UI";
+-  version = "3.16.2";
++  version = "3.16.3";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1bl6c3af7wbgi6nqjfm32fkhqh63iphkg2g11f1srifll1ham5zy";
-+    sha256 = "0ywg70f98wgfai35jl47xzpjp45a6n7crja4vc8ql85cbi1l7ids";
+     url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+     # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
+-    sha256 = "1ag65ignli58kpmji6gjhj8xw4w1qdr910i99hsvx8hcqrp7h2cc";
++    sha256 = "0s06wrp0jnw2l4yq94skj53hwnz7lqrmhh96sq7w7njkkggickz5";
    };
  
-   preConfigure = ''
+   patches = [
