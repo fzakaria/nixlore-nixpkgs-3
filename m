@@ -1,40 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/62] cups: 2.3.0 -> 2.3.1
-Date: Thu, 30 Jan 2020 23:21:10 +0000
-Message-ID: <78928.patch.84457be75a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/62] libinput: 1.14.3 -> 1.15.0
+Date: Thu, 30 Jan 2020 23:21:11 +0000
+Message-ID: <78928.patch.7a71a86a031a@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/84457be75a8e43bd06d1553caea8b2b621df19d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/7a71a86a031ace10e868b3577837d070b54e4800
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/cups/default.nix | 4 ++--
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index d18829673cc7..6786623fee3e 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   pname = "cups";
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 8d48082e1d9c..5cbf7c9145db 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -27,11 +27,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "libinput";
+-  version = "1.14.3";
++  version = "1.15.0";
  
-   # After 2.2.6, CUPS requires headers only available in macOS 10.12+
--  version = if stdenv.isDarwin then "2.2.6" else "2.3.0";
-+  version = if stdenv.isDarwin then "2.2.6" else "2.3.1";
- 
-   passthru = { inherit version; };
- 
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
-     sha256 = if version == "2.2.6"
-              then "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20"
--             else "19d1jpdpxy0fclq37pchi7ldnw9dssxx3zskcgqai3h0rwlh5bxc";
-+             else "1kkpmj17205j8w9hdff2bfpk6lwdmr3gx0j4r35nhgvya24rvjhv";
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/libinput/${pname}-${version}.tar.xz";
+-    sha256 = "1dy58j8dvr7ri34bx0lppmh5638m956azgwk501w373hi42kmsqg";
++    sha256 = "1qa3b2fd4pv8ysf0mgwnyhqv9v48zgy3sy0q3a3vxcmwcvpizgxz";
    };
  
-   outputs = [ "out" "lib" "dev" "man" ];
+   outputs = [ "bin" "out" "dev" ];
