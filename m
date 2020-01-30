@@ -1,269 +1,88 @@
 From: "Happy River" <happyriver93@runbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] nixos/mastodon: improve descriptions of options
-Date: Thu, 30 Jan 2020 05:17:25 +0000
-Message-ID: <78810.patch.7fcb931c413f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] maintainers: add happy-river
+Date: Thu, 30 Jan 2020 05:17:26 +0000
+Message-ID: <78810.patch.c623b59deb6d@nixpkgs.nixlore.dev>
 In-Reply-To: <78810@nixpkgs.nixlore.dev>
 References: <78810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810/commits/7fcb931c413f3fe8f422cce0847bda05146aa01b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810/commits/c623b59deb6ddc7c9f3f187f029d7558ca552d39
 X-GitHub-Login: happy-river
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/mastodon.nix | 95 ++++++++++++--------
- 1 file changed, 56 insertions(+), 39 deletions(-)
+ maintainers/maintainer-list.nix              | 6 ++++++
+ nixos/modules/services/web-apps/mastodon.nix | 2 ++
+ nixos/tests/mastodon/package-tests.nix       | 2 +-
+ nixos/tests/mastodon/webserver.nix           | 2 +-
+ pkgs/servers/mastodon/default.nix            | 2 +-
+ 5 files changed, 11 insertions(+), 3 deletions(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4660b7a1cada..2654fd61874b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3260,6 +3260,12 @@
+     githubId = 4336207;
+     name = "Rohit Goswami";
+   };
++  happy-river = {
++    email = "happyriver93@runbox.com";
++    github = "happy-river";
++    githubId = 54728477;
++    name = "Happy River";
++  };
+   haslersn = {
+     email = "haslersn@fius.informatik.uni-stuttgart.de";
+     github = "haslersn";
 diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 79f848cdb945..8085cc3184fb 100644
+index 8085cc3184fb..19a9b30217dd 100644
 --- a/nixos/modules/services/web-apps/mastodon.nix
 +++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -51,23 +51,26 @@ in {
+@@ -523,4 +523,6 @@ in {
+     users.groups.mastodon = lib.mkIf (cfg.group == "mastodon") { };
+   };
  
-   options = {
-     services.mastodon = {
--      enable = lib.mkEnableOption "Mastodon federated social network";
-+      enable = lib.mkEnableOption "Mastodon, a federated social network server";
- 
-       configureNginx = lib.mkOption {
-         description = ''
--          Configure nginx as reverse proxy for mastodon
-+          Configure nginx as a reverse proxy for mastodon.
-           Note that this makes some assumptions on your setup, and sets settings that will
-           affect other virtualHosts running on your nginx instance, if any. 
-           Alternatively you can configure a reverse-proxy of your choice to serve these paths:
- 
--          / -> $(nix-instantiate --eval '&lt;nixpkgs&gt;' -A mastodon.outPath)/public
--          / -> 127.0.0.1:{{ webPort }} (if there was no file in the directory above)
--          /system/ -> /var/lib/mastodon/public-system/
--          /api/v1/streaming/ -> 127.0.0.1:{{ streamingPort }}
-+          <code>/ -> $(nix-instantiate --eval '&lt;nixpkgs&gt;' -A mastodon.outPath)/public</code>
++  meta.maintainers = with lib.maintainers; [ happy-river ];
 +
-+          <code>/ -> 127.0.0.1:{{ webPort }} </code>(If there was no file in the directory above.)
-+
-+          <code>/system/ -> /var/lib/mastodon/public-system/</code>
-+
-+          <code>/api/v1/streaming/ -> 127.0.0.1:{{ streamingPort }}</code>
+ }
+diff --git a/nixos/tests/mastodon/package-tests.nix b/nixos/tests/mastodon/package-tests.nix
+index fd60942d8eb5..ffcb11378d1b 100644
+--- a/nixos/tests/mastodon/package-tests.nix
++++ b/nixos/tests/mastodon/package-tests.nix
+@@ -4,7 +4,7 @@ import ../make-test-python.nix ({ pkgs, ...} :
+ {
+   name = "mastodon-package-tests";
+   meta = with pkgs.stdenv.lib.maintainers; {
+-    maintainers = [];
++    maintainers = [ happy-river ];
+   };
  
-           Make sure that websockets are forwarded properly. You might want to set up caching
--          of some requests, take a look at mastodon's provided nginx configuration at
--          https://github.com/tootsuite/mastodon/blob/master/dist/nginx.conf
-+          of some requests. Take a look at mastodon's provided nginx configuration at
-+          <code>https://github.com/tootsuite/mastodon/blob/master/dist/nginx.conf</code>.
-         '';
-         type = lib.types.bool;
-         default = false;
-@@ -93,7 +96,7 @@ in {
+   nodes = let
+diff --git a/nixos/tests/mastodon/webserver.nix b/nixos/tests/mastodon/webserver.nix
+index 5e8cc57e9592..54b2bf82e47e 100644
+--- a/nixos/tests/mastodon/webserver.nix
++++ b/nixos/tests/mastodon/webserver.nix
+@@ -10,7 +10,7 @@ import ../make-test-python.nix ({ pkgs, ...} : let
+ in {
+   name = "mastodon-webserver";
+   meta = with pkgs.stdenv.lib.maintainers; {
+-    maintainers = [];
++    maintainers = [ happy-river ];
+   };
  
-       group = lib.mkOption {
-         description = ''
--          Group under which mastodon runs
-+          Group under which mastodon runs.
-           If it is set to "mastodon", a group will be created.
-         '';
-         type = lib.types.str;
-@@ -101,13 +104,13 @@ in {
-       };
- 
-       streamingPort = lib.mkOption {
--        description = "TCP port used by the mastodon-streaming service";
-+        description = "TCP port used by the mastodon-streaming service.";
-         type = lib.types.port;
-         default = 55000;
-       };
- 
-       webPort = lib.mkOption {
--        description = "TCP port used by the mastodon-web service";
-+        description = "TCP port used by the mastodon-web service.";
-         type = lib.types.port;
-         default = 55001;
-       };
-@@ -120,26 +123,33 @@ in {
- 
-       vapidPublicKeyFile = lib.mkOption {
-         description = ''
--          Path to file containing the public key used for Web Push Voluntary Application Server Identification
--          A keypair can be generated by running
--          cd ${pkgs.mastodon}; bin/rake webpush:generate_keys
-+          Path to file containing the public key used for Web Push
-+          Voluntary Application Server Identification.  A new keypair can
-+          be generated by running:
-+
-+          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake webpush:generate_keys</code>
-+
-+          If <option>mastodon.vapidPrivateKeyFile</option>does not
-+          exist, it and this file will be created with a new keypair.
-         '';
-         default = "/var/lib/mastodon/secrets/vapid-public-key";
-         type = lib.types.str;
-       };
- 
-       localDomain = lib.mkOption {
--        description = "The domain serving your Mastodon instance";
-+        description = "The domain serving your Mastodon instance.";
-         default = "social.example.org";
-         type = lib.types.str;
-       };
- 
-       secretKeyBaseFile = lib.mkOption {
-         description = ''
--          Path to file containing the secret key base
-+          Path to file containing the secret key base.
-+          A new secret key base can be generated by running:
- 
--          Can be generated by running
--          cd $(nix-instantiate --eval '&lt;nixpkgs&gt;' -A mastodon.outPath); bin/rake secret
-+          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake secret</code>
-+
-+          If this file does not exist, it will be created with a new secret key base.
-         '';
-         default = "/var/lib/mastodon/secrets/secret-key-base";
-         type = lib.types.str;
-@@ -147,10 +157,12 @@ in {
- 
-       otpSecretFile = lib.mkOption {
-         description = ''
--          Path to file containing the OTP secret
-+          Path to file containing the OTP secret.
-+          A new OTP secret can be generated by running:
-+
-+          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake secret</code>
- 
--          Can be generated by running
--          cd $(nix-instantiate --eval '&lt;nixpkgs&gt;' -A mastodon.outPath); bin/rake secret
-+          If this file does not exist, it will be created with a new OTP secret.
-         '';
-         default = "/var/lib/mastodon/secrets/otp-secret";
-         type = lib.types.str;
-@@ -158,9 +170,14 @@ in {
- 
-       vapidPrivateKeyFile = lib.mkOption {
-         description = ''
--          Path to file containing the private key used for Web Push Voluntary Application Server Identification
--          A keypair can be generated by running
--          cd ${pkgs.mastodon}; bin/rake webpush:generate_keys
-+          Path to file containing the private key used for Web Push
-+          Voluntary Application Server Identification.  A new keypair can
-+          be generated by running:
-+
-+          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake webpush:generate_keys</code>
-+
-+          If this file does not exist, it will be created with a new
-+          private key.
-         '';
-         default = "/var/lib/mastodon/secrets/vapid-private-key";
-         type = lib.types.str;
-@@ -168,19 +185,19 @@ in {
- 
-       redis = {
-         createLocally = lib.mkOption {
--          description = "Configure local Redis server for Mastodon";
-+          description = "Configure local Redis server for Mastodon.";
-           type = lib.types.bool;
-           default = true;
-         };
- 
-         host = lib.mkOption {
--          description = "Redis host";
-+          description = "Redis host.";
-           type = lib.types.str;
-           default = "127.0.0.1";
-         };
- 
-         port = lib.mkOption {
--          description = "Redis port";
-+          description = "Redis port.";
-           type = lib.types.port;
-           default = 6379;
-         };
-@@ -188,7 +205,7 @@ in {
- 
-       database = {
-         createLocally = lib.mkOption {
--          description = "Configure local PostgreSQL database server for Mastodon";
-+          description = "Configure local PostgreSQL database server for Mastodon.";
-           type = lib.types.bool;
-           default = true;
-         };
-@@ -231,36 +248,36 @@ in {
- 
-       smtp = {
-         createLocally = lib.mkOption {
--          description = "Configure local Postfix SMTP server for Mastodon";
-+          description = "Configure local Postfix SMTP server for Mastodon.";
-           type = lib.types.bool;
-           default = true;
-         };
- 
-         host = lib.mkOption {
--          description = "SMTP host used when sending Emails to users";
-+          description = "SMTP host used when sending emails to users.";
-           type = lib.types.str;
-           default = "127.0.0.1";
-         };
- 
-         port = lib.mkOption {
--          description = "SMTP port used when sending Emails to users";
-+          description = "SMTP port used when sending emails to users.";
-           type = lib.types.port;
-           default = 25;
-         };
- 
-         fromAddress = lib.mkOption {
--          description = ''"From" address used when sending Emails to users'';
-+          description = ''"From" address used when sending Emails to users.'';
-           type = lib.types.str;
-         };
- 
-         user = lib.mkOption {
--          description = "SMTP login name";
-+          description = "SMTP login name.";
-           type = lib.types.str;
-         };
- 
-         passwordFile = lib.mkOption {
-           description = ''
--            Path to file containing the SMTP password
-+            Path to file containing the SMTP password.
-           '';
-           default = "/var/lib/mastodon/secrets/smtp-password";
-           example = "/run/keys/mastodon-smtp-password";
-@@ -271,15 +288,15 @@ in {
-       elasticsearch = {
-         host = lib.mkOption {
-           description = ''
--            Elasticsearch host
--            If it is not null, Elasticsearch full text search will be enabled
-+            Elasticsearch host.
-+            If it is not null, Elasticsearch full text search will be enabled.
-           '';
-           type = lib.types.nullOr lib.types.str;
-           default = null;
-         };
- 
-         port = lib.mkOption {
--          description = "Elasticsearch port";
-+          description = "Elasticsearch port.";
-           type = lib.types.port;
-           default = 9200;
-         };
-@@ -289,7 +306,7 @@ in {
-         type = lib.types.attrs;
-         default = {};
-         description = ''
--          Extra environment variables to pass to all mastodon services
-+          Extra environment variables to pass to all mastodon services.
-         '';
-       };
- 
-@@ -297,7 +314,7 @@ in {
-         type = lib.types.bool;
-         default = true;
-         description = ''
--          Do automatic migrations
-+          Do automatic database migrations.
-         '';
-       };
-     };
+   nodes = let
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index b7f1b12a9ad9..e307a4132d28 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -74,6 +74,6 @@ in stdenv.mkDerivation {
+     description = "Self-hosted, globally interconnected microblogging software based on ActivityPub";
+     homepage = "https://joinmastodon.org";
+     license = licenses.agpl3;
+-    maintainers = with maintainers; [ petabyteboy ];
++    maintainers = with maintainers; [ petabyteboy happy-river ];
+   };
+ }
