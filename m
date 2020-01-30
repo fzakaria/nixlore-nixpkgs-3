@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/62] python: numpy: 1.18.0 -> 1.18.1
-Date: Thu, 30 Jan 2020 23:22:07 +0000
-Message-ID: <78928.patch.98efcba8df7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/62] python: pandas: 0.25.3 -> 1.0.0
+Date: Thu, 30 Jan 2020 23:22:08 +0000
+Message-ID: <78928.patch.1a3a0e818144@nixpkgs.nixlore.dev>
 In-Reply-To: <78928@nixpkgs.nixlore.dev>
 References: <78928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/98efcba8df7aa81f549897d492a69f4d951f3351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78928/commits/1a3a0e818144629b6b3dd8fbe174dc867aabdbf1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy/default.nix | 4 ++--
+ pkgs/development/python-modules/pandas/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index bdd766968851..92bcb131ab19 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -27,13 +27,13 @@ let
-   };
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index fc5841ba796e..c9db6b1169a1 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -30,11 +30,11 @@ let
+ 
  in buildPythonPackage rec {
-   pname = "numpy";
--  version = "1.18.0";
-+  version = "1.18.1";
-   format = "pyproject.toml";
+   pname = "pandas";
+-  version = "0.25.3";
++  version = "1.0.0";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "a9d72d9abaf65628f0f31bbb573b7d9304e43b1e6bbae43149c17737a42764c4";
-+    sha256 = "b6ff59cee96b454516e47e7721098e6ceebef435e3e21ac2d6c3b8b02628eb77";
+-    sha256 = "52da74df8a9c9a103af0a72c9d5fdc8e0183a90884278db7f386b5692a2220a4";
++    sha256 = "3ea6cc86931f57f18b1240572216f09922d91b19ab8a01cf24734394a3db3bec";
    };
  
-   nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
+   checkInputs = [ pytest glibcLocales moto hypothesis ];
