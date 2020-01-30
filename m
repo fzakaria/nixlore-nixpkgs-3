@@ -1,31 +1,40 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbeans: 11.1 -> 11.2
-Date: Thu, 30 Jan 2020 01:53:02 +0000
-Message-ID: <78801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbeans: 11.1 -> 11.2
+Date: Thu, 30 Jan 2020 01:53:03 +0000
+Message-ID: <78801.patch.48e4e1a12ac2@nixpkgs.nixlore.dev>
+In-Reply-To: <78801@nixpkgs.nixlore.dev>
+References: <78801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78801/commits/48e4e1a12ac2081141c34ad18a0de5247e110e60
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78801
-base-commit: 85a9743f135b3687281efc5881baaab8ca2a8e09
+ pkgs/applications/editors/netbeans/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
+index 38b92151b29f..0fddddbaacf5 100644
+--- a/pkgs/applications/editors/netbeans/default.nix
++++ b/pkgs/applications/editors/netbeans/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "11.1";
++  version = "11.2";
+   desktopItem = makeDesktopItem {
+     name = "netbeans";
+     exec = "netbeans";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   inherit version;
+   src = fetchurl {
+     url = "mirror://apache/netbeans/netbeans/${version}/netbeans-${version}-bin.zip";
+-    sha512 = "bb061b9258d524b7b53b3b5ee9aa95111f7a391a5e2c5c0bc949164166af9a03d0cebbde2b47a8853fb765307b4c93ce8389a9c87bef26c92c08cdf446314e4d";
++    sha512 = "d589481808832c4f0391ee1ecb8e18202cebeee8bd844cb4bdbf6125113b41f9138a34c4c2ef1fdf228294ef8c24b242ffec9ba5fdc4f1d288db4a3f19ba1509";
+   };
+ 
+   buildCommand = ''
