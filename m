@@ -1,41 +1,33 @@
-From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] firejail: local profile handling fixed
-Date: Thu, 30 Jan 2020 07:14:33 +0000
-Message-ID: <78814.patch.0778f0aee6d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] krita: set -Wno-deprecated-copy for gcc
+Date: Thu, 30 Jan 2020 07:14:34 +0000
+Message-ID: <78814.patch.66dde827fb85@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/0778f0aee6d703b68a2b1ea0ffe1c4c81b6f4a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/66dde827fb85691b0ea8a734fe5689716517d689
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sed expression wasn't really catching anything (as local profiles are
-included in the provided set of profiles by `include aaa.local` and not by
-`include xx/firejail/aaa.local` as the sed expression used to expect).
-As a result, it was not possible to create local profiles in any
-accessible location. This fix makes it possible to create them in
-`/etc/firejail/` which seems pretty standard.
+This reduces the build log length to fix the build on the Hydra.
 ---
- pkgs/os-specific/linux/firejail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/krita/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 28528f48efb3..8200acf62b7d 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -36,10 +36,10 @@ stdenv.mkDerivation {
-     sed -e "s@/etc/@$out/etc/@g" -e "/chmod u+s/d" -i Makefile
-   '';
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index 52397ac33c4f..3cc4834d756e 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -28,7 +28,8 @@ mkDerivation rec {
+     python3Packages.pyqt5
+   ] ++ lib.optional (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) vc;
  
--  # We need to set the directory for the .local override files back to
-+  # We need to set the directory for the .local override files to
-   # /etc/firejail so we can actually override them
-   postInstall = ''
--    sed -E -e 's@^include (.*)(/firejail/.*.local)$@include /etc\2@g' -i $out/etc/firejail/*.profile
-+    sed -E -e 's@^include (.*.local)$@include /etc/firejail/\1@g' -i $out/etc/firejail/*.profile
-   '';
+-  NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ];
++  NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ]
++    ++ lib.optional stdenv.cc.isGNU "-Wno-deprecated-copy";
  
-   # At high parallelism, the build sometimes fails with:
+   cmakeFlags = [
+     "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
