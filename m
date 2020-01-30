@@ -1,16 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flatpak: Make the tests patch easier to update
-Date: Thu, 30 Jan 2020 00:05:27 +0000
-Message-ID: <78794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers/auto: remove
+Date: Thu, 30 Jan 2020 00:06:27 +0000
+Message-ID: <78583.merged.1580342787@nixpkgs.nixlore.dev>
+In-Reply-To: <78583@nixpkgs.nixlore.dev>
+References: <78583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78794
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78583
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, we need to rewrite almost the whole [patch](https://github.com/NixOS/nixpkgs/blob/7adffb14cd129e919ccba8a7a285d409065d4357/pkgs/development/libraries/flatpak/fix-test-paths.patch#L52-L148) which is annoying and leads to reluctance to update Flatpak. We should try to make the bash code more procedural (e.g. add `get-dependencies : path → [ path ]`) and replace only that.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/78794
+Merged into master as a8ea4f0d33fb655e32a9cd66d6c1e7542d9c536e.
