@@ -1,17 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2003: fix typo
-Date: Thu, 30 Jan 2020 19:15:17 +0000
-Message-ID: <78841.r351074983@nixpkgs.nixlore.dev>
-In-Reply-To: <78841@nixpkgs.nixlore.dev>
-References: <78841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
+Date: Thu, 30 Jan 2020 19:16:32 +0000
+Message-ID: <78779.rc373142139@nixpkgs.nixlore.dev>
+In-Reply-To: <78779.rc373120461@nixpkgs.nixlore.dev>
+References: <78779@nixpkgs.nixlore.dev> <78779.rc373120461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78841#pullrequestreview-351074983
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#discussion_r373142139
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    repo = "cirq";
+> +    rev = "v${version}";
+> +    sha256 = "0lhr2dka7vpz9xd6akxphrcv2b3ni2cgjywpc1r7qpqa5mrq1q7f";
+> +  };
+> +
+> +  # Cirq 0.6 requires networkx==2.3 only for qiskit dependency/test, force this to avoid networkx version conflicts
+> +  prePatch = ''
+> +    substituteInPlace requirements.txt --replace "networkx==2.3" "networkx"
 
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+Per https://github.com/quantumlib/Cirq/issues/2368, the only failure is for qiskit, an optional dependency which isn't imported/tested in this build. Build works locally with networkx >= 2.4
