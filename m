@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dino: 2019-10-28 -> 0.1.0
-Date: Thu, 30 Jan 2020 08:33:09 +0000
-Message-ID: <78789.merged.1580373189@nixpkgs.nixlore.dev>
-In-Reply-To: <78789@nixpkgs.nixlore.dev>
-References: <78789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-helm: 3.0.1 -> 3.0.3 and improve build meta
+Date: Thu, 30 Jan 2020 08:34:36 +0000
+Message-ID: <78796.r350650453@nixpkgs.nixlore.dev>
+In-Reply-To: <78796@nixpkgs.nixlore.dev>
+References: <78796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78789
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78796#pullrequestreview-350650453
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acf3b25ae0cef8b3e937f08318d81fbfd9116d57.
+Approved.
+
+👍 looks good to me
+
+Reviewed-by: edude03 <edude03@users.noreply.github.com>
