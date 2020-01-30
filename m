@@ -1,15 +1,15 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rake: associated Gem is not exposed
-Date: Thu, 30 Jan 2020 22:05:36 +0000
-Message-ID: <78900.c580483530@nixpkgs.nixlore.dev>
-In-Reply-To: <78900@nixpkgs.nixlore.dev>
-References: <78900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-helm: 3.0.1 -> 3.0.3 and improve build meta
+Date: Thu, 30 Jan 2020 22:09:34 +0000
+Message-ID: <78796.c580485064@nixpkgs.nixlore.dev>
+In-Reply-To: <78796@nixpkgs.nixlore.dev>
+References: <78796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78900#issuecomment-580483530
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78796#issuecomment-580485064
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my case, the gemspec is requiring `rake`, so to be able to generate `Gemfile.lock` and `gemset.nix`, I need to have both a ruby with rake as a gem and ability to execute `bundle` and `bundix`.
+@kalbasit thx for the review. Fixed title and dropped `goPackagePath` from legacy go support.
