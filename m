@@ -1,35 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vnstat: 2.4 -> 2.6
-Date: Thu, 30 Jan 2020 17:33:03 +0000
-Message-ID: <78888.patch.44b9f9b55ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <78888@nixpkgs.nixlore.dev>
-References: <78888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
+Date: Thu, 30 Jan 2020 17:33:53 +0000
+Message-ID: <78779.rc373091156@nixpkgs.nixlore.dev>
+In-Reply-To: <78779.patch.74a0d4dc3cc2@nixpkgs.nixlore.dev>
+References: <78779@nixpkgs.nixlore.dev> <78779.patch.74a0d4dc3cc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78888/commits/44b9f9b55ec1212fbde905221a7733c4d7f9b21c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#discussion_r373091156
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/vnstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "cirq";
+> +  version = "0.6.1";
+> +
+> +  disabled = pythonOlder "3.5";
+> +
+> +  # TODO: replace fetchFromGitHub with fetchPypi in future if don't need patching
+> +  # Pypi doesn't host source code for Cirq, only wheels, which doesn't work with requirements patch
 
-diff --git a/pkgs/applications/networking/vnstat/default.nix b/pkgs/applications/networking/vnstat/default.nix
-index acda73b0f091..44b8a955817d 100644
---- a/pkgs/applications/networking/vnstat/default.nix
-+++ b/pkgs/applications/networking/vnstat/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vnstat";
--  version = "2.4";
-+  version = "2.6";
- 
-   src = fetchurl {
--    sha256 = "1amb8l97y6acp9j1xs2da3mdk6hykg6drzsps9im8vfmmfcmk5d0";
-+    sha256 = "1xvzkxkq1sq33r2s4f1967f4gnca4xw411sbapdkx541f856w9w9";
-     url = "https://humdi.net/${pname}/${pname}-${version}.tar.gz";
-   };
- 
+Why would we ever want to replace the source with the wheel then?
