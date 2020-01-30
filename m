@@ -1,33 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rl-2003: fix typo
-Date: Thu, 30 Jan 2020 10:50:37 +0000
-Message-ID: <78841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rl-2003: fix typo
+Date: Thu, 30 Jan 2020 10:50:38 +0000
+Message-ID: <78841.patch.1be8ee98f568@nixpkgs.nixlore.dev>
+In-Reply-To: <78841@nixpkgs.nixlore.dev>
+References: <78841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78841/commits/1be8ee98f5680d1ec18f8e39e543b53b05d8d4bf
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 networkd on your mind 😜️
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78841
-base-commit: 8539d5f48f9de4ba428d2ca6687712db1d9cb2b7
+ nixos/doc/manual/release-notes/rl-2003.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index 67e7c861effe..644d8239170b 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -126,7 +126,7 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
+    <listitem>
+     <para>
+      The <literal>dynamicHosts</literal> option has been removed from the
+-     <link linkend="opt-networking.networkmanager.enable">networkd</link>
++     <link linkend="opt-networking.networkmanager.enable">NetworkManager</link>
+      module. Allowing (multiple) regular users to override host entries
+      affecting the whole system opens up a huge attack vector.
+      There seem to be very rare cases where this might be useful.
