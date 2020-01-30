@@ -1,58 +1,40 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] rx: 0.3.0 -> 0.3.1
-Date: Thu, 30 Jan 2020 07:14:45 +0000
-Message-ID: <78814.patch.df7ed4382cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] sidequest: 0.7.6 -> 0.8.4
+Date: Thu, 30 Jan 2020 07:14:46 +0000
+Message-ID: <78814.patch.a0790fb34550@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/df7ed4382cc1997b93c7178ab249cd73e9cc65c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/a0790fb34550f6a790ec334b518dfa386324b2f2
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/rx/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/sidequest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/rx/default.nix b/pkgs/applications/graphics/rx/default.nix
-index cc5d00d64ecc..f2b56b578b6e 100644
---- a/pkgs/applications/graphics/rx/default.nix
-+++ b/pkgs/applications/graphics/rx/default.nix
-@@ -1,22 +1,22 @@
- { stdenv, rustPlatform, fetchFromGitHub, makeWrapper
- , cmake, pkgconfig
- , xorg ? null
--, vulkan-loader ? null }:
-+, libGL ? null }:
+diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
+index 30aa45c14ffa..7059eeb2a0d5 100644
+--- a/pkgs/applications/misc/sidequest/default.nix
++++ b/pkgs/applications/misc/sidequest/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, buildFHSUserEnv, makeDesktopItem, makeWrapper, atomEnv, libuuid, at-spi2-atk, icu, openssl, zlib }:
+ 	let
+ 		pname = "sidequest";
+-		version = "0.7.6";
++		version = "0.8.4";
  
- with stdenv.lib;
+ 		desktopItem = makeDesktopItem rec {
+ 			name = "SideQuest";
+@@ -16,7 +16,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "rx";
--  version = "0.3.0";
-+  version = "0.3.1";
+ 			src = fetchurl {
+ 				url = "https://github.com/the-expanse/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
+-				sha256 = "1yyba5495ydyyfl62pjd4hbga86k7f2a72ds2j2qzkinngyl14j8";
++				sha256 = "1fiqjzvl7isjn7w6vbbs439pp3bdhw6mnbf8483kvfb0fqhh3vs2";
+ 			};
  
-   src = fetchFromGitHub {
-     owner = "cloudhead";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0mhpq9x54d884ydmfv1358sgc4jc7bghfx2y0k7p879hyyxr52v1";
-+    sha256 = "1byaxbhd3q49473kcdd52rvn3xq7bmy8bdx3pz0jiw96bclzhcgq";
-   };
- 
--  cargoSha256 = "0fnrgijfkvapj1yyy9grnqh2vkciisf029af0gfwyzsxzdi62gg5";
-+  cargoSha256 = "173jfjvdag97f6jvfg366hjk9v3cz301cbzpcahy51rbf1cip1w1";
- 
-   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
- 
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
-   postInstall = optional stdenv.isLinux ''
-     mkdir -p $out/share/applications
-     cp $src/rx.desktop $out/share/applications
--    wrapProgram $out/bin/rx --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
-+    wrapProgram $out/bin/rx --prefix LD_LIBRARY_PATH : ${libGL}/lib
-   '';
- 
-   meta = {
+ 			buildInputs = [ makeWrapper ];
