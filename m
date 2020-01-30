@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scid-vs-pc: 4.20 -> 4.21
-Date: Thu, 30 Jan 2020 07:45:38 +0000
-Message-ID: <78818.patch.a56d7151938a@nixpkgs.nixlore.dev>
-In-Reply-To: <78818@nixpkgs.nixlore.dev>
-References: <78818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: fix bracketed-paste-magic
+Date: Thu, 30 Jan 2020 07:46:32 +0000
+Message-ID: <78819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78818/commits/a56d7151938aae7c5061fdedc8c513e3e69f824e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78819
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/scid-vs-pc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix this error (Used putty/kitty):
+`bracketed-paste-magic:zle:47: not enough arguments for -U`
 
-diff --git a/pkgs/games/scid-vs-pc/default.nix b/pkgs/games/scid-vs-pc/default.nix
-index 345ce33fca0a..c04381530528 100644
---- a/pkgs/games/scid-vs-pc/default.nix
-+++ b/pkgs/games/scid-vs-pc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scid-vs-pc";
--  version = "4.20";
-+  version = "4.21";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/scidvspc/scid_vs_pc-${version}.tgz";
--    sha256 = "1mpardcxp5hsmhyla1cjqf4aalacs3v6xkf1zyjz16g1m3gh05lm";
-+    sha256 = "1lsm5s2hlhqbmwm6f38jlg2kc4j6lwp86lg6z3w6nc3jibzgvsay";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+http://www.zsh.org/mla/workers/2019/msg00808.html
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78819
+base-commit: d72905c58b23193c65e5822ff55ef6c5eebba571
