@@ -1,15 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [wip] nixos/lsb.nix: init
-Date: Thu, 30 Jan 2020 16:08:23 +0000
-Message-ID: <78798.c580327266@nixpkgs.nixlore.dev>
-In-Reply-To: <78798@nixpkgs.nixlore.dev>
-References: <78798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.docloud: init at 1.0.375
+Date: Thu, 30 Jan 2020 16:08:42 +0000
+Message-ID: <78874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78798#issuecomment-580327266
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78874
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`LD_LIBRARY_PATH` is much worse than `PATH` since it overrules the libraries applications were linked against (through `DT_RUNPATH` ELF header). And we do criticize setting global `PATH` for dependencies: wrapper or, better, patch is preferred for that whenever possible.
+###### Motivation for this change
+
+Add sub-dependency for upcoming package qiskit-aqua #78772 @jonringer
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78874
+base-commit: 30a4f9e86959f992df3a970d75214173e3530778
