@@ -1,33 +1,38 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scc: 2.10.1 -> 2.11.0
-Date: Thu, 30 Jan 2020 01:43:43 +0000
-Message-ID: <78800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scc: 2.10.1 -> 2.11.0
+Date: Thu, 30 Jan 2020 01:43:44 +0000
+Message-ID: <78800.patch.187eefb7d884@nixpkgs.nixlore.dev>
+In-Reply-To: <78800@nixpkgs.nixlore.dev>
+References: <78800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78800/commits/187eefb7d88486a001865ccf70be002d3525dc59
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `scc`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78800
-base-commit: 85a9743f135b3687281efc5881baaab8ca2a8e09
+ pkgs/development/tools/misc/scc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/scc/default.nix b/pkgs/development/tools/misc/scc/default.nix
+index 47a914823273..7a6a060464e1 100644
+--- a/pkgs/development/tools/misc/scc/default.nix
++++ b/pkgs/development/tools/misc/scc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "scc";
+-  version = "2.10.1";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "boyter";
+     repo = "scc";
+     rev = "v${version}";
+-    sha256 = "1g55aahr8j93jc1k2zgpnyxgp7ddn5137vjf8dafsmqp4m2qjq6g";
++    sha256 = "1wk6s9ga9rkywgqys960s6fz4agwzh3ac2l6cpcr7kca4379s28k";
+   };
+ 
+   goPackagePath = "github.com/boyter/scc";
