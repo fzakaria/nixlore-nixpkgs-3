@@ -1,21 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Thu, 30 Jan 2020 10:10:09 +0000
-Message-ID: <78810.c580181001@nixpkgs.nixlore.dev>
-In-Reply-To: <78810@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.untangle: init at 1.1.1
+Date: Thu, 30 Jan 2020 10:15:15 +0000
+Message-ID: <78693.rc372862604@nixpkgs.nixlore.dev>
+In-Reply-To: <78693.rc372479997@nixpkgs.nixlore.dev>
+References: <78693@nixpkgs.nixlore.dev> <78693.rc372479997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-580181001
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78693#discussion_r372862604
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey. This looks good to me. Is it feasible though to add mastodons npm packages to
-> our node-packages set though? We are already doing this for other packages like lumo or iosevka:
-> 
-> https://github.com/NixOS/nixpkgs/blob/8539d5f48f9de4ba428d2ca6687712db1d9cb2b7/pkgs/development/node-packages/node-packages-v10.json#L80
+> diff --git a/pkgs/development/python-modules/untangle/default.nix b/pkgs/development/python-modules/untangle/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +  pname = "untangle";
+> +  version = "1.1.1";
+> +  
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "e7cfa1ad57707e6b74cfea8b9fc50f7cbe9bbaf18401cc9d72192002bcd80bcb";
+> +  };
+> +
 
-Afaik there are no official user-targeted mastodon npm packages. The webapp itself is not an npm package either, but it is exposed as a nix derivation in the nixpkgs attrset (as pkgs.mastodon.mastodon-assets). The yarn/npm dependencies used to build the client are exposed at pkgs.mastodon.mastodon-js-modules.
-What would be the use case for exposing the build deps, which are not user-targeted, in node-packages?
+Good point, did not see that tests were simply omitted.
+Let me review my other PRs as well and update accordingly.
