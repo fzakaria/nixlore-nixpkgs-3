@@ -1,26 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package MaryTTS
-Date: Thu, 30 Jan 2020 21:31:25 +0000
-Message-ID: <78919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Restic fixes: pruning, process substitution (take 2)
+Date: Thu, 30 Jan 2020 21:34:39 +0000
+Message-ID: <78886.c580470706@nixpkgs.nixlore.dev>
+In-Reply-To: <78886@nixpkgs.nixlore.dev>
+References: <78886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78919
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886#issuecomment-580470706
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-open-source, multilingual text-to-speech synthesis system :tada: written in pure java ☕ 
+I have a nixos test for the prune part: https://github.com/bbigras/nixpkgs/commit/a772ab6debcf1aa7be4ebe18307c1dfd8f27b382
 
-Support for it was recently added to speechd: #78918 
-
-**Metadata**
-
-* homepage URL: http://mary.dfki.de/
-* source URL: https://github.com/marytts/marytts/releases
-* license: lgpl3Plus
-* platforms: :woman_shrugging:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/78919
+Feel free to include it in this PR, otherwise I'll try to get it merged later.
