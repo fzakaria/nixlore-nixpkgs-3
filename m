@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetgen: 1.5.0 -> 1.5.1
-Date: Thu, 30 Jan 2020 12:47:56 +0000
-Message-ID: <78849.patch.53706054ba3c@nixpkgs.nixlore.dev>
-In-Reply-To: <78849@nixpkgs.nixlore.dev>
-References: <78849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [wip] nixos/lsb.nix: init
+Date: Thu, 30 Jan 2020 12:57:01 +0000
+Message-ID: <78798.c580240123@nixpkgs.nixlore.dev>
+In-Reply-To: <78798@nixpkgs.nixlore.dev>
+References: <78798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78849/commits/53706054ba3ca27a25cbcceb8aa6bce2e39092f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78798#issuecomment-580240123
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/geometry/tetgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closing this for the reasons @Infinisil stated. It's fundamentally incompatible with the NixOS approach. If we bring back /lib etc., then what really is the point of running NixOS rather than a conventional Linux distribution? I realize this module can be very useful as a quick fix for getting 3rd party binaries to work, but it should be provided in NUR or as a flake. If it's in the NixOS base distribution it implies that this is an endorsed mechanism which it really shouldn't be.
 
-diff --git a/pkgs/applications/science/geometry/tetgen/default.nix b/pkgs/applications/science/geometry/tetgen/default.nix
-index 7be0103304a4..0d3a7cc2bc23 100644
---- a/pkgs/applications/science/geometry/tetgen/default.nix
-+++ b/pkgs/applications/science/geometry/tetgen/default.nix
-@@ -1,13 +1,13 @@
- {stdenv, fetchurl}: 
- 
--let version = "1.5.0"; in
-+let version = "1.5.1"; in
- stdenv.mkDerivation {
-   pname = "tetgen";
-   inherit version;
- 
-   src = fetchurl {
-     url = "http://wias-berlin.de/software/tetgen/1.5/src/tetgen${version}.tar.gz";
--    sha256 = "1www3x2r6r7pck43ismlwy82x0j6xj2qiwvfs2pn687gsmhlh4ad";
-+    sha256 = "0l5q066crs4cjj7qr0r2gnz8ajkgighngwglr1201h77lcs48sp4";
-   };
- 
-   installPhase = ''
+Also, the option `enableDesktop` ("add extra desktop libraries like gtk & qt") is extremely open-ended: there is no way that this module would not quickly acquire dozens of other options to manage the set of impure packages.
