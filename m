@@ -1,13 +1,13 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] nixos/mailman: lots of big improvements
-Date: Thu, 30 Jan 2020 18:16:05 +0000
-Message-ID: <77444.rc373111510@nixpkgs.nixlore.dev>
-In-Reply-To: <77444.patch.360c252e8f84@nixpkgs.nixlore.dev>
-References: <77444@nixpkgs.nixlore.dev> <77444.patch.360c252e8f84@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2020 18:28:08 +0000
+Message-ID: <77444.rc373117469@nixpkgs.nixlore.dev>
+In-Reply-To: <77444.rc373111510@nixpkgs.nixlore.dev>
+References: <77444@nixpkgs.nixlore.dev> <77444.rc373111510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77444#discussion_r373111510
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77444#discussion_r373117469
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +           stored in the world-readable Nix store, which was a
 > +           security vulnerability.  A new Hyperkitty will be generated
 
-A new Hyperkitty will be generated, or a new Hyperkitty API key?
+Fixed. :)
