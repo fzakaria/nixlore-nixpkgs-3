@@ -1,26 +1,25 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libarchive: link to zstd (split zstd output)
-Date: Thu, 30 Jan 2020 23:34:41 +0000
-Message-ID: <78910.rc373250452@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2020 23:36:47 +0000
+Message-ID: <78910.rc373251104@nixpkgs.nixlore.dev>
 In-Reply-To: <78910.patch.414da94fedd8@nixpkgs.nixlore.dev>
 References: <78910@nixpkgs.nixlore.dev> <78910.patch.414da94fedd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78910#discussion_r373250452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78910#discussion_r373251104
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
-> @@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ pkgconfig autoreconfHook ];
->    buildInputs = [ sharutils zlib bzip2 openssl xz lzo ]
->      ++ stdenv.lib.optionals stdenv.isLinux [ e2fsprogs attr acl ]
-> -    ++ stdenv.lib.optional xarSupport libxml2;
-> +    ++ stdenv.lib.optional xarSupport libxml2
-> +    ++ stdenv.lib.optionals (zstd != null) [ zstd ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9915,7 +9915,10 @@ in
+>  
+>    cmake_2_8 = callPackage ../development/tools/build-managers/cmake/2.8.nix { };
+>  
+> -  cmake = libsForQt5.callPackage ../development/tools/build-managers/cmake { };
+> +  cmake = libsForQt5.callPackage ../development/tools/build-managers/cmake {
+> +    # circular dependency
+> +    libarchive = libarchive.override { zstd = null; };
 
-```suggestion
-    ++ stdenv.lib.optional (zstd != null) zstd;
-```
+Do you think it’s at all likely that somebody might want to use CMake with zstd? If so, you could instead pass zstd a custom CMake with no zstd support, and leave the cmake attribute pointing to one with zstd enabled. I doubt any of this takes very long to compile.
