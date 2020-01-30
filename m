@@ -1,48 +1,15 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] nixos/wpa_supplicant: fix #61391
-Date: Thu, 30 Jan 2020 07:15:19 +0000
-Message-ID: <78814.patch.bbd6d219e4be@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] Merge pull request #76861 from Infinisil/paths-as-submodules
+Date: Thu, 30 Jan 2020 07:15:20 +0000
+Message-ID: <78814.patch.9884cb3ed004@nixpkgs.nixlore.dev>
 In-Reply-To: <78814@nixpkgs.nixlore.dev>
 References: <78814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/bbd6d219e4be16f9746ba587c4c0a37ee354c57b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/9884cb3ed004984696a64915849afe175ac5c597
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wpa_supplicant.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 8f05c3949fba..de0f11595a94 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -233,6 +233,7 @@ in {
-       path = [ pkgs.wpa_supplicant ];
- 
-       script = ''
-+        iface_args="-s -u -D${cfg.driver} -c ${configFile}"
-         ${if ifaces == [] then ''
-           for i in $(cd /sys/class/net && echo *); do
-             DEVTYPE=
-@@ -240,14 +241,14 @@ in {
-             if [ -e "$UEVENT_PATH" ]; then
-               source "$UEVENT_PATH"
-               if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
--                ifaces="$ifaces''${ifaces:+ -N} -i$i"
-+                args+="''${args:+ -N} -i$i $iface_args"
-               fi
-             fi
-           done
-         '' else ''
--          ifaces="${concatStringsSep " -N " (map (i: "-i${i}") ifaces)}"
-+          args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
-         ''}
--        exec wpa_supplicant -s -u -D${cfg.driver} -c ${configFile} $ifaces
-+        exec wpa_supplicant $args
-       '';
-     };
- 
+[nixlore: commit 9884cb3ed004984696a64915849afe175ac5c597 is a merge and has no patch of its own.]
