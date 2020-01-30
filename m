@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uftp: 4.10 -> 4.10.1
-Date: Thu, 30 Jan 2020 15:59:17 +0000
-Message-ID: <78870.patch.8bbe9bbfe89a@nixpkgs.nixlore.dev>
-In-Reply-To: <78870@nixpkgs.nixlore.dev>
-References: <78870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcint: init at 3.0.19
+Date: Thu, 30 Jan 2020 16:00:24 +0000
+Message-ID: <78871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78870/commits/8bbe9bbfe89a4d299dfb90720c27b8152e4e33c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78871
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/uftp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/uftp/default.nix b/pkgs/servers/uftp/default.nix
-index 0dfec772a188..13e7fb7b93b6 100644
---- a/pkgs/servers/uftp/default.nix
-+++ b/pkgs/servers/uftp/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "uftp";
--  version = "4.10";
-+  version = "4.10.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/uftp-multicast/source-tar/uftp-${version}.tar.gz";
--    sha256 = "14pjhc8a8fgm5cyy93r693nrjinaps6642v00jpwrjf7h2p8mfli";
-+    sha256 = "1xi2cvn1lxk1h1kilmjiq8ybxln3rrh6m5cd340zg20vpzz56cwh";
-   };
- 
-   buildInputs = [ openssl ];
+Add dependency for upcoming qiskit-terra package #78772
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78871
+base-commit: 30a4f9e86959f992df3a970d75214173e3530778
