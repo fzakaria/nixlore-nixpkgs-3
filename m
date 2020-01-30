@@ -1,16 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox missing Narrate feature
-Date: Thu, 30 Jan 2020 16:37:00 +0000
-Message-ID: <78880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: store all paths passed in final layer
+Date: Thu, 30 Jan 2020 16:40:26 +0000
+Message-ID: <78786.c580342506@nixpkgs.nixlore.dev>
+In-Reply-To: <78786@nixpkgs.nixlore.dev>
+References: <78786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78880
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78786#issuecomment-580342506
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When opening a web page in reader mode, there is supposed to be [Narrate button](https://support.mozilla.org/en-US/kb/firefox-reader-view-clutter-free-web-pages#w_modify-reader-view-settings) but I see no such thing. I tried installing `speechd` but that does not seem to be enough. Maybe https://github.com/NixOS/nixpkgs/issues/39500 is needed?
+@nlewo 
+> The test is not working as expected.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/78880
+How is it not working as expected? It builds an image with 3 layers: the first is the layer with `glibc`, the second layer has both `bash` and `hello`, the third layer is the "customization" layer. 
+
+That's exactly what I expected it to produce when I wrote the test. Were your expectations different?
