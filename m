@@ -1,38 +1,20 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python27Packages.sqlmap: 1.3.12 -> 1.4
-Date: Thu, 30 Jan 2020 11:41:48 +0000
-Message-ID: <78836.r350761104@nixpkgs.nixlore.dev>
-In-Reply-To: <78836@nixpkgs.nixlore.dev>
-References: <78836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vulkan: 1.1 -> 1.2
+Date: Thu, 30 Jan 2020 11:52:10 +0000
+Message-ID: <78746.c580217721@nixpkgs.nixlore.dev>
+In-Reply-To: <78746@nixpkgs.nixlore.dev>
+References: <78746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78836#pullrequestreview-350761104
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78746#issuecomment-580217721
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/NixOS/nixpkgs/pull/78746
+3 package failed to build:
+libretro.atari800 libretro.hatari libretro.play
 
-Fails with this error when run:
-```
-Traceback (most recent call last):
-  File "/nix/store/pngmk1pn5fp52bynm73c6ysn4d9ms0am-python3.7-sqlmap-1.4/lib/python3.7/site-packages/sqlmap/thirdparty/magic/magic.py", line 115, in <module>
-    libmagic = ctypes.CDLL(dll)
-  File "/nix/store/aw85aijllnc5spk2fqbivygrhx6x7411-python3-3.7.6/lib/python3.7/ctypes/__init__.py", line 364, in __init__
-    self._handle = _dlopen(self._name, mode)
-OSError: libmagic.so.1: cannot open shared object file: No such file or directory
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/nix/store/pngmk1pn5fp52bynm73c6ysn4d9ms0am-python3.7-sqlmap-1.4/bin/.sqlmap-wrapped", line 6, in <module>
-    from sqlmap.sqlmap import main
-  File "/nix/store/pngmk1pn5fp52bynm73c6ysn4d9ms0am-python3.7-sqlmap-1.4/lib/python3.7/site-packages/sqlmap/sqlmap.py", line 44, in <module>
-    from lib.core.common import banner
-  File "/nix/store/pngmk1pn5fp52bynm73c6ysn4d9ms0am-python3.7-sqlmap-1.4/lib/python3.7/site-packages/sqlmap/lib/core/common.py", line 189, in <module>
-    from thirdparty.magic import magic
-  File "/nix/store/pngmk1pn5fp52bynm73c6ysn4d9ms0am-python3.7-sqlmap-1.4/lib/python3.7/site-packages/sqlmap/thirdparty/magic/magic.py", line 116, in <module>
-    except WindowsError:
-NameError: name 'WindowsError' is not defined
-```
+101 package built:
+celluloid curseradio deepin.dde-file-manager deepin.deepin-movie-reborn deepin.startdde dolphinEmuMaster glslang kodiPlugins.steam-launcher libplacebo libretro._4do libretro.beetle-gba libretro.beetle-lynx libretro.beetle-ngp libretro.beetle-pce-fast libretro.beetle-pcfx libretro.beetle-psx libretro.beetle-saturn libretro.beetle-snes libretro.beetle-supergrafx libretro.beetle-vb libretro.beetle-wswan libretro.bluemsx libretro.bsnes-mercury libretro.desmume libretro.desmume2015 libretro.dolphin libretro.dosbox libretro.fba libretro.fceumm libretro.flycast libretro.gambatte libretro.genesis-plus-gx libretro.gpsp libretro.handy libretro.higan-sfc libretro.mame libretro.mame2000 libretro.mame2003 libretro.mame2003-plus libretro.mame2010 libretro.mame2015 libretro.mame2016 libretro.mesen libretro.mgba libretro.mupen64plus libretro.nestopia libretro.o2em libretro.parallel-n64 libretro.pcsx_rearmed libretro.picodrive libretro.ppsspp libretro.prboom libretro.prosystem libretro.quicknes libretro.scummvm libretro.snes9x libretro.snes9x2002 libretro.snes9x2005 libretro.snes9x2010 libretro.stella libretro.vba-m libretro.vba-next libretro.vecx libretro.virtualjaguar libretro.yabause linux-steam-integration lutris lutris-free lutris-unwrapped minitube mpc-qt mpv mpv-with-scripts openxr-loader pipelight playonlinux plex-media-player python37Packages.mpv python38Packages.mpv renderdoc retroarch retroarchBare rpcs3 shaderc steam steam-run steam-run-native steamcmd vkquake vulkan-headers vulkan-loader vulkan-tools vulkan-validation-layers wine wine-staging winePackages.base winePackages.staging wineWowPackages.base wineWowPackages.full wineWowPackages.staging winetricks
