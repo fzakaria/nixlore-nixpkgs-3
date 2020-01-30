@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tpm2: init
-Date: Thu, 30 Jan 2020 13:17:00 +0000
-Message-ID: <72029.rc372940587@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2020 13:28:20 +0000
+Message-ID: <72029.rc372946077@nixpkgs.nixlore.dev>
 In-Reply-To: <72029.rc369202534@nixpkgs.nixlore.dev>
 References: <72029@nixpkgs.nixlore.dev> <72029.rc369202534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#discussion_r372940587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#discussion_r372946077
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          librarySymlink = lib.mkOption {
 > +            description = "symlink the tpm2-pkcs11 shared library to /run/libtpm2_pkcs11.so";
 
-Hmm I see. Okay then I think we can put this library into `environment.systemPackages` such that it's exposed at `/run/current-system/sw/lib/libtmp2_pkcs11.so`, and then drop the `librarySymlink` option because there shouldn't be a problem with always having it.
+Make sure to use `lib.getLib pkgs.tpm2-pkcs11` (see https://github.com/NixOS/nixpkgs/pull/72374#discussion_r372945734)
