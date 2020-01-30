@@ -1,44 +1,85 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/azure: improve azure module, add new maintainer scripts/examples/demo
-Date: Thu, 30 Jan 2020 08:50:34 +0000
-Message-ID: <78827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/azure: add diskSize module option
+Date: Thu, 30 Jan 2020 08:50:35 +0000
+Message-ID: <78827.patch.ce745e3de420@nixpkgs.nixlore.dev>
+In-Reply-To: <78827@nixpkgs.nixlore.dev>
+References: <78827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827/commits/ce745e3de42049b2197b727d404f96fa22cd1605
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-This is the result of various attempts to improve the Azure support in nixpkgs.
-In particular:
-* add a `diskSize` option
-* enable `boot.growPartition` so that `/` is expanded when it boots in Azure
-* add a pair of scripts that make it easy to see how to:
-   1. build a custom image and upload it as a disk, then create a re-usable image from it
-   2. boot a VM from the image
-
-Compared to previous attempts, I do not try to change any of the in-tree references to existing Azure images. In my opinion, they're all old enough and unsupported or non-functional that they should be removed. I don't think we have the necessary maintainership to try to have "release"-quality Azure images. Instead, NixOS and NixOps users should build their own (bootstrap) images.
-
-Demo:
-[![asciicast](https://asciinema.org/a/euXb9dIeUybE3VkstLWLbvhmp.svg)](https://asciinema.org/a/euXb9dIeUybE3VkstLWLbvhmp)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78827
-base-commit: ede6944f4f4b8e6e363a3fcf37b3b8ef4c873783
+ nixos/modules/virtualisation/azure-image.nix | 46 ++++++++++++--------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/azure-image.nix b/nixos/modules/virtualisation/azure-image.nix
+index e91dd72ff5d4..94c48b59a7d2 100644
+--- a/nixos/modules/virtualisation/azure-image.nix
++++ b/nixos/modules/virtualisation/azure-image.nix
+@@ -2,27 +2,37 @@
+ 
+ with lib;
+ let
+-  diskSize = 2048;
++  cfg = config.virtualisation.azureImage;
+ in
+ {
+-  system.build.azureImage = import ../../lib/make-disk-image.nix {
+-    name = "azure-image";
+-    postVM = ''
+-      ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/disk.vhd
+-    '';
+-    configFile = ./azure-config-user.nix;
+-    format = "raw";
+-    inherit diskSize;
+-    inherit config lib pkgs;
+-  };
+-
+   imports = [ ./azure-common.nix ];
++  
++  options = {
++    virtualisation.azureImage.diskSize = mkOption {
++      type = with types; int;
++      default = 2048;
++      description = ''
++        Size of disk image. Unit is MB.
++      '';
++    };
++  };
++  config = {
++    system.build.azureImage = import ../../lib/make-disk-image.nix {
++      name = "azure-image";
++      postVM = ''
++        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/disk.vhd
++      '';
++      configFile = ./azure-config-user.nix;
++      format = "raw";
++      inherit (cfg) diskSize;
++      inherit config lib pkgs;
++    };
+ 
+-  # Azure metadata is available as a CD-ROM drive.
+-  fileSystems."/metadata".device = "/dev/sr0";
++    # Azure metadata is available as a CD-ROM drive.
++    fileSystems."/metadata".device = "/dev/sr0";
+ 
+-  systemd.services.fetch-ssh-keys =
+-    { description = "Fetch host keys and authorized_keys for root user";
++    systemd.services.fetch-ssh-keys = {
++      description = "Fetch host keys and authorized_keys for root user";
+ 
+       wantedBy = [ "sshd.service" "waagent.service" ];
+       before = [ "sshd.service" "waagent.service" ];
+@@ -54,6 +64,6 @@ in
+       serviceConfig.RemainAfterExit = true;
+       serviceConfig.StandardError = "journal+console";
+       serviceConfig.StandardOutput = "journal+console";
+-     };
+-
++    };
++  };
+ }
