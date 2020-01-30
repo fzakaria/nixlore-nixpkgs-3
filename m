@@ -1,51 +1,35 @@
-From: "Evan Stoll" <evanjsx@gmail.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] broot: install newly-added shell completions
-Date: Thu, 30 Jan 2020 07:15:45 +0000
-Message-ID: <78814.patch.68a5f9f073f3@nixpkgs.nixlore.dev>
-In-Reply-To: <78814@nixpkgs.nixlore.dev>
-References: <78814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qjournalctl: init at 0.6.2
+Date: Thu, 30 Jan 2020 07:24:35 +0000
+Message-ID: <78815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78814/commits/68a5f9f073f36669638aa0bcb43c8a1c76f57935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78815
 X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add installShellFiles dependency
----
- pkgs/tools/misc/broot/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 1391ae5fee5a..b057b6b96aa2 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, rustPlatform, fetchFromGitHub, coreutils }:
-+{ stdenv, rustPlatform, fetchFromGitHub, coreutils, installShellFiles }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
-@@ -13,10 +13,21 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "09gnyj97akychin1axp9kcww3c04xx7x1qnplhs2yxfki62r4y2b";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   postPatch = ''
-     substituteInPlace src/verb_store.rs --replace '"/bin/' '"${coreutils}/bin/'
-   '';
- 
-+  postInstall = ''
-+    # install shell completion files
-+    OUT_DIR=target/release/build/broot-*/out
-+
-+    installShellCompletion --bash $OUT_DIR/{br,broot}.bash
-+    installShellCompletion --fish $OUT_DIR/{br,broot}.fish
-+    installShellCompletion --zsh $OUT_DIR/{_br,_broot}
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "An interactive tree view, a fuzzy search, a balanced BFS descent and customizable commands";
-     homepage = "https://dystroy.org/broot/";
+###### Motivation for this change
+bring back https://github.com/NixOS/nixpkgs/pull/55762/commits from dead
+
+###### Things done
+
+Copy pasted aanderse's code plus some qt specific changes plus a version bump 
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78815
+base-commit: 642134d5ad76f19027fdd40cd1adcf18a0dea037
