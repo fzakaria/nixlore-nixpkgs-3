@@ -1,30 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Restic fixes: pruning, process substitution (take 2)
-Date: Thu, 30 Jan 2020 20:55:03 +0000
-Message-ID: <78886.rc373188370@nixpkgs.nixlore.dev>
-In-Reply-To: <78886.patch.5ad71cfe84a4@nixpkgs.nixlore.dev>
-References: <78886@nixpkgs.nixlore.dev> <78886.patch.5ad71cfe84a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
+Date: Thu, 30 Jan 2020 20:57:44 +0000
+Message-ID: <78779.rc373189728@nixpkgs.nixlore.dev>
+In-Reply-To: <78779.rc373092551@nixpkgs.nixlore.dev>
+References: <78779@nixpkgs.nixlore.dev> <78779.rc373092551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886#discussion_r373188370
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#discussion_r373189728
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -134,25 +162,41 @@ in
+> diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
->            resticCmd = "${pkgs.restic}/bin/restic${extraOptions}";
-> +          filesFromTmpFile = "/run/restic-backups-${name}/includes";
-> +          backupPaths = if (backup.dynamicFilesFrom == null)
-> +                        then concatStringsSep " " backup.paths
-> +                        else "--files-from ${filesFromTmpFile}";
-> +          pruneCmd = optional (builtins.length backup.pruneOpts > 0) [
-> +            ( resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts) )
-> +            ( resticCmd + " check" )
+> +
+> +  propagatedBuildInputs = [
+> +    google_api_python_client
+> +    numpy
+> +    matplotlib
+> +    networkx
+> +    pandas
+> +    (pythonProtobuf.override { protobuf = protobuf; })
 
-I'm not 100% sure but I think check is not needed when running prune.
-Check https://forum.restic.net/t/should-i-run-restic-check/1227
-
-but it seems some people might want to run check --read-data from time to time.
+I think it would be good to at least investigate *why* the main protobuf is still at 3.7. If there's no good reason, better to bump it than to accumulate a bunch of special cases.
