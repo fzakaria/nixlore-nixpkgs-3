@@ -1,44 +1,42 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 1.0.1 -> 1.2.0
-Date: Thu, 30 Jan 2020 21:21:45 +0000
-Message-ID: <78917.patch.2f1beff749fa@nixpkgs.nixlore.dev>
-In-Reply-To: <78917@nixpkgs.nixlore.dev>
-References: <78917@nixpkgs.nixlore.dev>
+Subject: Re: rake: associated Gem is not exposed
+Date: Thu, 30 Jan 2020 21:22:27 +0000
+Message-ID: <78900.c580466014@nixpkgs.nixlore.dev>
+In-Reply-To: <78900@nixpkgs.nixlore.dev>
+References: <78900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78917/commits/2f1beff749faf42ca5b04060e999d0d4ed95d27c
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78900#issuecomment-580466014
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The `rake` derivation is only useful for its executable when you want to execute a Rakefile.
+To get a Ruby that can find rake, use this:
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 498de0edecfc..d485ac199969 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,9 +2,9 @@
- 
- buildGoPackage rec {
-   pname = "skaffold";
--  version = "1.0.1";
--  # rev is the 1.0.1 commit, mainly for skaffold version command output
--  rev = "934dd5ad304bef89cb3619b5b2ef53eb8cf04715";
-+  version = "1.2.0";
-+  # rev is the 1.2.0 commit, mainly for skaffold version command output
-+  rev = "80f82f42fe271aea1058f4a37776d52ab5a7c441";
- 
-   goPackagePath = "github.com/GoogleContainerTools/skaffold";
-   subPackages = ["cmd/skaffold"];
-@@ -20,7 +20,7 @@ buildGoPackage rec {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "0pvidf8m6v56qa3dlqls55jcmjqb54spkx7xxynvhj3590pjw4qx";
-+    sha256 = "17gdxifv3n2kcmz1pvs2ni2llq30zw6dwxgy5crs97h7hjdk29fw";
-   };
- 
-   meta = {
+    nix-shell -p 'ruby.withPackages (p: [ p.rake ])' --run 'ruby -rrake -e "p Rake::VERSION"'
+
+Or for use in nix-shell:
+
+```nix
+let
+  pkgs = import (fetchTarball {
+    url = https://github.com/nixos/nixpkgs-channels/archive/690dd986b2349d2c9cd6437e820954ed400f37f7.tar.gz;
+    sha256 = "0p7amn7raw5rahyxw3jq21378n7i7ld4122hm5dddlbcvmpw60p0";
+  }) {};
+in pkgs.mkShell {
+  buildInputs = [
+    (pkgs.ruby.withPackages (p: [ p.rake ]))
+  ];
+}
+```
+
+The `ruby.withPackages` will wrap Ruby with the appropriate `GEM_PATH` from a large selection of gems:
+
+```
+[nix-shell:~]$ cat $(which ruby)
+#! /nix/store/715fljdrspphbdk255r729zxp4w7lcgk-bash-4.4-p23/bin/bash -e
+export GEM_PATH='/nix/store/vcm0inyl5y59168ah5g7wy8z5bcfm2rm-ruby-gems/lib/ruby/gems/2.6.0'
+exec "/nix/store/nni62pjp1f43x06hdd8mbxzspx7nsdqx-ruby-2.6.5/bin/ruby"  "$@"
+```
