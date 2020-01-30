@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG_DATA_DIRS not set on non-nixos linux installation
-Date: Thu, 30 Jan 2020 17:15:53 +0000
-Message-ID: <78822.c580359329@nixpkgs.nixlore.dev>
-In-Reply-To: <78822@nixpkgs.nixlore.dev>
-References: <78822@nixpkgs.nixlore.dev>
+Subject: Re: Firefox missing Narrate feature
+Date: Thu, 30 Jan 2020 17:16:43 +0000
+Message-ID: <78880.c580359684@nixpkgs.nixlore.dev>
+In-Reply-To: <78880@nixpkgs.nixlore.dev>
+References: <78880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78822#issuecomment-580359329
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78880#issuecomment-580359684
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is intentional I think:
+Hmm, apparently it needs to be built with speechd support:
 
-https://github.com/NixOS/nix/pull/2443#issuecomment-423912395
+https://salsa.debian.org/mozilla-team/firefox/blob/43662dc37d3a4ee1d372ff6fd3edd6123da0b668/dom/media/webspeech/synth/moz.build#L57-58
