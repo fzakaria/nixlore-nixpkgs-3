@@ -1,15 +1,31 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gambit should use the gcc it was compiled with
-Date: Thu, 30 Jan 2020 21:49:28 +0000
-Message-ID: <78921.c580476838@nixpkgs.nixlore.dev>
-In-Reply-To: <78921@nixpkgs.nixlore.dev>
-References: <78921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zabbix: 4.0.16 -> 4.0.17, 4.4.4 -> 4.4.5
+Date: Thu, 30 Jan 2020 21:58:19 +0000
+Message-ID: <78922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78921#issuecomment-580476838
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78922
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I'm creating an issue here, because this is the repository where the bug should be fixed, but I really am the sucker who ought to fix it and should be assigned the issue.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78922
+base-commit: 79713f8a9067d269a00960eeefeaafcadeca9b98
