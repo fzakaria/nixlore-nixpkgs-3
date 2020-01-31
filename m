@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygobject3: 3.32.1 -> 3.34.0, python3Packages.pyatspi: 2.32.1 -> 2.34.0
-Date: Fri, 31 Jan 2020 22:39:05 +0000
-Message-ID: <78934.merged.1580510345@nixpkgs.nixlore.dev>
-In-Reply-To: <78934@nixpkgs.nixlore.dev>
-References: <78934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
+Date: Fri, 31 Jan 2020 22:48:45 +0000
+Message-ID: <78779.c580944937@nixpkgs.nixlore.dev>
+In-Reply-To: <78779@nixpkgs.nixlore.dev>
+References: <78779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78934
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#issuecomment-580944937
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 230edccf3a010a95d330181ad684321d36fa2580.
+Looks good to me now. It would be nice to resolve the outstanding issues and update to the latest release though. Let's give upstream some time to reply to your issue.
+
+If nothing has happened until monday, feel free to ping me again and I'll merge in the current state (once I get to it, my time is pretty limited right now; if another committer wants to merge, go ahead).
