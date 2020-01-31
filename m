@@ -1,15 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "sdier" <sdier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.scs: init at 2.1.1
-Date: Fri, 31 Jan 2020 00:56:04 +0000
-Message-ID: <78897.r351240139@nixpkgs.nixlore.dev>
-In-Reply-To: <78897@nixpkgs.nixlore.dev>
-References: <78897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/duosec: fix configuration issue with "groups" option
+Date: Fri, 31 Jan 2020 01:04:10 +0000
+Message-ID: <78902.r351242605@nixpkgs.nixlore.dev>
+In-Reply-To: <78902@nixpkgs.nixlore.dev>
+References: <78902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78897#pullrequestreview-351240139
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78902#pullrequestreview-351242605
+X-GitHub-Login: sdier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Thanks for catching this.  I won't have time to test this (my development machine is down for a few days waiting on new parts) but it appears correct.
+
+Reviewed-by: sdier <sdier@users.noreply.github.com>
