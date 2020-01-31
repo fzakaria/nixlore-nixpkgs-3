@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/duosec: replace insecure skey option with secure secretKeyFile option
-Date: Fri, 31 Jan 2020 20:37:50 +0000
-Message-ID: <78938.rc373674906@nixpkgs.nixlore.dev>
-In-Reply-To: <78938.patch.6f0c1cdbd9ff@nixpkgs.nixlore.dev>
-References: <78938@nixpkgs.nixlore.dev> <78938.patch.6f0c1cdbd9ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
+Date: Fri, 31 Jan 2020 20:38:35 +0000
+Message-ID: <78779.rc373675189@nixpkgs.nixlore.dev>
+In-Reply-To: <78779.rc373092551@nixpkgs.nixlore.dev>
+References: <78779@nixpkgs.nixlore.dev> <78779.rc373092551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78938#discussion_r373674906
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#discussion_r373675189
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/duosec.nix b/nixos/modules/security/duosec.nix
-> @@ -195,21 +184,49 @@ in
+> diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> -       ''}
-> -     '');
-> +    environment.systemPackages = [ pkgs.duo-unix ];
 > +
-> +    security.wrappers.login_duo.source = "${pkgs.duo-unix.out}/bin/login_duo";
-> +
-> +    system.activationScripts = {
-> +      login_duo = mkIf cfg.ssh.enable ''
+> +  propagatedBuildInputs = [
+> +    google_api_python_client
+> +    numpy
+> +    matplotlib
+> +    networkx
+> +    pandas
+> +    (pythonProtobuf.override { protobuf = protobuf; })
 
-What is the expectation of cleanup when using `activationScripts`? ping @Infinisil for opinions.
+Fair. But tests pass with default protobuf (3.7), so I'm not going to worry about it. I didn't see any notes in 985b9e47b8f4e96fcf4dc691e69e7813827b7ee5 (last bump) about why it was bumped.
