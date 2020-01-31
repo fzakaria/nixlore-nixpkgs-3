@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.proxy: port to python
-Date: Fri, 31 Jan 2020 00:28:29 +0000
-Message-ID: <75462.closed.1580430509@nixpkgs.nixlore.dev>
-In-Reply-To: <75462@nixpkgs.nixlore.dev>
-References: <75462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
+Date: Fri, 31 Jan 2020 03:15:35 +0000
+Message-ID: <75210.c580563296@nixpkgs.nixlore.dev>
+In-Reply-To: <75210@nixpkgs.nixlore.dev>
+References: <75210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75462
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#issuecomment-580563296
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+aarch failure unrelated
