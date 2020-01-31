@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
-Date: Fri, 31 Jan 2020 17:49:10 +0000
-Message-ID: <77853.c580837993@nixpkgs.nixlore.dev>
-In-Reply-To: <77853@nixpkgs.nixlore.dev>
-References: <77853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.*: Assertion against building for Darwin
+Date: Fri, 31 Jan 2020 20:17:41 +0000
+Message-ID: <77952.merged.1580501861@nixpkgs.nixlore.dev>
+In-Reply-To: <77952@nixpkgs.nixlore.dev>
+References: <77952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-580837993
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77952
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't get to it yet, I mostly made the PR to get it working on my system, would be happy if people improved on the patch though :]
+Merged into master as 0a351c3f65136c00d3512dd77f48e12a571cf495.
