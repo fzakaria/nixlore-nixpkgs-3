@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzbench: 20170208 -> 1.8
-Date: Fri, 31 Jan 2020 15:15:29 +0000
-Message-ID: <78573.c580774095@nixpkgs.nixlore.dev>
-In-Reply-To: <78573@nixpkgs.nixlore.dev>
-References: <78573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell generic-builder: Fix package conf handling
+Date: Fri, 31 Jan 2020 15:25:43 +0000
+Message-ID: <78738.c580778217@nixpkgs.nixlore.dev>
+In-Reply-To: <78738@nixpkgs.nixlore.dev>
+References: <78738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78573#issuecomment-580774095
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78738#issuecomment-580778217
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Seems to be failing, but that very much seems unrelated:
+```
+make[1]: *** [compiler/ghc.mk:445: compiler/stage2/build/HsInstances.p_o] Segmentation fault (core dumped)
+```
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/111
+I hope that's just a transient failure, I'll restart the build
