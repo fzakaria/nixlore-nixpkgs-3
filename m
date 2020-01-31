@@ -1,33 +1,54 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity-tools: fix buildImage
-Date: Fri, 31 Jan 2020 06:43:30 +0000
-Message-ID: <78945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity-tools: fix buildImage
+Date: Fri, 31 Jan 2020 06:43:31 +0000
+Message-ID: <78945.patch.56c22350c096@nixpkgs.nixlore.dev>
+In-Reply-To: <78945@nixpkgs.nixlore.dev>
+References: <78945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78945/commits/56c22350c09627be925bbe3a224a9e7120b67365
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Resolves #78811 and #78976
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78945
-base-commit: a6e9b59633f4c1e615ff69a454720fb3350bd910
+ pkgs/build-support/singularity-tools/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+index c110d327d3af..54749e416ea3 100644
+--- a/pkgs/build-support/singularity-tools/default.nix
++++ b/pkgs/build-support/singularity-tools/default.nix
+@@ -59,7 +59,8 @@ rec {
+             mkdir disk
+             mkfs -t ext3 -b 4096 /dev/${vmTools.hd}
+             mount /dev/${vmTools.hd} disk
+-            cd disk
++            mkdir -p disk/img
++            cd disk/img
+             mkdir proc sys dev
+ 
+             # Run root script
+@@ -84,8 +85,10 @@ rec {
+               done
+             done
+ 
+-            # Create runScript
+-            ln -s ${runScriptFile} singularity
++            # Create runScript and link shell
++            ln -s ${runtimeShell} bin/sh
++            mkdir -p .singularity.d
++            ln -s ${runScriptFile} .singularity.d/runscript
+ 
+             # Fill out .singularity.d
+             mkdir -p .singularity.d/env
+@@ -94,7 +97,7 @@ rec {
+             cd ..
+             mkdir -p /var/singularity/mnt/{container,final,overlay,session,source}
+             echo "root:x:0:0:System administrator:/root:/bin/sh" > /etc/passwd
+-            singularity build $out ./disk
++            TMPDIR=$(pwd -P) singularity build $out ./img
+           '');
+ 
+     in result;
