@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Merge pull request #78265 from Synthetica9/https-homepages
-Date: Fri, 31 Jan 2020 14:16:37 +0000
-Message-ID: <78265.c580750656@nixpkgs.nixlore.dev>
-In-Reply-To: <78265@nixpkgs.nixlore.dev>
-References: <78265@nixpkgs.nixlore.dev>
+Subject: Re: cudatoolkit 10.2 is broken
+Date: Fri, 31 Jan 2020 15:43:52 +0000
+Message-ID: <78431.c580785584@nixpkgs.nixlore.dev>
+In-Reply-To: <78431@nixpkgs.nixlore.dev>
+References: <78431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78265#issuecomment-580750656
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78431#issuecomment-580785584
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![:)](https://user-images.githubusercontent.com/7075751/73546141-fbb6a900-443c-11ea-8621-5ad6b220f720.png)
+Based off of a recent master commit: https://github.com/nixos/nixpkgs/commit/90441b4b47fc7280de6a5bd1a228017caaa0f97f. Technically there's a few extra commits but they only effect python / VScode: https://github.com/tbenst/nixpkgs/commits/nix-data-2020-01-22.
