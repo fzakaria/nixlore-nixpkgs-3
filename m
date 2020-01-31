@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden_rs: 1.9.1 -> 1.13.0
-Date: Tue, 28 Jan 2020 08:12:25 +0000
-Message-ID: <74927.closed.1580199145@nixpkgs.nixlore.dev>
-In-Reply-To: <74927@nixpkgs.nixlore.dev>
-References: <74927@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests/flannel fails
+Date: Fri, 31 Jan 2020 00:25:30 +0000
+Message-ID: <74941.c580525109@nixpkgs.nixlore.dev>
+In-Reply-To: <74941@nixpkgs.nixlore.dev>
+References: <74941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74927
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74941#issuecomment-580525109
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+this thing has been broken for a while https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.flannel.x86_64-linux/.
