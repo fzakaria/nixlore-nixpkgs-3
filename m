@@ -1,39 +1,72 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] canta-theme: init at 2020-01-31
-Date: Fri, 31 Jan 2020 17:57:41 +0000
-Message-ID: <78964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] canta-theme: init at 2020-01-31
+Date: Fri, 31 Jan 2020 17:57:42 +0000
+Message-ID: <78964.patch.b8a86eb5cb52@nixpkgs.nixlore.dev>
+In-Reply-To: <78964@nixpkgs.nixlore.dev>
+References: <78964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78964/commits/b8a86eb5cb52569dd8e1e15708cc102a498af60c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [canta-theme](https://github.com/vinceliuice/Canta-theme), a flat Material Design theme for GTK 3, GTK 2 and Gnome-Shell which supports GTK 3 and GTK 2 based desktop environments like Gnome, Unity, Budgie, Pantheon, XFCE, Mate, etc.
-
-![screenshot1](https://user-images.githubusercontent.com/1217934/73562436-e8eea500-4439-11ea-93fa-666623265fc2.png)
-![screenshot2](https://user-images.githubusercontent.com/1217934/73562440-e9873b80-4439-11ea-97db-f4779fec95aa.jpeg)
-![screenshot3](https://user-images.githubusercontent.com/1217934/73562441-e9873b80-4439-11ea-9f8d-39487bff6222.jpeg)
-![screenshot4](https://user-images.githubusercontent.com/1217934/73562442-ea1fd200-4439-11ea-8ece-5ad86072f040.jpeg)
-![screenshot5](https://user-images.githubusercontent.com/1217934/73562445-ea1fd200-4439-11ea-8abf-217c2585f83e.jpeg)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78964
-base-commit: aada254bc83c8fad116af6f1beada261e3885aba
+ pkgs/data/themes/canta/default.nix | 33 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/data/themes/canta/default.nix
+
+diff --git a/pkgs/data/themes/canta/default.nix b/pkgs/data/themes/canta/default.nix
+new file mode 100644
+index 000000000000..f1c8ad15559a
+--- /dev/null
++++ b/pkgs/data/themes/canta/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, gdk-pixbuf, librsvg, gtk-engine-murrine }:
++
++stdenv.mkDerivation rec {
++  pname = "canta-theme";
++  version = "2020-01-31";
++
++  src = fetchFromGitHub {
++    owner = "vinceliuice";
++    repo = pname;
++    rev = version;
++    sha256 = "070lhbhh3n7nd6rkwm52v1x4v8spyb932w6qmgs2r19g0whyn55w";
++  };
++
++  buildInputs = [ gdk-pixbuf librsvg ];
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++  installPhase = ''
++    patchShebangs .
++    mkdir -p $out/share/themes
++    name= ./install.sh -d $out/share/themes
++    install -D -t $out/share/backgrounds wallpaper/canta-wallpaper.svg
++    rm $out/share/themes/*/{AUTHORS,COPYING}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Flat Design theme for GTK based desktop environments";
++    homepage = "https://github.com/vinceliuice/Canta-theme";
++    license = licenses.gpl2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c8fe84c0b60..cf46cf6b7b57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17318,6 +17318,8 @@ in
+ 
+   caladea = callPackage ../data/fonts/caladea {};
+ 
++  canta-theme = callPackage ../data/themes/canta { };
++
+   cantarell-fonts = callPackage ../data/fonts/cantarell-fonts { };
+ 
+   capitaine-cursors = callPackage ../data/icons/capitaine-cursors { };
