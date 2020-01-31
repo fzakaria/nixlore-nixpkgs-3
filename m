@@ -1,17 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "drewboardman" <drewboardman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List-generations empty.
-Date: Sat, 18 Jan 2020 03:00:00 +0000
-Message-ID: <31351.c575860030@nixpkgs.nixlore.dev>
-In-Reply-To: <31351@nixpkgs.nixlore.dev>
-References: <31351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Fri, 31 Jan 2020 17:27:40 +0000
+Message-ID: <31263.c580829588@nixpkgs.nixlore.dev>
+In-Reply-To: <31263@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31351#issuecomment-575860030
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-580829588
+X-GitHub-Login: drewboardman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, there should be something that makes it more obvious for users to discover that `nix-env --list-generations --profile /nix/var/nix/profiles/system` is the right thing to use for NixOS generations.
+Is this still in progress? I'm seeing this error:
 
-Perhaps we should have `nixos-env` that sets the `--profile` by default?
+```
+"can't load .so/.DLL for: /nix/store/681354n3k44r8z90m35hm8945vsp95h1-glibc-2.27/lib/libpthread.so (/nix/store/681354n3k44r8z90m35hm8945vsp95h1-glibc-2.27/lib/libpthread.so.0: undefined symbol: __libc_vfork, version GLIBC_PRIVATE)"
+```
+
+It's the same error mentioned here
+
+https://github.com/NixOS/nixpkgs/issues/31846
+
+and here
+
+https://github.com/NixOS/nixpkgs/issues/29064
