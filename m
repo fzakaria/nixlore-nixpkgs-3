@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update installation script to hint at mis-labeled USB stick
-Date: Fri, 31 Jan 2020 23:53:48 +0000
-Message-ID: <78974.c580960251@nixpkgs.nixlore.dev>
-In-Reply-To: <78974@nixpkgs.nixlore.dev>
-References: <78974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2003: fix typo
+Date: Fri, 31 Jan 2020 23:57:12 +0000
+Message-ID: <78841.c580960856@nixpkgs.nixlore.dev>
+In-Reply-To: <78841@nixpkgs.nixlore.dev>
+References: <78841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78974#issuecomment-580960251
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78841#issuecomment-580960856
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just want to note here, though I don't think it would be appropriate to close this bug because of it, this isn't official documentation.
+Thanks for catching this <3
