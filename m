@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.36 -> 2.0.38
-Date: Fri, 31 Jan 2020 15:35:13 +0000
-Message-ID: <78908.closed.1580484913@nixpkgs.nixlore.dev>
-In-Reply-To: <78908@nixpkgs.nixlore.dev>
-References: <78908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell generic-builder: Fix package conf handling
+Date: Fri, 31 Jan 2020 15:35:39 +0000
+Message-ID: <78738.c580782103@nixpkgs.nixlore.dev>
+In-Reply-To: <78738@nixpkgs.nixlore.dev>
+References: <78738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78908
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78738#issuecomment-580782103
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have restarted the `ghc-8.8.1` build.
