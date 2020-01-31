@@ -1,22 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Fri, 31 Jan 2020 09:23:09 +0000
-Message-ID: <78810.c580654086@nixpkgs.nixlore.dev>
-In-Reply-To: <78810@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ephemeral: 6.1.1 -> 6.2.0
+Date: Fri, 31 Jan 2020 09:30:37 +0000
+Message-ID: <78949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-580654086
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78949
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```
-> >    expected: "sr-Latn"
-> >         got: "sr"
-> > ```
-> 
-> Could this be leakage from your environment into the test environment? What is your `i18n.defaultLocale`?
+###### Motivation for this change
 
-No, this output is from the NixOS test you wrote.
+Release notes: https://github.com/cassidyjames/ephemeral/releases/tag/6.2.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78949
+base-commit: c23f10da6a6bdfbfe4950d3c5fd741704cbe7188
