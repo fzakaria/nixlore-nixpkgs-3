@@ -1,31 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/duosec: replace insecure skey option with secure secretKeyFile option
-Date: Fri, 31 Jan 2020 20:46:56 +0000
-Message-ID: <78938.rc373678197@nixpkgs.nixlore.dev>
-In-Reply-To: <78938.rc373676356@nixpkgs.nixlore.dev>
-References: <78938@nixpkgs.nixlore.dev> <78938.rc373676356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
+Date: Fri, 31 Jan 2020 20:48:50 +0000
+Message-ID: <78779.rc373678838@nixpkgs.nixlore.dev>
+In-Reply-To: <78779.rc373093653@nixpkgs.nixlore.dev>
+References: <78779@nixpkgs.nixlore.dev> <78779.rc373093653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78938#discussion_r373678197
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#discussion_r373678838
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/duosec.nix b/nixos/modules/security/duosec.nix
-> @@ -195,21 +184,49 @@ in
+> diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> +
-> +    security.wrappers.login_duo.source = "${pkgs.duo-unix.out}/bin/login_duo";
-> +
-> +    system.activationScripts = {
-> +      login_duo = mkIf cfg.ssh.enable ''
-> +        mkdir -m 0755 -p /etc/duo
-> +
-> +        umask 277
+> +    pytestCheckHook
+> +    pytest-benchmark
+> +    ply
+> +    pydot
+> +    pyyaml
+> +    pygraphviz
+> +  ];
+> +  # TODO: enable op_serializer_test. Error is type checking, for some reason wants bool instead of numpy.bool_. Not sure if protobuf or internal issue
 
-Specifically for this PR if a sysadmin has `ssh.enable = true; pam.enable = false;` and deploys, followed by `ssh.enable = false; pam.enable = true;` this will result in files lingering under `/etc/duo` and produce the unintended result.
-
-As a bare minimum the script should be cleaning up files which aren't meant to be there on every deploy. I just want to know to what degree I should go to, and what the expectation is.
-
-Thanks for feedback @grahamc!
+Opened: https://github.com/quantumlib/Cirq/issues/2727
