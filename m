@@ -1,30 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ldap: add CAP_SYS_RESOURCE capability to nslcd service
-Date: Fri, 31 Jan 2020 15:00:40 +0000
-Message-ID: <78960.patch.28bedc5f11d6@nixpkgs.nixlore.dev>
-In-Reply-To: <78960@nixpkgs.nixlore.dev>
-References: <78960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-geiger: 0.9.0 -> 0.9.1
+Date: Fri, 31 Jan 2020 15:01:24 +0000
+Message-ID: <78804.merged.1580482884@nixpkgs.nixlore.dev>
+In-Reply-To: <78804@nixpkgs.nixlore.dev>
+References: <78804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78960/commits/28bedc5f11d6fba739f6b761a3e554ac406af453
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78804
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/ldap.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
-index 5587e5883c9f..b554f197dc4b 100644
---- a/nixos/modules/config/ldap.nix
-+++ b/nixos/modules/config/ldap.nix
-@@ -280,6 +280,7 @@ in
-           Group = "nslcd";
-           RuntimeDirectory = [ "nslcd" ];
-           PIDFile = "/run/nslcd/nslcd.pid";
-+          AmbientCapabilities = "CAP_SYS_RESOURCE";
-         };
-       };
- 
+Merged into master as b7b7fdae78a196d814205ebf6f90c40f6c503dd9.
