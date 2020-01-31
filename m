@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networkd: add vrfConfig option for netdevs, add simple test
-Date: Fri, 31 Jan 2020 12:28:23 +0000
-Message-ID: <78476.merged.1580473703@nixpkgs.nixlore.dev>
-In-Reply-To: <78476@nixpkgs.nixlore.dev>
-References: <78476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethash: 0.4.2 -> 0.4.4
+Date: Fri, 31 Jan 2020 13:50:56 +0000
+Message-ID: <78504.merged.1580478656@nixpkgs.nixlore.dev>
+In-Reply-To: <78504@nixpkgs.nixlore.dev>
+References: <78504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78476
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78504
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355b31c98ef400016b6bef38b09117667370e8eb.
+Merged into master as 0281aa6a1fc2a5dc6e69897f1338ce98f249a772.
