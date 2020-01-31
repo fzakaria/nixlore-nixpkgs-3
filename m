@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krohnkite: 0.5 -> 0.6
-Date: Fri, 31 Jan 2020 08:27:03 +0000
-Message-ID: <78946.patch.4024c84f0490@nixpkgs.nixlore.dev>
-In-Reply-To: <78946@nixpkgs.nixlore.dev>
-References: <78946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highfive: init at 2.2
+Date: Fri, 31 Jan 2020 08:27:16 +0000
+Message-ID: <78947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78946/commits/4024c84f049066da50c01211608857ab414cbada
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78947
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add the [HighFive](https://github.com/BlueBrain/HighFive) header-only C++ HDF5 interface.
 
-diff --git a/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix b/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix
-index 7a7c88b6bcff..c568aa8b8705 100644
---- a/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix
-+++ b/pkgs/desktops/plasma-5/kwin/scripts/krohnkite.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "krohnkite";
--  version = "0.5";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "esjeon";
-     repo = "krohnkite";
-     rev = "v${version}";
--    sha256 = "0i0xr5aj565dzr72zjg7wmyca2gwg9izhnri63pab5y5gp5zjqn2";
-+    sha256 = "0gib39vvnpdynyfqfrkzri67dhr4lf3zpk3njw4zzkz97c8k6psq";
-   };
- 
-   buildInputs = [
+Supersedes #78915 where I FUBAR-ed the squashing @jonringer had requested. Apologies for the noise and confusion!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78947
+base-commit: f8a78afd5c65a1919bd92754761e3470cf02194c
