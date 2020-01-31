@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] bird2: 2.0.6 -> 2.0.7
-Date: Fri, 31 Jan 2020 22:49:45 +0000
-Message-ID: <78972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird2: 2.0.6 -> 2.0.7
+Date: Fri, 31 Jan 2020 22:49:46 +0000
+Message-ID: <78972.patch.9a7b7d58fc02@nixpkgs.nixlore.dev>
+In-Reply-To: <78972@nixpkgs.nixlore.dev>
+References: <78972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78972/commits/9a7b7d58fc02fdc3c59bdf06850091bd8eea1e30
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +18,21 @@ based on information from
 https://repology.org/metapackage/bird/versions
 
 (cherry picked from commit fd28a0abb04ae569eb83024711cfc17805b73ff1)
-
-###### Motivation for this change
-
-Version 2.0.7 (2019-10-11)
-- BGP: Accumulated IGP metric (RFC 7311)
-- Important filter reconfiguration bugfix
-- Several other bugfixes
-
-For me this fixes an annoying config parsing bug, which I have on 2.0.6.
-```
-# bird -c bird2.conf -p
-bird: bird2.conf:1:1 Symbol already defined
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@fpletz @globin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78972
-base-commit: 48e29aa8d8e30c896edb02ffb593d3474f35b0ad
+ pkgs/servers/bird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/bird/default.nix b/pkgs/servers/bird/default.nix
+index 13b5a19a7515..7ac7bc8e918e 100644
+--- a/pkgs/servers/bird/default.nix
++++ b/pkgs/servers/bird/default.nix
+@@ -58,7 +58,7 @@ in
+   };
+ 
+   bird2 = generic {
+-    version = "2.0.6";
+-    sha256 = "1ankpxvmn12kzgv5vh7awnkj34jzjciy5baq3smkj079db74r4wh";
++    version = "2.0.7";
++    sha256 = "0rhhbfmfw2d93rvhglv03rdzxsq2disw6s1wm8d6bgdxmrc2n7b3";
+   };
+ }
