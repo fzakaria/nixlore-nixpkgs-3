@@ -1,30 +1,23 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "mraxilus" <mraxilus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos android sdk license
-Date: Fri, 24 Jan 2020 14:10:14 +0000
-Message-ID: <23910.c578145064@nixpkgs.nixlore.dev>
-In-Reply-To: <23910@nixpkgs.nixlore.dev>
-References: <23910@nixpkgs.nixlore.dev>
+Subject: Re: Graphical applications do not use Ubuntu's gtk theme correctly
+Date: Fri, 31 Jan 2020 23:27:59 +0000
+Message-ID: <24006.c580954980@nixpkgs.nixlore.dev>
+In-Reply-To: <24006@nixpkgs.nixlore.dev>
+References: <24006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23910#issuecomment-578145064
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24006#issuecomment-580954980
+X-GitHub-Login: mraxilus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using `nixos-20.03pre-git` and my `$HOME/.config/nixpkgs/config.nix` already contained:
+Has anyone found a workaround for this?
+I'm trying to launch the `joplin-desktop` package.
+I get the follwing output:
 
 ```
-{ android_sdk.accept_license = true;
-}
+Gtk-Message: 23:26:34.219: Failed to load module "canberra-gtk-module"
+Gtk-Message: 23:26:34.220: Failed to load module "canberra-gtk-module"
+Trace/breakpoint trap (core dumped)
 ```
-
-But when I run `nix-shell` inside my android project, I still get an error:
-
-```
-You must accept the Android Software Development Kit License Agreement at
-https://developer.android.com/studio/terms
-by setting nixpkgs config option 'android_sdk.accept_license = true;'
-```
-
-I try to use @uniphil hack, but still I got the android sdk license issue.
