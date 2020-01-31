@@ -1,17 +1,17 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
-Date: Fri, 31 Jan 2020 09:19:51 +0000
-Message-ID: <77853.c580652901@nixpkgs.nixlore.dev>
-In-Reply-To: <77853@nixpkgs.nixlore.dev>
-References: <77853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: make darwin builds reproducable
+Date: Fri, 31 Jan 2020 11:37:26 +0000
+Message-ID: <77632.c580699572@nixpkgs.nixlore.dev>
+In-Reply-To: <77632@nixpkgs.nixlore.dev>
+References: <77632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-580652901
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77632#issuecomment-580699572
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this should be fine to merge once dbus is made optional + with the suggested changes by @jtojnar ?
+> @tobim libuv builds fine here
 
-@jb55 Any progress on this?
+The build failure on my machine is gone now too.
