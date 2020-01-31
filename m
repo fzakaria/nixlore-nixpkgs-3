@@ -1,59 +1,25 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockertools.buildImage: better support for nvidia-docker containers
-Date: Fri, 31 Jan 2020 00:08:00 +0000
-Message-ID: <78739.c580520555@nixpkgs.nixlore.dev>
-In-Reply-To: <78739@nixpkgs.nixlore.dev>
-References: <78739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests: Port more tests
+Date: Fri, 31 Jan 2020 00:09:57 +0000
+Message-ID: <78556.r351226176@nixpkgs.nixlore.dev>
+In-Reply-To: <78556@nixpkgs.nixlore.dev>
+References: <78556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78739#issuecomment-580520555
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78556#pullrequestreview-351226176
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-figured it out thanks to careful reading of https://github.com/NixOS/nixpkgs/pull/51733.
-```
-> nvidia-docker run --env NVIDIA_DRIVER_CAPABILITIES='compute,utility' --env NVIDIA_VISIBLE_DEVICES=all -it --rm  --gpus all 78499cf5c68b /bin/sh
-# export LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/
-# python -c "import torch; print(torch.cuda.is_available())"
-True
-```
-It'd be nice to bake this into buildImage, perhaps under `enableNvidia = true;` or similar
+Approved.
 
-Edit: here's the full info for posterity, using FROM:scratch. Note the change to LD_LIBRARY_PATH
-default.nix:
-```nix
-let
-  # note need config/overlay for building pytorch with CUDA
-  # so take this as almost-runnable
-  pkgs = import <nixpkgs> {};
-  python-env = pkgs.python3.buildEnv.override {
-    extraLibs = with pkgs.python3Packages; [
-      pytorch
-    ];
-  };
-in
-pkgs.dockerTools.buildImage {
-  name = "pytorchScratch"; 
-  tag = "0.0.2";
-  contents = python-env;
-  diskSize = 1024*20;
-  runAsRoot = '' 
-    #!${pkgs.runtimeShell}
-    mkdir -p /tmp
-  '';
+I've reviewed
+* `buildbot.nix`
+* `ihatemoney.nix`
 
-  config = { 
-    Cmd = [ "/bin/bash" ];
-  };
-}
-```
-Then:
-```
-> nix-build
-> docker load -i result
-> docker images
-> nvidia-docker run --env LD_LIBRARY_PATH=/usr/lib64 --env NVIDIA_DRIVER_CAPABILITIES='compute,utility' --env NVIDIA_VISIBLE_DEVICES=all -it --rm  --gpus all 34f097a56fe7 python -c "import torch; print(torch.cuda.is_available())"
-True
-```
+and I'm pretty confident in them.
+
+I did look over the `testScript` in `keymap.nix` and it looks fine, but the quoting stuff is a bit fuzzy for me. So I think someone more familiar with that specific test should look at it.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
