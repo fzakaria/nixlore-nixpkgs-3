@@ -1,77 +1,49 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fondo: 1.3.2 -> 1.3.8
-Date: Fri, 31 Jan 2020 02:18:43 +0000
-Message-ID: <78937.patch.c612822b05a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aesop: 1.1.3 -> 1.2.3
+Date: Fri, 31 Jan 2020 02:18:44 +0000
+Message-ID: <78937.patch.68d943282f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <78937@nixpkgs.nixlore.dev>
 References: <78937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78937/commits/c612822b05a7b048febad896f91e7ca108b8e5e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78937/commits/68d943282f8c0abcc96047714e3b30c1ae818a6f
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/calo001/fondo/releases/tag/1.3.8
 ---
- pkgs/applications/graphics/fondo/default.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/applications/office/aesop/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/graphics/fondo/default.nix b/pkgs/applications/graphics/fondo/default.nix
-index 3df7ba493c0f..7b186312301d 100644
---- a/pkgs/applications/graphics/fondo/default.nix
-+++ b/pkgs/applications/graphics/fondo/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , fetchFromGitHub
--, fetchpatch
- , pantheon
- , vala
- , pkgconfig
-@@ -15,26 +14,28 @@
- , glib-networking
- , libsoup
- , libunity
-+, desktop-file-utils
- , wrapGAppsHook
- }:
+diff --git a/pkgs/applications/office/aesop/default.nix b/pkgs/applications/office/aesop/default.nix
+index 5b166711693a..d5a10f43c55a 100644
+--- a/pkgs/applications/office/aesop/default.nix
++++ b/pkgs/applications/office/aesop/default.nix
+@@ -3,24 +3,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "fondo";
--  version = "1.3.2";
-+  version = "1.3.8";
+   pname = "aesop";
+-  version = "1.1.3";
++  version = "1.2.3";
  
    src = fetchFromGitHub {
-     owner = "calo001";
+     owner = "lainsce";
      repo = pname;
      rev = version;
--    sha256 = "0w7qai261l9m7ckzxc2gj3ywa55wm6p5br1xdk7607ql44lfpgba";
-+    sha256 = "126diirhmm2igxdpgfv1l20wnz5q8hadgq53d0j83ka72mfd3qg6";
+-    sha256 = "1hnwhxaz0zx4fswrxjzyv5s77v5fimn87yid9sd1qgfv2g1ck0jc";
++    sha256 = "1aa1kp1rndi2dj1d9sf8zhssn5dw183yx1fm2xccdy9zjf9wi4jk";
    };
  
-   nativeBuildInputs = [
-+    desktop-file-utils
-     meson
-     ninja
--    vala
-     pkgconfig
-     python3
-+    vala
-     wrapGAppsHook
-   ];
- 
-@@ -50,14 +51,6 @@ stdenv.mkDerivation rec {
-     pantheon.granite
-   ];
- 
 -  patches = [
--    # Fix hardcoded FHS gsettings path
+-    # Fix build
+-    # https://github.com/lainsce/aesop/pull/33
 -    (fetchpatch {
--      url = "https://github.com/calo001/fondo/commit/98afdd834201321a3242f0b53bfba4b2ffa04a4c.patch";
--      sha256 = "0vvgbgjja6vyrk6in3sgv8jbl4bwxkm6fhllgjzq7r65gkj4jg79";
+-      url = "https://github.com/lainsce/aesop/commit/850ec86bbfef5168e537a5af7e0d73d96db56330.patch";
+-      sha256 = "14b251wp11rypqw4fafwjbsqy92mxzr8mmaxlv7n4whvwxrzqirh";
 -    })
 -  ];
 -
-   postPatch = ''
-     chmod +x meson/post_install.py
-     patchShebangs meson/post_install.py
+   nativeBuildInputs = [
+     desktop-file-utils
+     meson
