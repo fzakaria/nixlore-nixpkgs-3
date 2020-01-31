@@ -1,33 +1,15 @@
 From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nsd : use types.lines where appropriate
-Date: Fri, 31 Jan 2020 19:44:40 +0000
-Message-ID: <78968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Merge pull request #5 from NixOS/master
+Date: Fri, 31 Jan 2020 19:44:41 +0000
+Message-ID: <78968.patch.e1902ba9126e@nixpkgs.nixlore.dev>
+In-Reply-To: <78968@nixpkgs.nixlore.dev>
+References: <78968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78968/commits/e1902ba9126e6ec14b2bd32b5fec44ed1f0308f5
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-To be able to build the data of a zone from various part of the configuration.
-
-###### Things done
-Change `types.str` to `types.lines` in `data.type` and `extraConfig.type`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/78968
-base-commit: aeec2e7a3adcd4c8ae5e317a8b74a1bcd14171b8
+[nixlore: commit e1902ba9126e6ec14b2bd32b5fec44ed1f0308f5 is a merge and has no patch of its own.]
