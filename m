@@ -1,58 +1,42 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
-Date: Fri, 31 Jan 2020 19:07:20 +0000
-Message-ID: <78967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockerTools.streamLayeredImage: Add uid/gid support
+Date: Fri, 31 Jan 2020 19:07:21 +0000
+Message-ID: <78967.patch.6c8eb1317acc@nixpkgs.nixlore.dev>
+In-Reply-To: <78967@nixpkgs.nixlore.dev>
+References: <78967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967/commits/6c8eb1317acce962020004d9339722c7b7b97895
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Edit: An updated and improved version of this is being continued in #172736
-
-This adds `buildNixShellImage`, which can be used to create a Docker image with an environment to build a derivation, similar to a `nix-shell`, but much purer.
-```nix
-with import <nixpkgs> {};
-dockerTools.buildNixShellImage {
-  name = "hello";
-  drv = hello;
-}
-```
-```
-$ nix-build hello.nix
-these derivations will be built:
-[...]
-Finished.
-/nix/store/2irs3yciz5pvi8r63bd0w16wnynx4l7b-docker-image-hello-env.tar.gz
-$ docker load -i result
-506c9779afde: Loading layer  10.24kB/10.24kB
-[...]
-96557dcba6be: Loading layer  10.24kB/10.24kB
-Loaded image: hello-env:2irs3yciz5pvi8r63bd0w16wnynx4l7b
-$ docker run -it hello-env:2irs3yciz5pvi8r63bd0w16wnynx4l7b
-bash-4.4$ genericBuild
-unpacking sources
-unpacking source archive /nix/store/3x7dwzq014bblazs7kq20p9hyzz0qh8g-hello-2.10.tar.gz
-[...]
-patching script interpreter paths in /home/outputs/out
-checking for references to /tmp/ in /home/outputs/out...
-bash-4.4$ $out/bin/hello
-Hello, world!
-```
-This PR was sponsored by [Niteo](https://niteo.co/) :sparkles:
-
-Ping @grahamc @nlewo @danieldk
-
-###### Things done
-
-- [x] Made sure it can build `pkgs.hello`, `pkgs.openssl` and `pkgs.id3v2`
-- [x] Wrote docs for how to use it
-- [x] Built the docs successfully
-
+This also readds support for those arguments to buildLayeredImage, which
+was removed in 560201da661a4c916d0732e3bab8a77084485659
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78967
-base-commit: b8b14f24258b1c2c6e0ef3d0b6d1cb70000cfdc5
+ pkgs/build-support/docker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 0c9d4f110ada..fda7923fbc05 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -738,7 +738,7 @@ rec {
+     # created date be the time of building.
+     created ? "1970-01-01T00:00:01Z",
+     # Optional bash script to run on the files prior to fixturizing the layer.
+-    extraCommands ? "",
++    extraCommands ? "", gid ? 0, uid ? 0,
+     # We pick 100 to ensure there is plenty of room for extension. I
+     # believe the actual maximum is 128.
+     maxLayers ? 100
+@@ -770,7 +770,7 @@ rec {
+           mkdir $out
+ 
+           tar \
+-            --owner 0 --group 0 --mtime "@$SOURCE_DATE_EPOCH" \
++            --owner ${toString uid} --group ${toString gid} --mtime "@$SOURCE_DATE_EPOCH" \
+             --hard-dereference \
+             -C old_out \
+             -cf $out/layer.tar .
