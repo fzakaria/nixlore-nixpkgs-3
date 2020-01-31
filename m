@@ -1,35 +1,27 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dwarf-fortress-packages.dwarf-fortress_0_47_01: init
-Date: Fri, 31 Jan 2020 20:24:05 +0000
-Message-ID: <78901.c580897113@nixpkgs.nixlore.dev>
-In-Reply-To: <78901@nixpkgs.nixlore.dev>
-References: <78901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext: Add macOS warning patch
+Date: Fri, 31 Jan 2020 20:35:34 +0000
+Message-ID: <78820.rc373674088@nixpkgs.nixlore.dev>
+In-Reply-To: <78820.patch.c0d1f26d42b4@nixpkgs.nixlore.dev>
+References: <78820@nixpkgs.nixlore.dev> <78820.patch.c0d1f26d42b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78901#issuecomment-580897113
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78820#discussion_r373674088
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, we could also update some of the themes. Here's pheobus which I use:
+> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+> @@ -11,7 +11,15 @@ stdenv.mkDerivation rec {
+> [...]
+>      ./absolute-paths.diff
+>      ./gettext.git-2336451ed68d91ff4b5ae1acbc1eca30e47a86a9.patch
+> -  ];
+> +  ]
+> +  # HACK: Since this is merely a UX fix, to minimise rebuilds only patch
+> +  #       the final library.
+> +  #       Remove the entire thing when updating to the next release.
+> +  ++ lib.optional (stdenv.isDarwin && !(lib.hasPrefix "bootstrap" stdenv.name))
 
-```patch
-diff --git a/pkgs/games/dwarf-fortress/themes/themes.json b/pkgs/games/dwarf-fortress/themes/themes.json
-index f2cc4ed3ac7..f4c47cce372 100644
---- a/pkgs/games/dwarf-fortress/themes/themes.json
-+++ b/pkgs/games/dwarf-fortress/themes/themes.json
-@@ -26,8 +26,8 @@
-   },
-   {
-       "name": "phoebus",
--      "version": "44.10",
--      "sha256": "1fvl5251wzjns159snhw01p214k53vpdlyj7piv545r23q7wg2ji"
-+      "version": "47.01",
-+      "sha256": "1rf47p6a4f6scpzlmy9q3v1pakdjs06f9aingajpaia44lmjdfn6"
-   },
-   {
-       "name": "obsidian",
-```
-
-Happy to make a separate PR if that's easier, let me know.
+This doesn't really reduce rebuilds in a meaningful way and is kind of hacky IMHO. Introducing something like #43439 would enable moving more of this logic out of the stdenv stages, but as it stands this belongs more in the stdenv stages.
