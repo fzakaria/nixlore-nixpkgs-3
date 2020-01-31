@@ -1,35 +1,35 @@
-From: "ijaketak" <ijaketak@users.noreply.github.com>
+From: "Keito Kajitani" <ijaketak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.dhall-json_1_6_1: prettyprinter_1_6_0
-Date: Fri, 31 Jan 2020 12:59:02 +0000
-Message-ID: <78955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.dhall-json_1_6_1: prettyprinter_1_6_0
+Date: Fri, 31 Jan 2020 12:59:03 +0000
+Message-ID: <78955.patch.38149ff88d05@nixpkgs.nixlore.dev>
+In-Reply-To: <78955@nixpkgs.nixlore.dev>
+References: <78955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78955/commits/38149ff88d05b2bbd30d43e8859237041998f050
 X-GitHub-Login: ijaketak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```
-$ nix-shell -p haskellPackages.dhall-json_1_6_1
-error: attribute 'prettyprinter_1_5_1' missing, at /nix/store/b2rkfplysli2yf6czd1xqjjfxsmi24v5-nixos-20.03pre211015.8539d5f48f9/nixos/pkgs/development/haskell-modules/configuration-common.nix:1066:21
-(use '--show-trace' to show detailed location information)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78955
-base-commit: 355b31c98ef400016b6bef38b09117667370e8eb
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 64a15e396899..53b053fcb052 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1063,10 +1063,10 @@ self: super: {
+   dhall-bash_1_0_27 = super.dhall-bash_1_0_27.override { dhall = self.dhall_1_29_0; };
+   dhall-json_1_6_1 = super.dhall-json_1_6_1.override {
+     dhall = self.dhall_1_29_0;
+-    prettyprinter = self.prettyprinter_1_5_1;
++    prettyprinter = self.prettyprinter_1_6_0;
+     prettyprinter-ansi-terminal =
+       self.prettyprinter-ansi-terminal.override {
+-        prettyprinter = self.prettyprinter_1_5_1;
++        prettyprinter = self.prettyprinter_1_6_0;
+       };
+   };
+ 
