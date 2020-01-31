@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rename iso_graphical to iso_plasma5
-Date: Mon, 27 Jan 2020 22:33:17 +0000
-Message-ID: <66640.merged.1580164397@nixpkgs.nixlore.dev>
-In-Reply-To: <66640@nixpkgs.nixlore.dev>
-References: <66640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nvidia: prime render offload
+Date: Fri, 31 Jan 2020 01:28:02 +0000
+Message-ID: <66601.c580540079@nixpkgs.nixlore.dev>
+In-Reply-To: <66601@nixpkgs.nixlore.dev>
+References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66640
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-580540079
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f3bf66f6117de01a5f7278baa87090b4f984a1.
+Is @baracoder the only missing review?
