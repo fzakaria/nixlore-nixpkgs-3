@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests: Port more tests
-Date: Fri, 31 Jan 2020 19:54:44 +0000
-Message-ID: <78556.c580886498@nixpkgs.nixlore.dev>
-In-Reply-To: <78556@nixpkgs.nixlore.dev>
-References: <78556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsd : use types.lines where appropriate
+Date: Fri, 31 Jan 2020 20:02:48 +0000
+Message-ID: <78968.r351745559@nixpkgs.nixlore.dev>
+In-Reply-To: <78968@nixpkgs.nixlore.dev>
+References: <78968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78556#issuecomment-580886498
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78968#pullrequestreview-351745559
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really appreciate the porting effort. But as I already explained in some other "bulk PRs", if this would have been 3 separate PRs, it'd be much easier to just merge the two reviewed ones.
+Approved.
+
+Sounds good.  (I've done no testing.)
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
