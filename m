@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoda: provide python3Packages.yoda
-Date: Fri, 31 Jan 2020 05:36:16 +0000
-Message-ID: <77642.c580589707@nixpkgs.nixlore.dev>
-In-Reply-To: <77642@nixpkgs.nixlore.dev>
-References: <77642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.bravia_tv: init at 1.0.1
+Date: Fri, 31 Jan 2020 05:40:59 +0000
+Message-ID: <78014.c580590641@nixpkgs.nixlore.dev>
+In-Reply-To: <78014@nixpkgs.nixlore.dev>
+References: <78014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77642#issuecomment-580589707
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78014#issuecomment-580590641
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's merge this unless there are objections.
+when you create the PR, you should be able to select "create as draft"
