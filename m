@@ -1,16 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ldap: remove redundant configuration options
-Date: Fri, 31 Jan 2020 16:03:45 +0000
-Message-ID: <78960.c580793927@nixpkgs.nixlore.dev>
-In-Reply-To: <78960@nixpkgs.nixlore.dev>
-References: <78960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.maxminddb: 1.5.0 -> 1.6.0
+Date: Fri, 31 Jan 2020 16:12:53 +0000
+Message-ID: <78962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78960#issuecomment-580793927
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78962
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the `ldap` test wasn't a good choice because apparently it is broken in `master` right now :disappointed:
-I tested this change and it eliminates error messages on `nslcd.service` restart.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78962
+base-commit: 1144ee553852f5e91cf85a639ee2e30438a5136a
