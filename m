@@ -1,27 +1,29 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphui: init at 1.1.1
-Date: Fri, 31 Jan 2020 09:10:09 +0000
-Message-ID: <78021.rc373378020@nixpkgs.nixlore.dev>
-In-Reply-To: <78021.rc373268847@nixpkgs.nixlore.dev>
-References: <78021@nixpkgs.nixlore.dev> <78021.rc373268847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotifyd: enable dbus features, fix playback issues
+Date: Fri, 31 Jan 2020 09:17:08 +0000
+Message-ID: <77853.c580651846@nixpkgs.nixlore.dev>
+In-Reply-To: <77853@nixpkgs.nixlore.dev>
+References: <77853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78021#discussion_r373378020
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77853#issuecomment-580651846
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/graphui/default.nix b/pkgs/applications/graphics/graphui/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Graph visualization based on graphviz";
-> +    homepage = "https://github.com/artemanufrij/graphui";
-> +    maintainers = with maintainers; [ kjuvi ] ++ pantheon.maintainers;
-> +    platforms = platforms.linux;
-> +    license = licenses.lgpl2Plus;
+My spotifyd config is simply ``services.spotifyd.enable = true;`` My audio config is the following (using an external USB sound card):
 
-I opened an issue: https://github.com/artemanufrij/graphui/issues/18
+```
+  sound.enable = true;
+  sound.extraConfig = ''
+    defaults.pcm.card 1
+    defaults.ctl.card 1
+  '';
+```
+
+I recall that when I set this up I could not get audio output via the headphone jack working on my Raspberry Pi. Have you checked that your problem is specific to spotifyd? (For ALSA check with for example `speaker-test`.)
+
+> I've tried again and I can't get either backends to work (using nixos-unstable, not this PR).
+
+Why not try with this PR?
