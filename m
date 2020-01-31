@@ -1,72 +1,40 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] canta-theme: init at 2020-01-31
-Date: Fri, 31 Jan 2020 17:57:42 +0000
-Message-ID: <78964.patch.b8a86eb5cb52@nixpkgs.nixlore.dev>
-In-Reply-To: <78964@nixpkgs.nixlore.dev>
-References: <78964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] r-modules/generic-builder: Add missing iconv library to fix build on darwin
+Date: Fri, 31 Jan 2020 18:45:43 +0000
+Message-ID: <78965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78964/commits/b8a86eb5cb52569dd8e1e15708cc102a498af60c
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78965
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/canta/default.nix | 33 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/data/themes/canta/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/canta/default.nix b/pkgs/data/themes/canta/default.nix
-new file mode 100644
-index 000000000000..f1c8ad15559a
---- /dev/null
-+++ b/pkgs/data/themes/canta/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, gdk-pixbuf, librsvg, gtk-engine-murrine }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "canta-theme";
-+  version = "2020-01-31";
-+
-+  src = fetchFromGitHub {
-+    owner = "vinceliuice";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "070lhbhh3n7nd6rkwm52v1x4v8spyb932w6qmgs2r19g0whyn55w";
-+  };
-+
-+  buildInputs = [ gdk-pixbuf librsvg ];
-+
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-+  installPhase = ''
-+    patchShebangs .
-+    mkdir -p $out/share/themes
-+    name= ./install.sh -d $out/share/themes
-+    install -D -t $out/share/backgrounds wallpaper/canta-wallpaper.svg
-+    rm $out/share/themes/*/{AUTHORS,COPYING}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Flat Design theme for GTK based desktop environments";
-+    homepage = "https://github.com/vinceliuice/Canta-theme";
-+    license = licenses.gpl2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c8fe84c0b60..cf46cf6b7b57 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17318,6 +17318,8 @@ in
- 
-   caladea = callPackage ../data/fonts/caladea {};
- 
-+  canta-theme = callPackage ../data/themes/canta { };
-+
-   cantarell-fonts = callPackage ../data/fonts/cantarell-fonts { };
- 
-   capitaine-cursors = callPackage ../data/icons/capitaine-cursors { };
+Executing `nix-shell --packages 'rWrapper.override{packages = [ rPackages.SparseM ];}'` fails with the error:
+```
+ld: library not found for -liconv
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [/nix/store/saj094y98yryxgi7q1ja36hkbq52yvkf-R-3.6.2/lib/R/share/make/shlib.mk:6: SparseM.so] Error 1
+ERROR: compilation failed for package 'SparseM'
+```
+Adding the missing iconv library for darwin fixes the issue.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78965
+base-commit: aada254bc83c8fad116af6f1beada261e3885aba
