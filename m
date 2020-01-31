@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.riak: port to python
-Date: Fri, 31 Jan 2020 00:21:37 +0000
-Message-ID: <74124.merged.1580430097@nixpkgs.nixlore.dev>
-In-Reply-To: <74124@nixpkgs.nixlore.dev>
-References: <74124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vegeta: init at 12.7.0
+Date: Fri, 31 Jan 2020 09:56:01 +0000
+Message-ID: <74115.c580665747@nixpkgs.nixlore.dev>
+In-Reply-To: <74115@nixpkgs.nixlore.dev>
+References: <74115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74124
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74115#issuecomment-580665747
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 758b1b9a040fdf051214b3a34b6890c228fdb52c.
+Superseded by https://github.com/NixOS/nixpkgs/pull/78948
