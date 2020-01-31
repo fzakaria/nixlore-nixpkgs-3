@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqrx: 2.11.5 -> 2.12.1
-Date: Fri, 31 Jan 2020 23:15:01 +0000
-Message-ID: <78973.patch.71db54a01f46@nixpkgs.nixlore.dev>
-In-Reply-To: <78973@nixpkgs.nixlore.dev>
-References: <78973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cirq: init at 0.6.1
+Date: Fri, 31 Jan 2020 23:29:05 +0000
+Message-ID: <78779.r351833274@nixpkgs.nixlore.dev>
+In-Reply-To: <78779@nixpkgs.nixlore.dev>
+References: <78779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78973/commits/71db54a01f461dddd80ae9af106101221207eb98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78779#pullrequestreview-351833274
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gqrx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/radio/gqrx/default.nix b/pkgs/applications/radio/gqrx/default.nix
-index 03acf9e11350..e95c7d779526 100644
---- a/pkgs/applications/radio/gqrx/default.nix
-+++ b/pkgs/applications/radio/gqrx/default.nix
-@@ -9,13 +9,13 @@ assert pulseaudioSupport -> libpulseaudio != null;
- 
- mkDerivation rec {
-   pname = "gqrx";
--  version = "2.11.5";
-+  version = "2.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "csete";
-     repo = "gqrx";
-     rev = "v${version}";
--    sha256 = "0q9i0dhd6blagxzk84pzqjq8n4ym3jc1mkkhygg8yncr4vq2saaf";
-+    sha256 = "00alf3q6y313xpx6p7v43vqsphd2x4am4q362lw21bcy9wc4jidw";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Reviewed-by: timokau <timokau@users.noreply.github.com>
