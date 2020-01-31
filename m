@@ -1,76 +1,49 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mounting the nix store on /nix/ fails but /nix works
-Date: Fri, 31 Jan 2020 11:34:24 +0000
-Message-ID: <78951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gitlab: 12.6.4 -> 12.7.4
+Date: Fri, 31 Jan 2020 11:35:51 +0000
+Message-ID: <78952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78951
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78952
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-I have a separate  /nix/ ZFS dataset whose mountpoint I declare in my NixOS config.
+ - CVE-2020-7966
+ - CVE-2020-8114
+ - CVE-2020-7973
+ - CVE-2020-6833
+ - CVE-2020-7971
+ - CVE-2020-7967
+ - CVE-2020-7972
+ - CVE-2020-7968
+ - CVE-2020-7979
+ - CVE-2020-7969
+ - CVE-2020-7978
+ - CVE-2020-7974
+ - CVE-2020-7977
+ - CVE-2020-7976
+ - CVE-2019-16779
+ - CVE-2019-18978
+ - CVE-2019-16892
 
-However when I try to boot that system, it mounts the root dataset, tries to read something out of the nix store (before it's mounted) and fails, prompting me to reboot or ignore.
+###### Things done
 
-```Nix
-  fileSystems."/nix" = {
-    device = "Rpool/R/nix";
-    fsType = "zfs";
-  };
-```
-
-works but
-
-```Nix
-  fileSystems."/nix/" = {
-    device = "Rpool/R/nix";
-    fsType = "zfs";
-  };
-```
-doesn't.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Have a separate ZFS dataset for /nix/
-2. Try to mount it on /nix and /nix/ respectively
-3. Observe that /nix gets mounted before anything is read from the nix store while /nix/ isn't
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-It should behave the same, no matter the trailing slash.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.98, NixOS, 19.09.1970.6d9a4a615ee (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.1970.6d9a4a615ee"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/78951
+GitHub: https://github.com/NixOS/nixpkgs/pull/78952
+base-commit: 6ed34f1d299a817159b3cf7162d0c1b1c0bc1342
