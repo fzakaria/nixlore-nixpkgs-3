@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 4.19 -> 5.4
-Date: Fri, 31 Jan 2020 15:02:35 +0000
-Message-ID: <78713.c580769037@nixpkgs.nixlore.dev>
-In-Reply-To: <78713@nixpkgs.nixlore.dev>
-References: <78713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krohnkite: 0.5 -> 0.6
+Date: Fri, 31 Jan 2020 15:12:03 +0000
+Message-ID: <78946.r351570574@nixpkgs.nixlore.dev>
+In-Reply-To: <78946@nixpkgs.nixlore.dev>
+References: <78946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713#issuecomment-580769037
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78946#pullrequestreview-351570574
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I added an entry into release notes.  I don't feel strongly what it should look like; perhaps the release managers will want to consolidate the section somehow before release.
+Approved.
+
+(I wasn't even aware there was a new version. Very productive bot.)
+I am not using plasma anymore, but seems like this version doesn't change the file layout and the v0.6's files are where they should be :+1:
+
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>
