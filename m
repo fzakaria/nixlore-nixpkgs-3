@@ -1,27 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext: Add macOS warning patch
-Date: Fri, 31 Jan 2020 08:57:38 +0000
-Message-ID: <78820.rc373373301@nixpkgs.nixlore.dev>
-In-Reply-To: <78820.rc372917618@nixpkgs.nixlore.dev>
-References: <78820@nixpkgs.nixlore.dev> <78820.rc372917618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vegeta: init at 12.7.0
+Date: Fri, 31 Jan 2020 09:01:26 +0000
+Message-ID: <78948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78820#discussion_r373373301
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78948
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
-> [...]
->      ./absolute-paths.diff
->      ./gettext.git-2336451ed68d91ff4b5ae1acbc1eca30e47a86a9.patch
-> +  ]
-> +  # HACK: Since this is merely a UX fix, to minimise rebuilds only patch
-> +  #       the final library.
-> +  #       Remove the entire thing when updating to the next release.
-> +  ++ lib.optionals (stdenv.isDarwin && !(lib.hasPrefix "bootstrap" stdenv.name)) [
-> +    ./gettext.git-ec0e6b307456ceab352669ae6bccca9702108753.patch
+###### Motivation for this change
 
-Fair enough. The best practice is to keep the patches out of tree when possible but not it's clearly not uniformly enforced :)
+vegeta: init at 12.7.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78948
+base-commit: a21c2fa3ea2b88e698db6fc151d9c7259ae14d96
