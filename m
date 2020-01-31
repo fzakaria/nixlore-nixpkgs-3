@@ -1,36 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] check: 0.13.0 -> 0.14.0
-Date: Fri, 31 Jan 2020 18:58:43 +0000
-Message-ID: <78966.patch.ce1715be4030@nixpkgs.nixlore.dev>
-In-Reply-To: <78966@nixpkgs.nixlore.dev>
-References: <78966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
+Date: Fri, 31 Jan 2020 19:07:20 +0000
+Message-ID: <78967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78966/commits/ce1715be403053e813f96d3890d9df7850a55d0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/check/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/check/default.nix b/pkgs/development/libraries/check/default.nix
-index 6a94d9a71ce3..334a4758f2b7 100644
---- a/pkgs/development/libraries/check/default.nix
-+++ b/pkgs/development/libraries/check/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "check";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchurl {
-     url = "https://github.com/libcheck/check/releases/download/${version}/check-${version}.tar.gz";
--    sha256 = "02crar51gniijrrl9p8f9maibnwc33n76kw5cqr7xk3s8hqnncy4";
-+    sha256 = "02zkfiyklckmivrfvdsrlzvzphkdsgjrz3igncw05dv5pshhq3xx";
-   };
- 
-   # Test can randomly fail: http://hydra.nixos.org/build/7243912
+Edit: An updated and improved version of this is being continued in #172736
+
+This adds `buildNixShellImage`, which can be used to create a Docker image with an environment to build a derivation, similar to a `nix-shell`, but much purer.
+```nix
+with import <nixpkgs> {};
+dockerTools.buildNixShellImage {
+  name = "hello";
+  drv = hello;
+}
+```
+```
+$ nix-build hello.nix
+these derivations will be built:
+[...]
+Finished.
+/nix/store/2irs3yciz5pvi8r63bd0w16wnynx4l7b-docker-image-hello-env.tar.gz
+$ docker load -i result
+506c9779afde: Loading layer  10.24kB/10.24kB
+[...]
+96557dcba6be: Loading layer  10.24kB/10.24kB
+Loaded image: hello-env:2irs3yciz5pvi8r63bd0w16wnynx4l7b
+$ docker run -it hello-env:2irs3yciz5pvi8r63bd0w16wnynx4l7b
+bash-4.4$ genericBuild
+unpacking sources
+unpacking source archive /nix/store/3x7dwzq014bblazs7kq20p9hyzz0qh8g-hello-2.10.tar.gz
+[...]
+patching script interpreter paths in /home/outputs/out
+checking for references to /tmp/ in /home/outputs/out...
+bash-4.4$ $out/bin/hello
+Hello, world!
+```
+This PR was sponsored by [Niteo](https://niteo.co/) :sparkles:
+
+Ping @grahamc @nlewo @danieldk
+
+###### Things done
+
+- [x] Made sure it can build `pkgs.hello`, `pkgs.openssl` and `pkgs.id3v2`
+- [x] Wrote docs for how to use it
+- [x] Built the docs successfully
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78967
+base-commit: b8b14f24258b1c2c6e0ef3d0b6d1cb70000cfdc5
