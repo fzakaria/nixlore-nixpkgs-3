@@ -1,35 +1,15 @@
-From: "Keito Kajitani" <ijaketak@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.dhall-json_1_6_1: prettyprinter_1_6_0
-Date: Fri, 31 Jan 2020 12:59:03 +0000
-Message-ID: <78955.patch.38149ff88d05@nixpkgs.nixlore.dev>
-In-Reply-To: <78955@nixpkgs.nixlore.dev>
-References: <78955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_coqPackages=5F8=5F11.coq:_8.11+=CE=B21_?= =?utf-8?q?=E2=86=92_8.11.0?=
+Date: Fri, 31 Jan 2020 13:09:52 +0000
+Message-ID: <78597.merged.1580476192@nixpkgs.nixlore.dev>
+In-Reply-To: <78597@nixpkgs.nixlore.dev>
+References: <78597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78955/commits/38149ff88d05b2bbd30d43e8859237041998f050
-X-GitHub-Login: ijaketak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78597
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 64a15e396899..53b053fcb052 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1063,10 +1063,10 @@ self: super: {
-   dhall-bash_1_0_27 = super.dhall-bash_1_0_27.override { dhall = self.dhall_1_29_0; };
-   dhall-json_1_6_1 = super.dhall-json_1_6_1.override {
-     dhall = self.dhall_1_29_0;
--    prettyprinter = self.prettyprinter_1_5_1;
-+    prettyprinter = self.prettyprinter_1_6_0;
-     prettyprinter-ansi-terminal =
-       self.prettyprinter-ansi-terminal.override {
--        prettyprinter = self.prettyprinter_1_5_1;
-+        prettyprinter = self.prettyprinter_1_6_0;
-       };
-   };
- 
+Merged into master as 13dd5844fdf4be744c359f8559f8727011cb7bf1.
