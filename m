@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgpiod: 1.4.1 -> 1.4.2
-Date: Sat, 01 Feb 2020 06:35:33 +0000
-Message-ID: <78993.patch.8c4a26c261db@nixpkgs.nixlore.dev>
-In-Reply-To: <78993@nixpkgs.nixlore.dev>
-References: <78993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxHeaders: 4.19.16 -> 5.5
+Date: Sat, 01 Feb 2020 06:36:09 +0000
+Message-ID: <78994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78993/commits/8c4a26c261db0df65565bc057b188c56d81e338e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78994
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgpiod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Linux has reworked its header install process in
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=59b2bd05f5f4dc62979c2e82ddd384f07e8f10bc
+It has introduced `make headers` that prepares the headers in ./usr/include, and
+made `make headers_install` copy the headers from there using rsync.
 
-diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
-index 782c0a8857a4..772027de0fb3 100644
---- a/pkgs/development/libraries/libgpiod/default.nix
-+++ b/pkgs/development/libraries/libgpiod/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgpiod";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/snapshot/libgpiod-${version}.tar.gz";
--    sha256 = "0x8ar31b0cp47dgmamxf6a54ixwrjgvs81zra8l9ws4szrzgrnbw";
-+    sha256 = "0r0hdindy6pi1va3mhk2lg5dis0qbi535k790w76dxfx1hyavk70";
-   };
- 
-   buildInputs = [ kmod ];
+###### Motivation for this change
+
+This is needed to use `bpf/xsk.h` from libbpf 0.6: https://github.com/libbpf/libbpf/pull/74#discussion_r373247285 (unless we install replacement linux headers with libbpf).
+
+This obsoletes #77103 that expressed the need for newer linux headers.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+  - built `dpdk` with libbpf 0.6 on Linux: it failed before due to old headers
+  - built `pkgsCross.gnu64.linuxHeaders` on macOS: the result looks ok
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78994
+base-commit: 230edccf3a010a95d330181ad684321d36fa2580
