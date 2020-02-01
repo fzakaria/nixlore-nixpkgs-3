@@ -1,24 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: update to 5.1.0 and build on Darwin
-Date: Fri, 31 Jan 2020 21:47:17 +0000
-Message-ID: <77967.rc373700197@nixpkgs.nixlore.dev>
-In-Reply-To: <77967.patch.12984d2791ef@nixpkgs.nixlore.dev>
-References: <77967@nixpkgs.nixlore.dev> <77967.patch.12984d2791ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscenegraph: 3.6.4 -> 3.6.5
+Date: Sat, 01 Feb 2020 01:34:50 +0000
+Message-ID: <77799.c580976001@nixpkgs.nixlore.dev>
+In-Reply-To: <77799@nixpkgs.nixlore.dev>
+References: <77799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77967#discussion_r373700197
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77799#issuecomment-580976001
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/irrlicht/mac.nix b/pkgs/development/libraries/irrlicht/mac.nix
-> @@ -0,0 +1,50 @@
-> +{ stdenv, fetchzip, libGLU, libGL, unzip, fetchFromGitHub, cmake, Cocoa, OpenGL, IOKit }:
-> +
-> +let
-> +  version = "1.8.4";
-> +
-> +  irrlichtZip = fetchzip {
-
-It would be better to reuse the source from default.nix so the versions can't get out of sync.
+`~> nix-review pr 77799`
+> 3 package failed to build:
+flightgear openmw-tes3mp simgear
