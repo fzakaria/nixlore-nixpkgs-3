@@ -1,39 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.5.1 -> 10.6.0
-Date: Sat, 01 Feb 2020 22:59:21 +0000
-Message-ID: <78775.c581078219@nixpkgs.nixlore.dev>
-In-Reply-To: <78775@nixpkgs.nixlore.dev>
-References: <78775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rl-2003: add note about Geary module
+Date: Sat, 01 Feb 2020 23:03:29 +0000
+Message-ID: <79054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78775#issuecomment-581078219
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79054
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, would be nice to unbreak `g4py`:
-```diff
-diff --git a/pkgs/development/libraries/physics/geant4/g4py/default.nix b/pkgs/development/libraries/physics/geant4/g4py/default.nix
-index dddd7078b86..69fb5a99738 100644
---- a/pkgs/development/libraries/physics/geant4/g4py/default.nix
-+++ b/pkgs/development/libraries/physics/geant4/g4py/default.nix
-@@ -18,13 +18,15 @@ stdenv.mkDerivation {
-   inherit (geant4_nomt) version src;
-   pname = "g4py";
- 
--  sourceRoot = "geant4.10.05.p01/environments/g4py";
--
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ geant4_nomt xercesc boost_python python ];
- 
-   GEANT4_INSTALL = geant4_nomt;
- 
-+  postPatch = ''
-+    cd environments/g4py
-+  '';
-+
-   preConfigure = ''
-     # Fix for boost 1.67+
-     substituteInPlace CMakeLists.txt \
-```
+#### Things done
+
+![Screenshot from 2020-02-01 18 01 18](https://user-images.githubusercontent.com/28888242/73600363-1a8c6c80-451d-11ea-8479-116206b2dea5.png)
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79054
+base-commit: b0a9cc05673837302c3bf785be17dfb065ca2a68
