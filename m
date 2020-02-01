@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wimboot: Init at 2.6.0
-Date: Sat, 01 Feb 2020 22:25:16 +0000
-Message-ID: <79020.r351907860@nixpkgs.nixlore.dev>
-In-Reply-To: <79020@nixpkgs.nixlore.dev>
-References: <79020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ldap: remove redundant configuration options
+Date: Sat, 01 Feb 2020 22:26:36 +0000
+Message-ID: <78960.c581075680@nixpkgs.nixlore.dev>
+In-Reply-To: <78960@nixpkgs.nixlore.dev>
+References: <78960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79020#pullrequestreview-351907860
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78960#issuecomment-581075680
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I deployed this change to a nixops machine and was able to access the machine via `ssh` with a password. I ran `journalctl -f -u nslcd.service` both while I deployed and while I logged in - there were no errors.
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+I'll run some more tests, including running a command via `sudo` as well as a local login and then report back :+1:
