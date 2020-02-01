@@ -1,34 +1,36 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 16.0.7 -> 16.0.8 [19.09]
-Date: Sat, 01 Feb 2020 21:19:19 +0000
-Message-ID: <79044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 16.0.7 -> 16.0.8 [19.09]
+Date: Sat, 01 Feb 2020 21:19:20 +0000
+Message-ID: <79044.patch.dfc7cd88ea39@nixpkgs.nixlore.dev>
+In-Reply-To: <79044@nixpkgs.nixlore.dev>
+References: <79044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79044/commits/dfc7cd88ea39573ffd2d2a35fb1926361a711b67
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Nextcloud has released a new minor version for stable release 16.
-Only relevant for release-19.09, as unstable is already on a higher version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79044
-base-commit: 7e1f60dfbba67b975d1a77d710a6f1437fd9709c
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 7299031d8f51..1e7bfc7835db 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nextcloud";
+-  version = "16.0.7";
++  version = "16.0.8";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${pname}-${version}.tar.bz2";
+-    sha256 = "1qwdkh3v3k6anacpsd0qbb11pva7ly1ig1hy9sqicp44yir2fqxr";
++    sha256 = "0c5z46936pxsmh5isgj5d8pcj1sy9hcqdi55awz5axs7h5cvabr5";
+   };
+ 
+   installPhase = ''
