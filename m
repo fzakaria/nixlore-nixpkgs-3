@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/locate: don't create /var/cache
-Date: Sat, 01 Feb 2020 17:15:35 +0000
-Message-ID: <79022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/locate: don't create /var/cache
+Date: Sat, 01 Feb 2020 17:15:36 +0000
+Message-ID: <79022.patch.c9d6dee9e469@nixpkgs.nixlore.dev>
+In-Reply-To: <79022@nixpkgs.nixlore.dev>
+References: <79022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79022/commits/c9d6dee9e469fe752bacf3fb885e23e4e01e7b8f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,25 @@ Content-Transfer-Encoding: 8bit
 This is already handled by the default systemd tmpfiles.
 
 fixes #78941
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79022
-base-commit: 5c9198d29e97bac2184b3903fec3d07c5536dd31
+ nixos/modules/misc/locate.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+index 552535c253e6..dc668796c788 100644
+--- a/nixos/modules/misc/locate.nix
++++ b/nixos/modules/misc/locate.nix
+@@ -131,13 +131,6 @@ in {
+             ++ optional (isFindutils && cfg.pruneNames != []) "findutils locate does not support pruning by directory component"
+             ++ optional (isFindutils && cfg.pruneBindMounts) "findutils locate does not support skipping bind mounts";
+ 
+-    # directory creation needs to be separated from main service
+-    # because ReadWritePaths fails when the directory doesn't already exist
+-    systemd.tmpfiles.rules =
+-      let dir = dirOf cfg.output; in
+-      mkIf (dir != "/var/cache")
+-        [ "d ${dir} 0755 root root -" ];
+-
+     systemd.services.update-locatedb =
+       { description = "Update Locate Database";
+         path = mkIf (!isMLocate) [ pkgs.su ];
