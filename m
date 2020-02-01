@@ -1,26 +1,31 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Updating node packages and adding yaml-language-server
-Date: Sat, 01 Feb 2020 00:14:28 +0000
-Message-ID: <78926.c580964595@nixpkgs.nixlore.dev>
-In-Reply-To: <78926@nixpkgs.nixlore.dev>
-References: <78926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phpPackages.sqlsrv & pdo_sqlsrv: 5.6.1 -> 5.8.0
+Date: Sat, 01 Feb 2020 00:21:59 +0000
+Message-ID: <78975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78926#issuecomment-580964595
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78975
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-review result:
+###### Motivation for this change
 
-```
-error: build of '/nix/store/s27xjzgf8vq8h7jisvqdny2z6bwyc9dv-env.drv' failed
-1 package failed to build:
-lumo
+###### Things done
 
-28 package built:
-antora bitwarden-cli create-cycle-app dat emojione fast-cli gtop hueadm image_optim iosevka joplin lessc pulp python37Packages.jupyterhub python37Packages.jupyterhub-ldapauthenticator python37Packages.oauthenticator python38Packages.jupyterhub python38Packages.jupyterhub-ldapauthenticator python38Packages.oauthenticator sage sageWithDoc shout sloc styx thelounge triton twemoji-color-font wasm-text-gen
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But apparently lumo already doesn't build.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78975
+base-commit: 9435db4415584a0789b4c292402d85ad5ca1584a
