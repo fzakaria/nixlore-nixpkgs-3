@@ -1,15 +1,15 @@
-From: "gomain" <gomain@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'Permission denied' error when 'postBuild' script create file in '$out/share/bash-completion/completions/'
-Date: Sat, 01 Feb 2020 05:43:18 +0000
-Message-ID: <78990.c580996436@nixpkgs.nixlore.dev>
-In-Reply-To: <78990@nixpkgs.nixlore.dev>
-References: <78990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-helm: 3.0.1 -> 3.0.3 and improve build meta
+Date: Sat, 01 Feb 2020 05:47:52 +0000
+Message-ID: <78796.c580996923@nixpkgs.nixlore.dev>
+In-Reply-To: <78796@nixpkgs.nixlore.dev>
+References: <78796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78990#issuecomment-580996436
-X-GitHub-Login: gomain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78796#issuecomment-580996923
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Mind to answer?
+@kalbasit done, thx for reviews
