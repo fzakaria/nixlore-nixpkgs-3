@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "gcoakes" <gcoakes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test GDM in gnome3-xorg test
-Date: Thu, 30 Jan 2020 10:52:07 +0000
-Message-ID: <66443.closed.1580381527@nixpkgs.nixlore.dev>
-In-Reply-To: <66443@nixpkgs.nixlore.dev>
-References: <66443@nixpkgs.nixlore.dev>
+Subject: Re: swapDevices.*.encrypted doesn't work
+Date: Sat, 01 Feb 2020 20:18:15 +0000
+Message-ID: <66406.c581065573@nixpkgs.nixlore.dev>
+In-Reply-To: <66406@nixpkgs.nixlore.dev>
+References: <66406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66443
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66406#issuecomment-581065573
+X-GitHub-Login: gcoakes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Luis-Hebendanz, I'm fairly certain you have blkDevice and device reversed. If I'm understanding the documentation correctly (and that's how I have mine setup), then device is supposed to be the unencrypted block device (e.g. `/dev/mapper/cryptswap`) and the blkDevice is supposed to be the luks encrypted device. I'm having some issues with `swapDevices.*.encrypted` myself but my system is at least properly swapping on the proper device.
