@@ -1,34 +1,60 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tigervnc: fix compatibility with xorgserver 1.20.7
-Date: Sat, 01 Feb 2020 06:45:52 +0000
-Message-ID: <78996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tigervnc: fix compatibility with xorgserver 1.20.7
+Date: Sat, 01 Feb 2020 06:45:53 +0000
+Message-ID: <78996.patch.55315dd2370e@nixpkgs.nixlore.dev>
+In-Reply-To: <78996@nixpkgs.nixlore.dev>
+References: <78996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78996/commits/55315dd2370e0c99265140ad262338d3eb1ec29e
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #78627
-###### Things done
-I added a patch from https://build.opensuse.org/package/view_file/X11:XOrg/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
-
-After applying the patch I was successfully able to compile the package and successfully run a server client pair.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78996
-base-commit: 06fb4faffde6542ac9f73aff9b04b1fd2a11cc09
+ pkgs/tools/admin/tigervnc/default.nix         |  2 ++
+ ...org-server-1.20.7-ddxInputThreadInit.patch | 21 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
+
+diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
+index 1c2243d04f11..9f105a7d5d55 100644
+--- a/pkgs/tools/admin/tigervnc/default.nix
++++ b/pkgs/tools/admin/tigervnc/default.nix
+@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
+ 
+   inherit fontDirectories;
+ 
++  patches = [ ./u_xorg-server-1.20.7-ddxInputThreadInit.patch ];
++
+   postPatch = ''
+     sed -i -e '/^\$cmd \.= " -pn";/a$cmd .= " -xkbdir ${xkeyboard_config}/etc/X11/xkb";' unix/vncserver
+     fontPath=
+diff --git a/pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch b/pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
+new file mode 100644
+index 000000000000..c18f4bf213f2
+--- /dev/null
++++ b/pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
+@@ -0,0 +1,21 @@
++Origin: https://build.opensuse.org/package/view_file/X11:XOrg/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
++diff -u -p -r tigervnc-1.10.0.old/unix/xserver/hw/vnc/xvnc.c tigervnc-1.10.0/unix/xserver/hw/vnc/xvnc.c
++--- tigervnc-1.10.0.old/unix/xserver/hw/vnc/xvnc.c	2020-01-15 11:19:19.486731848 +0000
+++++ tigervnc-1.10.0/unix/xserver/hw/vnc/xvnc.c	2020-01-15 11:37:33.275445409 +0000
++@@ -295,6 +295,15 @@ void ddxBeforeReset(void)
++ }
++ #endif
++ 
+++#if INPUTTHREAD
+++/** This function is called in Xserver/os/inputthread.c when starting
+++    the input thread. */
+++void
+++ddxInputThreadInit(void)
+++{
+++}
+++#endif
+++
++ void ddxUseMsg(void)
++ {
++     vncPrintBanner();
++
