@@ -1,15 +1,15 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispell: fix hash and drop patches
-Date: Sat, 01 Feb 2020 18:29:11 +0000
-Message-ID: <79025.c581056637@nixpkgs.nixlore.dev>
-In-Reply-To: <79025@nixpkgs.nixlore.dev>
-References: <79025@nixpkgs.nixlore.dev>
+Subject: Re: [/etc/tmpfiles.d/var.conf:19] Duplicate line for path "/var/cache", ignoring.
+Date: Sat, 01 Feb 2020 18:31:01 +0000
+Message-ID: <78941.closed.1580581861@nixpkgs.nixlore.dev>
+In-Reply-To: <78941@nixpkgs.nixlore.dev>
+References: <78941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79025#issuecomment-581056637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78941
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we're not applying the patches anymore, we should probably also remove them from nixpkgs.
+Closed.
