@@ -1,33 +1,68 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] MozPhab: init at 0.1.74
-Date: Sat, 01 Feb 2020 13:03:41 +0000
-Message-ID: <79012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] MozPhab: init at 0.1.74
+Date: Sat, 01 Feb 2020 13:03:42 +0000
+Message-ID: <79012.patch.2b1a779e3dd7@nixpkgs.nixlore.dev>
+In-Reply-To: <79012@nixpkgs.nixlore.dev>
+References: <79012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79012/commits/2b1a779e3dd7ecab2b6cd5205e330749f3cec492
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-MozPhab is the recommended tool for submitting patches to Mozilla Firefox.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79012
-base-commit: b2aa0bbf4627a02654e45c412d5669922d3601d6
+ pkgs/applications/misc/MozPhab/default.nix | 29 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/misc/MozPhab/default.nix
+
+diff --git a/pkgs/applications/misc/MozPhab/default.nix b/pkgs/applications/misc/MozPhab/default.nix
+new file mode 100644
+index 000000000000..4590d172e4d2
+--- /dev/null
++++ b/pkgs/applications/misc/MozPhab/default.nix
+@@ -0,0 +1,29 @@
++{ lib, python3Packages, pkgs }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "MozPhab";
++  version = "0.1.74";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "1qbl54pvba15b2ic9lxsajakbk4gj1rjazzj4qbrh43ngllrhi7y";
++  };
++
++  propagatedBuildInputs = [
++    python3Packages.setuptools
++    pkgs.mercurial
++  ];
++
++  meta = with lib; {
++    description = "Phabricator CLI from Mozilla to support submission of a series of commits";
++    longDescription = ''
++      MozPhab is a custom command-line tool, moz-phab, which communicates to
++      Phabricator’s API, providing several conveniences, including support for
++      submitting series of commits.
++    '';
++    homepage = "https://moz-conduit.readthedocs.io/en/latest/phabricator-user.html";
++    license = licenses.mpl20;
++    maintainers = [ maintainers.raboof ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb99a1aa2b40..1b915540eb9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4742,6 +4742,8 @@ in
+ 
+   motion = callPackage ../applications/video/motion { };
+ 
++  MozPhab = callPackage ../applications/misc/MozPhab { };
++
+   mtail = callPackage ../servers/monitoring/mtail {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
