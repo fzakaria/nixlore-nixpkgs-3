@@ -1,33 +1,47 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] endlessh: 1.0 -> 1.1
-Date: Sat, 01 Feb 2020 04:14:45 +0000
-Message-ID: <78984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] endlessh: 1.0 -> 1.1
+Date: Sat, 01 Feb 2020 04:14:46 +0000
+Message-ID: <78984.patch.ce1ad7654b61@nixpkgs.nixlore.dev>
+In-Reply-To: <78984@nixpkgs.nixlore.dev>
+References: <78984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78984/commits/ce1ad7654b61652f0dc9a4bd6900a402a9fceb94
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Changelog: https://github.com/skeeto/endlessh/releases/tag/1.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/skeeto/endlessh/releases/tag/1.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78984
-base-commit: 9435db4415584a0789b4c292402d85ad5ca1584a
+ pkgs/servers/endlessh/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/endlessh/default.nix b/pkgs/servers/endlessh/default.nix
+index 0e424d1d1225..216318380fc1 100644
+--- a/pkgs/servers/endlessh/default.nix
++++ b/pkgs/servers/endlessh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "endlessh";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "skeeto";
+     repo = pname;
+     rev = version;
+-    sha256 = "186d7hf5p8yc46lmbrh0kxyfi1nrrx9n3w0jd9kh46vfwifjazra";
++    sha256 = "0ziwr8j1frsp3dajr8h5glkm1dn5cci404kazz5w1jfrp0736x68";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "SSH tarpit that slowly sends an endless banner";
+     homepage = "https://github.com/skeeto/endlessh";
++    changelog = "https://github.com/skeeto/endlessh/releases/tag/${version}";
+     license = licenses.unlicense;
+     maintainers = [ maintainers.marsam ];
+     platforms = platforms.unix;
