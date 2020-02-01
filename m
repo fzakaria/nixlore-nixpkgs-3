@@ -1,40 +1,23 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpPackages.pdo_sqlsrv: 5.6.1 -> 5.8.0
-Date: Sat, 01 Feb 2020 00:22:01 +0000
-Message-ID: <78975.patch.a6bc6fbb0bfe@nixpkgs.nixlore.dev>
-In-Reply-To: <78975@nixpkgs.nixlore.dev>
-References: <78975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update xfce docs
+Date: Sat, 01 Feb 2020 00:39:10 +0000
+Message-ID: <78839.rc373741311@nixpkgs.nixlore.dev>
+In-Reply-To: <78839.patch.1687c355e729@nixpkgs.nixlore.dev>
+References: <78839@nixpkgs.nixlore.dev> <78839.patch.1687c355e729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78975/commits/a6bc6fbb0bfebac2bffa2f2456a4bf868de0446b
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78839#discussion_r373741311
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+> diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
+> @@ -30,16 +30,6 @@
+>    (system wide), put them into your
+>    <xref linkend="opt-environment.systemPackages"/>.
+>   </para>
+> - <simplesect xml:id="sec-xfce-thunar-volumes">
+> -  <title>Thunar Volume Support</title>
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 44b55790bff8..e439ebe71881 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -288,14 +288,12 @@ let
-   };
- 
-   pdo_sqlsrv = buildPecl {
--    version = "5.6.1";
-+    version = "5.8.0";
-     pname = "pdo_sqlsrv";
- 
--    sha256 = "02ill1iqffa5fha9iz4y91823scml24ikfk8pn90jyycfwv07x6a";
--
--    buildInputs = [ pkgs.unixODBC ];
-+    sha256 = "0z4vbyd851b4jr6p69l2ylk91iihndsm2qjb429pxcv8g6dqzqll";
- 
--    meta.broken = isPhp74; # Build error
-+    buildInputs = [ pkgs.unixODBC ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [ pkgs.libiconv ];
-   };
- 
-   php-cs-fixer = mkDerivation rec {
+Maybe this was meant as a proxy for GVFS, when Thunar is used outside of Xfce?
