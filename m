@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update xfce docs
-Date: Sat, 01 Feb 2020 00:41:26 +0000
-Message-ID: <78839.r351848453@nixpkgs.nixlore.dev>
-In-Reply-To: <78839@nixpkgs.nixlore.dev>
-References: <78839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.maxminddb: 1.5.0 -> 1.6.0
+Date: Sat, 01 Feb 2020 00:47:19 +0000
+Message-ID: <78962.c580970128@nixpkgs.nixlore.dev>
+In-Reply-To: <78962@nixpkgs.nixlore.dev>
+References: <78962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78839#pullrequestreview-351848453
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78962#issuecomment-580970128
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@dasJ I still haven't started using this yet... are you able to validate?
