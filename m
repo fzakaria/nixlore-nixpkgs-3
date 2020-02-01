@@ -1,19 +1,35 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scons: Switch to Python 3
-Date: Sat, 01 Feb 2020 22:00:33 +0000
-Message-ID: <75877.c581073520@nixpkgs.nixlore.dev>
-In-Reply-To: <75877@nixpkgs.nixlore.dev>
-References: <75877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asus-wmi-sensors: init at 0.0.1
+Date: Sat, 01 Feb 2020 22:15:17 +0000
+Message-ID: <75885.rc373805391@nixpkgs.nixlore.dev>
+In-Reply-To: <75885.rc371971894@nixpkgs.nixlore.dev>
+References: <75885@nixpkgs.nixlore.dev> <75885.rc371971894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75877#issuecomment-581073520
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75885#discussion_r373805391
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pedropombeiro what does "weird error" mean? It didn't build or there where errors at run-time? And what would you recommend to do regarding this PR? (fix the build, mark it as broken, use Python 2 for now, etc.)
+> diff --git a/pkgs/os-specific/linux/asus-wmi-sensors/default.nix b/pkgs/os-specific/linux/asus-wmi-sensors/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  makeFlags = [
+> +    "TARGET=${kernel.modDirVersion}"
+> +    "KERNEL_MODULES=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+> +    "MODDESTDIR=$(out)/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon"
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
 
-@hakuch ok, thanks for the information :)
+I think other packages using following format for maintainers, so, would be good to use it here as well:
 
-I'll collect all information in the PR description (current status). Thanks `@everyone` for the updates.
+```
+maintainers = with maintainers; [ Frostman ];
+```
+
+Additionally, master was switched to 5.5 kernel, so, I've verified it against the new kernel as well.
+
+Thanks
