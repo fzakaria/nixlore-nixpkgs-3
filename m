@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/httpd: module cleanup
-Date: Sat, 01 Feb 2020 01:57:41 +0000
-Message-ID: <78802.c580978338@nixpkgs.nixlore.dev>
-In-Reply-To: <78802@nixpkgs.nixlore.dev>
-References: <78802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplenote: 1.12.0 -> 1.14.0
+Date: Sat, 01 Feb 2020 01:58:31 +0000
+Message-ID: <78954.r351857544@nixpkgs.nixlore.dev>
+In-Reply-To: <78954@nixpkgs.nixlore.dev>
+References: <78954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78802#issuecomment-580978338
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78954#pullrequestreview-351857544
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test limesurvey mediawiki moodle nagios wordpress
+Approved.
+
+Reviewed-by: Kiwi <Kiwi@users.noreply.github.com>
