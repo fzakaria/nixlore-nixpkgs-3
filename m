@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/loolwsd: init - LibreOffice/Collabora Online
-Date: Sat, 01 Feb 2020 16:47:29 +0000
-Message-ID: <77383.c581047435@nixpkgs.nixlore.dev>
-In-Reply-To: <77383@nixpkgs.nixlore.dev>
-References: <77383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mynewt-newt: 1.3.0 -> 1.7.0, use buildGoModule
+Date: Sat, 01 Feb 2020 17:23:52 +0000
+Message-ID: <77516.r351894527@nixpkgs.nixlore.dev>
+In-Reply-To: <77516@nixpkgs.nixlore.dev>
+References: <77516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383#issuecomment-581047435
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77516#pullrequestreview-351894527
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libreoffice-online
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
