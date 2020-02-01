@@ -1,35 +1,34 @@
-From: "ahiaao" <ahiaao@waifu.club>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] rubyPackages.pango: 3.3.7 -> 3.4.1
-Date: Sat, 01 Feb 2020 22:33:25 +0000
-Message-ID: <79051.patch.10e01fab8e96@nixpkgs.nixlore.dev>
-In-Reply-To: <79051@nixpkgs.nixlore.dev>
-References: <79051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxml2: add patch for CVE-2020-7595
+Date: Sat, 01 Feb 2020 22:35:52 +0000
+Message-ID: <79052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79051/commits/10e01fab8e966ca412afb809de1f2d46ca8b06ef
-X-GitHub-Login: ahiaao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79052
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/ruby-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes #78761
 
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 3082fcadc5b3..fa6d2786c799 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -1706,10 +1706,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "03jdjphc5vk9a9rgvkfhz78dfyxi67a20c12h6pcd22r5xq8hzj0";
-+      sha256 = "1d0cn50qgpifrcv8qx72wi6l9xalw3ryngbfmm9xpg9vx5rl1qbp";
-       type = "gem";
-     };
--    version = "3.3.7";
-+    version = "3.4.1";
-   };
-   parallel = {
-     groups = ["default"];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @ckauhaus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79052
+base-commit: 5ff1a53a32b332e3b1a1e295e12e184c65833d13
