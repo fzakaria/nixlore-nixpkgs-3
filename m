@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxkbcommon: 0.8.4 -> 0.10.0
-Date: Fri, 31 Jan 2020 00:37:40 +0000
-Message-ID: <73027.merged.1580431060@nixpkgs.nixlore.dev>
-In-Reply-To: <73027@nixpkgs.nixlore.dev>
-References: <73027@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
+Date: Sat, 01 Feb 2020 03:14:42 +0000
+Message-ID: <72828.c580985153@nixpkgs.nixlore.dev>
+In-Reply-To: <72828@nixpkgs.nixlore.dev>
+References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73027
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-580985153
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 89cf4af145ac4a098d17573a61ef3cd5ac2b6e56.
+> Drop Perl test driver
+
+Maybe not drop, but deprecate it with a warning for 20.09 or something, because when you have a whole lot of Perl tests in CI, updating to 20.03 means rewriting all those tests...
