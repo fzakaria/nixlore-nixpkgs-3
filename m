@@ -1,12 +1,12 @@
 From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restic fixes: pruning, process substitution (take 2)
-Date: Sat, 01 Feb 2020 02:44:04 +0000
-Message-ID: <78886.rc373752438@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2020 02:46:38 +0000
+Message-ID: <78886.rc373752564@nixpkgs.nixlore.dev>
 In-Reply-To: <78886.rc373188370@nixpkgs.nixlore.dev>
 References: <78886@nixpkgs.nixlore.dev> <78886.rc373188370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886#discussion_r373752438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886#discussion_r373752564
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            ( resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts) )
 > +            ( resticCmd + " check" )
 
-Yeah, I'm seeing that missing newline too.  I don't understand why, but I see it.
+Also I don't think I'm quite ready to rely on the accepted solution in that forum thread, because of the quote from the docs later on: https://forum.restic.net/t/should-i-run-restic-check/1227/9
