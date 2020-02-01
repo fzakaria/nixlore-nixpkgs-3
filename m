@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockatrice: 2017-08-31 -> 2019-08-31
-Date: Sat, 01 Feb 2020 01:09:23 +0000
-Message-ID: <78240.merged.1580519363@nixpkgs.nixlore.dev>
-In-Reply-To: <78240@nixpkgs.nixlore.dev>
-References: <78240@nixpkgs.nixlore.dev>
+Subject: Re: ParaView with additional python-packages
+Date: Sat, 01 Feb 2020 10:28:40 +0000
+Message-ID: <78438.c581016180@nixpkgs.nixlore.dev>
+In-Reply-To: <78438@nixpkgs.nixlore.dev>
+References: <78438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78240
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78438#issuecomment-581016180
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7e4e8b1271fbd10e17cc6dd691dab6193666b0.
+solved by #78602
