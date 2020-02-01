@@ -1,23 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: python: fixing mistake in venv example
-Date: Sat, 01 Feb 2020 21:10:13 +0000
-Message-ID: <78953.rc373802558@nixpkgs.nixlore.dev>
-In-Reply-To: <78953.patch.a9d5dd692963@nixpkgs.nixlore.dev>
-References: <78953@nixpkgs.nixlore.dev> <78953.patch.a9d5dd692963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 16.0.7 -> 16.0.8 [19.09]
+Date: Sat, 01 Feb 2020 21:19:19 +0000
+Message-ID: <79044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78953#discussion_r373802558
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79044
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1061,11 +1061,11 @@ in pkgs.mkShell rec {
->      pythonPackages.numpy
->      pythonPackages.requests
->  
-> -    # the following packages are related to the dependencies of your python
-> +    # The following packages exemplify dependencies of your python
+###### Motivation for this change
 
-I'm not a native english speaker, I may be wrong but this sentece feels awfully long. Can you consider adding some punctuation or breaking it up?
+Nextcloud has released a new minor version for stable release 16.
+Only relevant for release-19.09, as unstable is already on a higher version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79044
+base-commit: 7e1f60dfbba67b975d1a77d710a6f1437fd9709c
