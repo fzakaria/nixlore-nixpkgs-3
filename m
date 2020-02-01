@@ -1,33 +1,35 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] ruby-gnome: 3.3.7 -> 3.4.1
-Date: Sat, 01 Feb 2020 22:33:17 +0000
-Message-ID: <79051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] rubyPackages.atk: 3.3.7 -> 3.4.1
+Date: Sat, 01 Feb 2020 22:33:18 +0000
+Message-ID: <79051.patch.a2a5f15f6204@nixpkgs.nixlore.dev>
+In-Reply-To: <79051@nixpkgs.nixlore.dev>
+References: <79051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79051/commits/a2a5f15f62044a27f02ee27e77dcd6eb52d6d79a
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The most recent glib bump broke rubyPackages.glib2. https://hydra.nixos.org/build/111030999
-
-###### Things done
-I have upgraded all the package from the ruby-gnome project from version 3.3.7 to the latest version 3.4.1. Although it went from 3.3 to 3.4 there were no breaking changes and 3.4 so far has just been bug fixes.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79051
-base-commit: b0a9cc05673837302c3bf785be17dfb065ca2a68
+ pkgs/top-level/ruby-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index c1abb67e2566..756375da1865 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -113,10 +113,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0saginz71qy4k1hz3sffrjd6zcw54jsm61f7jks02fxys31ir865";
++      sha256 = "0a8q9a1f6x4gy55p8cf52a22bnpjgn18ad9n959x0f4gybbhs948";
+       type = "gem";
+     };
+-    version = "3.3.7";
++    version = "3.4.1";
+   };
+   atomos = {
+     groups = ["default"];
