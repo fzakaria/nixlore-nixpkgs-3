@@ -1,58 +1,26 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxHeaders: replace rsync by cp and find
-Date: Sat, 01 Feb 2020 06:36:11 +0000
-Message-ID: <78994.patch.330707e54dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <78994@nixpkgs.nixlore.dev>
-References: <78994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxHeaders: 4.19.16 -> 5.5
+Date: Sat, 01 Feb 2020 06:45:08 +0000
+Message-ID: <78994.rc373762599@nixpkgs.nixlore.dev>
+In-Reply-To: <78994.patch.330707e54dbc@nixpkgs.nixlore.dev>
+References: <78994@nixpkgs.nixlore.dev> <78994.patch.330707e54dbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78994/commits/330707e54dbc900ea697992cbc776fc0260ed2ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78994#discussion_r373762599
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/78994#issuecomment-584437442
----
- .../os-specific/linux/kernel-headers/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+> @@ -39,12 +39,8 @@ let
+>      # Skip clean on darwin, case-sensitivity issues.
+>      buildPhase = lib.optionalString (!stdenvNoCC.buildPlatform.isDarwin) ''
+>        make mrproper $makeFlags
+> -    ''
+> -    # For some reason, doing `make install_headers` twice, first without
+> -    # INSTALL_HDR_PATH=$out then with, is neccessary to get this to work
+> -    # for darwin cross. @Ericson2314 has no idea why.
+> -    + ''
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 99595c28eec1..52b280c30261 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -1,7 +1,4 @@
--{ stdenvNoCC, lib, buildPackages
--, fetchurl, perl, rsync
--, elf-header
--}:
-+{ stdenvNoCC, lib, buildPackages, fetchurl, perl, elf-header }:
- 
- let
-   makeLinuxHeaders = { src, version, patches ? [] }: stdenvNoCC.mkDerivation {
-@@ -16,7 +13,7 @@ let
-     # We do this so we have a build->build, not build->host, C compiler.
-     depsBuildBuild = [ buildPackages.stdenv.cc ];
-     # `elf-header` is null when libc provides `elf.h`.
--    nativeBuildInputs = [ perl rsync elf-header ];
-+    nativeBuildInputs = [ perl elf-header ];
- 
-     extraIncludeDirs = lib.optional stdenvNoCC.hostPlatform.isPowerPC ["ppc"];
- 
-@@ -47,8 +44,15 @@ let
-       make headers_check $makeFlags
-     '';
- 
-+    # The following command requires rsync:
-+    #   make headers_install INSTALL_HDR_PATH=$out $makeFlags
-+    # but rsync depends on popt which does not compile on aarch64 without
-+    # updateAutotoolsGnuConfigScriptsHook which is not enabled in stage2,
-+    # so we replicate it with cp. This also reduces bootstrap closure size.
-     installPhase = ''
--      make headers_install INSTALL_HDR_PATH=$out $makeFlags
-+      mkdir -p $out
-+      cp -r usr/include $out
-+      find $out -type f ! -name '*.h' -delete
-     ''
-     # Some builds (e.g. KVM) want a kernel.release.
-     + ''
+Double `make headers_install` is not needed any more.
