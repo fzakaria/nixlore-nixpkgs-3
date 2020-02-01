@@ -1,23 +1,21 @@
-From: "mraxilus" <mraxilus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Graphical applications do not use Ubuntu's gtk theme correctly
-Date: Fri, 31 Jan 2020 23:27:59 +0000
-Message-ID: <24006.c580954980@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2020 01:17:03 +0000
+Message-ID: <24006.c580973987@nixpkgs.nixlore.dev>
 In-Reply-To: <24006@nixpkgs.nixlore.dev>
 References: <24006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24006#issuecomment-580954980
-X-GitHub-Login: mraxilus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24006#issuecomment-580973987
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone found a workaround for this?
-I'm trying to launch the `joplin-desktop` package.
-I get the follwing output:
+Setting something like this `GTK_PATH="${gtk-engine-murrine}/lib/gtk-2.0:${gtk_engines}/lib/gtk-2.0"` might help for the GTK 2 apps regarding 
 
 ```
-Gtk-Message: 23:26:34.219: Failed to load module "canberra-gtk-module"
-Gtk-Message: 23:26:34.220: Failed to load module "canberra-gtk-module"
-Trace/breakpoint trap (core dumped)
+(quartus:14678): Gtk-WARNING **: 10:21:46.558: Unable to locate theme engine in module_path: "murrine",
 ```
+
+We generally consider theming user’s responsibility as we cannot know what theme and engine they like.
