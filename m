@@ -1,8 +1,8 @@
 From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libxml2: add patch for CVE-2020-7595
-Date: Sat, 01 Feb 2020 23:21:58 +0000
-Message-ID: <79052.closed.1580599318@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2020 23:22:34 +0000
+Message-ID: <79052.reopened.1580599354@nixpkgs.nixlore.dev>
 In-Reply-To: <79052@nixpkgs.nixlore.dev>
 References: <79052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
