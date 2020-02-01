@@ -1,27 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking-interfaces: change preferTempAddress to allow disabling temp addresses
-Date: Sat, 01 Feb 2020 10:21:18 +0000
-Message-ID: <78843.rc373772131@nixpkgs.nixlore.dev>
-In-Reply-To: <78843.rc373771809@nixpkgs.nixlore.dev>
-References: <78843@nixpkgs.nixlore.dev> <78843.rc373771809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.catfish: 1.4.12 -> 1.4.13
+Date: Sat, 01 Feb 2020 10:28:03 +0000
+Message-ID: <79002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78843#discussion_r373772131
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79002
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -973,8 +999,12 @@ in
-> [...]
->      } // listToAttrs (flip concatMap (filter (i: i.proxyARP) interfaces)
->          (i: forEach [ "4" "6" ] (v: nameValuePair "net.ipv${v}.conf.${replaceChars ["."] ["/"] i.name}.proxy_arp" true)))
-> -      // listToAttrs (forEach (filter (i: i.preferTempAddress) interfaces)
-> -        (i: nameValuePair "net.ipv6.conf.${replaceChars ["."] ["/"] i.name}.use_tempaddr" 2));
-> +      // listToAttrs (forEach interfaces
-> +        (i: let
-> +          opt = i.tempAddress;
-> +          val = if opt == "disabled" then 0 else
+###### Motivation for this change
 
-Oh, nice! I didn't think about this.
+Update to version [1.4.13](https://mail.xfce.org/pipermail/xfce-announce/2020-January/000821.html)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79002
+base-commit: 7add31aa2983a38dba67e33d85920743c160089d
