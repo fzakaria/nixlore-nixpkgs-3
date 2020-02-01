@@ -1,39 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 14.30.1 -> 14.30.2
-Date: Sat, 01 Feb 2020 03:51:03 +0000
-Message-ID: <78981.patch.097737b5a44b@nixpkgs.nixlore.dev>
-In-Reply-To: <78981@nixpkgs.nixlore.dev>
-References: <78981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Restic fixes: pruning, process substitution (take 2)
+Date: Sat, 01 Feb 2020 04:01:36 +0000
+Message-ID: <78886.rc373755990@nixpkgs.nixlore.dev>
+In-Reply-To: <78886.rc373188370@nixpkgs.nixlore.dev>
+References: <78886@nixpkgs.nixlore.dev> <78886.rc373188370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78981/commits/097737b5a44b8dfd06647a56bcc991e8dfb12686
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886#discussion_r373755990
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -134,25 +162,41 @@ in
+> [...]
+>            resticCmd = "${pkgs.restic}/bin/restic${extraOptions}";
+> +          filesFromTmpFile = "/run/restic-backups-${name}/includes";
+> +          backupPaths = if (backup.dynamicFilesFrom == null)
+> +                        then concatStringsSep " " backup.paths
+> +                        else "--files-from ${filesFromTmpFile}";
+> +          pruneCmd = optional (builtins.length backup.pruneOpts > 0) [
+> +            ( resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts) )
+> +            ( resticCmd + " check" )
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index 2577b2a16e6d..7259705bc804 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -17,14 +17,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "14.30.1";
-+  version = "14.30.2";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "0qnxsw6pjjkn6yigrfh85fz58ibqdmbv1jhf6i5q68wm5pr1ff3d";
-+    sha256 = "0f9sxhxyqrd1vvmq566v1zpzzlci37pm9j7alzak766x5dg5yyz1";
-   };
- 
-   patchPhase = ''
+> Also I don't think I'm quite ready to rely on the accepted solution in that forum thread, because of the quote from the docs later on: https://forum.restic.net/t/should-i-run-restic-check/1227/9
+
+Yeah that's weird. fd0 is the main dev so we are supposed to be able to trust him. But he didn't bother to reply on the last comment.
+
+Maybe we should ask him. It would be a shame to run an expansive operation like `check` daily until the next release.
