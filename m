@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.maxminddb: 1.5.0 -> 1.6.0
-Date: Sat, 01 Feb 2020 00:48:20 +0000
-Message-ID: <78962.c580970261@nixpkgs.nixlore.dev>
-In-Reply-To: <78962@nixpkgs.nixlore.dev>
-References: <78962@nixpkgs.nixlore.dev>
+Subject: Re: [/etc/tmpfiles.d/var.conf:19] Duplicate line for path "/var/cache", ignoring.
+Date: Sat, 01 Feb 2020 00:54:55 +0000
+Message-ID: <78941.c580971167@nixpkgs.nixlore.dev>
+In-Reply-To: <78941@nixpkgs.nixlore.dev>
+References: <78941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78962#issuecomment-580970261
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78941#issuecomment-580971167
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof @ajs124 have you tested it?
+@mudrii can you please upload `/etc/tmpfiles.d/var.conf`? I'll probably need a list of services you have enabled too, but let's with `var.conf`.
+
+ping @Mic92 didn't you recently enable upstream `tmpfiles` rules? While unrelated to this PR directly I am curious if we'll run into more duplicate entry errors like this... :thinking:
