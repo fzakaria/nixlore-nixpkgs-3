@@ -1,15 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: installed git hook should have full path to binary
-Date: Sat, 01 Feb 2020 18:05:43 +0000
-Message-ID: <77638.merged.1580580343@nixpkgs.nixlore.dev>
-In-Reply-To: <77638@nixpkgs.nixlore.dev>
-References: <77638@nixpkgs.nixlore.dev>
+Subject: Re: Tensorflow: command line flags not recognized by Bazel 2.0
+Date: Sat, 01 Feb 2020 21:11:50 +0000
+Message-ID: <77771.c581069698@nixpkgs.nixlore.dev>
+In-Reply-To: <77771@nixpkgs.nixlore.dev>
+References: <77771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77638
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77771#issuecomment-581069698
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1882d20155ba10982e76856c0433de7690a574b4.
+When I attempted to simply remove the flag `--incompatible_use_native_patch=false` I received the following error in the middle of the build:
+
+```
+ERROR: Evaluation of query "deps((//tensorflow/tools/pip_package:build_pip_package union //tensorflow/tools/lib_package:libtensorflow))" failed: errors were encountered while computing transitive closure
+```
