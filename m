@@ -1,13 +1,13 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bless: init at 0.6.2
-Date: Sat, 01 Feb 2020 07:28:17 +0000
-Message-ID: <75670.rc373764189@nixpkgs.nixlore.dev>
-In-Reply-To: <75670.patch.72337bec2269@nixpkgs.nixlore.dev>
-References: <75670@nixpkgs.nixlore.dev> <75670.patch.72337bec2269@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2020 11:50:33 +0000
+Message-ID: <75670.rc373775938@nixpkgs.nixlore.dev>
+In-Reply-To: <75670.rc373764189@nixpkgs.nixlore.dev>
+References: <75670@nixpkgs.nixlore.dev> <75670.rc373764189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670#discussion_r373764189
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670#discussion_r373775938
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl2;
 > +    badPlatforms = [ "aarch64-linux" ];
 
-Does it work on macOS/Darwin?
+No idea. Should I just disable then?
