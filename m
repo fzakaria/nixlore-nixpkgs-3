@@ -1,42 +1,92 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blackmagic: v1.6.1-317-gc9c8b08 -> v1.6.1-409-g7a595ea
-Date: Sat, 01 Feb 2020 17:55:05 +0000
-Message-ID: <79026.patch.bb73acd27fab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] blackmagic: add libusb, pkgconfig. expose pc-* (hosted) targets
+Date: Sat, 01 Feb 2020 17:55:06 +0000
+Message-ID: <79026.patch.87057d9bdcd6@nixpkgs.nixlore.dev>
 In-Reply-To: <79026@nixpkgs.nixlore.dev>
 References: <79026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79026/commits/bb73acd27fabcdca1e4b39e48629e94902daf611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79026/commits/87057d9bdcd69ccb7fde94738a134259ddb3f5b9
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add myself to maintainers and change meta.platforms to platforms.linux
+due to build failures on Darwin.
 ---
- pkgs/development/tools/misc/blackmagic/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/blackmagic/default.nix | 11 +++++++----
+ pkgs/development/tools/misc/blackmagic/helper.sh   | 13 +++++++++++--
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/blackmagic/default.nix b/pkgs/development/tools/misc/blackmagic/default.nix
-index ddc15f856b53..c5d85dd8d0ce 100644
+index c5d85dd8d0ce..29aa99d3a15b 100644
 --- a/pkgs/development/tools/misc/blackmagic/default.nix
 +++ b/pkgs/development/tools/misc/blackmagic/default.nix
-@@ -7,15 +7,15 @@ with lib;
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub
+-, gcc-arm-embedded, libftdi1
++, gcc-arm-embedded, libftdi1, libusb, pkgconfig
+ , python, pythonPackages
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "blackmagic";
--  version = "unstable-2019-08-13";
-+  version = "unstable-2020-02-20";
-   # `git describe --always`
--  firmwareVersion = "v1.6.1-317-gc9c8b08";
-+  firmwareVersion = "v1.6.1-409-g7a595ea";
- 
-   src = fetchFromGitHub {
-     owner = "blacksphere";
-     repo = "blackmagic";
--    rev = "c9c8b089f716c31433432f5ee54c5c206e4945cf";
--    sha256 = "0175plba7h3r1p584ygkjlvg2clvxa2m0xfdcb2v8jza2vzc8ywd";
-+    rev = "7a595ead255f2a052fe4561c24a0577112c9de84";
-+    sha256 = "01kdm1rkj7ll0px882crf9w27d2ka8f3hcdmvhb9jwd60bf5dlap";
-     fetchSubmodules = true;
+@@ -20,11 +20,12 @@ stdenv.mkDerivation rec {
    };
  
+   nativeBuildInputs = [
+-    gcc-arm-embedded
++    gcc-arm-embedded pkgconfig
+   ];
+ 
+   buildInputs = [
+     libftdi1
++    libusb
+     python
+     pythonPackages.intelhex
+   ];
+@@ -60,7 +61,9 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = https://github.com/blacksphere/blackmagic;
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ pjones emily ];
+-    platforms = platforms.unix;
++    maintainers = with maintainers; [ pjones emily sorki ];
++    # fails on darwin with
++    # arm-none-eabi-gcc: error: unrecognized command line option '-iframework'
++    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/tools/misc/blackmagic/helper.sh b/pkgs/development/tools/misc/blackmagic/helper.sh
+index 991d0249e169..278a758c186a 100755
+--- a/pkgs/development/tools/misc/blackmagic/helper.sh
++++ b/pkgs/development/tools/misc/blackmagic/helper.sh
+@@ -23,11 +23,18 @@ make_platform() {
+   make clean
+   make PROBE_HOST="$1"
+ 
+-  if [ "$1" = libftdi ]; then
+-    mkdir -p "$out/bin"
++  if [ "$1" = "libftdi" ]; then
+     install -m 0555 blackmagic "$out/bin"
+   fi
+ 
++  if [ "$1" = "pc-hosted" ]; then
++    install -m 0555 blackmagic_hosted "$out/bin"
++  fi
++
++  if [ "$1" = "pc-stlinkv2" ]; then
++    install -m 0555 blackmagic_stlinkv2 "$out/bin"
++  fi
++
+   for f in $PRODUCTS; do
+     if [ -r "$f" ]; then
+       mkdir -p "$out/firmware/$1"
+@@ -45,6 +52,8 @@ make -C libopencm3
+ # And now all of the platforms:
+ cd src
+ 
++mkdir -p "$out/bin"
++
+ for platform in platforms/*/Makefile.inc; do
+   probe=$(basename "$(dirname "$platform")")
+   make_platform "$probe"
