@@ -1,26 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxHeaders: 4.19.16 -> 5.5
-Date: Sat, 01 Feb 2020 06:45:08 +0000
-Message-ID: <78994.rc373762599@nixpkgs.nixlore.dev>
-In-Reply-To: <78994.patch.330707e54dbc@nixpkgs.nixlore.dev>
-References: <78994@nixpkgs.nixlore.dev> <78994.patch.330707e54dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dmd: 2.085.1 -> 2.090.0
+Date: Sat, 01 Feb 2020 06:45:29 +0000
+Message-ID: <78995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78994#discussion_r373762599
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78995
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-> @@ -39,12 +39,8 @@ let
->      # Skip clean on darwin, case-sensitivity issues.
->      buildPhase = lib.optionalString (!stdenvNoCC.buildPlatform.isDarwin) ''
->        make mrproper $makeFlags
-> -    ''
-> -    # For some reason, doing `make install_headers` twice, first without
-> -    # INSTALL_HDR_PATH=$out then with, is neccessary to get this to work
-> -    # for darwin cross. @Ericson2314 has no idea why.
-> -    + ''
+###### Motivation for this change
+Update to latest DMD https://github.com/dlang/dmd/releases/tag/v2.090.0
 
-Double `make headers_install` is not needed any more.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/78995
+base-commit: 2e68526cecacd2f9667835b128d2c1f37798381b
