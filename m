@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vvs-" <vvs-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sphinxsearch: Add support for MySQL & xmlpipe2
-Date: Sat, 01 Feb 2020 19:21:39 +0000
-Message-ID: <79032.rc373797176@nixpkgs.nixlore.dev>
-In-Reply-To: <79032.patch.e782ffd6308c@nixpkgs.nixlore.dev>
-References: <79032@nixpkgs.nixlore.dev> <79032.patch.e782ffd6308c@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2020 19:22:39 +0000
+Message-ID: <79032.rc373797214@nixpkgs.nixlore.dev>
+In-Reply-To: <79032.rc373797176@nixpkgs.nixlore.dev>
+References: <79032@nixpkgs.nixlore.dev> <79032.rc373797176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79032#discussion_r373797176
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79032#discussion_r373797214
+X-GitHub-Login: vvs-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    pkgconfig
 > +    pkgconfig expat
 
-If you link with expat, then it should go to `buildInputs`?
+I'm not an expert, so it's up to you.
