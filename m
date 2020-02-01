@@ -1,12 +1,12 @@
 From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] rubyPackages.gdk_pixbuf2: 3.3.7 -> 3.4.1
-Date: Sat, 01 Feb 2020 22:33:20 +0000
-Message-ID: <79051.patch.c5de62e6c55a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] rubyPackages.gio2: 3.3.7 -> 3.4.1
+Date: Sat, 01 Feb 2020 22:33:21 +0000
+Message-ID: <79051.patch.d2d00f66af53@nixpkgs.nixlore.dev>
 In-Reply-To: <79051@nixpkgs.nixlore.dev>
 References: <79051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79051/commits/c5de62e6c55a781cfcc10c9f0ff3a5788c842916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79051/commits/d2d00f66af535c9113ec573ee611fa8315ace5e1
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index ca53b3b7a944..3a5e9d645718 100644
+index 3a5e9d645718..1d50f49f2002 100644
 --- a/pkgs/top-level/ruby-packages.nix
 +++ b/pkgs/top-level/ruby-packages.nix
-@@ -1031,10 +1031,10 @@
+@@ -1052,10 +1052,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
--      sha256 = "0bvw0xlq0nrvzv559d3kbihc8m3iv3q70cs6xan0n6dywxayizbf";
-+      sha256 = "0194gzn0kialfh0j7crllvp808r64sg6dh297x69b0av21ar5pam";
+-      sha256 = "1cv617ad4bhd3qhi5m0638v0mf9kw32g7r89c754xsmmas921igc";
++      sha256 = "1l3jpgbdvb55xhcmpkcqgwx5068dfyi8kijfvzhbqh96ng0p1m7g";
        type = "gem";
      };
 -    version = "3.3.7";
 +    version = "3.4.1";
    };
-   gh_inspector = {
+   gitlab-markup = {
      groups = ["default"];
