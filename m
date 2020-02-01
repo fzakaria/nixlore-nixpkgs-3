@@ -1,45 +1,30 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] plasma-browser-integration: kpurpose kfilemetadata buildInputs
-Date: Sat, 01 Feb 2020 12:45:49 +0000
-Message-ID: <79011.patch.7de452a52237@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] nixos/plasma5: install plasma-browser-integration
+Date: Sat, 01 Feb 2020 12:45:50 +0000
+Message-ID: <79011.patch.33dfefad146e@nixpkgs.nixlore.dev>
 In-Reply-To: <79011@nixpkgs.nixlore.dev>
 References: <79011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79011/commits/7de452a5223799b2e9c9f870b76fe822249010a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79011/commits/33dfefad146e46d84a10977c5855caf9a987a086
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-5/plasma-browser-integration.nix       | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-browser-integration.nix b/pkgs/desktops/plasma-5/plasma-browser-integration.nix
-index e01efabe8a6a..f6855cb34da1 100644
---- a/pkgs/desktops/plasma-5/plasma-browser-integration.nix
-+++ b/pkgs/desktops/plasma-5/plasma-browser-integration.nix
-@@ -1,11 +1,18 @@
--{ mkDerivation, extra-cmake-modules, qtbase, kio, ki18n, kconfig
--, kdbusaddons, knotifications, krunner, kwindowsystem, kactivities
-+{
-+  mkDerivation,
-+  extra-cmake-modules,
-+  qtbase,
-+  kfilemetadata, kio, ki18n, kconfig , kdbusaddons, knotifications, kpurpose,
-+  krunner, kwindowsystem, kactivities,
- }:
- 
- mkDerivation {
-   name = "plasma-browser-integration";
-   nativeBuildInputs = [
--    extra-cmake-modules qtbase kio ki18n kconfig kdbusaddons
--    knotifications krunner kwindowsystem kactivities
-+    extra-cmake-modules
-+  ];
-+  buildInputs = [
-+    qtbase kfilemetadata kio ki18n kconfig kdbusaddons knotifications kpurpose
-+    krunner kwindowsystem kactivities
-   ];
- }
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index ea9b428c0633..bd0a2f3481fa 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -137,6 +137,7 @@ in
+           libkscreen
+           libksysguard
+           milou
++          plasma-browser-integration
+           plasma-integration
+           polkit-kde-agent
+           systemsettings
