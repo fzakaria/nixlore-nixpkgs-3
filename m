@@ -1,36 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] networkmanager: 1.22.4 -> 1.22.6
-Date: Sat, 01 Feb 2020 08:27:41 +0000
-Message-ID: <78997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] networkmanager: 1.22.4 -> 1.22.6
+Date: Sat, 01 Feb 2020 08:27:42 +0000
+Message-ID: <78997.patch.6aa47aa04211@nixpkgs.nixlore.dev>
+In-Reply-To: <78997@nixpkgs.nixlore.dev>
+References: <78997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78997/commits/6aa47aa04211211cef9040e1ed76b1abdd1d79a4
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* also delete unused hardcode-gsettings patch
-
 https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.22.6/NEWS
-
-###### Motivation for this change
-
-###### Things done
-Built on master.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/78997
-base-commit: 5ff1a53a32b332e3b1a1e295e12e184c65833d13
+ pkgs/tools/networking/network-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 1a33a735cfe4..571b907ee2f1 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -10,11 +10,11 @@ let
+   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
+ in stdenv.mkDerivation rec {
+   pname = "network-manager";
+-  version = "1.22.4";
++  version = "1.22.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/NetworkManager/${stdenv.lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
+-    sha256 = "0682hm5l3ix8cq35yl5pxidri4kxbdnvj9llf8vg9mcg5abdaslv";
++    sha256 = "0r65hk7nw44jq4k6h91wrprr0x9410ibd1n7mpmlh4f4kgy276dw";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
