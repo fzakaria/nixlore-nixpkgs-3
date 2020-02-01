@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.catfish: 1.4.12 -> 1.4.13
-Date: Sat, 01 Feb 2020 23:15:06 +0000
-Message-ID: <79002.c581079559@nixpkgs.nixlore.dev>
-In-Reply-To: <79002@nixpkgs.nixlore.dev>
-References: <79002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/openarena: run real openarena clients
+Date: Sat, 01 Feb 2020 23:17:39 +0000
+Message-ID: <79016.rc373807918@nixpkgs.nixlore.dev>
+In-Reply-To: <79016.rc373793536@nixpkgs.nixlore.dev>
+References: <79016@nixpkgs.nixlore.dev> <79016.rc373793536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79002#issuecomment-581079559
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79016#discussion_r373807918
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @romildo
+> diff --git a/nixos/tests/openarena.nix b/nixos/tests/openarena.nix
+> @@ -1,41 +1,71 @@
+> [...]
+>  
+> -      # The log line containing 'resolve address' is last and only message that occurs after
+> -      # the server starts accepting clients.
+> -      machine.wait_until_succeeds(
+> -          "journalctl -u openarena.service | grep 'resolve address: dpmaster.deathmask.net'"
+> -      )
+> +      server.wait_for_unit("openarena")
+> +      server.wait_until_succeeds("ss --numeric --udp --listening | grep -q 27960")
+
+Unfortunately this function only checks for TCP ports.
