@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 82: libxml2-2.9.10: 1 advisory
-Date: Sun, 02 Feb 2020 09:32:38 +0000
-Message-ID: <78761.closed.1580635958@nixpkgs.nixlore.dev>
-In-Reply-To: <78761@nixpkgs.nixlore.dev>
-References: <78761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests: Port more tests
+Date: Sun, 02 Feb 2020 09:44:22 +0000
+Message-ID: <78556.c581118138@nixpkgs.nixlore.dev>
+In-Reply-To: <78556@nixpkgs.nixlore.dev>
+References: <78556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78761
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78556#issuecomment-581118138
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@flokli you were right, i pythonified the whole thing and it looks a bit more structured now.
