@@ -1,25 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Added the option to enable Gitlab Container Registry
-Date: Sun, 02 Feb 2020 21:16:55 +0000
-Message-ID: <77639.rc373875771@nixpkgs.nixlore.dev>
-In-Reply-To: <77639.patch.f2d2951a1bba@nixpkgs.nixlore.dev>
-References: <77639@nixpkgs.nixlore.dev> <77639.patch.f2d2951a1bba@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2020 21:17:51 +0000
+Message-ID: <77639.r351967699@nixpkgs.nixlore.dev>
+In-Reply-To: <77639@nixpkgs.nixlore.dev>
+References: <77639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77639#discussion_r373875771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77639#pullrequestreview-351967699
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -88,7 +88,7 @@ let
->            wiki = true;
->            snippets = true;
->            builds = true;
-> -          container_registry = true;
-> +          container_registry = cfg.registry.enable;
-
-This affects new gitlab project defaults, about whether the registry should be enabled or not.
-
-I assume people want to have a registry around, but not flip that default. Maybe introduce a second config options, which defaults to the value of `cfg.registry.enable`?
+Changes requested.
