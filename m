@@ -1,21 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Flameslice" <Flameslice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-interactive-rebase-tool: init
-Date: Sun, 02 Feb 2020 09:11:17 +0000
-Message-ID: <79078.r351928758@nixpkgs.nixlore.dev>
-In-Reply-To: <79078@nixpkgs.nixlore.dev>
-References: <79078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fusee-interface-tk: init at 1.0.0
+Date: Sun, 02 Feb 2020 09:20:56 +0000
+Message-ID: <79082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79078#pullrequestreview-351928758
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79082
+X-GitHub-Login: Flameslice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Add fusee-interfacee-tk package to applications/misc
+Added self as maintainer to fusee-interface-tk
 
-Tests work fine now, squashed the three commits together into a single one (with this tool btw :)).
+###### Motivation for this change
+Wanted to use fusee-interface-tk from https://github.com/nh-server/fusee-interfacee-tk in NixOS
 
-Hmm, for instance you could build a derivation that tries to access the network. With sandboxing enbled it should definetely fail.
+###### Things done
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79082
+base-commit: 3afa921423a5044591cfcef8caac9ef225e1c28e
