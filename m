@@ -1,27 +1,21 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "gomain" <gomain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.5.1 -> 10.6.0
-Date: Sun, 02 Feb 2020 16:42:45 +0000
-Message-ID: <78775.rc373859152@nixpkgs.nixlore.dev>
-In-Reply-To: <78775.rc373807182@nixpkgs.nixlore.dev>
-References: <78775@nixpkgs.nixlore.dev> <78775.rc373807182@nixpkgs.nixlore.dev>
+Subject: Re: 'Permission denied' error when 'postBuild' script create file in '$out/share/bash-completion/completions/'
+Date: Sun, 02 Feb 2020 16:46:37 +0000
+Message-ID: <78990.c581153497@nixpkgs.nixlore.dev>
+In-Reply-To: <78990@nixpkgs.nixlore.dev>
+References: <78990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78775#discussion_r373859152
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78990#issuecomment-581153497
+X-GitHub-Login: gomain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-> @@ -36,14 +36,23 @@
-> [...]
-> +    sha256 = "169ikv2sssfbqml7bs146dj035xifxm9b12r4rzmgpvswfhca90l";
->    };
->  
-> +  # This patch fixes crash when set -u is enabled
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "bash-variable-fix.patch";
-> +      url = "https://bugzilla-geant4.kek.jp/attachment.cgi?id=603&action=diff&collapsed=&headers=1&format=raw";
+> @gomain This has to do with how `buildEnv` works. If you add "ls -la $out" you will see that "$out/share" is a symlink to /nix/store/afd141s2x5qq3vi5l2v46wziycxpskzy-tmux-2.7 which is immutable.
 
-oof.
+Thanks for pointing this out. 'tmux' indeed created a symlink `$out/share/bash-completion` pointing to some `/nix/store/*-tmux-3.0a/share/bash-completion`. That explains why I can't create files there.
+
+Would greatly appreciate if you could point me in the right direction here. I basically want to declare all my programs and env setup in a single place. Something I can take with me and rerun on multiple machines/users.
+
+Anyway, thanks a lot.
