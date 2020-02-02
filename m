@@ -1,42 +1,31 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-workspace: 0.4.1 -> 0.5.0
-Date: Sun, 02 Feb 2020 17:06:33 +0000
-Message-ID: <79096.patch.cf4657092ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <79096@nixpkgs.nixlore.dev>
-References: <79096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] installation-cd-graphical-base.nix: adding git
+Date: Sun, 02 Feb 2020 17:29:45 +0000
+Message-ID: <79097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79096/commits/cf4657092ad01b5c591ad29db7c712b2630a0ce8
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79097
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/git-workspace/default.nix                 | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-index 3a72f38903e6..2ceac55bf5ca 100644
---- a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-workspace";
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "orf";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "01qxm00c5wqpy1clrvjr44v7cg4nqawaf5a6qnvvgswvis4kakzr";
-+    sha256 = "0pl5z0gx2ypkrgq7vj1cxj5iwj06vcd06x3b3nh0g7w7q7nl8pr4";
-   };
- 
--  cargoSha256 = "16rkmk888alfvq8nsggi26vck1c7ya0fa5j7gv219g5py4gw2n34";
-+  cargoSha256 = "0jbsz7r9n3jcgb9sd6pdjwzjf1b35qpfqw8ba8fjjmzfvs9qn6ld";
- 
-   verifyCargoDeps = true;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79097
+base-commit: 355e7f19510dae9a6973b779da7d92d1d3f8c3a2
