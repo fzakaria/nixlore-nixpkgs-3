@@ -1,19 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.misc: port to python
-Date: Sun, 02 Feb 2020 15:13:28 +0000
-Message-ID: <79064.c581144937@nixpkgs.nixlore.dev>
-In-Reply-To: <79064@nixpkgs.nixlore.dev>
-References: <79064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.rpy2: 3.2.4 -> 3.2.5
+Date: Sun, 02 Feb 2020 15:44:34 +0000
+Message-ID: <79071.r351949759@nixpkgs.nixlore.dev>
+In-Reply-To: <79071@nixpkgs.nixlore.dev>
+References: <79071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79064#issuecomment-581144937
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79071#pullrequestreview-351949759
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I pushed some kind of replacement for that broken part – into this PR due to conflicts. Perhaps /cc @edolstra as the author of this replaced sub-test.
-> 
-> EDIT: well, I assume this PR will get merged very soon. Otherwise I'd unblock the channels first by porting that commit of mine. _I haven't reviewed the other changes, at least so far._
+Approved.
 
-Thanks, even yet the conflict wouldn't be a problem if that's needed. And this port was pretty 1:1 aside from the json bit and string stripping.
+```
+[4 built, 107 copied (931.3 MiB), 260.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/79071
+2 package built:
+python37Packages.rpy2 python38Packages.rpy2
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
