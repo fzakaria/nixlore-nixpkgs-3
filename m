@@ -1,25 +1,33 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DNS over TLS wiki setup not working
-Date: Sun, 02 Feb 2020 18:07:45 +0000
-Message-ID: <79102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pueue: init at 0.1.4
+Date: Sun, 02 Feb 2020 18:11:04 +0000
+Message-ID: <79103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79102
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79103
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Add https://github.com/Nukesor/pueue
+Closes https://github.com/NixOS/nixpkgs/issues/65723
 
-I tried to setup DNS over TLS. I did exactly everything told in https://nixos.wiki/wiki/DNS_over_TLS.
-But when I checked by going to `1.1.1.1/help`, I got a 'No' in the "DNS over TLS" section.
+###### Things done
 
-**To Reproduce**
-Copy the configuration https://nixos.wiki/wiki/DNS_over_TLS verbatim except for the section "Manual Upstreams for Stubby."
-
-**Expected behavior**
-`1.1.1.1/help` should detect the DNS over TLS.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79102
+GitHub: https://github.com/NixOS/nixpkgs/pull/79103
+base-commit: d765d00a79f709d87b0f7cc18ad1edb66dfb9fe0
