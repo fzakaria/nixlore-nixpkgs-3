@@ -1,40 +1,15 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/36] libxml2: add patch for CVE-2020-7595
-Date: Sun, 02 Feb 2020 21:02:54 +0000
-Message-ID: <79119.patch.147f32ac2b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/36] Merge pull request #78997 from worldofpeace/nm-1.22.6
+Date: Sun, 02 Feb 2020 21:02:55 +0000
+Message-ID: <79119.patch.50ac34e3e9c0@nixpkgs.nixlore.dev>
 In-Reply-To: <79119@nixpkgs.nixlore.dev>
 References: <79119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79119/commits/147f32ac2b1cfa2c08ecc8fea7e67559aff61402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79119/commits/50ac34e3e9c06af617cc6e46d9a037a528500aba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxml2/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 42515b7373c1..c07a5699f923 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl
-+{ stdenv, lib, fetchurl, fetchpatch
- , zlib, xz, python, ncurses, findXMLCatalogs
- , pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform
- , icuSupport ? false, icu ? null
-@@ -27,6 +27,11 @@ stdenv.mkDerivation rec {
-     #   https://github.com/NixOS/nixpkgs/pull/63174
-     #   https://github.com/NixOS/nixpkgs/pull/72342
-     ./utf8-xmlErrorFuncHandler.patch
-+    (fetchpatch {
-+      name = "CVE-2020-7595.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/0e1a49c8907645d2e155f0d89d4d9895ac5112b5.patch";
-+      sha256 = "0klvaxkzakkpyq0m44l9xrpn5kwaii194sqsivfm6zhnb9hhl15l";
-+    })
-   ];
- 
-   outputs = [ "bin" "dev" "out" "man" "doc" ]
+[nixlore: commit 50ac34e3e9c06af617cc6e46d9a037a528500aba is a merge and has no patch of its own.]
