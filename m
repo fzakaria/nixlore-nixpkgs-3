@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: 1.22.4 -> 1.22.6
-Date: Sun, 02 Feb 2020 00:16:01 +0000
-Message-ID: <78997.merged.1580602561@nixpkgs.nixlore.dev>
-In-Reply-To: <78997@nixpkgs.nixlore.dev>
-References: <78997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add patches for CVE-2020-7039 and CVE-2020-7211
+Date: Sun, 02 Feb 2020 00:38:12 +0000
+Message-ID: <79050.c581084673@nixpkgs.nixlore.dev>
+In-Reply-To: <79050@nixpkgs.nixlore.dev>
+References: <79050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78997
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79050#issuecomment-581084673
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 50ac34e3e9c06af617cc6e46d9a037a528500aba.
+@risicle - TIL about the `excludes` option; thanks! That seems to have worked, so I switched to that.
+
+@GrahamcOfBorg build qemu
