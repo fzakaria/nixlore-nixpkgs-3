@@ -1,31 +1,17 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install a new KDE theme
-Date: Sun, 02 Feb 2020 06:23:17 +0000
-Message-ID: <76615.c581103554@nixpkgs.nixlore.dev>
-In-Reply-To: <76615@nixpkgs.nixlore.dev>
-References: <76615@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia GTX 980 "(EE) No devices detected"
+Date: Sun, 02 Feb 2020 14:03:30 +0000
+Message-ID: <76569.c581138618@nixpkgs.nixlore.dev>
+In-Reply-To: <76569@nixpkgs.nixlore.dev>
+References: <76569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76615#issuecomment-581103554
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76569#issuecomment-581138618
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to guess
+I have been meaning to troubleshoot this further but now it's two months later I don't really have any new ideas. I already spent about a day trying all the ideas that I could find on the internet and nothing worked.
 
-> Also getting this on 19.09. Look related to this:
-> 
-> https://www.reddit.com/r/kde/comments/bp2r8h/cant_install_look_and_feel_themes/
-
-According to that link rolling back to `frameworkintegration-5.57.0-1` fixed the issue.
-
-I have the bug on current nixos unstable in 20.03pre which uses framework-integration-5.64.0 and the other user would have framework-integration-5.61.0 it appears.
-
-If I knew how to write the overlay right now I'd make one to use the older version recommended as working from that reddit thread:
-
-```
-https://archive.archlinux.org/packages/f/frameworkintegration/frameworkintegration-5.57.0-1-x86_64.pkg.tar.xz
-```
-
-Maybe I'll get time to try again later.
+Guess I'll order a Radeon and hope that AMD drivers are more pleasant to work with. If anybody has a last "hail mary" idea before I do that though then please let me know :-)
