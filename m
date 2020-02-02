@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.36 -> 2.0.39
-Date: Sun, 02 Feb 2020 16:20:57 +0000
-Message-ID: <79085.c581150929@nixpkgs.nixlore.dev>
-In-Reply-To: <79085@nixpkgs.nixlore.dev>
-References: <79085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: 0.19.0 -> 0.20.0
+Date: Sun, 02 Feb 2020 16:21:25 +0000
+Message-ID: <79066.merged.1580660485@nixpkgs.nixlore.dev>
+In-Reply-To: <79066@nixpkgs.nixlore.dev>
+References: <79066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79085#issuecomment-581150929
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79066
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems you're handling updates here and contributed the module, would you like to add yourself to the `maintainers` of the package?
+Merged into master as 0aef0f18628e5bb1b7e842cac836ffde5d5af2d4.
