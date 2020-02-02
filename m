@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/slim: reintroduce
-Date: Sun, 02 Feb 2020 10:52:01 +0000
-Message-ID: <75389.c581123201@nixpkgs.nixlore.dev>
-In-Reply-To: <75389@nixpkgs.nixlore.dev>
-References: <75389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Add support for setting test flags
+Date: Sun, 02 Feb 2020 11:39:46 +0000
+Message-ID: <75061.closed.1580643586@nixpkgs.nixlore.dev>
+In-Reply-To: <75061@nixpkgs.nixlore.dev>
+References: <75061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75389#issuecomment-581123201
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75061
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think `slimlock` has always been un-configurable because lack of `slimlock.conf`.
-
-`slimlock` from regular `slim` do take theme from `SLIM_THEMESDIR` env variable so this is kind of regression.
+Closed without merging.
