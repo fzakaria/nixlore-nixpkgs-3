@@ -1,43 +1,62 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] iodine: 1.2.0 -> 2019-09-27
-Date: Sun, 02 Feb 2020 21:08:28 +0000
-Message-ID: <79120.patch.2a04e690bc3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] network-manager-iodine: 1.2.0 -> 2019-11-05
+Date: Sun, 02 Feb 2020 21:08:29 +0000
+Message-ID: <79120.patch.683fa3093113@nixpkgs.nixlore.dev>
 In-Reply-To: <79120@nixpkgs.nixlore.dev>
 References: <79120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120/commits/2a04e690bc3acb4061fe4285171e3647e4306048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120/commits/683fa30931130857e83406060ab55ea33b81f13a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds ipv6 support
+the released version is old and cannot reconnect after the first
+connection is closed. This is fixed in master.
 ---
- pkgs/tools/networking/iodine/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../network-manager/iodine/default.nix           | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/iodine/default.nix b/pkgs/tools/networking/iodine/default.nix
-index 44bf52c9933f..feaeace3afd9 100644
---- a/pkgs/tools/networking/iodine/default.nix
-+++ b/pkgs/tools/networking/iodine/default.nix
-@@ -1,11 +1,14 @@
--{ stdenv, fetchurl, zlib, nettools }:
-+{ stdenv, fetchFromGitHub, zlib, nettools }:
+diff --git a/pkgs/tools/networking/network-manager/iodine/default.nix b/pkgs/tools/networking/network-manager/iodine/default.nix
+index 29c0d550fe2f..9042605caf17 100644
+--- a/pkgs/tools/networking/network-manager/iodine/default.nix
++++ b/pkgs/tools/networking/network-manager/iodine/default.nix
+@@ -1,15 +1,18 @@
+-{ stdenv, fetchurl, substituteAll, iodine, intltool, pkgconfig, networkmanager, libsecret, gtk3
++{ stdenv, fetchFromGitLab, substituteAll, autoreconfHook, iodine, intltool, pkgconfig, networkmanager, libsecret, gtk3
+ , withGnome ? true, gnome3, fetchpatch, networkmanagerapplet }:
  
- stdenv.mkDerivation rec {
--  name = "iodine-0.7.0";
-+  pname = "iodine";
-+  version = "unstable-2019-09-27";
+ let
+   pname = "NetworkManager-iodine";
+-  version = "1.2.0";
++  version = "unstable-2019-11-05";
+ in stdenv.mkDerivation {
+   name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
  
 -  src = fetchurl {
--    url = "https://code.kryo.se/iodine/${name}.tar.gz";
--    sha256 = "0gh17kcxxi37k65zm4gqsvbk3aw7yphcs3c02pn1c4s2y6n40axd";
-+  src = fetchFromGitHub {
-+    owner = "yarrick";
-+    repo = "iodine";
-+    rev = "8e14f18";
-+    sha256 = "0k8m99qfjd5n6n56jnq85y7q8h2i2b8yw6ba0kxsz4jyx97lavg3";
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0njdigakidji6mfmbsp8lfi8wl88z1dk8cljbva2w0xazyddbwyh";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "network-manager-iodine";
++    rev = "2ef0abf089b00a0546f214dde0d45e63f2990b79";
++    sha256 = "1ps26fr9b1yyafj7lrzf2kmaxb0ipl0mhagch5kzrjdsc5xkajz7";
    };
  
-   buildInputs = [ zlib ];
+   patches = [
+@@ -27,11 +30,12 @@ in stdenv.mkDerivation {
+   buildInputs = [ iodine networkmanager ]
+     ++ stdenv.lib.optionals withGnome [ gtk3 libsecret networkmanagerapplet ];
+ 
+-  nativeBuildInputs = [ intltool pkgconfig ];
++  nativeBuildInputs = [ intltool autoreconfHook pkgconfig ];
+ 
+   # glib-2.62 deprecations
+   NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
+ 
++  preConfigure = "intltoolize";
+   configureFlags = [
+     "--without-libnm-glib"
+     "--with-gnome=${if withGnome then "yes" else "no"}"
