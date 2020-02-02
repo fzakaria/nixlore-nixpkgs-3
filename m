@@ -1,58 +1,36 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/36] perlPackages.TimeDate: use fetchpatch instead of storing the patch
-Date: Sun, 02 Feb 2020 21:02:30 +0000
-Message-ID: <79119.patch.e5274c97ccf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/36] libxkbcommon: 0.8.4 -> 0.10.0
+Date: Sun, 02 Feb 2020 21:02:31 +0000
+Message-ID: <79119.patch.f4fb5c259f55@nixpkgs.nixlore.dev>
 In-Reply-To: <79119@nixpkgs.nixlore.dev>
 References: <79119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79119/commits/e5274c97ccf860c6e763ae8909eb216df4c4729e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79119/commits/f4fb5c259f55c5e77884b9dedef044ef28315d2d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/perl-modules/timedate-2020.patch | 12 ------------
- pkgs/top-level/perl-packages.nix                  |  9 +++++++--
- 2 files changed, 7 insertions(+), 14 deletions(-)
- delete mode 100644 pkgs/development/perl-modules/timedate-2020.patch
+ pkgs/development/libraries/libxkbcommon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/timedate-2020.patch b/pkgs/development/perl-modules/timedate-2020.patch
-deleted file mode 100644
-index ea4d8307f03a..000000000000
---- a/pkgs/development/perl-modules/timedate-2020.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--Index: TimeDate-2.30/t/getdate.t
--===================================================================
----- TimeDate-2.30.orig/t/getdate.t
--+++ TimeDate-2.30/t/getdate.t
--@@ -156,7 +156,7 @@ Jul 22 10:00:00 UTC 2002         ;102733200
-- !;
-- 
-- require Time::Local;
---my $offset = Time::Local::timegm(0,0,0,1,0,70);
--+my $offset = Time::Local::timegm(0,0,0,1,0,1970);
-- 
-- @data = split(/\n/, $data);
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2dc64f63465b..97530052e2a4 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -19545,8 +19545,13 @@ let
-       url = mirror://cpan/authors/id/G/GB/GBARR/TimeDate-2.30.tar.gz;
-       sha256 = "11lf54akr9nbivqkjrhvkmfdgkbhw85sq0q4mak56n6bf542bgbm";
-     };
--    # https://rt.cpan.org/Public/Bug/Display.html?id=124509
--    patches = [ ../development/perl-modules/timedate-2020.patch ];
-+    patches = [
-+      # https://rt.cpan.org/Public/Bug/Display.html?id=124509
-+      (fetchpatch {
-+        url = "https://github.com/atoomic/perl-TimeDate/commit/4b67ccbdc1846620470ca524a5f3e2afd7b33f66.patch";
-+        sha256 = "1q37yw0b2pammvl0aana70nq7krqwhpcanqa11h2pg9sa9ls7q87";
-+      })
-+    ];
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index 44530b381505..a773ccdb2ade 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxkbcommon";
+-  version = "0.8.4";
++  version = "0.10.0";
+ 
+   src = fetchurl {
+     url = "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
+-    sha256 = "12vc91ydhphd5sddz15560r41l7k0i7mq6nma8kkbzdp6bwwzpb0";
++    sha256 = "1wmnl0hngn6vrqrya4r8hvimlkr4jag39yjprls4gyrqvh667hsp";
    };
  
-   TimeDuration = buildPerlPackage {
+   outputs = [ "out" "dev" "doc" ];
