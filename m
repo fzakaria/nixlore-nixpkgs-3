@@ -1,40 +1,43 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Iodine: ipv6 support, updates, hardening, nixos test....
-Date: Sun, 02 Feb 2020 21:08:27 +0000
-Message-ID: <79120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] iodine: 1.2.0 -> 2019-09-27
+Date: Sun, 02 Feb 2020 21:08:28 +0000
+Message-ID: <79120.patch.2a04e690bc3a@nixpkgs.nixlore.dev>
+In-Reply-To: <79120@nixpkgs.nixlore.dev>
+References: <79120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120/commits/2a04e690bc3acb4061fe4285171e3647e4306048
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-* update iodine for ipv6 support
-* update nm-iodine because it is buggy (100% cpu usage after the vpn disconnects)
-* add some hardening flags to the nixos service
-* add a nixos test to check that the hardening didn't break anything
-
-I ran nixpkgs-fmt on the nixos module, so best reviewed commit by commit :)
-
-###### Things done
-
-Tested on a real setup.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Adds ipv6 support
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79120
-base-commit: 00cd1d0f21820344ec72d1fdff7ab98374f214d8
+ pkgs/tools/networking/iodine/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/iodine/default.nix b/pkgs/tools/networking/iodine/default.nix
+index 44bf52c9933f..feaeace3afd9 100644
+--- a/pkgs/tools/networking/iodine/default.nix
++++ b/pkgs/tools/networking/iodine/default.nix
+@@ -1,11 +1,14 @@
+-{ stdenv, fetchurl, zlib, nettools }:
++{ stdenv, fetchFromGitHub, zlib, nettools }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iodine-0.7.0";
++  pname = "iodine";
++  version = "unstable-2019-09-27";
+ 
+-  src = fetchurl {
+-    url = "https://code.kryo.se/iodine/${name}.tar.gz";
+-    sha256 = "0gh17kcxxi37k65zm4gqsvbk3aw7yphcs3c02pn1c4s2y6n40axd";
++  src = fetchFromGitHub {
++    owner = "yarrick";
++    repo = "iodine";
++    rev = "8e14f18";
++    sha256 = "0k8m99qfjd5n6n56jnq85y7q8h2i2b8yw6ba0kxsz4jyx97lavg3";
+   };
+ 
+   buildInputs = [ zlib ];
