@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests: Port more tests
-Date: Sun, 02 Feb 2020 10:03:47 +0000
-Message-ID: <78556.merged.1580637827@nixpkgs.nixlore.dev>
-In-Reply-To: <78556@nixpkgs.nixlore.dev>
-References: <78556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [wip] nixos/lsb.nix: init
+Date: Sun, 02 Feb 2020 10:05:53 +0000
+Message-ID: <78798.c581119805@nixpkgs.nixlore.dev>
+In-Reply-To: <78798@nixpkgs.nixlore.dev>
+References: <78798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78556
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78798#issuecomment-581119805
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ec03e182c3a3385f7da66b279a5d6b47adac869.
+@edolstra 
+> then what really is the point of running NixOS rather than a conventional Linux distribution?
+
+I disagree. There is point in running NixOS even when `lsb.enable` option exists. We only have to enforce that PR contributor and PR reviewer both have `lsb.enable = false` && `nix.sandbox = true;`.
+
+This option is perfectly fine for end-users as long as contributors have pure systems.
