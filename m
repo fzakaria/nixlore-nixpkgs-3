@@ -1,89 +1,31 @@
 From: "Dmitry Kudriavtsev" <dmitry@castus.tv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vvvvvv: fix packaging issues
-Date: Sun, 02 Feb 2020 02:35:44 +0000
-Message-ID: <79065.patch.f8c62eb842aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vvvvvv: allow redistributing make&play edition
+Date: Sun, 02 Feb 2020 02:35:45 +0000
+Message-ID: <79065.patch.d121fd28754d@nixpkgs.nixlore.dev>
 In-Reply-To: <79065@nixpkgs.nixlore.dev>
 References: <79065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79065/commits/f8c62eb842aade0322222bc881cdfe521ba6069d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79065/commits/d121fd28754d527b2699c7ac37ccf2dc76972182
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- changed version to be a date instead of a fragment of the commit id
-- quoted homepage url
-- if user does not own the full game, build the redistributable "make
-  and play version" instead
-- using sourceRoot instead of manually changing directory
 ---
- pkgs/games/vvvvvv/default.nix | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/games/vvvvvv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/games/vvvvvv/default.nix b/pkgs/games/vvvvvv/default.nix
-index 408094462f2e..9f73d3092ed8 100644
+index 9f73d3092ed8..42b8c464e7f1 100644
 --- a/pkgs/games/vvvvvv/default.nix
 +++ b/pkgs/games/vvvvvv/default.nix
-@@ -4,6 +4,7 @@
- 
- let
-   dataZip = if fullGame then requireFile {
-+    # the data file for the full game
-     name = "data.zip";
-     sha256 = "1q2pzscrglmwfgdl8yj300wymwskh51iq66l4xcd0qk0q3g3rbkg";
-     message = ''
-@@ -14,12 +15,16 @@ let
-       nix-prefetch-url file://\$PWD/data.zip
-     '';
-   } else fetchurl {
-+    # the data file for the free Make and Play edition
-     url = https://thelettervsixtim.es/makeandplay/data.zip;
-     sha256 = "1q2pzscrglmwfgdl8yj300wymwskh51iq66l4xcd0qk0q3g3rbkg";
-   };
-+
-+  # if the user does not own the full game, build the Make and Play edition
-+  flags = if fullGame then [] else [ "-DMAKEANDPLAY" ];
- in stdenv.mkDerivation rec {
-   pname = "vvvvvv";
--  version = "2.3-git-2a514b2";
-+  version = "2.3-git-2020-01-22";
- 
-   src = fetchFromGitHub {
-     owner = "TerryCavanagh";
-@@ -28,26 +33,27 @@ in stdenv.mkDerivation rec {
-     sha256 = "1bq7kj33pw1dwsgh0s0pqayfyhpnbvpgw2c1w9scpl5l0hkhg44p";
-   };
- 
-+  CFLAGS = flags;
-+  CXXFLAGS = flags;
-+
-   nativeBuildInputs = [ cmake ninja ];
-   buildInputs = [ SDL2 SDL2_mixer ];
- 
--  preConfigure = ''
--    cd desktop_version
--  '';
-+  sourceRoot = "source/desktop_version";
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    cp -t $out/bin VVVVVV
--    cp ${dataZip} $out/bin/data.zip
-+    install -d $out/bin
-+    install -t $out/bin VVVVVV
-+    install -T ${dataZip} $out/bin/data.zip
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "A platform game based on flipping gravity";
-+    description = "A retro-styled platform game";
-     longDescription = ''
-       VVVVVV is a platform game all about exploring one simple mechanical
+@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
        idea - what if you reversed gravity instead of jumping? 
      '';
--    homepage = https://thelettervsixtim.es;
-+    homepage = "https://thelettervsixtim.es";
-     license = licenses.unfree;
+     homepage = "https://thelettervsixtim.es";
+-    license = licenses.unfree;
++    license = if fullGame then licenses.unfree else licenses.unfreeRedistributable;
      maintainers = [ maintainers.dkudriavtsev ];
      platforms = platforms.all;
+   };
