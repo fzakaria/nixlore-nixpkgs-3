@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: use 64-bit libva
-Date: Sun, 02 Feb 2020 09:01:52 +0000
-Message-ID: <78388.c581113677@nixpkgs.nixlore.dev>
-In-Reply-To: <78388@nixpkgs.nixlore.dev>
-References: <78388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/dnscrypt-proxy2: init
+Date: Sun, 02 Feb 2020 11:27:42 +0000
+Message-ID: <78543.c581126083@nixpkgs.nixlore.dev>
+In-Reply-To: <78543@nixpkgs.nixlore.dev>
+References: <78543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78388#issuecomment-581113677
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78543#issuecomment-581126083
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20.03 is around the corner, closing
+Thanks a bunch @worldofpeace!
