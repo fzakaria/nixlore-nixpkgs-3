@@ -1,15 +1,19 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "adamse" <adamse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt needs update to 5.14 and more maintainers
-Date: Sun, 02 Feb 2020 03:43:43 +0000
-Message-ID: <74355.c581095115@nixpkgs.nixlore.dev>
-In-Reply-To: <74355@nixpkgs.nixlore.dev>
-References: <74355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsaLib: 1.1.9 -> 1.2.1.1
+Date: Sun, 02 Feb 2020 08:50:30 +0000
+Message-ID: <74102.c581112899@nixpkgs.nixlore.dev>
+In-Reply-To: <74102@nixpkgs.nixlore.dev>
+References: <74102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74355#issuecomment-581095115
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74102#issuecomment-581112899
+X-GitHub-Login: adamse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So essentially this is gonna get really out of date, really quickly if someone doesn't repackage everything from scratch. Should we perhaps raise the severity of this issue to raise awareness before it gets too bad?
+Between 1.1.9 and 1.2.1 two parts of alsa-lib has been moved out: `alsa-topology-conf` and `alsa-ucm-conf`. Should those be added perhaps? (See [changelog][])
+
+There is also a newer release 1.2.1.2 which we might as well upgrade to instead?
+
+[changelog]: https://www.alsa-project.org/wiki/Changes_v1.1.9_v1.2.1
