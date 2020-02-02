@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dockerTools: split raw and cooked images
-Date: Sun, 02 Feb 2020 03:13:46 +0000
-Message-ID: <75810.c581093656@nixpkgs.nixlore.dev>
-In-Reply-To: <75810@nixpkgs.nixlore.dev>
-References: <75810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bless: init at 0.6.2
+Date: Sun, 02 Feb 2020 08:03:25 +0000
+Message-ID: <75670.rc373827093@nixpkgs.nixlore.dev>
+In-Reply-To: <75670.rc373764189@nixpkgs.nixlore.dev>
+References: <75670@nixpkgs.nixlore.dev> <75670.rc373764189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75810#issuecomment-581093656
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75670#discussion_r373827093
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything this needs? @grahamc ? Is there a better way to do this, or should this split off into it's own tool (buildRawImage)?
+> diff --git a/pkgs/applications/editors/bless/default.nix b/pkgs/applications/editors/bless/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/afrantzis/bless";
+> +    description = "Gtk# Hex Editor";
+> +    maintainers = [ maintainers.mkg20001 ];
+> +    license = licenses.gpl2;
+> +    badPlatforms = [ "aarch64-linux" ];
+
+Let me try, I'll report back ASAP.
