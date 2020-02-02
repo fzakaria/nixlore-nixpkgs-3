@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/dnscrypt-proxy2: init
-Date: Sun, 02 Feb 2020 16:14:12 +0000
-Message-ID: <78543.c581150294@nixpkgs.nixlore.dev>
-In-Reply-To: <78543@nixpkgs.nixlore.dev>
-References: <78543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irqbalance: systemd service config aligned with upstream
+Date: Sun, 02 Feb 2020 17:11:33 +0000
+Message-ID: <78448.c581156174@nixpkgs.nixlore.dev>
+In-Reply-To: <78448@nixpkgs.nixlore.dev>
+References: <78448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78543#issuecomment-581150294
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78448#issuecomment-581156174
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil thank you :smile: (commit for ref https://github.com/NixOS/nixpkgs/pull/78543/commits/9929beb00a9d9470fd440932dfb2c0fdcbcf07ba @Atemu) 
-
-Squashed/resolved conflicts, and added co-authors to commit message.
+@Mic92 thanks for the hint once again, does it look good to you now?
