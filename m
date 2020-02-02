@@ -1,31 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] installation-cd-graphical-base.nix: adding git
-Date: Sun, 02 Feb 2020 17:29:45 +0000
-Message-ID: <79097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] installation-cd-graphical-base.nix: adding git
+Date: Sun, 02 Feb 2020 17:29:46 +0000
+Message-ID: <79097.patch.7148771bb9b0@nixpkgs.nixlore.dev>
+In-Reply-To: <79097@nixpkgs.nixlore.dev>
+References: <79097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79097/commits/7148771bb9b0b273a26021463878fc93eb3d9745
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79097
-base-commit: 355e7f19510dae9a6973b779da7d92d1d3f8c3a2
+ .../installer/cd-dvd/installation-cd-graphical-base.nix        | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+index e0b558dcb0d8..82e6a8fd06ad 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+@@ -44,6 +44,9 @@ with lib;
+     pkgs.bvi # binary editor
+     pkgs.joe
+ 
++    # Include some version control tools.
++    pkgs.gitFull
++
+     # Firefox for reading the manual.
+     pkgs.firefox
+ 
