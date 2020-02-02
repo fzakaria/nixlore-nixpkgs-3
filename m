@@ -1,62 +1,164 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] network-manager-iodine: 1.2.0 -> 2019-11-05
-Date: Sun, 02 Feb 2020 21:08:29 +0000
-Message-ID: <79120.patch.683fa3093113@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] nixos/iodine: nixpkgs-fmt
+Date: Sun, 02 Feb 2020 21:08:30 +0000
+Message-ID: <79120.patch.7437bff7d1db@nixpkgs.nixlore.dev>
 In-Reply-To: <79120@nixpkgs.nixlore.dev>
 References: <79120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120/commits/683fa30931130857e83406060ab55ea33b81f13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120/commits/7437bff7d1db7f1d62a53350a73632d18926d67a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the released version is old and cannot reconnect after the first
-connection is closed. This is fixed in master.
 ---
- .../network-manager/iodine/default.nix           | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ nixos/modules/services/networking/iodine.nix | 125 ++++++++++---------
+ 1 file changed, 64 insertions(+), 61 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/iodine/default.nix b/pkgs/tools/networking/network-manager/iodine/default.nix
-index 29c0d550fe2f..9042605caf17 100644
---- a/pkgs/tools/networking/network-manager/iodine/default.nix
-+++ b/pkgs/tools/networking/network-manager/iodine/default.nix
-@@ -1,15 +1,18 @@
--{ stdenv, fetchurl, substituteAll, iodine, intltool, pkgconfig, networkmanager, libsecret, gtk3
-+{ stdenv, fetchFromGitLab, substituteAll, autoreconfHook, iodine, intltool, pkgconfig, networkmanager, libsecret, gtk3
- , withGnome ? true, gnome3, fetchpatch, networkmanagerapplet }:
+diff --git a/nixos/modules/services/networking/iodine.nix b/nixos/modules/services/networking/iodine.nix
+index f9ca26c27960..58067edf9026 100644
+--- a/nixos/modules/services/networking/iodine.nix
++++ b/nixos/modules/services/networking/iodine.nix
+@@ -35,45 +35,48 @@ in
+           corresponding attribute name.
+         '';
+         example = literalExample ''
+-        {
+-          foo = {
+-            server = "tunnel.mdomain.com";
+-            relay = "8.8.8.8";
+-            extraConfig = "-v";
++          {
++            foo = {
++              server = "tunnel.mdomain.com";
++              relay = "8.8.8.8";
++              extraConfig = "-v";
++            }
+           }
+-        }
+         '';
+-        type = types.attrsOf (types.submodule (
+-        {
+-          options = {
+-            server = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = "Domain or Subdomain of server running iodined";
+-              example = "tunnel.mydomain.com";
+-            };
+-
+-            relay = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = "DNS server to use as a intermediate relay to the iodined server";
+-              example = "8.8.8.8";
+-            };
+-
+-            extraConfig = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = "Additional command line parameters";
+-              example = "-l 192.168.1.10 -p 23";
+-            };
+-
+-            passwordFile = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = "File that contains password";
+-            };
+-          };
+-        }));
++        type = types.attrsOf (
++          types.submodule (
++            {
++              options = {
++                server = mkOption {
++                  type = types.str;
++                  default = "";
++                  description = "Domain or Subdomain of server running iodined";
++                  example = "tunnel.mydomain.com";
++                };
++
++                relay = mkOption {
++                  type = types.str;
++                  default = "";
++                  description = "DNS server to use as a intermediate relay to the iodined server";
++                  example = "8.8.8.8";
++                };
++
++                extraConfig = mkOption {
++                  type = types.str;
++                  default = "";
++                  description = "Additional command line parameters";
++                  example = "-l 192.168.1.10 -p 23";
++                };
++
++                passwordFile = mkOption {
++                  type = types.str;
++                  default = "";
++                  description = "File that contains password";
++                };
++              };
++            }
++          )
++        );
+       };
  
- let
-   pname = "NetworkManager-iodine";
--  version = "1.2.0";
-+  version = "unstable-2019-11-05";
- in stdenv.mkDerivation {
-   name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
+       server = {
+@@ -121,31 +124,31 @@ in
+     boot.kernelModules = [ "tun" ];
  
--  src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0njdigakidji6mfmbsp8lfi8wl88z1dk8cljbva2w0xazyddbwyh";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "network-manager-iodine";
-+    rev = "2ef0abf089b00a0546f214dde0d45e63f2990b79";
-+    sha256 = "1ps26fr9b1yyafj7lrzf2kmaxb0ipl0mhagch5kzrjdsc5xkajz7";
-   };
+     systemd.services =
+-    let
+-      createIodineClientService = name: cfg:
+-      {
+-        description = "iodine client - ${name}";
+-        after = [ "network.target" ];
+-        wantedBy = [ "multi-user.target" ];
+-        script = "exec ${pkgs.iodine}/bin/iodine -f -u ${iodinedUser} ${cfg.extraConfig} ${optionalString (cfg.passwordFile != "") "< \"${cfg.passwordFile}\""} ${cfg.relay} ${cfg.server}";
+-        serviceConfig = {
+-          RestartSec = "30s";
+-          Restart = "always";
++      let
++        createIodineClientService = name: cfg:
++          {
++            description = "iodine client - ${name}";
++            after = [ "network.target" ];
++            wantedBy = [ "multi-user.target" ];
++            script = "exec ${pkgs.iodine}/bin/iodine -f -u ${iodinedUser} ${cfg.extraConfig} ${optionalString (cfg.passwordFile != "") "< \"${cfg.passwordFile}\""} ${cfg.relay} ${cfg.server}";
++            serviceConfig = {
++              RestartSec = "30s";
++              Restart = "always";
++            };
++          };
++      in
++        listToAttrs (
++          mapAttrsToList
++            (name: value: nameValuePair "iodine-${name}" (createIodineClientService name value))
++            cfg.clients
++        ) // {
++          iodined = mkIf (cfg.server.enable) {
++            description = "iodine, ip over dns server daemon";
++            after = [ "network.target" ];
++            wantedBy = [ "multi-user.target" ];
++            script = "exec ${pkgs.iodine}/bin/iodined -f -u ${iodinedUser} ${cfg.server.extraConfig} ${optionalString (cfg.server.passwordFile != "") "< \"${cfg.server.passwordFile}\""} ${cfg.server.ip} ${cfg.server.domain}";
++          };
+         };
+-      };
+-    in
+-    listToAttrs (
+-      mapAttrsToList
+-        (name: value: nameValuePair "iodine-${name}" (createIodineClientService name value))
+-        cfg.clients
+-    ) // {
+-      iodined = mkIf (cfg.server.enable) {
+-        description = "iodine, ip over dns server daemon";
+-        after = [ "network.target" ];
+-        wantedBy = [ "multi-user.target" ];
+-        script = "exec ${pkgs.iodine}/bin/iodined -f -u ${iodinedUser} ${cfg.server.extraConfig} ${optionalString (cfg.server.passwordFile != "") "< \"${cfg.server.passwordFile}\""} ${cfg.server.ip} ${cfg.server.domain}";
+-      };
+-    };
  
-   patches = [
-@@ -27,11 +30,12 @@ in stdenv.mkDerivation {
-   buildInputs = [ iodine networkmanager ]
-     ++ stdenv.lib.optionals withGnome [ gtk3 libsecret networkmanagerapplet ];
- 
--  nativeBuildInputs = [ intltool pkgconfig ];
-+  nativeBuildInputs = [ intltool autoreconfHook pkgconfig ];
- 
-   # glib-2.62 deprecations
-   NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
- 
-+  preConfigure = "intltoolize";
-   configureFlags = [
-     "--without-libnm-glib"
-     "--with-gnome=${if withGnome then "yes" else "no"}"
+     users.users.${iodinedUser} = {
+       uid = config.ids.uids.iodined;
