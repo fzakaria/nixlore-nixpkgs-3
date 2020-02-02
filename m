@@ -1,35 +1,22 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "complyue" <complyue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixosTests.openstack-image: Fails due to closure download
-Date: Sun, 02 Feb 2020 17:43:42 +0000
-Message-ID: <79100@nixpkgs.nixlore.dev>
+Subject: SmartOS support?
+Date: Sun, 02 Feb 2020 17:46:46 +0000
+Message-ID: <79101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79100
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79101
+X-GitHub-Login: complyue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Hello, I'd like to know the status for SmartOS being or to be a supported platform?
 
-The openstack-image `userdata` test does not succeed.
+I'm building GHC 8 (wip though), it's native package manager - pkgsrc only have 7.6.3 up to date, while its upstream BSD repository already has ghc-8.8, no one is working on the migration yet.
 
-I tried to debug it and what i have seen is that the `nixos-rebuild switch` step with the configuration that comes from the `userData` attribute tries to download things (`stdenv-linux`) that have not been part of the base-image closure.
+I have some experience to build custom ghc 8.6 with nixpkgs on linux and mac, and tend to use nixpkgs to finally automate the build (bootstrap via 7.6->7.10->8.2->8.4/8.6->8.8 version path seems necessary) of ghc 8.6 or 8.8.
 
-I tried to put `stdenv` into the base image, but that didn't work.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-```bash
-nix-build nixos/tests/openstack-image.nix -A userdata
-```
-
-**Expected behavior**
-
-Test succeeds
-
-
-cc devs who touched this test: @nlewo @thefloweringash
+But obviously nix installation to SmartOS is not straightforward atm (or I missed something?), so I'd like to ask about the feasibility with this issue.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79100
+GitHub: https://github.com/NixOS/nixpkgs/issues/79101
