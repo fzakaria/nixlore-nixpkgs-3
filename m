@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.asyncpg: 0.20.0 -> 0.20.1
-Date: Sun, 02 Feb 2020 02:08:41 +0000
-Message-ID: <79039.merged.1580609321@nixpkgs.nixlore.dev>
-In-Reply-To: <79039@nixpkgs.nixlore.dev>
-References: <79039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dwarf-fortress-packages.dwarf-fortress_0_47_01: init
+Date: Sun, 02 Feb 2020 02:38:08 +0000
+Message-ID: <78901.r351915297@nixpkgs.nixlore.dev>
+In-Reply-To: <78901@nixpkgs.nixlore.dev>
+References: <78901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79039
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78901#pullrequestreview-351915297
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20e0ec99428fb392960bdf46bf1a1b6cd44c4946.
+Approved.
+
+Builds and runs on NixOS. Losing is fun.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
