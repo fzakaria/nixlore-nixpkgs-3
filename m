@@ -1,69 +1,33 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.mkShell is executing scripts added to buildInputs
-Date: Sun, 02 Feb 2020 01:03:53 +0000
-Message-ID: <79061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: install completions
+Date: Sun, 02 Feb 2020 01:27:45 +0000
+Message-ID: <79062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79061
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79062
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Using `pkgs.writeScript" in `pkgs.mkShell` as `buildInputs` triggers them script to be run on running `nix-shell`, which unitutive
 
-**To Reproduce**
-using this shell.nix
-```
-{ pkgs ? import <nixpkgs> { } }:
-let
-in pkgs.mkShell {
-  buildInputs = with pkgs; [
-    (pkgs.writeScript "hack-writeScript" ''
-      echo owned-writeScript >> /tmp/hacked
-    '')
-    (pkgs.writeScriptBin "hack-writeScriptBin" ''
-      echo owned-writeScriptBin >> /tmp/hacked
-    '')
-    (pkgs.writers.writeBash "hack-writeBash" ''
-      echo owned-writeBash >> /tmp/hacked
-    '')
-    (pkgs.writers.writeBashBin "hack-writeBashBin" ''
-      echo owned-writeBashBin >> /tmp/hacked
-    '')
-  ];
-}
-```
-Run `nix-shell --run 'cat /tmp/hacked'` and you get:
-```
-owned-writeScript
-owned-writeBash
-```
-**Expected behavior**
-The file `/tmp/hacked` shouldn't be created at all. The scripts are not just build, they are executed.
+###### Motivation for this change
+Release notes: https://forum.rclone.org/t/rclone-1-51-release/14114
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.97, NixOS, 19.09.git.1dadefe (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - nixpkgs: `/var/src/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- pkgs.mkShell
-- pkgs.writeShell
-- pkgs.writers.writeBash
-- pkgs.writers.writeDash
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79061
+GitHub: https://github.com/NixOS/nixpkgs/pull/79062
+base-commit: 5c992241ed707763ad91ca5eeb454801f559cd99
