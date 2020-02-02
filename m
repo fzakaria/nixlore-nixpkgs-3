@@ -1,43 +1,37 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jotta-cli: 0.6.18626 -> 0.6.21799
-Date: Sun, 02 Feb 2020 16:48:37 +0000
-Message-ID: <79091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jotta-cli: 0.6.18626 -> 0.6.21799
+Date: Sun, 02 Feb 2020 16:48:38 +0000
+Message-ID: <79091.patch.b9fbfdcf3cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <79091@nixpkgs.nixlore.dev>
+References: <79091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79091/commits/b9fbfdcf3cbdc5b88a7da5dbe1c38bcf9d045e9b
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump version. It keeps bugging the user about it.
-
-Changelog:
-
->
-> Version 0.6.21799
->
->     Added jotta-cli trash purge
->     Ensure executable init script for sysv
->     Fixed an issue that could cause logouts if service was started without internet access
->
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79091
-base-commit: 0aef0f18628e5bb1b7e842cac836ffde5d5af2d4
+ pkgs/applications/misc/jotta-cli/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/jotta-cli/default.nix b/pkgs/applications/misc/jotta-cli/default.nix
+index a5196811a6a5..48f369d30290 100644
+--- a/pkgs/applications/misc/jotta-cli/default.nix
++++ b/pkgs/applications/misc/jotta-cli/default.nix
+@@ -5,11 +5,10 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "jotta-cli";
+-  version = "0.6.18626";
+-  src =
+-    fetchzip {
++  version = "0.6.21799";
++  src = fetchzip {
+       url = "https://repo.jotta.us/archives/linux/${arch}/jotta-cli-${version}_linux_${arch}.tar.gz";
+-      sha256 = "0v9bw0f2mcvmzp7v8gs6q4p1q54rflqnbjv5sw7h1kyfwznmflzj";
++      sha256 = "19axrcfmycmdfgphkfwl9qgwd9xj8g37gmwi4ynb45w7nhfid5vm";
+       stripRoot = false;
+     };
+ 
