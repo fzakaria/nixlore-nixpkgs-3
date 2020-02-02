@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: joplin-desktop: can't start from gnome menu
-Date: Sun, 02 Feb 2020 19:48:05 +0000
-Message-ID: <73981.c581170031@nixpkgs.nixlore.dev>
-In-Reply-To: <73981@nixpkgs.nixlore.dev>
-References: <73981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
+Date: Sun, 02 Feb 2020 20:04:42 +0000
+Message-ID: <73741.c581171577@nixpkgs.nixlore.dev>
+In-Reply-To: <73741@nixpkgs.nixlore.dev>
+References: <73741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73981#issuecomment-581170031
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741#issuecomment-581171577
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/78161 adds a `.desktop` entry, FWIW.
-
-Unsure about the creation of a borked entry otherwise, does this still happen?
+Uff, this should be made sure to work in any case -  you can't really control when people do upgrade gitea, and whether they do incremental upgrades or just bump to the latest version, especially if they use the package(s) provided by their distro.
