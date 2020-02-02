@@ -1,26 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-core: 1.1.1 -> 1.2.1
-Date: Sun, 02 Feb 2020 17:29:50 +0000
-Message-ID: <79027.r351955647@nixpkgs.nixlore.dev>
-In-Reply-To: <79027@nixpkgs.nixlore.dev>
-References: <79027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: python: fixing mistake in venv example
+Date: Sun, 02 Feb 2020 17:34:21 +0000
+Message-ID: <78953.rc373862363@nixpkgs.nixlore.dev>
+In-Reply-To: <78953.rc373802558@nixpkgs.nixlore.dev>
+References: <78953@nixpkgs.nixlore.dev> <78953.rc373802558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79027#pullrequestreview-351955647
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78953#discussion_r373862363
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1061,11 +1061,11 @@ in pkgs.mkShell rec {
+>      pythonPackages.numpy
+>      pythonPackages.requests
+>  
+> -    # the following packages are related to the dependencies of your python
+> +    # The following packages exemplify dependencies of your python
 
-LGTM
-
-```
-[9 built, 150 copied (493.0 MiB), 72.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/79027
-7 package built:
-fluidasserts python37Packages.azure-core python37Packages.azure-identity python37Packages.azure-keyvault python37Packages.azure-keyvault-keys python37Packages.azure-keyvault-secrets python37Packages.azure-storage-file-share
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@jonringer: I assumed it was more about the second line than the first one, since the first one is not exactly a complex sentence, but let's take @rnhmjoj suggestion which drops it anyways.
