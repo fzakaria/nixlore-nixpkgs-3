@@ -1,24 +1,33 @@
 From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fetch source and log hash when hash is missing instead of exploding
-Date: Sun, 02 Feb 2020 06:12:17 +0000
-Message-ID: <79077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-interactive-rebase-tool: init
+Date: Sun, 02 Feb 2020 06:29:04 +0000
+Message-ID: <79078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79078
 X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello. It's kind of inconvenient at the moment to write a new package definition without going around collecting hash strings. It would be nice if nixpkgs accepted derivations in which any "fetchXYZ" commands with missing hashes were fetched and the build failed with the explicit hashes that need to be added logged.
+###### Motivation for this change
 
-You can put in fake values but this seems to lead to some mysterious behavior at least in the case of rust packages. Putting in the hash of a different package in `cargoSha256` for some reason starts fetching and building that package instead of the one for which you've specified the source.
+Adds [`git-interactive-rebase-tool`](https://github.com/MitMaro/git-interactive-rebase-tool), a nice interactive alternative to modifying a rebase task sequence file
 
-You can't put in an empty hash either to explicitly get the contradiction, because then you get the message:
+###### Things done
 
-```
-hash 'sha256:' has wrong length for hash type 'sha256'
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79077
+GitHub: https://github.com/NixOS/nixpkgs/pull/79078
+base-commit: 3afa921423a5044591cfcef8caac9ef225e1c28e
