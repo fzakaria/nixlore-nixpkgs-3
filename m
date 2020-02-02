@@ -1,54 +1,34 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kdeApplications.kcalcore: Removed
-Date: Sun, 02 Feb 2020 20:19:33 +0000
-Message-ID: <79112.patch.6545aa450caa@nixpkgs.nixlore.dev>
-In-Reply-To: <79112@nixpkgs.nixlore.dev>
-References: <79112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heimer: 1.13.1 -> 1.15.0
+Date: Sun, 02 Feb 2020 20:23:12 +0000
+Message-ID: <79113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79112/commits/6545aa450caa6f4c63309ecea8c2326f95419aed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79113
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/default.nix  |  1 -
- pkgs/applications/kde/kcalcore.nix | 16 ----------------
- 2 files changed, 17 deletions(-)
- delete mode 100644 pkgs/applications/kde/kcalcore.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 4d2c4b6af51c..6788a5df3ff1 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -91,7 +91,6 @@ let
-       kate = callPackage ./kate.nix {};
-       kcachegrind = callPackage ./kcachegrind.nix {};
-       kcalc = callPackage ./kcalc.nix {};
--      kcalcore = callPackage ./kcalcore.nix {};
-       kcalutils = callPackage ./kcalutils.nix {};
-       kcharselect = callPackage ./kcharselect.nix {};
-       kcolorchooser = callPackage ./kcolorchooser.nix {};
-diff --git a/pkgs/applications/kde/kcalcore.nix b/pkgs/applications/kde/kcalcore.nix
-deleted file mode 100644
-index 4ac9c9b925af..000000000000
---- a/pkgs/applications/kde/kcalcore.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{
--  mkDerivation, lib, kdepimTeam,
--  extra-cmake-modules, kdoctools,
--  kdelibs4support, libical
--}:
--
--mkDerivation {
--  name = "kcalcore";
--  meta = {
--    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
--    maintainers = kdepimTeam;
--  };
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  propagatedBuildInputs = [ kdelibs4support libical ];
--  outputs = [ "out" "dev" ];
--}
+https://github.com/juzzlin/Heimer/releases/tag/1.14.0
+https://github.com/juzzlin/Heimer/releases/tag/1.15.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79113
+base-commit: 4c83d61f12e8338ef57d221e147332808c0a7249
