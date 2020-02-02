@@ -1,23 +1,17 @@
-From: "bobzhang" <bobzhang@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-platform: don't build a development binary
-Date: Sun, 02 Feb 2020 09:54:31 +0000
-Message-ID: <77726.rc373833252@nixpkgs.nixlore.dev>
-In-Reply-To: <77726.rc366734650@nixpkgs.nixlore.dev>
-References: <77726@nixpkgs.nixlore.dev> <77726.rc366734650@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 81: bind-9.14.9: 1 advisory
+Date: Sun, 02 Feb 2020 09:57:46 +0000
+Message-ID: <77926.c581119217@nixpkgs.nixlore.dev>
+In-Reply-To: <77926@nixpkgs.nixlore.dev>
+References: <77926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77726#discussion_r373833252
-X-GitHub-Login: bobzhang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77926#issuecomment-581119217
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bs-platform/default.nix b/pkgs/development/compilers/bs-platform/default.nix
-> @@ -23,6 +23,6 @@ in
->      platforms = platforms.all;
->      # Currently there is an issue with aarch build in hydra
->      # https://github.com/BuckleScript/bucklescript/issues/4091
-> -    badPlatforms = platforms.aarch64;
-> +    # badPlatforms = platforms.aarch64;
+> Affects: Builds of dhcpd versions prior to version 4.4.1 when using BIND versions 9.11.2 or later
 
-I am a bit lost, by reading the logs, it still seems to be a dev build, since cppo is running, in release build, cppo is not needed
+We have `dhcp-4.4.1` in 19.09, so we shouldn't be affected.
