@@ -1,36 +1,37 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "No space left on device" running out of Inodes on server
-Date: Sun, 02 Feb 2020 19:14:02 +0000
-Message-ID: <79109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: use waf from distribution and wafHook helper
+Date: Sun, 02 Feb 2020 19:15:49 +0000
+Message-ID: <79108.c581167066@nixpkgs.nixlore.dev>
+In-Reply-To: <79108@nixpkgs.nixlore.dev>
+References: <79108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79109
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79108#issuecomment-581167066
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-So I have several servers running on NixOS some use ext4 and some use zfs.
-Note: I have `system.autoUpgrade.enable = true;` enabled on all of them.
-On my ext4 servers I had a problem every set interval of 5-6 months where I had services failing silently or emails being undelivered. The machine would tell me that it had no space left on device, but inspecting it with `df -h` it told me that there was still more then enough space available. 
-So I did a manual `nix-collect-garbage -d` an everything worked again.
-So I just enabled `nix.gc.automatic` in hope that this would fix the problem but 5-6 months later I got it again. Turns out my inodes where depleted. A detailed explanation can be found here: https://www.ivankuznetsov.com/2010/02/no-space-left-on-device-running-out-of-inodes.html
-
-**Expected behavior**
-Because many people will run into this issue who do not use zfs, I suggest to document this problem in the manual and to make this the default `nix.gc.options = "--delete-older-than 60d";` in automatic garbage collection. 
-
-**Metadata**
+It's building just fine as far as I can tell, and I see the correct configure flags being passed into `mpv`:
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.15-hardened, NixOS, 19.09.1993.d3d2de8b99b (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.1993.d3d2de8b99b, nixos-unstable-20.03pre208413.e1eedf29e5d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+λ brh nixpkgs →  $(nix-build -A mpv)/bin/mpv --help
+...
+configuring
+copying waf to ./waf...
+configure flags: --prefix=/nix/store/8smczmb9g47mlpa44dll9ib14k2dym58-mpv-0.32.0 --enable-libmpv-shared --enable-manpage-build --disable-libmpv-static --disable-static-build --disable-build-date --disable-macos-cocoa-cb --disable-libarchive --disable-cdda --enable-dvdnav --enable-openal --enable-libsmbclient --enable-sdl2 --enable-sndio --enable-vaapi --enable-wayland --enable-dvbin configure
+Setting top to                           : /build/source
+...
 
+Usage:   mpv [options] [url|path/]filename
+
+Basic options:
+ --start=<time>    seek to given (percent, seconds, or hh:mm:ss) position
+ --no-audio        do not play sound
+ --no-video        do not play video
+ --fs              fullscreen playback
+ --sub-file=<file> specify subtitle file to use
+ --playlist=<file> specify playlist file
+
+ --list-options    list all mpv options
+ --h=<string>      print options which contain the given string in their name
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/79109
