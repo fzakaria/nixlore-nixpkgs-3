@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 4.19 -> 5.4
-Date: Sun, 02 Feb 2020 01:57:14 +0000
-Message-ID: <78713.c581088991@nixpkgs.nixlore.dev>
-In-Reply-To: <78713@nixpkgs.nixlore.dev>
-References: <78713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.asyncpg: 0.20.0 -> 0.20.1
+Date: Sun, 02 Feb 2020 02:08:09 +0000
+Message-ID: <79039.r351914505@nixpkgs.nixlore.dev>
+In-Reply-To: <79039@nixpkgs.nixlore.dev>
+References: <79039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713#issuecomment-581088991
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79039#pullrequestreview-351914505
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat opened https://github.com/NixOS/nixpkgs/issues/79063. I've also ported that test to python, PR incoming.
+Approved.
+
+Builds fine locally.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
