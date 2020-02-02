@@ -1,17 +1,21 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x3270: init at 4.0ga9
-Date: Sun, 02 Feb 2020 23:37:57 +0000
-Message-ID: <79072.c581190560@nixpkgs.nixlore.dev>
-In-Reply-To: <79072@nixpkgs.nixlore.dev>
-References: <79072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefoxPackages.*: remove unsupported packages, clean up derivation
+Date: Sun, 02 Feb 2020 23:39:04 +0000
+Message-ID: <79115.c581190659@nixpkgs.nixlore.dev>
+In-Reply-To: <79115@nixpkgs.nixlore.dev>
+References: <79115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79072#issuecomment-581190560
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79115#issuecomment-581190659
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please squash commits into one?
+![DeepinScreenshot_select-area_20200203003811](https://user-images.githubusercontent.com/183879/73617300-7dfdc380-461d-11ea-972e-3799860a111c.png)
 
-Doesn't Github have an option to automatically do that when merging a pull request?
+~~It might be this broke the profile directories.~~
+
+~~Edit: The profile handling should be in wrapper.nix, and shouldn't have changed: https://github.com/NixOS/nixpkgs/pull/67924~~
+
+Edit: I forgot to run firefox through the wrapper, with that, it seems to be fine.
