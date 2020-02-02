@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python37Packages.azure-mgmt-deploymentmanager: 0.1.0 -> 0.2.0
-Date: Sun, 02 Feb 2020 17:37:46 +0000
-Message-ID: <79099.patch.1af6ad974f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] azure-cli: freeze azure-mgmt-deploymentmanager
+Date: Sun, 02 Feb 2020 17:37:47 +0000
+Message-ID: <79099.patch.811b7ca6a056@nixpkgs.nixlore.dev>
 In-Reply-To: <79099@nixpkgs.nixlore.dev>
 References: <79099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79099/commits/1af6ad974f29ceaf316df865b720ee4f8b4fa2b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79099/commits/811b7ca6a056324e5cd4f9e21bea9d1d377157b6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-deploymentmanager/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/azure-cli/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix b/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix
-index 276cc86ad8f5..f6be961060e6 100644
---- a/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix
-@@ -5,13 +5,13 @@
- }:
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index 290800e42260..4d129e9c9dc1 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -129,6 +129,9 @@ let
+       azure-mgmt-cosmosdb = overrideAzureMgmtPackage super.azure-mgmt-cosmosdb "0.11.0" "zip"
+         "05j0s2ng6ck35lw85cbjf5cm6canc71c41aagr68cmiqj1li6v1z";
  
- buildPythonPackage rec {
--  version = "0.1.0";
-+  version = "0.2.0";
-   pname = "azure-mgmt-deploymentmanager";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0gvh17bhfcpvr6w0nd06v482m8lqxchlk256w68agi2qnqw6v2ir";
-+    sha256 = "0c6pyr36n9snx879vas5r6l25db6nlp2z96xn759mz4kg4i45qs6";
-     extension = "zip";
-   };
++      azure-mgmt-deploymentmanager = overrideAzureMgmtPackage super.azure-mgmt-deploymentmanager "0.1.0" "zip"
++        "0gvh17bhfcpvr6w0nd06v482m8lqxchlk256w68agi2qnqw6v2ir";
++
+       azure-mgmt-imagebuilder = overrideAzureMgmtPackage super.azure-mgmt-imagebuilder "0.2.1" "zip"
+         "0mwlvy4x5nr3hsz7wdpdhpzwarzzwz4225bfpd68hr0pcjgzspky";
  
