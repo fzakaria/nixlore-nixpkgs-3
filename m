@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Traefik: 1.7.14 -> 2.2.0
-Date: Sun, 02 Feb 2020 14:27:01 +0000
-Message-ID: <76723.c581140750@nixpkgs.nixlore.dev>
-In-Reply-To: <76723@nixpkgs.nixlore.dev>
-References: <76723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] station: fix missing icon
+Date: Sun, 02 Feb 2020 17:47:26 +0000
+Message-ID: <76823.c581159304@nixpkgs.nixlore.dev>
+In-Reply-To: <76823@nixpkgs.nixlore.dev>
+References: <76823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723#issuecomment-581140750
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76823#issuecomment-581159304
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/17
+I could, but I don't use a DE so I don't really see icons. @worldofpeace can you take a look? I know you like things looking polished.
