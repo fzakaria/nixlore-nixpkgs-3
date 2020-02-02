@@ -1,40 +1,55 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscrypt-proxy2: 2.0.36 -> 2.0.39
-Date: Sun, 02 Feb 2020 11:38:20 +0000
-Message-ID: <79085.patch.823d69558584@nixpkgs.nixlore.dev>
-In-Reply-To: <79085@nixpkgs.nixlore.dev>
-References: <79085@nixpkgs.nixlore.dev>
+Subject: services.btrfs.autoScrub: running scrub prevents system suspend
+Date: Sun, 02 Feb 2020 12:09:12 +0000
+Message-ID: <79086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79085/commits/823d69558584fb9aebb925c9ecbf2b19aefb1f40
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79086
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnscrypt-proxy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/networking/dnscrypt-proxy2/default.nix b/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-index 5c5cb7333ddc..434e06ac50da 100644
---- a/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-+++ b/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "dnscrypt-proxy2";
--  version = "2.0.36";
-+  version = "2.0.39";
- 
-   goPackagePath = "github.com/jedisct1/dnscrypt-proxy";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "jedisct1";
-     repo = "dnscrypt-proxy";
-     rev = version;
--    sha256 = "05pk0fl4cyh69lfssvx9prd2gg0akw1l14b4q76zfhh9vc47z6x1";
-+    sha256 = "0fvnp2brmqkwn04v01k53f9djk9ywa1cg26m2frhv4lj0581430y";
-   };
- 
-   meta = with stdenv.lib; {
+When the filesystem scrubbing service configured via `services.btrfs.autoScrub` is running, the system cannot suspend until the scrubbing is completed.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. enable the autoscrub service on some Btrfs file system, e.g. by
+  ```nix
+  services.btrfs.autoScrub = {enable = true; fileSystems = [ "/" ];};
+  ```
+2. start the resulting service, e.g. `systemctl start btrfs-scrub-.service`
+3. suspend-to-ram the system: `systemctl suspend`
+4. the system fails to suspend and a trace appropriating this failure tu btrfs can be found in the [system journal](https://github.com/NixOS/nixpkgs/files/4144117/btrfs-scrub-suspend_partial.log)
+
+**Expected behavior**
+
+The scrub should be paused properly when the system suspends.
+
+**More context**
+
+It's likely that this is an upstream bug. I'll ask around on the btrfs mailing list and will update this issue accordingly.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.98, NixOS, 19.09.1970.6d9a4a615ee (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"home-manager-19.09, nixos-19.09.1970.6d9a4a615ee, nixos-unstable-20.03pre210639.e59dcf8ccec"`
+ - channels(user): `"home-manager-19.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+- tasks/filesystems/btrfs.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79086
