@@ -1,16 +1,17 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS over TLS wiki setup not working
-Date: Sun, 02 Feb 2020 22:47:19 +0000
-Message-ID: <79102.c581186264@nixpkgs.nixlore.dev>
-In-Reply-To: <79102@nixpkgs.nixlore.dev>
-References: <79102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] josm: 15628 -> 15806
+Date: Sun, 02 Feb 2020 22:48:06 +0000
+Message-ID: <79132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79102#issuecomment-581186264
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79132
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdot0x23 thank you for the reply! I don't know of any other place to raise the issue, hence here.
-I have another way to validate: I am currently in a region where reddit.com is blocked. I am able to visit reddit.com on Firefox by enabling DoH. My main browser is chromium, but unfortunately DoH is not supported on GNU/Linux yet, and hence my attempt at wiring up DoT at the system level. My additional test that the DoT is not working is that I still can't access reddit.com on chromium and when using nslookup.
+Bump josm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79132
+base-commit: 9905f6daaacecc6a931d0a9edb41b3ad5b5a6e99
