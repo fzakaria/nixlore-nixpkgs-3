@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefoxPackages.tor-browser: 8.5.6 -> 9.0.4
-Date: Sun, 02 Feb 2020 20:37:02 +0000
-Message-ID: <77507.c581174523@nixpkgs.nixlore.dev>
-In-Reply-To: <77507@nixpkgs.nixlore.dev>
-References: <77507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: symlink apache configuration to /etc/httpd/httpd.conf for use in the apachectl command
+Date: Sun, 02 Feb 2020 20:39:49 +0000
+Message-ID: <77326.c581174789@nixpkgs.nixlore.dev>
+In-Reply-To: <77326@nixpkgs.nixlore.dev>
+References: <77326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77507#issuecomment-581174523
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77326#issuecomment-581174789
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij I'm inclinded closing this, especially with https://github.com/NixOS/nixpkgs/pull/79115.
-
-There haven't been any comments on neither the code review, nor the fundamental points from @alyssais .
+if you believe it's the right thing to do I would say go for it
