@@ -1,23 +1,33 @@
-From: "vdot0x23" <vdot0x23@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS over TLS wiki setup not working
-Date: Sun, 02 Feb 2020 23:14:08 +0000
-Message-ID: <79102.c581188538@nixpkgs.nixlore.dev>
-In-Reply-To: <79102@nixpkgs.nixlore.dev>
-References: <79102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moby: remove, merged into linuxkit in 2018
+Date: Sun, 02 Feb 2020 23:15:30 +0000
+Message-ID: <79135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79102#issuecomment-581188538
-X-GitHub-Login: vdot0x23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79135
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, nslookup _works on my machine_ ;). Does the output of your nslookup state that `127.0.0.1#53` is being used? If yes, maybe the default DNS servers are blocked in that region aswell. Alternatively, traffic could be blocked on port 853.
+###### Motivation for this change
 
-You can try to solve these problems by adding more DNS servers, that have other ports enables (examples are given on the wiki page), though that is the long way around. A packet capture would make identifying these issue much easier.
+Alias to linuxit, but otherwise drop `moby`.
 
-(I assume you have already considered that an SSH-, Shadowsocks-, or Tor proxy are overkill for that region, stay safe)
+###### Things done
 
-EDIT: Nice to hear @rht . I personally dislike some of cloudflare's practices, so I would not recommend them. A troubleshooting section with "Can't access any websites? Try using other DNS provides" seems good to me.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-EDIT2: Remember to close the issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79135
+base-commit: f40a8a09fb9764840302c89a08e2a776c0c9b0f7
