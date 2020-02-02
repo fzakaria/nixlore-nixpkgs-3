@@ -1,12 +1,12 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] rxvt-unicode: rewrite plugin system
-Date: Sun, 02 Feb 2020 08:23:19 +0000
-Message-ID: <77347.rc373828168@nixpkgs.nixlore.dev>
+Date: Sun, 02 Feb 2020 11:25:41 +0000
+Message-ID: <77347.rc373838028@nixpkgs.nixlore.dev>
 In-Reply-To: <77347.rc373810512@nixpkgs.nixlore.dev>
 References: <77347@nixpkgs.nixlore.dev> <77347.rc373810512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77347#discussion_r373828168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77347#discussion_r373838028
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  vtwheel = callPackage ./urxvt-vtwheel { };
 > +
 
-No, right, I have to add aliases for these as well.
+Ok, done.
