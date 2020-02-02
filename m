@@ -1,22 +1,33 @@
-From: "Flameslice" <Flameslice@users.noreply.github.com>
+From: "pulsation" <pulsation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fusee-interface-tk: init at 1.0.0
-Date: Sun, 02 Feb 2020 20:06:01 +0000
-Message-ID: <79082.rc373871146@nixpkgs.nixlore.dev>
-In-Reply-To: <79082.rc373835279@nixpkgs.nixlore.dev>
-References: <79082@nixpkgs.nixlore.dev> <79082.rc373835279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fldigi: update fltk dependency to 1.4
+Date: Sun, 02 Feb 2020 20:12:38 +0000
+Message-ID: <79111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79082#discussion_r373871146
-X-GitHub-Login: Flameslice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79111
+X-GitHub-Login: pulsation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/fusee-interface-tk/default.nix b/pkgs/applications/misc/fusee-interface-tk/default.nix
-> @@ -0,0 +1,42 @@
-> +{ stdenv , fetchFromGitHub , python3 , makeWrapper }: 
-> +
-> +let pythonEnv = python3.withPackages(ps: [ ps.tkinter ps.pyusb ]); 
-> +in stdenv.mkDerivation {
+###### Motivation for this change
+Actual fldigi package won't display correctly on HiDPI screens.
 
-The reason I'm not using buildPythonApplication is that the package is structured oddly and lacks a setup.py. I plan to try and cobble one together later, but for now the stdenv.mkDerivation should be used. The same applies to the prior and next suggestions.
+###### Things done
+Update FLTK dependency version to 1.4 so that `FLTK_SCALING_FACTOR` environment variable can be used. (c.f. https://www.fltk.org/doc-1.4/group__fl__screen.html )
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79111
+base-commit: 4c83d61f12e8338ef57d221e147332808c0a7249
