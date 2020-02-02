@@ -1,21 +1,40 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
-Date: Sun, 02 Feb 2020 21:07:56 +0000
-Message-ID: <79068.c581177416@nixpkgs.nixlore.dev>
-In-Reply-To: <79068@nixpkgs.nixlore.dev>
-References: <79068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Iodine: ipv6 support, updates, hardening, nixos test....
+Date: Sun, 02 Feb 2020 21:08:27 +0000
+Message-ID: <79120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-581177416
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remember that you’ll probably want to make sure that that can be merged into upstream, as otherwise this package will have to be marked as modified.
+##### Motivation for this change
 
-From the license:
+* update iodine for ipv6 support
+* update nm-iodine because it is buggy (100% cpu usage after the vpn disconnects)
+* add some hardening flags to the nixos service
+* add a nixos test to check that the hardening didn't break anything
 
-> Altered source/binary versions must be plainly marked as such, and must not be misrepresented as being the original software.
+I ran nixpkgs-fmt on the nixos module, so best reviewed commit by commit :)
 
-**Edit:** What I mean is that it is important that the syntax is compatible with the old invocation syntax, as otherwise it probably won’t be merged into VVVVVV itself.
+###### Things done
+
+Tested on a real setup.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79120
+base-commit: 00cd1d0f21820344ec72d1fdff7ab98374f214d8
