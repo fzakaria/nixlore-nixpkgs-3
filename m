@@ -1,34 +1,50 @@
-From: "feijoas" <feijoas@users.noreply.github.com>
+From: "Markus Schneider" <mschneider@linkdot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Mpv plugin bookmark 20180320.lua
-Date: Sun, 02 Feb 2020 16:56:29 +0000
-Message-ID: <79092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpv-plugin-bookmark: init at 20180320
+Date: Sun, 02 Feb 2020 16:56:30 +0000
+Message-ID: <79092.patch.c03129063bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <79092@nixpkgs.nixlore.dev>
+References: <79092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79092/commits/c03129063bcc7c9e9c44b92f0e03b2deabb6cc7b
 X-GitHub-Login: feijoas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### mpv-plugin-bookmark
-mpv plugin for recording last play in current playing folder and you can resume to play
-
-this plugin will also load the playlist from the playing folder automatically
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79092
-base-commit: 0aef0f18628e5bb1b7e842cac836ffde5d5af2d4
+ .../video/mpv/scripts/bookmark.nix            | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/bookmark.nix
+
+diff --git a/pkgs/applications/video/mpv/scripts/bookmark.nix b/pkgs/applications/video/mpv/scripts/bookmark.nix
+new file mode 100644
+index 000000000000..ef88aa8d9a80
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/bookmark.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lib, fetchFromGitHub, mpv }:
++
++stdenv.mkDerivation rec {
++  name = "mpv-plugin-bookmark-${version}.lua";
++  version = "20180320";
++
++  src = fetchFromGitHub {
++    owner = "yozorayuki";
++    repo = "mpv-plugin-bookmark";
++    rev = "08fa0a415a4a220a91b8436ca681e3da92120b9d";
++    sha256 = "0ann6c2rajy36a6w72l2q6288r6v03ha278i5qh5hk6r9q6gkhy8";
++  };
++
++  installPhase = ''
++    cp bookmark.lua $out
++  '';
++
++  meta = with lib; {
++    description = "mpv plugin to record your playing history for each folder and you can choose resume to play next time";
++    homepage = https://github.com/yozorayuki/mpv-plugin-bookmark;
++    license = licenses.asl20;
++    maintainers = [ maintainers.mschneider ];
++  };
++}
+\ No newline at end of file
