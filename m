@@ -1,19 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: 1.7.3.3 -> 1.7.3.4
-Date: Sun, 02 Feb 2020 03:24:10 +0000
-Message-ID: <78850.r351916452@nixpkgs.nixlore.dev>
-In-Reply-To: <78850@nixpkgs.nixlore.dev>
-References: <78850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytop: init at 0.4.0
+Date: Sun, 02 Feb 2020 03:28:15 +0000
+Message-ID: <79021.c581094431@nixpkgs.nixlore.dev>
+In-Reply-To: <79021@nixpkgs.nixlore.dev>
+References: <79021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78850#pullrequestreview-351916452
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79021#issuecomment-581094431
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@sikmir Can we remove gotop and add migration instructions in `aliases.nix`?
 
-Build and runs and functions on NixOS. Reverse dependencies build and function.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Edit: it doesn't seem abandoned though.
