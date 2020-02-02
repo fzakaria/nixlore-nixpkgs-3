@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scons: Switch to Python 3
-Date: Sun, 02 Feb 2020 17:50:01 +0000
-Message-ID: <75877.c581159561@nixpkgs.nixlore.dev>
-In-Reply-To: <75877@nixpkgs.nixlore.dev>
-References: <75877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
+Date: Sun, 02 Feb 2020 23:35:41 +0000
+Message-ID: <75827.c581190388@nixpkgs.nixlore.dev>
+In-Reply-To: <75827@nixpkgs.nixlore.dev>
+References: <75827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75877#issuecomment-581159561
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#issuecomment-581190388
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff LGTM, let me know when you feel comfortable enough for me to test
+fwiw, 1.4 is now out.
