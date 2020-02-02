@@ -1,58 +1,32 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: evolution repeatedly prompts for password
-Date: Sun, 02 Feb 2020 05:33:13 +0000
-Message-ID: <79075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.bclose-vim: initi at 2018-10-10
+Date: Sun, 02 Feb 2020 05:57:43 +0000
+Message-ID: <79076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79075
-X-GitHub-Login: ben0x539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79076
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-evolution asks for my password repeatedly. When it receives my password, it prints eg.
+Added vim plugin bclose
+###### Things done
 
-> (evolution:6337): e-data-server-ui-WARNING **: 21:15:49.357: credentials_prompter_store_credentials_cb: Failed to store source credentials: Error calling StartServiceByName for org.freedesktop.secrets: Failed to execute program org.freedesktop.secrets: No such file or directory
-
-and then prompts me again soon after, sometimes every few seconds of actively using evolution.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. don't have gnome-keyring-daemon running
-2. start evolution, sign into your IMAP account
-3. use evolution for a while, like, browse through your folders and click a bunch of emails or something.
-
-**Expected behavior**
-evolution should need my password just once per session, or at least once per a few minutes.
-
-**Screenshots**
-
-![evolution-password-prompt](https://user-images.githubusercontent.com/24142/73603625-086cf700-453a-11ea-951e-3f6293f05812.png)
-
-**Additional context**
-I'm not running gnome. I think this is down to not having gnome-keyring-daemon running. I guess ideally evolution would arrange for gnome-keyring-daemon to be running if it requires it for its own proper functioning, but I don't know how to say that in nix. If I install and run gnome-keyring-daemon by hand, evolution behaves as expected.
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.98, NixOS, 20.03.git.8a9807f (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(ben): `""`
- - channels(root): `"nixos-20.03pre210422.8a9807f1941"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: gnome3.evolution
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79075
+GitHub: https://github.com/NixOS/nixpkgs/pull/79076
+base-commit: e3a9318b6fdb2b022c0bda66d399e1e481b24b5c
