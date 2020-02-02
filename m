@@ -1,16 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas: disable invalid tests
-Date: Sun, 02 Feb 2020 22:28:26 +0000
-Message-ID: <79131.c581184553@nixpkgs.nixlore.dev>
-In-Reply-To: <79131@nixpkgs.nixlore.dev>
-References: <79131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarf-fortress: Update themes, add themes update script
+Date: Sun, 02 Feb 2020 22:32:39 +0000
+Message-ID: <79121.rc373881030@nixpkgs.nixlore.dev>
+In-Reply-To: <79121.rc373878401@nixpkgs.nixlore.dev>
+References: <79121@nixpkgs.nixlore.dev> <79121.rc373878401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79131#issuecomment-581184553
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79121#discussion_r373881030
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.pandas
-@GrahamcOfBorg build python38Packages.pandas
+> diff --git a/pkgs/games/dwarf-fortress/themes/update.sh b/pkgs/games/dwarf-fortress/themes/update.sh
+> @@ -0,0 +1,8 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i bash -p jq nix coreutils curl nix-prefetch-git
+> +
+> +curl "https://api.github.com/users/dfgraphics/repos" | jq -r '.[].name | ascii_downcase' | while read repo; do
+> +    version="$(curl "https://api.github.com/repos/DFgraphics/${repo}/releases/latest" | jq -r .tag_name)"
+> +    sha256="$(nix-prefetch-git "https://github.com/DFgraphics/${repo}" "${version}" | jq -r ".sha256")"
+> +    echo "{}" | jq ".sha256=\"${sha256}\" | .name=\"${repo}\" | .version=\"${version}\""
+
+Do you mean just the key ordering? I actually sort the keys at the end. Is that undesirable?
