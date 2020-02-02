@@ -1,25 +1,19 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarf-fortress: Update themes, add themes update script
-Date: Sun, 02 Feb 2020 22:32:39 +0000
-Message-ID: <79121.rc373881030@nixpkgs.nixlore.dev>
-In-Reply-To: <79121.rc373878401@nixpkgs.nixlore.dev>
-References: <79121@nixpkgs.nixlore.dev> <79121.rc373878401@nixpkgs.nixlore.dev>
+Subject: Re: DNS over TLS wiki setup not working
+Date: Sun, 02 Feb 2020 22:32:40 +0000
+Message-ID: <79102.c581184926@nixpkgs.nixlore.dev>
+In-Reply-To: <79102@nixpkgs.nixlore.dev>
+References: <79102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79121#discussion_r373881030
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79102#issuecomment-581184926
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/themes/update.sh b/pkgs/games/dwarf-fortress/themes/update.sh
-> @@ -0,0 +1,8 @@
-> +#!/usr/bin/env nix-shell
-> +#! nix-shell -i bash -p jq nix coreutils curl nix-prefetch-git
-> +
-> +curl "https://api.github.com/users/dfgraphics/repos" | jq -r '.[].name | ascii_downcase' | while read repo; do
-> +    version="$(curl "https://api.github.com/repos/DFgraphics/${repo}/releases/latest" | jq -r .tag_name)"
-> +    sha256="$(nix-prefetch-git "https://github.com/DFgraphics/${repo}" "${version}" | jq -r ".sha256")"
-> +    echo "{}" | jq ".sha256=\"${sha256}\" | .name=\"${repo}\" | .version=\"${version}\""
+Hello, good on you for jumping on the DNS privacy train, try:
+1. Validate with wireshark/tcpdump instead (I don't know how cloudflare validates).
+2. Make sure your browser is using the system's DNS, some browsers come with preset DNS servers.
 
-Do you mean just the key ordering? I actually sort the keys at the end. Is that undesirable?
+Btw, i don't think this issue belongs here, as it is related to the wiki and not nixpkgs :)
