@@ -1,32 +1,41 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nixos/iodine: improve wording of some descriptions
-Date: Sun, 02 Feb 2020 21:08:35 +0000
-Message-ID: <79120.patch.d2d5d89c2c30@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] nixos/iodine: protect passwordFiles with toString
+Date: Sun, 02 Feb 2020 21:08:36 +0000
+Message-ID: <79120.patch.44fd320c0f08@nixpkgs.nixlore.dev>
 In-Reply-To: <79120@nixpkgs.nixlore.dev>
 References: <79120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120/commits/d2d5d89c2c30779ef6299d68fa8ef3f7d4fc1086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120/commits/44fd320c0f083ea267ab3e69156f2e82c3912e60
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Martin Weinelt <mweinelt@users.noreply.github.com>
+It should prevent copying the files to a store path
 ---
- nixos/modules/services/networking/iodine.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/iodine.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/iodine.nix b/nixos/modules/services/networking/iodine.nix
-index 07b325d5b346..63a6a4c0fb9f 100644
+index 63a6a4c0fb9f..46051d7044b5 100644
 --- a/nixos/modules/services/networking/iodine.nix
 +++ b/nixos/modules/services/networking/iodine.nix
-@@ -73,7 +73,7 @@ in
-                 passwordFile = mkOption {
-                   type = types.str;
-                   default = "";
--                  description = "File that contains password";
-+                  description = "Path to a file containing the password.";
-                 };
-               };
-             }
+@@ -132,7 +132,7 @@ in
+             description = "iodine client - ${name}";
+             after = [ "network.target" ];
+             wantedBy = [ "multi-user.target" ];
+-            script = "exec ${pkgs.iodine}/bin/iodine -f -u ${iodinedUser} ${cfg.extraConfig} ${optionalString (cfg.passwordFile != "") "< \"${cfg.passwordFile}\""} ${cfg.relay} ${cfg.server}";
++            script = "exec ${pkgs.iodine}/bin/iodine -f -u ${iodinedUser} ${cfg.extraConfig} ${optionalString (cfg.passwordFile != "") "< \"${builtins.toString cfg.passwordFile}\""} ${cfg.relay} ${cfg.server}";
+             serviceConfig = {
+               RestartSec = "30s";
+               Restart = "always";
+@@ -166,7 +166,7 @@ in
+             description = "iodine, ip over dns server daemon";
+             after = [ "network.target" ];
+             wantedBy = [ "multi-user.target" ];
+-            script = "exec ${pkgs.iodine}/bin/iodined -f -u ${iodinedUser} ${cfg.server.extraConfig} ${optionalString (cfg.server.passwordFile != "") "< \"${cfg.server.passwordFile}\""} ${cfg.server.ip} ${cfg.server.domain}";
++            script = "exec ${pkgs.iodine}/bin/iodined -f -u ${iodinedUser} ${cfg.server.extraConfig} ${optionalString (cfg.server.passwordFile != "") "< \"${builtins.toString cfg.server.passwordFile}\""} ${cfg.server.ip} ${cfg.server.domain}";
+             serviceConfig = {
+               # Filesystem access
+               ProtectSystem = "strict";
