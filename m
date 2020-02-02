@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: default unpack can unpack bzip2 as well
-Date: Sun, 02 Feb 2020 22:15:58 +0000
-Message-ID: <79127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: default unpack can unpack bzip2 as well
+Date: Sun, 02 Feb 2020 22:15:59 +0000
+Message-ID: <79127.patch.146b08fb9c0b@nixpkgs.nixlore.dev>
+In-Reply-To: <79127@nixpkgs.nixlore.dev>
+References: <79127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79127/commits/146b08fb9c0b2f96dcc72beb6f3891ee1a5e5b00
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,41 @@ the tar options, just like the others in this list.
 
 Since it often produces smaller archives without significantly increasing
 compression or decompression time, we may want to use it more often.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79127
-base-commit: 401649da349c236d7d10d8cf744d73feafd33a0c
+ pkgs/stdenv/generic/setup.sh | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 5b8fdde57961..9b1d98d37a0e 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -806,20 +806,17 @@ _defaultUnpack() {
+     local fn="$1"
+ 
+     if [ -d "$fn" ]; then
+-
+         # We can't preserve hardlinks because they may have been
+         # introduced by store optimization, which might break things
+         # in the build.
+         cp -pr --reflink=auto -- "$fn" "$(stripHash "$fn")"
+-
+     else
+-
+         case "$fn" in
+             *.tar.xz | *.tar.lzma | *.txz)
+                 # Don't rely on tar knowing about .xz.
+                 xz -d < "$fn" | tar xf -
+                 ;;
+-            *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz)
++            *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz | *.bz2)
+                 # GNU tar can automatically select the decompression method
+                 # (info "(tar) gzip").
+                 tar xf "$fn"
+@@ -828,7 +825,6 @@ _defaultUnpack() {
+                 return 1
+                 ;;
+         esac
+-
+     fi
+ }
+ 
