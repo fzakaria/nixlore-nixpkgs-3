@@ -1,55 +1,64 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "angordeyev" <angordeyev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.btrfs.autoScrub: running scrub prevents system suspend
-Date: Sun, 02 Feb 2020 12:09:12 +0000
-Message-ID: <79086@nixpkgs.nixlore.dev>
+Subject: sonic-pi crashes
+Date: Sun, 02 Feb 2020 12:23:00 +0000
+Message-ID: <79087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79086
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79087
+X-GitHub-Login: angordeyev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Crashes at startup, [GUI] - Critical error! Could not boot Sonic Pi Server.
 
-When the filesystem scrubbing service configured via `services.btrfs.autoScrub` is running, the system cannot suspend until the scrubbing is completed.
+**Report**
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. enable the autoscrub service on some Btrfs file system, e.g. by
-  ```nix
-  services.btrfs.autoScrub = {enable = true; fileSystems = [ "/" ];};
-  ```
-2. start the resulting service, e.g. `systemctl start btrfs-scrub-.service`
-3. suspend-to-ram the system: `systemctl suspend`
-4. the system fails to suspend and a trace appropriating this failure tu btrfs can be found in the [system journal](https://github.com/NixOS/nixpkgs/files/4144117/btrfs-scrub-suspend_partial.log)
+Sonic Pi Boot Error Report
+==================
 
-**Expected behavior**
 
-The scrub should be paused properly when the system suspends.
+System Information
+----------------
 
-**More context**
+* Sonic Pi version: 3.1.0
+* OS: NixOS 20.03 (Markhor)
 
-It's likely that this is an upstream bug. I'll ask around on the btrfs mailing list and will update this issue accordingly.
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.98, NixOS, 19.09.1970.6d9a4a615ee (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"home-manager-19.09, nixos-19.09.1970.6d9a4a615ee, nixos-unstable-20.03pre210639.e59dcf8ccec"`
- - channels(user): `"home-manager-19.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+GUI Log
+-------
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- tasks/filesystems/btrfs.nix
+**`/home/andrey/.sonic-pi/log/gui.log`**
 ```
+[GUI] - Detecting port numbers...
+[GUI] - GUI OSC listen port 4558
+[GUI] -    port: 4558 [OK]
+[GUI] - Server OSC listen port 4557
+[GUI] -    port: 4557 [OK]
+[GUI] - Server incoming OSC cues port 4559
+[GUI] -    port: 4559 [OK]
+[GUI] - Scsynth port 4556
+[GUI] -    port: 4556 [OK]
+[GUI] - Server OSC out port 4558
+[GUI] - GUI OSC out port 4557
+[GUI] - Scsynth send port 4556
+[GUI] - Erlang router port 4560
+[GUI] -    port: 4560 [OK]
+[GUI] - OSC MIDI out port 4561
+[GUI] -    port: 4561 [OK]
+[GUI] - OSC MIDI in port 4562
+[GUI] -    port: 4562 [OK]
+[GUI] - Init script completed
+[GUI] - using default editor colours
+[GUI] - launching Sonic Pi Server:
+[GUI] - starting UDP OSC Server on port 4558...
+[GUI] - UDP OSC Server ready and listening
+[GUI] - Ruby server pid registered: 8405
+[GUI] - waiting for Sonic Pi Server to boot...
+............................................................
+[GUI] - Critical error! Could not boot Sonic Pi Server.
+[GUI] - stopping UDP OSC Server...
+[GUI] - UDP OSC Server no longer listening
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79086
+GitHub: https://github.com/NixOS/nixpkgs/issues/79087
