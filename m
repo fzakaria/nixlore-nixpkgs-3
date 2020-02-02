@@ -1,35 +1,49 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "Matthew Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chatterino2: fix install on macOS
-Date: Sun, 02 Feb 2020 03:20:01 +0000
-Message-ID: <79067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chatterino2: fix install on macOS
+Date: Sun, 02 Feb 2020 03:20:02 +0000
+Message-ID: <79067.patch.cdd1c216ff37@nixpkgs.nixlore.dev>
+In-Reply-To: <79067@nixpkgs.nixlore.dev>
+References: <79067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79067/commits/cdd1c216ff377e724d390aaed73cc7b5fc2273bb
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin/macOS, chatterino2's install phase copies no files into the output. `make install` does not copy chatterino2.app. Copy the .app manually, fixing the installation.
+On Darwin/macOS, chatterino2's install phase copies no files into the
+output. `make install` does not copy chatterino2.app. Copy the .app
+manually, fixing the installation.
 
-Additionally, apply a workaround for issue #42893. Otherwise, the installed .app crashes unless qtbase is separately installed in the user's environment.
+With this patch, chatterino2 almost works on macOS. Issue #42893
+applies, so to make chatterino2 work, you must install qtbase in your
+environment. For example:
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+    $ nix-env -iA nixpkgs.qt5.qtbase
+    $ open ~/.nix-profile/Applications/chatterino.app
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79067
-base-commit: 95c350736d9e420febc6861bd6237a3a2a8e4925
+ .../networking/instant-messengers/chatterino2/default.nix   | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index 787d66826ef1..f3051eabe2bc 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl }:
++{ mkDerivation, stdenv, lib, pkgconfig, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qmake, boost, openssl }:
+ 
+ mkDerivation rec {
+   pname = "chatterino2";
+@@ -12,6 +12,10 @@ mkDerivation rec {
+   };
+   nativeBuildInputs = [ qmake pkgconfig ];
+   buildInputs = [ qtbase qtsvg qtmultimedia boost openssl ];
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    mkdir -p "$out/Applications"
++    mv bin/chatterino.app "$out/Applications/"
++  '';
+   meta = with lib; {
+     description = "A chat client for Twitch chat";
+     longDescription = ''
