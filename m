@@ -1,37 +1,67 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xournalpp: 1.0.16 -> 1.0.17
-Date: Mon, 03 Feb 2020 17:37:48 +0000
-Message-ID: <79165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xournalpp: 1.0.16 -> 1.0.17
+Date: Mon, 03 Feb 2020 17:37:49 +0000
+Message-ID: <79165.patch.eeaa67de8621@nixpkgs.nixlore.dev>
+In-Reply-To: <79165@nixpkgs.nixlore.dev>
+References: <79165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79165/commits/eeaa67de86217b1341056780c2fff7d08984c0d3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/xournalpp/xournalpp/releases/tag/1.0.17)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-$ nix path-info -Sh /nix/store/n5hckcmfjr1d2666f2fn07z473znxy0x-xournalpp-1.0.16
-/nix/store/n5hckcmfjr1d2666f2fn07z473znxy0x-xournalpp-1.0.16	207.8M
-$ nix path-info -Sh /nix/store/1qyzarqmj9191vds2dyqgmj0nj908qiv-xournalpp-1.0.17
-/nix/store/1qyzarqmj9191vds2dyqgmj0nj908qiv-xournalpp-1.0.17	207.8M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79165
-base-commit: ce46622cbd27f2bbb2e0b9637ea8b24a63a35d46
+ pkgs/applications/graphics/xournalpp/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+index 76f8e03fa13f..65aa17e3b4ee 100644
+--- a/pkgs/applications/graphics/xournalpp/default.nix
++++ b/pkgs/applications/graphics/xournalpp/default.nix
+@@ -1,5 +1,4 @@
+ { stdenv
+-, lib
+ , fetchFromGitHub
+ 
+ , cmake
+@@ -23,13 +22,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xournalpp";
+-  version = "1.0.16";
++  version = "1.0.17";
+ 
+   src = fetchFromGitHub {
+     owner = "xournalpp";
+     repo = pname;
+     rev = version;
+-    sha256 = "1bdmxxkcqpjvkckizmrz2839b4yspw4xv69bqkrrgkcyvxsr804w";
++    sha256 = "0xw2mcgnm4sa9hrhfgp669lfypw97drxjmz5w8i5whaprpvmkxzw";
+   };
+ 
+   nativeBuildInputs = [ cmake gettext pkgconfig wrapGAppsHook ];
+@@ -45,7 +44,9 @@ stdenv.mkDerivation rec {
+       portaudio
+       zlib
+     ]
+-    ++ lib.optional withLua lua;
++    ++ stdenv.lib.optional withLua lua;
++
++  buildFlags = "translations";
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -53,9 +54,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
+-    homepage    = https://github.com/xournalpp/xournalpp;
++    homepage    = "https://github.com/xournalpp/xournalpp";
+     license     = licenses.gpl2;
+-    maintainers = with maintainers; [ andrew-d ];
++    maintainers = with maintainers; [ andrew-d sikmir ];
+     platforms   = platforms.linux;
+   };
+ }
