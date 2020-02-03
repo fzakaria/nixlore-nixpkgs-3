@@ -1,29 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asus-wmi-sensors: init at 0.0.1
-Date: Mon, 03 Feb 2020 03:00:50 +0000
-Message-ID: <75885.rc373906060@nixpkgs.nixlore.dev>
-In-Reply-To: <75885.patch.a1cc2796302e@nixpkgs.nixlore.dev>
-References: <75885@nixpkgs.nixlore.dev> <75885.patch.a1cc2796302e@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2020 03:46:42 +0000
+Message-ID: <75885.c581224612@nixpkgs.nixlore.dev>
+In-Reply-To: <75885@nixpkgs.nixlore.dev>
+References: <75885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75885#discussion_r373906060
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75885#issuecomment-581224612
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/asus-wmi-sensors/default.nix b/pkgs/os-specific/linux/asus-wmi-sensors/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  preConfigure = ''
-> +    sed -i 's|depmod|#depmod|' Makefile
-> +  '';
-> +
-> +  makeFlags = [
-> +    "TARGET=${kernel.modDirVersion}"
-> +    "KERNEL_MODULES=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-> +    "MODDESTDIR=$(out)/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    "MODDESTDIR=${placeholder "out"}/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon"
-```
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/20
