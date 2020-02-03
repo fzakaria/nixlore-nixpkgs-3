@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simgrid: 3.24 -> 3.25
-Date: Mon, 03 Feb 2020 18:36:54 +0000
-Message-ID: <79156.r352471710@nixpkgs.nixlore.dev>
-In-Reply-To: <79156@nixpkgs.nixlore.dev>
-References: <79156@nixpkgs.nixlore.dev>
+Subject: Re: texlive fails to build after poppler update
+Date: Mon, 03 Feb 2020 18:42:29 +0000
+Message-ID: <79170.c581557292@nixpkgs.nixlore.dev>
+In-Reply-To: <79170@nixpkgs.nixlore.dev>
+References: <79170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79156#pullrequestreview-352471710
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79170#issuecomment-581557292
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-[3 built, 2 copied (77.5 MiB), 16.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/79156
-1 package built:
-simgrid
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The patch was applied in fc7e4c926.  I believe poppler should be blamed instead, but it should work now at least.
