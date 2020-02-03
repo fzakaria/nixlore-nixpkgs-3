@@ -1,34 +1,39 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] sogo: init at 4.3.2
-Date: Mon, 03 Feb 2020 19:31:15 +0000
-Message-ID: <79175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Revert "gnustep.libobjc: 1.9 -> 2.0"
+Date: Mon, 03 Feb 2020 19:31:16 +0000
+Message-ID: <79175.patch.01ff33cad71f@nixpkgs.nixlore.dev>
+In-Reply-To: <79175@nixpkgs.nixlore.dev>
+References: <79175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79175/commits/01ff33cad71ff4baf29a89417abda02d7bd9f652
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Replaces  #65530
-
-Reverts #62464, because that upgrade makes sogod segfault. (#60296 is related)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 937b6d73b4a8878dad269a36e5819c65e8b3e466.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79175
-base-commit: a2ad2bad4876cab4447ab6d9b29193ffd8b073cf
+ pkgs/desktops/gnustep/libobjc2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnustep/libobjc2/default.nix b/pkgs/desktops/gnustep/libobjc2/default.nix
+index 10c10c33a956..0124e91a9b7c 100644
+--- a/pkgs/desktops/gnustep/libobjc2/default.nix
++++ b/pkgs/desktops/gnustep/libobjc2/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libobjc2";
+-  version = "2.0";
++  version = "1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "gnustep";
+     repo = "libobjc2";
+     rev = "v${version}";
+-    sha256 = "1b4h0a4pqr8j6300qr2wmi33r7ysvp705gs0ypx69hbmifln0mlf";
++    sha256 = "00pscl3ly3rv6alf9vk70kxnnxq2rfgpc1ylcv6cgjs9jxdnrqmn";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
