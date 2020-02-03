@@ -1,31 +1,36 @@
-From: "Kristian Brucaj" <kbrucaj@gmail.com>
+From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Removed unexpected package from all-packages.nix
-Date: Mon, 03 Feb 2020 00:48:54 +0000
-Message-ID: <79137.patch.87adf9a70226@nixpkgs.nixlore.dev>
-In-Reply-To: <79137@nixpkgs.nixlore.dev>
-References: <79137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitAndTools.git-interactive-rebase-tool: remove patch
+Date: Mon, 03 Feb 2020 00:49:20 +0000
+Message-ID: <79138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79137/commits/87adf9a702262b2ebd1cb96f806e97ae90fd7dfc
-X-GitHub-Login: Flameslice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79138
+X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be3f4d677710..b4be33ed6b59 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6682,8 +6682,6 @@ in
- 
-   Sylk = callPackage ../applications/networking/Sylk {};
- 
--  otter-browser = qt5.callPackage ../applications/networking/browsers/otter {};
--
-   privoxy = callPackage ../tools/networking/privoxy {
-     w3m = w3m-batch;
-   };
+Removes patch to disable tests, instead runs them in single threaded
+mode.
+
+See discussion in MitMaro/git-interactive-rebase-tool#172
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79138
+base-commit: e293cf9117391cbeb384a8adc7b374dea024e542
