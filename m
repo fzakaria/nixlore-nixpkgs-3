@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefoxPackages.*: remove unsupported packages, clean up derivation
-Date: Mon, 03 Feb 2020 16:55:51 +0000
-Message-ID: <79115.c581511507@nixpkgs.nixlore.dev>
-In-Reply-To: <79115@nixpkgs.nixlore.dev>
-References: <79115@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.openstack-image: Fails due to closure download
+Date: Mon, 03 Feb 2020 16:59:04 +0000
+Message-ID: <79100.c581512974@nixpkgs.nixlore.dev>
+In-Reply-To: <79100@nixpkgs.nixlore.dev>
+References: <79100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79115#issuecomment-581511507
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79100#issuecomment-581512974
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although if it’s based on an unsupported ESR, dropping it is fair enough, at least until upstream picks up.
+@thefloweringash interesting, i tried exactly what your commit does, but that did not work for me.
+
+edit: tested the PR that you opened, which fixes the problem. thx!
