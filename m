@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.scs: init at 2.1.1
-Date: Mon, 03 Feb 2020 19:01:46 +0000
-Message-ID: <78897.rc374281751@nixpkgs.nixlore.dev>
-In-Reply-To: <78897.rc374279067@nixpkgs.nixlore.dev>
-References: <78897@nixpkgs.nixlore.dev> <78897.rc374279067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
+Date: Mon, 03 Feb 2020 19:04:54 +0000
+Message-ID: <78772.c581566353@nixpkgs.nixlore.dev>
+In-Reply-To: <78772@nixpkgs.nixlore.dev>
+References: <78772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78897#discussion_r374281751
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#issuecomment-581566353
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4980,6 +4980,8 @@ in {
->    python-simple-hipchat = callPackage ../development/python-modules/python-simple-hipchat {};
->    python_simple_hipchat = self.python-simple-hipchat;
->  
-> +  python-scs = callPackage ../development/python-modules/python-scs { };
-
-if a package requires scs, then declaring it as a dependency in their package.nix should be very similar to their requirements.txt or setup.py
+@jonringer I'd love to get this into 20.03, but my sub-PRs aren't getting reviewed/approved. Is this likely to get pulled in by then? I don't want to be pushy if it's not going to happen, but I also think my PRs are 95%+ ready to be merged. See linked PRs above.
