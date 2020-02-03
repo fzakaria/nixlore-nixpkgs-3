@@ -1,31 +1,37 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchcargo: use flat tar.gz file for vendored src instead of recursive hash dir
-Date: Mon, 03 Feb 2020 21:24:54 +0000
-Message-ID: <78501.rc374349051@nixpkgs.nixlore.dev>
-In-Reply-To: <78501.rc373876390@nixpkgs.nixlore.dev>
-References: <78501@nixpkgs.nixlore.dev> <78501.rc373876390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-image: Fix Raspberry Pi 4 image builder
+Date: Mon, 03 Feb 2020 21:29:30 +0000
+Message-ID: <78090.rc374351303@nixpkgs.nixlore.dev>
+In-Reply-To: <78090.rc369749627@nixpkgs.nixlore.dev>
+References: <78090@nixpkgs.nixlore.dev> <78090.rc369749627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78501#discussion_r374349051
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78090#discussion_r374351303
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetchCargoTarball.nix b/pkgs/build-support/rust/fetchCargoTarball.nix
-> @@ -0,0 +1,81 @@
+> diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
+> @@ -18,14 +18,22 @@
 > [...]
-> +    install -D $CARGO_CONFIG $name/.cargo/config;
-> +  '';
-> +
-> +  # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
-> +  installPhase = ''
-> +    tar --owner=0 --group=0 --numeric-owner --format=gnu \
-> +        --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
-> +        -czvf $out $name
+>      firmwareSize = 128;
+> -    # This is a hack to avoid replicating config.txt from boot.loader.raspberryPi
+> -    populateFirmwareCommands =
+> -      "${config.system.build.installBootLoader} ${config.system.build.toplevel} -d ./firmware";
+> -    # As the boot process is done entirely in the firmware partition.
+> -    populateRootCommands = "";
+> +    # /var/empty is needed for some services, such as sshd
+> +    populateRootCommands = "mkdir -p ./files/var/empty";
 
-I plan to move relatively quickly on this once it lands on master, but ideally would like to proceed in the incremental steps outlined in the doc to attempt to reduce merge conflicts.
-
-Already I had to carry 1 commit over from master to resolve a merge conflict for the git-workspace tool :) 
-
-If I change everything on staging, then for the next ~week or so contributors who send PRs to master updating Rust packages will be sending the "wrong" hashes, so I'd like to get the infra in-place first.
+On rpi3 I'm also experiencing sshd crashing with `Missing privilege separation directory: /var/empty`. Only on the first boot. If i reboot once, it's fine.
+On the first boot when it's not working `dmesg | grep /var/empty` gives me:
+```
+[    8.485396] stage-2-init: mkdir: cannot create directory '/var/empty': No space left on device
+[    8.536393] stage-2-init: find: '/var/empty': No such file or directory
+[    8.545242] stage-2-init: chmod: cannot access '/var/empty': No such file or directory
+[    8.556068] stage-2-init: chown: cannot access '/var/empty': No such file or directory
+```
+Seems like there is no space left on the sd card at this point? Maybe because resizing hasn't have happened yet?
+On the second boot there is nothing in dmesg related to `/var/empty`.
+Should i open a bug report for this?
