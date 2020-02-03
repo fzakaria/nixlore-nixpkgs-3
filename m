@@ -1,20 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
-Date: Mon, 03 Feb 2020 07:36:39 +0000
-Message-ID: <78967.c581277307@nixpkgs.nixlore.dev>
-In-Reply-To: <78967@nixpkgs.nixlore.dev>
-References: <78967@nixpkgs.nixlore.dev>
+Subject: Re: auto upgrade doesn't work when there is more than one channel
+Date: Mon, 03 Feb 2020 07:57:36 +0000
+Message-ID: <79010.c581283395@nixpkgs.nixlore.dev>
+In-Reply-To: <79010@nixpkgs.nixlore.dev>
+References: <79010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#issuecomment-581277307
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79010#issuecomment-581283395
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it possible to mount source as a volume?
-```
-...
-src = ./some_directory;
-```
-should make `$src` to point to `/source`, which can be then binded to hosts `./some_directory`. Obviously, when `src` is specified, `unpackPhase` and `patchPhase` should be run manually.
+Is it the way how channel(s) are supposed to be used? To have couple of them configured by nix-channel —add, update them with nix-channel —update and reference them in configuration.nix with import <channel name>?
+
+If yes then I would expect nix-rebuild —upgrade to update all present channels...
