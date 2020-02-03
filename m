@@ -1,30 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todoist-electron: init at 1.19
-Date: Mon, 03 Feb 2020 22:54:18 +0000
-Message-ID: <79167.rc374388100@nixpkgs.nixlore.dev>
-In-Reply-To: <79167.patch.00d67e5ac976@nixpkgs.nixlore.dev>
-References: <79167@nixpkgs.nixlore.dev> <79167.patch.00d67e5ac976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fusee-interfacee-tk: init at V1.0.0
+Date: Mon, 03 Feb 2020 22:59:24 +0000
+Message-ID: <79137.rc374390047@nixpkgs.nixlore.dev>
+In-Reply-To: <79137.patch.87adf9a70226@nixpkgs.nixlore.dev>
+References: <79137@nixpkgs.nixlore.dev> <79137.patch.87adf9a70226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79167#discussion_r374388100
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79137#discussion_r374390047
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    patchelf \
-> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +      --set-rpath "${libPath}:\$ORIGIN" \
-> +      $out/opt/Todoist/todoist
-> +
-> +    # Hacky workaround for RPATH problems
-> +    makeWrapper $out/opt/Todoist/todoist $out/bin/todoist \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio udev ]}
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6680,6 +6682,8 @@ in
+>  
+>    Sylk = callPackage ../applications/networking/Sylk {};
+>  
+> +  otter-browser = qt5.callPackage ../applications/networking/browsers/otter {};
 
-shouldn't be needed with other patchelf  usage, unless another binary is using them.
-```suggestion
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio udev ]}
-```
+otter-browser?
