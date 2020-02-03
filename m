@@ -1,52 +1,37 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] kompose: 1.18.0 -> 1.20.0
-Date: Mon, 03 Feb 2020 00:28:47 +0000
-Message-ID: <79136.patch.c508408268ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] gitlab-shell: 10.3.0 -> 11.0.0
+Date: Mon, 03 Feb 2020 00:28:48 +0000
+Message-ID: <79136.patch.3f4d3dbc5f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <79136@nixpkgs.nixlore.dev>
 References: <79136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/c508408268ef2083c39664b7753640fdf3472b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/3f4d3dbc5f3fe910abfad6e9d396fbb25bba5c99
 X-GitHub-Login: Flameslice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kubernetes/kompose/blob/v1.20.0/CHANGELOG.md#v1200-2019-12-23
 ---
- .../networking/cluster/kompose/default.nix          | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../version-management/gitlab/gitlab-shell/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kompose/default.nix b/pkgs/applications/networking/cluster/kompose/default.nix
-index 1a14e1ed273e..6b19cb8c43c3 100644
---- a/pkgs/applications/networking/cluster/kompose/default.nix
-+++ b/pkgs/applications/networking/cluster/kompose/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+index 53dd1bb7ffb0..38cb8767e785 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -2,12 +2,12 @@
  
  buildGoPackage rec {
-   pname = "kompose";
--  version = "1.18.0";
-+  version = "1.20.0";
- 
-   goPackagePath = "github.com/kubernetes/kompose";
- 
-@@ -10,9 +10,16 @@ buildGoPackage rec {
+   pname = "gitlab-shell-go";
+-  version = "10.3.0";
++  version = "11.0.0";
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-shell";
      rev = "v${version}";
-     owner = "kubernetes";
-     repo = "kompose";
--    sha256 = "1hb4bs710n9fghphhfakwg42wjscf136dcr05zwwfg7iyqx2cipc";
-+    sha256 = "1zgxm3zcxapav4jxh1r597rmxmlxcgns1l8w632ch7d90x5ihvll";
+-    sha256 = "0kxbw2n5kabh0876xqn1dcjbxyrp82ms566rw065nqrb32g8c2hk";
++    sha256 = "1ca4yil8gp1cm7w939irp1x2y907z2mkdqiap8ik8mqp8svv1m44";
    };
  
-+  nativeBuildInputs = [ installShellFiles ];
-+  postInstall = ''
-+    $bin/bin/kompose completion bash > kompose.bash
-+    $bin/bin/kompose completion zsh > kompose.zsh
-+    installShellCompletion kompose.{bash,zsh}
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A tool to help users who are familiar with docker-compose move to Kubernetes";
-     homepage = https://github.com/kubernetes/kompose;
+   buildInputs = [ ruby ];
