@@ -1,15 +1,17 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todoist-electron: init at 1.19
-Date: Mon, 03 Feb 2020 22:17:06 +0000
-Message-ID: <79167.c581645842@nixpkgs.nixlore.dev>
-In-Reply-To: <79167@nixpkgs.nixlore.dev>
-References: <79167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change `nix.maxJobs` default to reflect remote builds
+Date: Mon, 03 Feb 2020 22:19:18 +0000
+Message-ID: <79183.r352604245@nixpkgs.nixlore.dev>
+In-Reply-To: <79183@nixpkgs.nixlore.dev>
+References: <79183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79167#issuecomment-581645842
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79183#pullrequestreview-352604245
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that fixed it. Everything's good to go.
+Approved.
+
+Reviewed-by: ixmatus <ixmatus@users.noreply.github.com>
