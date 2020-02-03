@@ -1,35 +1,22 @@
 From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
-Date: Mon, 03 Feb 2020 12:53:17 +0000
-Message-ID: <79068.c581399903@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2020 13:02:45 +0000
+Message-ID: <79068.c581403312@nixpkgs.nixlore.dev>
 In-Reply-To: <79068@nixpkgs.nixlore.dev>
 References: <79068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-581399903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-581403312
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, this seems to work:
-```nix
-let
-  dataZip = if fullGame then requireFile {                                                                                                   
-    # the data file for the full game                                                                                                        
-    name = "data.zip";                                                                                                                       
-    sha256 = "1q2pzscrglmwfgdl8yj300wymwskh51iq66l4xcd0qk0q3g3rbkg";                                                                         
-    message = ''                                                                                                                             
-      In order to install VVVVVV, you must first download the game's                                                                         
-      data file (data.zip) as it is not released freely.                                                                                     
-      Once you have downloaded the file, place it in your current                                                                            
-      directory, use the following command and re-run the installation:                                                                      
-      nix-prefetch-url file://\$PWD/data.zip                                                                                                 
-    '';                                                                                                                                      
-  } else fetchurl {                                                                                                                          
-    # the data file for the free Make and Play edition                                                                                       
-    url = https://thelettervsixtim.es/makeandplay/data.zip;                                                                                  
-    sha256 = "0vnb4zyzp8jpayxrgs6mw98wxpcpqdcfx04j1g5s0hm378xwmxm6";                                                                         
-    postFetch = "echo nixpkgs | ${zip}/bin/zip -z $out";                                                                                     
-  };                                                                                                                                         
+@TerryCavanagh The license only applies to the binaries, right? That would make this hack of adding a zip file comment to the Make & Play `data.zip` so it has a different hash allowed. That's necessary because Nix treats files with the same name and hash as being *the same file*, so there's otherwise no way to distribute the Make & Play `data.zip` without also distributing the full game's `data.zip`. As a demonstration of this problem:
+```bash
+nix-env -iA nixos.vvvvvvFull # errors, no data.zip
+nix-env -iA nixos.vvvvvv # downloads binaries and data.zip
+nix-env -iA nixos.vvvvvvFull # succeeds, downloads binaries and uses data.zip already on system
 ```
+Adding a zip file comment while downloading `data.zip` would cause it to have a different hash, solving this problem. This clause is worrying me:
+> Altered source/binary versions must be plainly marked as such, and must not be misrepresented as being the original software.
