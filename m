@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixosTests.installer: Port installer and ZFS test to python
-Date: Mon, 03 Feb 2020 09:46:57 +0000
-Message-ID: <78670.rc374005042@nixpkgs.nixlore.dev>
-In-Reply-To: <78670.patch.798fcaafa4e9@nixpkgs.nixlore.dev>
-References: <78670@nixpkgs.nixlore.dev> <78670.patch.798fcaafa4e9@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2020 09:59:30 +0000
+Message-ID: <78670.rc374011520@nixpkgs.nixlore.dev>
+In-Reply-To: <78670.rc374005042@nixpkgs.nixlore.dev>
+References: <78670@nixpkgs.nixlore.dev> <78670.rc374005042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78670#discussion_r374005042
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78670#discussion_r374011520
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    def copy_from_host_via_shell(self, source: str, target: str) -> None:
 
-Is there a reason we have this?
-
-Looking at https://github.com/NixOS/nixpkgs/pull/78670/commits/510ada705e9f860a011a74394b0b2deed304a440, these could probably also just use `copy_from_host`…
+At first i am using `copy_from_host`, but with the machine configs that follow later in the script, it doesn't work any longer as the VMs do not seem to support this. For that reason i added the shell variant as an addition.
