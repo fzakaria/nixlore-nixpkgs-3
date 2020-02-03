@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Plasma 5.17.5
-Date: Mon, 03 Feb 2020 15:43:40 +0000
-Message-ID: <79011.c581475944@nixpkgs.nixlore.dev>
-In-Reply-To: <79011@nixpkgs.nixlore.dev>
-References: <79011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lablgtk3: 3.0.beta6 -> 3.1.0
+Date: Mon, 03 Feb 2020 15:58:04 +0000
+Message-ID: <79006.c581483583@nixpkgs.nixlore.dev>
+In-Reply-To: <79006@nixpkgs.nixlore.dev>
+References: <79006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79011#issuecomment-581475944
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79006#issuecomment-581483583
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see too many blockers here, do you need this in 20.03?
-
-Yes, I plan to get this merged before the feature freeze for NixOS 20.03.
+@GrahamcOfBorg build coq_8_10 coq_8_11 ocaml-top
