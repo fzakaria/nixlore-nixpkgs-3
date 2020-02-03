@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todoist-electron: init at 1.19
-Date: Mon, 03 Feb 2020 18:27:49 +0000
-Message-ID: <79167.rc374264950@nixpkgs.nixlore.dev>
-In-Reply-To: <79167.patch.7af755dc1892@nixpkgs.nixlore.dev>
-References: <79167@nixpkgs.nixlore.dev> <79167.patch.7af755dc1892@nixpkgs.nixlore.dev>
+Subject: Re: texlive fails to build after poppler update
+Date: Mon, 03 Feb 2020 18:28:04 +0000
+Message-ID: <79170.c581551051@nixpkgs.nixlore.dev>
+In-Reply-To: <79170@nixpkgs.nixlore.dev>
+References: <79170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79167#discussion_r374264950
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79170#issuecomment-581551051
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2974,6 +2974,12 @@
-> [...]
->      name = "Masato Yonekawa";
->    };
-> +  i077 = {
-> +    email = "contact@imranhossa.in";
-> +    github = "i077";
-> +    githubId = 2789926;
-> +    name = "Imran Hossain";
-> +  };
+> but it looks like they fixed it by moving to an r6 version of texlive?
 
-should be a separate commit
-```
-maintainers: add i077
-```
+No, that's versioning of gentoo-specific tarball with patches, currently http://distfiles.gentoo.org/distfiles/texlive-core-patches-2019-7.tar.xz and their workaround is in texlive-core-2019-poppler084.patch inside.
