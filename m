@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "neirenoir" <neirenoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fastdtw: init at 0.3.4
-Date: Mon, 03 Feb 2020 18:50:19 +0000
-Message-ID: <78868.rc374276084@nixpkgs.nixlore.dev>
-In-Reply-To: <78868.patch.de02a7f128a7@nixpkgs.nixlore.dev>
-References: <78868@nixpkgs.nixlore.dev> <78868.patch.de02a7f128a7@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan has stopped working altogether (amdgpu?)
+Date: Mon, 03 Feb 2020 18:50:57 +0000
+Message-ID: <78657.c581560657@nixpkgs.nixlore.dev>
+In-Reply-To: <78657@nixpkgs.nixlore.dev>
+References: <78657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78868#discussion_r374276084
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78657#issuecomment-581560657
+X-GitHub-Login: neirenoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastdtw/default.nix b/pkgs/development/python-modules/fastdtw/default.nix
-> @@ -1,27 +1,38 @@
-> [...]
->    ];
->  
-> -  # Pypi's tarball doesn't contain tests
-> -  doCheck = false;
->    pythonImportsCheck = [ "fastdtw.fastdtw" ];
-> +  checkInputs = [ pytest pytestrunner ];
-> +  preCheck = ''
-> +    cd /build/source
+Yes, deleting `radv_builtin_shaders64` worked! Even though I already tried to delete those files before, it only worked this time. I wonder if it was because the shaders were on cache last time I tried, and now I did it after a cold boot. Either way, now Vulkan runs for real, which is great.
 
-this just puts you at the root of the src directory, instead move into the tests directory
-```suggestion
-    cd tests # avoid importing from local files
-```
+Thanks for the help!
