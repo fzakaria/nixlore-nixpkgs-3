@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sanic-auth: init at 0.2.0
-Date: Mon, 03 Feb 2020 17:28:31 +0000
-Message-ID: <78687.c581525867@nixpkgs.nixlore.dev>
-In-Reply-To: <78687@nixpkgs.nixlore.dev>
-References: <78687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.installer: Port installer and ZFS test to python
+Date: Mon, 03 Feb 2020 17:31:20 +0000
+Message-ID: <78670.c581527121@nixpkgs.nixlore.dev>
+In-Reply-To: <78670@nixpkgs.nixlore.dev>
+References: <78670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78687#issuecomment-581525867
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78670#issuecomment-581527121
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was moving, now visiting family. Sorry I haven't been able to get around to your PRs
+@tfc The zfs tests are still missing from `all-tests.nix`. Can you add them there?
