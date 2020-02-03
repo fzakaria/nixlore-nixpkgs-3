@@ -1,13 +1,13 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pfsshell: init at 1.1.0
-Date: Mon, 03 Feb 2020 10:27:17 +0000
-Message-ID: <79142.rc374024969@nixpkgs.nixlore.dev>
-In-Reply-To: <79142.patch.14a416884691@nixpkgs.nixlore.dev>
-References: <79142@nixpkgs.nixlore.dev> <79142.patch.14a416884691@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2020 10:34:57 +0000
+Message-ID: <79142.rc374028521@nixpkgs.nixlore.dev>
+In-Reply-To: <79142.rc374024969@nixpkgs.nixlore.dev>
+References: <79142@nixpkgs.nixlore.dev> <79142.rc374024969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79142#discussion_r374024969
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79142#discussion_r374028521
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  version = "unstable-2020-01-10";
 
-What is the reason to do not ship the stable release?
+Mainly because they' ve changed the buildsystem to meson and i wouldn't rewrite the derivation twice.
