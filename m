@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues starting gnome-keyring outside MATE or GNOME
-Date: Sun, 02 Feb 2020 16:56:09 +0000
-Message-ID: <61539.c581154701@nixpkgs.nixlore.dev>
-In-Reply-To: <61539@nixpkgs.nixlore.dev>
-References: <61539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
+Date: Mon, 03 Feb 2020 23:46:17 +0000
+Message-ID: <61253.c581674258@nixpkgs.nixlore.dev>
+In-Reply-To: <61253@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61539#issuecomment-581154701
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#issuecomment-581674258
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/i3-and-gnome-keyring/5719/4
+@deliciouslytyped tensorflow is broken again :/, so blocked by https://github.com/NixOS/nixpkgs/issues/77771
