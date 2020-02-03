@@ -1,12 +1,12 @@
 From: "Christoph Stich" <christoph.n.stich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] julia-1.3.1 version bump
-Date: Mon, 03 Feb 2020 18:27:01 +0000
-Message-ID: <79174.patch.194f9ce71966@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] julia_13: julia-1.3.1 version bump
+Date: Mon, 03 Feb 2020 18:27:02 +0000
+Message-ID: <79174.patch.e4f65629dbab@nixpkgs.nixlore.dev>
 In-Reply-To: <79174@nixpkgs.nixlore.dev>
 References: <79174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79174/commits/194f9ce7196670992a19ad0db8765d489aae5532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79174/commits/e4f65629dbab46933f8d872b32ddfa41df366bc6
 X-GitHub-Login: cstich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
