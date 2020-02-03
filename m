@@ -1,17 +1,35 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-platform: fix build on aarch64
-Date: Mon, 03 Feb 2020 10:14:44 +0000
-Message-ID: <79106.r352142217@nixpkgs.nixlore.dev>
-In-Reply-To: <79106@nixpkgs.nixlore.dev>
-References: <79106@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.apron:_2016-01-25_=E2=86=92_0.9.12?=
+Date: Mon, 03 Feb 2020 10:16:42 +0000
+Message-ID: <79151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79106#pullrequestreview-352142217
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79151
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+##### Motivation for this change
 
-I recommend leaving bump of version out from this and merging it **as a fix for arm build**. If you chose to do so please change the commit message. @jonringer 's suggested name follows convention in case of updates but not if we leave it out.
+Bug fixes.
+
+Fix the installation of shared libraries (aka stubs).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79151
+base-commit: a87e3733b4c12afe2256e81d39bec0e702b66bcf
