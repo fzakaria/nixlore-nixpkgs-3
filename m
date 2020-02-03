@@ -1,35 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Keito Kajitani" <ijaketak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] simplenote: 1.12.0 -> 1.14.0
-Date: Mon, 03 Feb 2020 00:28:54 +0000
-Message-ID: <79136.patch.c7bca0896019@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] haskellPackages.dhall-json_1_6_1: prettyprinter_1_6_0
+Date: Mon, 03 Feb 2020 00:28:55 +0000
+Message-ID: <79136.patch.38149ff88d05@nixpkgs.nixlore.dev>
 In-Reply-To: <79136@nixpkgs.nixlore.dev>
 References: <79136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/c7bca0896019323b35b480b44db2beb205c6ad4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/38149ff88d05b2bbd30d43e8859237041998f050
 X-GitHub-Login: Flameslice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/simplenote/default.nix | 4 ++--
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
-index b3ad833e3f2a..b98b0eee2aa0 100644
---- a/pkgs/applications/misc/simplenote/default.nix
-+++ b/pkgs/applications/misc/simplenote/default.nix
-@@ -16,10 +16,10 @@ let
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 64a15e396899..53b053fcb052 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1063,10 +1063,10 @@ self: super: {
+   dhall-bash_1_0_27 = super.dhall-bash_1_0_27.override { dhall = self.dhall_1_29_0; };
+   dhall-json_1_6_1 = super.dhall-json_1_6_1.override {
+     dhall = self.dhall_1_29_0;
+-    prettyprinter = self.prettyprinter_1_5_1;
++    prettyprinter = self.prettyprinter_1_6_0;
+     prettyprinter-ansi-terminal =
+       self.prettyprinter-ansi-terminal.override {
+-        prettyprinter = self.prettyprinter_1_5_1;
++        prettyprinter = self.prettyprinter_1_6_0;
+       };
+   };
  
-   pname = "simplenote";
- 
--  version = "1.12.0";
-+  version = "1.14.0";
- 
-   sha256 = {
--    x86_64-linux = "0y9b4haaj7qxr92wnwacziljqrkf4vlyqq3rvis8ribq6zr5b24w";
-+    x86_64-linux = "1l61xf1i80fd8ymmnrb3plqn70jsxd8wyg0n6f69bz3k8s5g8cxi";
-   }.${system} or throwSystem;
- 
-   meta = with stdenv.lib; {
