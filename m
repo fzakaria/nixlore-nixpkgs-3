@@ -1,12 +1,12 @@
 From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.doxypypy: init at 0.8.8.6
-Date: Mon, 03 Feb 2020 11:57:33 +0000
-Message-ID: <78251.closed.1580731053@nixpkgs.nixlore.dev>
-In-Reply-To: <78251@nixpkgs.nixlore.dev>
-References: <78251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fastavro: init at 0.22.9
+Date: Mon, 03 Feb 2020 11:57:39 +0000
+Message-ID: <78249.closed.1580731059@nixpkgs.nixlore.dev>
+In-Reply-To: <78249@nixpkgs.nixlore.dev>
+References: <78249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78249
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
