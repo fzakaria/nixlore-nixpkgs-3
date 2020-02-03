@@ -1,15 +1,15 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.commentjson: init at 0.8.2
-Date: Mon, 03 Feb 2020 11:57:23 +0000
-Message-ID: <78673.closed.1580731043@nixpkgs.nixlore.dev>
-In-Reply-To: <78673@nixpkgs.nixlore.dev>
-References: <78673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qesteidutil: remove
+Date: Mon, 03 Feb 2020 12:54:55 +0000
+Message-ID: <78749.merged.1580734495@nixpkgs.nixlore.dev>
+In-Reply-To: <78749@nixpkgs.nixlore.dev>
+References: <78749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78673
-X-GitHub-Login: arnoldfarkas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78749
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 31bcf8d363b26db0061099e4df314d6769b77b8f.
