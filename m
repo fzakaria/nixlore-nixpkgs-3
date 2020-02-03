@@ -1,31 +1,40 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] kubernetes-helm: drop unneeded goPackagePath from legacy go support
-Date: Mon, 03 Feb 2020 00:30:07 +0000
-Message-ID: <79136.patch.6f2523e1b3d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] brook: 20200102 -> 20200201
+Date: Mon, 03 Feb 2020 00:30:08 +0000
+Message-ID: <79136.patch.05a3625d3692@nixpkgs.nixlore.dev>
 In-Reply-To: <79136@nixpkgs.nixlore.dev>
 References: <79136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/6f2523e1b3d9f9eb4d3f3d59f9e8d962efc1a6e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/05a3625d36924183fdcd54a8be3d3494dae44da3
 X-GitHub-Login: Flameslice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Wael Nasreddine <wael.nasreddine@gmail.com>
 ---
- pkgs/applications/networking/cluster/helm/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/networking/brook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 318253f2c43d..6ceee567592e 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -12,7 +12,6 @@ buildGoModule rec {
+diff --git a/pkgs/tools/networking/brook/default.nix b/pkgs/tools/networking/brook/default.nix
+index 1b3b22b2adfe..48da63ae8559 100644
+--- a/pkgs/tools/networking/brook/default.nix
++++ b/pkgs/tools/networking/brook/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "brook";
+-  version = "20200102";
++  version = "20200201";
+ 
+   goPackagePath = "github.com/txthinking/brook";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "txthinking";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "17h74p4apghljiyqjxgk6c4hqnyqs4lsn15gbysx26r4cvzglpx6";
++    sha256 = "0fyw2q99gapnrg836x299sgagx94a5jpw4x3gnsf69fih7cqp9lm";
    };
-   modSha256 = "1kmm6yb03g9lsz380rvf32j4icp3rcq7ixxcgsxfgpwqvq08zkn6";
  
--  goPackagePath = "k8s.io/helm";
-   subPackages = [ "cmd/helm" ];
-   buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version}" ];
- 
+   goDeps = ./deps.nix;
