@@ -1,27 +1,28 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todoist-electron: init at 1.19
-Date: Mon, 03 Feb 2020 23:40:31 +0000
-Message-ID: <79167.rc374403820@nixpkgs.nixlore.dev>
-In-Reply-To: <79167.rc374388100@nixpkgs.nixlore.dev>
-References: <79167@nixpkgs.nixlore.dev> <79167.rc374388100@nixpkgs.nixlore.dev>
+Subject: pythonPackages.dask: build fails due to pandas warnings
+Date: Mon, 03 Feb 2020 23:44:32 +0000
+Message-ID: <79191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79167#discussion_r374403820
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79191
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    patchelf \
-> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +      --set-rpath "${libPath}:\$ORIGIN" \
-> +      $out/opt/Todoist/todoist
-> +
-> +    # Hacky workaround for RPATH problems
-> +    makeWrapper $out/opt/Todoist/todoist $out/bin/todoist \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio udev ]}
+**Describe the bug**
+Dask fails to build due to https://github.com/dask/dask/issues/4568. Fixed by 2.10.1.
 
-[Here](https://pastebin.com/V9k6mkmQ) is the output when I build and print the RPATH of the ELF.
+Closed by https://github.com/NixOS/nixpkgs/pull/61253. (fixes with simple version bump)
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+@fridh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79191
