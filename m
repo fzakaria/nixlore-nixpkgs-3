@@ -1,33 +1,36 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/openstack-image: add stdenv to image for nixos-rebuild
-Date: Mon, 03 Feb 2020 02:17:30 +0000
-Message-ID: <79141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/openstack-image: add stdenv to image for nixos-rebuild
+Date: Mon, 03 Feb 2020 02:17:31 +0000
+Message-ID: <79141.patch.e0a734ef6b6e@nixpkgs.nixlore.dev>
+In-Reply-To: <79141@nixpkgs.nixlore.dev>
+References: <79141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79141/commits/e0a734ef6b6e1c729085de6032e0f24406e71058
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #79100
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79141
-base-commit: e293cf9117391cbeb384a8adc7b374dea024e542
+ nixos/tests/openstack-image.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/tests/openstack-image.nix b/nixos/tests/openstack-image.nix
+index 8a21dd1b599e..97c9137fe1d6 100644
+--- a/nixos/tests/openstack-image.nix
++++ b/nixos/tests/openstack-image.nix
+@@ -16,6 +16,12 @@ let
+         ../maintainers/scripts/openstack/openstack-image.nix
+         ../modules/testing/test-instrumentation.nix
+         ../modules/profiles/qemu-guest.nix
++        {
++          # Needed by nixos-rebuild due to lack of network access.
++          system.extraDependencies = with pkgs; [
++            stdenv
++          ];
++        }
+       ];
+     }).config.system.build.openstackImage + "/nixos.qcow2";
+ 
