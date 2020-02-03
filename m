@@ -1,47 +1,32 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "chrislf" <chrislf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: add `systemd.sleep.extraConfig` config option
-Date: Mon, 03 Feb 2020 16:35:45 +0000
-Message-ID: <79162.patch.f93a9074e42b@nixpkgs.nixlore.dev>
-In-Reply-To: <79162@nixpkgs.nixlore.dev>
-References: <79162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] add chrislf to maintainers
+Date: Mon, 03 Feb 2020 16:38:05 +0000
+Message-ID: <79163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79162/commits/f93a9074e42ba71633a9e05269f2bc107d18d6db
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79163
+X-GitHub-Login: chrislf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Motivation for this change
+Adding myself to the maintainers list for forthcoming contributions.
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 941df5797c66..2a5b3608311a 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -697,6 +697,16 @@ in
-       '';
-     };
- 
-+    systemd.sleep.extraConfig = mkOption {
-+      default = "";
-+      type = types.lines;
-+      example = "HibernateDelaySec=1h";
-+      description = ''
-+        Extra config options for systemd sleep state logic.
-+        See sleep.conf.d(5) man page for available options.
-+      '';
-+    };
-+
-     systemd.user.extraConfig = mkOption {
-       default = "";
-       type = types.lines;
-@@ -863,6 +873,7 @@ in
- 
-       "systemd/sleep.conf".text = ''
-         [Sleep]
-+        ${config.systemd.sleep.extraConfig}
-       '';
- 
-       # install provided sysctl snippets
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79163
+base-commit: f16019c58fe7948f947cdc4d73464d82fb69300d
