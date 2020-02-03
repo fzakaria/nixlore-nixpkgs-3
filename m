@@ -1,31 +1,63 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pfsshell: init at 1.1.0
-Date: Mon, 03 Feb 2020 04:08:38 +0000
-Message-ID: <79142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pfsshell: init at 1.1.0
+Date: Mon, 03 Feb 2020 04:08:39 +0000
+Message-ID: <79142.patch.14a416884691@nixpkgs.nixlore.dev>
+In-Reply-To: <79142@nixpkgs.nixlore.dev>
+References: <79142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79142/commits/14a41688469101846a0679b0d5728c6c26245188
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79142
-base-commit: 6d046e1079601c38540d5eb67ce913632898605b
+ pkgs/tools/filesystems/pfsshell/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/pfsshell/default.nix
+
+diff --git a/pkgs/tools/filesystems/pfsshell/default.nix b/pkgs/tools/filesystems/pfsshell/default.nix
+new file mode 100644
+index 000000000000..d9359ae84980
+--- /dev/null
++++ b/pkgs/tools/filesystems/pfsshell/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, meson, ninja }:
++
++stdenv.mkDerivation rec {
++  version = "1.1.0";
++  pname = "pfsshell";
++
++  src = fetchFromGitHub {
++    owner = "uyjulian";
++    repo = "pfsshell";
++    rev = "v${version}";
++    sha256 = "10bkihb6qwh2difmrrxsaszq1rhgq0gw55l1hry0nilkr7l6i62v";
++  };
++
++  nativeBuildInputs = [ meson ninja ];
++  hardeningDisable = [ "format" "fortify" ];
++
++  meta = with stdenv.lib; {
++    inherit (src.meta) homepage;
++    description = "PFS (PlayStation File System) shell for POSIX-based systems";
++    platforms = platforms.unix;
++    license = licenses.gpl2; #The APA, PFS, and iomanX libraries are licensed under the The Academic Free License version 2.
++    maintainers = with maintainers; [ genesis ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2feb885ba5dd..140b88037187 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8730,6 +8730,8 @@ in
+ 
+   pforth = callPackage ../development/compilers/pforth {};
+ 
++  pfsshell = callPackage ../tools/filesystems/pfsshell {};
++
+   picat = callPackage ../development/compilers/picat { };
+ 
+   ponyc = callPackage ../development/compilers/ponyc {
