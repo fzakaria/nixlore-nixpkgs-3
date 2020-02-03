@@ -1,30 +1,28 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Make sure copyKernels enabled if you're using zfs
-Date: Mon, 03 Feb 2020 23:56:02 +0000
-Message-ID: <78721.rc374408300@nixpkgs.nixlore.dev>
-In-Reply-To: <78721.rc372111334@nixpkgs.nixlore.dev>
-References: <78721@nixpkgs.nixlore.dev> <78721.rc372111334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.docloud: init at 1.0.375
+Date: Mon, 03 Feb 2020 23:58:41 +0000
+Message-ID: <78874.r352646191@nixpkgs.nixlore.dev>
+In-Reply-To: <78874@nixpkgs.nixlore.dev>
+References: <78874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78721#discussion_r374408300
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78874#pullrequestreview-352646191
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -365,6 +365,10 @@ in
->            assertion = config.networking.hostId != null;
->            message = "ZFS requires networking.hostId to be set";
->          }
-> +        {
-> +          assertion = !config.boot.loader.grub.enable || config.boot.loader.grub.copyKernels;
-> +          message = "ZFS requires boot.loader.grub.copyKernels to be enabled";
-> +        }
+not going to lie, this package is "smelly":
 
-@Infinisil @Ma27 
-It seems that due to the zfs enabled by default, there is no way to do a safe assertion (or I understand it in a wrong way). Right now, this assertion will basically mean that anyone who's using grub will need copyKernels to be enabled as well.
+- [versioning](https://pypi.org/project/docloud/#history) looks like incremental releases
+- no tests
 
-On the other hand, I searched a bit dipper and found that copyKernels will be effectively forced if  /nix/store and boot path are on different filesystems [0]. Seems like it should be enough, but it makes copyKernels kind of impure.
+I guess the dependency list is small and stable. But I'm not really convinced this belongs in nixpkgs.
 
-[0] https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/grub/install-grub.pl#L83-L88
+Looking at the example for [qiskit](https://github.com/Qiskit/qiskit-iqx-tutorials/blob/master/qiskit/fundamentals/1_getting_started_with_qiskit.ipynb) (which is the end goal), it's meant to be consumed as an sdk, which means it will have to play well with the rest of t he python-ecosystem.
+
+My main concern is that the nixpkgs python ecosystem (which has a pretty fast and steady cadence), may make this really fragile (E.g, one of the new 27 dependencies is broken, now it's broken too).
+
+If you're willing to be active and maintain these package set I'll be cooperative in getting it in, but generally it's the case that the core contributors take the lion share of having to maintain these packages.
+
+For example, the google package set right now has namespace issues so it's horribly broken at the moment. But I don't have the time or cares to fix it, and the original maintainer is longer able to be found.
