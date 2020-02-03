@@ -1,31 +1,36 @@
-From: "Evan Stoll" <evanjsx@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] cockatrice: add evanjs to maintainers
-Date: Mon, 03 Feb 2020 00:29:50 +0000
-Message-ID: <79136.patch.4b7e4e8b1271@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] gnome3.evolution: 3.34.2 -> 3.34.3 (#78969)
+Date: Mon, 03 Feb 2020 00:29:51 +0000
+Message-ID: <79136.patch.e39ecb09b7b4@nixpkgs.nixlore.dev>
 In-Reply-To: <79136@nixpkgs.nixlore.dev>
 References: <79136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/4b7e4e8b1271fbd10e17cc6dd691dab6193666b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/e39ecb09b7b4dd757352caab8ecc0be772f6eaf0
 X-GitHub-Login: Flameslice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cockatrice/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/gnome-3/apps/evolution/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
-index 74a4b9a70bff..83ae5816b28d 100644
---- a/pkgs/games/cockatrice/default.nix
-+++ b/pkgs/games/cockatrice/default.nix
-@@ -23,7 +23,7 @@ mkDerivation rec {
-     homepage = "https://github.com/Cockatrice/Cockatrice";
-     description = "A cross-platform virtual tabletop for multiplayer card games";
-     license = stdenv.lib.licenses.gpl2;
--    maintainers = with stdenv.lib.maintainers; [ ];
-+    maintainers = with stdenv.lib.maintainers; [ evanjs ];
-     platforms = with stdenv.lib.platforms; linux;
+diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+index a8c5d93b88d8..a82bd0d18433 100644
+--- a/pkgs/desktops/gnome-3/apps/evolution/default.nix
++++ b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+@@ -43,11 +43,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "evolution";
+-  version = "3.34.2";
++  version = "3.34.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evolution/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "164vy8h432pjglafn8y2ms4gsvk3kbgc63h5qp0mk5dv4smsp29c";
++    sha256 = "1s4y29iszvd3zppgxx2qc2jr1lg7ipl3072jnn8g2l3bghcvq7xq";
    };
- }
+ 
+   nativeBuildInputs = [
