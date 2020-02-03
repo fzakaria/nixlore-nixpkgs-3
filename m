@@ -1,15 +1,25 @@
-From: "masaeedu" <masaeedu@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.git-interactive-rebase-tool: remove patch
-Date: Mon, 03 Feb 2020 02:29:30 +0000
-Message-ID: <79138.c581212180@nixpkgs.nixlore.dev>
-In-Reply-To: <79138@nixpkgs.nixlore.dev>
-References: <79138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarf-fortress: Update themes, add themes update script
+Date: Mon, 03 Feb 2020 02:30:41 +0000
+Message-ID: <79121.rc373901600@nixpkgs.nixlore.dev>
+In-Reply-To: <79121.rc373878401@nixpkgs.nixlore.dev>
+References: <79121@nixpkgs.nixlore.dev> <79121.rc373878401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79138#issuecomment-581212180
-X-GitHub-Login: masaeedu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79121#discussion_r373901600
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam Thanks! Could you clarify what the `libiconv`, `Security` thing does? I'm unfortunately not very familiar with how stuff for Mac works.
+> diff --git a/pkgs/games/dwarf-fortress/themes/update.sh b/pkgs/games/dwarf-fortress/themes/update.sh
+> @@ -0,0 +1,8 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i bash -p jq nix coreutils curl nix-prefetch-git
+> +
+> +curl "https://api.github.com/users/dfgraphics/repos" | jq -r '.[].name | ascii_downcase' | while read repo; do
+> +    version="$(curl "https://api.github.com/repos/DFgraphics/${repo}/releases/latest" | jq -r .tag_name)"
+> +    sha256="$(nix-prefetch-git "https://github.com/DFgraphics/${repo}" "${version}" | jq -r ".sha256")"
+> +    echo "{}" | jq ".sha256=\"${sha256}\" | .name=\"${repo}\" | .version=\"${version}\""
+
+Done, and removed the key sorting.
