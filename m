@@ -1,20 +1,17 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: auto upgrade doesn't work when there is more than one channel
-Date: Mon, 03 Feb 2020 03:33:25 +0000
-Message-ID: <79010.c581222326@nixpkgs.nixlore.dev>
-In-Reply-To: <79010@nixpkgs.nixlore.dev>
-References: <79010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geant4: 10.5.1 -> 10.6.0
+Date: Mon, 03 Feb 2020 03:57:38 +0000
+Message-ID: <78775.r352010609@nixpkgs.nixlore.dev>
+In-Reply-To: <78775@nixpkgs.nixlore.dev>
+References: <78775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79010#issuecomment-581222326
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78775#pullrequestreview-352010609
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm.  This all seems to be working fine with my configuration.  
-FWIW, I put my [channels](https://github.com/evanjs/nixos_cfg/blob/463e6267d88ee3fff1b98517615a2e02a19fb914/config/new-modules/channels.nix) into `packageOverrides` and reference them via e.g. `pkgs.nixpkgs-unstable.gitkraken`.
+Approved.
 
-Auto upgrade does seem to be working fine for me.
-
-Ahhh wait, do you mean channels via `nix-channel`? In that case, I only have `nixos`.
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
