@@ -1,115 +1,310 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] sogo: init at 4.3.2
-Date: Mon, 03 Feb 2020 19:31:18 +0000
-Message-ID: <79175.patch.73c7c489183c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/sogo: init module
+Date: Mon, 03 Feb 2020 19:31:19 +0000
+Message-ID: <79175.patch.511b578c9312@nixpkgs.nixlore.dev>
 In-Reply-To: <79175@nixpkgs.nixlore.dev>
 References: <79175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79175/commits/73c7c489183cf7b03461dd4561bb2f2ff68fa305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79175/commits/511b578c9312a36e70c33c46dc6d1f72d04ca842
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/sogo/default.nix | 76 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/servers/web-apps/sogo/default.nix
+ nixos/modules/module-list.nix            |   1 +
+ nixos/modules/services/web-apps/sogo.nix | 272 +++++++++++++++++++++++
+ 2 files changed, 273 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/sogo.nix
 
-diff --git a/pkgs/servers/web-apps/sogo/default.nix b/pkgs/servers/web-apps/sogo/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0cd17775e516..7d36ff200d69 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -845,6 +845,7 @@
+   ./services/web-apps/matomo.nix
+   ./services/web-apps/moinmoin.nix
+   ./services/web-apps/restya-board.nix
++  ./services/web-apps/sogo.nix
+   ./services/web-apps/tt-rss.nix
+   ./services/web-apps/trac.nix
+   ./services/web-apps/trilium.nix
+diff --git a/nixos/modules/services/web-apps/sogo.nix b/nixos/modules/services/web-apps/sogo.nix
 new file mode 100644
-index 000000000000..3e78b5d9d436
+index 000000000000..5f30124dd68a
 --- /dev/null
-+++ b/pkgs/servers/web-apps/sogo/default.nix
-@@ -0,0 +1,76 @@
-+{ gnustep, lib, fetchFromGitHub, fetchpatch, makeWrapper, python2, lndir
-+, openssl_1_1, openldap, sope, libmemcached, curl }: with lib; gnustep.stdenv.mkDerivation rec {
-+  pname = "SOGo";
-+  version = "4.3.2";
++++ b/nixos/modules/services/web-apps/sogo.nix
+@@ -0,0 +1,272 @@
++{ config, pkgs, lib, ... }: with lib; let
++  cfg = config.services.sogo;
 +
-+  src = fetchFromGitHub {
-+    owner = "inverse-inc";
-+    repo = pname;
-+    rev = "SOGo-${version}";
-+    sha256 = "1xxad23a8zy6w850x5nrrf54db0x73lc9drmc5kpfk870fk2lmr0";
++  preStart = pkgs.writeShellScriptBin "sogo-prestart" ''
++    touch /etc/sogo/sogo.conf
++    chown sogo:sogo /etc/sogo/sogo.conf
++    chmod 640 /etc/sogo/sogo.conf
++
++    ${if (cfg.configReplaces != {}) then ''
++      # Insert secrets
++      ${concatStringsSep "\n" (mapAttrsToList (k: v: ''export ${k}="$(cat "${v}" | tr -d '\n')"'') cfg.configReplaces)}
++
++      ${pkgs.perl}/bin/perl -p ${concatStringsSep " " (mapAttrsToList (k: v: '' -e 's/${k}/''${ENV{"${k}"}}/g;' '') cfg.configReplaces)} /etc/sogo/sogo.conf.raw > /etc/sogo/sogo.conf
++    '' else ''
++      cp /etc/sogo/sogo.conf.raw /etc/sogo/sogo.conf
++    ''}
++  '';
++
++in {
++  options.services.sogo = with types; {
++    enable = mkEnableOption "SOGo groupware";
++
++    vhostName = mkOption {
++      description = "Name of the nginx vhost";
++      type = str;
++      default = "sogo";
++    };
++
++    timezone = mkOption {
++      description = "Timezone of your SOGo instance";
++      type = str;
++      example = "America/Montreal";
++    };
++
++    language = mkOption {
++      description = "Language of SOGo";
++      type = str;
++      default = "English";
++    };
++
++    ealarmsCredFile = mkOption {
++      description = "Optional path to a credentials file for email alarms";
++      type = nullOr str;
++      default = null;
++    };
++
++    configReplaces = mkOption {
++      description = ''
++        Replacement-filepath mapping for sogo.conf.
++        Every key is replaced with the contents of the file specified as value.
++
++        In the example, every occurence of LDAP_BINDPW will be replaced with the text of the
++        specified file.
++      '';
++      type = attrsOf str;
++      default = {};
++      example = {
++        LDAP_BINDPW = "/var/lib/secrets/sogo/ldappw";
++      };
++    };
++
++    extraConfig = mkOption {
++      description = "Extra sogo.conf configuration lines";
++      type = lines;
++      default = "";
++    };
 +  };
 +
-+  nativeBuildInputs = [ gnustep.make makeWrapper python2 ];
-+  buildInputs = [ gnustep.base sope openssl_1_1 libmemcached (curl.override { openssl = openssl_1_1; }) ]
-+    ++ optional (openldap != null) openldap;
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.sogo ];
 +
-+  patches = [
-+    # TODO: take a closer look at other patches in https://sources.debian.org/patches/sogo/ and https://github.com/Skrupellos/sogo-patches
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/s/sogo/4.3.0-1/debian/patches/0005-Remove-build-date.patch";
-+      sha256 = "0lrh3bkfj3r0brahfkyb0g7zx7r2jjd5cxzjl43nqla0fs09wsh8";
-+    })
-+  ];
++    environment.etc."sogo/sogo.conf.raw".text = ''
++      {
++        // Mandatory parameters
++        SOGoTimeZone = "${cfg.timezone}";
++        SOGoLanguage = "${cfg.language}";
++        // Paths
++        WOSendMail = "/run/wrappers/bin/sendmail";
++        SOGoMailSpoolPath = "/var/lib/sogo/spool";
++        SOGoZipPath = "${pkgs.zip}/bin/zip";
++        // Enable CSRF protection
++        SOGoXSRFValidationEnabled = YES;
++        // Remove dates from log (jornald does that)
++        NGLogDefaultLogEventFormatterClass = "NGLogEventFormatter";
++        // Extra config
++        ${cfg.extraConfig}
++      }
++    '';
 +
-+  postPatch = ''
-+    # Exclude NIX_ variables
-+    sed -i 's/grep GNUSTEP_/grep ^GNUSTEP_/g' configure
++    systemd.services.sogo = {
++      description = "SOGo groupware";
++      after = [ "postgresql.service" "mysql.service" "memcached.service" "openldap.service" "dovecot2.service" ];
++      wantedBy = [ "multi-user.target" ];
++      restartTriggers = [ config.environment.etc."sogo/sogo.conf.raw".source ];
 +
-+    # Disable argument verification because $out is not a GNUStep prefix
-+    sed -i 's/^validateArgs$//g' configure
++      environment.LDAPTLS_CACERT = "/etc/ssl/certs/ca-certificates.crt";
 +
-+    # Patch exception-generating python scripts
-+    patchShebangs .
++      serviceConfig = {
++        Type = "forking";
++        ExecStartPre = "+" + preStart + "/bin/sogo-prestart";
++        ExecStart = "${pkgs.sogo}/bin/sogod -WOLogFile - -WOPidFile /run/sogo/sogo.pid";
 +
-+    # Move all GNUStep makefiles to a common directory
-+    mkdir -p makefiles
-+    cp -r {${gnustep.make},${sope}}/share/GNUstep/Makefiles/* makefiles
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
++        RuntimeDirectory = "sogo";
++        StateDirectory = "sogo/spool";
 +
-+    # Modify the search path for GNUStep makefiles
-+    find . -type f -name GNUmakefile -exec sed -i "s:\\$.GNUSTEP_MAKEFILES.:$PWD/makefiles:g" {} +
-+  '';
++        User = "sogo";
++        Group = "sogo";
 +
-+  configureFlags = [ "--disable-debug" "--with-ssl=ssl" ];
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
 +
-+  preFixup = ''
-+    # Create gnustep.conf
-+    mkdir -p $out/share/GNUstep
-+    cp ${gnustep.make}/etc/GNUstep/GNUstep.conf $out/share/GNUstep/
-+    sed -i "s:${gnustep.make}:$out:g" $out/share/GNUstep/GNUstep.conf
++        LockPersonality = true;
++        RestrictRealtime = true;
++        PrivateMounts = true;
++        PrivateUsers = true;
++        MemoryDenyWriteExecute = true;
++        SystemCallFilter = "@basic-io @file-system @network-io @system-service @timer";
++        SystemCallArchitectures = "native";
++        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
++      };
++    };
 +
-+    # Link in GNUstep base
-+    ${lndir}/bin/lndir ${gnustep.base}/lib/GNUstep/ $out/lib/GNUstep/
++    systemd.services.sogo-tmpwatch = {
++      description = "SOGo tmpwatch";
 +
-+    # Link in sope
-+    ${lndir}/bin/lndir ${sope}/ $out/
++      startAt = [ "hourly" ];
++      script = ''
++        SOGOSPOOL=/var/lib/sogo/spool
 +
-+    # sbin fixup
-+    mkdir -p $out/bin
-+    mv $out/sbin/* $out/bin
-+    rmdir $out/sbin
++        find "$SOGOSPOOL" -type f -user sogo -atime +23 -delete > /dev/null
++        find "$SOGOSPOOL" -mindepth 1 -type d -user sogo -empty -delete > /dev/null
++      '';
 +
-+    # Make sogo find its files
-+    for bin in $out/bin/*; do
-+      wrapProgram $bin --prefix LD_LIBRARY_PATH : $out/lib/sogo --prefix GNUSTEP_CONFIG_FILE : $out/share/GNUstep/GNUstep.conf
-+    done
-+  '';
++      serviceConfig = {
++        Type = "oneshot";
 +
-+  meta = {
-+    description = "SOGo is a very fast and scalable modern collaboration suite (groupware)";
-+    license = with licenses; [ gpl2 lgpl21 ];
-+    homepage = "https://sogo.nu/";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ajs124 das_j ];
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
++        StateDirectory = "sogo/spool";
++
++        User = "sogo";
++        Group = "sogo";
++
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
++
++        LockPersonality = true;
++        RestrictRealtime = true;
++        PrivateMounts = true;
++        PrivateUsers = true;
++        PrivateNetwork = true;
++        SystemCallFilter = "@basic-io @file-system @system-service";
++        SystemCallArchitectures = "native";
++        RestrictAddressFamilies = "";
++      };
++    };
++
++    systemd.services.sogo-ealarms = {
++      description = "SOGo email alarms";
++
++      after = [ "postgresql.service" "mysqld.service" "memcached.service" "openldap.service" "dovecot2.service" "sogo.service" ];
++      restartTriggers = [ config.environment.etc."sogo/sogo.conf.raw".source ];
++
++      startAt = [ "minutely" ];
++
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = "${pkgs.sogo}/bin/sogo-ealarms-notify${optionalString (cfg.ealarmsCredFile != null) " -p ${cfg.ealarmsCredFile}"}";
++
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
++        StateDirectory = "sogo/spool";
++
++        User = "sogo";
++        Group = "sogo";
++
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
++
++        LockPersonality = true;
++        RestrictRealtime = true;
++        PrivateMounts = true;
++        PrivateUsers = true;
++        MemoryDenyWriteExecute = true;
++        SystemCallFilter = "@basic-io @file-system @network-io @system-service";
++        SystemCallArchitectures = "native";
++        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
++      };
++    };
++
++    # nginx vhost
++    services.nginx.virtualHosts."${cfg.vhostName}" = {
++      locations."/".extraConfig = ''
++        rewrite ^ https://$server_name/SOGo;
++        allow all;
++      '';
++
++      # For iOS 7
++      locations."/principals/".extraConfig = ''
++        rewrite ^ https://$server_name/SOGo/dav;
++        allow all;
++      '';
++
++      locations."^~/SOGo".extraConfig = ''
++        proxy_pass http://127.0.0.1:20000;
++        proxy_redirect http://127.0.0.1:20000 default;
++
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header Host $host;
++        proxy_set_header x-webobjects-server-protocol HTTP/1.0;
++        proxy_set_header x-webobjects-remote-host 127.0.0.1;
++        proxy_set_header x-webobjects-server-port $server_port;
++        proxy_set_header x-webobjects-server-name $server_name;
++        proxy_set_header x-webobjects-server-url $scheme://$host;
++        proxy_connect_timeout 90;
++        proxy_send_timeout 90;
++        proxy_read_timeout 90;
++        proxy_buffer_size 4k;
++        proxy_buffers 4 32k;
++        proxy_busy_buffers_size 64k;
++        proxy_temp_file_write_size 64k;
++        client_max_body_size 50m;
++        client_body_buffer_size 128k;
++        break;
++      '';
++
++      locations."/SOGo.woa/WebServerResources/".extraConfig = ''
++        alias ${pkgs.sogo}/lib/GNUstep/SOGo/WebServerResources/;
++        allow all;
++      '';
++
++      locations."/SOGo/WebServerResources/".extraConfig = ''
++        alias ${pkgs.sogo}/lib/GNUstep/SOGo/WebServerResources/;
++        allow all;
++      '';
++
++      locations."~ ^/SOGo/so/ControlPanel/Products/([^/]*)/Resources/(.*)$".extraConfig = ''
++        alias ${pkgs.sogo}/lib/GNUstep/SOGo/$1.SOGo/Resources/$2;
++      '';
++
++      locations."~ ^/SOGo/so/ControlPanel/Products/[^/]*UI/Resources/.*\\.(jpg|png|gif|css|js)$".extraConfig = ''
++        alias ${pkgs.sogo}/lib/GNUstep/SOGo/$1.SOGo/Resources/$2;
++      '';
++    };
++
++    # User and group
++    users.groups.sogo = {};
++    users.users.sogo = {
++      group = "sogo";
++      isSystemUser = true;
++      description = "SOGo service user";
++    };
 +  };
 +}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 92742c9f5fb2..d6d04fc0ca45 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16108,6 +16108,8 @@ in
- 
-   smcroute = callPackage ../servers/smcroute { };
- 
-+  sogo = callPackage ../servers/web-apps/sogo { };
-+
-   spawn_fcgi = callPackage ../servers/http/spawn-fcgi { };
- 
-   spring-boot-cli = callPackage ../development/tools/spring-boot-cli { };
