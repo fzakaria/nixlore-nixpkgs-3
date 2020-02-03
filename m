@@ -1,20 +1,37 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_13: 1.13.6 -> 1.13.7, go_1_12: 1.12.15 -> 1.12.16
-Date: Mon, 03 Feb 2020 05:55:31 +0000
-Message-ID: <78991.c581250634@nixpkgs.nixlore.dev>
-In-Reply-To: <78991@nixpkgs.nixlore.dev>
-References: <78991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elementary-planner: init at 2.1.1
+Date: Mon, 03 Feb 2020 06:18:08 +0000
+Message-ID: <78859.rc373936274@nixpkgs.nixlore.dev>
+In-Reply-To: <78859.rc372988105@nixpkgs.nixlore.dev>
+References: <78859@nixpkgs.nixlore.dev> <78859.rc372988105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78991#issuecomment-581250634
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78859#discussion_r373936274
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did another rebuild with the current master and there are the same issues.
+> diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    libgee
+> +    json-glib
+> +    sqlite
+> +    libsoup
+> +    gtk3
+> +    pantheon.granite
+> +    webkitgtk
+> +    appstream
 
-* here is the bump for `editorconfig-checker` - https://github.com/NixOS/nixpkgs/pull/79145
-* I'm pretty sure that python packages rebuild couldn't be broken by go bump, so, I believe this patch should be safe
+Don't remember! Possibly sources:
 
-@kalbasit I'm very new for NixOS, so, would appreciate it if you can share some ideas on the next steps or even if it's a blocker or not. thanks!
+* I've been tracking this since before it was usable, maybe it needed/asked for it previously and I missed the drop
+* The in-tree `debian/control` mentions `appstream` in `Build-Depends:` so maybe based initial deps on that list
+* I maybe copied from another expression that does need appstream :3.
+
+In short, thank you for checking these and pushing back on unnecessary deps-- this has been working so I forgot I put it together rather sloppily.  Sorry about that :3.
+
+FWIW I believe `libical` isn't asked for when a sufficiently new `libecal` (`evolution-data-server`) but I provided anyway so this works with, for example, my tree which has yet to om nom the gnome 3.34 updates O:).
+
+But I'm happy to remove it, which is why I bring it up ;).
