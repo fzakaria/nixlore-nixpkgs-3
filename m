@@ -1,40 +1,36 @@
-From: "Gabor Greif" <ggreif@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] ghc: update 8.10.1 pre-release to announced rc1
-Date: Mon, 03 Feb 2020 00:29:30 +0000
-Message-ID: <79136.patch.6bedeceb8a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] ghc-8.8.x: update version overrides for microlens packages
+Date: Mon, 03 Feb 2020 00:29:31 +0000
+Message-ID: <79136.patch.2b10aed0d71c@nixpkgs.nixlore.dev>
 In-Reply-To: <79136@nixpkgs.nixlore.dev>
 References: <79136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/6bedeceb8a050677ad88987cef45fcbfab8a2f48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79136/commits/2b10aed0d71c9495c7f0171760e74aec45baceba
 X-GitHub-Login: Flameslice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mail.haskell.org/pipermail/ghc-devs/2020-January/018530.html
-
-The version previously fetched was `8.10.0.20200108`.
 ---
- pkgs/development/compilers/ghc/8.10.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/haskell-modules/configuration-ghc-8.8.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
-index b68e48025512..314b2fea9c75 100644
---- a/pkgs/development/compilers/ghc/8.10.1.nix
-+++ b/pkgs/development/compilers/ghc/8.10.1.nix
-@@ -86,12 +86,12 @@ let
- 
- in
- stdenv.mkDerivation (rec {
--  version = "8.10.0.20200108";
-+  version = "8.10.0.20200123";
-   name = "${targetPrefix}ghc-${version}";
- 
-   src = fetchurl {
-     url = "https://downloads.haskell.org/ghc/8.10.1-rc1/ghc-${version}-src.tar.xz";
--    sha256 = "1xm6cb3s2x3rycnyvkh12mp65xi3zbwrk5ima8sg7c245f3dl0ay";
-+    sha256 = "162s5g33s918i12qfcqdj5wanc10xg07g5lq3gpm5j7c1v0y1zrf";
-   };
- 
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index be852679c9a5..508398449ea0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -85,10 +85,10 @@ self: super: {
+   lens = self.lens_4_18_1;
+   memory = self.memory_0_15_0;
+   microlens = self.microlens_0_4_11_2;
+-  microlens-ghc = self.microlens-ghc_0_4_11_1;
++  microlens-ghc = self.microlens-ghc_0_4_12;
+   microlens-mtl = self.microlens-mtl_0_2_0_1;
+-  microlens-platform = self.microlens-platform_0_4_0;
+-  microlens-th = self.microlens-th_0_4_3_2;
++  microlens-platform = self.microlens-platform_0_4_1;
++  microlens-th = self.microlens-th_0_4_3_4;
+   network = self.network_3_1_1_1;
+   optparse-applicative = self.optparse-applicative_0_15_1_0;
+   pandoc = dontCheck super.pandoc_2_9_1_1;        # https://github.com/jgm/pandoc/issues/6086
