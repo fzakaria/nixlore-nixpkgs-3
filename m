@@ -1,37 +1,54 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nawk: 20121220 -> 20180827
-Date: Mon, 03 Feb 2020 20:46:44 +0000
-Message-ID: <79179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nawk: 20121220 -> 20200131
+Date: Mon, 03 Feb 2020 20:46:45 +0000
+Message-ID: <79179.patch.d1db950258bd@nixpkgs.nixlore.dev>
+In-Reply-To: <79179@nixpkgs.nixlore.dev>
+References: <79179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79179/commits/d1db950258bd9d323e1935f53bdce8e4e7b53596
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-awk.tar.gz can no longer be fetched from princeton.edu; The One True Awk is now on GitHub.
-
-
-###### Things done
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@konimex
-
+awk.tar.gz is no longer available from princeton.edu; The One True Awk
+is now on GitHub.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79179
-base-commit: 1c951b1484ebf0efc2024dc5fad252bcefe5369b
+ pkgs/tools/text/nawk/default.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/text/nawk/default.nix b/pkgs/tools/text/nawk/default.nix
+index 57f036a47f0d..aafce117ee4a 100644
+--- a/pkgs/tools/text/nawk/default.nix
++++ b/pkgs/tools/text/nawk/default.nix
+@@ -1,21 +1,18 @@
+-{ stdenv, fetchurl, yacc }:
++{ stdenv, fetchFromGitHub, yacc }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "nawk-20121220";
++  pname = "nawk";
++  version = "20180827";
+ 
+-  src = fetchurl {
+-    url = "https://www.cs.princeton.edu/~bwk/btl.mirror/awk.tar.gz";
+-    sha256 = "10wvdn7xwc5bbp5h7l0b9fxby3bds21n8a34z54i8kjsbhb95h4d";
++  src = fetchFromGitHub {
++    owner = "onetrueawk";
++    repo = "awk";
++    rev = version;
++    sha256 = "0qcsxhcwg6g3c0zxmbipqa8d8d5n8zxrq0hymb8yavsaz103fcl6";
+   };
+ 
+   nativeBuildInputs = [ yacc ];
+ 
+-  unpackPhase = ''
+-    mkdir build
+-    cd build
+-    tar xvf ${src}
+-  '';
+-
+   patchPhase = ''
+     substituteInPlace ./makefile \
+     --replace "YACC = yacc -d -S" ""
