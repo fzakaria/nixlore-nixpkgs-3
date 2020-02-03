@@ -1,15 +1,15 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dash: init at 1.3.0
-Date: Thu, 30 Jan 2020 14:07:53 +0000
-Message-ID: <69110.c580269558@nixpkgs.nixlore.dev>
-In-Reply-To: <69110@nixpkgs.nixlore.dev>
-References: <69110@nixpkgs.nixlore.dev>
+Subject: Re: Emoji Fonts Crash st
+Date: Mon, 03 Feb 2020 13:05:58 +0000
+Message-ID: <69073.c581404509@nixpkgs.nixlore.dev>
+In-Reply-To: <69073@nixpkgs.nixlore.dev>
+References: <69073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69110#issuecomment-580269558
-X-GitHub-Login: t184256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69073#issuecomment-581404509
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like it's obsoleted by https://github.com/NixOS/nixpkgs/pull/77837
+@worldofpeace do we want to apply https://gitlab.freedesktop.org/xorg/lib/libxft/merge_requests/1 for 20.03?
