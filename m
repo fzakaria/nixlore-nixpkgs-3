@@ -1,24 +1,19 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcint: init at 3.0.19
-Date: Mon, 03 Feb 2020 20:07:42 +0000
-Message-ID: <78871.rc374314087@nixpkgs.nixlore.dev>
-In-Reply-To: <78871.patch.3e5789a223c0@nixpkgs.nixlore.dev>
-References: <78871@nixpkgs.nixlore.dev> <78871.patch.3e5789a223c0@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2020 20:12:28 +0000
+Message-ID: <78871.r352528178@nixpkgs.nixlore.dev>
+In-Reply-To: <78871@nixpkgs.nixlore.dev>
+References: <78871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78871#discussion_r374314087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78871#pullrequestreview-352528178
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcint/default.nix b/pkgs/development/libraries/libcint/default.nix
-> @@ -0,0 +1,43 @@
-> +{ stdenv
-> +, lib
-> +, fetchFromGitHub
-> +, cmake
-> +, openblas
-> +, python
+Changes requested.
 
-Should this maybe be `python3` instead? `python` still points to `python2`.
+The commit name `libraries.libcint` suggests that `libcint` is part of the `libraries` package set (i.e. that you can `nix build libraries.libcint`. The commit should just be `libcint: init...`.
+
+A rebase on latest master would be nice, since the maintainer commit is already merged.
