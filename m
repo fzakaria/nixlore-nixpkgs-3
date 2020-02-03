@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Added the option to enable Gitlab Container Registry
-Date: Sun, 02 Feb 2020 21:17:51 +0000
-Message-ID: <77639.r351967699@nixpkgs.nixlore.dev>
-In-Reply-To: <77639@nixpkgs.nixlore.dev>
-References: <77639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cross nixos aarch64 2018 08 05
+Date: Mon, 03 Feb 2020 07:26:58 +0000
+Message-ID: <77999.c581274587@nixpkgs.nixlore.dev>
+In-Reply-To: <77999@nixpkgs.nixlore.dev>
+References: <77999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77639#pullrequestreview-351967699
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77999#issuecomment-581274587
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+why is `switch-to-configuration` change reverted?
