@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mlgmpidl:_1.2.11_=E2=86=92_1.2.12?=
-Date: Mon, 03 Feb 2020 08:38:35 +0000
-Message-ID: <78697.merged.1580719115@nixpkgs.nixlore.dev>
-In-Reply-To: <78697@nixpkgs.nixlore.dev>
-References: <78697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrazer: 2.6.0 -> 2.7.0
+Date: Mon, 03 Feb 2020 08:56:04 +0000
+Message-ID: <78939.r352097092@nixpkgs.nixlore.dev>
+In-Reply-To: <78939@nixpkgs.nixlore.dev>
+References: <78939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78697
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78939#pullrequestreview-352097092
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c7a1e7a24f56b1527be7f0ec81fd4e39497f4cb.
+do you mind squashing the last commit into the first?
+
+```
+git rebase -i HEAD~3
+# move the last line up one
+# pick -> squash
+# save
+git push .. .. --force
+```
