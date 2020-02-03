@@ -1,24 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatterino2: fix install on macOS
-Date: Mon, 03 Feb 2020 02:38:34 +0000
-Message-ID: <79067.rc373902709@nixpkgs.nixlore.dev>
-In-Reply-To: <79067.rc373834087@nixpkgs.nixlore.dev>
-References: <79067@nixpkgs.nixlore.dev> <79067.rc373834087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installation-cd-graphical-base.nix: adding git
+Date: Mon, 03 Feb 2020 02:46:26 +0000
+Message-ID: <79098.c581215027@nixpkgs.nixlore.dev>
+In-Reply-To: <79098@nixpkgs.nixlore.dev>
+References: <79098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79067#discussion_r373902709
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79098#issuecomment-581215027
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
-> @@ -10,8 +10,15 @@ mkDerivation rec {
->      sha256 = "0i2385hamhd9i7jdy906cfrd81cybw524j92l87c8pzrkxphignk";
->      fetchSubmodules = true;
->    };
-> -  nativeBuildInputs = [ qmake pkgconfig ];
-> +  nativeBuildInputs = [ qmake pkgconfig wrapQtAppsHook ];
+👏
 
-It's not implied, the deriver adds the dependency by design, and in 19.09 we had fix several 100+ expressions to use `mkDerivation` instead of `stdenv.mkDerivation` because people didn't read the docs.
-It was even requested in the PR that initially was meant fix this https://github.com/NixOS/nixpkgs/pull/78296 https://github.com/NixOS/nixpkgs/compare/c2ce79000873d1936c07ec0261c200927c2bb40c..717c2207c2a0fe702ff678af230e583e05deb177
+On Sun, Feb 2, 2020, at 9:22 PM, worldofpeace wrote:
+
+> I believed we discussed also adding mercurial here as well if it's for the graphical image.
+>  cc @alyssais <https://github.com/alyssais> @grahamc <https://github.com/grahamc> @edolstra <https://github.com/edolstra>
+
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/79098?email_source=notifications&email_token=AAASXLEUBB3O4C4PQDOSORLRA55V7A5CNFSM4KO26LB2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOEKSJGBI#issuecomment-581210885>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAASXLD7MKUYL3NH6AN4MCLRA55V7ANCNFSM4KO26LBQ>.
