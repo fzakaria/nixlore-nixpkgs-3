@@ -1,19 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] editorconfig-checker: 2.0.2 -> 2.0.3
-Date: Mon, 03 Feb 2020 05:44:41 +0000
-Message-ID: <79145.c581247935@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2020 05:50:24 +0000
+Message-ID: <79145.c581249239@nixpkgs.nixlore.dev>
 In-Reply-To: <79145@nixpkgs.nixlore.dev>
 References: <79145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79145#issuecomment-581247935
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79145#issuecomment-581249239
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fix package build as it's failing currently with module hash mismatch
-
-That's strange, it has a `go.sum` file so the modules should be completely reproducible.
-
-I don't have merge permissions so I can't merge this, but it looks good to me.
+@uri-canva yeah, that's quite strange, I have no idea how it could happen with go.sum in the repo...
