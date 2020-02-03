@@ -1,21 +1,18 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdevelop: 5.4.6 -> 5.5.0
-Date: Mon, 03 Feb 2020 12:02:09 +0000
-Message-ID: <79139.r352204465@nixpkgs.nixlore.dev>
-In-Reply-To: <79139@nixpkgs.nixlore.dev>
-References: <79139@nixpkgs.nixlore.dev>
+Subject: Re: DNS over TLS wiki setup not working
+Date: Mon, 03 Feb 2020 12:15:08 +0000
+Message-ID: <79102.c581386234@nixpkgs.nixlore.dev>
+In-Reply-To: <79102@nixpkgs.nixlore.dev>
+References: <79102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79139#pullrequestreview-352204465
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79102#issuecomment-581386234
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested (superficially, but still).
-
-Everything seems fine for me.
-
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+Though one possible corner case: when port 853 is blocked, possibly in an airport wifi, there is no fallback resolver with the current wiki setup.
+I think either:
+1. dnsmasq-nm.conf needs to be amended to have external name server other than `127.0.0.1#5453`.
+2. Set one of the upstream servers to use 443. This is suggested in the wiki, but not enforced. The default value of `services.stubby.upstreamServers` still uses 853 for everything.
