@@ -1,25 +1,24 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarf-fortress: Update themes, add themes update script
-Date: Mon, 03 Feb 2020 02:30:41 +0000
-Message-ID: <79121.rc373901600@nixpkgs.nixlore.dev>
-In-Reply-To: <79121.rc373878401@nixpkgs.nixlore.dev>
-References: <79121@nixpkgs.nixlore.dev> <79121.rc373878401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatterino2: fix install on macOS
+Date: Mon, 03 Feb 2020 02:38:34 +0000
+Message-ID: <79067.rc373902709@nixpkgs.nixlore.dev>
+In-Reply-To: <79067.rc373834087@nixpkgs.nixlore.dev>
+References: <79067@nixpkgs.nixlore.dev> <79067.rc373834087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79121#discussion_r373901600
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79067#discussion_r373902709
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/themes/update.sh b/pkgs/games/dwarf-fortress/themes/update.sh
-> @@ -0,0 +1,8 @@
-> +#!/usr/bin/env nix-shell
-> +#! nix-shell -i bash -p jq nix coreutils curl nix-prefetch-git
-> +
-> +curl "https://api.github.com/users/dfgraphics/repos" | jq -r '.[].name | ascii_downcase' | while read repo; do
-> +    version="$(curl "https://api.github.com/repos/DFgraphics/${repo}/releases/latest" | jq -r .tag_name)"
-> +    sha256="$(nix-prefetch-git "https://github.com/DFgraphics/${repo}" "${version}" | jq -r ".sha256")"
-> +    echo "{}" | jq ".sha256=\"${sha256}\" | .name=\"${repo}\" | .version=\"${version}\""
+> diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+> @@ -10,8 +10,15 @@ mkDerivation rec {
+>      sha256 = "0i2385hamhd9i7jdy906cfrd81cybw524j92l87c8pzrkxphignk";
+>      fetchSubmodules = true;
+>    };
+> -  nativeBuildInputs = [ qmake pkgconfig ];
+> +  nativeBuildInputs = [ qmake pkgconfig wrapQtAppsHook ];
 
-Done, and removed the key sorting.
+It's not implied, the deriver adds the dependency by design, and in 19.09 we had fix several 100+ expressions to use `mkDerivation` instead of `stdenv.mkDerivation` because people didn't read the docs.
+It was even requested in the PR that initially was meant fix this https://github.com/NixOS/nixpkgs/pull/78296 https://github.com/NixOS/nixpkgs/compare/c2ce79000873d1936c07ec0261c200927c2bb40c..717c2207c2a0fe702ff678af230e583e05deb177
