@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: mytop add "clear" to PATH
-Date: Tue, 04 Feb 2020 11:57:23 +0000
-Message-ID: <79159.c581874164@nixpkgs.nixlore.dev>
-In-Reply-To: <79159@nixpkgs.nixlore.dev>
-References: <79159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] julia: 1.1 -> 1.3
+Date: Tue, 04 Feb 2020 12:01:47 +0000
+Message-ID: <79174.c581875667@nixpkgs.nixlore.dev>
+In-Reply-To: <79174@nixpkgs.nixlore.dev>
+References: <79174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79159#issuecomment-581874164
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79174#issuecomment-581875667
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jojosch when I originally "fixed" `mytop` and tested it my shell was at the perfect resolution that only quickly reviewing the output I didn't notice this. D'oh! Thanks for the PR. I'll test and merge this shortly.
+Hm, your file misses the Darwin-only arguments, as revealed by ofBorg failure.
+
+To test that your checkout where you prepare the PR has a usable Julia 1.3 package, do `nix-build -o julia-1.3 /path/to/nixpkgs-checkout -A julia_1_3` to get a `julia-1.3` symlink to the built package.
+
+In general, I guess the Nix manual could be useful (note that Nix, Nixpkgs and NixOS have their own different manuals)
