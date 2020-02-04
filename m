@@ -1,23 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urweb: Fix icu headers include path
-Date: Tue, 04 Feb 2020 21:55:36 +0000
-Message-ID: <79219.rc374945294@nixpkgs.nixlore.dev>
-In-Reply-To: <79219.rc374733949@nixpkgs.nixlore.dev>
-References: <79219@nixpkgs.nixlore.dev> <79219.rc374733949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: add `systemd.sleep.extraConfig` config option
+Date: Tue, 04 Feb 2020 22:02:21 +0000
+Message-ID: <79162.r353333827@nixpkgs.nixlore.dev>
+In-Reply-To: <79162@nixpkgs.nixlore.dev>
+References: <79162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79219#discussion_r374945294
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79162#pullrequestreview-353333827
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
-> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
->      sha256 = "1cl0x0sy7w1lazszc8q06q3wx0x0rczxh27vimrsw54s6s9y096s";
->    };
->  
-> -  buildInputs = [ openssl mlton libmysqlclient postgresql sqlite icu ];
-> +  buildInputs = [ openssl mlton libmysqlclient postgresql sqlite icu.dev ];
+Approved.
 
-Yes, please do revert that if it's unnecessary. LGTM otherwise, thanks!
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
