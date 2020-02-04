@@ -1,40 +1,33 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] brook: 20200102 -> 20200201
-Date: Tue, 04 Feb 2020 15:44:17 +0000
-Message-ID: <79228.patch.15e86f8c329e@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] hylafaxplus: 7.0.1 -> 7.0.2
+Date: Tue, 04 Feb 2020 15:44:18 +0000
+Message-ID: <79228.patch.328c1b8b365d@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/15e86f8c329e19692daf332184c7d67d6a9f44dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/328c1b8b365de4902312af874fc8e87629d12ffe
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/brook/default.nix | 4 ++--
+ pkgs/servers/hylafaxplus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/brook/default.nix b/pkgs/tools/networking/brook/default.nix
-index 1b3b22b2adfe..48da63ae8559 100644
---- a/pkgs/tools/networking/brook/default.nix
-+++ b/pkgs/tools/networking/brook/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/servers/hylafaxplus/default.nix b/pkgs/servers/hylafaxplus/default.nix
+index 828098e6de8f..289ae59d379b 100644
+--- a/pkgs/servers/hylafaxplus/default.nix
++++ b/pkgs/servers/hylafaxplus/default.nix
+@@ -30,8 +30,8 @@
+ let
  
- buildGoPackage rec {
-   pname = "brook";
--  version = "20200102";
-+  version = "20200201";
+   name = "hylafaxplus-${version}";
+-  version = "7.0.1";
+-  sha256 = "0ckgmk0vffjifxgmb594fmjmmsq3q9gsasrk3g8sb2v7h6q4r2vz";
++  version = "7.0.2";
++  sha256 = "17vym1gz5ppy3q6zbw2y4nkq1dspn31k12zcmva44fnw9diwvsfb";
  
-   goPackagePath = "github.com/txthinking/brook";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "txthinking";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "17h74p4apghljiyqjxgk6c4hqnyqs4lsn15gbysx26r4cvzglpx6";
-+    sha256 = "0fyw2q99gapnrg836x299sgagx94a5jpw4x3gnsf69fih7cqp9lm";
-   };
- 
-   goDeps = ./deps.nix;
+   configSite = substituteAll {
+     name = "hylafaxplus-config.site";
