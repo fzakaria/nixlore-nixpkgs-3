@@ -1,36 +1,132 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] ghc-8.8.x: update version overrides for microlens packages
-Date: Tue, 04 Feb 2020 15:43:31 +0000
-Message-ID: <79228.patch.5966af77e1f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] haskell generic-builder: Fix package conf handling
+Date: Tue, 04 Feb 2020 15:43:32 +0000
+Message-ID: <79228.patch.0efab802c610@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/5966af77e1f632828dee4c043906910fc356c634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/0efab802c610f05636212abae547d110f272e31c
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-ghc-8.8.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Previously the package conf files were handled without paying attention
+to the fact that it's pretty-printed output. One problem was discovered
+with GHC 8.8.1 on Darwin, where the dynamic-library-dirs first field
+seems to have increased in length, meaning while before it was
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index be852679c9a5..508398449ea0 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -85,10 +85,10 @@ self: super: {
-   lens = self.lens_4_18_1;
-   memory = self.memory_0_15_0;
-   microlens = self.microlens_0_4_11_2;
--  microlens-ghc = self.microlens-ghc_0_4_11_1;
-+  microlens-ghc = self.microlens-ghc_0_4_12;
-   microlens-mtl = self.microlens-mtl_0_2_0_1;
--  microlens-platform = self.microlens-platform_0_4_0;
--  microlens-th = self.microlens-th_0_4_3_2;
-+  microlens-platform = self.microlens-platform_0_4_1;
-+  microlens-th = self.microlens-th_0_4_3_4;
-   network = self.network_3_1_1_1;
-   optparse-applicative = self.optparse-applicative_0_15_1_0;
-   pandoc = dontCheck super.pandoc_2_9_1_1;        # https://github.com/jgm/pandoc/issues/6086
+    dynamic-library-dirs: some-small-directory-name
+                          some-more-directories
+
+Now it is
+
+    dynamic-library-dirs:
+        some-larger-directory-name
+        some-more-directories
+
+Which breaks the code installed for https://github.com/NixOS/nixpkgs/pull/25537,
+because that assumed the former format, resulting in the reoccurence of
+the bug in https://github.com/NixOS/nixpkgs/issues/22810, see
+https://github.com/Infinisil/all-hies/issues/43
+
+This commit fixes this by "unprettyfying" the package conf files before
+processing them.
+
+Closes https://github.com/NixOS/nixpkgs/pull/78738.
+---
+ .../haskell-modules/generic-builder.nix       | 56 ++++++++++++++++---
+ 1 file changed, 47 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index c93fc5b7e451..513987dae7b3 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -132,6 +132,37 @@ let
+                      main = defaultMain
+                    '';
+ 
++  # This awk expression transforms a package conf file like
++  #
++  #   author:               John Doe <john-doe@example.com>
++  #   description:
++  #       The purpose of this library is to do
++  #       foo and bar among other things
++  #
++  # into a more easily processeable form:
++  #
++  #   author: John Doe <john-doe@example.com>
++  #   description: The purpose of this library is to do foo and bar among other things
++  unprettyConf = builtins.toFile "unpretty-cabal-conf.awk" ''
++    /^[^ ]+:/ {
++      # When the line starts with a new field, terminate the previous one with a newline
++      if (started == 1) print ""
++      # to strip leading spaces
++      $1=$1
++      printf "%s", $0
++      started=1
++    }
++
++    /^ +/ {
++      # to strip leading spaces
++      $1=$1
++      printf " %s", $0
++    }
++
++    # Terminate the final field with a newline
++    END { print "" }
++  '';
++
+   crossCabalFlags = [
+     "--with-ghc=${ghcCommand}"
+     "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
+@@ -344,12 +375,22 @@ stdenv.mkDerivation ({
+     # libraries) from all the dependencies.
+     local dynamicLinksDir="$out/lib/links"
+     mkdir -p $dynamicLinksDir
+-    for d in $(grep dynamic-library-dirs "$packageConfDir/"*|awk '{print $2}'|sort -u); do
+-      ln -s "$d/"*.dylib $dynamicLinksDir
++
++    # Unprettify all package conf files before reading/writing them
++    for d in "$packageConfDir/"*; do
++      # gawk -i inplace seems to strip the last newline
++      gawk -f ${unprettyConf} "$d" > tmp
++      mv tmp "$d"
++    done
++
++    for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
++      for lib in "$d/"*.dylib; do
++        ln -s "$lib" "$dynamicLinksDir"
++      done
+     done
+     # Edit the local package DB to reference the links directory.
+     for f in "$packageConfDir/"*.conf; do
+-      sed -i "s,dynamic-library-dirs: .*,dynamic-library-dirs: $dynamicLinksDir," $f
++      sed -i "s,dynamic-library-dirs: .*,dynamic-library-dirs: $dynamicLinksDir," "$f"
+     done
+   '') + ''
+     ${ghcCommand}-pkg --${packageDbFlag}="$packageConfDir" recache
+@@ -418,10 +459,6 @@ stdenv.mkDerivation ({
+     runHook postHaddock
+   '';
+ 
+-  # The scary sed expression handles two cases in v2.5 Cabal's package configs:
+-  # 1. 'id:    short-name-0.0.1-9yvw8HF06tiAXuxm5U8KjO'
+-  # 2. 'id:\n
+-  #         very-long-descriptive-useful-name-0.0.1-9yvw8HF06tiAXuxm5U8KjO'
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -436,8 +473,9 @@ stdenv.mkDerivation ({
+         rmdir "$packageConfFile"
+       fi
+       for packageConfFile in "$packageConfDir/"*; do
+-        local pkgId=$( ${gnused}/bin/sed -n -e ':a' -e '/^id:$/N; s/id:\n[ ]*\([^\n]*\).*$/\1/p; s/id:[ ]*\([^\n]*\)$/\1/p; ta' $packageConfFile )
+-        mv $packageConfFile $packageConfDir/$pkgId.conf
++        local pkgId=$(gawk -f ${unprettyConf} "$packageConfFile" \
++          | grep '^id:' | cut -d' ' -f2)
++        mv "$packageConfFile" "$packageConfDir/$pkgId.conf"
+       done
+ 
+       # delete confdir if there are no libraries
