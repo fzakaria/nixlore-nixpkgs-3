@@ -1,24 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.mailman has unresolved dependency on urllib3
-Date: Tue, 04 Feb 2020 15:38:18 +0000
-Message-ID: <79222.c581968544@nixpkgs.nixlore.dev>
-In-Reply-To: <79222@nixpkgs.nixlore.dev>
-References: <79222@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] mesos: fix insecure domain
+Date: Tue, 04 Feb 2020 15:43:29 +0000
+Message-ID: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79222#issuecomment-581968544
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228
+X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `pkgs.mailman` binary fails because of missing dependencies:
->
-> ~~~
-> $ nix-shell --run "mailman --help" --packages mailman
+###### Motivation for this change
+Maven insecure domain was changed in favor of https.
+Closes: #78702
 
-I cannot reproduce this on e2867af1b24, which was master just before you
-pushed your changes, for either mailman or mailman-web.  Perhaps you
-tried to cherry-pick mailman things and didn't notice my earlier revert?
-I'm going to revert ce6b241, since it doesn't appear to have been
-necessary.
+###### Things done
+Fix maven domain for mesos derivation
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79228
+base-commit: 49fb456ece2d28fe5520fd61336211a5d9a2eb56
