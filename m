@@ -1,33 +1,31 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.ms-vscode.cpptools: 0.26.1 -> 0.26.3
-Date: Tue, 04 Feb 2020 02:08:58 +0000
-Message-ID: <79196.patch.1d87488d082b@nixpkgs.nixlore.dev>
-In-Reply-To: <79196@nixpkgs.nixlore.dev>
-References: <79196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: 440.44 -> 440.59
+Date: Tue, 04 Feb 2020 02:09:14 +0000
+Message-ID: <79197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79196/commits/1d87488d082b8db650214530a7c19bb691582fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79197
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/cpptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/cpptools/default.nix b/pkgs/misc/vscode-extensions/cpptools/default.nix
-index 08fee83d8cee..d129bda33f49 100644
---- a/pkgs/misc/vscode-extensions/cpptools/default.nix
-+++ b/pkgs/misc/vscode-extensions/cpptools/default.nix
-@@ -83,8 +83,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "cpptools";
-     publisher = "ms-vscode";
--    version = "0.26.1";
--    sha256 = "09khm0byxa9mv8qbqrikd7akz3p816ra5z8l86xqkmbm6j1k4wpc";
-+    version = "0.26.3";
-+    sha256 = "1rwyvqk3gp5f75x73d33biqvq67xx2vz1lmh3y3ax8kaf9z8jfvr";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79197
+base-commit: 3dc9c1b88528888e21e33a106e07495f83599435
