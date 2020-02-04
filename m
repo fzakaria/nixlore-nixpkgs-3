@@ -1,43 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] tflint: 0.13.3 -> 0.14.0
-Date: Tue, 04 Feb 2020 15:43:59 +0000
-Message-ID: <79228.patch.ef2053ff92b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] latex2html: 2019.2 -> 2020
+Date: Tue, 04 Feb 2020 15:44:00 +0000
+Message-ID: <79228.patch.b5a090c54200@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/ef2053ff92b7d8bd3a879880229836f08545845b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/b5a090c542003879807923338bc969099286f36f
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/terraform-linters/tflint/releases/tag/v0.14.0
 ---
- pkgs/development/tools/analysis/tflint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/latex2html/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index 79dedb3afba1..05237d0080c3 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/misc/latex2html/default.nix b/pkgs/tools/misc/latex2html/default.nix
+index 59f52c5cf6f3..c379a0d1abc7 100644
+--- a/pkgs/tools/misc/latex2html/default.nix
++++ b/pkgs/tools/misc/latex2html/default.nix
+@@ -4,13 +4,13 @@
  
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.13.3";
-+  version = "0.14.0";
+ stdenv.mkDerivation rec {
+   pname = "latex2html";
+-  version = "2019.2";
++  version = "2020";
  
    src = fetchFromGitHub {
-     owner = "terraform-linters";
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "13azczm5lg9v5mvf1jx165qy2nj2941qlr9vvxa7q3gqmhxcg271";
-+    sha256 = "0awb8mjdqdwg4g6lpl6g4vavkhy1hby6gsv6mqsycm1a6z1n7q4k";
+-    sha256 = "1bcdhbaxf334wlxzkw5samj2y2q173709y0km3x8xs4bbh70ds6c";
++    sha256 = "0z53pdf8pvarlqb3kbdz0w2r6922mv7mcdna5qp5z24wspfmv3zn";
    };
  
--  modSha256 = "0xckzyfc144bc212amw1n63jkmdljbmj0rq0midr37h6bg5a10q3";
-+  modSha256 = "0ihfrlpi45q4acwfqxkk5ha8x76qk0z4ly3ipdck3a525mfdmk23";
- 
-   subPackages = [ "." ];
- 
+   buildInputs = [ ghostscript netpbm perl ];
