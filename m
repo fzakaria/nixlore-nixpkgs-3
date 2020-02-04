@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -qa shows unfree software
-Date: Tue, 04 Feb 2020 18:28:06 +0000
-Message-ID: <74622.c582049514@nixpkgs.nixlore.dev>
-In-Reply-To: <74622@nixpkgs.nixlore.dev>
-References: <74622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmapi: init at v0.0.7
+Date: Tue, 04 Feb 2020 21:15:40 +0000
+Message-ID: <74657.c582118560@nixpkgs.nixlore.dev>
+In-Reply-To: <74657@nixpkgs.nixlore.dev>
+References: <74657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74622#issuecomment-582049514
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74657#issuecomment-582118560
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra ping
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/113
