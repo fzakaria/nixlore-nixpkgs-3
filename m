@@ -1,33 +1,29 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: Sandstorm.io
-Date: Tue, 04 Feb 2020 08:10:57 +0000
-Message-ID: <79204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-platform: fix build on aarch64
+Date: Tue, 04 Feb 2020 08:11:29 +0000
+Message-ID: <79106.rc374523905@nixpkgs.nixlore.dev>
+In-Reply-To: <79106.patch.56dcbc391acc@nixpkgs.nixlore.dev>
+References: <79106@nixpkgs.nixlore.dev> <79106.patch.56dcbc391acc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79204
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79106#discussion_r374523905
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/compilers/bs-platform/build-bs-platform.nix b/pkgs/development/compilers/bs-platform/build-bs-platform.nix
+> @@ -30,9 +30,7 @@ stdenv.mkDerivation {
+>      cp ${custom-ninja}/bin/ninja vendor/ninja/snapshot/ninja.linux
+>    '';
+>  
+> -  configurePhase = ''
+> -    node scripts/ninja.js config
+> -  '';
+> +  dontConfigure = true;
+
+do you mind leaving a comment, so we don't stumble upon this again
+```suggestion
+  # avoid building the development version, will break aarch64 build
+  dontConfigure = true;
 ```
-Sandstorm is an open source
-platform for self-hosting web apps
-```
-
-**Metadata**
-
-* homepage URL: https://sandstorm.io/
-* source URL: https://github.com/sandstorm-io/
-* license: ?
-* platforms: linux, ?
-
-Issues:
-https://github.com/sandstorm-io/sandstorm/issues/245
-
-See also:
-the discussion at https://freenode.irclog.whitequark.org/sandstorm/2016-03-25#15920336 (I didn't read it yet)
-https://github.com/maurer/nixlocal/search?q=language%3Anix+sandstorm&unscoped_q=language%3Anix+sandstorm (the only results are what's present in the IRC log)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/79204
