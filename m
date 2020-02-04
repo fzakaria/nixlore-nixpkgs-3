@@ -1,34 +1,40 @@
-From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] mesos: fix insecure domain
-Date: Tue, 04 Feb 2020 15:43:29 +0000
-Message-ID: <79228@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] ghc: update 8.10.1 pre-release to announced rc1
+Date: Tue, 04 Feb 2020 15:43:30 +0000
+Message-ID: <79228.patch.dcf592df5249@nixpkgs.nixlore.dev>
+In-Reply-To: <79228@nixpkgs.nixlore.dev>
+References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/dcf592df5249f8f4eaac8d18164df4ab0ddc8f5d
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Maven insecure domain was changed in favor of https.
-Closes: #78702
+https://mail.haskell.org/pipermail/ghc-devs/2020-January/018530.html
 
-###### Things done
-Fix maven domain for mesos derivation
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The version previously fetched was `8.10.0.20200108`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79228
-base-commit: 49fb456ece2d28fe5520fd61336211a5d9a2eb56
+ pkgs/development/compilers/ghc/8.10.1.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+index b68e48025512..314b2fea9c75 100644
+--- a/pkgs/development/compilers/ghc/8.10.1.nix
++++ b/pkgs/development/compilers/ghc/8.10.1.nix
+@@ -86,12 +86,12 @@ let
+ 
+ in
+ stdenv.mkDerivation (rec {
+-  version = "8.10.0.20200108";
++  version = "8.10.0.20200123";
+   name = "${targetPrefix}ghc-${version}";
+ 
+   src = fetchurl {
+     url = "https://downloads.haskell.org/ghc/8.10.1-rc1/ghc-${version}-src.tar.xz";
+-    sha256 = "1xm6cb3s2x3rycnyvkh12mp65xi3zbwrk5ima8sg7c245f3dl0ay";
++    sha256 = "162s5g33s918i12qfcqdj5wanc10xg07g5lq3gpm5j7c1v0y1zrf";
+   };
+ 
+   enableParallelBuilding = true;
