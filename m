@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3status-rust: Potentially missing optional dependencies
-Date: Tue, 04 Feb 2020 17:07:16 +0000
-Message-ID: <79140.c582013762@nixpkgs.nixlore.dev>
-In-Reply-To: <79140@nixpkgs.nixlore.dev>
-References: <79140@nixpkgs.nixlore.dev>
+Subject: Re: Building of nvidia driver fails with 'drm/drmP.h: No such file'
+Date: Tue, 04 Feb 2020 17:11:12 +0000
+Message-ID: <79189.c582015564@nixpkgs.nixlore.dev>
+In-Reply-To: <79189@nixpkgs.nixlore.dev>
+References: <79189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79140#issuecomment-582013762
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79189#issuecomment-582015564
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already seen the issue and had some thoughts about it. Will write a more detailed answer either tonight or tomorrow :)
+Am I correct in assuming that what I want to see is `nixos-unstable` having its `Last Modified` changed here: https://nixos.org/channels/
+
+Also, thanks for the quick fix, appreciate it. I tried downgrading by removing the channel but it just kept using the same version of Nvidia driver. I guess downgrading isn't a thing.
