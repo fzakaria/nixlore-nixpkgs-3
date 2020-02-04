@@ -1,104 +1,59 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_082/100]_speechd:_0.8.8_=E2=86=92_0.9.1?=
-Date: Tue, 04 Feb 2020 15:44:51 +0000
-Message-ID: <79228.patch.d6f39d110bac@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] yosys: user placeholder
+Date: Tue, 04 Feb 2020 15:44:52 +0000
+Message-ID: <79228.patch.5391aa1667a2@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/d6f39d110baceb4ea8cde6e0c669dceded3b9a65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/5391aa1667a2c1f075db5fe75f47385f8d0f2a1c
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.9.0: https://lists.nongnu.org/archive/html/speechd-discuss/2019-01/msg00058.html
-0.9.1: https://lists.nongnu.org/archive/html/speechd-discuss/2019-05/msg00000.html
 ---
- .../development/libraries/speechd/default.nix | 22 ++++++++++++++-----
- .../libraries/speechd/fix-paths.patch         | 11 ++++++++++
- 2 files changed, 28 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/libraries/speechd/fix-paths.patch
+ pkgs/development/compilers/yosys/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
-index 20bab968513c..6b8e42a7c195 100644
---- a/pkgs/development/libraries/speechd/default.nix
-+++ b/pkgs/development/libraries/speechd/default.nix
-@@ -1,11 +1,13 @@
- { stdenv
-+, substituteAll
- , pkgconfig
- , fetchurl
- , python3Packages
--, intltool
-+, gettext
- , itstool
- , libtool
- , texinfo
-+, utillinux
- , autoreconfHook
- , glib
- , dotconf
-@@ -37,17 +39,24 @@ let
-       throw "You need to enable at least one output module.";
- in stdenv.mkDerivation rec {
-   pname = "speech-dispatcher";
--  version = "0.8.8";
-+  version = "0.9.1";
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 8948af17145b..cd34f95c6917 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -1,8 +1,15 @@
+-{ stdenv, fetchFromGitHub
+-, pkgconfig, bison, flex
+-, tcl, readline, libffi, python3
+-, protobuf, zlib
++{ stdenv
++, bison
++, fetchFromGitHub
++, flex
++, libffi
++, pkgconfig
++, protobuf
++, python3
++, readline
++, tcl
+ , verilog
++, zlib
+ }:
  
-   src = fetchurl {
--    url = "http://www.freebsoft.org/pub/projects/speechd/${pname}-${version}.tar.gz";
--    sha256 = "1wvck00w9ixildaq6hlhnf6wa576y02ac96lp6932h3k1n08jaiw";
-+    url = "https://github.com/brailcom/speechd/releases/download/${version}/${pname}-${version}.tar.gz";
-+    hash = "sha256:16bg52hnkrsrs7kgbzanb34b9zb6fqxwj0a9bmsxmj1skkil1h1p";
-   };
+ with builtins;
+@@ -37,7 +44,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ tcl readline libffi python3 bison flex protobuf zlib ];
  
-+  patches = [
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      inherit utillinux;
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkgconfig
-     autoreconfHook
--    intltool
-+    gettext
-     libtool
-     itstool
-     texinfo
-@@ -79,6 +88,7 @@ in stdenv.mkDerivation rec {
-   configureFlags = [
-     # Audio method falls back from left to right.
-     "--with-default-audio-method=\"libao,pulse,alsa,oss\""
-+    "--with-systemdsystemunitdir=${placeholder ''out''}/lib/systemd/system"
-   ] ++ optional withPulse "--with-pulse"
-     ++ optional withAlsa "--with-alsa"
-     ++ optional withLibao "--with-libao"
-@@ -98,6 +108,8 @@ in stdenv.mkDerivation rec {
-     wrapPythonPrograms
-   '';
+-  makeFlags = [ "ENABLE_PROTOBUF=1" ];
++  makeFlags = [ "ENABLE_PROTOBUF=1" "PREFIX=${placeholder "out"}"];
  
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     description = "Common interface to speech synthesis";
-     homepage = "https://devel.freebsoft.org/speechd";
-diff --git a/pkgs/development/libraries/speechd/fix-paths.patch b/pkgs/development/libraries/speechd/fix-paths.patch
-new file mode 100644
-index 000000000000..acf7e5e08f4f
---- /dev/null
-+++ b/pkgs/development/libraries/speechd/fix-paths.patch
-@@ -0,0 +1,11 @@
-+--- a/speech-dispatcherd.service.in
-++++ b/speech-dispatcherd.service.in
-+@@ -19,7 +19,7 @@
-+ [Service]
-+ Type=forking
-+ ExecStart=@bindir@/speech-dispatcher -d
-+-ExecReload=/bin/kill -HUP $MAINPID
-++ExecReload=@utillinux@/bin/kill -HUP $MAINPID
-+ 
-+ [Install]
-+ WantedBy=multi-user.target
+   patchPhase = ''
+     substituteInPlace ../yosys-abc/Makefile \
+@@ -58,7 +65,6 @@ stdenv.mkDerivation rec {
+     ln -s ../yosys-abc abc
+     make config-${if stdenv.cc.isClang or false then "clang" else "gcc"}
+     echo 'ABCREV := default' >> Makefile.conf
+-    makeFlags="PREFIX=$out $makeFlags"
+ 
+     # we have to do this ourselves for some reason...
+     (cd misc && ${protobuf}/bin/protoc --cpp_out ../backends/protobuf/ ./yosys.proto)
