@@ -1,39 +1,39 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] yosys: 2019.10.18 -> 2020.02.01
-Date: Tue, 04 Feb 2020 15:44:55 +0000
-Message-ID: <79228.patch.81ae8da8b02e@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] abc-verifier: 2018-07-08 -> 2020-01-11
+Date: Tue, 04 Feb 2020 15:44:56 +0000
+Message-ID: <79228.patch.8f7ac95dd8f4@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/81ae8da8b02e3a5c6586af7e409f8f480407ffdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/8f7ac95dd8f4ef1fef91b300cb98cf7428182df6
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/yosys/default.nix | 6 +++---
+ pkgs/applications/science/logic/abc/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index f034d88b0dcd..b34125bcacd5 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
+index c832d12627a0..0252273efd0e 100644
+--- a/pkgs/applications/science/logic/abc/default.nix
++++ b/pkgs/applications/science/logic/abc/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "yosys";
--  version = "2019.10.18";
-+  version = "2020.02.01";
+ stdenv.mkDerivation {
+   pname = "abc-verifier";
+-  version = "2018-07-08";
++  version = "2020-01-11";
  
    src = fetchFromGitHub {
-     owner  = "yosyshq";
-     repo   = "yosys";
--    rev    = "3c41599ee1f62e4d77ba630fa1a245ef3fe236fa";
--    sha256 = "0jg2g8v08ax1q6qlvn8c1h147m03adzrgf21043xwbh4c7s5k137";
-+    rev    = "a1c840ca5d6e8b580e21ae48550570aa9665741a";
-+    sha256 = "1vna04dh6l68nifssgs3hxqwn4k529krmm4crj94a8wwhwra52mh";
-     name   = "yosys";
+     owner = "berkeley-abc";
+     repo = "abc";
+-    rev    = "24407e13db4b8ca16c3996049b2d33ec3722de39";
+-    sha256 = "1rckji7nk81n6v1yajz7daqwipxacv7zlafknvmbiwji30j47sq5";
++    rev    = "71f2b40320127561175ad60f6f2428f3438e5243";
++    sha256 = "15sn146ajxql7l1h8rsag5lhn4spwvgjhwzqawfr78snzadw8by3";
    };
  
+   nativeBuildInputs = [ cmake ];
