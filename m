@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: Add support for setting test flags
-Date: Sun, 02 Feb 2020 11:39:46 +0000
-Message-ID: <75061.closed.1580643586@nixpkgs.nixlore.dev>
-In-Reply-To: <75061@nixpkgs.nixlore.dev>
-References: <75061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
+Date: Tue, 04 Feb 2020 21:05:59 +0000
+Message-ID: <75522.c582114806@nixpkgs.nixlore.dev>
+In-Reply-To: <75522@nixpkgs.nixlore.dev>
+References: <75522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75061
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#issuecomment-582114806
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jtojnar all review comments were implemented, please merge.
