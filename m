@@ -1,33 +1,75 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.gh: init at 0.5.3
-Date: Tue, 04 Feb 2020 02:31:39 +0000
-Message-ID: <79199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gh: init at 0.5.3
+Date: Tue, 04 Feb 2020 02:31:40 +0000
+Message-ID: <79199.patch.eb957383b772@nixpkgs.nixlore.dev>
+In-Reply-To: <79199@nixpkgs.nixlore.dev>
+References: <79199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79199/commits/eb957383b772039deb6f3f7e5968ea7134c24710
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-https://github.com/cli/cli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79199
-base-commit: 01b1c16ae22703bc01660f826c5534897482d20b
+ .../git-and-tools/default.nix                 |  2 ++
+ .../git-and-tools/gh/default.nix              | 36 +++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/gh/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 3682717f314d..fc3af0a933bb 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -28,6 +28,8 @@ let
+ 
+   diff-so-fancy = callPackage ./diff-so-fancy { };
+ 
++  gh = callPackage ./gh { };
++
+   ghq = callPackage ./ghq { };
+ 
+   git = appendToName "minimal" gitBase;
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+new file mode 100644
+index 000000000000..02f830a3f07e
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -0,0 +1,36 @@
++{ lib, fetchFromGitHub, buildGoModule, installShellFiles }:
++
++buildGoModule rec {
++  pname = "gh";
++  version = "0.5.3";
++
++  src = fetchFromGitHub {
++    owner = "cli";
++    repo = "cli";
++    rev = "v${version}";
++    sha256 = "033y9bwdaj8735nmj22k8lrgkgimji7hyly9i4jyp11iaa7cgd7a";
++  };
++
++  modSha256 = "0ina3m2ixkkz2fws6ifwy34pmp6kn5s3j7w40alz6vmybn2smy1h";
++
++  buildFlagsArray = [
++    "-ldflags=-X github.com/cli/cli/command.Version=${version}"
++  ];
++
++  subPackages = [ "cmd/gh" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = ''
++    for shell in bash fish zsh; do
++      $out/bin/gh completion -s $shell > gh.$shell
++      installShellCompletion gh.$shell
++    done
++  '';
++
++  meta = with lib; {
++    description = "GitHub CLI tool";
++    homepage = "https://github.com/cli/cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ zowoq ];
++  };
++}
