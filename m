@@ -1,33 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] hylafaxplus: 7.0.1 -> 7.0.2
-Date: Tue, 04 Feb 2020 15:44:18 +0000
-Message-ID: <79228.patch.328c1b8b365d@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] scid-vs-pc: 4.20 -> 4.21
+Date: Tue, 04 Feb 2020 15:44:19 +0000
+Message-ID: <79228.patch.c5b63fca5e00@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/328c1b8b365de4902312af874fc8e87629d12ffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/c5b63fca5e00ddd4502d6ab3cb6d5dd53d3dea96
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/hylafaxplus/default.nix | 4 ++--
+ pkgs/games/scid-vs-pc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/hylafaxplus/default.nix b/pkgs/servers/hylafaxplus/default.nix
-index 828098e6de8f..289ae59d379b 100644
---- a/pkgs/servers/hylafaxplus/default.nix
-+++ b/pkgs/servers/hylafaxplus/default.nix
-@@ -30,8 +30,8 @@
- let
+diff --git a/pkgs/games/scid-vs-pc/default.nix b/pkgs/games/scid-vs-pc/default.nix
+index 345ce33fca0a..c04381530528 100644
+--- a/pkgs/games/scid-vs-pc/default.nix
++++ b/pkgs/games/scid-vs-pc/default.nix
+@@ -2,11 +2,11 @@
  
-   name = "hylafaxplus-${version}";
--  version = "7.0.1";
--  sha256 = "0ckgmk0vffjifxgmb594fmjmmsq3q9gsasrk3g8sb2v7h6q4r2vz";
-+  version = "7.0.2";
-+  sha256 = "17vym1gz5ppy3q6zbw2y4nkq1dspn31k12zcmva44fnw9diwvsfb";
+ stdenv.mkDerivation rec {
+   pname = "scid-vs-pc";
+-  version = "4.20";
++  version = "4.21";
  
-   configSite = substituteAll {
-     name = "hylafaxplus-config.site";
+   src = fetchurl {
+     url = "mirror://sourceforge/scidvspc/scid_vs_pc-${version}.tgz";
+-    sha256 = "1mpardcxp5hsmhyla1cjqf4aalacs3v6xkf1zyjz16g1m3gh05lm";
++    sha256 = "1lsm5s2hlhqbmwm6f38jlg2kc4j6lwp86lg6z3w6nc3jibzgvsay";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
