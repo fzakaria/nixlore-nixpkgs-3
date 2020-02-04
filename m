@@ -1,27 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lobster: init at unstable-2020-01-22
-Date: Tue, 04 Feb 2020 18:01:44 +0000
-Message-ID: <78562.rc374831384@nixpkgs.nixlore.dev>
-In-Reply-To: <78562.patch.d42700700dee@nixpkgs.nixlore.dev>
-References: <78562@nixpkgs.nixlore.dev> <78562.patch.d42700700dee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
+Date: Tue, 04 Feb 2020 18:11:08 +0000
+Message-ID: <78967.rc374836066@nixpkgs.nixlore.dev>
+In-Reply-To: <78967.rc374527277@nixpkgs.nixlore.dev>
+References: <78967@nixpkgs.nixlore.dev> <78967.rc374527277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78562#discussion_r374831384
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#discussion_r374836066
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/lobster/default.nix b/pkgs/development/compilers/lobster/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -886,4 +888,70 @@ rec {
 > [...]
-> +      xorg.libXext
-> +    ];
-> +
-> +  preConfigure = "cd dev";
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "http://strlen.com/lobster";
+> +          set +e
+> +          eval "$shellHook"
+> +          cd /home
+> +        '' + extraInit;
+> +        passAsFile = [ "profile" ];
+> +      } ''
+> +        mkdir -p $out/{etc/ssl/certs,tmp,bin,usr/bin,home/{build,outputs}}
+> +        ln -s ${bashInteractive}/bin/sh $out/bin/sh
 
-this is https https://aardappel.github.io/lobster/README_FIRST.html, but links to this site too
+I want to only include what is absolutely needed. And that's the things added in this derivation, `/bin/sh` and `/usr/bin/env` for POSIX compatibility and the cacert thing to have SSL connectivity. All other files of these derivations aren't needed. And I put the `profile` in here too because it needs to be created in a derivation anyways, so why not use a single one for everything (instead of creating one for the symlinks and another for the profile to be put in `contents`).
