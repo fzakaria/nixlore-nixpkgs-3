@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-pkcs11: init at 1.0.1
-Date: Sat, 01 Feb 2020 17:05:00 +0000
-Message-ID: <72374.merged.1580576700@nixpkgs.nixlore.dev>
-In-Reply-To: <72374@nixpkgs.nixlore.dev>
-References: <72374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
+Date: Tue, 04 Feb 2020 16:32:51 +0000
+Message-ID: <72060.c581996230@nixpkgs.nixlore.dev>
+In-Reply-To: <72060@nixpkgs.nixlore.dev>
+References: <72060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72374
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#issuecomment-581996230
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c9198d29e97bac2184b3903fec3d07c5536dd31.
+I'm looking to switch to sanoid/syncoid on my NAS. So, I've tested the package on my system - it works correctly. I didn't yet have a chance to try the module.
