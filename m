@@ -1,46 +1,54 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] mynewt-newt: patch to fix failure running upgrade on mcuboot
-Date: Tue, 04 Feb 2020 15:45:01 +0000
-Message-ID: <79228.patch.b01d293444f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] kubernetes-helm: 3.0.1 -> 3.0.3 and improve build meta
+Date: Tue, 04 Feb 2020 15:45:02 +0000
+Message-ID: <79228.patch.6cdd9619891d@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/b01d293444f475f50a96c0b617a25f3759ef8b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/6cdd9619891daaa53e8180a38ccfba23dca14559
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package-management/mynewt-newt/default.nix      | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/helm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/package-management/mynewt-newt/default.nix b/pkgs/tools/package-management/mynewt-newt/default.nix
-index 9b99493575e5..b40257d42f4b 100644
---- a/pkgs/tools/package-management/mynewt-newt/default.nix
-+++ b/pkgs/tools/package-management/mynewt-newt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, fetchpatch }:
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 45b6e9dcf334..318253f2c43d 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,19 +2,19 @@
  
  buildGoModule rec {
-   pname = "mynewt-newt";
-@@ -11,6 +11,17 @@ buildGoModule rec {
-     sha256 = "0rwn4ghh7kal8csxlh0w1p29b5m1nam9lkrxla5wdfhnzbsg8hfa";
+   pname = "helm";
+-  version = "3.0.1";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "0l5rmmrb6b57w1szwp6g7ad3xv0pgvc394mzjr4bi3bzcjsn7wny";
++    sha256 = "1gdrm3zz7524c8v3g128drfzdyalxlipbzxmwhalm7px4p5z4n0j";
    };
+-  modSha256 = "0xjzzwmq3i77anb7w2qfnz7vc0gxq02lylj0xs6dzwl543winshm";
++  modSha256 = "1kmm6yb03g9lsz380rvf32j4icp3rcq7ixxcgsxfgpwqvq08zkn6";
  
-+  patches = [
-+    (fetchpatch {
-+      url = https://github.com/apache/mynewt-newt/commit/6a51e35565323ebe8feb8d1aa6e00960b6ce662e.patch;
-+      sha256 = "186yha60jzcjq8r04w12rqqh3cin2w974l77hz2ixhmjzyr56wqv";
-+    })
-+    (fetchpatch {
-+      url = https://github.com/apache/mynewt-newt/commit/7d4ef3fe65a9a83cc58e7bd973654ad235cc68bc.patch;
-+      sha256 = "01scmq58bfr4c9icqzm79q7a55izflsb3mlx9xn0dv92m3mbprx7";
-+    })
-+  ];
-+
-   modSha256 = "068r8wa2pgd68jv50x0l1w8n96f97b3mgv7z6f85280ahgywaasq";
+   goPackagePath = "k8s.io/helm";
+   subPackages = [ "cmd/helm" ];
+-  buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.gitCommit=v${version}" ];
++  buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version}" ];
  
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
+@@ -27,6 +27,6 @@ buildGoModule rec {
+     homepage = https://github.com/kubernetes/helm;
+     description = "A package manager for kubernetes";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert ];
++    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman ];
+   };
+ }
