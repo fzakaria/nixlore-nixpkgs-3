@@ -1,39 +1,47 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] linux: 5.5 -> 5.5.1
-Date: Tue, 04 Feb 2020 15:44:48 +0000
-Message-ID: <79228.patch.4552102ac462@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] endlessh: 1.0 -> 1.1
+Date: Tue, 04 Feb 2020 15:44:49 +0000
+Message-ID: <79228.patch.f6c657fa7a28@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/4552102ac462227e4d7f4016e45361023f99d451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/f6c657fa7a2831e29e807c1a8c67eac93bc783f3
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/skeeto/endlessh/releases/tag/1.1
 ---
- pkgs/os-specific/linux/kernel/linux-5.5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/endlessh/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.5.nix b/pkgs/os-specific/linux/kernel/linux-5.5.nix
-index 7347cf1fa668..86654d133abf 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.5.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.5.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/servers/endlessh/default.nix b/pkgs/servers/endlessh/default.nix
+index 0e424d1d1225..216318380fc1 100644
+--- a/pkgs/servers/endlessh/default.nix
++++ b/pkgs/servers/endlessh/default.nix
+@@ -2,13 +2,13 @@
  
- buildLinux (args // rec {
--  version = "5.5";
-+  version = "5.5.1";
+ stdenv.mkDerivation rec {
+   pname = "endlessh";
+-  version = "1.0";
++  version = "1.1";
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0c131fi6s7vgvka1c0597vnvcmwn1pp968rci5kq64iwj3pd9yx6";
-+    sha256 = "1n9hwzbhp43a4lvmyb0mbayfnb9s1h6nbg23i93wzg7391hr28q3";
+   src = fetchFromGitHub {
+     owner = "skeeto";
+     repo = pname;
+     rev = version;
+-    sha256 = "186d7hf5p8yc46lmbrh0kxyfi1nrrx9n3w0jd9kh46vfwifjazra";
++    sha256 = "0ziwr8j1frsp3dajr8h5glkm1dn5cci404kazz5w1jfrp0736x68";
    };
- } // (args.argsOverride or {}))
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "SSH tarpit that slowly sends an endless banner";
+     homepage = "https://github.com/skeeto/endlessh";
++    changelog = "https://github.com/skeeto/endlessh/releases/tag/${version}";
+     license = licenses.unlicense;
+     maintainers = [ maintainers.marsam ];
+     platforms = platforms.unix;
