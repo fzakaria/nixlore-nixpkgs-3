@@ -1,10 +1,12 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urweb: Fix icu headers include path
-Date: Tue, 04 Feb 2020 12:28:29 +0000
-Message-ID: <79219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urweb: Fix icu headers include path
+Date: Tue, 04 Feb 2020 12:28:30 +0000
+Message-ID: <79219.patch.4e695936081e@nixpkgs.nixlore.dev>
+In-Reply-To: <79219@nixpkgs.nixlore.dev>
+References: <79219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79219/commits/4e695936081e5421ec25916d2ee6cace63e4101f
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +18,19 @@ compilation of project).
 upstream commit: https://github.com/urweb/urweb/commit/c2a217f9121dd865122bc6150c53e77bd662050d
 
 resolves #79218
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @thoughtpolice @sheganinans
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79219
-base-commit: 9f64b847391b66d1343bc1439e5544ab42862893
+ pkgs/development/compilers/urweb/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
+index 31381aac741d..3bdf91449be7 100644
+--- a/pkgs/development/compilers/urweb/default.nix
++++ b/pkgs/development/compilers/urweb/default.nix
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+     export PGHEADER="${postgresql}/include/libpq-fe.h";
+     export MSHEADER="${libmysqlclient}/include/mysql/mysql.h";
+     export SQHEADER="${sqlite.dev}/include/sqlite3.h";
++    export ICU_INCLUDES="-I${icu.dev}/include";
+ 
+     export CC="${gcc}/bin/gcc";
+     export CCARGS="-I$out/include \
