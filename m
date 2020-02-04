@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] scid-vs-pc: 4.20 -> 4.21
-Date: Tue, 04 Feb 2020 15:44:19 +0000
-Message-ID: <79228.patch.c5b63fca5e00@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] ocamlPackages.nocrypto: Fixed crashes caused by build nondeterminism
+Date: Tue, 04 Feb 2020 15:44:20 +0000
+Message-ID: <79228.patch.d198a38c7be1@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/c5b63fca5e00ddd4502d6ab3cb6d5dd53d3dea96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/d198a38c7be1614b41410de7b61b120cf6795b05
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/scid-vs-pc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/nocrypto/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/scid-vs-pc/default.nix b/pkgs/games/scid-vs-pc/default.nix
-index 345ce33fca0a..c04381530528 100644
---- a/pkgs/games/scid-vs-pc/default.nix
-+++ b/pkgs/games/scid-vs-pc/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/ocaml-modules/nocrypto/default.nix b/pkgs/development/ocaml-modules/nocrypto/default.nix
+index 833da3bb67c2..be4befe9c1cd 100644
+--- a/pkgs/development/ocaml-modules/nocrypto/default.nix
++++ b/pkgs/development/ocaml-modules/nocrypto/default.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ ocamlbuild findlib topkg cpuid ocb-stubblr ];
+   propagatedBuildInputs = [ cstruct ppx_deriving ppx_sexp_conv sexplib zarith ] ++ optional withLwt cstruct-lwt;
  
- stdenv.mkDerivation rec {
-   pname = "scid-vs-pc";
--  version = "4.20";
-+  version = "4.21";
+-  buildPhase = "${topkg.buildPhase} --with-lwt ${boolToString withLwt}";
++  buildPhase = "${topkg.buildPhase} --accelerate false --with-lwt ${boolToString withLwt}";
+   inherit (topkg) installPhase;
  
-   src = fetchurl {
-     url = "mirror://sourceforge/scidvspc/scid_vs_pc-${version}.tgz";
--    sha256 = "1mpardcxp5hsmhyla1cjqf4aalacs3v6xkf1zyjz16g1m3gh05lm";
-+    sha256 = "1lsm5s2hlhqbmwm6f38jlg2kc4j6lwp86lg6z3w6nc3jibzgvsay";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+   meta = {
