@@ -1,15 +1,27 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.wee-slack: 2.3.0 -> 2.4.0
-Date: Tue, 04 Feb 2020 16:01:39 +0000
-Message-ID: <79093.merged.1580832099@nixpkgs.nixlore.dev>
-In-Reply-To: <79093@nixpkgs.nixlore.dev>
-References: <79093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.parmap: init at 1.1
+Date: Tue, 04 Feb 2020 16:03:51 +0000
+Message-ID: <79229.rc374763864@nixpkgs.nixlore.dev>
+In-Reply-To: <79229.patch.ce443cc12383@nixpkgs.nixlore.dev>
+References: <79229@nixpkgs.nixlore.dev> <79229.patch.ce443cc12383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79093
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79229#discussion_r374763864
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb37b20d4d51fcee3a934811e09f6a332da35484.
+> diff --git a/pkgs/development/ocaml-modules/parmap/default.nix b/pkgs/development/ocaml-modules/parmap/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "Library for multicore parallel programming";
+> +    homepage = "https://rdicosmo.github.io/parmap";
+> +    maintainers = [ maintainers.bcdarwin ];
+> +    license = licenses.gpl2;
+
+Isn’t it `lgpl2`?
