@@ -1,31 +1,33 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions: 2020.02.03
-Date: Tue, 04 Feb 2020 02:08:56 +0000
-Message-ID: <79196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.ms-python.python: 2019.10.44104 -> 2020.1.58038
+Date: Tue, 04 Feb 2020 02:08:57 +0000
+Message-ID: <79196.patch.9a031427eb04@nixpkgs.nixlore.dev>
+In-Reply-To: <79196@nixpkgs.nixlore.dev>
+References: <79196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79196/commits/9a031427eb049b13ce91dabed01eb15036914cbc
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79196
-base-commit: 6cfc7e9bd275d4c5b272d1fcacd2c9a0ee8bcd34
+ pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
+index 553dbc306455..1ac03e0300e9 100644
+--- a/pkgs/misc/vscode-extensions/python/default.nix
++++ b/pkgs/misc/vscode-extensions/python/default.nix
+@@ -41,8 +41,8 @@ in vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2019.10.44104";
+-    sha256 = "1k0wws430psrl8zp9ky5mifbg02qmh2brjyqk5k9pn3y1dks5gns";
++    version = "2020.1.58038";
++    sha256 = "09iawy1p2akan090461137d4p5gqqf0aanm9i534p0kmbxmjfpqv";
+   };
+ 
+   buildInputs = [
