@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
-Date: Tue, 04 Feb 2020 19:43:19 +0000
-Message-ID: <72060.rc374883515@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2020 19:48:17 +0000
+Message-ID: <72060.rc374885944@nixpkgs.nixlore.dev>
 In-Reply-To: <72060.rc371380335@nixpkgs.nixlore.dev>
 References: <72060@nixpkgs.nixlore.dev> <72060.rc371380335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r374883515
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r374885944
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            cfg.user "snapshot,destroy" pool
 > +          ]) pools;
 
-I can't see the removal of privileges, is that change missing perhaps?
+I didn't publish the `DynamicUser` change. I have added it now in a separate commit.
