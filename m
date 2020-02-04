@@ -1,30 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
-Date: Tue, 04 Feb 2020 23:04:29 +0000
-Message-ID: <78373.rc374974139@nixpkgs.nixlore.dev>
-In-Reply-To: <78373.rc370636791@nixpkgs.nixlore.dev>
-References: <78373@nixpkgs.nixlore.dev> <78373.rc370636791@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2020 23:18:43 +0000
+Message-ID: <78373.rc374979372@nixpkgs.nixlore.dev>
+In-Reply-To: <78373.rc371346511@nixpkgs.nixlore.dev>
+References: <78373@nixpkgs.nixlore.dev> <78373.rc371346511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r374974139
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r374979372
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-> @@ -44,7 +45,7 @@ in
->        };
->  
->        dataDir = mkOption {
-> -        default = "/var/lib/buildkite-agent";
-> +        default = "/var/lib/buildkite-agent-${name}";
->          description = "The workdir for the agent";
->          type = types.str;
->        };
+> @@ -240,22 +255,18 @@ in
+> [...]
+>    imports = [
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "token" ]                    [ "services" "buildkite-agent" "tokenPath" ])
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKey" ]     [ "services" "buildkite-agent" "privateSshKeyPath" ])
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "openssh" "privateKeyPath" ] [ "services" "buildkite-agent" "privateSshKeyPath" ])
+> -    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKey" ]      "SSH public keys aren't necessary to clone private repos.")
+> -    (mkRemovedOptionModule [ "services" "buildkite-agent" "openssh" "publicKeyPath" ]  "SSH public keys aren't necessary to clone private repos.")
+> -    (mkRenamedOptionModule [ "services" "buildkite-agent" "meta-data"]                 [ "services" "buildkite-agent" "tags" ])
+> +    (mkRemovedOptionModule [ "services" "buildkite-agent"] "services.buildkite-agent has been moved to an attribute set at services.buildkite-agents")
 
-Well, the naive approach blocks the build loop, as documented in https://nixos.org/nix/manual/#chap-post-build-hook-caveats .
-
-In your case, you might want to have the executed hook to fork away as fast as possible.
-
-However, I see that discussion as not really related to this PR - it doesn't yet introduce `DynamicUser`.
+Were any of those not backwards compatible? If so they should've added a warning/error themselves. This PR itself seems 100% backwards compatible with a `mkChangedOptionModule`. Unless backwards compat *has* to be broken I'd rather not.
