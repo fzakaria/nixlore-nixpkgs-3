@@ -1,22 +1,24 @@
-From: "Flameslice" <Flameslice@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fusee-interfacee-tk: init at V1.0.0
-Date: Tue, 04 Feb 2020 04:14:53 +0000
-Message-ID: <79137.rc374466743@nixpkgs.nixlore.dev>
-In-Reply-To: <79137.rc374390047@nixpkgs.nixlore.dev>
-References: <79137@nixpkgs.nixlore.dev> <79137.rc374390047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecos: 2.0.6 -> 2.0.7
+Date: Tue, 04 Feb 2020 04:33:32 +0000
+Message-ID: <79187.rc374470145@nixpkgs.nixlore.dev>
+In-Reply-To: <79187.patch.c39363689369@nixpkgs.nixlore.dev>
+References: <79187@nixpkgs.nixlore.dev> <79187.patch.c39363689369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79137#discussion_r374466743
-X-GitHub-Login: Flameslice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79187#discussion_r374470145
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6680,6 +6682,8 @@ in
+> diff --git a/pkgs/development/libraries/science/math/ecos/default.nix b/pkgs/development/libraries/science/math/ecos/default.nix
+> @@ -29,9 +29,10 @@ stdenv.mkDerivation rec {
 >  
->    Sylk = callPackage ../applications/networking/Sylk {};
->  
-> +  otter-browser = qt5.callPackage ../applications/networking/browsers/otter {};
+>    meta = with stdenv.lib; {
+>      description = "A lightweight conic solver for second-order cone programming";
+> -    homepage = https://www.embotech.com/ECOS;
+> +    homepage = "https://www.embotech.com/ECOS";
+> +    downloadPage = "https://github.com/embotech/ecos";
 
-It has been axed.
+I'll defer to someone like @jonringer, but is `downloadPage` an attribute we commonly put in `meta`?  Seems like it can be easily found from just looking at where `src` is downloading from.
