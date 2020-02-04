@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubico-piv-tool: 1.7.0 -> 2.0.0
-Date: Tue, 04 Feb 2020 23:44:43 +0000
-Message-ID: <79244.patch.25f50a919769@nixpkgs.nixlore.dev>
-In-Reply-To: <79244@nixpkgs.nixlore.dev>
-References: <79244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyosmium: init at 2.15.3
+Date: Tue, 04 Feb 2020 23:49:57 +0000
+Message-ID: <79241.r353384007@nixpkgs.nixlore.dev>
+In-Reply-To: <79241@nixpkgs.nixlore.dev>
+References: <79241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79244/commits/25f50a9197691944c06319e287f462af911b5181
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79241#pullrequestreview-353384007
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yubico-piv-tool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This derivation is a Python library (it's placed in `pkgs/development/python-modules/...` and uses `buildPythonPackage`) but nonetheless brings to executables with it:
+- `pyosmium-get-changes`
+- `pyosmium-up-to-date`
 
-diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
-index b5c5aca0883b..f081f94a1475 100644
---- a/pkgs/tools/misc/yubico-piv-tool/default.nix
-+++ b/pkgs/tools/misc/yubico-piv-tool/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, openssl, pcsclite, check }:
- 
- stdenv.mkDerivation rec {
--  name = "yubico-piv-tool-1.7.0";
-+  name = "yubico-piv-tool-2.0.0";
- 
-   src = fetchurl {
-     url = "https://developers.yubico.com/yubico-piv-tool/Releases/${name}.tar.gz";
--    sha256 = "0zzxh8p9p097zkh9b3prbnigxsc2wy1pj1r8f5ikli9i81z54a5l";
-+    sha256 = "124lhlim05gw32ydjh1yawqbnx6wdllz1ir9j00j09wji3m11rfs";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Is that intended and acceptable or should they be split out into a separate application derivation?
