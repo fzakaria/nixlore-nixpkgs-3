@@ -1,36 +1,85 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "Serg Nesterov" <i.am.cust0dian@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] yubikey-manager-qt: 1.1.3 -> 1.1.4
-Date: Tue, 04 Feb 2020 15:44:27 +0000
-Message-ID: <79228.patch.175e56daf90b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] nushell: 0.8.0 -> 0.9.0
+Date: Tue, 04 Feb 2020 15:44:28 +0000
+Message-ID: <79228.patch.f946ed5b6177@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/175e56daf90b252000098d07b755daece8d1bafc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/f946ed5b617753dab90b7f54d34a491be0b3fcd4
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubikey-manager-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/nushell/default.nix | 31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-index 810c2f49a5ec..7fa0e70cd2ef 100644
---- a/pkgs/tools/misc/yubikey-manager-qt/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-@@ -20,11 +20,11 @@ let inherit (stdenv) lib; in
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index de8502618c60..00a27d1d7e37 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, lib
+ , fetchFromGitHub
+ , rustPlatform
+ , openssl
+@@ -9,36 +10,46 @@
+ , AppKit
+ , Security
+ , withStableFeatures ? true
++, withTestBinaries ? true
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "yubikey-manager-qt";
--  version = "1.1.3";
-+  version = "1.1.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell";
+-  version = "0.8.0";
++  version = "0.9.0";
  
-   src = fetchurl {
-     url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
--    sha256 = "087ms9i0n3rm8a0hvc4a2dk3rffbm6rmgz0m8gbjk6g37iml6nb7";
-+    sha256 = "0rbr72741q7fqkr9qmvgj2mi6192ayz7bl935q2bsnqils4wsa3f";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "1hw9fazf5m80p39wgjqjcxafkfjxh0rkjmiznn2p66gccjnkddm6";
++    sha256 = "0p1aykhkz5rixj6x0rskg77q31xw11mirvjhzp7n4nmbx3rfkagc";
    };
  
-   nativeBuildInputs = [ wrapQtAppsHook python3.pkgs.wrapPython qmake ];
+-  cargoSha256 = "17hx02g9m3l2kgxba0n6wmixdbd9g8443h085v8shd70c6vln2v8";
++  cargoSha256 = "0143mm9cdswd1azpzzpbfc5x7dy3ryywvq44mwkd6h1027n5idap";
+ 
+   nativeBuildInputs = [ pkg-config ]
+-    ++ stdenv.lib.optionals (withStableFeatures && stdenv.isLinux) [ python3 ];
++    ++ lib.optionals (withStableFeatures && stdenv.isLinux) [ python3 ];
+ 
+-  buildInputs = stdenv.lib.optionals stdenv.isLinux [ openssl ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ]
+-    ++ stdenv.lib.optionals (withStableFeatures && stdenv.isLinux) [ xorg.libX11 ]
+-    ++ stdenv.lib.optionals (withStableFeatures && stdenv.isDarwin) [ AppKit ];
++  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ libiconv Security ]
++    ++ lib.optionals (withStableFeatures && stdenv.isLinux) [ xorg.libX11 ]
++    ++ lib.optionals (withStableFeatures && stdenv.isDarwin) [ AppKit ];
+ 
+-  cargoBuildFlags = stdenv.lib.optional withStableFeatures "--features=stable";
++  cargoBuildFlags = lib.optional withStableFeatures "--features stable";
++
++  cargoTestFlags = lib.optional withTestBinaries "--features test-bins";
+ 
+   preCheck = ''
+     export HOME=$TMPDIR
+   '';
+ 
+-  meta = with stdenv.lib; {
++  checkPhase = ''
++    runHook preCheck
++    echo "Running cargo cargo test ${lib.strings.concatStringsSep " " cargoTestFlags} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
++    cargo test ${lib.strings.concatStringsSep " " cargoTestFlags} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
++    runHook postCheck
++  '';
++
++  meta = with lib; {
+     description = "A modern shell written in Rust";
+     homepage = "https://www.nushell.sh/";
+     license = licenses.mit;
