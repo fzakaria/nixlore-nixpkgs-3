@@ -1,33 +1,36 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: 1.45.4 -> 1.45.5
-Date: Tue, 04 Feb 2020 02:20:31 +0000
-Message-ID: <79198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: 1.45.4 -> 1.45.5
+Date: Tue, 04 Feb 2020 02:20:32 +0000
+Message-ID: <79198.patch.f9329bcf3330@nixpkgs.nixlore.dev>
+In-Reply-To: <79198@nixpkgs.nixlore.dev>
+References: <79198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79198/commits/f9329bcf33300ae50a11ecaef12ab6df249858f8
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- * http://e2fsprogs.sourceforge.net/e2fsprogs-release.html#1.45.5
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79198
-base-commit: 401649da349c236d7d10d8cf744d73feafd33a0c
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 0fd7062ac6cd..c23e60e79b2c 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+-  version = "1.45.4";
++  version = "1.45.5";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0jsclghxfzj9qmdd3qqk0gdmkrgjv2gakf8qz9dba37qkj1nk776";
++    sha256 = "1n8ffss5044j9382rlvmhyr1f6kmnfjfbv6q4jbbh8gfdwpjmrwi";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "info" ];
