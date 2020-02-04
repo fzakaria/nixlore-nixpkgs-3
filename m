@@ -1,19 +1,15 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: Fix the build (broke due to a more recent Rust version)
-Date: Tue, 04 Feb 2020 13:36:02 +0000
-Message-ID: <79223.r352977463@nixpkgs.nixlore.dev>
-In-Reply-To: <79223@nixpkgs.nixlore.dev>
-References: <79223@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.mailman has unresolved dependency on urllib3
+Date: Tue, 04 Feb 2020 13:41:07 +0000
+Message-ID: <79222.c581914332@nixpkgs.nixlore.dev>
+In-Reply-To: <79222@nixpkgs.nixlore.dev>
+References: <79222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79223#pullrequestreview-352977463
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79222#issuecomment-581914332
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems good, thanks!
-
-Reviewed-by: FlorentBecker <FlorentBecker@users.noreply.github.com>
+`mailman-web` has the same problem. It depends on `urllib3`, but the required store path in the generated wrapper is wrong.
