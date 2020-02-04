@@ -1,17 +1,15 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building of nvidia driver fails with 'drm/drmP.h: No such file'
-Date: Tue, 04 Feb 2020 17:11:12 +0000
-Message-ID: <79189.c582015564@nixpkgs.nixlore.dev>
-In-Reply-To: <79189@nixpkgs.nixlore.dev>
-References: <79189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change `nix.maxJobs` default to reflect remote builds
+Date: Tue, 04 Feb 2020 17:12:51 +0000
+Message-ID: <79183.c582016364@nixpkgs.nixlore.dev>
+In-Reply-To: <79183@nixpkgs.nixlore.dev>
+References: <79183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79189#issuecomment-582015564
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79183#issuecomment-582016364
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Am I correct in assuming that what I want to see is `nixos-unstable` having its `Last Modified` changed here: https://nixos.org/channels/
-
-Also, thanks for the quick fix, appreciate it. I tried downgrading by removing the channel but it just kept using the same version of Nvidia driver. I guess downgrading isn't a thing.
+@edolstra: Oh, perhaps I misdiagnosed what is going on.  I can close this pull request, then
