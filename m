@@ -1,32 +1,39 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] trac: disabling pygments tests
-Date: Tue, 04 Feb 2020 15:45:05 +0000
-Message-ID: <79228.patch.03cb3fc5dcfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] nixos/locate: don't create /var/cache
+Date: Tue, 04 Feb 2020 15:45:06 +0000
+Message-ID: <79228.patch.9d57eefa1563@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/03cb3fc5dcfec624b5748e6a48a02a748a0b143c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/9d57eefa15638a33ce5658239c968d9a392e07be
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/trac/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This is already handled by the default systemd tmpfiles.
 
-diff --git a/pkgs/tools/misc/trac/default.nix b/pkgs/tools/misc/trac/default.nix
-index 39bbf6850eb6..f41087ca3fdc 100644
---- a/pkgs/tools/misc/trac/default.nix
-+++ b/pkgs/tools/misc/trac/default.nix
-@@ -28,6 +28,9 @@ buildPythonApplication rec {
-     # Removing the date format tests as they are outdated
-     substituteInPlace trac/util/tests/__init__.py \
-       --replace "suite.addTest(datefmt.test_suite())" ""
-+    # Removing Pygments tests as per https://trac.edgewall.org/ticket/13229
-+    substituteInPlace trac/mimeview/tests/__init__.py \
-+      --replace "suite.addTest(pygments.test_suite())" ""
-   '';
+fixes #78941
+---
+ nixos/modules/misc/locate.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+index 552535c253e6..dc668796c788 100644
+--- a/nixos/modules/misc/locate.nix
++++ b/nixos/modules/misc/locate.nix
+@@ -131,13 +131,6 @@ in {
+             ++ optional (isFindutils && cfg.pruneNames != []) "findutils locate does not support pruning by directory component"
+             ++ optional (isFindutils && cfg.pruneBindMounts) "findutils locate does not support skipping bind mounts";
  
-   propagatedBuildInputs = [
+-    # directory creation needs to be separated from main service
+-    # because ReadWritePaths fails when the directory doesn't already exist
+-    systemd.tmpfiles.rules =
+-      let dir = dirOf cfg.output; in
+-      mkIf (dir != "/var/cache")
+-        [ "d ${dir} 0755 root root -" ];
+-
+     systemd.services.update-locatedb =
+       { description = "Update Locate Database";
+         path = mkIf (!isMLocate) [ pkgs.su ];
