@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Tue, 04 Feb 2020 07:44:47 +0000
-Message-ID: <74091.rc374514801@nixpkgs.nixlore.dev>
-In-Reply-To: <74091.rc374331464@nixpkgs.nixlore.dev>
-References: <74091@nixpkgs.nixlore.dev> <74091.rc374331464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.parmap: init at 1.0-rc11
+Date: Tue, 04 Feb 2020 15:40:37 +0000
+Message-ID: <74067.closed.1580830837@nixpkgs.nixlore.dev>
+In-Reply-To: <74067@nixpkgs.nixlore.dev>
+References: <74067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#discussion_r374514801
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74067
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/querystring_parser/default.nix b/pkgs/development/python-modules/querystring_parser/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, python
-> +, six
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "querystring_parser";
-> +  version = "1.2.4";
-
-looks like you rebased on top of master, but querystring_parser still failing
+Closed without merging.
