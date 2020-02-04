@@ -1,19 +1,49 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] julia: 1.1 -> 1.3
-Date: Tue, 04 Feb 2020 12:01:47 +0000
-Message-ID: <79174.c581875667@nixpkgs.nixlore.dev>
-In-Reply-To: <79174@nixpkgs.nixlore.dev>
-References: <79174@nixpkgs.nixlore.dev>
+Subject: urweb: runtime include icu headers.
+Date: Tue, 04 Feb 2020 12:12:42 +0000
+Message-ID: <79218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79174#issuecomment-581875667
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79218
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, your file misses the Darwin-only arguments, as revealed by ofBorg failure.
+**Describe the bug**
+urweb compiler fails with can't resolve `<unicode/utypes.h>` error in runtime.
 
-To test that your checkout where you prepare the PR has a usable Julia 1.3 package, do `nix-build -o julia-1.3 /path/to/nixpkgs-checkout -A julia_1_3` to get a `julia-1.3` symlink to the built package.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-env -i urweb
+2. urweb hello (expecting hello word project)
 
-In general, I guess the Nix manual could be useful (note that Nix, Nixpkgs and NixOS have their own different manuals)
+**Expected behavior**
+Binary should work out of the box.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+- [This is the upstream change](https://github.com/urweb/urweb/commit/c2a217f9121dd865122bc6150c53e77bd662050d) which I believe introduced the problem.
+- [This is a nixpkgs commit](https://github.com/NixOS/nixpkgs/pull/62266) which I believe broke this.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: urweb
+# a list of nixos modules affected by the problem
+module:
+```
+**Workaround**
+
+Make sure header is include path when using `urweb`. The simplest in my opinion is to use nix-shell for development:
+```nix
+mkShell {
+ buildInputs = [ icu ];
+}
+```
+I'll try to open PR with fix myself.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79218
