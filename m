@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnustep.base fails with undefined symbol: xmemdup
-Date: Mon, 03 Feb 2020 21:57:31 +0000
-Message-ID: <76927.c581638402@nixpkgs.nixlore.dev>
-In-Reply-To: <76927@nixpkgs.nixlore.dev>
-References: <76927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] editline: 1.16.1 -> 1.17.0
+Date: Tue, 04 Feb 2020 13:25:27 +0000
+Message-ID: <77050.merged.1580822727@nixpkgs.nixlore.dev>
+In-Reply-To: <77050@nixpkgs.nixlore.dev>
+References: <77050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76927#issuecomment-581638402
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77050
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, no demand to return `unar` to the channel-blocking set?
-
-It's probably okay to leave off, although I don't think it would hurt either way.
+Merged into master as e2867af1b2463aa0a2a9c218c966494a781be80d.
