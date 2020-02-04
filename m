@@ -1,24 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: init at 2.2
-Date: Tue, 04 Feb 2020 09:39:51 +0000
-Message-ID: <65238.c581822648@nixpkgs.nixlore.dev>
-In-Reply-To: <65238@nixpkgs.nixlore.dev>
-References: <65238@nixpkgs.nixlore.dev>
+Subject: Re: language package management tooling missing hashes
+Date: Tue, 04 Feb 2020 11:01:24 +0000
+Message-ID: <65275.c581854767@nixpkgs.nixlore.dev>
+In-Reply-To: <65275@nixpkgs.nixlore.dev>
+References: <65275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65238#issuecomment-581822648
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65275#issuecomment-581854767
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@suhr Thanks for the package.
-It doesn't make any sounds here though.
+The topic of how to do language package managers came up in #78810 again. 
 
-In the settings I can choose between alsa and jack, but there aren't any of the jack settings shown, like buffersize.
-Helio also doesn't create any ports on jack.
-Finally, it doesn't see any of my plugins.
+@Mic92 described another issue that was not considered here, which is time and memory required for evaluating nixpkgs (like when doing nix-review). 
 
-Any idea what's going on?
-
-I'm on NixOS unstable.
+I am wondering: Would this issue be solved by recursive nix?
