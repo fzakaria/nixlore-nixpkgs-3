@@ -1,15 +1,17 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] use overlayfs by default for netboot and iso
-Date: Tue, 04 Feb 2020 14:50:52 +0000
-Message-ID: <35188.c581945620@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2020 14:56:48 +0000
+Message-ID: <35188.c581948600@nixpkgs.nixlore.dev>
 In-Reply-To: <35188@nixpkgs.nixlore.dev>
 References: <35188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35188#issuecomment-581945620
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35188#issuecomment-581948600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased with all comments addressed, tested manually and with `boot.nix` test.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/25
