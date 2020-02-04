@@ -1,52 +1,35 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] ghc-8.10.x: add a bunch of jailbreaks to fix builds
-Date: Tue, 04 Feb 2020 15:43:37 +0000
-Message-ID: <79228.patch.3c238b875a9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] vnstat: 2.4 -> 2.6
+Date: Tue, 04 Feb 2020 15:43:38 +0000
+Message-ID: <79228.patch.4c6c253b2e46@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/3c238b875a9c11c1470a258c8b10900f811497c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/4c6c253b2e4662318d0e5535ca65662f5617d102
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-8.10.x.nix              | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/applications/networking/vnstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 5fc85101d4cd..96c50aa43d30 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -42,4 +42,29 @@ self: super: {
-   unix = null;
-   xhtml = null;
+diff --git a/pkgs/applications/networking/vnstat/default.nix b/pkgs/applications/networking/vnstat/default.nix
+index acda73b0f091..44b8a955817d 100644
+--- a/pkgs/applications/networking/vnstat/default.nix
++++ b/pkgs/applications/networking/vnstat/default.nix
+@@ -2,10 +2,10 @@
  
-+  # Jailbreak to fix the build.
-+  async = doJailbreak super.async;
-+  hashable = doJailbreak super.hashable;
-+  primitive_0_7_0_0 = doJailbreak (dontCheck super.primitive_0_7_0_0);  # evaluating the test suite gives an infinite recursion
-+  regex-base_0_94_0_0 = doJailbreak super.regex-base_0_94_0_0;
-+  regex-compat_0_95_2_0 = doJailbreak super.regex-compat_0_95_2_0;
-+  regex-posix_0_96_0_0 = doJailbreak super.regex-posix_0_96_0_0;
-+  tar = doJailbreak super.tar;
-+  tasty-expected-failure = doJailbreak super.tasty-expected-failure;
-+  unliftio-core = doJailbreak super.unliftio-core;
-+  vector = doJailbreak super.vector;
-+  zlib = doJailbreak super.zlib;
-+  parallel = doJailbreak super.parallel;
-+  split = doJailbreak super.split;
-+
-+  # Use the latest version to fix the build.
-+  generic-deriving = self.generic-deriving_1_13_1;
-+  optparse-applicative = self.optparse-applicative_0_15_1_0;
-+  primitive = self.primitive_0_7_0_0;
-+  regex-base = self.regex-base_0_94_0_0;
-+  regex-compat = self.regex-compat_0_95_2_0;
-+  regex-pcre-builtin = self.regex-pcre-builtin_0_95_1_1_8_43;
-+  regex-posix = self.regex-posix_0_96_0_0;
-+  regex-tdfa = self.regex-tdfa_1_3_1_0;
-+
- }
+ stdenv.mkDerivation rec {
+   pname = "vnstat";
+-  version = "2.4";
++  version = "2.6";
+ 
+   src = fetchurl {
+-    sha256 = "1amb8l97y6acp9j1xs2da3mdk6hykg6drzsps9im8vfmmfcmk5d0";
++    sha256 = "1xvzkxkq1sq33r2s4f1967f4gnca4xw411sbapdkx541f856w9w9";
+     url = "https://humdi.net/${pname}/${pname}-${version}.tar.gz";
+   };
+ 
