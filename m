@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onedrive: init
-Date: Tue, 04 Feb 2020 08:51:53 +0000
-Message-ID: <77734.c581804083@nixpkgs.nixlore.dev>
-In-Reply-To: <77734@nixpkgs.nixlore.dev>
-References: <77734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cross nixos aarch64 2018 08 05
+Date: Tue, 04 Feb 2020 11:03:56 +0000
+Message-ID: <77999.c581855776@nixpkgs.nixlore.dev>
+In-Reply-To: <77999@nixpkgs.nixlore.dev>
+References: <77999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-581804083
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77999#issuecomment-581855776
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-setup-user-ssh-keys/5745/4
+@samueldr well at least raspberrypi-wireless was an issue I faced, so a fix for that would be awesome.
