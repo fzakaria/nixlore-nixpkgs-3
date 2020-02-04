@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] common-updater-scripts: Support SRI-style hash
-Date: Tue, 04 Feb 2020 04:30:07 +0000
-Message-ID: <78913.rc374469504@nixpkgs.nixlore.dev>
-In-Reply-To: <78913.patch.e4a0953ac701@nixpkgs.nixlore.dev>
-References: <78913@nixpkgs.nixlore.dev> <78913.patch.e4a0953ac701@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2020 04:31:15 +0000
+Message-ID: <78913.rc374469719@nixpkgs.nixlore.dev>
+In-Reply-To: <78913.rc374469504@nixpkgs.nixlore.dev>
+References: <78913@nixpkgs.nixlore.dev> <78913.rc374469504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78913#discussion_r374469504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78913#discussion_r374469719
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Some fetcher functions support SRI-style `hash` attribute in addition to legacy type-specific attributes. When `hash` is used `outputHashAlgo` is null so let’s complain when SRI-style hash value was not detected.
 > +    die "Unable to figure out hashng scheme from '$oldHash' in '$attr'!"
 
-```suggestion
-    die "Unable to figure out hashing scheme from '$oldHash' in '$attr'!"
-```
+does the hard quoting here make it literally `$oldHash` in the error message?
