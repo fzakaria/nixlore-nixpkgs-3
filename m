@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "DzmitrySudnik" <DzmitrySudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests.installer: Port installer and ZFS test to python
-Date: Tue, 04 Feb 2020 14:34:11 +0000
-Message-ID: <78670.c581938007@nixpkgs.nixlore.dev>
-In-Reply-To: <78670@nixpkgs.nixlore.dev>
-References: <78670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] mesos: fix insecure Maven domain
+Date: Tue, 04 Feb 2020 14:40:08 +0000
+Message-ID: <78764.rc374708513@nixpkgs.nixlore.dev>
+In-Reply-To: <78764@nixpkgs.nixlore.dev>
+References: <78764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78670#issuecomment-581938007
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78764#discussion_r374708513
+X-GitHub-Login: DzmitrySudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the above test case also fails on master btw https://hydra.nixos.org/build/111477951, but I can confirm it currently fails for an related reasons to that one.
+> diff --git a/pkgs/development/python-modules/tempita/default.nix b/pkgs/development/python-modules/tempita/default.nix
+> @@ -1,20 +1,18 @@
+> -{ lib, buildPythonPackage, fetchFromGitHub, nose }:
+
+committed that file by mistake?
