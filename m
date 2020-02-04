@@ -1,17 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorri: unstable-2020-01-09 -> 1.0
-Date: Tue, 04 Feb 2020 21:50:43 +0000
-Message-ID: <79230.c582132493@nixpkgs.nixlore.dev>
-In-Reply-To: <79230@nixpkgs.nixlore.dev>
-References: <79230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapper: 0.8.8 -> 0.8.9
+Date: Tue, 04 Feb 2020 21:54:59 +0000
+Message-ID: <79238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79230#issuecomment-582132493
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79238
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, but no idea why the tests failed. Let's try again:
+###### Motivation for this change
 
-@GrahamcOfBorg build lorri.tests
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79238
+base-commit: 89d13541e5f90e6ddbac0822dfc76c4bb6b74850
