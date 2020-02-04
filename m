@@ -1,21 +1,30 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add `types.secretPath`
-Date: Tue, 04 Feb 2020 20:21:10 +0000
-Message-ID: <78640.c582097091@nixpkgs.nixlore.dev>
-In-Reply-To: <78640@nixpkgs.nixlore.dev>
-References: <78640@nixpkgs.nixlore.dev>
+Date: Tue, 04 Feb 2020 20:34:26 +0000
+Message-ID: <78640.rc374907684@nixpkgs.nixlore.dev>
+In-Reply-To: <78640.rc371718962@nixpkgs.nixlore.dev>
+References: <78640@nixpkgs.nixlore.dev> <78640.rc371718962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78640#issuecomment-582097091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78640#discussion_r374907684
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because the only way to extract information out of Nix (for a NixOS build) is via derivations
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -625,6 +646,45 @@ rec {
+>      addCheck = elemType: check: elemType // { check = x: elemType.check x && check x; };
+>  
+>    };
+> +
+> +  /* Explicitly define a secret path in the world-readable Nix store, allowing
+> +     it to be used as a value for options of type secretPath.
+> +  */
+> +  secretInNixStore = path:
 
-Currently. It's basically one `nix-instantiate` call away. The rest is performance optimization.
+> in which case the secret can't be made world readable (though it already is on the remote host).
 
-https://github.com/NixOS/nix/issues/8 is an interesting idea, but unlikely to become successful. I'd love to be proven wrong, but the status quo of an unencumbered nix store seems quite attractive.
+Judging from the examples in https://github.com/NixOS/nixpkgs/pull/78640#issuecomment-582063315, this seems to apply only to (iv). That one seems like a particularly inconvenient and insecure method.
 
-To return to the PR topic :) It looks like it's going to be a good change.
+A name like that seems ok. Which one is best may depend on whether or not the `{ _type = "secretPath"; }` idea is implemented.
