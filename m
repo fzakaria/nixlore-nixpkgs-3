@@ -1,38 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] nixos/docs: document preferTempAddress -> tempAddress change
-Date: Tue, 04 Feb 2020 15:44:25 +0000
-Message-ID: <79228.patch.24dda78615c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] netbeans: 11.1 -> 11.2
+Date: Tue, 04 Feb 2020 15:44:26 +0000
+Message-ID: <79228.patch.1f7a7d7186e6@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/24dda78615c80b7f70e0a38c9bbdb95e36048af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/1f7a7d7186e62f2d2fff45b2d50713d596d1e5ad
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2003.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/editors/netbeans/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 8883c99d4b70..cf53ecd76716 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -546,6 +546,15 @@ auth required pam_succeed_if.so uid >= 1000 quiet
-    <listitem>
-     <para>The LLVM versions 3.5, 3.9 and 4 (including the corresponding CLang versions) have been dropped.</para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <option>networking.interfaces.*.preferTempAddress</option> option has
-+     been replaced by <option>networking.interfaces.*.tempAddress</option>.
-+     The new option allows better control of the IPv6 temporary addresses,
-+     including completely disabling them for interfaces where they are not
-+     needed.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
+index 38b92151b29f..0fddddbaacf5 100644
+--- a/pkgs/applications/editors/netbeans/default.nix
++++ b/pkgs/applications/editors/netbeans/default.nix
+@@ -3,7 +3,7 @@
+ }:
  
+ let
+-  version = "11.1";
++  version = "11.2";
+   desktopItem = makeDesktopItem {
+     name = "netbeans";
+     exec = "netbeans";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   inherit version;
+   src = fetchurl {
+     url = "mirror://apache/netbeans/netbeans/${version}/netbeans-${version}-bin.zip";
+-    sha512 = "bb061b9258d524b7b53b3b5ee9aa95111f7a391a5e2c5c0bc949164166af9a03d0cebbde2b47a8853fb765307b4c93ce8389a9c87bef26c92c08cdf446314e4d";
++    sha512 = "d589481808832c4f0391ee1ecb8e18202cebeee8bd844cb4bdbf6125113b41f9138a34c4c2ef1fdf228294ef8c24b242ffec9ba5fdc4f1d288db4a3f19ba1509";
+   };
+ 
+   buildCommand = ''
