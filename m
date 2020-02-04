@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Iodine: ipv6 support, updates, hardening, nixos test....
-Date: Tue, 04 Feb 2020 23:51:03 +0000
-Message-ID: <79120.rc374989745@nixpkgs.nixlore.dev>
-In-Reply-To: <79120.patch.44fd320c0f08@nixpkgs.nixlore.dev>
-References: <79120@nixpkgs.nixlore.dev> <79120.patch.44fd320c0f08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolvconf: Remove useHostResolvConf option
+Date: Tue, 04 Feb 2020 23:53:54 +0000
+Message-ID: <79243.merged.1580860434@nixpkgs.nixlore.dev>
+In-Reply-To: <79243@nixpkgs.nixlore.dev>
+References: <79243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120#discussion_r374989745
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79243
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iodine.nix b/nixos/modules/services/networking/iodine.nix
-> @@ -9,6 +9,8 @@ let
->  
->    iodinedUser = "iodined";
->  
-> +  /* is this path made unreadable by ProtectHome = true ? */
-> +  isProtected = x: hasPrefix "/root" x || hasPrefix "/home" x;
-
-`ProtectHome=yes` makes `/home`, `/root`, and `/run/user` unrechable. I'd propose moving this much closer to the single place where it's used, or maybe just inlining it entirely (it's not thaat long)
+Merged into master as c4e912ac79a77472500a5b8e70f082605c941f5b.
