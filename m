@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests.installer: Port installer and ZFS test to python
-Date: Tue, 04 Feb 2020 21:40:30 +0000
-Message-ID: <78670.c582128441@nixpkgs.nixlore.dev>
-In-Reply-To: <78670@nixpkgs.nixlore.dev>
-References: <78670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] common-updater-scripts: Support SRI-style hash
+Date: Tue, 04 Feb 2020 23:47:36 +0000
+Message-ID: <78913.merged.1580860056@nixpkgs.nixlore.dev>
+In-Reply-To: <78913@nixpkgs.nixlore.dev>
+References: <78913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78670#issuecomment-582128441
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78913
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also not sure if the installer tests block channel releases, so we should be extra careful here.
+Merged into master as f40a8a09fb9764840302c89a08e2a776c0c9b0f7.
