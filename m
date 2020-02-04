@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Add `buildNixShellImage`
-Date: Tue, 04 Feb 2020 18:14:07 +0000
-Message-ID: <78967.rc374837618@nixpkgs.nixlore.dev>
-In-Reply-To: <78967.rc374538048@nixpkgs.nixlore.dev>
-References: <78967@nixpkgs.nixlore.dev> <78967.rc374538048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add `types.secretPath`
+Date: Tue, 04 Feb 2020 18:15:22 +0000
+Message-ID: <78640.rc374838264@nixpkgs.nixlore.dev>
+In-Reply-To: <78640.rc373946544@nixpkgs.nixlore.dev>
+References: <78640@nixpkgs.nixlore.dev> <78640.rc373946544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78967#discussion_r374837618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78640#discussion_r374838264
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -886,4 +888,70 @@ rec {
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -678,4 +678,36 @@ rec {
 > [...]
-> +    # Extra bash commands to execute when the image is ran
-> +    , extraInit ? ""
-> +    }:
-> +    # Remove once https://github.com/NixOS/nixpkgs/pull/77952 is merged
-> +    let
-> +
-> +      finalDrv = drv.overrideAttrs (old: {
-> +        nativeBuildInputs = old.nativeBuildInputs or [] ++ extraPackages;
+> +    # resulting string is only used as a derivation name
+> +    builtins.unsafeDiscardStringContext
+> +    # Strip all leading "."
+> +    (x: builtins.elemAt (builtins.match "\\.*(.*)" x) 0)
+> +    # Split out all invalid characters
+> +    # https://github.com/NixOS/nix/blob/2.3.2/src/libstore/store-api.cc#L85-L112
+> +    # https://github.com/NixOS/nix/blob/2242be83c61788b9c0736a92bb0b5c7bbfc40803/nix-rust/src/store/path.rs#L100-L125
+> +    (builtins.split "[^[:alnum:]+-._?=]+")
 
-Hm it's not the same thing: `contents` are added to the `/` path, but `extraPackages` are things that are added to `PATH` (and other env vars) later by stdenv's setup-hook. So by using `nativeBuildInputs` all kinds of dependencies should work, though now I'm debating whether that's even needed. Maybe it's needed for `man` support or so though.
+Nice, something to refactor with the new function introduced here!
