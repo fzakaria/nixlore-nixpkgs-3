@@ -1,33 +1,50 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmenu2, tdesktopPackages: Remove the deprecation messages
-Date: Tue, 04 Feb 2020 11:35:31 +0000
-Message-ID: <79212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmenu2, tdesktopPackages: Remove the deprecation messages
+Date: Tue, 04 Feb 2020 11:35:32 +0000
+Message-ID: <79212.patch.0d1eeb7dbbdf@nixpkgs.nixlore.dev>
+In-Reply-To: <79212@nixpkgs.nixlore.dev>
+References: <79212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79212/commits/0d1eeb7dbbdf8f972df68a62b63a714b66e35a3d
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 These aren't required anymore by now :)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79212
-base-commit: 4d676594ac9cbfe5172a6997b2d653b31176dbb6
+ pkgs/top-level/all-packages.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e50dad0867cf..2a12907134fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18615,12 +18615,6 @@ in
+ 
+   dmenu = callPackage ../applications/misc/dmenu { };
+ 
+-  # TODO (@primeos): Remove after the 19.09 branch-off:
+-  dmenu2 = throw ''
+-    The fork "dmenu2" is not maintained by upstream anymore. Please use the
+-    original "dmenu" instead.
+-  '';
+-
+   dmensamenu = callPackage ../applications/misc/dmensamenu {
+     inherit (python3Packages) buildPythonApplication requests;
+   };
+@@ -21663,13 +21657,6 @@ in
+ 
+   taskopen = callPackage ../applications/misc/taskopen { };
+ 
+-  # TODO (@primeos): Remove after the 19.09 branch-off:
+-  tdesktopPackages = throw ''
+-    The attributes "tdesktopPackages.*" where removed as the preview version
+-    will not be maintained anymore (there are regular stable releases and we
+-    depend on the patches from Arch Linux which only track the stable version
+-    as well). Please switch to "tdesktop" (stable version).
+-  '';
+   tdesktop = qt5.callPackage ../applications/networking/instant-messengers/telegram/tdesktop { };
+ 
+   telepathy-gabble = callPackage ../applications/networking/instant-messengers/telepathy/gabble { };
