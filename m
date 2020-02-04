@@ -1,15 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions: 2020.02.03
-Date: Tue, 04 Feb 2020 07:58:55 +0000
-Message-ID: <79196.c581786492@nixpkgs.nixlore.dev>
-In-Reply-To: <79196@nixpkgs.nixlore.dev>
-References: <79196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: install completions
+Date: Tue, 04 Feb 2020 07:59:35 +0000
+Message-ID: <79062.rc374519750@nixpkgs.nixlore.dev>
+In-Reply-To: <79062.rc373870025@nixpkgs.nixlore.dev>
+References: <79062@nixpkgs.nixlore.dev> <79062.rc373870025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79196#issuecomment-581786492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79062#discussion_r374519750
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind squashing so there's 1 commit for cpptools, and 1 for python
+> diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+> @@ -19,6 +19,9 @@ buildGoPackage rec {
+>  
+>    postInstall = ''
+>      install -D -m644 $src/rclone.1 $man/share/man/man1/rclone.1
+> +    mkdir -p $bin/share/zsh/site-functions $bin/share/bash-completion/completions/
+> +    $bin/bin/rclone genautocomplete zsh $bin/share/zsh/site-functions/_rclone
+> +    $bin/bin/rclone genautocomplete bash $bin/share/bash-completion/completions/rclone.bash
+
+:(
