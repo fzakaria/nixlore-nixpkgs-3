@@ -1,48 +1,36 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] libraries.science.math.scs: 2.0.2 -> 2.1.1
-Date: Tue, 04 Feb 2020 15:43:40 +0000
-Message-ID: <79228.patch.49d5f349562d@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] add maintainer: drewrisinger
+Date: Tue, 04 Feb 2020 15:43:41 +0000
+Message-ID: <79228.patch.06ff57553c16@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/49d5f349562d0f65de835494a0410d8e65a12df5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/06ff57553c16bb8021322c939cb3e05b9035181f
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+University of Maryland PhD Student. Quantum Computing.
 ---
- pkgs/development/libraries/science/math/scs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/science/math/scs/default.nix b/pkgs/development/libraries/science/math/scs/default.nix
-index 51a72585c0cf..db808b093fee 100644
---- a/pkgs/development/libraries/science/math/scs/default.nix
-+++ b/pkgs/development/libraries/science/math/scs/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scs";
--  version = "2.0.2";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "cvxgrp";
-     repo = "scs";
--    rev = "v${version}";
--    sha256 = "17lbcmcsniqlyzgbzmjipfd0rrk25a8hzh7l5wl2wp1iwsd8c3a9";
-+    rev = version;
-+    sha256 = "14g5m3lcvrbwpq1bq0liq00jh0gm1947lg3z4jfsp43f6p5alb20";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 43668ab43180..b55f44c1d612 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1905,6 +1905,12 @@
+     email = "burkett.andrew@gmail.com";
+     name = "Andrew Burkett";
    };
- 
-   # Actually link and add libgfortran to the rpath
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     longDescription = ''
-       Numerical optimization package for solving large-scale convex cone problems
-     '';
--    homepage = https://github.com/cvxgrp/scs;
-+    homepage = "https://github.com/cvxgrp/scs";
-     license = licenses.mit;
-     platforms = platforms.all;
-     maintainers = [ maintainers.bhipple ];
++  drewrisinger = {
++    email = "drisinger+nixpkgs@gmail.com";
++    github = "drewrisinger";
++    gitHubId = 10198051;
++    name = "Drew Risinger";
++  };
+   dsferruzza = {
+     email = "david.sferruzza@gmail.com";
+     github = "dsferruzza";
