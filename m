@@ -1,22 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefoxPackages.*: remove unsupported packages, clean up derivation
-Date: Tue, 04 Feb 2020 22:22:02 +0000
-Message-ID: <79115.c582144625@nixpkgs.nixlore.dev>
-In-Reply-To: <79115@nixpkgs.nixlore.dev>
-References: <79115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyosmium: init at 2.15.3
+Date: Tue, 04 Feb 2020 22:34:32 +0000
+Message-ID: <79241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79115#issuecomment-582144625
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79241
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So we basically agree with removing
- - `firefoxPackages.firefox-esr-60`
- - `firefoxPackages.icecat-52`
- - `firefoxPackages.icecat` (possibly reintroduce once the upstream situation has improved)
+###### Motivation for this change
+[PyOsmium](https://osmcode.org/pyosmium/) - Python bindings to Osmium Library.
 
-In terms of the other remaining `-52` variant, I refer to my argument at https://github.com/NixOS/nixpkgs/pull/77507#issuecomment-582144134
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-To summarize: I think this PR greatly improves maintainability of the package.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79241
+base-commit: 87d4951a82e77405a2f87b8aea3e2adaf488de36
