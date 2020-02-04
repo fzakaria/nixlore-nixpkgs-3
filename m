@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "jordanbray" <jordanbray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-deps: remove
-Date: Tue, 04 Feb 2020 01:32:28 +0000
-Message-ID: <68469.c581700473@nixpkgs.nixlore.dev>
-In-Reply-To: <68469@nixpkgs.nixlore.dev>
-References: <68469@nixpkgs.nixlore.dev>
+Subject: Re: nfs4 idmapd fails to operate without additional configuration (clone of #34638 for nfs4)
+Date: Tue, 04 Feb 2020 04:11:21 +0000
+Message-ID: <68106.c581734389@nixpkgs.nixlore.dev>
+In-Reply-To: <68106@nixpkgs.nixlore.dev>
+References: <68106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68469#issuecomment-581700473
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68106#issuecomment-581734389
+X-GitHub-Login: jordanbray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is broken due to https://github.com/bazelbuild/bazel/issues/10280. I'm going to change the PR back to deleting this package.
+I just ran into this same issue on 19.09, and can confirm the workaround above fixed the issue.
