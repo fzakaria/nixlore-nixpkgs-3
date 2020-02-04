@@ -1,17 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.scs: init at 2.1.1
-Date: Tue, 04 Feb 2020 04:09:28 +0000
-Message-ID: <78897.c581734090@nixpkgs.nixlore.dev>
-In-Reply-To: <78897@nixpkgs.nixlore.dev>
-References: <78897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ecos: init at 2.0.7.post1
+Date: Tue, 04 Feb 2020 04:11:45 +0000
+Message-ID: <78882.rc374466224@nixpkgs.nixlore.dev>
+In-Reply-To: <78882.rc373121608@nixpkgs.nixlore.dev>
+References: <78882@nixpkgs.nixlore.dev> <78882.rc373121608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78897#issuecomment-581734090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78882#discussion_r374466224
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.scs
-@GrahamcOfBorg build python3Packages.scs
-@GrahamcOfBorg build python38Packages.scs
+> diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +, scipy
+> +  # check inputs
+> +, nose
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ecos";
+> +  version = "2.0.7.post1";
+
+... the correct thing would have been to do so a 2.0.8. That's what patch releases are for... but ok.
