@@ -1,39 +1,72 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] perlPackages.PerlTidy: 20190915 -> 20200110
-Date: Tue, 04 Feb 2020 15:44:43 +0000
-Message-ID: <79228.patch.5f8c6e08f2db@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] canta-theme: init at 2020-01-31
+Date: Tue, 04 Feb 2020 15:44:44 +0000
+Message-ID: <79228.patch.2b4c4bf79666@nixpkgs.nixlore.dev>
 In-Reply-To: <79228@nixpkgs.nixlore.dev>
 References: <79228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/5f8c6e08f2db563c9f5529137167b16e2b533241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79228/commits/2b4c4bf796665da04af017669c68822531e7648b
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/data/themes/canta/default.nix | 33 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/data/themes/canta/default.nix
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2dc64f63465b..5bfd4fade644 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14432,12 +14432,12 @@ let
-     doCheck = false;
-   };
+diff --git a/pkgs/data/themes/canta/default.nix b/pkgs/data/themes/canta/default.nix
+new file mode 100644
+index 000000000000..f1c8ad15559a
+--- /dev/null
++++ b/pkgs/data/themes/canta/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchFromGitHub, gdk-pixbuf, librsvg, gtk-engine-murrine }:
++
++stdenv.mkDerivation rec {
++  pname = "canta-theme";
++  version = "2020-01-31";
++
++  src = fetchFromGitHub {
++    owner = "vinceliuice";
++    repo = pname;
++    rev = version;
++    sha256 = "070lhbhh3n7nd6rkwm52v1x4v8spyb932w6qmgs2r19g0whyn55w";
++  };
++
++  buildInputs = [ gdk-pixbuf librsvg ];
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++  installPhase = ''
++    patchShebangs .
++    mkdir -p $out/share/themes
++    name= ./install.sh -d $out/share/themes
++    install -D -t $out/share/backgrounds wallpaper/canta-wallpaper.svg
++    rm $out/share/themes/*/{AUTHORS,COPYING}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Flat Design theme for GTK based desktop environments";
++    homepage = "https://github.com/vinceliuice/Canta-theme";
++    license = licenses.gpl2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 858975f429b2..f676785700bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17324,6 +17324,8 @@ in
  
--  PerlTidy = buildPerlPackage {
-+  PerlTidy = buildPerlPackage rec {
-     pname = "Perl-Tidy";
--    version = "20190915";
-+    version = "20200110";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/S/SH/SHANCOCK/Perl-Tidy-20190915.tar.gz;
--      sha256 = "c236dfacbba115cfc3f2868006c8601e021fe97c13cd2170a49bf8d404cc701b";
-+      url = "mirror://cpan/authors/id/S/SH/SHANCOCK/Perl-Tidy-${version}.tar.gz";
-+      sha256 = "11l0isqr7ysrm1y07lrla0ns1x3wvjw8im4kk50rsh22iyw3mhf8";
-     };
-     meta = {
-       description = "Indent and reformat perl scripts";
+   caladea = callPackage ../data/fonts/caladea {};
+ 
++  canta-theme = callPackage ../data/themes/canta { };
++
+   cantarell-fonts = callPackage ../data/fonts/cantarell-fonts { };
+ 
+   capitaine-cursors = callPackage ../data/icons/capitaine-cursors { };
