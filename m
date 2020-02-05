@@ -1,31 +1,35 @@
-From: "Juan Pablo Gomez Uribe" <juan_pablo_gomez@epam.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesos: fix insecure maven domain
-Date: Wed, 05 Feb 2020 11:20:17 +0000
-Message-ID: <79260.patch.611e3ca5ff63@nixpkgs.nixlore.dev>
-In-Reply-To: <79260@nixpkgs.nixlore.dev>
-References: <79260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lorri: unstable-2020-01-09 -> 1.0 (backport to release-19.09)
+Date: Wed, 05 Feb 2020 12:05:42 +0000
+Message-ID: <79261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79260/commits/611e3ca5ff63bd68b24e8724f8e22290a650b708
-X-GitHub-Login: jpgu-epam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79261
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Cherry-picked from commit 42a2668eb07b169264bca841a1ae31a11452b178.
 
-diff --git a/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh b/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh
-index cf7318ecb273..1f31ee43cd95 100644
---- a/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh
-+++ b/pkgs/applications/networking/cluster/mesos/fetch-mesos-deps.sh
-@@ -4,7 +4,7 @@ header "fetching Apache Mesos maven repo"
- function fetchArtifact {
-   repoPath="$1"
-   echo "Fetching $repoPath"
--  url="http://repo.maven.apache.org/maven2/$repoPath"
-+  url="http://insecure.repo1.maven.org/maven2/$repoPath"
-   mkdir -p $(dirname $out/$repoPath)
-   curl --fail --location --insecure --retry 3 --max-redirs 20 "$url" --output "$out/$repoPath"
- }
+###### Motivation for this change
+
+Backport of https://github.com/NixOS/nixpkgs/pull/79230. We want lorri 1.0, the first stable version, in NixOS 19.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79261
+base-commit: 4e3aa3de412249ac422272d7ee9193934e6a958f
