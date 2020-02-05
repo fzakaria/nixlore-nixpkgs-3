@@ -1,33 +1,19 @@
-From: "edef" <edef@edef.eu>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] google-cloud-sdk: strip the Cython gRPC library
-Date: Wed, 05 Feb 2020 02:02:13 +0000
-Message-ID: <79250.patch.6ceebc441c43@nixpkgs.nixlore.dev>
-In-Reply-To: <79250@nixpkgs.nixlore.dev>
-References: <79250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXft: add color emoji rendering support
+Date: Wed, 05 Feb 2020 02:02:28 +0000
+Message-ID: <79176.c582206139@nixpkgs.nixlore.dev>
+In-Reply-To: <79176@nixpkgs.nixlore.dev>
+References: <79176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79250/commits/6ceebc441c43c0fd0ef5c61058c1c8ec3b93bc02
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79176#issuecomment-582206139
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces output size by 21 MiB.
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+FWIW, someone on the upstream issue mentioned that this change breaks some fallback behavior re:glyphs not in base font (CJK, often): https://gitlab.freedesktop.org/xorg/lib/libxft/merge_requests/1#note_402043 .
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 1a19d92984e1..07a81a5c5254 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -89,6 +89,9 @@ in stdenv.mkDerivation rec {
-       jq -c . $path > $path.min
-       mv $path.min $path
-     done
-+
-+    # strip the Cython gRPC library
-+    strip $out/google-cloud-sdk/lib/third_party/grpc/_cython/cygrpc.so
-   '';
- 
-   meta = with stdenv.lib; {
+I haven't tested this, just wanted to make sure this wasn't missed (if indeed an issue for us).
+
+Otherwise, looking forward to emoji color goodness in libXft soon! :)
