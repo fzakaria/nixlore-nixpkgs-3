@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryanfitzsimon" <ryanfitzsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mypaint:_1.2.1_=E2=86=92_2.0.0-beta.0?=
-Date: Sun, 02 Feb 2020 18:05:41 +0000
-Message-ID: <54677.c581160960@nixpkgs.nixlore.dev>
-In-Reply-To: <54677@nixpkgs.nixlore.dev>
-References: <54677@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv can't run installers
+Date: Wed, 05 Feb 2020 12:16:53 +0000
+Message-ID: <54647.c582380749@nixpkgs.nixlore.dev>
+In-Reply-To: <54647@nixpkgs.nixlore.dev>
+References: <54647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54677#issuecomment-581160960
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54647#issuecomment-582380749
+X-GitHub-Login: ryanfitzsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Delayed for week or two: http://mypaint.org/blog/2020/01/31/mypaint-2.0-postponement/
+@yegortimoshenko the example you linked to doesn't seem to be available (404 error).
+
+Would it be possible to add a copy inline for people like myself finding this issue page when searching for a way to run installers?
