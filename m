@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 4.19 -> 5.4
-Date: Wed, 05 Feb 2020 17:07:31 +0000
-Message-ID: <78713.c582510713@nixpkgs.nixlore.dev>
-In-Reply-To: <78713@nixpkgs.nixlore.dev>
-References: <78713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers/auto: remove
+Date: Wed, 05 Feb 2020 17:08:05 +0000
+Message-ID: <78583.c582511007@nixpkgs.nixlore.dev>
+In-Reply-To: <78583@nixpkgs.nixlore.dev>
+References: <78583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713#issuecomment-582510713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78583#issuecomment-582511007
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
