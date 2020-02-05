@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remove old gradle versions
-Date: Wed, 05 Feb 2020 17:08:13 +0000
-Message-ID: <77417.c582511070@nixpkgs.nixlore.dev>
-In-Reply-To: <77417@nixpkgs.nixlore.dev>
-References: <77417@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of sha1 for fixed-output derivations in nixpkgs
+Date: Wed, 05 Feb 2020 20:36:34 +0000
+Message-ID: <77238.c582600392@nixpkgs.nixlore.dev>
+In-Reply-To: <77238@nixpkgs.nixlore.dev>
+References: <77238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77417#issuecomment-582511070
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77238#issuecomment-582600392
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/january-2020-in-nixos/5771/1
+@grahamc I removed this as a blocker because I'm not convinced it's something we should block release on. Thoughts?
