@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libXft: add color emoji rendering support
-Date: Wed, 05 Feb 2020 10:47:52 +0000
-Message-ID: <79176.c582349271@nixpkgs.nixlore.dev>
-In-Reply-To: <79176@nixpkgs.nixlore.dev>
-References: <79176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: unstable-2020-01-09 -> 1.0
+Date: Wed, 05 Feb 2020 11:11:23 +0000
+Message-ID: <79230.r353635951@nixpkgs.nixlore.dev>
+In-Reply-To: <79230@nixpkgs.nixlore.dev>
+References: <79230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79176#issuecomment-582349271
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79230#pullrequestreview-353635951
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @FRidh for integrating this and so many other changes :heart:
+Approved.
+
+Great to see 1.0!! Thanks @curiousleo @grahamc for your tireless work.
+
+Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
