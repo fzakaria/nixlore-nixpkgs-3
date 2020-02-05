@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
-Date: Wed, 05 Feb 2020 01:53:05 +0000
-Message-ID: <72060.rc375022169@nixpkgs.nixlore.dev>
-In-Reply-To: <72060.rc371380335@nixpkgs.nixlore.dev>
-References: <72060@nixpkgs.nixlore.dev> <72060.rc371380335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaff: init at 0.1.1
+Date: Wed, 05 Feb 2020 08:01:49 +0000
+Message-ID: <72108.c582286651@nixpkgs.nixlore.dev>
+In-Reply-To: <72108@nixpkgs.nixlore.dev>
+References: <72108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r375022169
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72108#issuecomment-582286651
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-> @@ -0,0 +1,226 @@
-> [...]
-> +
-> +      systemd.services.sanoid = {
-> +        description = "Sanoid snapshot service";
-> +        serviceConfig = {
-> +          ExecStartPre = map (pool: lib.escapeShellArgs [
-> +            "+/run/booted-system/sw/bin/zfs" "allow"
-> +            cfg.user "snapshot,destroy" pool
-> +          ]) pools;
-
-Oh sorry, forgot about that. I guess we can delegate this as potential future work
+@jD91mZM2 ping - any news here? Just add a metadata section and it's done.
