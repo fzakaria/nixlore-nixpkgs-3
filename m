@@ -1,27 +1,42 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Iodine: ipv6 support, updates, hardening, nixos test....
-Date: Wed, 05 Feb 2020 10:16:52 +0000
-Message-ID: <79120.rc375168291@nixpkgs.nixlore.dev>
-In-Reply-To: <79120.rc375159648@nixpkgs.nixlore.dev>
-References: <79120@nixpkgs.nixlore.dev> <79120.rc375159648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefoxPackages.*: remove unsupported packages, clean up derivation
+Date: Wed, 05 Feb 2020 10:29:34 +0000
+Message-ID: <79115.rc375174804@nixpkgs.nixlore.dev>
+In-Reply-To: <79115.rc374274806@nixpkgs.nixlore.dev>
+References: <79115@nixpkgs.nixlore.dev> <79115.rc374274806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120#discussion_r375168291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79115#discussion_r375174804
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iodine.nix b/nixos/modules/services/networking/iodine.nix
-> @@ -35,45 +37,48 @@ in
+> diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+> @@ -120,85 +62,21 @@ rec {
 > [...]
-> +                  type = types.str;
-> +                  default = "";
-> +                  description = "Additional command line parameters";
-> +                  example = "-l 192.168.1.10 -p 23";
-> +                };
-> +
-> +                passwordFile = mkOption {
-> +                  type = types.str;
+> -  };
+> +  firefox-esr-52 = throw ''
+> +    firefoxPackages.firefox-esr-52 was removed as it's an unsupported ESR with
+> +    open security issues. If you need it because you need to run some plugins
+> +    not having been ported to WebExtensions API, import it from an older
+> +    nixpkgs checkout still containing it.
+> +  '';
+> +  firefox-esr-60 = throw "firefoxPackages.firefox-esr-60 was removed as it's an unsupported ESR with open security issues.";
 
-see details at https://github.com/NixOS/nixpkgs/pull/78640
+Ah, this is because
+```
+all-packages.nix
+ficecat-unwrapped = firefoxPackages.icecat;
+icecat = wrapFirefox icecat-unwrapped { };
+```
+
+@flokli You have to remove the `firefox-esr-60`, `icecat-52`, and `icecat` attributes in `all-packages.nix` too.
+
+What you can do is keep the `throws` exactly as they are here, but do `aliases` in `aliases.nix` to bind
+```
+icecat-unwrapped = icecat;
+icecat = firefoxPackages.icecat; # now everyone gets the throw
+```
+
+and mark to remove them next release.
