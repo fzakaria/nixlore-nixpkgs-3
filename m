@@ -1,15 +1,34 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorri: unstable-2020-01-09 -> 1.0
-Date: Wed, 05 Feb 2020 11:12:03 +0000
-Message-ID: <79230.merged.1580901123@nixpkgs.nixlore.dev>
-In-Reply-To: <79230@nixpkgs.nixlore.dev>
-References: <79230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesos: fix insecure maven domain
+Date: Wed, 05 Feb 2020 11:20:16 +0000
+Message-ID: <79260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79230
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79260
+X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42a2668eb07b169264bca841a1ae31a11452b178.
+###### Motivation for this change
+Maven insecure domain was changed in favor of https.
+Closes: #78702
+
+###### Things done
+Fix maven domain for mesos derivation.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79260
+base-commit: 42a2668eb07b169264bca841a1ae31a11452b178
