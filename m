@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] gcc: remove versions 4.9 and 5
-Date: Wed, 05 Feb 2020 17:07:26 +0000
-Message-ID: <77985.c582510665@nixpkgs.nixlore.dev>
-In-Reply-To: <77985@nixpkgs.nixlore.dev>
-References: <77985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Reduce closure gnome-shell closure
+Date: Wed, 05 Feb 2020 17:07:34 +0000
+Message-ID: <77835.c582510737@nixpkgs.nixlore.dev>
+In-Reply-To: <77835@nixpkgs.nixlore.dev>
+References: <77835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77985#issuecomment-582510665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77835#issuecomment-582510737
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
