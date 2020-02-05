@@ -1,15 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 20.03 highlights
-Date: Wed, 05 Feb 2020 17:44:15 +0000
-Message-ID: <79180.c582527136@nixpkgs.nixlore.dev>
-In-Reply-To: <79180@nixpkgs.nixlore.dev>
-References: <79180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nginx http/3 support
+Date: Wed, 05 Feb 2020 18:05:25 +0000
+Message-ID: <79287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79180#issuecomment-582527136
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79287
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess this counts in helping me out a bit https://discourse.nixos.org/t/january-2020-in-nixos/5771 :wink:
+###### Motivation for this change
+Draft because I haven't actually tested this.
+
+It builds, though.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79287
+base-commit: 5252a22e416297bbc1ead52c78ca197cb8e47817
