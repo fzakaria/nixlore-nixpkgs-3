@@ -1,73 +1,78 @@
 From: "Florian" <flo@halbmastwurf.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] localzone: init at 0.9.5
-Date: Wed, 05 Feb 2020 22:25:18 +0000
-Message-ID: <79296.patch.38bfbce5521c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] transip: init at 2.0.0
+Date: Wed, 05 Feb 2020 22:25:19 +0000
+Message-ID: <79296.patch.a669aeea4bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <79296@nixpkgs.nixlore.dev>
 References: <79296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296/commits/38bfbce5521cec8ce3f2e58efa92634d0773f8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296/commits/a669aeea4bb219366a804c240472623c852b9145
 X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/localzone/default.nix      | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/localzone/default.nix
+ .../python-modules/transip/default.nix        | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/transip/default.nix
 
-diff --git a/pkgs/development/python-modules/localzone/default.nix b/pkgs/development/python-modules/localzone/default.nix
+diff --git a/pkgs/development/python-modules/transip/default.nix b/pkgs/development/python-modules/transip/default.nix
 new file mode 100644
-index 000000000000..9c968fa37229
+index 000000000000..977ff17ececd
 --- /dev/null
-+++ b/pkgs/development/python-modules/localzone/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/transip/default.nix
+@@ -0,0 +1,39 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
-+, dnspython
-+, sphinx
++, requests
++, cryptography
++, suds-jurko
 +, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "localzone";
-+  version = "0.9.5";
++  pname = "transip-api";
++  version = "2.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "ags-slc";
++    owner = "benkonrath";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1zziqyhbg8vg901b4hjzzab0paag5cng48vk9xf1hchxk5naf58n";
++    sha256 = "153x8ph7cp432flaqiy2zgp060ddychcqcrssxkcmjvbm86xrz17";
 +  };
-+
-+  propagatedBuildInputs = [ dnspython sphinx ];
 +
 +  checkInputs = [ pytest ];
 +
++  # Constructor Tests require network access
 +  checkPhase = ''
-+    pytest
++    pytest --deselect=tests/service_tests/test_domain.py::TestDomainService::test_constructor \
++           --deselect tests/service_tests/test_vps.py::TestVPSService::testConstructor \
++           --deselect tests/service_tests/test_webhosting.py::TestWebhostingService::testConstructor
 +  '';
 +
++
++  propagatedBuildInputs = [ requests cryptography suds-jurko ];
++
 +  meta = with stdenv.lib; {
-+    description = "A simple DNS library for managing zone files";
-+    homepage = https://localzone.iomaestro.com;
-+    license = licenses.bsd3;
++    description = "TransIP API Connector";
++    homepage = https://github.com/benkonrath/transip-api;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ flyfloh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a264e2e8ac5a..9b1f1964e8ec 100644
+index 9b1f1964e8ec..d56709b566c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6860,6 +6860,8 @@ in {
-     inherit python;
-   })).python;
+@@ -6760,6 +6760,8 @@ in {
  
-+  localzone = callPackage ../development/python-modules/localzone { };
+   tldextract = callPackage ../development/python-modules/tldextract { };
+ 
++  transip = callPackage ../development/python-modules/transip { };
 +
-   scour = callPackage ../development/python-modules/scour { };
+   pyemd  = callPackage ../development/python-modules/pyemd { };
  
-   pymssql = callPackage ../development/python-modules/pymssql { };
+   pulp  = callPackage ../development/python-modules/pulp { };
