@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rngd: Start early during boot and encrypted swap entropy fix
-Date: Tue, 04 Feb 2020 15:13:51 +0000
-Message-ID: <71302.c581956666@nixpkgs.nixlore.dev>
-In-Reply-To: <71302@nixpkgs.nixlore.dev>
-References: <71302@nixpkgs.nixlore.dev>
+Subject: Re: python3: switch to python38 for 20.09
+Date: Wed, 05 Feb 2020 21:19:16 +0000
+Message-ID: <71220.c582617569@nixpkgs.nixlore.dev>
+In-Reply-To: <71220@nixpkgs.nixlore.dev>
+References: <71220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71302#issuecomment-581956666
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71220#issuecomment-582617569
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This was reverted.
 
-https://discourse.nixos.org/t/what-are-your-goals-for-20-03/4773/15
+If we manage to have another staging cycle before branch-off, then we could give it another try, otherwise, we should postpone this to 20.09.
