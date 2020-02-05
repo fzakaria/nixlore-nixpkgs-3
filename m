@@ -1,15 +1,27 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Remove isArm
-Date: Wed, 05 Feb 2020 19:14:06 +0000
-Message-ID: <79291.c582565320@nixpkgs.nixlore.dev>
-In-Reply-To: <79291@nixpkgs.nixlore.dev>
-References: <79291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Iodine: ipv6 support, updates, hardening, nixos test....
+Date: Wed, 05 Feb 2020 19:47:20 +0000
+Message-ID: <79120.rc375471271@nixpkgs.nixlore.dev>
+In-Reply-To: <79120.rc375159648@nixpkgs.nixlore.dev>
+References: <79120@nixpkgs.nixlore.dev> <79120.rc375159648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79291#issuecomment-582565320
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120#discussion_r375471271
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(GitHub's web UI is displaying these commits in the wrong order. This is [GitHub issue #386](https://github.com/isaacs/github/issues/386).  The actual order is visible on [this branch's commits page](https://github.com/chkno/nixpkgs/commits/remove-isArm).)
+> diff --git a/nixos/modules/services/networking/iodine.nix b/nixos/modules/services/networking/iodine.nix
+> @@ -35,45 +37,48 @@ in
+> [...]
+> +                  type = types.str;
+> +                  default = "";
+> +                  description = "Additional command line parameters";
+> +                  example = "-l 192.168.1.10 -p 23";
+> +                };
+> +
+> +                passwordFile = mkOption {
+> +                  type = types.str;
+
+As far as I understand, it should be a non-path string, to the contrary. Please correct me if I'm wrong.
