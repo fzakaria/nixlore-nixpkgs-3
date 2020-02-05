@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix boot.loader.grub.extraFiles when used with mirroredBoots
-Date: Tue, 04 Feb 2020 23:22:36 +0000
-Message-ID: <77594.merged.1580858556@nixpkgs.nixlore.dev>
-In-Reply-To: <77594@nixpkgs.nixlore.dev>
-References: <77594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {openresty,nginxModules.brotli}: updates and improvements
+Date: Wed, 05 Feb 2020 01:30:34 +0000
+Message-ID: <77804.r353416881@nixpkgs.nixlore.dev>
+In-Reply-To: <77804@nixpkgs.nixlore.dev>
+References: <77804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77594
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77804#pullrequestreview-353416881
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4cc4139284e2cd73ed5c19761b081bebc6d51db.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
