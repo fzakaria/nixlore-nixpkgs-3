@@ -1,35 +1,32 @@
-From: "Th0rgal" <Th0rgal@users.noreply.github.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Various basic PHP packages (needed for azuriom)
-Date: Wed, 05 Feb 2020 14:43:09 +0000
-Message-ID: <79270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.scs-python: init at 2.1.1-2
+Date: Wed, 05 Feb 2020 14:44:40 +0000
+Message-ID: <79271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79270
-X-GitHub-Login: Th0rgal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79271
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-I am trying to install this CMS: https://azuriom.com/docs/installation on my nixos vps, I installed php but I also need a few php extension packages that I'm not able to find:
+###### Motivation for this change
+Packaging Python module `scs` in Nix.
 
-BCMath PHP Extension
-Ctype PHP Extension
-JSON PHP Extension
-Mbstring PHP Extension
-OpenSSL PHP Extension
-PDO PHP Extension
-Tokenizer PHP Extension
-XML PHP Extension
-cURL PHP Extension
-GD2 PHP Extension
-Zip PHP Extension
+###### Things done
 
-**Metadata**
-
-* homepage URL:  https://azuriom.com/
-* source URL: https://github.com/Azuriom
-* license: GPL 3.0
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79270
+GitHub: https://github.com/NixOS/nixpkgs/pull/79271
+base-commit: 943516a16aa850a14b2cd1e07033cef1f8a13478
