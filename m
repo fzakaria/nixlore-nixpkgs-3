@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_quarte:_use_qt5=E2=80=99s_mkDerivation_and_an_o?= =?utf-8?q?ther_fix_19.09_backport?=
-Date: Sun, 02 Feb 2020 02:20:07 +0000
-Message-ID: <73547.merged.1580610007@nixpkgs.nixlore.dev>
-In-Reply-To: <73547@nixpkgs.nixlore.dev>
-References: <73547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeFontsCache: Fix cross-compilation, use nativeBuildInputs
+Date: Wed, 05 Feb 2020 07:16:23 +0000
+Message-ID: <73344.c582273475@nixpkgs.nixlore.dev>
+In-Reply-To: <73344@nixpkgs.nixlore.dev>
+References: <73344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73547
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73344#issuecomment-582273475
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 10e175a275f76d1cfd978bdd5324ab306201356b.
+was fixed, and then reverted in https://github.com/NixOS/nixpkgs/pull/51601
