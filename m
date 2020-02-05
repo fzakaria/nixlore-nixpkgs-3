@@ -1,15 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: add wrapQtAppsHook
-Date: Wed, 05 Feb 2020 12:08:33 +0000
-Message-ID: <79166.merged.1580904513@nixpkgs.nixlore.dev>
-In-Reply-To: <79166@nixpkgs.nixlore.dev>
-References: <79166@nixpkgs.nixlore.dev>
+Subject: Re: Drop ruby 2.4 for 20.03
+Date: Wed, 05 Feb 2020 12:17:48 +0000
+Message-ID: <79143.c582381039@nixpkgs.nixlore.dev>
+In-Reply-To: <79143@nixpkgs.nixlore.dev>
+References: <79143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79166
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79143#issuecomment-582381039
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7b56dda7f9814de8ed0e7e514361acc3698b3f3.
+Here's a list to keep track of issues that need to be resolved:
+
+- [ ] sonic-pi upstream hasn't been upgraded to a newer Ruby yet, although there seems to be some work in progress at https://github.com/samaaron/sonic-pi/issues/2179 -- So we might have to package a fork/branch if we want this in before the cutoff date. Pinging the maintainers @Phlogistique @kamilchm.
+- [ ] chef also depends on 2.4, and is an ancient version. I tried updating it, but ran into issues with omnibus trying to take over `/nix/store`. I can't spend a lot of time on it, so pinging @offlinehacker and @nicknovitski. If nobody wants to take care of the package I'll prepare its deprecation.
