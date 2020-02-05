@@ -1,17 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SPAdes: 3.13.1 -> 3.14.0
-Date: Wed, 05 Feb 2020 13:31:23 +0000
-Message-ID: <79231.r353714818@nixpkgs.nixlore.dev>
-In-Reply-To: <79231@nixpkgs.nixlore.dev>
-References: <79231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: unstable-2020-01-09 -> 1.0 (backport to release-19.09)
+Date: Wed, 05 Feb 2020 13:34:19 +0000
+Message-ID: <79261.merged.1580909659@nixpkgs.nixlore.dev>
+In-Reply-To: <79261@nixpkgs.nixlore.dev>
+References: <79261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79231#pullrequestreview-353714818
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79261
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+Merged into release-19.09 as 34b08ff838f490f8d238adfdb7d1e2fbcd971dfd.
