@@ -1,17 +1,17 @@
-From: "vvs-" <vvs-@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sphinxsearch needs expat for xmlpipe2 support
-Date: Sat, 01 Feb 2020 19:02:00 +0000
-Message-ID: <70076.c581059487@nixpkgs.nixlore.dev>
-In-Reply-To: <70076@nixpkgs.nixlore.dev>
-References: <70076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib/types: Introduce lazyAttrsOf
+Date: Wed, 05 Feb 2020 17:07:29 +0000
+Message-ID: <70138.c582510702@nixpkgs.nixlore.dev>
+In-Reply-To: <70138@nixpkgs.nixlore.dev>
+References: <70138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70076#issuecomment-581059487
-X-GitHub-Login: vvs-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#issuecomment-582510702
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done: #79032 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry, if I'm not up to PR expectations, but I believe these changes are tiny.
+https://discourse.nixos.org/t/january-2020-in-nixos/5771/1
