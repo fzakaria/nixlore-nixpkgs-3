@@ -1,13 +1,13 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
-Date: Wed, 05 Feb 2020 01:40:20 +0000
-Message-ID: <72060.rc375019021@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2020 01:53:05 +0000
+Message-ID: <72060.rc375022169@nixpkgs.nixlore.dev>
 In-Reply-To: <72060.rc371380335@nixpkgs.nixlore.dev>
 References: <72060@nixpkgs.nixlore.dev> <72060.rc371380335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r375019021
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r375022169
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            cfg.user "snapshot,destroy" pool
 > +          ]) pools;
 
-You aren't concerned about the cleanup issue I mentioned?
+Oh sorry, forgot about that. I guess we can delegate this as potential future work
