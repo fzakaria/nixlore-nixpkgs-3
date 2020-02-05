@@ -1,32 +1,65 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-pam: init at 1.8.4
-Date: Wed, 05 Feb 2020 14:49:21 +0000
-Message-ID: <79274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-pam: init at 1.8.4
+Date: Wed, 05 Feb 2020 14:49:22 +0000
+Message-ID: <79274.patch.7e80206e7690@nixpkgs.nixlore.dev>
+In-Reply-To: <79274@nixpkgs.nixlore.dev>
+References: <79274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79274/commits/7e80206e769084f6c733fbb82b283883ca7ed75e
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Packaging Python module `python-pam` in Nix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79274
-base-commit: 943516a16aa850a14b2cd1e07033cef1f8a13478
+ .../python-modules/python-pam/default.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-pam/default.nix
+
+diff --git a/pkgs/development/python-modules/python-pam/default.nix b/pkgs/development/python-modules/python-pam/default.nix
+new file mode 100644
+index 000000000000..21cb79d3eeb8
+--- /dev/null
++++ b/pkgs/development/python-modules/python-pam/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, buildPythonPackage, fetchPypi, pam }:
++
++buildPythonPackage rec {
++  pname = "python-pam";
++  version = "1.8.4";
++  
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "c856d9c89fedb33951dd8a95727ae57c6887b02d065bbdffd2fd9dbc0183909b";
++  };
++  
++  # ctypes.util.find_library does not work on Nix
++  patchPhase = ''
++    substituteInPlace pam.py --replace 'find_library("pam")' '"${pam.out}/lib/libpam${stdenv.hostPlatform.extensions.sharedLibrary}"'
++  '';
++  
++  # there is no test code for this module
++  doCheck = false;
++  
++  meta = with lib; {
++    description = "Python PAM module using ctypes";
++    homepage = "https://github.com/FirefighterBlu3/python-pam";
++    license = licenses.mit;
++    maintainers = [ maintainers.arnoldfarkas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index df480391e13d..236bfd82fb0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1272,6 +1272,8 @@ in {
+ 
+   python-packer = callPackage ../development/python-modules/python-packer { };
+ 
++  python-pam = callPackage ../development/python-modules/python-pam { };
++
+   python-periphery = callPackage ../development/python-modules/python-periphery { };
+ 
+   python-prctl = callPackage ../development/python-modules/python-prctl { };
