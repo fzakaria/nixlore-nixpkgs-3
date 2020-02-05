@@ -1,42 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] stdenv: rebuild aarch64 bootstrap files with gcc8
-Date: Wed, 05 Feb 2020 21:11:29 +0000
-Message-ID: <79293.patch.2d36eac78018@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] libffi: only run tests on musl targets
+Date: Wed, 05 Feb 2020 21:11:30 +0000
+Message-ID: <79293.patch.be3e7b4f4491@nixpkgs.nixlore.dev>
 In-Reply-To: <79293@nixpkgs.nixlore.dev>
 References: <79293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/2d36eac7801824d5b6d7cc43958b9733e5901109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/be3e7b4f44911953bd65cbd5866619301f64d398
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old bootstrapping files would break with glibc 2.30 as at least gcc6
-is needed.
+Python3 is now needed for for glibc build which pulls libffi,
+so I suppose libffi is now part of stdenv on linux with glibc
+as on darwin.
 ---
- pkgs/stdenv/linux/bootstrap-files/aarch64.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libffi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/bootstrap-files/aarch64.nix b/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
-index ca7e84502ab3..90c74bf1723f 100644
---- a/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
-+++ b/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
-@@ -1,11 +1,13 @@
-+# FIXME(ma27): before merging this to master we *have* to replace those files
-+# as they're built for testing purposes with the aarch64 community builder.
- {
-   busybox = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-aarch64-2017-03-11-bb3ef8/busybox;
--    sha256 = "12qcml1l67skpjhfjwy7gr10nc86gqcwjmz9ggp7knss8gq8pv7f";
-+    url = "https://aarch64.mbosch.me/busybox";
-+    sha256 = "10z8aigcj0lyfwbc4wzl7s0ng9g37sx1vsqh9sijw3hi0gfhhn4v";
-     executable = true;
-   };
-   bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://nixos-arm.dezgeg.me/bootstrap-aarch64-2017-03-11-bb3ef8/bootstrap-tools.tar.xz;
--    sha256 = "1075d5n4yclbhgisi6ba50601mw3fhivlkjs462qlnq8hh0xc7nq";
-+    url = "https://aarch64.mbosch.me/bootstrap-tools.tar.xz";
-+    sha256 = "0n4k0l7j2yqjzicj1gyk8gdpbszqn6yj6mlx6m2pzfcm2hmbzwfk";
-   };
- }
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index cc080e7c6388..86e790bb9659 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -1,9 +1,9 @@
+ { stdenv, fetchurl, fetchpatch
+ , autoreconfHook
+ 
+-# libffi is used in darwin stdenv
++# libffi is used in darwin and linux with glibc stdenv
+ # we cannot run checks within it
+-, doCheck ? !stdenv.isDarwin, dejagnu
++, doCheck ? stdenv.hostPlatform.isMusl, dejagnu
+ }:
+ 
+ stdenv.mkDerivation rec {
