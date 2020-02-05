@@ -1,28 +1,29 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Wed, 05 Feb 2020 22:18:43 +0000
-Message-ID: <79171.rc375540070@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2020 22:19:51 +0000
+Message-ID: <79171.rc375540550@nixpkgs.nixlore.dev>
 In-Reply-To: <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
 References: <79171@nixpkgs.nixlore.dev> <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375540070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375540550
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -623,6 +623,14 @@ auth required pam_succeed_if.so uid >= 1000 quiet
->      via <option>boot.initrd.luks.fido2Support</option>.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     The <package>gettext</package> has be split into 3 componants:
-> +     <package>gettext-runtime</package>, <package>gettext-tools</package>
-> +     and <package>libtextstyle</package>. As a conviniance, <package>gettext</package>
+> diff --git a/pkgs/development/libraries/gettext-runtime/default.nix b/pkgs/development/libraries/gettext-runtime/default.nix
+> @@ -1,22 +1,18 @@
+> [...]
+> -stdenv.mkDerivation rec {
+> -  pname = "gettext";
+> -  version = "0.20.1";
+> +let common = import ../gettext/common.nix { inherit fetchurl; };
+> +in stdenv.mkDerivation rec {
+> +  pname = "gettext-runtime";
+> +  version = common.version;
+> +  src = common.src;
 
 ```suggestion
-     and <package>libtextstyle</package>. As a convenience, <package>gettext</package>
+  inherit (common) version src;
 ```
