@@ -1,15 +1,33 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lispPackages sourced with lispPackages.clwrapper fail to load
-Date: Wed, 05 Feb 2020 00:56:05 +0000
-Message-ID: <79245.c582190205@nixpkgs.nixlore.dev>
-In-Reply-To: <79245@nixpkgs.nixlore.dev>
-References: <79245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngt: init at 1.8.4
+Date: Wed, 05 Feb 2020 01:01:10 +0000
+Message-ID: <79247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79245#issuecomment-582190205
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79247
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Ah, sorry, my bad, should have checked master. I'll recheck when it hits unstable, thanks!
+###### Motivation for this change
+Provide a performant vector database with nearest neighbor search.
+
+###### Things done
+Simple packaging, minimal dependencies.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79247
+base-commit: 157f392f57ddcb3a0c8b7062dc01469c6b43fdce
