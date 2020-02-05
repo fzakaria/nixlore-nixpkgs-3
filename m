@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Wed, 05 Feb 2020 22:35:24 +0000
-Message-ID: <79171.rc375546655@nixpkgs.nixlore.dev>
-In-Reply-To: <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
-References: <79171@nixpkgs.nixlore.dev> <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2020 22:36:01 +0000
+Message-ID: <79171.rc375546920@nixpkgs.nixlore.dev>
+In-Reply-To: <79171.rc375546655@nixpkgs.nixlore.dev>
+References: <79171@nixpkgs.nixlore.dev> <79171.rc375546655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375546655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375546920
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  LDFLAGS = if stdenv.isSunOS then "-lm -lmd -lmp -luutil -lnvpair -lnsl -lidmap -lavl -lsec" else "";
 
-```suggestion
-  LDFLAGS = stdenv.lib.optionalString stdenv.isSunOS "-lm -lmd -lmp -luutil -lnvpair -lnsl -lidmap -lavl -lsec";
-```
+Maybe we can remove it. I doubt it is still relevant after all these years.
