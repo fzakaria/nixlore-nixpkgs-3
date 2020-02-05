@@ -1,33 +1,67 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "Florian" <flo@halbmastwurf.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Lexicon 3.3.17 and dependencies
-Date: Wed, 05 Feb 2020 22:25:15 +0000
-Message-ID: <79296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pynamecheap: init at 0.0.3
+Date: Wed, 05 Feb 2020 22:25:16 +0000
+Message-ID: <79296.patch.08b04cb3f5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <79296@nixpkgs.nixlore.dev>
+References: <79296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296/commits/08b04cb3f5b37c821391bf86c85e73ada6c5bf46
 X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-lexicon can be used with dehydrated to get Let's Encrypt Certificates with the `dns-01` method. It's really useful to talk to a bunch of DNS providers and update DNS records automatically for this use-case.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79296
-base-commit: f498ceb6f2b755bafbf8d078243f4ab209224cc6
+ .../python-modules/pynamecheap/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pynamecheap/default.nix
+
+diff --git a/pkgs/development/python-modules/pynamecheap/default.nix b/pkgs/development/python-modules/pynamecheap/default.nix
+new file mode 100644
+index 000000000000..571206a71678
+--- /dev/null
++++ b/pkgs/development/python-modules/pynamecheap/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "PyNamecheap";
++  version = "0.0.3";
++
++  propagatedBuildInputs = [ requests ];
++
++  # Tests require access to api.sandbox.namecheap.com
++  doCheck = false;
++
++  src = fetchFromGitHub {
++    owner = "Bemmu";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1g1cd2yc6rpdsc5ax7s93y5nfkf91gcvbgcaqyl9ida6srd9hr97";
++  };
++
++  meta = with lib; {
++    description = "Namecheap API client in Python.";
++    homepage = https://github.com/Bemmu/PyNamecheap;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f400f59eadd7..e60073027eba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -996,6 +996,8 @@ in {
+ 
+   pymupdf = callPackage ../development/python-modules/pymupdf { };
+ 
++  pynamecheap = callPackage ../development/python-modules/pynamecheap { };
++
+   Pmw = callPackage ../development/python-modules/Pmw { };
+ 
+   py_stringmatching = callPackage ../development/python-modules/py_stringmatching { };
