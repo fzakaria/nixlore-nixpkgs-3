@@ -1,67 +1,80 @@
 From: "Florian" <flo@halbmastwurf.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pynamecheap: init at 0.0.3
-Date: Wed, 05 Feb 2020 22:25:16 +0000
-Message-ID: <79296.patch.08b04cb3f5b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] softlayer-python: init at 5.8.4
+Date: Wed, 05 Feb 2020 22:25:17 +0000
+Message-ID: <79296.patch.86c19725c8c1@nixpkgs.nixlore.dev>
 In-Reply-To: <79296@nixpkgs.nixlore.dev>
 References: <79296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296/commits/08b04cb3f5b37c821391bf86c85e73ada6c5bf46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296/commits/86c19725c8c103ad3b31a72a560039b37ca5539c
 X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pynamecheap/default.nix    | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pynamecheap/default.nix
+ .../python-modules/softlayer/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/softlayer/default.nix
 
-diff --git a/pkgs/development/python-modules/pynamecheap/default.nix b/pkgs/development/python-modules/pynamecheap/default.nix
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
 new file mode 100644
-index 000000000000..571206a71678
+index 000000000000..6548c3637a8f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pynamecheap/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/softlayer/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, ptable
++, click
 +, requests
++, prompt_toolkit
++, pygments
++, urllib3
++, pytest
++, pytestcov
++, mock
++, sphinx
++, testtools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "PyNamecheap";
-+  version = "0.0.3";
++  pname = "softlayer-python";
++  version = "5.8.4";
 +
-+  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ ptable click requests prompt_toolkit pygments urllib3 ];
 +
-+  # Tests require access to api.sandbox.namecheap.com
-+  doCheck = false;
++  checkInputs = [ pytest pytestcov mock sphinx testtools ptable click requests prompt_toolkit pygments urllib3 ];
++
++  checkPhase = ''
++    pytest
++  '';
 +
 +  src = fetchFromGitHub {
-+    owner = "Bemmu";
++    owner = "softlayer";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1g1cd2yc6rpdsc5ax7s93y5nfkf91gcvbgcaqyl9ida6srd9hr97";
++    sha256 = "10kzi7kvvifr21a46q2xqsibs0bx5ys22nfym0bg605ka37vcz88";
 +  };
 +
 +  meta = with lib; {
-+    description = "Namecheap API client in Python.";
-+    homepage = https://github.com/Bemmu/PyNamecheap;
++    description = "A set of Python libraries that assist in calling the SoftLayer API.";
++    homepage = https://github.com/softlayer/softlayer-python;
 +    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f400f59eadd7..e60073027eba 100644
+index e60073027eba..a264e2e8ac5a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -996,6 +996,8 @@ in {
+@@ -1396,6 +1396,8 @@ in {
+     usePython = true;
+   });
  
-   pymupdf = callPackage ../development/python-modules/pymupdf { };
- 
-+  pynamecheap = callPackage ../development/python-modules/pynamecheap { };
++  softlayer = callPackage ../development/python-modules/softlayer { };
 +
-   Pmw = callPackage ../development/python-modules/Pmw { };
+   sparse = callPackage ../development/python-modules/sparse { };
  
-   py_stringmatching = callPackage ../development/python-modules/py_stringmatching { };
+   spglib = callPackage ../development/python-modules/spglib { };
