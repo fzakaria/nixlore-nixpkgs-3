@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/filesystems: ensure keys gid on /run/keys mountpoint
-Date: Wed, 05 Feb 2020 01:09:31 +0000
-Message-ID: <79248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/filesystems: ensure keys gid on /run/keys mountpoint
+Date: Wed, 05 Feb 2020 01:09:32 +0000
+Message-ID: <79248.patch.3c74e48d9c8d@nixpkgs.nixlore.dev>
+In-Reply-To: <79248@nixpkgs.nixlore.dev>
+References: <79248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79248/commits/3c74e48d9c8dbcede89a72ea18cd27def4b498a9
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,23 +44,33 @@ started.
 Fixes #42344
 
 [1]: https://github.com/NixOS/nixops/blob/884d6c3994b227eb09c307e5d25d6885c9af8220/nixops/backends/__init__.py#L267-L269
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79248
-base-commit: 2ec5c4adf9e7357f11270243a8a591e5243a2151
+ nixos/modules/tasks/filesystems.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index 688c77cb22d1..965a1c9eb1a6 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -304,6 +304,10 @@ in
+ 
+       in listToAttrs (map formatDevice (filter (fs: fs.autoFormat) fileSystems));
+ 
++    systemd.tmpfiles.rules = [
++      "Z /run/keys 0750 root ${toString config.ids.gids.keys}"
++    ];
++
+     # Sync mount options with systemd's src/core/mount-setup.c: mount_table.
+     boot.specialFileSystems = {
+       "/proc" = { fsType = "proc"; options = [ "nosuid" "noexec" "nodev" ]; };
+@@ -312,8 +316,8 @@ in
+       "/dev/shm" = { fsType = "tmpfs"; options = [ "nosuid" "nodev" "strictatime" "mode=1777" "size=${config.boot.devShmSize}" ]; };
+       "/dev/pts" = { fsType = "devpts"; options = [ "nosuid" "noexec" "mode=620" "ptmxmode=0666" "gid=${toString config.ids.gids.tty}" ]; };
+ 
+-      # To hold secrets that shouldn't be written to disk (generally used for NixOps, harmless elsewhere)
+-      "/run/keys" = { fsType = "ramfs"; options = [ "nosuid" "nodev" "mode=750" "gid=${toString config.ids.gids.keys}" ]; };
++      # To hold secrets that shouldn't be written to disk
++      "/run/keys" = { fsType = "ramfs"; options = [ "nosuid" "nodev" "mode=750" ]; };
+     } // optionalAttrs (!config.boot.isContainer) {
+       # systemd-nspawn populates /sys by itself, and remounting it causes all
+       # kinds of weird issues (most noticeably, waiting for host disk device
