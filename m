@@ -1,44 +1,65 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] gcal: fix build w/glibc-2.30
-Date: Wed, 05 Feb 2020 21:11:41 +0000
-Message-ID: <79293.patch.feb29ae15e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] drbd: fix build w/glibc-2.30
+Date: Wed, 05 Feb 2020 21:11:42 +0000
+Message-ID: <79293.patch.c3c2e6722113@nixpkgs.nixlore.dev>
 In-Reply-To: <79293@nixpkgs.nixlore.dev>
 References: <79293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/feb29ae15e712035c6c0590a401c14098a496e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/c3c2e6722113396617da8754ce24518f4bd65e88
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/bug-gcal/2018-10/msg00000.html
-for further reference.
+Decided to not bump to a later version as they decided to split the repo
+which would've made change way more complicated.
 ---
- pkgs/applications/misc/gcal/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/drbd/default.nix       |  2 +-
+ .../linux/drbd/fix-glibc-compilation.patch    | 24 +++++++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch
 
-diff --git a/pkgs/applications/misc/gcal/default.nix b/pkgs/applications/misc/gcal/default.nix
-index f5eb6e188b7a..713000d3f69a 100644
---- a/pkgs/applications/misc/gcal/default.nix
-+++ b/pkgs/applications/misc/gcal/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses  }:
-+{ stdenv, fetchurl, ncurses, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "gcal";
-@@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "1av11zkfirbixn05hyq4xvilin0ncddfjqzc4zd9pviyp506rdci";
+diff --git a/pkgs/os-specific/linux/drbd/default.nix b/pkgs/os-specific/linux/drbd/default.nix
+index 74f3430c2d89..02b8afa721f6 100644
+--- a/pkgs/os-specific/linux/drbd/default.nix
++++ b/pkgs/os-specific/linux/drbd/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1w4889h1ak7gy9w33kd4fgjlfpgmp6hzfya16p1pkc13bjf22mm0";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/gcal/raw/master/f/gcal-glibc-no-libio.patch";
-+      sha256 = "0l4nw9kgzsay32rsdwvs75pbp4fhx6pfm85paynfbd20cdm2n2kv";
-+    })
-+  ];
-+
-   enableParallelBuilding = true;
+-  patches = [ ./pass-force.patch ];
++  patches = [ ./pass-force.patch ./fix-glibc-compilation.patch ];
  
-   buildInputs = [ ncurses ];
+   nativeBuildInputs = [ flex ];
+   buildInputs = [ perl ];
+diff --git a/pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch b/pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch
+new file mode 100644
+index 000000000000..621a2dd995db
+--- /dev/null
++++ b/pkgs/os-specific/linux/drbd/fix-glibc-compilation.patch
+@@ -0,0 +1,24 @@
++diff --git a/user/drbdadm_adjust.c b/user/drbdadm_adjust.c
++index cb23270..3a751ca 100644
++--- a/user/drbdadm_adjust.c
+++++ b/user/drbdadm_adjust.c
++@@ -29,6 +29,7 @@
++ #include <sys/types.h>
++ #include <sys/stat.h>
++ #include <sys/wait.h>
+++#include <sys/sysmacros.h>
++ #include <unistd.h>
++ #include <fcntl.h>
++ 
++diff --git a/user/legacy/drbdadm_adjust.c b/user/legacy/drbdadm_adjust.c
++index c79163c..6990ffb 100644
++--- a/user/legacy/drbdadm_adjust.c
+++++ b/user/legacy/drbdadm_adjust.c
++@@ -27,6 +27,7 @@
++ #include <sys/types.h>
++ #include <sys/stat.h>
++ #include <sys/wait.h>
+++#include <sys/sysmacros.h>
++ #include <unistd.h>
++ #include <fcntl.h>
++ 
