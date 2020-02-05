@@ -1,36 +1,38 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] [cpan2nix] perlPackages.FileSlurp: 9999.28 -> 9999.29
-Date: Wed, 05 Feb 2020 21:12:29 +0000
-Message-ID: <79293.patch.61526c5217c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] [cpan2nix] perlPackages.IOStringy: 2.111 -> 2.112
+Date: Wed, 05 Feb 2020 21:12:30 +0000
+Message-ID: <79293.patch.1ec0d0ee723f@nixpkgs.nixlore.dev>
 In-Reply-To: <79293@nixpkgs.nixlore.dev>
 References: <79293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/61526c5217c1d2a331f4475a46d50a1ecd399792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/1ec0d0ee723f92da8d67738d8e4b99f9c8e000f7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9ef0d3711537..27524cd6d9bd 100644
+index 27524cd6d9bd..e439f27eecf6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7273,10 +7273,10 @@ let
+@@ -9290,11 +9290,11 @@ let
+   };
  
-   FileSlurp = buildPerlPackage {
-     pname = "File-Slurp";
--    version = "9999.28";
-+    version = "9999.29";
+   IOStringy = buildPerlPackage {
+-    pname = "IO-stringy";
+-    version = "2.111";
++    pname = "IO-Stringy";
++    version = "2.112";
      src = fetchurl {
--      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.28.tar.gz;
--      sha256 = "1vkwh880lbyr2qcrfka7yb3z4yz9id4va52gfjgdnyfb1c0wx1q5";
-+      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.29.tar.gz;
-+      sha256 = "1iqr7qi6rg45f4xa3fp48b30mnbw30xs9izxa5zf6fd6pgh4fvhf";
+-      url = mirror://cpan/authors/id/D/DS/DSKOLL/IO-stringy-2.111.tar.gz;
+-      sha256 = "178rpx0ym5l2m9mdmpnr92ziscvchm541w94fd7ygi6311kgsrwc";
++      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/IO-Stringy-2.112.tar.gz;
++      sha256 = "0rgp0b0yi0yszxwjh52y5n8s35f3gx7mxcvplwj9xiv5lvsjh8w7";
      };
-     meta = {
-       description = "Simple and Efficient Reading/Writing/Modifying of Complete Files";
+   };
+ 
