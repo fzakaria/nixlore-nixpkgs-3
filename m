@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] [cpan2nix] perlPackages.TypeTiny: 1.006000 -> 1.008003
-Date: Wed, 05 Feb 2020 21:12:49 +0000
-Message-ID: <79293.patch.c45403ddb6d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] [cpan2nix] perlPackages.CGI: 4.44 -> 4.45
+Date: Wed, 05 Feb 2020 21:12:50 +0000
+Message-ID: <79293.patch.fa05e6ce8f0d@nixpkgs.nixlore.dev>
 In-Reply-To: <79293@nixpkgs.nixlore.dev>
 References: <79293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/c45403ddb6d3dae2829825372af8ae088b6f8d66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/fa05e6ce8f0d26576c0555b1d9fb969e1be4eb65
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e7c6e16be0c0..41a1bf4d0e7d 100644
+index 41a1bf4d0e7d..a1c5632ca3b9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19953,10 +19953,10 @@ let
+@@ -2034,10 +2034,10 @@ let
  
-   TypeTiny = buildPerlPackage {
-     pname = "Type-Tiny";
--    version = "1.006000";
-+    version = "1.008003";
+   CGI = buildPerlPackage {
+     pname = "CGI";
+-    version = "4.44";
++    version = "4.45";
      src = fetchurl {
--      url = mirror://cpan/authors/id/T/TO/TOBYINK/Type-Tiny-1.006000.tar.gz;
--      sha256 = "d5a60013df0b4a108e5755cfea84a8e81b1eacd4a91f6f17a5515a864ed7fd00";
-+      url = mirror://cpan/authors/id/T/TO/TOBYINK/Type-Tiny-1.008003.tar.gz;
-+      sha256 = "a44e6e3ab29f05516d2a670de817278a7a06d55bce6f4ceaeb84ce032dcd00f5";
+-      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.44.tar.gz;
+-      sha256 = "12435fb7ebd3585c47b6d60ee4f5c7d6a7c114a2827d2b5acf3d62aa9fcf1208";
++      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.45.tar.gz;
++      sha256 = "f6c1513740ee502e947d30131da18a5595dbcd19962d3dd0ff5dedf3cd1ed407";
      };
-     propagatedBuildInputs = [ ExporterTiny ];
-     meta = {
+     buildInputs = [ TestDeep TestNoWarnings TestWarn ];
+     propagatedBuildInputs = [ HTMLParser ];
