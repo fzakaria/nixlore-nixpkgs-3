@@ -1,33 +1,68 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openldap: enable sha2 and pbkdf2 modules
-Date: Wed, 05 Feb 2020 17:22:41 +0000
-Message-ID: <79286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openldap: enable sha2 and pbkdf2 modules
+Date: Wed, 05 Feb 2020 17:22:42 +0000
+Message-ID: <79286.patch.1335a986c8e0@nixpkgs.nixlore.dev>
+In-Reply-To: <79286@nixpkgs.nixlore.dev>
+References: <79286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79286/commits/1335a986c8e0a4382c91f66a5718cbdd6d4d9274
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Being able to bind to LDAP using a SHA2 or PBKDF2 scheme in `userPassword`.
-
-###### Things done
-Build and install `contrib/slapd-modules/passwd/{sha2,pbkdf2}/` already released within OpenLDAP.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79286
-base-commit: fc3bd1aeb9ac59c3085b8dfc662237b310248d5e
+ .../libraries/openldap/default.nix            | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index fbc9de11e8f7..fa26a0dc4d16 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -19,7 +19,11 @@ stdenv.mkDerivation rec {
+ 
+   # Disable install stripping as it breaks cross-compiling.
+   # We strip binaries anyway in fixupPhase.
+-  makeFlags= [ "STRIP=" ];
++  makeFlags= [
++    "STRIP="
++    "prefix=$(out)"
++    "moduledir=$(out)/lib/modules"
++  ];
+ 
+   configureFlags = [
+     "--enable-overlays"
+@@ -35,9 +39,18 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional (cyrus_sasl == null) "--without-cyrus-sasl"
+     ++ stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
+ 
++  postBuild = ''
++    make $makeFlags -C contrib/slapd-modules/passwd/sha2
++    make $makeFlags -C contrib/slapd-modules/passwd/pbkdf2
++  '';
++
+   doCheck = false; # needs a running LDAP server
+ 
+-  installFlags = [ "sysconfdir=$(out)/etc" "localstatedir=$(out)/var" ];
++  installFlags = [
++    "sysconfdir=$(out)/etc"
++    "localstatedir=$(out)/var"
++    "moduledir=$(out)/lib/modules"
++  ];
+ 
+   # 1. Fixup broken libtool
+   # 2. Libraries left in the build location confuse `patchelf --shrink-rpath`
+@@ -51,9 +64,12 @@ stdenv.mkDerivation rec {
+ 
+     rm -rf $out/var
+     rm -r libraries/*/.libs
++    rm -r contrib/slapd-modules/passwd/*/.libs
+   '';
+ 
+   postInstall = ''
++    make $installFlags install -C contrib/slapd-modules/passwd/sha2
++    make $installFlags install -C contrib/slapd-modules/passwd/pbkdf2
+     chmod +x "$out"/lib/*.{so,dylib}
+   '';
+ 
