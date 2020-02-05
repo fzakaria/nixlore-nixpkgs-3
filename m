@@ -1,33 +1,26 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.bistro: propagate buildInputs
-Date: Wed, 05 Feb 2020 21:51:40 +0000
-Message-ID: <79295.patch.651594afd886@nixpkgs.nixlore.dev>
-In-Reply-To: <79295@nixpkgs.nixlore.dev>
-References: <79295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
+Date: Wed, 05 Feb 2020 22:18:28 +0000
+Message-ID: <79171.rc375539956@nixpkgs.nixlore.dev>
+In-Reply-To: <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
+References: <79171@nixpkgs.nixlore.dev> <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79295/commits/651594afd886cd05c8f4d05358b0120d6e9ea5e2
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375539956
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/bistro/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -623,6 +623,14 @@ auth required pam_succeed_if.so uid >= 1000 quiet
+>      via <option>boot.initrd.luks.fido2Support</option>.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     The <package>gettext</package> has be split into 3 componants:
 
-diff --git a/pkgs/development/ocaml-modules/bistro/default.nix b/pkgs/development/ocaml-modules/bistro/default.nix
-index d6a1cac17195..b141244f8c5b 100644
---- a/pkgs/development/ocaml-modules/bistro/default.nix
-+++ b/pkgs/development/ocaml-modules/bistro/default.nix
-@@ -12,9 +12,7 @@ buildDunePackage rec {
-     sha256 = "114gq48cpj2mvycypa9lfyqqb26wa2gkdfwkcqhnx7m6sdwv9a38";
-   };
- 
--  buildInputs = [ base64 bos lwt_react ocamlgraph rresult tyxml ];
--
--  propagatedBuildInputs = [ core ];
-+  propagatedBuildInputs = [ base64 bos core lwt_react ocamlgraph rresult tyxml ];
- 
-   minimumOCamlVersion = "4.07";
- 
+```suggestion
+     The <package>gettext</package> has been split into 3 components:
+```
