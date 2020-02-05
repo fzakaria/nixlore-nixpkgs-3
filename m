@@ -1,17 +1,27 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_10: init at rc2
-Date: Tue, 04 Feb 2020 23:37:04 +0000
-Message-ID: <78482.c582168853@nixpkgs.nixlore.dev>
-In-Reply-To: <78482@nixpkgs.nixlore.dev>
-References: <78482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: make memtest work with EFI
+Date: Wed, 05 Feb 2020 04:13:48 +0000
+Message-ID: <78453.rc375051361@nixpkgs.nixlore.dev>
+In-Reply-To: <78453.rc374404004@nixpkgs.nixlore.dev>
+References: <78453@nixpkgs.nixlore.dev> <78453.rc374404004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78482#issuecomment-582168853
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78453#discussion_r375051361
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DieGoldeneEnte added some build steps, but `share/man` is still not populated. It is a bit hard to debug when `nix-build` immediately removes everything... :-(
+> diff --git a/nixos/modules/system/boot/loader/grub/memtest.nix b/nixos/modules/system/boot/loader/grub/memtest.nix
+> @@ -75,19 +79,38 @@ in
+> [...]
+> -        throw "Memtest86+ is not supported with GRUB 1.";
+> -
+> -    boot.loader.grub.extraFiles."memtest.bin" = "${memtest86}/memtest.bin";
+> +  config = mkMerge [
+> +    (mkIf (cfg.enable && efiSupport) {
+> +      assertions = [
+> +        {
+> +          assertion = cfg.params != [];
 
-EDIT: found `--keep-failed`
+Fixed
