@@ -1,15 +1,24 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200128 -> 0.0.20200205
-Date: Wed, 05 Feb 2020 18:11:28 +0000
-Message-ID: <79288.c582539134@nixpkgs.nixlore.dev>
-In-Reply-To: <79288@nixpkgs.nixlore.dev>
-References: <79288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/shells-environment: make environment.variables lazy
+Date: Wed, 05 Feb 2020 18:14:19 +0000
+Message-ID: <79289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79288#issuecomment-582539134
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79289
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haha, too fast for me :wink: :slightly_smiling_face:
+###### Motivation for this change
+
+This allows depending on `config.environment.variables.*` values without causing infinite recursion.
+
+###### Things done
+
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79289
+base-commit: ac241fb7a570d6cf81d229ad22a8889602639160
