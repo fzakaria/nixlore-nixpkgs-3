@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Reduce AsciiDoctor closure size
-Date: Wed, 05 Feb 2020 17:07:33 +0000
-Message-ID: <77149.c582510722@nixpkgs.nixlore.dev>
-In-Reply-To: <77149@nixpkgs.nixlore.dev>
-References: <77149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: fix cross compilation build failure (again)
+Date: Wed, 05 Feb 2020 17:07:39 +0000
+Message-ID: <77525.c582510780@nixpkgs.nixlore.dev>
+In-Reply-To: <77525@nixpkgs.nixlore.dev>
+References: <77525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77149#issuecomment-582510722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77525#issuecomment-582510780
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
