@@ -1,21 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodiPlugins not working
-Date: Wed, 05 Feb 2020 10:32:35 +0000
-Message-ID: <74937.c582343460@nixpkgs.nixlore.dev>
-In-Reply-To: <74937@nixpkgs.nixlore.dev>
-References: <74937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepcb: 0.1.2 -> 0.1.3
+Date: Wed, 05 Feb 2020 20:33:45 +0000
+Message-ID: <74786.c582599252@nixpkgs.nixlore.dev>
+In-Reply-To: <74786@nixpkgs.nixlore.dev>
+References: <74786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74937#issuecomment-582343460
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74786#issuecomment-582599252
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace Is nix supposed to set that in my path or do I do it manually? It's not set as part of my PATH after installing.
-
-Quoting myself
-
-> in a wrapper script, and this directory has the tree of declared plugins.
-
-That means that `kodi` the executable is actually a script that exports these environment variables and executes the real program.
+Hopefully now everything fits :+1:
