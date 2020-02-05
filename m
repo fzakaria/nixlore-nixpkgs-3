@@ -1,54 +1,68 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] bootstrap-files: bump WIP
-Date: Wed, 05 Feb 2020 21:11:17 +0000
-Message-ID: <79293.patch.e80a85a0579e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] cpython: fetch darwin-libutil.patch to nixpkgs
+Date: Wed, 05 Feb 2020 21:11:18 +0000
+Message-ID: <79293.patch.76d90cf1f555@nixpkgs.nixlore.dev>
 In-Reply-To: <79293@nixpkgs.nixlore.dev>
 References: <79293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/e80a85a0579ed226698d34f6388dc1cf9e7924bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/76d90cf1f55528e6c75d648248ca5771d4b3ebd4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+python3 is now required buildInput for glibc>=2.29.
+Remove fetchpatch to solve infinite recursion in
+glibc bootstrap process.
 ---
- pkgs/stdenv/linux/bootstrap-files/i686.nix   | 8 ++++----
- pkgs/stdenv/linux/bootstrap-files/x86_64.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../python/cpython/3.7/darwin-libutil.patch   | 23 +++++++++++++++++++
+ .../interpreters/python/cpython/default.nix   |  5 +---
+ 2 files changed, 24 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/cpython/3.7/darwin-libutil.patch
 
-diff --git a/pkgs/stdenv/linux/bootstrap-files/i686.nix b/pkgs/stdenv/linux/bootstrap-files/i686.nix
-index cf484fd92533..55cff0a636d7 100644
---- a/pkgs/stdenv/linux/bootstrap-files/i686.nix
-+++ b/pkgs/stdenv/linux/bootstrap-files/i686.nix
-@@ -1,12 +1,12 @@
- {
-   busybox = import <nix/fetchurl.nix> {
--    url = http://tarballs.nixos.org/stdenv-linux/i686/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/busybox;
--    sha256 = "ef4c1be6c7ae57e4f654efd90ae2d2e204d6769364c46469fa9ff3761195cba1";
-+    url = https://lblasc-nix-dev.s3-eu-west-1.amazonaws.com/bootstrap-tools-i686-gcc9/busybox;
-+    sha256 = "03g3hz2ar6nz7chfwip72gvy4wd828ha9bdgg6mjs9llsc0d2izz";
-     executable = true;
-   };
- 
-   bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://tarballs.nixos.org/stdenv-linux/i686/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/bootstrap-tools.tar.xz;
--    sha256 = "cf920d26d94335f5cb46e247455d0e5389765d16a2b8fc233b792a655b5b58aa";
-+    url = https://lblasc-nix-dev.s3-eu-west-1.amazonaws.com/bootstrap-tools-i686-gcc9/bootstrap-tools.tar.xz;
-+    sha256 = "1m142s2z7v3v6k0m3d91prp7i71hhy394jgnkd7y3z5sh15c8j28";
-   };
- }
-diff --git a/pkgs/stdenv/linux/bootstrap-files/x86_64.nix b/pkgs/stdenv/linux/bootstrap-files/x86_64.nix
-index 69d08c5e981a..4c4db07b3064 100644
---- a/pkgs/stdenv/linux/bootstrap-files/x86_64.nix
-+++ b/pkgs/stdenv/linux/bootstrap-files/x86_64.nix
-@@ -3,7 +3,7 @@
- 
- {
-   bootstrapTools = import <nix/fetchurl.nix> {
--    url = http://tarballs.nixos.org/stdenv-linux/x86_64/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/bootstrap-tools.tar.xz;
--    sha256 = "abe3f0727dd771a60b7922892d308da1bc7b082afc13440880862f0c8823c09f";
-+    url = https://lblasc-nix-dev.s3-eu-west-1.amazonaws.com/bootstrap-tools-x86-64-gcc9/bootstrap-tools.tar.xz;
-+    sha256 = "0dyvaqlaszd5i2vr36h4d3k47a5xc550n1y4mkiirm1gd4ynaz1g";
-   };
- }
+diff --git a/pkgs/development/interpreters/python/cpython/3.7/darwin-libutil.patch b/pkgs/development/interpreters/python/cpython/3.7/darwin-libutil.patch
+new file mode 100644
+index 000000000000..51e3cb6d7f11
+--- /dev/null
++++ b/pkgs/development/interpreters/python/cpython/3.7/darwin-libutil.patch
+@@ -0,0 +1,23 @@
++diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
++index c3682b4..16826c6 100644
++--- a/Modules/posixmodule.c
+++++ b/Modules/posixmodule.c
++@@ -5880,15 +5880,13 @@ error:
++ #if defined(HAVE_OPENPTY) || defined(HAVE_FORKPTY) || defined(HAVE_DEV_PTMX)
++ #ifdef HAVE_PTY_H
++ #include <pty.h>
++-#else
+++#endif
++ #ifdef HAVE_LIBUTIL_H
++ #include <libutil.h>
++-#else
+++#endif
++ #ifdef HAVE_UTIL_H
++ #include <util.h>
++-#endif /* HAVE_UTIL_H */
++-#endif /* HAVE_LIBUTIL_H */
++-#endif /* HAVE_PTY_H */
+++#endif
++ #ifdef HAVE_STROPTS_H
++ #include <stropts.h>
++ #endif
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index e75bd0a09875..c1c90d35815c 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -103,10 +103,7 @@ in with passthru; stdenv.mkDerivation {
+     ./3.5/ld_library_path.patch
+   ] ++ optionals (isPy37 || isPy38) [
+     # Fix darwin build https://bugs.python.org/issue34027
+-    (fetchpatch {
+-      url = https://bugs.python.org/file47666/darwin-libutil.patch;
+-      sha256 = "0242gihnw3wfskl4fydp2xanpl8k5q7fj4dp7dbbqf46a4iwdzpa";
+-    })
++    ./3.7/darwin-libutil.patch
+   ] ++ optionals (isPy3k && hasDistutilsCxxPatch) [
+     # Fix for http://bugs.python.org/issue1222585
+     # Upstream distutils is calling C compiler to compile C++ code, which
