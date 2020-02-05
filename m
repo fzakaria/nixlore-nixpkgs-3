@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imlib2: 1.5.1 -> 1.6.1
-Date: Wed, 05 Feb 2020 09:46:36 +0000
-Message-ID: <78914.merged.1580895996@nixpkgs.nixlore.dev>
-In-Reply-To: <78914@nixpkgs.nixlore.dev>
-References: <78914@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 82: e2fsprogs-1.45.4: 1 advisory
+Date: Wed, 05 Feb 2020 09:49:17 +0000
+Message-ID: <78759.c582325841@nixpkgs.nixlore.dev>
+In-Reply-To: <78759@nixpkgs.nixlore.dev>
+References: <78759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78914
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78759#issuecomment-582325841
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 968d075bd978db46b9119324af270ffdd41292d4.
+8fb90fbf3a06b132569909ae3f16a60e931a6cbd still needs to be cherry-picked against https://github.com/NixOS/nixpkgs/tree/staging-19.09
