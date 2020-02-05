@@ -1,78 +1,70 @@
 From: "Florian" <flo@halbmastwurf.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] transip: init at 2.0.0
-Date: Wed, 05 Feb 2020 22:25:19 +0000
-Message-ID: <79296.patch.a669aeea4bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lexicon: init at 3.3.17
+Date: Wed, 05 Feb 2020 22:25:20 +0000
+Message-ID: <79296.patch.266db9beb31c@nixpkgs.nixlore.dev>
 In-Reply-To: <79296@nixpkgs.nixlore.dev>
 References: <79296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296/commits/a669aeea4bb219366a804c240472623c852b9145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79296/commits/266db9beb31c5edb2d714317cc4bddae42b29147
 X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/transip/default.nix        | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/transip/default.nix
+ pkgs/tools/admin/lexicon/default.nix | 31 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/admin/lexicon/default.nix
 
-diff --git a/pkgs/development/python-modules/transip/default.nix b/pkgs/development/python-modules/transip/default.nix
+diff --git a/pkgs/tools/admin/lexicon/default.nix b/pkgs/tools/admin/lexicon/default.nix
 new file mode 100644
-index 000000000000..977ff17ececd
+index 000000000000..4f6db4169a15
 --- /dev/null
-+++ b/pkgs/development/python-modules/transip/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv
-+, buildPythonPackage
++++ b/pkgs/tools/admin/lexicon/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, python3Packages
 +, fetchFromGitHub
-+, requests
-+, cryptography
-+, suds-jurko
-+, pytest
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "transip-api";
-+  version = "2.0.0";
++python3Packages.buildPythonApplication rec {
++  pname = "lexicon";
++  version = "3.3.17";
 +
-+  src = fetchFromGitHub {
-+    owner = "benkonrath";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "153x8ph7cp432flaqiy2zgp060ddychcqcrssxkcmjvbm86xrz17";
-+  };
++  propagatedBuildInputs = with python3Packages; [ requests tldextract future cryptography pyyaml boto3 zeep xmltodict beautifulsoup4 dnspython pynamecheap softlayer transip localzone ];
 +
-+  checkInputs = [ pytest ];
++  checkInputs = with python3Packages; [ pytest pytestcov pytest_xdist vcrpy mock ];
 +
-+  # Constructor Tests require network access
 +  checkPhase = ''
-+    pytest --deselect=tests/service_tests/test_domain.py::TestDomainService::test_constructor \
-+           --deselect tests/service_tests/test_vps.py::TestVPSService::testConstructor \
-+           --deselect tests/service_tests/test_webhosting.py::TestWebhostingService::testConstructor
++    pytest --ignore=lexicon/tests/providers/test_auto.py
 +  '';
 +
++  src = fetchFromGitHub {
++    owner = "AnalogJ";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1wrsw759am6yp2m9b34iv82m371df3ssp2vhdjr18ys3xk7dvj89";
++  };
 +
-+  propagatedBuildInputs = [ requests cryptography suds-jurko ];
-+
-+  meta = with stdenv.lib; {
-+    description = "TransIP API Connector";
-+    homepage = https://github.com/benkonrath/transip-api;
-+    license = licenses.mit;
++  meta = with lib; {
++    description = "Manipulate DNS records on various DNS providers in a standardized way.";
++    homepage = https://github.com/AnalogJ/lexicon;
 +    maintainers = with maintainers; [ flyfloh ];
++    license = licenses.mit;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b1f1964e8ec..d56709b566c5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6760,6 +6760,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e351a5f90642..190f8406cb06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1903,6 +1903,8 @@ in
  
-   tldextract = callPackage ../development/python-modules/tldextract { };
+   lepton = callPackage ../tools/graphics/lepton { };
  
-+  transip = callPackage ../development/python-modules/transip { };
++  lexicon = callPackage ../tools/admin/lexicon { };
 +
-   pyemd  = callPackage ../development/python-modules/pyemd { };
+   lief = callPackage ../development/libraries/lief {};
  
-   pulp  = callPackage ../development/python-modules/pulp { };
+   libndtypes = callPackage ../development/libraries/libndtypes { };
