@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {openresty,nginxModules.brotli}: updates and improvements
-Date: Wed, 05 Feb 2020 01:30:41 +0000
-Message-ID: <77804.merged.1580866241@nixpkgs.nixlore.dev>
-In-Reply-To: <77804@nixpkgs.nixlore.dev>
-References: <77804@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 81: vim-8.1.1967: 1 advisory
+Date: Wed, 05 Feb 2020 08:00:15 +0000
+Message-ID: <77946.closed.1580889615@nixpkgs.nixlore.dev>
+In-Reply-To: <77946@nixpkgs.nixlore.dev>
+References: <77946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77804
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77946
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d046e1079601c38540d5eb67ce913632898605b.
+Closed.
