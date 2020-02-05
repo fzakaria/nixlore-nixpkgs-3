@@ -1,35 +1,57 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megatools: build on darwin, update src
-Date: Wed, 05 Feb 2020 04:39:44 +0000
-Message-ID: <79254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megatools: build on darwin, update src
+Date: Wed, 05 Feb 2020 04:39:45 +0000
+Message-ID: <79254.patch.e69ee55adf4b@nixpkgs.nixlore.dev>
+In-Reply-To: <79254@nixpkgs.nixlore.dev>
+References: <79254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79254/commits/e69ee55adf4b062797bd339023f4511351a50b5a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Source has been removed from the GitHub repo.
-
-https://github.com/megous/megatools#repostiory-has-been-moved
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79254
-base-commit: 6d046e1079601c38540d5eb67ce913632898605b
+ pkgs/tools/networking/megatools/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/megatools/default.nix b/pkgs/tools/networking/megatools/default.nix
+index a8154f26a713..50875858574d 100644
+--- a/pkgs/tools/networking/megatools/default.nix
++++ b/pkgs/tools/networking/megatools/default.nix
+@@ -1,13 +1,12 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, fuse, curl, glib-networking
++{ stdenv, fetchgit, autoreconfHook, pkgconfig, glib, fuse, curl, glib-networking
+ , asciidoc, libxml2, docbook_xsl, docbook_xml_dtd_45, libxslt, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "megatools";
+   version = "1.10.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "megous";
+-    repo = "megatools";
++  src = fetchgit {
++    url = "https://megous.com/git/megatools";
+     rev = version;
+     sha256 = "001hw8j36ld03wwaphq3xdaazf2dpl36h84k8xmk524x8vlia8lk";
+   };
+@@ -16,7 +15,8 @@ stdenv.mkDerivation rec {
+     autoreconfHook pkgconfig wrapGAppsHook asciidoc libxml2
+     docbook_xsl docbook_xml_dtd_45 libxslt
+   ];
+-  buildInputs = [ glib glib-networking fuse curl ];
++  buildInputs = [ glib glib-networking curl ]
++  ++ stdenv.lib.optionals stdenv.isLinux [ fuse ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
+     homepage = https://megatools.megous.com/;
+     license = licenses.gpl2Plus;
+     maintainers = [ maintainers.viric maintainers.AndersonTorres ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
