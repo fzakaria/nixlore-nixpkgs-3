@@ -1,24 +1,21 @@
-From: "dR3b" <dR3b@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Wireguard doesn't bring up peers
-Date: Tue, 04 Feb 2020 09:17:14 +0000
-Message-ID: <63869.c581813498@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2020 11:18:03 +0000
+Message-ID: <63869.c582361116@nixpkgs.nixlore.dev>
 In-Reply-To: <63869@nixpkgs.nixlore.dev>
 References: <63869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63869#issuecomment-581813498
-X-GitHub-Login: dR3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63869#issuecomment-582361116
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status here? Wireguard still seems to be broken. I have the same bug and can't use it.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.101, NixOS, 19.09.2008.ea553d8c67c (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.2008.ea553d8c67c, nixos-unstable-20.03pre208413.e1eedf29e5d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+> because NixOS hackers are far less likely to already be familiar with the WG_ENDPOINT_RESOLUTION_RETRIES
+
+This is not a reason to script things improperly. Familiarize yourself and use the right tool for the task.
+
+> "permanent" resolution failures aren't necessarily permanent in the broader sense;
+
+If your resolver is configured correctly, you should be able to distinguish between "domain record doesnt exist on the internet" and "dont have a responding dns resolver yet".
