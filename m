@@ -1,41 +1,48 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] vit: fix tests
-Date: Wed, 05 Feb 2020 21:11:51 +0000
-Message-ID: <79293.patch.ac782ad4b2ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] intel-gpu-tools: 1.23 -> 1.24, fix build w/glibc-2.30
+Date: Wed, 05 Feb 2020 21:11:52 +0000
+Message-ID: <79293.patch.ffe3f6db8f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <79293@nixpkgs.nixlore.dev>
 References: <79293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/ac782ad4b2eaeac85091549ddb47334d2b8fb45f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/ffe3f6db8f5ed50b640e617152175b187a9693c4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/vit/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/intel-gpu-tools/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/vit/default.nix b/pkgs/applications/misc/vit/default.nix
-index 9953af19d90d..506ab5599199 100644
---- a/pkgs/applications/misc/vit/default.nix
-+++ b/pkgs/applications/misc/vit/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , python3Packages
--, taskwarrior }:
-+, taskwarrior
-+, glibcLocales
+diff --git a/pkgs/development/tools/misc/intel-gpu-tools/default.nix b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
+index a56ab127235a..5bf7e22bfbdf 100644
+--- a/pkgs/development/tools/misc/intel-gpu-tools/default.nix
++++ b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
+@@ -1,20 +1,21 @@
+ { stdenv, fetchurl, pkgconfig, libdrm, libpciaccess, cairo, xorgproto, udev
+ , libX11, libXext, libXv, libXrandr, glib, bison, libunwind, python3, kmod
+-, procps, utilmacros, gtk-doc, openssl, peg }:
++, procps, utilmacros, gtk-doc, openssl, peg, elfutils
 +}:
  
- with python3Packages;
+ stdenv.mkDerivation rec {
+   pname = "intel-gpu-tools";
+-  version = "1.23";
++  version = "1.24";
  
-@@ -21,6 +23,8 @@ buildPythonApplication rec {
-     urwid
-   ];
+   src = fetchurl {
+     url = "https://xorg.freedesktop.org/archive/individual/app/igt-gpu-tools-${version}.tar.xz";
+-    sha256 = "1l4s95m013p2wvddwr4cjqyvsgmc88zxx2887p1fbb1va5n0hjsd";
++    sha256 = "1gr1m18w73hmh6n9w2f6gky21qc0pls14bgxkhy95z7azrr7qdap";
+   };
  
-+  checkInputs = [ glibcLocales ];
-+
-   makeWrapperArgs = [ "--suffix" "PATH" ":" "${taskwarrior}/bin" ];
+   nativeBuildInputs = [ pkgconfig utilmacros ];
+   buildInputs = [ libdrm libpciaccess cairo xorgproto udev libX11 kmod
+     libXext libXv libXrandr glib bison libunwind python3 procps
+-    gtk-doc openssl peg ];
++    gtk-doc openssl peg elfutils ];
  
-   preCheck = ''
+   NIX_CFLAGS_COMPILE = [ "-Wno-error=array-bounds" ];
+ 
