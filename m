@@ -1,21 +1,17 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard doesn't bring up peers
-Date: Wed, 05 Feb 2020 11:18:03 +0000
-Message-ID: <63869.c582361116@nixpkgs.nixlore.dev>
-In-Reply-To: <63869@nixpkgs.nixlore.dev>
-References: <63869@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Wed, 05 Feb 2020 15:41:58 +0000
+Message-ID: <63720.c582468968@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63869#issuecomment-582361116
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-582468968
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because NixOS hackers are far less likely to already be familiar with the WG_ENDPOINT_RESOLUTION_RETRIES
+Has anyone had any luck booting a mainline 5.5 kernel (which supposedly supports the rpi4)?
 
-This is not a reason to script things improperly. Familiarize yourself and use the right tool for the task.
-
-> "permanent" resolution failures aren't necessarily permanent in the broader sense;
-
-If your resolver is configured correctly, you should be able to distinguish between "domain record doesnt exist on the internet" and "dont have a responding dns resolver yet".
+I built it fine and then tried to boot it (without using u-boot) but it wouldn't boot, I just got a black screen after the rainbow screen and the green LEDs keep flashing twice continuously. Not sure what I did wrong...
