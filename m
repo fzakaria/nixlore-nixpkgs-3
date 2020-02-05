@@ -1,15 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.33.1 -> 0.34.1
-Date: Wed, 05 Feb 2020 15:59:03 +0000
-Message-ID: <79282.c582477281@nixpkgs.nixlore.dev>
-In-Reply-To: <79282@nixpkgs.nixlore.dev>
-References: <79282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron*: refactor 4+ to common expression, add 7 and 8, updates
+Date: Wed, 05 Feb 2020 16:03:10 +0000
+Message-ID: <79192.r353836897@nixpkgs.nixlore.dev>
+In-Reply-To: <79192@nixpkgs.nixlore.dev>
+References: <79192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79282#issuecomment-582477281
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79192#pullrequestreview-353836897
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the same error.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
