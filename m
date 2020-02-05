@@ -1,27 +1,17 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_10: init at rc2
-Date: Wed, 05 Feb 2020 11:39:54 +0000
-Message-ID: <78482.rc375206646@nixpkgs.nixlore.dev>
-In-Reply-To: <78482.patch.f111c6f9ceba@nixpkgs.nixlore.dev>
-References: <78482@nixpkgs.nixlore.dev> <78482.patch.f111c6f9ceba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: improve cli module
+Date: Wed, 05 Feb 2020 17:07:22 +0000
+Message-ID: <78337.c582510643@nixpkgs.nixlore.dev>
+In-Reply-To: <78337@nixpkgs.nixlore.dev>
+References: <78337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78482#discussion_r375206646
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78337#issuecomment-582510643
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/llvm.nix b/pkgs/development/compilers/llvm/10/llvm.nix
-> @@ -0,0 +1,191 @@
-> [...]
-> +  '' + ''
-> +    patchShebangs test/BugPoint/compile-custom.ll.py
-> +
-> +    # Fix test so that no extra locale files are needed
-> +    # substituteInPlace test/tools/llvm-ar/mri-utf8.test \
-> +    #  --replace en_US.UTF-8 C.UTF-8
-> +
-> +    # Fix x86 gold test on non-x86 platforms
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think I commented this out because it won't apply any more. Remove these lines and also the patch file? I can only test on Darwin x86-64.
+https://discourse.nixos.org/t/january-2020-in-nixos/5771/1
