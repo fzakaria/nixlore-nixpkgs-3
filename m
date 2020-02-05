@@ -1,15 +1,16 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "RunOrVeith" <RunOrVeith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: 1.6.4 -> git-2020-01-16
-Date: Wed, 05 Feb 2020 13:48:07 +0000
-Message-ID: <77836.c582415304@nixpkgs.nixlore.dev>
-In-Reply-To: <77836@nixpkgs.nixlore.dev>
-References: <77836@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains IDE 2019.3.1 now crashes when launched with splash
+Date: Wed, 05 Feb 2020 14:02:28 +0000
+Message-ID: <77815.c582421798@nixpkgs.nixlore.dev>
+In-Reply-To: <77815@nixpkgs.nixlore.dev>
+References: <77815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77836#issuecomment-582415304
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77815#issuecomment-582421798
+X-GitHub-Login: RunOrVeith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjau Does this build for you? Because the `broken` meta attribute is still set to 4.19
+I have the same problem with mypy, pylint and docker plugins installed, but on Ubuntu 18.04.
+Just posting this so others have it easier to find the solution with `nosplash`, which works for me as well
