@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] way-cooler: Remove
-Date: Wed, 05 Feb 2020 17:08:15 +0000
-Message-ID: <77690.c582511082@nixpkgs.nixlore.dev>
-In-Reply-To: <77690@nixpkgs.nixlore.dev>
-References: <77690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sslh: make it possible (and the default) to listen on ipv6, plus regression test
+Date: Wed, 05 Feb 2020 20:03:14 +0000
+Message-ID: <77982.c582586774@nixpkgs.nixlore.dev>
+In-Reply-To: <77982@nixpkgs.nixlore.dev>
+References: <77982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77690#issuecomment-582511082
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#issuecomment-582586774
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/january-2020-in-nixos/5771/1
+Is there anything left to change?
+I'd like to have an ipv6-compatible sslh in 20.03 :)
