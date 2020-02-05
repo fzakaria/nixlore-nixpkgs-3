@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: allow routes to overlap with other routes
-Date: Fri, 31 Jan 2020 12:15:46 +0000
-Message-ID: <66689.c580710683@nixpkgs.nixlore.dev>
-In-Reply-To: <66689@nixpkgs.nixlore.dev>
-References: <66689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rename iso_graphical to iso_plasma5
+Date: Wed, 05 Feb 2020 17:07:36 +0000
+Message-ID: <66640.c582510756@nixpkgs.nixlore.dev>
+In-Reply-To: <66640@nixpkgs.nixlore.dev>
+References: <66640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66689#issuecomment-580710683
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66640#issuecomment-582510756
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see this a somewhat bigger task, and don't really see a clear consensus yet (how this should be done, and if it should be part of nixpkgs or your network manager)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-As soon as we add an "interim solution" option to nixpkgs, people might use it, and then we need to worry about how to these configurations to whatever new solutions, and how it can break in between.
+https://discourse.nixos.org/t/january-2020-in-nixos/5771/1
