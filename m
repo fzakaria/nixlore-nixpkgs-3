@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] [cpan2nix] perlPackages.CGI: 4.44 -> 4.45
-Date: Wed, 05 Feb 2020 21:12:50 +0000
-Message-ID: <79293.patch.fa05e6ce8f0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] [cpan2nix] perlPackages.CPANPLUS: 0.9178 -> 0.9904
+Date: Wed, 05 Feb 2020 21:12:51 +0000
+Message-ID: <79293.patch.1be895c72a7b@nixpkgs.nixlore.dev>
 In-Reply-To: <79293@nixpkgs.nixlore.dev>
 References: <79293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/fa05e6ce8f0d26576c0555b1d9fb969e1be4eb65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293/commits/1be895c72a7b3a04233037d3d406da4f444cc10b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 41a1bf4d0e7d..a1c5632ca3b9 100644
+index a1c5632ca3b9..c8c82d82cf14 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2034,10 +2034,10 @@ let
+@@ -3368,10 +3368,10 @@ let
  
-   CGI = buildPerlPackage {
-     pname = "CGI";
--    version = "4.44";
-+    version = "4.45";
+   CPANPLUS = buildPerlPackage {
+     pname = "CPANPLUS";
+-    version = "0.9178";
++    version = "0.9904";
      src = fetchurl {
--      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.44.tar.gz;
--      sha256 = "12435fb7ebd3585c47b6d60ee4f5c7d6a7c114a2827d2b5acf3d62aa9fcf1208";
-+      url = mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.45.tar.gz;
-+      sha256 = "f6c1513740ee502e947d30131da18a5595dbcd19962d3dd0ff5dedf3cd1ed407";
+-      url = mirror://cpan/authors/id/B/BI/BINGOS/CPANPLUS-0.9178.tar.gz;
+-      sha256 = "1x2r5pnxw3f637z1b1c1pphkbvbm7y6v63nycrqni2zlx1xjpxnm";
++      url = mirror://cpan/authors/id/B/BI/BINGOS/CPANPLUS-0.9904.tar.gz;
++      sha256 = "1l5af2kbkm4pdmlplb6mqf4qkdrlf80w8grbwxkfdpk7rs7ql81a";
      };
-     buildInputs = [ TestDeep TestNoWarnings TestWarn ];
-     propagatedBuildInputs = [ HTMLParser ];
+     propagatedBuildInputs = [ ArchiveExtract ModulePluggable ObjectAccessor PackageConstants TermUI ];
+     meta = {
