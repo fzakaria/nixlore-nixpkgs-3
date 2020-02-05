@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: init module
-Date: Wed, 05 Feb 2020 17:07:52 +0000
-Message-ID: <77830.c582510895@nixpkgs.nixlore.dev>
-In-Reply-To: <77830@nixpkgs.nixlore.dev>
-References: <77830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blitz: remove package
+Date: Wed, 05 Feb 2020 17:07:58 +0000
+Message-ID: <77657.c582510956@nixpkgs.nixlore.dev>
+In-Reply-To: <77657@nixpkgs.nixlore.dev>
+References: <77657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77830#issuecomment-582510895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77657#issuecomment-582510956
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
