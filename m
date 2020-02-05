@@ -1,28 +1,15 @@
-From: "brodul" <brodul@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox "Kernel driver not accessible"
-Date: Tue, 04 Feb 2020 15:59:07 +0000
-Message-ID: <76108.c581979141@nixpkgs.nixlore.dev>
-In-Reply-To: <76108@nixpkgs.nixlore.dev>
-References: <76108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networking: Add the FQDN and hostname to /etc/hosts
+Date: Wed, 05 Feb 2020 00:34:14 +0000
+Message-ID: <76542.c582184844@nixpkgs.nixlore.dev>
+In-Reply-To: <76542@nixpkgs.nixlore.dev>
+References: <76542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76108#issuecomment-581979141
-X-GitHub-Login: brodul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76542#issuecomment-582184844
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I upgraded the channel.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.87, NixOS, 19.09.2008.ea553d8c67c (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.2008.ea553d8c67c"`
- - channels(brodul): `"nixpkgs-20.03pre202090.93e8c34e2e4"`
- - nixpkgs: `/home/brodul/.nix-defexpr/channels/nixpkgs`
-
-Removed the `virtualbox.host.enable = true` switched then added it back and switched. 
-Started working.
-@iterprise try updating the channel and rebuild. :rocket:
+If I get this right, it's just nss being broken, and it'd preferrable to have these records provided by nss-myhostname, as discussed in #10183?
