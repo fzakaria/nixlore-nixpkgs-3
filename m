@@ -1,15 +1,21 @@
-From: "curiousleo" <curiousleo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorri: unstable-2020-01-09 -> 1.0 (backport to release-19.09)
-Date: Wed, 05 Feb 2020 12:41:21 +0000
-Message-ID: <79261.c582389305@nixpkgs.nixlore.dev>
-In-Reply-To: <79261@nixpkgs.nixlore.dev>
-References: <79261@nixpkgs.nixlore.dev>
+Subject: systemd-homed
+Date: Wed, 05 Feb 2020 12:58:13 +0000
+Message-ID: <79263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79261#issuecomment-582389305
-X-GitHub-Login: curiousleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79263
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build lorri.tests
+systemd-homed has been merged, we should consider how best to implement this in NixOS and create the modules required to support it.
+
+Documentation: https://systemd.io/HOME_DIRECTORY/
+Git: https://github.com/systemd/systemd/tree/master/src/home
+Phoronix: https://www.phoronix.com/scan.php?page=news_item&px=Systemd-Homed-Merged
+Talk: https://www.youtube.com/watch?v=ZwjzfdLJtX4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79263
