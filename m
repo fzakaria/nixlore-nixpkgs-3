@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.6.0 -> 6.6.1
-Date: Thu, 06 Feb 2020 21:15:16 +0000
-Message-ID: <79389.c583113985@nixpkgs.nixlore.dev>
-In-Reply-To: <79389@nixpkgs.nixlore.dev>
-References: <79389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "rsyslog: 8.1911.0 -> 8.2001.0"
+Date: Thu, 06 Feb 2020 21:16:10 +0000
+Message-ID: <79386.merged.1581023770@nixpkgs.nixlore.dev>
+In-Reply-To: <79386@nixpkgs.nixlore.dev>
+References: <79386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79389#issuecomment-583113985
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79386
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Backported as 2de9367299f325c2b2021a44c2f63c810f8ad023.
+Merged into master as a752fb85bc88318b9186c330f144b9823dcd66c2.
