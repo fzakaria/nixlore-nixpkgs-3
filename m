@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Thu, 06 Feb 2020 16:29:06 +0000
-Message-ID: <79171.rc375942026@nixpkgs.nixlore.dev>
-In-Reply-To: <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
-References: <79171@nixpkgs.nixlore.dev> <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule seems to hang while trying to "build" mtail
+Date: Thu, 06 Feb 2020 16:34:12 +0000
+Message-ID: <79355.c582991052@nixpkgs.nixlore.dev>
+In-Reply-To: <79355@nixpkgs.nixlore.dev>
+References: <79355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375942026
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79355#issuecomment-582991052
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gettext-tools/default.nix b/pkgs/development/tools/gettext-tools/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "gettext-tools";
-> +  inherit (common) version src;
-> +
-> +  sourceRoot = "${common.pname}-${common.version}/${pname}/";
-> +
-> +  patches = [
-> +    ./gettext.git-2336451ed68d91ff4b5ae1acbc1eca30e47a86a9.patch
+I tried again and this time I got to the `installing` phase.
 
-Could you add a brief comment explaining the necessity and linking to the source?
+My guess is that some dep was just not available or very slow to fetch.
