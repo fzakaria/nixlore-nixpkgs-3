@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests: Reraise exceptions in subtests so they stop the test
-Date: Thu, 06 Feb 2020 12:03:21 +0000
-Message-ID: <79328.c582873940@nixpkgs.nixlore.dev>
-In-Reply-To: <79328@nixpkgs.nixlore.dev>
-References: <79328@nixpkgs.nixlore.dev>
+Subject: Re: libuv: fails to build on darwin
+Date: Thu, 06 Feb 2020 12:03:26 +0000
+Message-ID: <79331.c582873970@nixpkgs.nixlore.dev>
+In-Reply-To: <79331@nixpkgs.nixlore.dev>
+References: <79331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79328#issuecomment-582873940
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79331#issuecomment-582873970
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that a lot of tests currenly assume B.
-
-I'm just hesitant introducing semantic changes with both python and perl driver around, so would really feel better if we pick this up when the perl driver isn't around anymore.
+The latest `libuv-1.34.2` ([changelog](https://github.com/libuv/libuv/blob/v1.x/ChangeLog)) exhibits the same issue.
