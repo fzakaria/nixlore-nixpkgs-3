@@ -1,25 +1,30 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: remap the current build dir to / for (more) reproducible builds
-Date: Thu, 06 Feb 2020 00:07:29 +0000
-Message-ID: <79299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: remap the current build dir to / for (more) reproducible builds
+Date: Thu, 06 Feb 2020 00:07:30 +0000
+Message-ID: <79299.patch.56e11bc8dff8@nixpkgs.nixlore.dev>
+In-Reply-To: <79299@nixpkgs.nixlore.dev>
+References: <79299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79299/commits/56e11bc8dff88c59e9137badd1ede2f7b66ec6ca
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Distributed remote builds had been haunted by a reproducibility and compiler error due to metadata in crates not lining up. The issue seems to (partially) be that the metadata in the `.rlib` files wouldn't always be the same. One impurity that was found now is the source path that is embedded in the files.
-
-We can simply set those to `/` and have the same root path in all the crates be built. This already allowed me to have bit-by-bit reproducibility for the `brotli` crate used in the `buildRustCrate` tests.
-
-###### Things done
-
-@GrahamcOfBorg build rustCrateTest
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79299
-base-commit: f498ceb6f2b755bafbf8d078243f4ab209224cc6
+ pkgs/build-support/rust/build-rust-crate/build-crate.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+index dec49d24f524..2dcca75e299b 100644
+--- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+@@ -11,6 +11,7 @@
+     baseRustcOpts =
+       [(if release then "-C opt-level=3" else "-C debuginfo=2")]
+       ++ ["-C codegen-units=$NIX_BUILD_CORES"]
++      ++ ["--remap-path-prefix=$NIX_BUILD_TOP=/" ]
+       ++ [(mkRustcDepArgs dependencies crateRenames)]
+       ++ [crateFeatures]
+       ++ extraRustcOpts
