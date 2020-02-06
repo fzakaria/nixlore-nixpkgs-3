@@ -1,38 +1,40 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.django_1_11: 1.11.27 -> 1.11.28
-Date: Thu, 06 Feb 2020 17:07:58 +0000
-Message-ID: <79366.patch.ff1f0de86c27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.django_2_2: 2.2.9 -> 2.2.10
+Date: Thu, 06 Feb 2020 17:07:59 +0000
+Message-ID: <79366.patch.c33898723a15@nixpkgs.nixlore.dev>
 In-Reply-To: <79366@nixpkgs.nixlore.dev>
 References: <79366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79366/commits/ff1f0de86c27a7de36e69160515f240e801d1715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79366/commits/c33898723a15273b6fae737c4e625cccd7276c7c
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://docs.djangoproject.com/en/1.11/releases/1.11.28/ for release
+See https://docs.djangoproject.com/en/2.2/releases/2.2.10/ for release
 information
 ---
- pkgs/development/python-modules/django/1_11.nix | 4 ++--
+ pkgs/development/python-modules/django/2_2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
-index cbfeb4288cf0..4c4997595c44 100644
---- a/pkgs/development/python-modules/django/1_11.nix
-+++ b/pkgs/development/python-modules/django/1_11.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/django/2_2.nix b/pkgs/development/python-modules/django/2_2.nix
+index bc8ae39433d4..3a591e7009bd 100644
+--- a/pkgs/development/python-modules/django/2_2.nix
++++ b/pkgs/development/python-modules/django/2_2.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
    pname = "Django";
--  version = "1.11.27";
-+  version = "1.11.28";
+-  version = "2.2.9";
++  version = "2.2.10";
  
-   src = fetchurl {
-     url = "https://www.djangoproject.com/m/releases/1.11/${pname}-${version}.tar.gz";
--    sha256 = "1f39c5af0lkls6mqw1fd2r9rf4mbshchqjy900ab3lcshs1i6490";
-+    sha256 = "1ss1jyip7mlbfjn27m0j6wx80s8h4ksg6g5annkgwigp8xgy6g5k";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "199mwqs6apdxjm4afqjbvqs98j2927rv2wbgy5vzvqwjhzviyak6";
++    sha256 = "16h7lw9vnmwarl4pjwc7xnkwmcjq1c79prvfwv8fzixiw65ic9hj";
    };
  
-   patches = stdenv.lib.optionals withGdal [
+   patches = stdenv.lib.optional withGdal
