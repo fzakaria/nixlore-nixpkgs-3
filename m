@@ -1,26 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: split daemon again
-Date: Thu, 06 Feb 2020 22:57:24 +0000
-Message-ID: <79371.rc376128822@nixpkgs.nixlore.dev>
-In-Reply-To: <79371.rc376030493@nixpkgs.nixlore.dev>
-References: <79371@nixpkgs.nixlore.dev> <79371.rc376030493@nixpkgs.nixlore.dev>
+Subject: Re: nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux is broken
+Date: Thu, 06 Feb 2020 22:58:39 +0000
+Message-ID: <79304.c583152486@nixpkgs.nixlore.dev>
+In-Reply-To: <79304@nixpkgs.nixlore.dev>
+References: <79304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79371#discussion_r376128822
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79304#issuecomment-583152486
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -203,6 +209,11 @@ stdenv.mkDerivation rec {
->      "--localstatedir=/var"
->      "--sysconfdir=/etc"
->      "-Dsysconfdir_install=${placeholder "out"}/etc"
-> +
-> +    # We do not want to place the daemon into lib
-> +    "--libexecdir=${placeholder "out"}/libexec"
-> +    # Our builder only adds $lib/lib into rpath
-> +    "-Dc_link_args=-Wl,-rpath,${placeholder "out"}/lib"
-
-Thanks a lot :+1:  All clear here.
+cc. @timokau maybe add a `--max-tries` flag to `nix-bisect` :P
