@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3: switch to python38 for 20.09
-Date: Wed, 05 Feb 2020 22:39:35 +0000
-Message-ID: <71220.c582647780@nixpkgs.nixlore.dev>
-In-Reply-To: <71220@nixpkgs.nixlore.dev>
-References: <71220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rngd: Start early during boot and encrypted swap entropy fix
+Date: Thu, 06 Feb 2020 20:52:13 +0000
+Message-ID: <71302.c583104995@nixpkgs.nixlore.dev>
+In-Reply-To: <71302@nixpkgs.nixlore.dev>
+References: <71302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71220#issuecomment-582647780
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71302#issuecomment-583104995
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was quite a bit of deprecation that took place in python3.8. Personally I'm fine with floating python3 as python3.7 until 20.09
+Squashed a commit and rebased onto the current master
