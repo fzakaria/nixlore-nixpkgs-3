@@ -1,40 +1,40 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: 0.29.2 -> 0.29.3
-Date: Thu, 06 Feb 2020 19:32:21 +0000
-Message-ID: <79378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: 0.29.2 -> 0.29.3
+Date: Thu, 06 Feb 2020 19:32:22 +0000
+Message-ID: <79378.patch.800ad4fb6826@nixpkgs.nixlore.dev>
+In-Reply-To: <79378@nixpkgs.nixlore.dev>
+References: <79378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79378/commits/800ad4fb6826a0f5fa58510bd7d60b3f6400d47f
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor update according to https://notmuchmail.org/news/release-0.29.3/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/7k3asg87azn9aa9d01qabca3kj49382r-notmuch-0.29.2	 417.8M
-/nix/store/f9kbw5cy4x6mk51vaqy7sqh1w7j8a65s-notmuch-0.29.3	 417.8M
-
-14 package built:
-aerc afew alot astroid gmailieer muchsync neomutt notmuch notmuch-addrlookup notmuch-mutt python27Packages.notmuch python37Packages.notmuch python38Packages.alot python38Packages.notmuch
-
-I "ran" all of them, except the pythons packages. By "running" I mean only with `-h` to see that they at least start.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79378
-base-commit: cba54926dc7e390fa56dee63d5a211af4123ba76
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 64faee641f08..ac59dc91646e 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,7 +12,7 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.29.2";
++  version = "0.29.3";
+   pname = "notmuch";
+ 
+   passthru = {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://notmuchmail.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "1pjmrnbn0iavm5pnw7wgfw5d6hg5i6miqfa6s7s4027vn94n3nhv";
++    sha256 = "0dfwa38vgnxk9cvvpza66szjgp8lir6iz6yy0cry9593lywh9xym";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
