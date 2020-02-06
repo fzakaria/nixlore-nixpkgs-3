@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ioping: 1.1 -> 1.2
-Date: Thu, 06 Feb 2020 08:47:39 +0000
-Message-ID: <79318.patch.4071f1503795@nixpkgs.nixlore.dev>
-In-Reply-To: <79318@nixpkgs.nixlore.dev>
-References: <79318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
+Date: Thu, 06 Feb 2020 08:50:24 +0000
+Message-ID: <79171.c582798298@nixpkgs.nixlore.dev>
+In-Reply-To: <79171@nixpkgs.nixlore.dev>
+References: <79171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79318/commits/4071f15037951bf0888e016f965f23b49a07a5f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#issuecomment-582798298
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/ioping/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jtojnar thanks for the review
 
-diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
-index 5cd3a707dde2..6ffaf23280f4 100644
---- a/pkgs/tools/system/ioping/default.nix
-+++ b/pkgs/tools/system/ioping/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ioping";
--  version = "1.1";
-+  version = "1.2";
- 
-   src = fetchFromGitHub {
-     owner = "koct9i";
-     repo = "ioping";
-     rev = "v${version}";
--    sha256 = "0cv2496jplka55yqdcf3ln78r8yggy4lgmgf06l6fbljjrdx7pgq";
-+    sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+I am so ashamed of the number of of typos I did let through…
+
+I am rebuilding everything to test at the moment. I’ll push when I have checked that it builds properly.
+
+I have also ported some modifications you suggested from `gettext-tools` to `gettext-runtime` (like drop trying to drop `CFLAGS=-D_FORTIFY_SOURCE=0` for darwin). hydra will let us know if this is a mistake. If necessary it will be easily to reintroduce.
