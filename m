@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.PyChromecast: 4.1.0 -> 4.1.1
-Date: Thu, 06 Feb 2020 19:40:42 +0000
-Message-ID: <78655.c583075488@nixpkgs.nixlore.dev>
-In-Reply-To: <78655@nixpkgs.nixlore.dev>
-References: <78655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.django: 1.11 -> 2.2
+Date: Thu, 06 Feb 2020 19:54:01 +0000
+Message-ID: <78711.c583080917@nixpkgs.nixlore.dev>
+In-Reply-To: <78711@nixpkgs.nixlore.dev>
+References: <78711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78655#issuecomment-583075488
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78711#issuecomment-583080917
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dtzWill in the future, could you use the review functionality? It makes it easier to select PR's that are likely ready to be merged.
-
-Eep, will do! o7
+I have updated the definition of `mailman-web` (in `all-packages.nix`) to use use django-1.11 (the one used in the module). Hopefully it will be updated to support django-2.2 before django-1.11 reaches EOL (or I’ll do it if I have some time)
