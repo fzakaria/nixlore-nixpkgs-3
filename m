@@ -1,26 +1,32 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Thu, 06 Feb 2020 16:20:29 +0000
-Message-ID: <79171.rc375936355@nixpkgs.nixlore.dev>
-In-Reply-To: <79171.rc375893253@nixpkgs.nixlore.dev>
-References: <79171@nixpkgs.nixlore.dev> <79171.rc375893253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jirafeau: init at 4.1.1 + module
+Date: Thu, 06 Feb 2020 16:21:30 +0000
+Message-ID: <79363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375936355
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79363
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -623,6 +623,14 @@ auth required pam_succeed_if.so uid >= 1000 quiet
->      via <option>boot.initrd.luks.fido2Support</option>.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     The <package>gettext</package> has been split into 3 components:
-> +     <package>gettext-runtime</package>, <package>gettext-tools</package>
-> +     and <package>libtextstyle</package>. As a convinience, <package>gettext</package>
+###### Motivation for this change
+Adds a package for [Jirafeau](https://gitlab.com/mojo42/Jirafeau/) and a module for configuring and running Jirafeau.
 
-:man_facepalming: sorry for this one. Fixed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79363
+base-commit: bead83efa57bbcdb14f4c63baa577144ebed3c07
