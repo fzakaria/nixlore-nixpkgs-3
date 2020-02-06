@@ -1,19 +1,33 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next (with glibc 2.30)
-Date: Thu, 06 Feb 2020 03:54:15 +0000
-Message-ID: <79293.c582724775@nixpkgs.nixlore.dev>
-In-Reply-To: <79293@nixpkgs.nixlore.dev>
-References: <79293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] screen: 4.7.0 -> 4.8.0
+Date: Thu, 06 Feb 2020 04:02:46 +0000
+Message-ID: <79306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293#issuecomment-582724775
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79306
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If possible, it'd be nice to get https://github.com/NixOS/nixpkgs/pull/78501 in, which adds an improved `fetchCargo` implementation for Rust applications.  This defaults to false and has no functional impact, but it causes a bunch of rebuilds due to attribute shuffling, so I have it going to staging.
+###### Motivation for this change
 
-Ideally I'd like to get it in 20.03, because even though it's a no-op, once merged I'd like to start porting Rust applications to use the newer `fetchCargo`, but that would complicate backports if the newer fetch implementation isn't in the release branch.
+https://lists.gnu.org/archive/html/info-gnu/2020-02/msg00003.html
 
-I believe it's ready to go, and it's intended just as a performance optimization around disk usage in the stores and binary caches, plus allowing for hashed mirror usage, but if on review it looks like it still needs work feel free to omit it (I don't want to hold up the release).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79306
+base-commit: 1502b28679e5470478dec6e7159c8f23ccd220ef
