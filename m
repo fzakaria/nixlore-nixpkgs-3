@@ -1,30 +1,33 @@
-From: "Mathias Schreck" <mathias.schreck@joyn.de>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] aws-sam-cli: change maintainers dhkl -> lo1tuma
-Date: Thu, 06 Feb 2020 14:26:36 +0000
-Message-ID: <79351.patch.d5640e228e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <79351@nixpkgs.nixlore.dev>
-References: <79351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.chromium: Port to Python
+Date: Thu, 06 Feb 2020 14:40:33 +0000
+Message-ID: <79352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79351/commits/d5640e228e6a201a533e715a9d1cf22cd9b3baf9
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79352
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/aws-sam-cli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index fcf4c606c1f4..f5a5d0e65d65 100644
---- a/pkgs/development/tools/aws-sam-cli/default.nix
-+++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -76,6 +76,6 @@ buildPythonApplication rec {
-     homepage = https://github.com/awslabs/aws-sam-cli;
-     description = "CLI tool for local development and testing of Serverless applications";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ andreabedini dhkl ];
-+    maintainers = with maintainers; [ andreabedini lo1tuma ];
-   };
- }
+#72828
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79352
+base-commit: 1013c2e3a6f4a94305047999537c45d8853572de
