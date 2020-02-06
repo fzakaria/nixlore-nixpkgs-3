@@ -1,61 +1,127 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Revert "pangox_compat: drop"
-Date: Thu, 06 Feb 2020 20:09:37 +0000
-Message-ID: <79385.patch.bd32d49bf185@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pango_1_43: init at 1.43.0
+Date: Thu, 06 Feb 2020 20:09:38 +0000
+Message-ID: <79385.patch.e252f4113de7@nixpkgs.nixlore.dev>
 In-Reply-To: <79385@nixpkgs.nixlore.dev>
 References: <79385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79385/commits/bd32d49bf18512ec3aff002a1dde938a77126df4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79385/commits/e252f4113de7038a0aec198a4db301b8d299ea99
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 88ec0a05e1bbce17940dd5ced8b45c9559f0a519.
 ---
- .../libraries/pangox-compat/default.nix       | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/pangox-compat/default.nix
+ pkgs/development/libraries/pango/1.43.nix | 88 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/libraries/pango/1.43.nix
 
-diff --git a/pkgs/development/libraries/pangox-compat/default.nix b/pkgs/development/libraries/pangox-compat/default.nix
+diff --git a/pkgs/development/libraries/pango/1.43.nix b/pkgs/development/libraries/pango/1.43.nix
 new file mode 100644
-index 000000000000..1ae2f1b81321
+index 000000000000..9f1e7d5c2fcf
 --- /dev/null
-+++ b/pkgs/development/libraries/pangox-compat/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, pkgconfig, glib, pango, libX11 }:
++++ b/pkgs/development/libraries/pango/1.43.nix
+@@ -0,0 +1,88 @@
++{ stdenv, fetchurl, fetchpatch, pkgconfig, cairo, harfbuzz
++, libintl, gobject-introspection, darwin, fribidi, gnome3
++, gtk-doc, docbook_xsl, docbook_xml_dtd_43, makeFontsConf, freefont_ttf
++, meson, ninja, glib
++, x11Support? !stdenv.isDarwin, libXft
++}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "pangox-compat";
-+  version = "0.0.2";
++with stdenv.lib;
++
++let
++  pname = "pango";
++  version = "1.43.0";
++in stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "0ip0ziys6mrqqmz4n71ays0kf5cs1xflj1gfpvs4fgy2nsrr482m";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
++    sha256 = "1lnxldmv1a12dq5h0dlq5jyzl4w75k76dp8cn360x2ijlm9w5h6j";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ glib pango libX11 ];
++  # FIXME: docs fail on darwin
++  outputs = [ "bin" "dev" "out" ] ++ optional (!stdenv.isDarwin) "devdoc";
 +
-+  meta = {
-+    description = "A compatibility library for pango>1.30.*";
-+    homepage = "https://gitlab.gnome.org/Archive/pangox-compat";
-+    license = stdenv.lib.licenses.lgpl2Plus;
-+    platforms = stdenv.lib.platforms.unix;
++  nativeBuildInputs = [
++    meson ninja
++    pkgconfig gobject-introspection gtk-doc docbook_xsl docbook_xml_dtd_43
++  ];
++  buildInputs = [
++    harfbuzz fribidi
++  ] ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++    ApplicationServices
++    Carbon
++    CoreGraphics
++    CoreText
++  ]);
++  propagatedBuildInputs = [ cairo glib libintl ] ++
++    optional x11Support libXft;
++
++  patches = [
++    (fetchpatch {
++      # Add gobject-2 to .pc file
++      url = "https://gitlab.gnome.org/GNOME/pango/commit/546f4c242d6f4fe312de3b7c918a848e5172e18d.patch";
++      sha256 = "1cqhy4xbwx3ad7z5d1ks7smf038b9as8c6qy84rml44h0fgiq4m2";
++    })
++    (fetchpatch {
++      # Fixes CVE-2019-1010238
++      url = "https://gitlab.gnome.org/GNOME/pango/commit/490f8979a260c16b1df055eab386345da18a2d54.diff";
++      sha256 = "1s0qclbaknkx3dkc3n6mlmx3fnhlr2pkncqjkywprpvahmmypr7k";
++    })
++  ];
++
++  mesonFlags = [
++    "-Denable_docs=${if stdenv.isDarwin then "false" else "true"}"
++  ];
++
++  enableParallelBuilding = true;
++
++  # Fontconfig error: Cannot load default config file
++  FONTCONFIG_FILE = makeFontsConf {
++    fontDirectories = [ freefont_ttf ];
++  };
++
++  doCheck = false; # /layout/valid-1.markup: FAIL
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with stdenv.lib; {
++    description = "A library for laying out and rendering of text, with an emphasis on internationalization";
++
++    longDescription = ''
++      Pango is a library for laying out and rendering of text, with an
++      emphasis on internationalization.  Pango can be used anywhere
++      that text layout is needed, though most of the work on Pango so
++      far has been done in the context of the GTK widget toolkit.
++      Pango forms the core of text and font handling for GTK.
++    '';
++
++    homepage = https://www.pango.org/;
++    license = licenses.lgpl2Plus;
++
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0c475483078..7ac7c146542a 100644
+index 7ac7c146542a..f87225c44534 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11775,6 +11775,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+@@ -11767,6 +11767,8 @@ in
+     harfbuzz = harfbuzz.override { withCoreText = stdenv.isDarwin; };
    };
  
-+  pangox_compat = callPackage ../development/libraries/pangox-compat { };
++  pango_1_43 = callPackage ../development/libraries/pango/1.43.nix { };
 +
-   gdata-sharp = callPackage ../development/libraries/gdata-sharp { };
- 
-   gdk-pixbuf = callPackage ../development/libraries/gdk-pixbuf { };
+   pangolin = callPackage ../development/libraries/pangolin {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+   };
