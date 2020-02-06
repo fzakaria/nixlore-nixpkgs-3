@@ -1,19 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3.pkgs.asyncssh fails to build
-Date: Thu, 06 Feb 2020 19:39:30 +0000
-Message-ID: <79380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: split daemon again
+Date: Thu, 06 Feb 2020 19:40:16 +0000
+Message-ID: <79371.rc376041935@nixpkgs.nixlore.dev>
+In-Reply-To: <79371.rc376027422@nixpkgs.nixlore.dev>
+References: <79371@nixpkgs.nixlore.dev> <79371.rc376027422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79380
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79371#discussion_r376041935
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-https://hydra.nixos.org/build/111612537
+> diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+> @@ -53,7 +53,7 @@ in {
+>  
+>        blacklistPlugins = mkOption {
+>          type = types.listOf types.str;
+> -        default = [ "test" ];
 
-It was because of the automated update and there's a patch.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/79380
+Done that and also moved the list into the package expression.
