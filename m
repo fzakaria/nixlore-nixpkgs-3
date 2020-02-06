@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datasette: 0.30.2 -> 0.35
-Date: Thu, 06 Feb 2020 11:26:32 +0000
-Message-ID: <79313.merged.1580988392@nixpkgs.nixlore.dev>
-In-Reply-To: <79313@nixpkgs.nixlore.dev>
-References: <79313@nixpkgs.nixlore.dev>
+Subject: Re: Remove Python 3.5 for 20.09
+Date: Thu, 06 Feb 2020 11:30:12 +0000
+Message-ID: <79322.c582862302@nixpkgs.nixlore.dev>
+In-Reply-To: <79322@nixpkgs.nixlore.dev>
+References: <79322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79313
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79322#issuecomment-582862302
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4efa91589b509dab6aa3311a3304ca48dcaad53b.
+Sounds good to me, I don't think it will be nearly as divisive as 2.7 was.
