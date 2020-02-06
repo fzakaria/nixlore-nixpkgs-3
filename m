@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: Introduce lazyAttrsOf
-Date: Wed, 05 Feb 2020 17:07:29 +0000
-Message-ID: <70138.c582510702@nixpkgs.nixlore.dev>
-In-Reply-To: <70138@nixpkgs.nixlore.dev>
-References: <70138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.15 -> 0.7.16
+Date: Thu, 06 Feb 2020 19:06:53 +0000
+Message-ID: <70549.r354698747@nixpkgs.nixlore.dev>
+In-Reply-To: <70549@nixpkgs.nixlore.dev>
+References: <70549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#issuecomment-582510702
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70549#pullrequestreview-354698747
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/january-2020-in-nixos/5771/1
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
