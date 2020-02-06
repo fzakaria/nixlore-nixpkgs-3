@@ -1,19 +1,32 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogs: 0.11.86 -> 0.11.91, fixes CVE-2019-14544
-Date: Thu, 06 Feb 2020 12:38:31 +0000
-Message-ID: <79314.r354417754@nixpkgs.nixlore.dev>
-In-Reply-To: <79314@nixpkgs.nixlore.dev>
-References: <79314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rbtools: 0.7.2 -> 1.0.2
+Date: Thu, 06 Feb 2020 12:40:11 +0000
+Message-ID: <79338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79314#pullrequestreview-354417754
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79338
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to 1.0.2
 
-Built locally. All fine for me.
+###### Things done
 
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79338
+base-commit: 87715811a20e4e0cc2dca3ccad43ceff9a996a19
