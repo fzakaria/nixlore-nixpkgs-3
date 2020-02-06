@@ -1,109 +1,103 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] busybox: fix build w/glibc-2.31
-Date: Thu, 06 Feb 2020 21:30:50 +0000
-Message-ID: <79391.patch.4847222db128@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] gcc7: fix build w/glibc-2.31
+Date: Thu, 06 Feb 2020 21:30:51 +0000
+Message-ID: <79391.patch.cff1a1eefca8@nixpkgs.nixlore.dev>
 In-Reply-To: <79391@nixpkgs.nixlore.dev>
 References: <79391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391/commits/4847222db128d2d257dd60304d946a5272d5e912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391/commits/cff1a1eefca8af3c13a94a0b9257a3f9ff721c37
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Applied a patch from the `gcc9` branch for `gcc7` to fix `libsanitizer`
+for glibc-2.31.
 ---
- .../0001-Fix-build-with-glibc-2.31.patch      | 71 +++++++++++++++++++
- pkgs/os-specific/linux/busybox/default.nix    |  1 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch
+ .../gcc/7/0001-Fix-build-for-glibc-2.31.patch | 62 +++++++++++++++++++
+ pkgs/development/compilers/gcc/7/default.nix  |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/7/0001-Fix-build-for-glibc-2.31.patch
 
-diff --git a/pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch b/pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch
+diff --git a/pkgs/development/compilers/gcc/7/0001-Fix-build-for-glibc-2.31.patch b/pkgs/development/compilers/gcc/7/0001-Fix-build-for-glibc-2.31.patch
 new file mode 100644
-index 000000000000..029333b57e4d
+index 000000000000..d8aad14942bf
 --- /dev/null
-+++ b/pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch
-@@ -0,0 +1,71 @@
-+From c29b637b55c93214993f40b1a223233d40b8a7d6 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/compilers/gcc/7/0001-Fix-build-for-glibc-2.31.patch
+@@ -0,0 +1,62 @@
++From 2d03b6eaf823fc2db6a32b4a95e18f8a7474b47f Mon Sep 17 00:00:00 2001
 +From: Maximilian Bosch <maximilian@mbosch.me>
-+Date: Wed, 19 Feb 2020 22:32:28 +0100
-+Subject: [PATCH] Fix build with glibc 2.31
++Date: Thu, 20 Feb 2020 01:56:42 +0100
++Subject: [PATCH] Fix build for glibc 2.31
 +
-+This is derived from the corresponding upstream patch[1], however this
-+one doesn't apply cleanly on busybox-1.31.1, so I rebased the patch
-+locally and added it directly to nixpkgs.
-+
-+[1] https://git.busybox.net/busybox/patch/?id=d3539be8f27b8cbfdfee460fe08299158f08bcd9
 +---
-+ coreutils/date.c         | 2 +-
-+ libbb/missing_syscalls.c | 8 --------
-+ util-linux/rdate.c       | 8 ++++++--
-+ 3 files changed, 7 insertions(+), 11 deletions(-)
++ .../sanitizer_platform_limits_posix.cc            |  5 +++--
++ .../sanitizer_platform_limits_posix.h             | 15 +--------------
++ 2 files changed, 4 insertions(+), 16 deletions(-)
 +
-+diff --git a/coreutils/date.c b/coreutils/date.c
-+index 3414d38..931b7f9 100644
-+--- a/coreutils/date.c
-++++ b/coreutils/date.c
-+@@ -303,7 +303,7 @@ int date_main(int argc UNUSED_PARAM, char **argv)
-+ 		ts.tv_sec = validate_tm_time(date_str, &tm_time);
++diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
++index 97eae3fc7..4089d4695 100644
++--- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
+++++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
++@@ -1145,8 +1145,9 @@ CHECK_SIZE_AND_OFFSET(ipc_perm, uid);
++ CHECK_SIZE_AND_OFFSET(ipc_perm, gid);
++ CHECK_SIZE_AND_OFFSET(ipc_perm, cuid);
++ CHECK_SIZE_AND_OFFSET(ipc_perm, cgid);
++-#if !defined(__aarch64__) || !SANITIZER_LINUX || __GLIBC_PREREQ (2, 21)
++-/* On aarch64 glibc 2.20 and earlier provided incorrect mode field.  */
+++#if !SANITIZER_LINUX || __GLIBC_PREREQ (2, 31)
+++/* glibc 2.30 and earlier provided 16-bit mode field instead of 32-bit
+++   on many architectures.  */
++ CHECK_SIZE_AND_OFFSET(ipc_perm, mode);
++ #endif
 + 
-+ 		/* if setting time, set it */
-+-		if ((opt & OPT_SET) && stime(&ts.tv_sec) < 0) {
-++		if ((opt & OPT_SET) && clock_settime(CLOCK_REALTIME, &ts) < 0) {
-+ 			bb_perror_msg("can't set date");
-+ 		}
-+ 	}
-+diff --git a/libbb/missing_syscalls.c b/libbb/missing_syscalls.c
-+index 87cf59b..dc40d91 100644
-+--- a/libbb/missing_syscalls.c
-++++ b/libbb/missing_syscalls.c
-+@@ -15,14 +15,6 @@ pid_t getsid(pid_t pid)
-+ 	return syscall(__NR_getsid, pid);
-+ }
-+ 
-+-int stime(const time_t *t)
-+-{
-+-	struct timeval tv;
-+-	tv.tv_sec = *t;
-+-	tv.tv_usec = 0;
-+-	return settimeofday(&tv, NULL);
-+-}
-+-
-+ int sethostname(const char *name, size_t len)
-+ {
-+ 	return syscall(__NR_sethostname, name, len);
-+diff --git a/util-linux/rdate.c b/util-linux/rdate.c
-+index 70f829e..878375d 100644
-+--- a/util-linux/rdate.c
-++++ b/util-linux/rdate.c
-+@@ -95,9 +95,13 @@ int rdate_main(int argc UNUSED_PARAM, char **argv)
-+ 	if (!(flags & 2)) { /* no -p (-s may be present) */
-+ 		if (time(NULL) == remote_time)
-+ 			bb_error_msg("current time matches remote time");
-+-		else
-+-			if (stime(&remote_time) < 0)
-++		else {
-++			struct timespec ts;
-++			ts.tv_sec = remote_time;
-++			ts.tv_nsec = 0;
-++			if (clock_settime(CLOCK_REALTIME, &ts) < 0)
-+ 				bb_perror_msg_and_die("can't set time of day");
-++		}
-+ 	}
-+ 
-+ 	if (flags != 1) /* not lone -s */
++diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
++index c13932283..3456fb2db 100644
++--- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
+++++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
++@@ -204,27 +204,14 @@ namespace __sanitizer {
++     unsigned __seq;
++     u64 __unused1;
++     u64 __unused2;
++-#elif defined(__mips__) || defined(__aarch64__) || defined(__s390x__)
++-    unsigned int mode;
++-    unsigned short __seq;
++-    unsigned short __pad1;
++-    unsigned long __unused1;
++-    unsigned long __unused2;
++ #elif defined(__sparc__)
++-# if defined(__arch64__)
++     unsigned mode;
++-    unsigned short __pad1;
++-# else
++-    unsigned short __pad1;
++-    unsigned short mode;
++     unsigned short __pad2;
++-# endif
++     unsigned short __seq;
++     unsigned long long __unused1;
++     unsigned long long __unused2;
++ #else
++-    unsigned short mode;
++-    unsigned short __pad1;
+++    unsigned int mode;
++     unsigned short __seq;
++     unsigned short __pad2;
++ #if defined(__x86_64__) && !defined(_LP64)
 +-- 
 +2.25.0
 +
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 430066831b87..cbdedaa62a78 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./busybox-in-store.patch
-+    ./0001-Fix-build-with-glibc-2.31.patch
-   ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
- 
-   postPatch = "patchShebangs .";
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 89933c22edd4..dcd129ff25a7 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -53,6 +53,8 @@ let majorVersion = "7";
+         ./riscv-pthread-reentrant.patch
+         # https://gcc.gnu.org/ml/gcc-patches/2018-03/msg00297.html
+         ./riscv-no-relax.patch
++
++        ./0001-Fix-build-for-glibc-2.31.patch
+       ]
+       ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optionals targetPlatform.isNetBSD [
