@@ -1,15 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux is broken
-Date: Thu, 06 Feb 2020 20:39:20 +0000
-Message-ID: <79304.c583099852@nixpkgs.nixlore.dev>
-In-Reply-To: <79304@nixpkgs.nixlore.dev>
-References: <79304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: 2019-11-13 -> 2020-02-06
+Date: Thu, 06 Feb 2020 20:42:28 +0000
+Message-ID: <79387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79304#issuecomment-583099852
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79387
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In that case let's [revert](https://github.com/NixOS/nixpkgs/pull/79386) it.
+###### Motivation for this change
+
+https://github.com/NixOS/hydra/compare/20dd0bbe6a90d9066e635ee82e98efec23b17e51...2b4f14963b16b21ebfcd6b6bfa7832842e9b2afc
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79387
+base-commit: 52ad0844d8d7c532c45835a6842d1bbd742f33a2
