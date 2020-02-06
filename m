@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash-my-aws: init at 20200111
-Date: Wed, 05 Feb 2020 20:37:53 +0000
-Message-ID: <76793.merged.1580935073@nixpkgs.nixlore.dev>
-In-Reply-To: <76793@nixpkgs.nixlore.dev>
-References: <76793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grandorgue: init at 0.3.1-r2333
+Date: Thu, 06 Feb 2020 17:00:31 +0000
+Message-ID: <76824.c583004932@nixpkgs.nixlore.dev>
+In-Reply-To: <76824@nixpkgs.nixlore.dev>
+References: <76824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76793
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76824#issuecomment-583004932
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 437e1f69be786bfbd06a611530bbd2fac6af1d35.
+I found an answer to the RtMidi error at https://sourceforge.net/p/ourorgan/discussion/962124/thread/9875b915/: it should not occur if the user is a member of the `audio` group. However, the program works even with the error. So, I think this package should be fine :)
