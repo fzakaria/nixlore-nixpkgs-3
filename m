@@ -1,16 +1,17 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-user-spark: 0.3.2.0 -> 0.4.0.4
-Date: Thu, 06 Feb 2020 12:59:08 +0000
-Message-ID: <78790.c582894373@nixpkgs.nixlore.dev>
-In-Reply-To: <78790@nixpkgs.nixlore.dev>
-References: <78790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Plasma 5.17.5
+Date: Thu, 06 Feb 2020 13:18:36 +0000
+Message-ID: <79011.c582901581@nixpkgs.nixlore.dev>
+In-Reply-To: <79011@nixpkgs.nixlore.dev>
+References: <79011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78790#issuecomment-582894373
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79011#issuecomment-582901581
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem to build because `genvalidity-path` is marked as broken.
-How can I find out why that's broken?
+> The blocker is fixed. The non-blocking issue, I realized, is due to some changes not being ported from the start-up script to the new C++ executable. I think it is appropriate to move those to the NixOS Plasma 5 start-up script, instead of the `plasma-workspace` package, because they are NixOS-specific. Although these are non-blocking cosmetic issues, I would still like to deal with them before merging.
+
+I believe such a change would qualify as a bugfix so you have during beta to produce such a change.
