@@ -1,33 +1,40 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libuv: 1.32.0 -> 1.34.2 (cherry-pick on staging-19.09)
-Date: Thu, 06 Feb 2020 19:50:21 +0000
-Message-ID: <79383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libuv: 1.32.0 -> 1.33.1
+Date: Thu, 06 Feb 2020 19:50:22 +0000
+Message-ID: <79383.patch.72456e84a2a2@nixpkgs.nixlore.dev>
+In-Reply-To: <79383@nixpkgs.nixlore.dev>
+References: <79383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79383/commits/72456e84a2a2b54c51a35b7c07197e25d77cd9ce
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This should fix some flaky tests on darwin: https://github.com/NixOS/nixpkgs/pull/79372
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5728d7d0ae7fe40de56ac8c1a518e4abc0a0fa8e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79383
-base-commit: 217b7736468c9db0c53e341d2dbb39935bb6aac9
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index f9b49a46ebf2..3c4f90edeccc 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.32.0";
++  version = "1.33.1";
+   pname = "libuv";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ifazxr5ssw2ay6j66acaxgfwq0x8130fvsyjs1wxvf2r9g4ds9w";
++    sha256 = "13w60g9pc6998v8plslwpwn7f1hx3c1y4zhgmw025nyd504h5lak";
+   };
+ 
+   postPatch = let
