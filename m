@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Python package set updates
-Date: Thu, 06 Feb 2020 20:34:26 +0000
-Message-ID: <79375.c583097847@nixpkgs.nixlore.dev>
-In-Reply-To: <79375@nixpkgs.nixlore.dev>
-References: <79375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "rsyslog: 8.1911.0 -> 8.2001.0"
+Date: Thu, 06 Feb 2020 20:38:07 +0000
+Message-ID: <79386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375#issuecomment-583097847
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79386
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds good
+Reverts NixOS/nixpkgs#78824 since it blocks the unstable channel: https://github.com/NixOS/nixpkgs/issues/79304
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79386
+base-commit: 52ad0844d8d7c532c45835a6842d1bbd742f33a2
