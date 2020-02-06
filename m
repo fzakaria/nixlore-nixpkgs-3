@@ -1,70 +1,109 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] glibc: 2.30 -> 2.31
-Date: Thu, 06 Feb 2020 21:30:49 +0000
-Message-ID: <79391.patch.4a78b2b04f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] busybox: fix build w/glibc-2.31
+Date: Thu, 06 Feb 2020 21:30:50 +0000
+Message-ID: <79391.patch.4847222db128@nixpkgs.nixlore.dev>
 In-Reply-To: <79391@nixpkgs.nixlore.dev>
 References: <79391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391/commits/4a78b2b04f3f63eaf1c29dca12d44d820bb9374a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391/commits/4847222db128d2d257dd60304d946a5272d5e912
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/info-gnu/2020-02/msg00001.html
 ---
- .../libraries/glibc/2.27-CVE-2019-19126.patch  | 18 ------------------
- pkgs/development/libraries/glibc/common.nix    |  6 ++----
- 2 files changed, 2 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/development/libraries/glibc/2.27-CVE-2019-19126.patch
+ .../0001-Fix-build-with-glibc-2.31.patch      | 71 +++++++++++++++++++
+ pkgs/os-specific/linux/busybox/default.nix    |  1 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch
 
-diff --git a/pkgs/development/libraries/glibc/2.27-CVE-2019-19126.patch b/pkgs/development/libraries/glibc/2.27-CVE-2019-19126.patch
-deleted file mode 100644
-index 2c558f53b735..000000000000
---- a/pkgs/development/libraries/glibc/2.27-CVE-2019-19126.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
--Adapted from https://sourceware.org/git/gitweb.cgi?p=glibc.git;a=patch;h=4d5cfeb510125345cb41431afc9022492994cffa, omitting changes to NEWS
--diff --git a/sysdeps/unix/sysv/linux/x86_64/64/dl-librecon.h b/sysdeps/unix/sysv/linux/x86_64/64/dl-librecon.h
--index 1943691..ac694c0 100644
----- a/sysdeps/unix/sysv/linux/x86_64/64/dl-librecon.h
--+++ b/sysdeps/unix/sysv/linux/x86_64/64/dl-librecon.h
--@@ -31,7 +31,8 @@
--    environment variable, LD_PREFER_MAP_32BIT_EXEC.  */
-- #define EXTRA_LD_ENVVARS \
--   case 21:								  \
---    if (memcmp (envline, "PREFER_MAP_32BIT_EXEC", 21) == 0)		  \
--+    if (!__libc_enable_secure						  \
--+	&& memcmp (envline, "PREFER_MAP_32BIT_EXEC", 21) == 0)		  \
--       GLRO(dl_x86_cpu_features).feature[index_arch_Prefer_MAP_32BIT_EXEC] \
-- 	|= bit_arch_Prefer_MAP_32BIT_EXEC;				  \
--     break;
---- 
--2.9.3
--
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 36b6bea61cd4..0cd61de4548d 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -36,9 +36,9 @@
- } @ args:
+diff --git a/pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch b/pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch
+new file mode 100644
+index 000000000000..029333b57e4d
+--- /dev/null
++++ b/pkgs/os-specific/linux/busybox/0001-Fix-build-with-glibc-2.31.patch
+@@ -0,0 +1,71 @@
++From c29b637b55c93214993f40b1a223233d40b8a7d6 Mon Sep 17 00:00:00 2001
++From: Maximilian Bosch <maximilian@mbosch.me>
++Date: Wed, 19 Feb 2020 22:32:28 +0100
++Subject: [PATCH] Fix build with glibc 2.31
++
++This is derived from the corresponding upstream patch[1], however this
++one doesn't apply cleanly on busybox-1.31.1, so I rebased the patch
++locally and added it directly to nixpkgs.
++
++[1] https://git.busybox.net/busybox/patch/?id=d3539be8f27b8cbfdfee460fe08299158f08bcd9
++---
++ coreutils/date.c         | 2 +-
++ libbb/missing_syscalls.c | 8 --------
++ util-linux/rdate.c       | 8 ++++++--
++ 3 files changed, 7 insertions(+), 11 deletions(-)
++
++diff --git a/coreutils/date.c b/coreutils/date.c
++index 3414d38..931b7f9 100644
++--- a/coreutils/date.c
+++++ b/coreutils/date.c
++@@ -303,7 +303,7 @@ int date_main(int argc UNUSED_PARAM, char **argv)
++ 		ts.tv_sec = validate_tm_time(date_str, &tm_time);
++ 
++ 		/* if setting time, set it */
++-		if ((opt & OPT_SET) && stime(&ts.tv_sec) < 0) {
+++		if ((opt & OPT_SET) && clock_settime(CLOCK_REALTIME, &ts) < 0) {
++ 			bb_perror_msg("can't set date");
++ 		}
++ 	}
++diff --git a/libbb/missing_syscalls.c b/libbb/missing_syscalls.c
++index 87cf59b..dc40d91 100644
++--- a/libbb/missing_syscalls.c
+++++ b/libbb/missing_syscalls.c
++@@ -15,14 +15,6 @@ pid_t getsid(pid_t pid)
++ 	return syscall(__NR_getsid, pid);
++ }
++ 
++-int stime(const time_t *t)
++-{
++-	struct timeval tv;
++-	tv.tv_sec = *t;
++-	tv.tv_usec = 0;
++-	return settimeofday(&tv, NULL);
++-}
++-
++ int sethostname(const char *name, size_t len)
++ {
++ 	return syscall(__NR_sethostname, name, len);
++diff --git a/util-linux/rdate.c b/util-linux/rdate.c
++index 70f829e..878375d 100644
++--- a/util-linux/rdate.c
+++++ b/util-linux/rdate.c
++@@ -95,9 +95,13 @@ int rdate_main(int argc UNUSED_PARAM, char **argv)
++ 	if (!(flags & 2)) { /* no -p (-s may be present) */
++ 		if (time(NULL) == remote_time)
++ 			bb_error_msg("current time matches remote time");
++-		else
++-			if (stime(&remote_time) < 0)
+++		else {
+++			struct timespec ts;
+++			ts.tv_sec = remote_time;
+++			ts.tv_nsec = 0;
+++			if (clock_settime(CLOCK_REALTIME, &ts) < 0)
++ 				bb_perror_msg_and_die("can't set time of day");
+++		}
++ 	}
++ 
++ 	if (flags != 1) /* not lone -s */
++-- 
++2.25.0
++
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 430066831b87..cbdedaa62a78 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
  
- let
--  version = "2.30";
-+  version = "2.31";
-   patchSuffix = "";
--  sha256 = "1bxqpg91d02qnaz837a5kamm0f43pr1il4r9pknygywsar713i72";
-+  sha256 = "05zxkyz9bv3j9h0xyid1rhvh3klhsmrpkf3bcs6frvlgyr2gwilj";
- in
+   patches = [
+     ./busybox-in-store.patch
++    ./0001-Fix-build-with-glibc-2.31.patch
+   ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
  
- assert withLinuxHeaders -> linuxHeaders != null;
-@@ -108,8 +108,6 @@ stdenv.mkDerivation ({
-       })
- 
-       ./fix-x64-abi.patch
--      ./2.27-CVE-2019-19126.patch
--      ./2.30-cve-2020-1752.patch
-     ]
-     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
-     ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
+   postPatch = "patchShebangs .";
