@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.django: 1.11 -> 2.2
-Date: Thu, 06 Feb 2020 19:54:01 +0000
-Message-ID: <78711.c583080917@nixpkgs.nixlore.dev>
-In-Reply-To: <78711@nixpkgs.nixlore.dev>
-References: <78711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsyslog: 8.1911.0 -> 8.2001.0
+Date: Thu, 06 Feb 2020 20:38:54 +0000
+Message-ID: <78824.c583099681@nixpkgs.nixlore.dev>
+In-Reply-To: <78824@nixpkgs.nixlore.dev>
+References: <78824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78711#issuecomment-583080917
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78824#issuecomment-583099681
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated the definition of `mailman-web` (in `all-packages.nix`) to use use django-1.11 (the one used in the module). Hopefully it will be updated to support django-2.2 before django-1.11 reaches EOL (or I’ll do it if I have some time)
+This broke a test, blocking the channel. See https://github.com/NixOS/nixpkgs/pull/79386.
