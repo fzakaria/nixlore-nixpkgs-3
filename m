@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.printing: Port to Python
-Date: Thu, 06 Feb 2020 10:30:58 +0000
-Message-ID: <79327.c582838216@nixpkgs.nixlore.dev>
-In-Reply-To: <79327@nixpkgs.nixlore.dev>
-References: <79327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf 1.13.2 -> 1.13.3
+Date: Thu, 06 Feb 2020 10:33:54 +0000
+Message-ID: <79259.c582839490@nixpkgs.nixlore.dev>
+In-Reply-To: <79259@nixpkgs.nixlore.dev>
+References: <79259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79327#issuecomment-582838216
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79259#issuecomment-582839490
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test printing
+@GrahamcOfBorg test telegraf
