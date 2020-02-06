@@ -1,31 +1,42 @@
-From: "sondr3" <sondr3@users.noreply.github.com>
+From: "Sondre Nilsen" <nilsen.sondre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-edit: 0.4.2 -> 0.5.0
-Date: Thu, 06 Feb 2020 19:45:51 +0000
-Message-ID: <79382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-edit: 0.4.2 -> 0.5.0
+Date: Thu, 06 Feb 2020 19:45:52 +0000
+Message-ID: <79382.patch.1be0698618d7@nixpkgs.nixlore.dev>
+In-Reply-To: <79382@nixpkgs.nixlore.dev>
+References: <79382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79382/commits/1be0698618d7fdeee4f2cf7cc368f44f114b2fb3
 X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79382
-base-commit: cba54926dc7e390fa56dee63d5a211af4123ba76
+ pkgs/tools/package-management/cargo-edit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+index 0adc2add96d0..25c9711c1a59 100644
+--- a/pkgs/tools/package-management/cargo-edit/default.nix
++++ b/pkgs/tools/package-management/cargo-edit/default.nix
+@@ -4,16 +4,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-edit";
+-  version = "0.4.2";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "killercup";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0y0sq0kll6bg0qrfdyas8rcx5dj50j9f05qx244kv7vqxp2q25jq";
++    sha256 = "16gpljbzk6cibry9ssnl22xbcsx2cr57mrs3x3n6cfmldbp6bhbr";
+   };
+ 
+-  cargoSha256 = "0prd53p20cha2y2qp8dmq0ywd32f6jm8mszdkbi4x606dj9bcgbl";
++  cargoSha256 = "1cjpbfgbqzlfs5hck2j3d2v719fwandpnc7bdk4243j7j0k1ng9q";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
