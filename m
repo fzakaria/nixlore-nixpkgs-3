@@ -1,103 +1,45 @@
 From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildGoModule seems to hang while trying to "build" mtail
-Date: Thu, 06 Feb 2020 15:32:23 +0000
-Message-ID: <79355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtail: 3.0.0-rc4 -> 3.0.0-rc34
+Date: Thu, 06 Feb 2020 15:38:30 +0000
+Message-ID: <79356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79356
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm trying to switch mtail to using `buildGoModule` but it seems to hang. Possibly while fetching deps.
+###### Motivation for this change
+`3.0.0-rc4` is over 2 years old. no release yet...
 
-EDIT: I wonder if it's just very slow.
+###### Things done
 
-**To Reproduce**
+~~This update has a tiny lie.~~
 
-change pkgs/servers/monitoring/mtail/default.nix to this:
+~~I saw from the manual that `go2nix` is normally used for `goDeps` but on the `go2nix` repo it says to use `vgo2nix` when there a `go.mod` file present.~~
 
-```nix
-{ lib, fetchFromGitHub, buildGoModule }:
+~~The thing is that `vgo2nix` fails with `3.0.0-rc34` but not with master, so I generated the file with master. master only has tiny changes. It's mostly a deps update. (check https://github.com/google/mtail/compare/v3.0.0-rc34...0150dadbe24cbb3cc09cd5859ce8632541fb235a)~~
 
-buildGoModule rec {
-  pname = "mtail";
-  version = "3.0.0-rc34";
-  goPackagePath = "github.com/google/mtail";
+~~If it's not OK I could another way. I also wanted to switch the package to buildGoModule but I got some problem: https://github.com/NixOS/nixpkgs/issues/79355~~
 
-  src = fetchFromGitHub {
-    owner = "google";
-    repo = "mtail";
-    rev = "7b4270cb6e8b6ed1f2febe48e370cb68d38681f9";
-    sha256 = "0hrbv6dhiqwl1kyrjmwwplq5wig1yak0gql6w4cnac0060ba7r92";
-  };
+Also, is gotools needed?
 
-  modSha256 = "1111111111111111111111111111111111111111111111111111";
-  subPackages = [ "cmd/mtail" ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  preBuild = "go generate -x ./go/src/github.com/google/mtail/internal/vm/";
-
-  buildFlagsArray = [
-    "-ldflags=-X main.Version=${version}"
-  ];
-
-  meta = with lib; {
-    license = licenses.asl20;
-    homepage = "https://github.com/google/mtail";
-    description = "Tool for extracting metrics from application logs";
-  };
-}
-```
-
-cd nixpkgs
-nix-build -A mtail
-
-I get:
-```
-[...]
-go: finding golang.org/x/text v0.3.2
-go: finding golang.org/x/time v0.0.0-20191024005414-555d28b269f0
-go: finding golang.org/x/tools v0.0.0-20191211233649-dfebd2802ad3
-go: finding golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543
-go: finding google.golang.org/api v0.14.0
-go: finding google.golang.org/appengine v1.6.5
-go: finding google.golang.org/genproto v0.0.0-20191206224255-0243a4be9c8f
-go: finding google.golang.org/grpc v1.25.1
-go: finding gopkg.in/alecthomas/kingpin.v2 v2.2.6
-go: finding gopkg.in/check.v1 v1.0.0-20190902080502-41f04d3bba15
-go: finding gopkg.in/errgo.v2 v2.1.0
-go: finding gopkg.in/yaml.v2 v2.2.7
-go: finding honnef.co/go/tools v0.0.1-2019.2.3
-go: finding rsc.io/binaryregexp v0.2.0
-```
-
-and it hangs there.
-
-**Expected behavior**
-
-**Screenshots**
-
-**Additional context**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.100, NixOS, 20.03pre211190.a21c2fa3ea2 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03pre211190.a21c2fa3ea2, nixos-hardware"`
- - channels(bbigras2): `"home-manager, nixos-19.09-19.09.1776.b926503738c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+/nix/store/z0dk0mhfsni2lpaqpw2pnjgs0y9vzsyl-mtail-3.0.0-rc4-bin	  40.4M
+/nix/store/1m6f7yfly52fpa4rwwsvwqkrxmfd7h8a-mtail-3.0.0-rc35	  45.5M
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79355
+GitHub: https://github.com/NixOS/nixpkgs/pull/79356
+base-commit: 4f69262c190845ca36de255e857d8b54e2faf4b4
