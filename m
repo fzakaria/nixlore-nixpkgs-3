@@ -1,24 +1,27 @@
 From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mapproxy: init at 1.12.0
-Date: Thu, 06 Feb 2020 12:23:57 +0000
-Message-ID: <68628.c582881934@nixpkgs.nixlore.dev>
-In-Reply-To: <68628@nixpkgs.nixlore.dev>
-References: <68628@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2020 12:27:17 +0000
+Message-ID: <68628.rc375805409@nixpkgs.nixlore.dev>
+In-Reply-To: <68628.rc375799008@nixpkgs.nixlore.dev>
+References: <68628@nixpkgs.nixlore.dev> <68628.rc375799008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#issuecomment-582881934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#discussion_r375805409
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should be just 1 commit, please squash.
-> 
-> ```
-> git reset HEAD^^
-> git add pkgs/
-> git commit --amend --no-edit
-> git push .. .. --force
-> ```
+> diff --git a/pkgs/applications/misc/mapproxy/default.nix b/pkgs/applications/misc/mapproxy/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    };
+> +
+> +    prePatch = ''
+> +        substituteInPlace mapproxy/util/ext/serving.py --replace "args = [sys.executable] + sys.argv" "args = sys.argv"
+> +    '';
+> +
+> +    propagatedBuildInputs = [
+> +    pillow
 
-ok.
+done
