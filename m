@@ -1,15 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Various basic PHP packages (needed for azuriom)
-Date: Thu, 06 Feb 2020 10:51:40 +0000
-Message-ID: <79270.c582847132@nixpkgs.nixlore.dev>
-In-Reply-To: <79270@nixpkgs.nixlore.dev>
-References: <79270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.perhaps: jailbreak
+Date: Thu, 06 Feb 2020 10:53:46 +0000
+Message-ID: <79330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79270#issuecomment-582847132
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79330
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please include error message and some details of how to reproduce.
+
+###### Motivation for this change
+It has an overly tight dependency on doctest.
+
+###### Things done
+I've made a PR upstream too.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ x Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79330
+base-commit: 1d7678190e04872400781a677121e5d35e7992b8
