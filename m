@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux is broken
-Date: Thu, 06 Feb 2020 21:26:41 +0000
-Message-ID: <79304.c583118568@nixpkgs.nixlore.dev>
-In-Reply-To: <79304@nixpkgs.nixlore.dev>
-References: <79304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefoxPackages.*: remove unsupported packages, clean up derivation
+Date: Thu, 06 Feb 2020 21:29:02 +0000
+Message-ID: <79115.rc376091990@nixpkgs.nixlore.dev>
+In-Reply-To: <79115.rc373876277@nixpkgs.nixlore.dev>
+References: <79115@nixpkgs.nixlore.dev> <79115.rc373876277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79304#issuecomment-583118568
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79115#discussion_r376091990
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test is kind of flaky, there's some chance I incorrectly bisected it?
+> diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+> @@ -40,64 +40,6 @@ rec {
+> [...]
+> -    updateScript = callPackage ./update.nix {
+> -      attrPath = "firefox-esr-60-unwrapped";
+> -      versionSuffix = "esr";
+> -      versionKey = "ffversion";
+> -    };
+> -  };
+> -
+>    firefox-esr-68 = common rec {
+
+Okay.
