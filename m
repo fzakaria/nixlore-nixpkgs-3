@@ -1,26 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: split daemon again
-Date: Thu, 06 Feb 2020 19:16:55 +0000
-Message-ID: <79371.rc376030493@nixpkgs.nixlore.dev>
-In-Reply-To: <79371.patch.e5f7dacc93ef@nixpkgs.nixlore.dev>
-References: <79371@nixpkgs.nixlore.dev> <79371.patch.e5f7dacc93ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv: add flag for swift on darwin
+Date: Thu, 06 Feb 2020 19:17:46 +0000
+Message-ID: <79344.c583065599@nixpkgs.nixlore.dev>
+In-Reply-To: <79344@nixpkgs.nixlore.dev>
+References: <79344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79371#discussion_r376030493
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79344#issuecomment-583065599
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -203,6 +209,11 @@ stdenv.mkDerivation rec {
->      "--localstatedir=/var"
->      "--sysconfdir=/etc"
->      "-Dsysconfdir_install=${placeholder "out"}/etc"
-> +
-> +    # We do not want to place the daemon into lib
-> +    "--libexecdir=${placeholder "out"}/libexec"
-> +    # Our builder only adds $lib/lib into rpath
-> +    "-Dc_link_args=-Wl,-rpath,${placeholder "out"}/lib"
-
-Everything else I think I understand here, but would you mind explaining this for me?
+Some more background on the cocoa-cb backend: https://github.com/mpv-player/mpv/commit/c5e4538bc4b63f02bf89f62aa25a37b9eb0c0316
