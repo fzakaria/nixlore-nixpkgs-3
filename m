@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python27Packages.sqlmap: 1.3.12 -> 1.4
-Date: Thu, 06 Feb 2020 14:58:51 +0000
-Message-ID: <78836.merged.1581001131@nixpkgs.nixlore.dev>
-In-Reply-To: <78836@nixpkgs.nixlore.dev>
-References: <78836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.django: 1.11 -> 2.2
+Date: Thu, 06 Feb 2020 15:29:04 +0000
+Message-ID: <78711.c582959064@nixpkgs.nixlore.dev>
+In-Reply-To: <78711@nixpkgs.nixlore.dev>
+References: <78711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78836
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78711#issuecomment-582959064
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67312c600fe234fb976d38763df1d64145e9f304.
+I indeed think this should ship in 20.03 as well. We do need to ensure `mailman-web` functions, at least in the NixOS module.
