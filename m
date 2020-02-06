@@ -1,39 +1,61 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_gusb:_0.3.0_=E2=86=92_0.3.3?=
-Date: Thu, 06 Feb 2020 04:56:20 +0000
-Message-ID: <79309.patch.444538ee973c@nixpkgs.nixlore.dev>
-In-Reply-To: <79309@nixpkgs.nixlore.dev>
-References: <79309@nixpkgs.nixlore.dev>
+Subject: Sound broken in Firefox 72 (ALSA)
+Date: Thu, 06 Feb 2020 05:16:11 +0000
+Message-ID: <79310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79309/commits/444538ee973c408072f1f26f0ba8de882a92c127
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79310
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hughsie/libgusb/blob/0.3.3/NEWS#L1-L34
----
- pkgs/development/libraries/gusb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+After the upgrade to Firefox 72.0.1, sound no longer works in Firefox. (It continues to work in other programs.)
 
-diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
-index 2f39b03898d1..539a1ffeed98 100644
---- a/pkgs/development/libraries/gusb/default.nix
-+++ b/pkgs/development/libraries/gusb/default.nix
-@@ -4,13 +4,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "gusb";
--  version = "0.3.0";
-+  version = "0.3.3";
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://people.freedesktop.org/~hughsient/releases/libgusb-${version}.tar.xz";
--    sha256 = "1p4f6jdjw6zl986f93gzdjg2hdcn5dlz6rcckcz4rbmnk47rbryq";
-+    sha256 = "14pbd0812151ga7jrpzi88fcrwkckx6m07ay84l7dzkxbdc44fgr";
-   };
- 
-   nativeBuildInputs = [
+It used to work in 71.0, but after I got the upgrade to 72.0.1 (with the fix for CVE-2019-17026 -- thanks for that!), things got very quiet. The subsequent upgrade to 72.0.2 did not fix it.
+
+I'm seeing the same on nixos-19.09 and nixos-unstable, on 3 different machines. All have `sound.enable = true;` and no pulseaudio.
+
+**Workaround**
+
+Use the `firefox-esr` package. (Firefox 68.4.2esr)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install Firefox 72 (either the `firefox` package or `firefox-bin`)
+2. Go to some site that should play sound. Eg: https://www.youtube.com/watch?v=4fWyzwo1xg0
+3. Listen to the silence
+
+**Expected behavior**
+
+Sound should come out of the speakers.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.91, NixOS, 19.09.git.7e1f60dfbba (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-19.09.1662.8e4c9d15456"`
+ - channels(aij): `"nixpkgs-19.03pre154584.c65da8b5111"`
+ - nixpkgs: `/etc/nixos/aij/stable`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - firefox
+ - firefox-bin
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79310
