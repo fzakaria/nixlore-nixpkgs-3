@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.33.1 -> 0.34.1
-Date: Thu, 06 Feb 2020 16:19:45 +0000
-Message-ID: <79282.c582984133@nixpkgs.nixlore.dev>
-In-Reply-To: <79282@nixpkgs.nixlore.dev>
-References: <79282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
+Date: Thu, 06 Feb 2020 16:20:29 +0000
+Message-ID: <79171.rc375936355@nixpkgs.nixlore.dev>
+In-Reply-To: <79171.rc375893253@nixpkgs.nixlore.dev>
+References: <79171@nixpkgs.nixlore.dev> <79171.rc375893253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79282#issuecomment-582984133
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r375936355
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did the update and added @filalex77 as co-author :)
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -623,6 +623,14 @@ auth required pam_succeed_if.so uid >= 1000 quiet
+>      via <option>boot.initrd.luks.fido2Support</option>.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     The <package>gettext</package> has been split into 3 components:
+> +     <package>gettext-runtime</package>, <package>gettext-tools</package>
+> +     and <package>libtextstyle</package>. As a convinience, <package>gettext</package>
+
+:man_facepalming: sorry for this one. Fixed.
