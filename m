@@ -1,15 +1,18 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeFontsCache: Fix cross-compilation, use nativeBuildInputs
-Date: Wed, 05 Feb 2020 07:16:23 +0000
-Message-ID: <73344.c582273475@nixpkgs.nixlore.dev>
+Date: Thu, 06 Feb 2020 09:22:42 +0000
+Message-ID: <73344.c582810709@nixpkgs.nixlore.dev>
 In-Reply-To: <73344@nixpkgs.nixlore.dev>
 References: <73344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73344#issuecomment-582273475
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73344#issuecomment-582810709
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was fixed, and then reverted in https://github.com/NixOS/nixpkgs/pull/51601
+@flokli is right, but the error happens with nixos' fontconfig module, right here
+https://github.com/NixOS/nixpkgs/blob/ae94e8923240f7ff7e82abf4783ef4318b8c4464/nixos/modules/config/fonts/fontconfig.nix#L48-L69
+
+Im unsure how to fix this
