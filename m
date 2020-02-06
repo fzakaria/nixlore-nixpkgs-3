@@ -1,17 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jm2dev" <jm2dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flower: init at 0.9.3
-Date: Thu, 06 Feb 2020 20:47:12 +0000
-Message-ID: <79279.c583102915@nixpkgs.nixlore.dev>
-In-Reply-To: <79279@nixpkgs.nixlore.dev>
-References: <79279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.wordcloud: init at 1.6.0
+Date: Thu, 06 Feb 2020 20:49:40 +0000
+Message-ID: <79388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79279#issuecomment-583102915
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79388
+X-GitHub-Login: jm2dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked him to split the [25 package pr](https://github.com/NixOS/nixpkgs/pull/78772) into individual PRs because it would be too time consuming to comment on one PR and have a change of merging it before it was ready.
+###### Motivation for this change
 
-I haven't had time to review it, but I'm concerned about the lack of unit tests, and the source isn't freely available.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79388
+base-commit: 7d927677f494c07a81613547105b95b534840513
