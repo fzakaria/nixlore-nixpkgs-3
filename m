@@ -1,36 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/31] python: six: 1.13.0 -> 1.14.0
-Date: Thu, 06 Feb 2020 18:50:49 +0000
-Message-ID: <79375.patch.c11e2d309b76@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/31] python: Werkzeug: 0.16.0 -> 0.16.1
+Date: Thu, 06 Feb 2020 18:50:50 +0000
+Message-ID: <79375.patch.d13ab40a494e@nixpkgs.nixlore.dev>
 In-Reply-To: <79375@nixpkgs.nixlore.dev>
 References: <79375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/c11e2d309b76b46d36e26206e4b6f60bbbeabd02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/d13ab40a494e73a05e8ad7829dc1bbdd3d74f5e2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/six/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/werkzeug/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/six/default.nix b/pkgs/development/python-modules/six/default.nix
-index 8bfd32aa0934..9f949bf8203b 100644
---- a/pkgs/development/python-modules/six/default.nix
-+++ b/pkgs/development/python-modules/six/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index 7d9d55ec8846..5e0d6df0af0d 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -1,18 +1,20 @@
+ { stdenv, buildPythonPackage, fetchPypi
+ , itsdangerous, hypothesis
+-, pytest, requests }:
++, pytest, requests
++, pytest-timeout
++ }:
  
  buildPythonPackage rec {
-   pname = "six";
--  version = "1.13.0";
-+  version = "1.14.0";
+   pname = "Werkzeug";
+-  version = "0.16.0";
++  version = "0.16.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "30f610279e8b2578cab6db20741130331735c781b56053c59c4076da27f06b66";
-+    sha256 = "236bdbdce46e6e6a3d61a337c0f8b763ca1e8717c03b369e87a7ec7ce1319c0a";
+-    sha256 = "7280924747b5733b246fe23972186c6b348f9ae29724135a6dfc1e53cea433e7";
++    sha256 = "b353856d37dec59d6511359f97f6a4b2468442e454bd1c98298ddce53cac1f04";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ itsdangerous ];
+-  checkInputs = [ pytest requests hypothesis ];
++  checkInputs = [ pytest requests hypothesis pytest-timeout ];
+ 
+   checkPhase = ''
+     pytest ${stdenv.lib.optionalString stdenv.isDarwin "-k 'not test_get_machine_id'"}
