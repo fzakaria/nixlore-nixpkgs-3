@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] pythonPackages.setuptools_scm: disable tests
-Date: Thu, 06 Feb 2020 18:50:48 +0000
-Message-ID: <79375.patch.f3660a8d5b2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] python: six: 1.13.0 -> 1.14.0
+Date: Thu, 06 Feb 2020 18:50:49 +0000
+Message-ID: <79375.patch.c11e2d309b76@nixpkgs.nixlore.dev>
 In-Reply-To: <79375@nixpkgs.nixlore.dev>
 References: <79375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/f3660a8d5b2c53366373c99b7c5a409ec5117226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/c11e2d309b76b46d36e26206e4b6f60bbbeabd02
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools_scm/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/six/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools_scm/default.nix b/pkgs/development/python-modules/setuptools_scm/default.nix
-index 1ef7d6693d82..b423ac9b15b6 100644
---- a/pkgs/development/python-modules/setuptools_scm/default.nix
-+++ b/pkgs/development/python-modules/setuptools_scm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, pip }:
-+{ stdenv, buildPythonPackage, fetchPypi, pip, pytest }:
+diff --git a/pkgs/development/python-modules/six/default.nix b/pkgs/development/python-modules/six/default.nix
+index 8bfd32aa0934..9f949bf8203b 100644
+--- a/pkgs/development/python-modules/six/default.nix
++++ b/pkgs/development/python-modules/six/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "setuptools_scm";
-@@ -9,6 +9,9 @@ buildPythonPackage rec {
-     sha256 = "26b8a108783cd88f4b15ff1f0f347d6b476db25d0c226159b835d713f9487320";
+   pname = "six";
+-  version = "1.13.0";
++  version = "1.14.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "30f610279e8b2578cab6db20741130331735c781b56053c59c4076da27f06b66";
++    sha256 = "236bdbdce46e6e6a3d61a337c0f8b763ca1e8717c03b369e87a7ec7ce1319c0a";
    };
  
-+  # Requires pytest, circular dependency
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
-     homepage = https://bitbucket.org/pypa/setuptools_scm/;
-     description = "Handles managing your python package versions in scm metadata";
+   checkInputs = [ pytest ];
