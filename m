@@ -1,46 +1,58 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] llvm/clang: remove deprecated attrs for 4, 3.5 and 3.9
-Date: Thu, 06 Feb 2020 21:30:57 +0000
-Message-ID: <79391.patch.872f65db46f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python3Packages.supervisor: fix build w/glibc-2.31
+Date: Thu, 06 Feb 2020 21:30:58 +0000
+Message-ID: <79391.patch.22b69ed14380@nixpkgs.nixlore.dev>
 In-Reply-To: <79391@nixpkgs.nixlore.dev>
 References: <79391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391/commits/872f65db46f2e11f7f287d77d2bae3158d349a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391/commits/22b69ed143809b64e2179b244d958336379d15e7
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://hydra.nixos.org/build/122877074
 ---
- pkgs/top-level/aliases.nix | 17 -----------------
- 1 file changed, 17 deletions(-)
+ .../python-modules/supervisor/default.nix           |  7 +++++++
+ .../python-modules/supervisor/glibc-2.31.patch      | 13 +++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/supervisor/glibc-2.31.patch
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 959bfd90d2f1..8240bb157315 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -703,23 +703,6 @@ mapAliases ({
-   # added 2020-02-09
-   dina-font-pcf = dina-font;
+diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
+index 343aaddfbb5d..cee258dbd3a6 100644
+--- a/pkgs/development/python-modules/supervisor/default.nix
++++ b/pkgs/development/python-modules/supervisor/default.nix
+@@ -14,6 +14,13 @@ buildPythonPackage rec {
+     sha256 = "64082ebedf6d36ff409ab2878f1aad5c9035f916c5f15a9a1ec7dffc6dfbbed8";
+   };
  
--    /* Cleanup before 20.09 */
--  llvm_4 = throw ''
--    The LLVM versions 3.5, 3.9 and 4.0 have been removed in NixOS 20.03
--    due to a lack of compatibility with glibc 2.30!
--  '';
--  llvm_39 = llvm_4;
--  llvm_35 = llvm_4;
--  lld_4 = llvm_4;
--
--  llvmPackages_4 = llvm_4;
--  llvmPackages_39 = llvm_4;
--  llvmPackages_35 = llvm_4;
--
--  clang_39 = llvm_4;
--  clang_35 = llvm_4;
--  clang_4 = llvm_4;
--
-   # added 2019-04-13
-   # *-polly pointed to llvmPackages_latest
-   llvm-polly = throw "clang is now built with polly-plugin by default";
++  patches = [
++    # SOMAXCONN limit of glibc-2.31 has been increased from 128 to 4096:
++    # * https://sourceware.org/git/?p=glibc.git;a=commit;h=96958e2700f5b4f4d1183a0606b2b9848a53ea44
++    # * https://github.com/Supervisor/supervisor/issues/1346
++    ./glibc-2.31.patch
++  ];
++
+   # wants to write to /tmp/foo which is likely already owned by another
+   # nixbld user on hydra
+   doCheck = !stdenv.isDarwin;
+diff --git a/pkgs/development/python-modules/supervisor/glibc-2.31.patch b/pkgs/development/python-modules/supervisor/glibc-2.31.patch
+new file mode 100644
+index 000000000000..b2d9564eea1f
+--- /dev/null
++++ b/pkgs/development/python-modules/supervisor/glibc-2.31.patch
+@@ -0,0 +1,13 @@
++diff --git a/supervisor/tests/base.py b/supervisor/tests/base.py
++index 643e609..8aa45e7 100644
++--- a/supervisor/tests/base.py
+++++ b/supervisor/tests/base.py
++@@ -358,7 +358,7 @@ class DummySocketConfig:
++         return not self.__eq__(other)
++ 
++     def get_backlog(self):
++-        return 128
+++        return 4096
++ 
++     def create_and_bind(self):
++         return DummySocket(self.fd)
