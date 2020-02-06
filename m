@@ -1,17 +1,19 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (19.09) gogs: 0.11.86 -> 0.11.91, fixes CVE-2019-14544
-Date: Thu, 06 Feb 2020 09:33:53 +0000
-Message-ID: <79315.r354307569@nixpkgs.nixlore.dev>
-In-Reply-To: <79315@nixpkgs.nixlore.dev>
-References: <79315@nixpkgs.nixlore.dev>
+Subject: Remove Python 3.5 for 20.09
+Date: Thu, 06 Feb 2020 09:37:27 +0000
+Message-ID: <79322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79315#pullrequestreview-354307569
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79322
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+There are no more planned releases for 3.5. We could remove it from 20.03, but it is still quite a popular Python version and technically not yet EOL. Let's remove it for 20.09. It's EOL in September 2020 according to https://devguide.python.org/#status-of-python-branches
 
-Reviewed-by: schneefux <schneefux@users.noreply.github.com>
+cc @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79322
