@@ -1,82 +1,38 @@
 From: "Bernardo Meurer" <meurerbernardo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vimPlugins: sort
-Date: Thu, 06 Feb 2020 05:44:04 +0000
-Message-ID: <79312.patch.e2db9097970b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vimPlugins: update
+Date: Thu, 06 Feb 2020 05:44:05 +0000
+Message-ID: <79312.patch.d51efdd2c50f@nixpkgs.nixlore.dev>
 In-Reply-To: <79312@nixpkgs.nixlore.dev>
 References: <79312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79312/commits/e2db9097970b32897243a06c7815742bb773ffc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79312/commits/d51efdd2c50f69a039cce8643d0eccefa56e2394
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/vim-plugin-names | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 0d93fbbb6a7b..ec9d767915c1 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -55,8 +55,8 @@ cocopon/iceberg.vim
- cohama/lexima.vim
- ctjhoa/spacevim
- ctrlpvim/ctrlp.vim
--dag/vim2hs
- dag/vim-fish
-+dag/vim2hs
- dannyob/quickfixstatus
- darfink/starsearch.vim
- dart-lang/dart-vim-plugin
-@@ -307,8 +307,8 @@ neoclide/coc-neco
- neoclide/coc-pairs
- neoclide/coc-prettier
- neoclide/coc-python
--neoclide/coc-rls
- neoclide/coc-r-lsp
-+neoclide/coc-rls
- neoclide/coc-smartf
- neoclide/coc-snippets
- neoclide/coc-solargraph
-@@ -324,10 +324,10 @@ neoclide/coc-yaml
- neoclide/coc-yank
- neoclide/vim-easygit
- neomake/neomake
-+neovim/nvim-lsp
-+neovim/nvimdev.nvim
- neovimhaskell/haskell-vim
- neovimhaskell/nvim-hs.vim
--neovim/nvimdev.nvim
--neovim/nvim-lsp
- neutaaaaan/iosvkem
- nfnty/vim-nftables
- nicoe/deoplete-khard
-@@ -497,16 +497,14 @@ Valodim/deoplete-notmuch
- vhda/verilog_systemverilog.vim
- vim-airline/vim-airline
- vim-airline/vim-airline-themes
--vimlab/split-term.vim
--vimoutliner/vimoutliner
- vim-pandoc/vim-pandoc
- vim-pandoc/vim-pandoc-after
- vim-pandoc/vim-pandoc-syntax
- vim-ruby/vim-ruby
-+vim-scripts/a.vim
- vim-scripts/align
- vim-scripts/argtextobj.vim
- vim-scripts/autoload_cscope.vim
--vim-scripts/a.vim
- vim-scripts/bats.vim
- vim-scripts/changeColorScheme.vim
- vim-scripts/Colour-Sampler-Pack
-@@ -529,6 +527,8 @@ vim-scripts/utl.vim
- vim-scripts/wombat256.vim
- vim-scripts/YankRing.vim
- vim-utils/vim-husk
-+vimlab/split-term.vim
-+vimoutliner/vimoutliner
- vimwiki/vimwiki
- vito-c/jq.vim
- vmchale/dhall-vim
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 796029e26067..fc027268d1bb 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -1189,12 +1189,12 @@ let
+ 
+   far-vim = buildVimPluginFrom2Nix {
+     pname = "far-vim";
+-    version = "2020-02-10";
++    version = "2020-02-12";
+     src = fetchFromGitHub {
+       owner = "brooth";
+       repo = "far.vim";
+-      rev = "4d1e65c41fbe2b78827dd943f93930f601661bc3";
+-      sha256 = "1686vv570w1pljbzcc8yd9shzbbhxny9za80sq41xpd2wvyn1iw1";
++      rev = "e4068a68f740a328c40ed4c7a59a88bfe8033dd8";
++      sha256 = "1h1sr9kkdj712ra777bff8msc42v9k3xwmwjc7favwk71jbx0n5l";
+     };
+   };
+ 
