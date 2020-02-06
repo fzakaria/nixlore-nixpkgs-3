@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.busybox no longer builds
-Date: Mon, 09 Sep 2019 16:24:43 +0000
-Message-ID: <52074.closed.1568046283@nixpkgs.nixlore.dev>
-In-Reply-To: <52074@nixpkgs.nixlore.dev>
-References: <52074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxkit: 2017-07-08 -> v0.6
+Date: Thu, 06 Feb 2020 17:22:55 +0000
+Message-ID: <52059.closed.1581009775@nixpkgs.nixlore.dev>
+In-Reply-To: <52059@nixpkgs.nixlore.dev>
+References: <52059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52074
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52059
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
