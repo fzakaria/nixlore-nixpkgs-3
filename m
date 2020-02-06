@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlp: 1.2.2 -> 1.3.0
-Date: Thu, 06 Feb 2020 16:19:44 +0000
-Message-ID: <79362.patch.af00f3746eac@nixpkgs.nixlore.dev>
-In-Reply-To: <79362@nixpkgs.nixlore.dev>
-References: <79362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.33.1 -> 0.34.1
+Date: Thu, 06 Feb 2020 16:19:45 +0000
+Message-ID: <79282.c582984133@nixpkgs.nixlore.dev>
+In-Reply-To: <79282@nixpkgs.nixlore.dev>
+References: <79282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79362/commits/af00f3746eac3d101b4b58a308ff829bd1b5ad92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79282#issuecomment-582984133
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
-index e5932d9e9462..291bdbf8de68 100644
---- a/pkgs/tools/misc/tlp/default.nix
-+++ b/pkgs/tools/misc/tlp/default.nix
-@@ -15,13 +15,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "tlp";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "linrunner";
-     repo = "TLP";
-     rev = version;
--    sha256 = "0vm31ca6kdak9xzwskz7a8hvdp67drfh2zcdwlz3260r8r2ypgg1";
-+    sha256 = "1bgx9psgx9izvhi0y76ayik6ymxsbj3rb9a0y4l1sxx1b4smixg8";
-   };
- 
-   outRef = placeholder "out";
+Did the update and added @filalex77 as co-author :)
