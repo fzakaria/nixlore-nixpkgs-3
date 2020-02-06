@@ -1,118 +1,43 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/31] pythonPackages.django: django_1_11 -> django_lts
-Date: Thu, 06 Feb 2020 18:51:10 +0000
-Message-ID: <79375.patch.fff5e2d6a443@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/31] pythonPackages.django_appconf: backport support for django-2.2
+Date: Thu, 06 Feb 2020 18:51:11 +0000
+Message-ID: <79375.patch.ca3c8f11a989@nixpkgs.nixlore.dev>
 In-Reply-To: <79375@nixpkgs.nixlore.dev>
 References: <79375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/fff5e2d6a443194e4e394fd7c0eee5a8ee4bb737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/ca3c8f11a989d93dfb219f683eea516cff272274
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/diskcache/default.nix     | 3 +++
- pkgs/development/python-modules/django-compat/default.nix | 3 +++
- pkgs/development/python-modules/mezzanine/default.nix     | 3 +++
- pkgs/servers/mail/mailman/web.nix                         | 4 ++++
- pkgs/top-level/all-packages.nix                           | 6 +++++-
- pkgs/top-level/python-packages.nix                        | 2 +-
- 6 files changed, 19 insertions(+), 2 deletions(-)
+ .../python-modules/django_appconf/default.nix          | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/diskcache/default.nix b/pkgs/development/python-modules/diskcache/default.nix
-index a420fc037bbe..793b0edd6974 100644
---- a/pkgs/development/python-modules/diskcache/default.nix
-+++ b/pkgs/development/python-modules/diskcache/default.nix
-@@ -6,6 +6,7 @@
- , pytest_xdist
- , pytest-django
- , mock
-+, django
- }:
- 
+diff --git a/pkgs/development/python-modules/django_appconf/default.nix b/pkgs/development/python-modules/django_appconf/default.nix
+index 67345cd8d6af..0d077b4f268d 100644
+--- a/pkgs/development/python-modules/django_appconf/default.nix
++++ b/pkgs/development/python-modules/django_appconf/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, six, django }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, six, django, fetchpatch }:
  buildPythonPackage rec {
-@@ -27,6 +28,8 @@ buildPythonPackage rec {
-     mock
-   ];
+   pname = "django-appconf";
+   version = "1.0.3";
+@@ -12,6 +12,14 @@ buildPythonPackage rec {
  
-+  disabled = lib.versionAtLeast django.version "2.0";
+   propagatedBuildInputs = [ six django ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "backport_django_2_2.patch";
++      url = "https://github.com/django-compressor/django-appconf/commit/1526a842ee084b791aa66c931b3822091a442853.patch";
++      sha256 = "1vl2s6vlf15089s8p4c3g4d5iqm8jva66bdw683r8440f80ixgmw";
++    })
++  ];
 +
    checkPhase = ''
-     pytest
-   '';
-diff --git a/pkgs/development/python-modules/django-compat/default.nix b/pkgs/development/python-modules/django-compat/default.nix
-index 32d85cfadd71..de180ca03e55 100644
---- a/pkgs/development/python-modules/django-compat/default.nix
-+++ b/pkgs/development/python-modules/django-compat/default.nix
-@@ -1,6 +1,9 @@
- { stdenv, buildPythonPackage, fetchFromGitHub, python,
-   django, six
- }:
-+if stdenv.lib.versionAtLeast django.version "2.0"
-+then throw "django-compat requires django < 2.0"
-+else
- buildPythonPackage rec {
-   pname = "django-compat";
-   version = "1.0.15";
-diff --git a/pkgs/development/python-modules/mezzanine/default.nix b/pkgs/development/python-modules/mezzanine/default.nix
-index a831618134bc..567a1c66e029 100644
---- a/pkgs/development/python-modules/mezzanine/default.nix
-+++ b/pkgs/development/python-modules/mezzanine/default.nix
-@@ -18,6 +18,9 @@
- , chardet
- }:
- 
-+if stdenv.lib.versionOlder django.version "1.11" || stdenv.lib.versionAtLeast django.version "2.0"
-+then throw "mezzanine requires django-1.11. Consider overriding python package set to use django_1_11"
-+else
- buildPythonPackage rec {
-   version = "4.3.1";
-   pname = "Mezzanine";
-diff --git a/pkgs/servers/mail/mailman/web.nix b/pkgs/servers/mail/mailman/web.nix
-index 4586c3d0fdf7..b73120c646d2 100644
---- a/pkgs/servers/mail/mailman/web.nix
-+++ b/pkgs/servers/mail/mailman/web.nix
-@@ -1,7 +1,11 @@
- { buildPythonPackage, lib, fetchgit, isPy3k
- , git, makeWrapper, sassc, hyperkitty, postorius, whoosh
-+, django
- }:
- 
-+if lib.versionOlder "2.2" django.version
-+then throw "mailman-web requires django < 2.2"
-+else
- buildPythonPackage rec {
-   pname = "mailman-web-unstable";
-   version = "2019-09-29";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11276b5ee7f0..725fff11fc0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15309,7 +15309,11 @@ in
- 
-   mailman-rss = callPackage ../development/python-modules/mailman-rss { };
- 
--  mailman-web = with python3.pkgs; toPythonApplication mailman-web;
-+  mailman-web = with (python3.override {
-+    packageOverrides = self: super: {
-+      django = self.django_1_11;
-+    };
-+  }).pkgs; toPythonApplication mailman-web;
- 
-   mattermost = callPackage ../servers/mattermost { };
-   matterircd = callPackage ../servers/mattermost/matterircd.nix { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b660ce98c0c..ec469c1e1e60 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3214,7 +3214,7 @@ in {
- 
-   crayons = callPackage ../development/python-modules/crayons{ };
- 
--  django = self.django_1_11;
-+  django = self.django_lts;
- 
-   django_lts = self.django_2_2;
- 
+     # prove we're running tests against installed package, not build dir
+     rm -r appconf
