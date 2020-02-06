@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/31] python: packaging: 19.2 -> 20.1
-Date: Thu, 06 Feb 2020 18:50:46 +0000
-Message-ID: <79375.patch.6ceda4e5be5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/31] python: setuptools_scm: 3.3.3 -> 3.4.3
+Date: Thu, 06 Feb 2020 18:50:47 +0000
+Message-ID: <79375.patch.63e45219410d@nixpkgs.nixlore.dev>
 In-Reply-To: <79375@nixpkgs.nixlore.dev>
 References: <79375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/6ceda4e5be5a1b49a081057d2e09896d700abc06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79375/commits/63e45219410d40b9d0c6f6b2552e6a3bd7b9062a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/packaging/default.nix | 4 ++--
+ pkgs/development/python-modules/setuptools_scm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
-index cb1b4bb0a7d2..0c64c95b4b6c 100644
---- a/pkgs/development/python-modules/packaging/default.nix
-+++ b/pkgs/development/python-modules/packaging/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/setuptools_scm/default.nix b/pkgs/development/python-modules/setuptools_scm/default.nix
+index eda016795289..1ef7d6693d82 100644
+--- a/pkgs/development/python-modules/setuptools_scm/default.nix
++++ b/pkgs/development/python-modules/setuptools_scm/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "packaging";
--  version = "19.2";
-+  version = "20.1";
+   pname = "setuptools_scm";
+-  version = "3.3.3";
++  version = "3.4.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "28b924174df7a2fa32c1953825ff29c61e2f5e082343165438812f00d3a7fc47";
-+    sha256 = "e665345f9eef0c621aa0bf2f8d78cf6d21904eef16a93f020240b704a57f1334";
+-    sha256 = "19cyndx23xmpbhz4qrwmfwsmnnaczd0dw7qg977ksq2dbvxy29dx";
++    sha256 = "26b8a108783cd88f4b15ff1f0f347d6b476db25d0c226159b835d713f9487320";
    };
  
-   propagatedBuildInputs = [ pyparsing six ];
+   meta = with stdenv.lib; {
