@@ -1,48 +1,38 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cant build go package "hover" due to external lib
-Date: Thu, 06 Feb 2020 22:24:13 +0000
-Message-ID: <79394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: 1.25.1 -> 1.25.4
+Date: Thu, 06 Feb 2020 22:34:02 +0000
+Message-ID: <79395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79394
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79395
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm trying to build a derivation for [hover](https://github.com/go-flutter-desktop/hover#hover---run-flutter-apps-on-the-desktop-with-hot-reload) to build mobile flutter apps on desktop without a emulator!.
-I'm stuck on this for a couple of days but I can't realized what I'm missing :disappointed: 
-Draft PR: https://github.com/NixOS/nixpkgs/pull/79252
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```bash
-nix-build -A hover
-```
+https://github.com/docker/compose/releases/tag/1.25.2
+https://github.com/docker/compose/releases/tag/1.25.3
+https://github.com/docker/compose/releases/tag/1.25.4
 
-**Expected behavior**
-Build the derivation
+###### Things done
 
-**Screenshots**
-![image](https://user-images.githubusercontent.com/7820865/73983674-b222fe00-4915-11ea-9ebe-3e5bc7ed70d4.png)
-
-
-**Additional context**
-I realized that I need the libflutter_engine embedder from google, that you can get it [here](https://github.com/flutter/flutter/wiki/Custom-Flutter-Engine-Embedders), so in derivation I downloaded this lib, but it looks like it is not right the way I add to `LD_LIBRARY_PATH`.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.100, NixOS, 20.03pre211190.a21c2fa3ea2 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(greg): `"home-manager, nixos-20.03pre210233.d1ba7dae91d"`
- - channels(root): `"nixos-20.03pre211190.a21c2fa3ea2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79394
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/79395)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79395
+base-commit: 4ffe245420deddda317aa7bad2bbe3c8c3160341
