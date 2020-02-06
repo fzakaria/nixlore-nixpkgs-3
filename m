@@ -1,52 +1,37 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Abdillah" <Abdillah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services.xserver: Fix legacy options for default wm without dm
-Date: Thu, 06 Feb 2020 01:22:15 +0000
-Message-ID: <79300.patch.bd9c5b933cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <79300@nixpkgs.nixlore.dev>
-References: <79300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librepcb: Fix platform plugin xcb not found
+Date: Thu, 06 Feb 2020 01:58:59 +0000
+Message-ID: <79301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79300/commits/bd9c5b933cfe4b3bc71b962fe6436f5d373c3b29
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79301
+X-GitHub-Login: Abdillah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We switched to unified default session option services.xserver.displayManager.defaultSession
-and included fallback path for the legacy options. Unfortunately when only
-services.xserver.windowManager.default is set and not services.xserver.desktopManager.default,
-it got incorrectly converted to the new option.
+###### Motivation for this change
+Package `librepcb`'s binary raise the following error when executed.
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+```
+This is known problem globally tracked on #65399.
 
-This should fix that.
+###### Things done
 
-Closes: https://github.com/NixOS/nixpkgs/issues/76684
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/x11/display-managers/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index 1efd07393765..821886e5fdab 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -141,9 +141,11 @@ let
-     '';
- 
-   dmDefault = cfg.desktopManager.default;
-+  # fallback default for cases when only default wm is set
-+  dmFallbackDefault = if dmDefault != null then dmDefault else "none";
-   wmDefault = cfg.windowManager.default;
- 
--  defaultSessionFromLegacyOptions = concatStringsSep "+" (filter (s: s != null) ([ dmDefault ] ++ optional (wmDefault != "none") wmDefault));
-+  defaultSessionFromLegacyOptions = dmFallbackDefault + optionalString (wmDefault != null && wmDefault != "none") "+${wmDefault}";
- 
- in
- 
-@@ -358,7 +360,7 @@ in
-             { c = wmDefault; t = "- services.xserver.windowManager.default"; }
-             ]))}
-           Please use
--            services.xserver.displayManager.defaultSession = "${concatStringsSep "+" (filter (s: s != null) [ dmDefault wmDefault ])}";
-+            services.xserver.displayManager.defaultSession = "${defaultSessionFromLegacyOptions}";
-           instead.
-         ''
-       ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/79301
+base-commit: f498ceb6f2b755bafbf8d078243f4ab209224cc6
