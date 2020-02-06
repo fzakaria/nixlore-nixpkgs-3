@@ -1,29 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapproxy: init at 1.12.0
-Date: Thu, 06 Feb 2020 13:24:35 +0000
-Message-ID: <68628.r354444648@nixpkgs.nixlore.dev>
-In-Reply-To: <68628@nixpkgs.nixlore.dev>
-References: <68628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Flake support
+Date: Thu, 06 Feb 2020 17:29:49 +0000
+Message-ID: <68897.rc375977036@nixpkgs.nixlore.dev>
+In-Reply-To: <68897.patch.8f86624ac95d@nixpkgs.nixlore.dev>
+References: <68897@nixpkgs.nixlore.dev> <68897.patch.8f86624ac95d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68628#pullrequestreview-354444648
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#discussion_r375977036
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+> @@ -225,16 +245,47 @@ if [ -z "$_NIXOS_REBUILD_REEXEC" ]; then
+> [...]
+> +# actual flake.
+> +if [[ -z $flake && -e /etc/nixos/flake.nix ]]; then
+> +    flake="$(dirname "$(readlink -f /etc/nixos/flake.nix)")"
+> +fi
+> +
+>  # Re-execute nixos-rebuild from the Nixpkgs tree.
+> -if [ -z "$_NIXOS_REBUILD_REEXEC" -a -n "$canRun" -a -z "$fast" ]; then
+> +# FIXME: get nixos-rebuild from $flake.
 
-LGTM
-executables show usage
-has tests :+1: 
-upstream seems somewhat active
-
-```
-[2 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/68628
-1 package built:
-mapproxy
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This is important for [my workflow](https://xkcd.com/1172/)
