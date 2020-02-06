@@ -1,40 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libuv: 1.32.0 -> 1.33.1
-Date: Thu, 06 Feb 2020 19:50:22 +0000
-Message-ID: <79383.patch.72456e84a2a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libuv: 1.33.1 -> 1.34.0
+Date: Thu, 06 Feb 2020 19:50:23 +0000
+Message-ID: <79383.patch.3937c7c0a142@nixpkgs.nixlore.dev>
 In-Reply-To: <79383@nixpkgs.nixlore.dev>
 References: <79383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79383/commits/72456e84a2a2b54c51a35b7c07197e25d77cd9ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79383/commits/3937c7c0a1420c9dc12e0326bf65a4e4056886c7
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5728d7d0ae7fe40de56ac8c1a518e4abc0a0fa8e)
+(cherry picked from commit ef135db3010c98329c612319f006b47f42db53ea)
 ---
  pkgs/development/libraries/libuv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index f9b49a46ebf2..3c4f90edeccc 100644
+index 3c4f90edeccc..524896b8bfd2 100644
 --- a/pkgs/development/libraries/libuv/default.nix
 +++ b/pkgs/development/libraries/libuv/default.nix
 @@ -1,14 +1,14 @@
  { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
  
  stdenv.mkDerivation rec {
--  version = "1.32.0";
-+  version = "1.33.1";
+-  version = "1.33.1";
++  version = "1.34.0";
    pname = "libuv";
  
    src = fetchFromGitHub {
      owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "1ifazxr5ssw2ay6j66acaxgfwq0x8130fvsyjs1wxvf2r9g4ds9w";
-+    sha256 = "13w60g9pc6998v8plslwpwn7f1hx3c1y4zhgmw025nyd504h5lak";
+-    sha256 = "13w60g9pc6998v8plslwpwn7f1hx3c1y4zhgmw025nyd504h5lak";
++    sha256 = "0vcrrqf0zqgsfmgbyl45qhajyab98kxqq66l0w4lkj5say86aln8";
    };
  
    postPatch = let
