@@ -1,17 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefoxPackages.*: remove unsupported packages, clean up derivation
-Date: Thu, 06 Feb 2020 22:01:50 +0000
-Message-ID: <79115.c583132369@nixpkgs.nixlore.dev>
-In-Reply-To: <79115@nixpkgs.nixlore.dev>
-References: <79115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Thu, 06 Feb 2020 22:04:18 +0000
+Message-ID: <79370.rc376108028@nixpkgs.nixlore.dev>
+In-Reply-To: <79370.patch.6c9df40a4bc8@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev> <79370.patch.6c9df40a4bc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79115#issuecomment-583132369
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r376108028
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir, I adressed all the requested changes (including the change to `version`.
+> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
+> @@ -43,14 +152,27 @@ in {
+> [...]
+>    config = mkIf (cfg.enable) {
+> +
+> +    assertions = let
+> +      invalidOverlay = o: isNull o.dtsFile && isNull o.dtsText && isNull o.dtboFile;
+> +    in lib.singleton {
+> +      assertion = lib.all (o: !invalidOverlay o) cfg.overlays;
+> +      message = ''
+> +        deviceTree overlay needs one of dtsFile, dtsText or dtboFile set";
 
-@oxij I'll address your remarks in https://github.com/NixOS/nixpkgs/pull/77507 itself.
+```suggestion
+        deviceTree overlay needs one of dtsFile, dtsText or dtboFile set.
+```
