@@ -1,30 +1,40 @@
-From: "Nathan van Doorn" <nathan@myrtlesoftware.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] haskellPackages.perhaps: add link to pull request fixing dependencies
-Date: Thu, 06 Feb 2020 08:11:41 +0000
-Message-ID: <79317.patch.c13abc9509e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] ghc-lib-parser: update overrides for the latest version
+Date: Thu, 06 Feb 2020 08:11:42 +0000
+Message-ID: <79317.patch.38784c791657@nixpkgs.nixlore.dev>
 In-Reply-To: <79317@nixpkgs.nixlore.dev>
 References: <79317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79317/commits/c13abc9509e20ec09bcc80e1816e74a1cd5c3dbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79317/commits/38784c791657eb5afaeb5b971034f4bbcbb819b1
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 56fcd4291b28..51cac5cf1319 100644
+index 51cac5cf1319..6492994b64dd 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1390,6 +1390,7 @@ self: super: {
-   prettyprinter_1_6_0 = dontCheck super.prettyprinter_1_6_0;
+@@ -1236,7 +1236,7 @@ self: super: {
+   constraints-deriving = dontCheck super.constraints-deriving;
  
-   # the test suite has an overly tight restriction on doctest
-+  # See https://github.com/ekmett/perhaps/pull/5
-   perhaps = doJailbreak super.perhaps;
+   # Use a matching version of ghc-lib-parser.
+-  ghc-lib-parser-ex = super.ghc-lib-parser-ex.override { ghc-lib-parser = self.ghc-lib-parser_8_8_2; };
++  ghc-lib-parser-ex = super.ghc-lib-parser-ex.override { ghc-lib-parser = self.ghc-lib-parser_8_8_2_20200205; };
  
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   # https://github.com/sol/hpack/issues/366
+   hpack = self.hpack_0_33_0;
+@@ -1380,7 +1380,7 @@ self: super: {
+ 
+   # Needs ghc-lib-parser 8.8.1 (does not build with 8.8.0)
+   ormolu = doJailbreak (super.ormolu.override {
+-    ghc-lib-parser = self.ghc-lib-parser_8_8_2;
++    ghc-lib-parser = self.ghc-lib-parser_8_8_2_20200205;
+   });
+ 
+   # krank-0.1.0 does not accept PyF-0.9.0.0.
