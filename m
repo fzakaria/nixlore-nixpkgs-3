@@ -1,28 +1,15 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yq-go v3
-Date: Thu, 06 Feb 2020 14:56:07 +0000
-Message-ID: <79353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.33.1 -> 0.34.1
+Date: Thu, 06 Feb 2020 15:07:13 +0000
+Message-ID: <79282.c582948553@nixpkgs.nixlore.dev>
+In-Reply-To: <79282@nixpkgs.nixlore.dev>
+References: <79282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79353
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79282#issuecomment-582948553
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-yq is a portable command-line YAML processor
-
-**Metadata**
-
-* homepage URL:  https://mikefarah.gitbook.io/yq/
-* source URL: https://github.com/mikefarah/yq
-* license: mit
-* platforms: all? (golang)
-
-`yq-go` version `2.4.0` is [currently packaged](https://github.com/NixOS/nixpkgs/blob/65f7fa4f6e9f7cbf8536f54dad217580a543b823/pkgs/development/tools/yq-go/default.nix). It would be nice to get the version bumped to v3. This is a breaking change so I do not know what the best way to handle it is.
-
-Within the next few days I can try and submit an MR to update the version.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/79353
+Please try with v0.35.0 which should fix the problem.
