@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TeXstudio crashes on open file dialog
-Date: Thu, 06 Feb 2020 15:51:31 +0000
-Message-ID: <79034.c582970127@nixpkgs.nixlore.dev>
-In-Reply-To: <79034@nixpkgs.nixlore.dev>
-References: <79034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Plasma 5.17.5
+Date: Thu, 06 Feb 2020 15:59:41 +0000
+Message-ID: <79011.c582974277@nixpkgs.nixlore.dev>
+In-Reply-To: <79011@nixpkgs.nixlore.dev>
+References: <79011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79034#issuecomment-582970127
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79011#issuecomment-582974277
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this on 2.12.20 or 2.12.22, but I run KDE, so that might be a factor.
+> I believe such a change would qualify as a bugfix so you have during beta to produce such a change.
 
-Do you experience similar problems with other QT apps?
+Yeah, you're right. I don't like merging something that I know is buggy, but at least merging this part reduces the bus factor.
