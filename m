@@ -1,19 +1,18 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 20200117T215443 -> 20200121T234305
-Date: Fri, 07 Feb 2020 21:36:43 +0000
-Message-ID: <79420.r355451658@nixpkgs.nixlore.dev>
-In-Reply-To: <79420@nixpkgs.nixlore.dev>
-References: <79420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make myself a maintainer
+Date: Fri, 07 Feb 2020 21:54:07 +0000
+Message-ID: <79455.c583631915@nixpkgs.nixlore.dev>
+In-Reply-To: <79455@nixpkgs.nixlore.dev>
+References: <79455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79420#pullrequestreview-355451658
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79455#issuecomment-583631915
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Sure, is that the general code style for commit messages in nixpkgs?
 
-Thanks!
-
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Usually it's an attribute path or a file path https://github.com/NixOS/nixpkgs/commits/master/maintainers.
+In this case the directory is not uppercase, and the attribute in `stdenv.lib` is `maintainers`.
