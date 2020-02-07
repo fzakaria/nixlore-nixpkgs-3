@@ -1,33 +1,30 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nathan@myrtlesoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.perhaps: add link to upstream PR
-Date: Fri, 07 Feb 2020 13:41:12 +0000
-Message-ID: <79456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.perhaps: add link to pull request fixing dependencies
+Date: Fri, 07 Feb 2020 13:41:13 +0000
+Message-ID: <79456.patch.8f2cd9b3ff7f@nixpkgs.nixlore.dev>
+In-Reply-To: <79456@nixpkgs.nixlore.dev>
+References: <79456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79456/commits/8f2cd9b3ff7f7346009970df6ef4f63c39e32eca
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In #79330 @peti requested I add a link to the upstream PR, sadly after that PR was merged. This adds that note.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79456
-base-commit: acbff7732c1e5db839282658b7ee47a1c999e523
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 56fcd4291b28..51cac5cf1319 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1390,6 +1390,7 @@ self: super: {
+   prettyprinter_1_6_0 = dontCheck super.prettyprinter_1_6_0;
+ 
+   # the test suite has an overly tight restriction on doctest
++  # See https://github.com/ekmett/perhaps/pull/5
+   perhaps = doJailbreak super.perhaps;
+ 
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
