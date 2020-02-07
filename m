@@ -1,27 +1,45 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Fri, 07 Feb 2020 09:13:57 +0000
-Message-ID: <79171.rc376285225@nixpkgs.nixlore.dev>
-In-Reply-To: <79171.rc375998625@nixpkgs.nixlore.dev>
-References: <79171@nixpkgs.nixlore.dev> <79171.rc375998625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.servant: fix sha256
+Date: Fri, 07 Feb 2020 09:16:18 +0000
+Message-ID: <79431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r376285225
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79431
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gettext-tools/default.nix b/pkgs/development/tools/gettext-tools/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  '' + lib.optionalString stdenv.hostPlatform.isCygwin ''
-> +    sed -i -e "s/\(cldr_plurals_LDADD = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" src/Makefile.in
-> +    sed -i -e "s/\(libgettextsrc_la_LDFLAGS = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" src/Makefile.in
-> +  '';
-> +
-> +  nativeBuildInputs = [
-> +    xz
-> +    xz.bin
 
-Yes it should. And `xz` is in stdenv so I should be able to drop this explicit dependency completely (both in gettext-runtime and gettext-tools). I am rebuilding in order to make sure nothing gets broken.
+###### Motivation for this change
+
+My build server which isn't using cache.nixos.org discovered an
+outdated hash in servant:
+```
+trying https://github.com/haskell-servant/servant/archive/v0.16.2.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   132    0   132    0     0    616      0 --:--:-- --:--:-- --:--:--   616
+100  295k    0  295k    0     0   269k      0 --:--:--  0:00:01 --:--:--  384k
+unpacking source archive /build/v0.16.2.tar.gz
+hash mismatch in fixed-output derivation '/nix/store/i6qgxlqf599wl11rd44jasgmwb78wr6c-source':
+  wanted: sha256:0kqglih3rv12nmkzxvalhfaaafk4b2irvv9x5xmc48i1ns71y23l
+  got:    sha256:0xk3czk3jhqjxhy0g8r2248m8yxgvmqhgn955k92z0h7p02lfs89
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79431
+base-commit: a5c3e147855db4439c59f8c5320895509687c73c
