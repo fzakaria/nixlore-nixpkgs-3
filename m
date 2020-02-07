@@ -1,58 +1,76 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_16/17]_xdg-desktop-portal-gtk:_1.4.0_=E2=86=92_1.6.0?=
-Date: Fri, 07 Feb 2020 05:53:29 +0000
-Message-ID: <79416.patch.328f639f6212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_17/17]_gnome-desktop-testing:_2018.1_=E2=86=92_unstable-?= =?utf-8?q?2019-12-11?=
+Date: Fri, 07 Feb 2020 05:53:30 +0000
+Message-ID: <79416.patch.e3cbebfc7c65@nixpkgs.nixlore.dev>
 In-Reply-To: <79416@nixpkgs.nixlore.dev>
 References: <79416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416/commits/328f639f621243ac6e755cd1bb929779444d6fd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416/commits/e3cbebfc7c656c50e4506bcc5d21d909fad8c22f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/flatpak/xdg-desktop-portal-gtk/releases/tag/1.5.0
-* https://github.com/flatpak/xdg-desktop-portal-gtk/releases/tag/1.5.1
-* https://github.com/flatpak/xdg-desktop-portal-gtk/releases/tag/1.5.2
-* https://github.com/flatpak/xdg-desktop-portal-gtk/releases/tag/1.6.0
----
- .../libraries/xdg-desktop-portal-gtk/default.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Update to master since the stable version prints to journal even when running in terminal, which is annoying.
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-index 9b0316023710..994c2864e7f1 100644
---- a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-@@ -5,6 +5,7 @@
- , libxml2
- , xdg-desktop-portal
- , gtk3
-+, gnome3
- , glib
- , wrapGAppsHook
- , gsettings-desktop-schemas
-@@ -12,13 +13,13 @@
+Also clean up the expression.
+---
+ .../tools/gnome-desktop-testing/default.nix   | 36 +++++++++++++------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/gnome-desktop-testing/default.nix b/pkgs/development/tools/gnome-desktop-testing/default.nix
+index 8f9b9ddf0b55..e0dc9ecda80a 100644
+--- a/pkgs/development/tools/gnome-desktop-testing/default.nix
++++ b/pkgs/development/tools/gnome-desktop-testing/default.nix
+@@ -1,25 +1,39 @@
+-{ stdenv, glib, autoreconfHook, pkgconfig, systemd, fetchgit }:
++{ stdenv
++, glib
++, autoreconfHook
++, pkgconfig
++, systemd
++, fetchFromGitLab
++}:
  
  stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-gtk";
--  version = "1.4.0";
-+  version = "1.6.0";
+-  version = "2018.1";
+   pname = "gnome-desktop-testing";
++  version = "unstable-2019-12-11";
  
-   src = fetchFromGitHub {
-     owner = "flatpak";
-     repo = pname;
-     rev = version;
--    sha256 = "1zryfg6232vz1pmv0zqcxvl4clnbb15kjf55b24cimkcnidklbap";
-+    sha256 = "1gpbjkfkrpk96krc1zbccrq7sih282mg303ifxaaxbnj6d8drm5h";
+-  src = fetchgit {
+-    url = https://gitlab.gnome.org/GNOME/gnome-desktop-testing.git;
+-    rev = "v${version}";
+-    sha256 = "1bcd8v101ynsv2p5swh30hnajjf6z8dxzd89h9racp847hgjgyxc";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "gnome-desktop-testing";
++    rev = "57239dc8ef49ba74d442603a07a3e132b0cfdc6a";
++    sha256 = "01c4jhpk23kfcnw3l9kfwjw9v5kgqmfhhqypw4k2d2sdkf4mgfv4";
    };
  
-   nativeBuildInputs = [
-@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
-     glib
-     gsettings-desktop-schemas
-     gtk3
-+    gnome3.gnome-desktop
-   ];
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkgconfig
++  ];
+ 
+-  buildInputs = [ glib systemd ];
++  buildInputs = [
++    glib
++    systemd
++  ];
+ 
+   enableParallelBuilding = true;
  
    meta = with stdenv.lib; {
+-    description = "GNOME OSTree testing code";
+-    homepage = https://live.gnome.org/Initiatives/GnomeGoals/InstalledTests;
+-    license = licenses.lgpl21;
++    description = "GNOME test runner for installed tests";
++    homepage = "https://wiki.gnome.org/Initiatives/GnomeGoals/InstalledTests";
++    license = licenses.lgpl2Plus;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.jtojnar ];
+   };
