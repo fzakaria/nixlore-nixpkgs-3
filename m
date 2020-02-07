@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluespec: init at unstable-2020.02.07
-Date: Fri, 07 Feb 2020 22:59:03 +0000
-Message-ID: <79468.c583652168@nixpkgs.nixlore.dev>
-In-Reply-To: <79468@nixpkgs.nixlore.dev>
-References: <79468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/testing: add deprecation notice for Perl VM tests
+Date: Fri, 07 Feb 2020 22:59:34 +0000
+Message-ID: <79335.c583652320@nixpkgs.nixlore.dev>
+In-Reply-To: <79335@nixpkgs.nixlore.dev>
+References: <79335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468#issuecomment-583652168
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79335#issuecomment-583652320
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we just take the opportunity to name the derivation `bluespec` across the board? I hate being super picky, but I think it's simply a better name (`bluespec-bsc` = "the bluespec bluespec compiler"?) for the expression in general, while `bsc` is too short.
+While in principle being in favour of this, I have a question about your refactoring plans: Will the current Python driver API (both Nix and Python) stay compatible? If we advocate to move away from the Perl test infra, we should have something ready that will still be compatible for at least the next release in half a year.
+
+If there a big changes planned, keeping the Perl stuff around could be worthwhile and a manageable technical debt because both test drivers could be cleanly separated with the Perl driver in maintenance mode.
+
+If the Python API is considered stable, awesome! :+1:
