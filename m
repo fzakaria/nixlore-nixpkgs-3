@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Restic fixes: pruning, process substitution (take 2)
-Date: Fri, 07 Feb 2020 10:40:10 +0000
-Message-ID: <78886.c583334107@nixpkgs.nixlore.dev>
-In-Reply-To: <78886@nixpkgs.nixlore.dev>
-References: <78886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.installer: Port installer and ZFS test to python
+Date: Fri, 07 Feb 2020 12:24:47 +0000
+Message-ID: <78670.c583368653@nixpkgs.nixlore.dev>
+In-Reply-To: <78670@nixpkgs.nixlore.dev>
+References: <78670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78886#issuecomment-583334107
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78670#issuecomment-583368653
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test restic
+@GrahamcOfBorg test installer
