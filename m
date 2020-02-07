@@ -1,15 +1,22 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h3: 3.6.2 -> 3.6.3
-Date: Fri, 07 Feb 2020 19:04:38 +0000
-Message-ID: <79438.merged.1581102278@nixpkgs.nixlore.dev>
-In-Reply-To: <79438@nixpkgs.nixlore.dev>
-References: <79438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: 4.0.5 -> 4.1.1
+Date: Fri, 07 Feb 2020 19:08:38 +0000
+Message-ID: <79465.r355373747@nixpkgs.nixlore.dev>
+In-Reply-To: <79465@nixpkgs.nixlore.dev>
+References: <79465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79438
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79465#pullrequestreview-355373747
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 055ffb0b23c9299dffdf65d01b7b965bbbb488ce.
+Approved.
+
+* [x] reviewed the diff and commit messages
+* [x] made sure ofBorg build succeeded for all applicable platforms
+* [x] ran nix-review without any failures
+* [x] ran and tested the binaries
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
