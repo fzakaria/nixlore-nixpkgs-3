@@ -1,23 +1,28 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update set
-Date: Fri, 07 Feb 2020 13:25:29 +0000
-Message-ID: <79410.rc376387460@nixpkgs.nixlore.dev>
-In-Reply-To: <79410.rc376299414@nixpkgs.nixlore.dev>
-References: <79410@nixpkgs.nixlore.dev> <79410.rc376299414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.36 -> 2.0.39
+Date: Fri, 07 Feb 2020 13:26:32 +0000
+Message-ID: <79085.c583388078@nixpkgs.nixlore.dev>
+In-Reply-To: <79085@nixpkgs.nixlore.dev>
+References: <79085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79410#discussion_r376387460
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79085#issuecomment-583388078
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-> @@ -363,7 +363,7 @@ let
->  
->          npm ${forceOfflineFlag} --nodedir=${nodeSources} ${npmFlags} ${stdenv.lib.optionalString production "--production"} rebuild
->  
-> -        if [ "''${dontNpmInstall-}" != "1" ]
-> +        if [ "$dontNpmInstall" != "1" ]
+> Being a maintainer means this package is your responsibility:
+> 
+>     * people will mention you on this package for updates or issues
+> 
+>     * ofborg (our bot) will request your review on any change that touches this package
+> 
 
-Thank you! Fixed.
+Alright, thanks.
+
+I'll go ahead and do that then.
+
+> In nixpkgs we prefer rebasing https://nixos.org/nixpkgs/manual/#chap-submitting-changes.
+
+More specifically https://nixos.org/nixpkgs/manual/#submitting-changes-hotfixing-pull-requests, thanks!
