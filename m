@@ -1,15 +1,15 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 2.4.0 -> 3.1.0
-Date: Fri, 07 Feb 2020 04:12:25 +0000
-Message-ID: <79412.c583225921@nixpkgs.nixlore.dev>
-In-Reply-To: <79412@nixpkgs.nixlore.dev>
-References: <79412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corerad: 0.1.9 -> 0.2.1
+Date: Fri, 07 Feb 2020 04:19:54 +0000
+Message-ID: <79409.c583227239@nixpkgs.nixlore.dev>
+In-Reply-To: <79409@nixpkgs.nixlore.dev>
+References: <79409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79412#issuecomment-583225921
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79409#issuecomment-583227239
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo: this was a copy/paste trail/error MR. It works for me locally, but that is all I am confident in saying. I still don't grok the nix build process apparently.
+@grahamcofborg test corerad
