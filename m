@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make myself a maintainer
-Date: Fri, 07 Feb 2020 15:10:19 +0000
-Message-ID: <79455.c583443197@nixpkgs.nixlore.dev>
-In-Reply-To: <79455@nixpkgs.nixlore.dev>
-References: <79455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.9.0 -> 8.9.1
+Date: Fri, 07 Feb 2020 15:11:27 +0000
+Message-ID: <79397.merged.1581088287@nixpkgs.nixlore.dev>
+In-Reply-To: <79397@nixpkgs.nixlore.dev>
+References: <79397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79455#issuecomment-583443197
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79397
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nit https://github.com/NixOS/nixpkgs/pull/79455/commits/39519d2e6a2fec427c2a503239b8c427f761b354, can the message not be uppercase `Maintainers` but just lower case?
+Merged into master as d35c686843b15bfe47d89eb6c67304505b485884.
