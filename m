@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verifast: 18.02 -> 19.12
-Date: Fri, 07 Feb 2020 20:39:47 +0000
-Message-ID: <79476.patch.e76e5bf0e756@nixpkgs.nixlore.dev>
-In-Reply-To: <79476@nixpkgs.nixlore.dev>
-References: <79476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Fri, 07 Feb 2020 20:46:55 +0000
+Message-ID: <79370.r355426900@nixpkgs.nixlore.dev>
+In-Reply-To: <79370@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79476/commits/e76e5bf0e7562a06d2ac8cda8ec756cbc7d92c18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#pullrequestreview-355426900
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/verifast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I won't be able to test this until Monday, but at first glance I like the `overlayType` and `filterDtbs`.
 
-diff --git a/pkgs/applications/science/logic/verifast/default.nix b/pkgs/applications/science/logic/verifast/default.nix
-index 3e3e26708618..c5e8078eff2a 100644
---- a/pkgs/applications/science/logic/verifast/default.nix
-+++ b/pkgs/applications/science/logic/verifast/default.nix
-@@ -20,11 +20,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "verifast";
--  version = "18.02";
-+  version = "19.12";
- 
-   src = fetchurl {
-     url    = "https://github.com/verifast/verifast/releases/download/${version}/${pname}-${version}-linux.tar.gz";
--    sha256 = "19050be23b6d5e471690421fee59f84c58b29e38379fb86b8f3713a206a4423e";
-+    sha256 = "169kshjq4cf4i9v92azv0xaflrnik5686w7fwcgdhd6qkbzflzl6";
-   };
- 
-   dontStrip = true;
+I don't like the testing for `/compatible`, I feel like trying to apply an overlay to an incompatible device-tree should give a visible error rather than being silently ignored. Any thoughts from others?
