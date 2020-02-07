@@ -1,15 +1,35 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchcargo: use flat tar.gz file for vendored src instead of recursive hash dir
-Date: Fri, 07 Feb 2020 15:10:33 +0000
-Message-ID: <78501.c583443316@nixpkgs.nixlore.dev>
-In-Reply-To: <78501@nixpkgs.nixlore.dev>
-References: <78501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xfce: use sessionPackages
+Date: Fri, 07 Feb 2020 15:15:24 +0000
+Message-ID: <78421.c583445986@nixpkgs.nixlore.dev>
+In-Reply-To: <78421@nixpkgs.nixlore.dev>
+References: <78421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78501#issuecomment-583443316
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78421#issuecomment-583445986
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple do you see any ways to change the PR so that it's not a mass rebuild? If not then let's merge this to staging.
+> We could provide both upstream session and our old one but `dm=xfce` with `wm=none` would clash with it.
+> 
+> We could provide option for switching between the two but that would be ugly.
+> 
+> Finally, we could add new option `desktopManager.mixNmatchableDesktops` and have:
+> 
+> ```
+> services.xserver.desktopManager.session = map (desktop: {
+>       name = "mm-${desktop}";
+>       bgSupport = true;
+>       start = ''
+>         ${pkgs.dex}/bin/dex "${desktop}" &
+>         waitPID=$!
+>       '';
+>     }) cfg.desktopManager.mixNmatchableDesktops;
+> ```
+> 
+> and then add `desktopManager.mixNmatchableDesktops = "xfce";` to this module.
+
+It seems we have more features to implement :smile: 
+I'm going to revert this one for now.
