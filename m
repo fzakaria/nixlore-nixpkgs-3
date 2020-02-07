@@ -1,22 +1,17 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfsam-basic: 4.0.5 -> 4.1.1
-Date: Fri, 07 Feb 2020 19:08:38 +0000
-Message-ID: <79465.r355373747@nixpkgs.nixlore.dev>
-In-Reply-To: <79465@nixpkgs.nixlore.dev>
-References: <79465@nixpkgs.nixlore.dev>
+Subject: Re: nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux is broken
+Date: Fri, 07 Feb 2020 19:13:09 +0000
+Message-ID: <79304.c583560569@nixpkgs.nixlore.dev>
+In-Reply-To: <79304@nixpkgs.nixlore.dev>
+References: <79304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79465#pullrequestreview-355373747
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79304#issuecomment-583560569
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That kind of unforseen usecase is exactly why nix-bisect is not just a tool, but a library ;) So you could write your own bisect script in python (a much more pleasant experience than doing so in bash).
 
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] ran nix-review without any failures
-* [x] ran and tested the binaries
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+I may add that feature to the CLI at some poing though, since its probably a pretty common usecase. `--force-builds` would probably be a better name, since we really want a *minimum* number of tries. Feel free to file an issue against https://github.com/timokau/nix-bisect :)
