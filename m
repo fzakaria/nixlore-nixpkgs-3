@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 12.5.3 -> 12.6.5
-Date: Fri, 07 Feb 2020 09:51:30 +0000
-Message-ID: <79427.merged.1581069090@nixpkgs.nixlore.dev>
-In-Reply-To: <79427@nixpkgs.nixlore.dev>
-References: <79427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update set
+Date: Fri, 07 Feb 2020 09:55:44 +0000
+Message-ID: <79410.rc376304792@nixpkgs.nixlore.dev>
+In-Reply-To: <79410.rc376299414@nixpkgs.nixlore.dev>
+References: <79410@nixpkgs.nixlore.dev> <79410.rc376299414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79427
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79410#discussion_r376304792
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fde7ffab6b309bae600cc8e79995339cecd7de98.
+> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+> @@ -363,7 +363,7 @@ let
+>  
+>          npm ${forceOfflineFlag} --nodedir=${nodeSources} ${npmFlags} ${stdenv.lib.optionalString production "--production"} rebuild
+>  
+> -        if [ "''${dontNpmInstall-}" != "1" ]
+> +        if [ "$dontNpmInstall" != "1" ]
+
+https://github.com/svanderburg/node2nix/pull/174
