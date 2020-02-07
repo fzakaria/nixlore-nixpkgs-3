@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micronaut: 1.2.8 -> 1.3.0
-Date: Fri, 07 Feb 2020 14:54:33 +0000
-Message-ID: <79461.patch.7400635e774c@nixpkgs.nixlore.dev>
-In-Reply-To: <79461@nixpkgs.nixlore.dev>
-References: <79461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpcurl: add darwin as a supported platform
+Date: Fri, 07 Feb 2020 15:02:59 +0000
+Message-ID: <79442.rc376436668@nixpkgs.nixlore.dev>
+In-Reply-To: <79442.patch.decc173e13c0@nixpkgs.nixlore.dev>
+References: <79442@nixpkgs.nixlore.dev> <79442.patch.decc173e13c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79461/commits/7400635e774cd9bebffa2cb299ce42c5a7b42953
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79442#discussion_r376436668
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/micronaut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/grpcurl/default.nix b/pkgs/tools/networking/grpcurl/default.nix
+> @@ -22,6 +22,7 @@ buildGoPackage rec {
+>      description = "Like cURL, but for gRPC: Command-line tool for interacting with gRPC servers";
+>      homepage = https://github.com/fullstorydev/grpcurl;
+>      license = stdenv.lib.licenses.mit;
+> +    platforms = with stdenv.lib.platforms; linux ++ darwin;
 
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index 7b9223ddec0c..19e825a32f99 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "1.2.8";
-+  version = "1.3.0";
- 
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-core/releases/download/v${version}/${pname}-${version}.zip";
--    sha256 = "1znrgmwi11pnanvlaqlrffp5y3pz2ql6vrglbzqx8m9ydvdn1cp1";
-+    sha256 = "1dpg1j0004k6ykj9i2nhkxlyq7vq2c96bwggppq2k7ckma0i4x6z";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+`buildGoPackage` seems to set `platforms = lib.platforms.all` if no value is provided.
+See:
+https://github.com/zimbatm/nixpkgs/blob/686125dbf9e1b5e933d3e74a7843bd9b1939d272/pkgs/development/go-packages/generic/default.nix#L242
