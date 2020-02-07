@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mokulus" <mokulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemrb: 0.8.5 -> 0.8.6
-Date: Thu, 06 Feb 2020 19:19:08 +0000
-Message-ID: <74382.merged.1581016748@nixpkgs.nixlore.dev>
-In-Reply-To: <74382@nixpkgs.nixlore.dev>
-References: <74382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doas: 6.0 -> 6.6
+Date: Fri, 07 Feb 2020 22:10:16 +0000
+Message-ID: <74184.c583638000@nixpkgs.nixlore.dev>
+In-Reply-To: <74184@nixpkgs.nixlore.dev>
+References: <74184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74382
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74184#issuecomment-583638000
+X-GitHub-Login: mokulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6721ac7d9d1bc8354aaa931569af01d713298bb0.
+@cstrahan, @ryantm could any of you merge this? This seems to have been abandoned because of that CVE false positive :/
