@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Redo: add doc to ghc wrapper
-Date: Fri, 07 Feb 2020 17:40:22 +0000
-Message-ID: <77523.rc376518436@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2020 19:26:49 +0000
+Message-ID: <77523.rc376565972@nixpkgs.nixlore.dev>
 In-Reply-To: <77523.rc368105541@nixpkgs.nixlore.dev>
 References: <77523@nixpkgs.nixlore.dev> <77523.rc368105541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77523#discussion_r376518436
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77523#discussion_r376565972
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,13 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  extraOutputsToInstall = ["doc"];
 > +  allowCollisions = true;
 
-I'm not sure how to avoid the regression then. The two packages given in the revert (cabal-plan & aeson), depend on two different versions of uuid-types:
-```
-$ nix-store -qR $(nix-build '<nixpkgs>' -A haskellPackages.cabal-plan) | grep uuid-types
-/nix/store/vs6xvan33d5jmhaybwkddmdfljigm050-uuid-types-1.0.3-doc
-/nix/store/pv27lwjz900idmyrf0hykhfr95a2yk44-uuid-types-1.0.3
-$ nix-store -qR $(nix-build '<nixpkgs>' -A haskellPackages.aeson) | grep uuid-types
-/nix/store/s9babnwzfpq4vj02p20070pxfc6zpilx-uuid-types-1.0.3-doc
-/nix/store/ciqb2va7qbhzb0b0s5ak289pnks3bfvd-uuid-types-1.0.3
-```
-We could just add `map (lib.getOutput "doc")` to the symlinkJoin, if that seems better.
+I am not sure how to remedy that issue. My problem with the "simple solution" is this: If different versions of a package exist, then these versions differ in the set of dependencies they link or flags they've been compiled with or something like that. Arguably, those differences may very well manifest in the API and in the generated documentation, so I would assume that those `foobar.haddock` files might differ, too. Ignoring collisions means that we'll just pick a random one and link it into the generated store path. But that doesn't feel right. The `foobar.haddock` file you'll get should be bundled in some obvious way with the library that it belongs to. This means that `doc` hierarchy might need `$out` baked into its directory name, maybe? Then there would be no more file collisions, because the `*.haddock` files would no longer be ambiguous. Does that make sense?
