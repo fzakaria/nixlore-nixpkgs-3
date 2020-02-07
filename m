@@ -1,38 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.31.1 -> 0.31.2
-Date: Fri, 07 Feb 2020 09:18:12 +0000
-Message-ID: <79432.patch.62cc370279c9@nixpkgs.nixlore.dev>
-In-Reply-To: <79432@nixpkgs.nixlore.dev>
-References: <79432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.servant: fix sha256 (release-19.09)
+Date: Fri, 07 Feb 2020 09:19:40 +0000
+Message-ID: <79433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79432/commits/62cc370279c9f82fdf3a65320e66d4a4b7cefbd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79433
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/frp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index 46ccfc0d24cd..2ed70c9ef202 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "frp";
--  version = "0.31.1";
-+  version = "0.31.2";
- 
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1cf2f0nbcg76i4mv8l3d38c13lw0mma6d2xzwkb9iqn7jflj1j9y";
-+    sha256 = "0947psq6qcr175xsgwr5k6idphs3s4vdv130ms738bcqf0h9snky";
-   };
- 
-   modSha256 = "1zbl0gfc99pbzdacxhfa1k3y6i7v13sb441wpbp9aygxhvwqrms9";
+###### Motivation for this change
+
+Cherry pick of https://github.com/NixOS/nixpkgs/pull/79431 on `release-19.09`.
+
+My build server which isn't using cache.nixos.org discovered an
+outdated hash in servant:
+```
+trying https://github.com/haskell-servant/servant/archive/v0.16.2.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   132    0   132    0     0    616      0 --:--:-- --:--:-- --:--:--   616
+100  295k    0  295k    0     0   269k      0 --:--:--  0:00:01 --:--:--  384k
+unpacking source archive /build/v0.16.2.tar.gz
+hash mismatch in fixed-output derivation '/nix/store/i6qgxlqf599wl11rd44jasgmwb78wr6c-source':
+  wanted: sha256:0kqglih3rv12nmkzxvalhfaaafk4b2irvv9x5xmc48i1ns71y23l
+  got:    sha256:0xk3czk3jhqjxhy0g8r2248m8yxgvmqhgn955k92z0h7p02lfs89
+```
+(cherry picked from commit 1cbb793ec8da22e3cfc43f1b171feb225107a107)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79433
+base-commit: 2de9367299f325c2b2021a44c2f63c810f8ad023
