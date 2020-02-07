@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash_unit: 1.6.1 -> 1.7.1
-Date: Fri, 07 Feb 2020 06:02:34 +0000
-Message-ID: <79417.patch.54135964b0c6@nixpkgs.nixlore.dev>
-In-Reply-To: <79417@nixpkgs.nixlore.dev>
-References: <79417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flower: init at 0.9.3
+Date: Fri, 07 Feb 2020 06:23:45 +0000
+Message-ID: <79279.c583252283@nixpkgs.nixlore.dev>
+In-Reply-To: <79279@nixpkgs.nixlore.dev>
+References: <79279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79417/commits/54135964b0c6bdbfedd3168b5e6e1b945260125f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79279#issuecomment-583252283
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bash_unit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/bash_unit/default.nix b/pkgs/tools/misc/bash_unit/default.nix
-index f23ab45cfab5..abfe4078870e 100644
---- a/pkgs/tools/misc/bash_unit/default.nix
-+++ b/pkgs/tools/misc/bash_unit/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bash_unit";
--  version = "1.6.1";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "pgrange";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0jcjpcyf569b12vm4jrd53iqrrsjvr8sp9y29w2ls38fm8a16vr6";
-+    sha256 = "02cam5gkhnlwhb9aqcqmkl8kskgikih0bmyx09ybi3gpaf4z82f7";
-   };
- 
-   installPhase = ''
+Well, the author of qiskit is not me - so I wonder about what is the optimal granularity of PRs: probably when I need to add a package because it is a missing dependency, those packages might go in one PR. The largest number I saw so far was 5, that is probably reasonable - and I am adding test, if only GitHub has not PyPI it then I use GitHub, unless the source cannot be built from there in which case I fetch both: build PyPI and copy test over in the patch phase.  This way I can add tests if those are available.
