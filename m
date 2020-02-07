@@ -1,36 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bison: 3.5 -> 3.5.1
-Date: Fri, 07 Feb 2020 01:25:01 +0000
-Message-ID: <79402.patch.3968acd0cc43@nixpkgs.nixlore.dev>
-In-Reply-To: <79402@nixpkgs.nixlore.dev>
-References: <79402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] icepeak: init at 0.7.2
+Date: Fri, 07 Feb 2020 01:27:23 +0000
+Message-ID: <79155.r354883045@nixpkgs.nixlore.dev>
+In-Reply-To: <79155@nixpkgs.nixlore.dev>
+References: <79155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79402/commits/3968acd0cc4319d7941c505327976ba65a257934
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79155#pullrequestreview-354883045
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/bison/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-index 0253fa27dc0d..41d28173da35 100644
---- a/pkgs/development/tools/parsing/bison/default.nix
-+++ b/pkgs/development/tools/parsing/bison/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bison";
--  version = "3.5";
-+  version = "3.5.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1l8k2fcklwy0y57yidxvk5lbf0kb96ci3zffg2djivk8k05j0dhb";
-+    sha256 = "09bg544pavpsivwh175ghgm7y3mkvdxfbwq41lfbwlb7v4i27vsc";
-   };
- 
-   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
+Could you try to get upstream to release this to hackage?
+
+If they do so, then this will be automatically available in nixpkgs and we will hopefully not have to do any work to keep it updated.
+
+--------------------
+
+If upstream doesn't want to upload to hackage, then there are a couple things that should be changed here.
+
+The biggest thing is that this file should be generated automatically with `cabal2nix`.  Take a look at how `spago` is packaged, and try to replicate that.
