@@ -1,47 +1,63 @@
-From: "Stefano Mazzucco" <stefano@curso.re>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-sam-cli: add argument to conditionally enable telemetry
-Date: Fri, 07 Feb 2020 21:00:23 +0000
-Message-ID: <79478.patch.2b4794f941ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli: disable telemetry
+Date: Fri, 07 Feb 2020 21:07:16 +0000
+Message-ID: <79478.c583612441@nixpkgs.nixlore.dev>
 In-Reply-To: <79478@nixpkgs.nixlore.dev>
 References: <79478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79478/commits/2b4794f941ceb73cad80758fc8f34fa8281aa511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79478#issuecomment-583612441
 X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone really wants to opt into telemetry, they can do so by setting
-`enableTelemetry` to `true` (the default is `false`), in which case the wrapper
-that sets `SAM_CLI_TELEMETRY` to `0` will not be created.
+Example runs:
 
-Note that this actually allows a user to optionally disable telemetry from the
-command line or the (poorly documented) configuration in
-`~/.aws-sam/metadata.json`. The downside is telemetry will be enabled at least
-on the first run, causing a unique installation ID to be saved in the
-configuration file.
----
- pkgs/development/tools/aws-sam-cli/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+# Telemetry enabled
 
-diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index 916ff325b43b..09a61ef564f6 100644
---- a/pkgs/development/tools/aws-sam-cli/default.nix
-+++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , python
-+, enableTelemetry ? false
- }:
- 
- let
-@@ -83,7 +84,7 @@ buildPythonApplication rec {
-     tomlkit
-   ];
- 
--  postFixup = ''
-+  postFixup = if enableTelemetry then "echo aws-sam-cli TELEMETRY IS ENABLED" else ''
-     # Disable telemetry: https://github.com/awslabs/aws-sam-cli/issues/1272
-     wrapProgram $out/bin/sam --set  SAM_CLI_TELEMETRY 0
-   '';
+Output edited to improve readability.
+
+Note that they assign unique values to:
+
+- requestId
+- installationId
+- sessionId
+```
+ ./result-with-telemetry/bin/sam init --debug
+Telemetry endpoint configured to be https://aws-serverless-tools-telemetry.us-west-2.amazonaws.com/metrics
+Which template source would you like to use?
+	1 - AWS Quick Start Templates
+	2 - Custom Template Location
+Choice: ^C
+Sending Telemetry: {'metrics': 
+ [
+     {'commandRun': 
+      {'awsProfileProvided': False, 
+       'debugFlagProvided': True, 
+       'region': '',
+       'commandName': 'sam init', 
+       'duration': 6709, 
+       'exitReason': 'Abort', 
+       'exitCode': 255, 
+       'requestId': '<REDACTED>',
+       'installationId': '<REDACTED>',
+       'sessionId': '<REDACTED>',
+       'executionEnvironment': 'CLI', 
+       'pyversion': '3.7.6',
+       'samcliVersion': '0.40.0'}
+     }
+ ]
+}
+HTTPSConnectionPool(host='aws-serverless-tools-telemetry.us-west-2.amazonaws.com', port=443): Read timed out. (read timeout=0.1)
+Aborted!
+```
+# Telemetry disabled
+```
+ ./result-no-telemetry/bin/sam init --debug
+Which template source would you like to use?
+	1 - AWS Quick Start Templates
+	2 - Custom Template Location
+Choice: ^C
+Aborted!
+```
