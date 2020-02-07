@@ -1,31 +1,35 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord-canary: 0.0.98 -> 0.0.99
-Date: Fri, 07 Feb 2020 12:33:43 +0000
-Message-ID: <79449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord-canary: 0.0.98 -> 0.0.99
+Date: Fri, 07 Feb 2020 12:33:44 +0000
+Message-ID: <79449.patch.0a4504cca12d@nixpkgs.nixlore.dev>
+In-Reply-To: <79449@nixpkgs.nixlore.dev>
+References: <79449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79449/commits/0a4504cca12d639654b2ea93e14bdbb3620f57e6
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79449
-base-commit: 781ba5f33959dd364ba1ae928156768354e8e200
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 70b36c663873..b2a0032fce88 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -27,10 +27,10 @@ in {
+     pname = "discord-canary";
+     binaryName = "DiscordCanary";
+     desktopName = "Discord Canary";
+-    version = "0.0.98";
++    version = "0.0.99";
+     src = fetchurl {
+       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-      sha256 = "0raqsfakjbcsh7g280yi7sg2jsrmy2q4jldg73wb868z35radld4";
++      sha256 = "1jld8qimz85g3655210shpyjvmi3rx4lfd6bsj9v8sxxmywyp9ih";
+     };
+   };
+ }.${branch}
