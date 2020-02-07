@@ -1,16 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: store all paths passed in final layer
-Date: Fri, 07 Feb 2020 09:06:57 +0000
-Message-ID: <78786.c583298390@nixpkgs.nixlore.dev>
-In-Reply-To: <78786@nixpkgs.nixlore.dev>
-References: <78786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.bignums: enable for Coq 8.11
+Date: Fri, 07 Feb 2020 09:26:27 +0000
+Message-ID: <78956.merged.1581067587@nixpkgs.nixlore.dev>
+In-Reply-To: <78956@nixpkgs.nixlore.dev>
+References: <78956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78786#issuecomment-583298390
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78956
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@purefn It would be nice to merge your fix ;)
-Could you write a regression test as you suggested (`ls ${hello} ${bash}`), or remove the example from this PR (in that case I could write the test)?
+Merged into master as f2cd2ee0e081048bb81557d24972f1fd90291b93.
