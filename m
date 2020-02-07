@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux is broken
-Date: Fri, 07 Feb 2020 19:13:09 +0000
-Message-ID: <79304.c583560569@nixpkgs.nixlore.dev>
-In-Reply-To: <79304@nixpkgs.nixlore.dev>
-References: <79304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-ext4-fs: fall back to resize2fs -M if exact resize fails
+Date: Fri, 07 Feb 2020 19:33:51 +0000
+Message-ID: <79368.c583568655@nixpkgs.nixlore.dev>
+In-Reply-To: <79368@nixpkgs.nixlore.dev>
+References: <79368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79304#issuecomment-583560569
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79368#issuecomment-583568655
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That kind of unforseen usecase is exactly why nix-bisect is not just a tool, but a library ;) So you could write your own bisect script in python (a much more pleasant experience than doing so in bash).
+I'm now questioning the old code path. Shouldn't we prefer always using `-M`? Did you look it into it enough to know the drawbacks?
 
-I may add that feature to the CLI at some poing though, since its probably a pretty common usecase. `--force-builds` would probably be a better name, since we really want a *minimum* number of tries. Feel free to file an issue against https://github.com/timokau/nix-bisect :)
+If it's because it would end up bigger, it *looks like* we could run it twice or thrice to get it a bit more snug, but at the expense of performance. Since we're now bzipping the resulting image, it won't affect the hydra build. The main issue we *may* have is small SD devices and small eMMCs, but that should still be under 4GiB, and certainly far under 8GiB.
