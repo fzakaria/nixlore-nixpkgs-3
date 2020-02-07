@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sslh: make it possible (and the default) to listen on ipv6, plus regression test
-Date: Thu, 06 Feb 2020 21:21:52 +0000
-Message-ID: <77982.c583116587@nixpkgs.nixlore.dev>
-In-Reply-To: <77982@nixpkgs.nixlore.dev>
-References: <77982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minidlna: provide configuration option for announce interval
+Date: Fri, 07 Feb 2020 11:47:37 +0000
+Message-ID: <78024.c583357293@nixpkgs.nixlore.dev>
+In-Reply-To: <78024@nixpkgs.nixlore.dev>
+References: <78024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#issuecomment-583116587
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78024#issuecomment-583357293
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've some intermittent NixOS test failures because grepping the journalctl fails.
+cc @Infinisil backport of this (https://github.com/NixOS/nixpkgs/pull/78025) has already been merged
