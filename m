@@ -1,38 +1,47 @@
 From: "Stefano Mazzucco" <stefano@curso.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aws-sam-cli: disable telemetry
-Date: Fri, 07 Feb 2020 21:00:22 +0000
-Message-ID: <79478.patch.c6b1ce47b673@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aws-sam-cli: add argument to conditionally enable telemetry
+Date: Fri, 07 Feb 2020 21:00:23 +0000
+Message-ID: <79478.patch.2b4794f941ce@nixpkgs.nixlore.dev>
 In-Reply-To: <79478@nixpkgs.nixlore.dev>
 References: <79478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79478/commits/c6b1ce47b673a35c140e7eec8b7409c645443a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79478/commits/2b4794f941ceb73cad80758fc8f34fa8281aa511
 X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since v0.19.0 aws-sam-cli sends telemetry data to AWS[1]. To protect the users'
-privacy, we opt-out by default.
+If someone really wants to opt into telemetry, they can do so by setting
+`enableTelemetry` to `true` (the default is `false`), in which case the wrapper
+that sets `SAM_CLI_TELEMETRY` to `0` will not be created.
 
-[1] https://github.com/awslabs/aws-sam-cli/issues/1272
+Note that this actually allows a user to optionally disable telemetry from the
+command line or the (poorly documented) configuration in
+`~/.aws-sam/metadata.json`. The downside is telemetry will be enabled at least
+on the first run, causing a unique installation ID to be saved in the
+configuration file.
 ---
- pkgs/development/tools/aws-sam-cli/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/tools/aws-sam-cli/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index 39a68622056a..916ff325b43b 100644
+index 916ff325b43b..09a61ef564f6 100644
 --- a/pkgs/development/tools/aws-sam-cli/default.nix
 +++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -83,6 +83,11 @@ buildPythonApplication rec {
+@@ -1,5 +1,6 @@
+ { lib
+ , python
++, enableTelemetry ? false
+ }:
+ 
+ let
+@@ -83,7 +84,7 @@ buildPythonApplication rec {
      tomlkit
    ];
  
-+  postFixup = ''
-+    # Disable telemetry: https://github.com/awslabs/aws-sam-cli/issues/1272
-+    wrapProgram $out/bin/sam --set  SAM_CLI_TELEMETRY 0
-+  '';
-+
-   # fix over-restrictive version bounds
-   postPatch = ''
-     substituteInPlace requirements/base.txt \
+-  postFixup = ''
++  postFixup = if enableTelemetry then "echo aws-sam-cli TELEMETRY IS ENABLED" else ''
+     # Disable telemetry: https://github.com/awslabs/aws-sam-cli/issues/1272
+     wrapProgram $out/bin/sam --set  SAM_CLI_TELEMETRY 0
+   '';
