@@ -1,15 +1,49 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 79.0.3945.130 -> 80.0.3987.87
-Date: Fri, 07 Feb 2020 14:15:29 +0000
-Message-ID: <79242.merged.1581084929@nixpkgs.nixlore.dev>
-In-Reply-To: <79242@nixpkgs.nixlore.dev>
-References: <79242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] chromium: 79.0.3945.130 -> 80.0.3987.87 (backport)
+Date: Fri, 07 Feb 2020 14:19:53 +0000
+Message-ID: <79458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79458
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 310316701f0cb6a4a0191bc90c229cef1861dd06.
+https://chromereleases.googleblog.com/2020/02/stable-channel-update-for-desktop.html
+
+This update includes 56 security fixes.
+
+CVEs:
+CVE-2020-6381 CVE-2020-6382 CVE-2019-18197 CVE-2019-19926 CVE-2020-6385
+CVE-2019-19880 CVE-2019-19925 CVE-2020-6387 CVE-2020-6388 CVE-2020-6389
+CVE-2020-6390 CVE-2020-6391 CVE-2020-6392 CVE-2020-6393 CVE-2020-6394
+CVE-2020-6395 CVE-2020-6396 CVE-2020-6397 CVE-2020-6398 CVE-2020-6399
+CVE-2020-6400 CVE-2020-6401 CVE-2020-6402 CVE-2020-6403 CVE-2020-6404
+CVE-2020-6405 CVE-2020-6406 CVE-2019-19923 CVE-2020-6408 CVE-2020-6409
+CVE-2020-6410 CVE-2020-6411 CVE-2020-6412 CVE-2020-6413 CVE-2020-6414
+CVE-2020-6415 CVE-2020-6416 CVE-2020-6417
+
+(cherry picked from commit 272041b85a316e28e856c6828dd69dd596ff8f97)
+
+Backport of https://github.com/NixOS/nixpkgs/pull/79242.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79458
+base-commit: c49da6435f314e04fc58ca29807221817ac2ac6b
