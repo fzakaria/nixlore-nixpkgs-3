@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 79.0.3945.130 -> 80.0.3987.87
-Date: Fri, 07 Feb 2020 15:07:26 +0000
-Message-ID: <79242.c583441681@nixpkgs.nixlore.dev>
-In-Reply-To: <79242@nixpkgs.nixlore.dev>
-References: <79242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpcurl: add darwin as a supported platform
+Date: Fri, 07 Feb 2020 15:08:00 +0000
+Message-ID: <79442.rc376439524@nixpkgs.nixlore.dev>
+In-Reply-To: <79442.rc376436668@nixpkgs.nixlore.dev>
+References: <79442@nixpkgs.nixlore.dev> <79442.rc376436668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79242#issuecomment-583441681
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79442#discussion_r376439524
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos It was about https://github.com/NixOS/nixpkgs/issues/78450, glad to see things are improving here, especially with your feedback.
+> diff --git a/pkgs/tools/networking/grpcurl/default.nix b/pkgs/tools/networking/grpcurl/default.nix
+> @@ -22,6 +22,7 @@ buildGoPackage rec {
+>      description = "Like cURL, but for gRPC: Command-line tool for interacting with gRPC servers";
+>      homepage = https://github.com/fullstorydev/grpcurl;
+>      license = stdenv.lib.licenses.mit;
+> +    platforms = with stdenv.lib.platforms; linux ++ darwin;
+
+and here is the latest hydra build:
+https://hydra.nixos.org/eval/1569176?filter=grpcurl&compare=1569128&full=
