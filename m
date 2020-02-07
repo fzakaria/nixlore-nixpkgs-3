@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard-tools: 2.21.6 -> 2.21.8
-Date: Fri, 07 Feb 2020 17:21:07 +0000
-Message-ID: <79467.patch.d5404eebe993@nixpkgs.nixlore.dev>
-In-Reply-To: <79467@nixpkgs.nixlore.dev>
-References: <79467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluespec: init at unstable-2020.02.07
+Date: Fri, 07 Feb 2020 17:50:03 +0000
+Message-ID: <79468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79467/commits/d5404eebe993823d0f9a2929e20b2ea109921b00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/picard-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[bluespec](https://bluespec.com/) open sourced their Bluespec compiler.
 
-diff --git a/pkgs/applications/science/biology/picard-tools/default.nix b/pkgs/applications/science/biology/picard-tools/default.nix
-index 44247f294aa6..42b13a981d9d 100644
---- a/pkgs/applications/science/biology/picard-tools/default.nix
-+++ b/pkgs/applications/science/biology/picard-tools/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "picard-tools";
--  version = "2.21.6";
-+  version = "2.21.8";
- 
-   src = fetchurl {
-     url = "https://github.com/broadinstitute/picard/releases/download/${version}/picard.jar";
--    sha256 = "1vpyzhrs3bbviwk2n7k5296rnsw7g9ksvjsibl0gm7dawip9jb5s";
-+    sha256 = "0wxacfyxqvd39mzmwkwz39g4mf0ig1zcgymwbhsnhmn9j60mdmrf";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+~~This is a WIP PR, as some patches are still needed to get it working and there hasn't been an official release yet.~~
+
+There's only one single patch left, which removes a backend that upstream also is fine to stub out.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @quark17 @ProfFan @arjenroodselaar @bpfoley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79468
+base-commit: e85e257ad98a5fb3a98d5af26515501b7fefe6a2
