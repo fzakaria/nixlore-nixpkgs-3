@@ -1,20 +1,20 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.servant: fix sha256
-Date: Fri, 07 Feb 2020 09:16:18 +0000
-Message-ID: <79431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.servant: fix sha256
+Date: Fri, 07 Feb 2020 09:16:19 +0000
+Message-ID: <79431.patch.1cbb793ec8da@nixpkgs.nixlore.dev>
+In-Reply-To: <79431@nixpkgs.nixlore.dev>
+References: <79431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79431/commits/1cbb793ec8da22e3cfc43f1b171feb225107a107
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 My build server which isn't using cache.nixos.org discovered an
 outdated hash in servant:
+
 ```
 trying https://github.com/haskell-servant/servant/archive/v0.16.2.tar.gz
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -26,20 +26,20 @@ hash mismatch in fixed-output derivation '/nix/store/i6qgxlqf599wl11rd44jasgmwb7
   wanted: sha256:0kqglih3rv12nmkzxvalhfaaafk4b2irvv9x5xmc48i1ns71y23l
   got:    sha256:0xk3czk3jhqjxhy0g8r2248m8yxgvmqhgn955k92z0h7p02lfs89
 ```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79431
-base-commit: a5c3e147855db4439c59f8c5320895509687c73c
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5e43d516e911..c03825a0f4e8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -736,7 +736,7 @@ self: super: {
+           owner = "haskell-servant";
+           repo = "servant";
+           rev = "v${ver}";
+-          sha256 = "0kqglih3rv12nmkzxvalhfaaafk4b2irvv9x5xmc48i1ns71y23l";
++          sha256 = "0xk3czk3jhqjxhy0g8r2248m8yxgvmqhgn955k92z0h7p02lfs89";
+         }}/doc";
+         # Needed after sphinx 1.7.9 -> 1.8.3
+         postPatch = ''
