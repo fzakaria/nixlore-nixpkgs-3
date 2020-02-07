@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/wireguard: fix typo in documentation
-Date: Fri, 07 Feb 2020 20:10:08 +0000
-Message-ID: <79473.merged.1581106208@nixpkgs.nixlore.dev>
-In-Reply-To: <79473@nixpkgs.nixlore.dev>
-References: <79473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleachbit: 3.0 -> 3.2.0
+Date: Fri, 07 Feb 2020 20:10:11 +0000
+Message-ID: <79408.r355408703@nixpkgs.nixlore.dev>
+In-Reply-To: <79408@nixpkgs.nixlore.dev>
+References: <79408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79473
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79408#pullrequestreview-355408703
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 036589ebc7f8bc9b65f77b500d071116947f1b33.
+Approved.
+
+* [x] reviewed the diff and commit messages
+* [x] made sure ofBorg build succeeded for all applicable platforms
+* [x] ran nix-review without any failures
+* [x] ran and tested the binaries (linux)
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
