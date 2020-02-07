@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: 20.01 -> 20.02
-Date: Fri, 07 Feb 2020 08:47:09 +0000
-Message-ID: <79428.patch.7e6764a31229@nixpkgs.nixlore.dev>
-In-Reply-To: <79428@nixpkgs.nixlore.dev>
-References: <79428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard: rm libmnl from buildInputs
+Date: Fri, 07 Feb 2020 08:54:00 +0000
+Message-ID: <79429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79428/commits/7e6764a312296eeecfd5e15e65ab4100a968cac7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79429
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/faudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/faudio/default.nix b/pkgs/development/libraries/faudio/default.nix
-index 2be8caaa1b12..d515d0c07ebf 100644
---- a/pkgs/development/libraries/faudio/default.nix
-+++ b/pkgs/development/libraries/faudio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
- 	pname = "faudio";
--  version = "20.01";
-+  version = "20.02";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     rev = version;
--    sha256 = "0gqwma3r216xgymjnagm6ndxfvdigzl46nlny4z085sgvydx3n8m";
-+    sha256 = "07f3n8qxjbrn7dhyi90l1zx5klsr3qiw14n0jdk589jgynhjgv5r";
-   };
- 
- 	nativeBuildInputs = [cmake];
+`libmnl` has been Inlined into the source as of v1.0.20200206 and can be removed as a `buildInput`.
+
+See: https://lists.zx2c4.com/pipermail/wireguard/2020-February/004963.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @elseym  @ericsagnes  @Mic92  @globin  @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79429
+base-commit: e2c378348e6562e50f55a8ce9a64710854038d09
