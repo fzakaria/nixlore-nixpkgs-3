@@ -1,34 +1,25 @@
-From: "eoli3n" <eoli3n@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anbox not working : session-manager, network connectivity
-Date: Fri, 07 Feb 2020 15:03:21 +0000
-Message-ID: <79258.c583438611@nixpkgs.nixlore.dev>
-In-Reply-To: <79258@nixpkgs.nixlore.dev>
-References: <79258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpcurl: add darwin as a supported platform
+Date: Fri, 07 Feb 2020 15:03:55 +0000
+Message-ID: <79442.rc376437167@nixpkgs.nixlore.dev>
+In-Reply-To: <79442.rc376436668@nixpkgs.nixlore.dev>
+References: <79442@nixpkgs.nixlore.dev> <79442.rc376436668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79258#issuecomment-583438611
-X-GitHub-Login: eoli3n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79442#discussion_r376437167
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, thx
-```
-x86_64:/ $ ip route show table 0
-default via 192.168.250.1 dev eth0  table eth0  proto static 
-192.168.250.0/24 dev eth0  table eth0  proto static  scope link 
-192.168.250.0/24 dev eth0  proto kernel  scope link  src 192.168.250.2 
-broadcast 127.0.0.0 dev lo  table local  proto kernel  scope link  src 127.0.0.1 
-local 127.0.0.0/8 dev lo  table local  proto kernel  scope host  src 127.0.0.1 
-local 127.0.0.1 dev lo  table local  proto kernel  scope host  src 127.0.0.1 
-broadcast 127.255.255.255 dev lo  table local  proto kernel  scope link  src 127.0.0.1 
-broadcast 192.168.250.0 dev eth0  table local  proto kernel  scope link  src 192.168.250.2 
-local 192.168.250.2 dev eth0  table local  proto kernel  scope host  src 192.168.250.2 
-broadcast 192.168.250.255 dev eth0  table local  proto kernel  scope link  src 192.168.250.2 
-fe80::/64 as to ::7400:0:1800:200:197c:3d5e dev eth0  proto kernel  metric 256 
-local ::1 as to ::7400:0:1800:200:197c:3d5e dev lo  table local  proto kernel  metric 0 
-local fe80::d4e6:63ff:fe9c:d2d7 as to ::7400:0:1800:200:197c:3d5e dev eth0  table local  proto kernel  metric 0 
-ff00::/8 as to ::3c00:0:1800:200:197c:3d5e dev eth0  table local  metric 256 
-```
+> diff --git a/pkgs/tools/networking/grpcurl/default.nix b/pkgs/tools/networking/grpcurl/default.nix
+> @@ -22,6 +22,7 @@ buildGoPackage rec {
+>      description = "Like cURL, but for gRPC: Command-line tool for interacting with gRPC servers";
+>      homepage = https://github.com/fullstorydev/grpcurl;
+>      license = stdenv.lib.licenses.mit;
+> +    platforms = with stdenv.lib.platforms; linux ++ darwin;
 
-So i don't understand why it's not working, i don't know how to debug this
+```
+nix-repl> grpcurl.meta.platforms
+[ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "mipsel-linux" "i686-linux" "x86_64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" ]
+```
