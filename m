@@ -1,69 +1,120 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] xdg-dbus-proxy: clean up
-Date: Fri, 07 Feb 2020 05:53:17 +0000
-Message-ID: <79416.patch.0f76b3c61dac@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] ostree: clean up
+Date: Fri, 07 Feb 2020 05:53:18 +0000
+Message-ID: <79416.patch.b108a07e3802@nixpkgs.nixlore.dev>
 In-Reply-To: <79416@nixpkgs.nixlore.dev>
 References: <79416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416/commits/0f76b3c61dacf7500a445c360cb9a5f6ddd03353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416/commits/b108a07e3802284fe0f896b0a615711f7cc5aece
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/xdg-dbus-proxy/default.nix      | 29 +++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/ostree/default.nix | 67 ++++++++++++++++++++++++++----
+ 1 file changed, 58 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/xdg-dbus-proxy/default.nix b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-index d00b5398a19a..38d7d447e289 100644
---- a/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-+++ b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-@@ -1,4 +1,12 @@
--{ stdenv, fetchurl, pkgconfig, libxslt, docbook_xsl, docbook_xml_dtd_43, dbus, glib }:
+diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
+index 8ec9fc1d4886..76c478208926 100644
+--- a/pkgs/tools/misc/ostree/default.nix
++++ b/pkgs/tools/misc/ostree/default.nix
+@@ -1,6 +1,32 @@
+-{ stdenv, fetchurl, fetchpatch, pkgconfig, gtk-doc, gobject-introspection, gjs, nixosTests
+-, glib, systemd, xz, e2fsprogs, libsoup, gpgme, which, autoconf, automake, libtool, fuse, utillinuxMinimal, libselinux
+-, libarchive, libcap, bzip2, yacc, libxslt, docbook_xsl, docbook_xml_dtd_42, python3
 +{ stdenv
 +, fetchurl
++, fetchpatch
 +, pkgconfig
++, gtk-doc
++, gobject-introspection
++, gjs
++, nixosTests
++, glib
++, systemd
++, xz
++, e2fsprogs
++, libsoup
++, gpgme
++, which
++, autoconf
++, automake
++, libtool
++, fuse
++, utillinuxMinimal
++, libselinux
++, libarchive
++, libcap
++, bzip2
++, yacc
 +, libxslt
 +, docbook_xsl
-+, docbook_xml_dtd_43
-+, dbus
-+, glib
-+}:
++, docbook_xml_dtd_42
++, python3
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "xdg-dbus-proxy";
-@@ -9,9 +17,20 @@ stdenv.mkDerivation rec {
-     sha256 = "03sj1h0c2l08xa8phw013fnxr4fgav7l2mkjhzf9xk3dykwxcj8p";
-   };
+@@ -17,24 +43,47 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Workarounds for https://github.com/ostreedev/ostree/issues/1592
+     ./fix-1592.patch
++
+     # Disable test-gpg-verify-result.test,
+     # https://github.com/ostreedev/ostree/issues/1634
+     ./disable-test-gpg-verify-result.patch
++
+     # Tests access the helper using relative path
+     # https://github.com/ostreedev/ostree/issues/1593
+     ./01-Drop-ostree-trivial-httpd-CLI-move-to-tests-director.patch
+   ];
  
--  nativeBuildInputs = [ pkgconfig libxslt docbook_xsl docbook_xml_dtd_43 ];
--  buildInputs = [ glib ];
--  checkInputs = [ dbus ];
-+  nativeBuildInputs = [
+   nativeBuildInputs = [
+-    autoconf automake libtool pkgconfig gtk-doc gobject-introspection which yacc
+-    libxslt docbook_xsl docbook_xml_dtd_42
++    autoconf
++    automake
++    libtool
 +    pkgconfig
++    gtk-doc
++    gobject-introspection
++    which
++    yacc
 +    libxslt
 +    docbook_xsl
-+    docbook_xml_dtd_43
-+  ];
-+
-+  buildInputs = [
-+    glib
-+  ];
-+
-+  checkInputs = [
-+    dbus
-+  ];
++    docbook_xml_dtd_42
+   ];
  
-   configureFlags = [
-     "--enable-man"
-@@ -22,7 +41,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+-    glib systemd e2fsprogs libsoup gpgme fuse libselinux libcap
+-    libarchive bzip2 xz
++    glib
++    systemd
++    e2fsprogs
++    libsoup
++    gpgme
++    fuse
++    libselinux
++    libcap
++    libarchive
++    bzip2
++    xz
+     utillinuxMinimal # for libmount
+-    (python3.withPackages (p: with p; [ pyyaml ])) gjs # for tests
++
++    # for installed tests
++    (python3.withPackages (p: with p; [ pyyaml ]))
++    gjs
+   ];
+ 
+   preConfigure = ''
+@@ -62,7 +111,7 @@ stdenv.mkDerivation rec {
  
    meta = with stdenv.lib; {
-     description = "DBus proxy for Flatpak and others";
--    homepage = https://flatpak.org/;
-+    homepage = "https://github.com/flatpak/xdg-dbus-proxy";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ jtojnar ];
+     description = "Git for operating system binaries";
+-    homepage = https://ostree.readthedocs.io/en/latest/;
++    homepage = "https://ostree.readthedocs.io/en/latest/";
+     license = licenses.lgpl2Plus;
      platforms = platforms.linux;
+     maintainers = with maintainers; [ copumpkin ];
