@@ -1,65 +1,61 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] minc_tools: 2017-09-11 -> unstable-2019-12-04
-Date: Fri, 07 Feb 2020 17:15:27 +0000
-Message-ID: <79466.patch.992bf9a279de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] minc_tools: enable building conversion tools
+Date: Fri, 07 Feb 2020 17:15:28 +0000
+Message-ID: <79466.patch.975502330b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <79466@nixpkgs.nixlore.dev>
 References: <79466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79466/commits/992bf9a279de383d28a906829112a172a1174e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79466/commits/975502330b4dd166d555b05349923a46743fba3d
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/minc-tools/default.nix           | 10 ++++++----
- .../biology/minc-tools/fix-netcdf-header.patch       | 12 ++++++++++++
- 2 files changed, 18 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch
+ .../science/biology/minc-tools/default.nix            | 11 ++++++++---
+ pkgs/top-level/all-packages.nix                       |  4 +++-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/science/biology/minc-tools/default.nix b/pkgs/applications/science/biology/minc-tools/default.nix
-index 033f78609e9a..87d5ceaa125e 100644
+index 87d5ceaa125e..4c8b768a56a9 100644
 --- a/pkgs/applications/science/biology/minc-tools/default.nix
 +++ b/pkgs/applications/science/biology/minc-tools/default.nix
-@@ -1,16 +1,18 @@
- { stdenv, fetchFromGitHub, cmake, makeWrapper, flex, bison, perlPackages, libminc, libjpeg, zlib }:
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, cmake, makeWrapper, flex, bison, perlPackages, libminc, libjpeg, zlib }:
++{ stdenv, fetchFromGitHub, cmake, makeWrapper, flex, bison, perl, TextFormat,
++  libminc, libjpeg, nifticlib, zlib }:
  
  stdenv.mkDerivation rec {
--  pname = "minc-tools";
--  name  = "${pname}-2017-09-11";
-+  pname   = "minc-tools";
-+  version = "unstable-2019-12-04";
+   pname   = "minc-tools";
+@@ -15,9 +16,13 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner  = "BIC-MNI";
-     repo   = pname;
--    rev    = "5b7c40425cd4f67a018055cb85c0157ee50a3056";
--    sha256 = "0zkcs05svp1gj5h0cdgc0k20c7lrk8m7wg3ks3xc5mkaiannj8g7";
-+    rev    = "d4dddfdb4e4fa0cea389b8fdce51cfc076565d94";
-+    sha256 = "1wwdss59qq4hz1jp35qylfswzzv0d37if23al0srnxkkgc5f8zng";
-   };
- 
-+  patches = [ ./fix-netcdf-header.patch ];
-+
    nativeBuildInputs = [ cmake flex bison makeWrapper ];
    buildInputs = [ libminc libjpeg zlib ];
-   propagatedBuildInputs = with perlPackages; [ perl TextFormat ];
-diff --git a/pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch b/pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch
-new file mode 100644
-index 000000000000..89c7564f8b62
---- /dev/null
-+++ b/pkgs/applications/science/biology/minc-tools/fix-netcdf-header.patch
-@@ -0,0 +1,12 @@
-+diff --git a/progs/mincdump/mincdump.h b/progs/mincdump/mincdump.h
-+index 14c95cd..117ab26 100644
-+--- a/progs/mincdump/mincdump.h
-++++ b/progs/mincdump/mincdump.h
-+@@ -3,6 +3,7 @@
-+  *   See netcdf/COPYRIGHT file for copying and redistribution conditions.
-+  *   $Header: /private-cvsroot/minc/progs/mincdump/mincdump.h,v 1.1 2004-04-27 15:35:15 bert Exp $
-+  *********************************************************************/
-++#include <netcdf_meta.h>
-+ 
-+ 
-+ /* error checking macro */
+-  propagatedBuildInputs = with perlPackages; [ perl TextFormat ];
++  propagatedBuildInputs = [ perl TextFormat ];
+ 
+-  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/" ];
++  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/"
++                 "-DZNZ_INCLUDE_DIR=${nifticlib}/include/"
++                 "-DZNZ_LIBRARY=${nifticlib}/lib/libznz.a"
++                 "-DNIFTI_INCLUDE_DIR=${nifticlib}/include/nifti/"
++                 "-DNIFTI_LIBRARY=${nifticlib}/lib/libniftiio.a" ];
+ 
+   postFixup = ''
+     for prog in minccomplete minchistory mincpik; do
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c9b909a9d06..72c72ba22178 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23898,7 +23898,9 @@ in
+ 
+   messer-slim = callPackage ../applications/science/biology/messer-slim { };
+ 
+-  minc_tools = callPackage ../applications/science/biology/minc-tools { };
++  minc_tools = callPackage ../applications/science/biology/minc-tools {
++    inherit (perlPackages) perl TextFormat;
++  };
+ 
+   minc_widgets = callPackage ../applications/science/biology/minc-widgets { };
+ 
