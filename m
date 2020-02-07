@@ -1,15 +1,20 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "eadmaster" <eadmaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] chromium: 79.0.3945.130 -> 80.0.3987.87 (backport)
-Date: Fri, 07 Feb 2020 23:14:58 +0000
-Message-ID: <79458.c583656337@nixpkgs.nixlore.dev>
-In-Reply-To: <79458@nixpkgs.nixlore.dev>
-References: <79458@nixpkgs.nixlore.dev>
+Subject: Force instaling binary packages only
+Date: Fri, 07 Feb 2020 23:17:16 +0000
+Message-ID: <79483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79458#issuecomment-583656337
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79483
+X-GitHub-Login: eadmaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review pr 79458 -p nixosTests.chromium` passed successfully
+> When you ask Nix to install a package, it will first try to get it in pre-compiled form from a binary cache. By default, Nix will use the binary cache https://cache.nixos.org ; it contains binaries for most packages in Nixpkgs. Only if no binary is available in the binary cache, Nix will build the package from source.
+
+is it possible to force installing binary/pre-compiled packages only and fail if not found?
+
+Basically, the opposite of [this](https://github.com/NixOS/nixpkgs/issues/20542)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79483
