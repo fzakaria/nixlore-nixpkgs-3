@@ -1,44 +1,24 @@
-From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gi-gdkx11: restrict to versions below 4
-Date: Sat, 08 Feb 2020 10:23:15 +0000
-Message-ID: <79525.patch.3e1f60b63fae@nixpkgs.nixlore.dev>
-In-Reply-To: <79525@nixpkgs.nixlore.dev>
-References: <79525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/knot: add keyFiles option
+Date: Sat, 08 Feb 2020 10:24:55 +0000
+Message-ID: <79266.rc376701741@nixpkgs.nixlore.dev>
+In-Reply-To: <79266.patch.e2ef8b439fbb@nixpkgs.nixlore.dev>
+References: <79266@nixpkgs.nixlore.dev> <79266.patch.e2ef8b439fbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79525/commits/3e1f60b63fae0f8803d488ac7be405756d5429f5
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79266#discussion_r376701741
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... because gi-gdkx11-4.x requires gtk-4.x, which is still under
-development and not yet available in Nixpkgs
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -5,14 +5,16 @@ with lib;
+>  let
+>    cfg = config.services.knot;
+>  
+> -  configFile = pkgs.writeText "knot.conf" cfg.extraConfig;
+> -  socketFile = "/run/knot/knot.sock";
+> +  configFile = pkgs.writeTextFile {
 
-Fixes #77588
----
- .../haskell-modules/configuration-hackage2nix.yaml            | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index db3201eaf97c..8e147842fe0a 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -69,6 +69,9 @@ core-packages:
- default-package-overrides:
-   # pandoc-2.9 does not accept the 0.3 version yet
-   - doclayout < 0.3
-+  # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
-+  # not yet available in Nixpkgs
-+  - gi-gdkx11 < 4
-   # LTS Haskell 14.23
-   - abstract-deque ==0.3
-   - abstract-deque-tests ==0.3
-@@ -5068,7 +5071,6 @@ broken-packages:
-   - ghcprofview
-   - ght
-   - gi-cairo-again
--  - gi-gdkx11
-   - gi-graphene
-   - gi-gsk
-   - gi-gstpbutils
+I tried to convert nix attrsets to yaml using `remarshal`. However the yaml subset chosen by knot is too restrictive for that (i.e. expect keys to appear in a certain order).
