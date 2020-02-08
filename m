@@ -1,32 +1,48 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hledger-flow: do not build static
-Date: Sat, 08 Feb 2020 19:54:35 +0000
-Message-ID: <79561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hledger-flow: do not build static
+Date: Sat, 08 Feb 2020 19:54:36 +0000
+Message-ID: <79561.patch.8132df0f67d3@nixpkgs.nixlore.dev>
+In-Reply-To: <79561@nixpkgs.nixlore.dev>
+References: <79561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79561/commits/8132df0f67d326a7f871f7ffcbfef8bb38eaa3da
 X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fixes #68840
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79561
-base-commit: 6706f2a94a5f422c1c94af33322bf7f6599d0c25
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../haskell-modules/configuration-hackage2nix.yaml         | 1 -
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8bcdf78095f0..7fba7c880a84 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1403,4 +1403,11 @@ self: super: {
+     HsYAML = self.HsYAML_0_2_1_0;
+   };
+ 
++  # it wants to build a statically linked binary by default
++  hledger-flow = overrideCabal super.hledger-flow ( drv: {
++    postPatch = (drv.postPatch or "") + ''
++      substituteInPlace hledger-flow.cabal --replace "-static" ""
++    '';
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 37eec58d9348..26523f6ec2a4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5874,7 +5874,6 @@ broken-packages:
+   - HLearn-distributions
+   - hledger-api
+   - hledger-chart
+-  - hledger-flow
+   - hledger-irr
+   - hledger-vty
+   - hlibBladeRF
