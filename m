@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copyq: 3.9.3 -> 3.10.0
-Date: Sat, 08 Feb 2020 02:03:13 +0000
-Message-ID: <79494.patch.825f7cda3f33@nixpkgs.nixlore.dev>
-In-Reply-To: <79494@nixpkgs.nixlore.dev>
-References: <79494@nixpkgs.nixlore.dev>
+Subject: Re: Haskell cassava package not loading in nix-shell
+Date: Sat, 08 Feb 2020 02:05:18 +0000
+Message-ID: <79283.c583690157@nixpkgs.nixlore.dev>
+In-Reply-To: <79283@nixpkgs.nixlore.dev>
+References: <79283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79494/commits/825f7cda3f331c138b6de10bbb3e7dd7876d3626
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79283#issuecomment-583690157
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/copyq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@codygman 
 
-diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
-index 58a85f8f6e97..16be8e06b686 100644
---- a/pkgs/applications/misc/copyq/default.nix
-+++ b/pkgs/applications/misc/copyq/default.nix
-@@ -5,13 +5,13 @@
- 
- mkDerivation rec {
-   pname = "CopyQ";
--  version = "3.9.3";
-+  version = "3.10.0";
- 
-   src  = fetchFromGitHub {
-     owner = "hluk";
-     repo = "CopyQ";
-     rev = "v${version}";
--    sha256 = "0wlwq9xg8rzsbj0b29z358k4mbrqy04iraa8x0p26pa95yskgcma";
-+    sha256 = "05nhgndiq0sm1bvb80sf5fgnm38249dclwzmfm7hzrablmkwgv3c";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+> is it considered a bug
+
+It is not considered a bug, because it is explicitly how the haskell package infrastructure was designed to work.
+
+However, I agree that being able to do something like `nix-shell -p ghc -p haskellPackages.cassava --run ghci` would be convenient.  If you wanted to send a PR implementing this feature, it is possible it would be accepted (depending on how intrusive of a change it is, how it is implemented, etc).
+
+Although I warn that packaging with GHC is pretty complex.  I don't know if you're going to find a good solution here.
