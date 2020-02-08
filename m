@@ -1,31 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexget: 3.1.18 -> 3.1.21
-Date: Sat, 08 Feb 2020 21:09:26 +0000
-Message-ID: <79566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexget: 3.1.18 -> 3.1.21
+Date: Sat, 08 Feb 2020 21:09:27 +0000
+Message-ID: <79566.patch.75650a5ad143@nixpkgs.nixlore.dev>
+In-Reply-To: <79566@nixpkgs.nixlore.dev>
+References: <79566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79566/commits/75650a5ad143118138525627a4601f729b549fa2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79566
-base-commit: 0d5411fc6db34a1eb3a79659a238a4e7c3b2ce8f
+ pkgs/applications/networking/flexget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 2d29a409d375..a509d9be3294 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "FlexGet";
+-  version = "3.1.18";
++  version = "3.1.21";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "34be4ac61dbb5699cfbc9db8bf4f4be15a63164d9006d8ac7c488278d00baa62";
++    sha256 = "ea2c9225bbf565215fc97eed97e718f426b4b7b3c8628bbd8edcc96e7bfe7e4e";
+   };
+ 
+   postPatch = ''
