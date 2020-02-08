@@ -1,60 +1,38 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3.pkgs.jsonpath: init at 0.82
-Date: Sat, 08 Feb 2020 18:30:03 +0000
-Message-ID: <79551.patch.e0ba4b2e12bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] hass-nabucasa: 0.29 -> 0.31
+Date: Sat, 08 Feb 2020 18:30:04 +0000
+Message-ID: <79551.patch.c094972a4581@nixpkgs.nixlore.dev>
 In-Reply-To: <79551@nixpkgs.nixlore.dev>
 References: <79551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79551/commits/e0ba4b2e12bf71cbc03f1c096293adeacc7ffdb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79551/commits/c094972a458179e4d752b6c12f45a635232f66d3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jsonpath/default.nix       | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonpath/default.nix
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonpath/default.nix b/pkgs/development/python-modules/jsonpath/default.nix
-new file mode 100644
-index 000000000000..383df6e2652e
---- /dev/null
-+++ b/pkgs/development/python-modules/jsonpath/default.nix
-@@ -0,0 +1,21 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jsonpath";
-+  version = "0.82";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "46d3fd2016cd5b842283d547877a02c418a0fe9aa7a6b0ae344115a2c990fef4";
-+  };
-+
-+  meta = with lib; {
-+    description = "An XPath for JSON";
-+    homepage = "https://github.com/json-path/JsonPath";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.mic92 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b5c9ae1da451..b2af2dae72b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -801,6 +801,8 @@ in {
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index e14b97d94ceb..87a4a21568c8 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -2,13 +2,13 @@
  
-   jira = callPackage ../development/python-modules/jira { };
+ buildPythonPackage rec {
+   pname = "hass-nabucasa";
+-  version = "0.29";
++  version = "0.31";
  
-+  jsonpath = callPackage ../development/python-modules/jsonpath { };
-+
-   junit-xml = callPackage ../development/python-modules/junit-xml { };
+   src = fetchFromGitHub {
+     owner = "nabucasa";
+     repo = pname;
+     rev = version;
+-    sha256 = "182nh5i3hlj0kqkbynk69md0ddq83w02l8lz4m03d8xbjixzi1k1";
++    sha256 = "0hxdvdj41gq5ryafjhrcgf6y8l33lyf45a1vgwwbk0q29sir9bnr";
+   };
  
-   junitparser = callPackage ../development/python-modules/junitparser { };
+   # upstreamed in https://github.com/NabuCasa/hass-nabucasa/pull/119
