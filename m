@@ -1,15 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qttools: Add qtdeclarative to buildInputs
-Date: Sat, 08 Feb 2020 20:35:31 +0000
-Message-ID: <79558.c583774397@nixpkgs.nixlore.dev>
-In-Reply-To: <79558@nixpkgs.nixlore.dev>
-References: <79558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 19.27.0 -> 20.3.0
+Date: Sat, 08 Feb 2020 20:42:20 +0000
+Message-ID: <79557.merged.1581194540@nixpkgs.nixlore.dev>
+In-Reply-To: <79557@nixpkgs.nixlore.dev>
+References: <79557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79558#issuecomment-583774397
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79557
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch! That's a lot of rebuilds. To be expected though. Might be worth checking whether there are any other missing dependencies so we can sneak them all in in one go.
+Merged into master as 537f07555fffd22d699a7c1743152abdea22140b.
