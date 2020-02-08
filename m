@@ -1,38 +1,33 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_10: init at rc2
-Date: Sat, 08 Feb 2020 11:29:39 +0000
-Message-ID: <78482.c583728154@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2020 12:11:31 +0000
+Message-ID: <78482.c583731037@nixpkgs.nixlore.dev>
 In-Reply-To: <78482@nixpkgs.nixlore.dev>
 References: <78482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78482#issuecomment-583728154
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78482#issuecomment-583731037
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second warning still persists, it is a post-install one.
+I don't get the substitution error on my build, even though enableSharedLibraries is true by default and an -lib output is created (so I am certain I build with this option set to true). For Darwin build the replace should be a different one:
 ```
--- Installing: /nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/lib/cmake/llvm/./FindSphinx.cmake
--- Installing: /nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/lib/cmake/llvm/./TableGen.cmake
--- Installing: /nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/lib/cmake/llvm/./CheckLinkerFlag.cmake
-Moving /nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/lib/libLLVM.dylib to /nix/store/6k88d6fnsmpg1f3w0pw5d0fy4pbwddia-llvm-10.0.0rc1-lib/lib/libLLVM.dylib
-rmdir: failed to remove '/nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/lib': Directory not empty
-substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libLLVM-' doesn't match anything in file '/nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/lib/cmake/llvm/LLVMExports-release.cmake'
-post-installation fixup
-strip is /nix/store/3r6f4xmm27yd1ak0i65i50jnazd26rhj-cctools-binutils-darwin-927.0.2/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/lib  /nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1/bin
-patching script interpreter paths in /nix/store/j6aiqp4wbpihz37i328miqaxcmjwacnz-llvm-10.0.0rc1
-strip is /nix/store/3r6f4xmm27yd1ak0i65i50jnazd26rhj-cctools-binutils-darwin-927.0.2/bin/strip
-patching script interpreter paths in /nix/store/x4sdy3wwlmqsnk3qkm203s3g7cdljvf4-llvm-10.0.0rc1-python
-rewriting symlink /nix/store/6k88d6fnsmpg1f3w0pw5d0fy4pbwddia-llvm-10.0.0rc1-lib/lib/libLLVM-10.0.0.dylib to be relative to /nix/store/6k88d6fnsmpg1f3w0pw5d0fy4pbwddia-llvm-10.0.0rc1-lib
+--replace "\''${_IMPORT_PREFIX}/lib/libLLVM.dylib" "$lib/lib/libLLVM.dylib"
+```
+was your lastlog-output from a no-Darwin build?
+**Edit**: got that wrong, it also happens for darwin. These lines contain both matches in my build (just printed the file before substitution with `cat`):
+```
+# Import target "LLVM" for configuration "Release"
+set_property(TARGET LLVM APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(LLVM PROPERTIES
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/lib/libLLVM-10git.so"
+  IMPORTED_SONAME_RELEASE "libLLVM-10git.so"
+  )
+
+list(APPEND _IMPORT_CHECK_TARGETS LLVM )
+list(APPEND _IMPORT_CHECK_FILES_FOR_LLVM "${_IMPORT_PREFIX}/lib/libLLVM-10git.so" )
 ```
 
-It is this one:
-```
-llvm.nix:140:      --replace "\''${_IMPORT_PREFIX}/lib/libLLVM-" "$lib/lib/libLLVM-"
-```
-It is only triggered for `enableSharedLibraries`, but it is _not_ Darwin-specific. You should be able to reproduce.
-
-Note: There is also the `rmdir: failed to remove` which makes me uneasy.
+The `rmdir` messages are because we only move some files from the lib folder. The same is true for the other llvm-packages (starting with the now removed 3.9 in commit d2965a7d85f7ce3f5ce265ca8dc3b73feaae226f ), so I think this is not a problem.
