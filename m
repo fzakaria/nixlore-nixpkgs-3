@@ -1,31 +1,45 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix stylish haskell by using HsYAML 0.2.1.0
-Date: Sat, 08 Feb 2020 11:50:28 +0000
-Message-ID: <79528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] HsYAML-aeson: use HsYAML 0.2.1.0
+Date: Sat, 08 Feb 2020 11:50:29 +0000
+Message-ID: <79528.patch.962bf122dec7@nixpkgs.nixlore.dev>
+In-Reply-To: <79528@nixpkgs.nixlore.dev>
+References: <79528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79528/commits/962bf122dec786307c7c3b091f48250608301764
 X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #79130
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79528
-base-commit: 4e95bba3d39360e405d567089d8e17fc9433fc69
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix.yaml           | 1 -
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index dcf858e61550..07eb8a3f0a6a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1393,4 +1393,9 @@ self: super: {
+   # See https://github.com/ekmett/perhaps/pull/5
+   perhaps = doJailbreak super.perhaps;
+ 
++  # it depends on HsYAML >=0.2.0 && < 0.3, so use 0.2.1.0
++  HsYAML-aeson = super.HsYAML-aeson.override {
++    HsYAML = self.HsYAML_0_2_1_0;
++  };
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index db3201eaf97c..5a7328e99765 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6204,7 +6204,6 @@ broken-packages:
+   - hsx-xhtml
+   - hsx2hs
+   - hsXenCtrl
+-  - HsYAML-aeson
+   - hsyscall
+   - hsyslog-tcp
+   - hsyslog-udp
