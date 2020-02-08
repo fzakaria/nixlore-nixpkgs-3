@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-machete: 2.12.6 -> 2.13.1
-Date: Sat, 08 Feb 2020 09:20:25 +0000
-Message-ID: <79521.patch.b2b755ece52f@nixpkgs.nixlore.dev>
-In-Reply-To: <79521@nixpkgs.nixlore.dev>
-References: <79521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alure2: unstable-2020-01-09 -> unstable-2020-02-06
+Date: Sat, 08 Feb 2020 09:34:42 +0000
+Message-ID: <79522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79521/commits/b2b755ece52f8bd6eeaf234e5f2fac2c7d47cdfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79522
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-machete/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The newer version have better exceptions
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-index 6f8c4091a162..960d0826a847 100644
---- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonApplication rec {
-   pname = "git-machete";
--  version = "2.12.6";
-+  version = "2.13.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1h7daf74s0plnqrz2f63s6rak8fmqns96ydjn01366bcsqrbvkw6";
-+    sha256 = "1qq94x4rqn8vl5h11bn5d4x5ybsbj769kgf4lnj56my7si7qy8qn";
-   };
- 
-   nativeBuildInputs = [ installShellFiles pbr ];
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79522
+base-commit: 68e753d0d945db271a0f20e258c595359a26e7d5
