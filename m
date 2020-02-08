@@ -1,27 +1,15 @@
-From: "scubed2" <scubed2@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fceux: 2.2.3 -> 2020-01-29
-Date: Sat, 08 Feb 2020 05:24:13 +0000
-Message-ID: <78943.rc376688940@nixpkgs.nixlore.dev>
-In-Reply-To: <78943.rc376543377@nixpkgs.nixlore.dev>
-References: <78943@nixpkgs.nixlore.dev> <78943.rc376543377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.installer: Port installer and ZFS test to python
+Date: Sat, 08 Feb 2020 14:36:23 +0000
+Message-ID: <78670.c583741900@nixpkgs.nixlore.dev>
+In-Reply-To: <78670@nixpkgs.nixlore.dev>
+References: <78670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78943#discussion_r376688940
-X-GitHub-Login: scubed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78670#issuecomment-583741900
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/fceux/default.nix b/pkgs/misc/emulators/fceux/default.nix
-> @@ -1,11 +1,13 @@
-> [...]
-> -  src = fetchurl {
-> -    url = mirror://sourceforge/fceultra/Source%20Code/2.2.3%20src/fceux-2.2.3.src.tar.gz;
-> -    sha256 = "0gl2i3qdmcm7v9m5kpfz98w05d8m33990jiwka043ya7lflxvrjb";
-> +  src = fetchFromGitHub {
-> +    owner = "TASVideos";
-> +    repo = "fceux";
-> +    sha256 = "0gpz411dzfwx9mr34yi4zb1hphd5hha1nvwgzxki0sviwafca992";
-> +    rev = "fb8d46d9697cb24b0ebe79d84eedf282f69ab337";
-
-Swapped.
+Judging from hydra, `simpleUefiSystemdBoot` seems to have been flaky in the perl test driver as well, so merging this in.
