@@ -1,15 +1,27 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2019.7.0 -> 2019.12.0
-Date: Sat, 08 Feb 2020 19:57:13 +0000
-Message-ID: <79365.merged.1581191833@nixpkgs.nixlore.dev>
-In-Reply-To: <79365@nixpkgs.nixlore.dev>
-References: <79365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluespec: init at unstable-2020.02.07
+Date: Sat, 08 Feb 2020 19:58:31 +0000
+Message-ID: <79468.rc376730485@nixpkgs.nixlore.dev>
+In-Reply-To: <79468.rc376648162@nixpkgs.nixlore.dev>
+References: <79468@nixpkgs.nixlore.dev> <79468.rc376648162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468#discussion_r376730485
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2104c8bbdb120d6c13d999a6c0fbfe4f702cb4f9.
+> diff --git a/pkgs/development/compilers/bluespec-bsc/default.nix b/pkgs/development/compilers/bluespec-bsc/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +, verilog
+> +, xorg
+> +, zlib
+> +}:
+> +
+> +let
+> +  gmp-static = gmp.override { withStatic = true; };
+> +  ghcWithPackages = haskell.packages.ghc844.ghc.withPackages (g: (with g; [old-time regex-compat syb]));
+
+ugh, thanks for the heads up. Annoying.
