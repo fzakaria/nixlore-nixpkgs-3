@@ -1,17 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.phpfpm.pools.<name>.phpEnv` values are not quoted
-Date: Sat, 08 Feb 2020 11:49:32 +0000
-Message-ID: <79469.c583729461@nixpkgs.nixlore.dev>
-In-Reply-To: <79469@nixpkgs.nixlore.dev>
-References: <79469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix stylish haskell by using HsYAML 0.2.1.0
+Date: Sat, 08 Feb 2020 11:50:28 +0000
+Message-ID: <79528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79469#issuecomment-583729461
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79528
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidtwco thanks for the report.
+Fixes #79130
 
-I couldn't find any documentation upstream on this behavior. Do you have a link to any? If not, do you have a list of rules you know that should be applied to values in `phpEnv`?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79528
+base-commit: 4e95bba3d39360e405d567089d8e17fc9433fc69
