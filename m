@@ -1,33 +1,31 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.http-streams: mark not broken
-Date: Sat, 08 Feb 2020 19:33:08 +0000
-Message-ID: <79556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.http-streams: mark not broken
+Date: Sat, 08 Feb 2020 19:33:09 +0000
+Message-ID: <79556.patch.7a309c18f9ae@nixpkgs.nixlore.dev>
+In-Reply-To: <79556@nixpkgs.nixlore.dev>
+References: <79556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79556/commits/7a309c18f9aeaf7ba78c7f7f68869fe9d91342e6
 X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #79227
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79556
-base-commit: 6706f2a94a5f422c1c94af33322bf7f6599d0c25
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 37eec58d9348..be4dc5d90891 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6245,7 +6245,6 @@ broken-packages:
+   - http-querystring
+   - http-response-decoder
+   - http-shed
+-  - http-streams
+   - http-wget
+   - http2-client
+   - http2-client-exe
