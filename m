@@ -1,27 +1,29 @@
 From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Traefik: 1.7.14 -> 2.2.0
-Date: Sat, 08 Feb 2020 11:42:53 +0000
-Message-ID: <76723.rc376705286@nixpkgs.nixlore.dev>
-In-Reply-To: <76723.rc373875776@nixpkgs.nixlore.dev>
-References: <76723@nixpkgs.nixlore.dev> <76723.rc373875776@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2020 11:45:17 +0000
+Message-ID: <76723.rc376705395@nixpkgs.nixlore.dev>
+In-Reply-To: <76723.rc373876152@nixpkgs.nixlore.dev>
+References: <76723@nixpkgs.nixlore.dev> <76723.rc373876152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723#discussion_r376705286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723#discussion_r376705395
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-> @@ -1,39 +1,37 @@
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -4,56 +4,98 @@ with lib;
 > [...]
-> +    go generate
-> +
-> +    CODENAME=$(awk -F "=" '/CODENAME=/ { print $2}' script/binary)
-> +
-> +    export buildFlagsArray="-ldflags=\
-> +      -X github.com/containous/traefik/version.Version=${version} \
-> +      -X github.com/containous/traefik/version.Codename=$CODENAME"
->    '';
+>        description = ''
+> -        Config for Traefik.
+> +        Static configuration for Traefik.
+>        '';
+>        type = types.attrs;
+>        default = {
+> -        defaultEntryPoints = ["http"];
+>          entryPoints.http.address = ":80";
 
-I had them there because of the `CODENAME` variable, which gets evaluated at the `preBuild` phase. Are you sure that `buildFlagsArray` is going to be evaluated properly?
+To be honest, I didn't see anything `defaultEntryPoints` on the [official documentation site](https://docs.traefik.io/), so I skipped this.
+
+This [issue](https://github.com/containous/traefik/issues/5184) on the official traefik GitHub repo supports this.
