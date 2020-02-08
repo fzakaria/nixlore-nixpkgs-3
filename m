@@ -1,17 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stage-1: fix predictable interface names in initrd
-Date: Sat, 08 Feb 2020 14:10:39 +0000
-Message-ID: <79532.c583739918@nixpkgs.nixlore.dev>
-In-Reply-To: <79532@nixpkgs.nixlore.dev>
-References: <79532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cimg: 2.8.0 -> 2.8.3
+Date: Sat, 08 Feb 2020 14:17:15 +0000
+Message-ID: <79496.r355549768@nixpkgs.nixlore.dev>
+In-Reply-To: <79496@nixpkgs.nixlore.dev>
+References: <79496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79532#issuecomment-583739918
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79496#pullrequestreview-355549768
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm referring to @ju1m's module here, not @arianvp's PR, which IIRC didn't quite work for me.
+Approved.
 
-Just for clarification: This PR should also (at least semantically) include the same changes as @ju1m's module does. Taking the rules from udev itself is better IMHO. Thanks!
+LGTM.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
