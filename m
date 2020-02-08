@@ -1,15 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluespec: init at unstable-2020.02.07
-Date: Sat, 08 Feb 2020 20:19:31 +0000
-Message-ID: <79468.c583772988@nixpkgs.nixlore.dev>
-In-Reply-To: <79468@nixpkgs.nixlore.dev>
-References: <79468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [19.09] go_1_13: 1.13.1 -> 1.13.7, go_1_12: 1.12.9 -> 1.12.16 (backport)
+Date: Sat, 08 Feb 2020 20:27:10 +0000
+Message-ID: <79513.c583773606@nixpkgs.nixlore.dev>
+In-Reply-To: <79513@nixpkgs.nixlore.dev>
+References: <79513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468#issuecomment-583772988
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79513#issuecomment-583773606
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is awesome, thanks @flokli!
+Executed `nixpkgs-review pr 79513` one more time just in case - works fine. With that PR go compiler in 19.09 is in sync with current unstable.
