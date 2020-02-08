@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lumina.lumina: 1.5.0 -> 1.6.0
-Date: Sat, 08 Feb 2020 21:29:48 +0000
-Message-ID: <79567.patch.2fd739e20c39@nixpkgs.nixlore.dev>
-In-Reply-To: <79567@nixpkgs.nixlore.dev>
-References: <79567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grpc: 1.26.0 -> 1.27.1
+Date: Sat, 08 Feb 2020 21:35:02 +0000
+Message-ID: <79568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79567/commits/2fd739e20c39f77566db173cdc2ad9cdb09245b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79568
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lumina/lumina/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Changelog:
+  - https://github.com/grpc/grpc/releases/tag/v1.27.0
+  - https://github.com/grpc/grpc/releases/tag/v1.27.1
 
-diff --git a/pkgs/desktops/lumina/lumina/default.nix b/pkgs/desktops/lumina/lumina/default.nix
-index c758fc38a1b9..0b00683c8a6f 100644
---- a/pkgs/desktops/lumina/lumina/default.nix
-+++ b/pkgs/desktops/lumina/lumina/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lumina";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "lumina-desktop";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rj2gzifr98db7i82cg3hg7l5yfik810pjpawg6n54qbzq987z25";
-+    sha256 = "0bvs12c9pkc6fnkfcr7rrxc8jfbzbslch4nlfjrzwi203fcv4avw";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79568
+base-commit: 1d6bf548078bc6085a54c0af67bc6c3f894b49e5
