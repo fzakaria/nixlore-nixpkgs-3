@@ -1,16 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS/auto-upgrade: offer the possibility to define a reboot window during which the system may be automatically rebooted
-Date: Sat, 08 Feb 2020 17:38:14 +0000
-Message-ID: <77622.c583759144@nixpkgs.nixlore.dev>
-In-Reply-To: <77622@nixpkgs.nixlore.dev>
-References: <77622@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
+Date: Sat, 08 Feb 2020 20:05:45 +0000
+Message-ID: <78031.c583771779@nixpkgs.nixlore.dev>
+In-Reply-To: <78031@nixpkgs.nixlore.dev>
+References: <78031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#issuecomment-583759144
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-583771779
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't fully tried it yet but it looks all right.
-I wrote a NixOS test for this but unfortunately it doesn't fully work: since the VM has no internet access Nix can't rebuild the system. I hoped it could pick derivations from the host nix store but it doesn't really work. If somebody wants to try fixing it it's here: https://github.com/rnhmjoj/nixpkgs/commit/01d12847c26904fed58629574f486cf0fe5b2044
+I can't debug this, because I need a newer kernel than amdgpu-pro supports :/ (I will look into that, but that is not a high priority for me at the moment)
+At the moment the newest release of amdgpu-pro seems to require something around kernel 4.16 (I could only find the supported Distributions), the build using 5.4 failed for me, but I can't say I fully understand the video-driver setup.
+
+Maybe @corngood could take a look at it? The main problem in this issue is the xorg-version expected by amdgpu-pro (as set in the package) and the xorg version in nixpkgs.
+
+There also is a new version [19.50](https://www.amd.com/en/support/kb/release-notes/rn-rad-lin-19-50-unified).
+
+If someone gets it working on a newer kernel I would gladly help testing.
