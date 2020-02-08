@@ -1,48 +1,29 @@
-From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hledger-flow: do not build static
-Date: Sat, 08 Feb 2020 19:54:36 +0000
-Message-ID: <79561.patch.8132df0f67d3@nixpkgs.nixlore.dev>
-In-Reply-To: <79561@nixpkgs.nixlore.dev>
-References: <79561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: 5.1.0 -> 5.2.0
+Date: Sat, 08 Feb 2020 19:59:54 +0000
+Message-ID: <79560.c583771337@nixpkgs.nixlore.dev>
+In-Reply-To: <79560@nixpkgs.nixlore.dev>
+References: <79560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79561/commits/8132df0f67d326a7f871f7ffcbfef8bb38eaa3da
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79560#issuecomment-583771337
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #68840
----
- pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
- .../haskell-modules/configuration-hackage2nix.yaml         | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8bcdf78095f0..7fba7c880a84 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1403,4 +1403,11 @@ self: super: {
-     HsYAML = self.HsYAML_0_2_1_0;
-   };
- 
-+  # it wants to build a statically linked binary by default
-+  hledger-flow = overrideCabal super.hledger-flow ( drv: {
-+    postPatch = (drv.postPatch or "") + ''
-+      substituteInPlace hledger-flow.cabal --replace "-static" ""
-+    '';
-+  });
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 37eec58d9348..26523f6ec2a4 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5874,7 +5874,6 @@ broken-packages:
-   - HLearn-distributions
-   - hledger-api
-   - hledger-chart
--  - hledger-flow
-   - hledger-irr
-   - hledger-vty
-   - hlibBladeRF
+https://github.com/NixOS/nixpkgs/blob/5e7ad66e1f462f807c8736ff2842ddd6d8e1e37d/pkgs/development/interpreters/octave/default.nix#L80
+```sh
+$ curl http://octave.org
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>301 Moved Permanently</title>
+</head><body>
+<h1>Moved Permanently</h1>
+<p>The document has moved <a href="https://www.gnu.org/software/octave/">here</a>.</p>
+</body></html>
+```
+So, please change to:
+```
+    homepage = "https://www.gnu.org/software/octave";
+```
