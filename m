@@ -1,29 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/17]_flatpak:_1.4.2_=E2=86=92_1.6.1?=
-Date: Sat, 08 Feb 2020 15:24:27 +0000
-Message-ID: <79416.rc376715952@nixpkgs.nixlore.dev>
-In-Reply-To: <79416.patch.102fa4aaec93@nixpkgs.nixlore.dev>
-References: <79416@nixpkgs.nixlore.dev> <79416.patch.102fa4aaec93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 6.1.3 -> 6.2.2
+Date: Sat, 08 Feb 2020 15:40:43 +0000
+Message-ID: <79519.merged.1581176443@nixpkgs.nixlore.dev>
+In-Reply-To: <79519@nixpkgs.nixlore.dev>
+References: <79519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416#discussion_r376715952
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79519
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/malcontent/default.nix b/pkgs/development/libraries/malcontent/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    (python3.withPackages (pp: with pp; [
-> +      pygobject3
-> +    ]))
-> +  ];
-> +
-> +  mesonFlags = [
-> +    "-Dinstalled_tests=true"
-> +    "-Dinstalled_test_prefix=${placeholder ''installedTests''}"
-
-```suggestion
-    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-```
+Merged into master as c113e67d50b12074724a75fc0bc8b63471beeb41.
