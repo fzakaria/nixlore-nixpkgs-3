@@ -1,37 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marvin: 19.27.0 -> 20.3.0
-Date: Sat, 08 Feb 2020 19:34:43 +0000
-Message-ID: <79557.patch.20f22f681ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <79557@nixpkgs.nixlore.dev>
-References: <79557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qttools: Add qtdeclarative to buildInputs
+Date: Sat, 08 Feb 2020 19:40:30 +0000
+Message-ID: <79558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79557/commits/20f22f681ffaa672d18f0eff28dbc4b9c974a930
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79558
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/marvin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+qtdeclarative is an optional dependency for some parts of qttools:
+without it, the lupdate binary is not able to process qml files for
+translatable strings.
 
-diff --git a/pkgs/applications/science/chemistry/marvin/default.nix b/pkgs/applications/science/chemistry/marvin/default.nix
-index c3395a851487..ba20695ec44e 100644
---- a/pkgs/applications/science/chemistry/marvin/default.nix
-+++ b/pkgs/applications/science/chemistry/marvin/default.nix
-@@ -4,12 +4,12 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "marvin";
--  version = "19.27.0";
-+  version = "20.3.0";
- 
-   src = fetchurl {
-     name = "marvin-${version}.deb";
-     url = "http://dl.chemaxon.com/marvin/${version}/marvin_linux_${versions.majorMinor version}.deb";
--    sha256 = "10pzprr43pklf4yl14m9q921ynalsil1dsfbl6lx8r1jmyjgl3w7";
-+    sha256 = "1y2vh1n80mrrbxqbhxfag8h4lisarbw8h3labmh3ajrfan7bmhql";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper ];
+###### Motivation for this change
+
+I tried to run lupdate on some qml files and it did nothing and output the following warning:
+```
+warning: Some files have been ignored due to missing qml/javascript support
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79558
+base-commit: b766624655e24430f9c1528bd38cc126edfbba9c
