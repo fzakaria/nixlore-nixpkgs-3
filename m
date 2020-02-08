@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux is broken
-Date: Sat, 08 Feb 2020 21:38:16 +0000
-Message-ID: <79304.c583779391@nixpkgs.nixlore.dev>
-In-Reply-To: <79304@nixpkgs.nixlore.dev>
-References: <79304@nixpkgs.nixlore.dev>
+Subject: Re: evolution repeatedly prompts for password
+Date: Sat, 08 Feb 2020 22:00:12 +0000
+Message-ID: <79075.c583781015@nixpkgs.nixlore.dev>
+In-Reply-To: <79075@nixpkgs.nixlore.dev>
+References: <79075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79304#issuecomment-583779391
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79075#issuecomment-583781015
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Narrowed down just to the `BPF_JIT_ALWAYS_ON` kernel option.  I don't know... maybe the JIT has some bad interaction with the VM.
+Hm, I'm a bit distressed that it's this easy to end up with basically non-functioning applications. :/
