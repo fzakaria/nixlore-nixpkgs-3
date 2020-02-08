@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.12.2 -> 1.12.3
-Date: Sat, 08 Feb 2020 06:43:01 +0000
-Message-ID: <79507.patch.0c1d4a13e69a@nixpkgs.nixlore.dev>
-In-Reply-To: <79507@nixpkgs.nixlore.dev>
-References: <79507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/17]_flatpak:_1.4.2_=E2=86=92_1.6.1?=
+Date: Sat, 08 Feb 2020 06:51:29 +0000
+Message-ID: <79416.c583709704@nixpkgs.nixlore.dev>
+In-Reply-To: <79416@nixpkgs.nixlore.dev>
+References: <79416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79507/commits/0c1d4a13e69ae675a87352b1f2d381e82e6ea0f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416#issuecomment-583709704
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index d578479787b0..941b6050a1ac 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.12.2";
-+  version = "1.12.3";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "013bavyqvnay38c844n1jvirsmj807f0wg2qlclkdghkj316p1pz";
-+    sha256 = "06q6vmbliy935zlf4bbnfgiqyrx9vskz3fsks4jpxi47xs80rqkz";
-   };
- 
-   doCheck = false;
+xdg-desktop-portals installed tests are currently broken due to https://github.com/flatpak/xdg-desktop-portal/pull/428. (does not apply cleanly :disappointed:)
