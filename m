@@ -1,15 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java-service-wrapper: 3.5.41 -> 3.5.42
-Date: Sat, 08 Feb 2020 13:02:04 +0000
-Message-ID: <79529.merged.1581166924@nixpkgs.nixlore.dev>
-In-Reply-To: <79529@nixpkgs.nixlore.dev>
-References: <79529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/knot: add keyFiles option
+Date: Sat, 08 Feb 2020 13:04:13 +0000
+Message-ID: <79266.rc376708997@nixpkgs.nixlore.dev>
+In-Reply-To: <79266.rc376701741@nixpkgs.nixlore.dev>
+References: <79266@nixpkgs.nixlore.dev> <79266.rc376701741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79529
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79266#discussion_r376708997
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1f89425544a0131fd5df7bda8d5a1da18703b3b.
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -5,14 +5,16 @@ with lib;
+>  let
+>    cfg = config.services.knot;
+>  
+> -  configFile = pkgs.writeText "knot.conf" cfg.extraConfig;
+> -  socketFile = "/run/knot/knot.sock";
+> +  configFile = pkgs.writeTextFile {
+
+I'm not aware of keys being expected in particular order, though (perhaps I misunderstand).  In any case the yaml is stricter than what I see usually (and new yaml is even a super-set of json IIRC).
