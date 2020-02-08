@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 79.0.3945.130 -> 80.0.3987.87
-Date: Sat, 08 Feb 2020 21:36:42 +0000
-Message-ID: <79242.c583779260@nixpkgs.nixlore.dev>
-In-Reply-To: <79242@nixpkgs.nixlore.dev>
-References: <79242@nixpkgs.nixlore.dev>
+Subject: Re: nixos.tests.installer.simpleUefiSystemdBoot.x86_64-linux is broken
+Date: Sat, 08 Feb 2020 21:38:16 +0000
+Message-ID: <79304.c583779391@nixpkgs.nixlore.dev>
+In-Reply-To: <79304@nixpkgs.nixlore.dev>
+References: <79304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79242#issuecomment-583779260
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79304#issuecomment-583779391
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Frostman yes, running `nixpkgs-review pr xxxxx -p nixosTests.chromium` should be enough, thanks :)
+Narrowed down just to the `BPF_JIT_ALWAYS_ON` kernel option.  I don't know... maybe the JIT has some bad interaction with the VM.
