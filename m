@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2019.7.0 -> 2019.12.0
-Date: Sat, 08 Feb 2020 18:56:26 +0000
-Message-ID: <79365.c583766190@nixpkgs.nixlore.dev>
-In-Reply-To: <79365@nixpkgs.nixlore.dev>
-References: <79365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.3.0 -> 1.3.1
+Date: Sat, 08 Feb 2020 18:57:06 +0000
+Message-ID: <79384.c583766238@nixpkgs.nixlore.dev>
+In-Reply-To: <79384@nixpkgs.nixlore.dev>
+References: <79384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79365#issuecomment-583766190
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79384#issuecomment-583766238
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/93
+Please review when you have time.
