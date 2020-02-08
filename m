@@ -1,36 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 9.4.25.v20191220 -> 9.4.26.v20200117
-Date: Sat, 08 Feb 2020 11:32:12 +0000
-Message-ID: <79527.patch.1be4eee07843@nixpkgs.nixlore.dev>
-In-Reply-To: <79527@nixpkgs.nixlore.dev>
-References: <79527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gi-gdkx11: restrict to versions below 4
+Date: Sat, 08 Feb 2020 11:36:22 +0000
+Message-ID: <79525.rc376704988@nixpkgs.nixlore.dev>
+In-Reply-To: <79525.rc376704020@nixpkgs.nixlore.dev>
+References: <79525@nixpkgs.nixlore.dev> <79525.rc376704020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79527/commits/1be4eee07843328a748b79c3f230382731577427
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79525#discussion_r376704988
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -69,6 +69,8 @@ core-packages:
+>  default-package-overrides:
+>    # pandoc-2.9 does not accept the 0.3 version yet
+>    - doclayout < 0.3
+> +  # gdk 4 is not provided
+> +  - gi-gdkx11 < 4
 
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index 4a3a3f2da016..49c11bf462e6 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jetty";
--  version = "9.4.25.v20191220";
-+  version = "9.4.26.v20200117";
-   src = fetchurl {
-     url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
-     name = "jetty-distribution-${version}.tar.gz";
--    sha256 = "1jnx4hnvd2krsdisqwpws1qd1r0f8gm9a4sx4a8c7zqrmfd2zx1a";
-+    sha256 = "0wgh7vap0h6gkz6pk8iycvhwmybyxv25ssinwxxrnzk8jg25g89i";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
+Sorry, it comment is a bit misleading, (and there is a typo it should be `gtk4`) better would be gtk4 is still in development (see https://github.com/haskell-gi/haskell-gi/issues/269#issuecomment-569453210)
+
+I'll correct that and update the pull request
