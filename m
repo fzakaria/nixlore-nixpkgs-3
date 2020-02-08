@@ -1,27 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/17]_flatpak:_1.4.2_=E2=86=92_1.6.1?=
-Date: Sat, 08 Feb 2020 17:33:47 +0000
-Message-ID: <79416.rc376722542@nixpkgs.nixlore.dev>
-In-Reply-To: <79416.rc376715160@nixpkgs.nixlore.dev>
-References: <79416@nixpkgs.nixlore.dev> <79416.rc376715160@nixpkgs.nixlore.dev>
+Subject: Re: dbus-daemon expects a user "pulse", but it does not exist
+Date: Sat, 08 Feb 2020 17:34:49 +0000
+Message-ID: <79220.c583758799@nixpkgs.nixlore.dev>
+In-Reply-To: <79220@nixpkgs.nixlore.dev>
+References: <79220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416#discussion_r376722542
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79220#issuecomment-583758799
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkgconfig
-> +    gtk-doc
-> +    docbook-xsl-nons
-> +    docbook_xml_dtd_45
-
-Forgot to add devdoc output.
+I noticed this in a PantheonVM output
+```
+[   15.787494] dbus-daemon[542]: dbus[542]: Unknown username "nm-openconnect" in message bus configuration file
+[   15.973481] dbus-daemon[542]: dbus[542]: Unknown username "systemd-timesync" in message bus configuration file
+[   15.983368] dbus-daemon[542]: dbus[542]: Unknown username "pulse" in message bus configuration file
+[   16.074374] dbus-daemon[542]: dbus[542]: Unknown username "nm-openconnect" in message bus configuration file
+```
