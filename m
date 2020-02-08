@@ -1,21 +1,36 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
-Date: Sat, 08 Feb 2020 12:38:37 +0000
-Message-ID: <79068.c583732936@nixpkgs.nixlore.dev>
-In-Reply-To: <79068@nixpkgs.nixlore.dev>
-References: <79068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/stage-1: fix predictable interface names in initrd
+Date: Sat, 08 Feb 2020 12:46:01 +0000
+Message-ID: <79532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-583732936
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79532
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remaining:
-- [x] Make and Play version segfaults (See TerryCavanagh/VVVVVV#153 and TerryCavanagh/VVVVVV#155)
-   - stdout of gdb: https://gist.github.com/jakobrs/d95287667efaef0a55472ab94fdbe53e
-- [x] Full version doesn't work (See TerryCavanagh/VVVVVV#156)
-- [ ] MacOS support
+###### Motivation for this change
+This makes predictable interfaces names available as soon as possible with udev by adding the default network link units to initrd which are read by udev. Also adds some udev rules that are needed but which would normally loaded from the udev store path which is not included in the initrd.
 
-Patches: https://gist.github.com/jakobrs/a4d78d94956b5aa0074f381684279bba
+Also ensures that the interfaces are unconfigured before switching to stage 2, switches to klibc's ipconfig due to more features and make `boot.initrd.network.postCommands` run regardless if network setup has succeeded.
+
+Fixes #74328 #75314 #71447.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79532
+base-commit: f1f89425544a0131fd5df7bda8d5a1da18703b3b
