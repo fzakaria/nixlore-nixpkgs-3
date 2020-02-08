@@ -1,15 +1,15 @@
 From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [19.09] go_1_13: 1.13.1 -> 1.13.7, go_1_12: 1.12.9 -> 1.12.16 (backport)
-Date: Sat, 08 Feb 2020 08:39:41 +0000
-Message-ID: <79513.c583716446@nixpkgs.nixlore.dev>
-In-Reply-To: <79513@nixpkgs.nixlore.dev>
-References: <79513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.12.2 -> 1.12.3
+Date: Sat, 08 Feb 2020 08:45:59 +0000
+Message-ID: <79507.c583716853@nixpkgs.nixlore.dev>
+In-Reply-To: <79507@nixpkgs.nixlore.dev>
+References: <79507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79513#issuecomment-583716446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79507#issuecomment-583716853
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review pr 79513` succeded with 666 packages built
+`nixpkgs-review` succeded, binary works ok.
