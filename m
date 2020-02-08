@@ -1,21 +1,24 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "scubed2" <scubed2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fceux: 2.2.3 -> 2020-01-29
-Date: Fri, 07 Feb 2020 18:41:26 +0000
-Message-ID: <78943.r355353039@nixpkgs.nixlore.dev>
-In-Reply-To: <78943@nixpkgs.nixlore.dev>
-References: <78943@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2020 05:24:04 +0000
+Message-ID: <78943.rc376688931@nixpkgs.nixlore.dev>
+In-Reply-To: <78943.rc376541849@nixpkgs.nixlore.dev>
+References: <78943@nixpkgs.nixlore.dev> <78943.rc376541849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78943#pullrequestreview-355353039
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78943#discussion_r376688931
+X-GitHub-Login: scubed2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/misc/emulators/fceux/default.nix b/pkgs/misc/emulators/fceux/default.nix
+> @@ -1,11 +1,13 @@
+> -{stdenv, fetchurl, scons, zlib, SDL, lua5_1, pkgconfig}:
+> +{stdenv, fetchFromGitHub, scons, zlib, SDL, lua5_1, pkgconfig}:
+>  
+>  stdenv.mkDerivation {
+> -  name = "fceux-2.2.3";
+> +  name = "fceux-2.2.3-20200129";
 
-Verified the move to GitHub ([source](https://sourceforge.net/p/fceultra/code/commit_browser)) and there might be new releases soon ([source](https://github.com/TASVideos/fceux/issues/93)).
-
-@scubed2 could you follow e.g. https://github.com/TASVideos/fceux/releases.atom to be notified about new releases?
-
-After the `name` change this should be good to go, thanks :)
+Changed to unstable and hyphenated version.
