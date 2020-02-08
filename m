@@ -1,41 +1,59 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] symbiyosys: 2019.10.11 -> 2020.02.08
-Date: Sat, 08 Feb 2020 22:44:35 +0000
-Message-ID: <79572.patch.d694b4b20861@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] icestorm: use passthru attribute
+Date: Sat, 08 Feb 2020 22:44:36 +0000
+Message-ID: <79572.patch.96bcb71fa711@nixpkgs.nixlore.dev>
 In-Reply-To: <79572@nixpkgs.nixlore.dev>
 References: <79572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572/commits/d694b4b208617152c284eb626ca121f39e7b8a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572/commits/96bcb71fa71178aca0ab88f66407e3a0ea17436d
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/symbiyosys/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/icestorm/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
-index ddefcf1b3aa2..d6ff7a8b4a73 100644
---- a/pkgs/applications/science/logic/symbiyosys/default.nix
-+++ b/pkgs/applications/science/logic/symbiyosys/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/icestorm/default.nix b/pkgs/development/tools/icestorm/default.nix
+index a7af74a8dc8f..58ccb5d4cef4 100644
+--- a/pkgs/development/tools/icestorm/default.nix
++++ b/pkgs/development/tools/icestorm/default.nix
+@@ -13,8 +13,10 @@ stdenv.mkDerivation rec {
+   pname = "icestorm";
+   version = "2019.09.13";
  
- stdenv.mkDerivation {
-   pname = "symbiyosys";
--  version = "2019.10.11";
-+  version = "2020.02.08";
+-  pythonPkg = if usePyPy then pypy3 else python3;
+-  pythonInterp = pythonPkg.interpreter;
++  passthru = rec {
++    pythonPkg = if usePyPy then pypy3 else python3;
++    pythonInterp = pythonPkg.interpreter;
++  };
  
    src = fetchFromGitHub {
--    owner  = "yosyshq";
--    repo   = "symbiyosys";
--    rev    = "23f89011b678daa9da406d4f45f790e45f8f68ca";
--    sha256 = "01596yvfj79iywwczjwlb2l9qnh7bsj7jff66jdk1ybjnxf841f0";
-+    owner  = "YosysHQ";
-+    repo   = "SymbiYosys";
-+    rev    = "500b526131f434b9679732fc89515dbed67c8d7d";
-+    sha256 = "1pwbirszc80r288x81nx032snniqgmc80i09bbha2i3zd0c3pj5h";
+     owner  = "cliffordwolf";
+@@ -24,7 +26,7 @@ stdenv.mkDerivation rec {
    };
  
-   buildInputs = [ python3 yosys ];
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ pythonPkg libftdi1 ];
++  buildInputs = [ passthru.pythonPkg libftdi1 ];
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+   enableParallelBuilding = true;
+@@ -39,12 +41,12 @@ stdenv.mkDerivation rec {
+       --replace /usr/local/share "$out/share"
+ 
+     for x in icefuzz/Makefile icebox/Makefile icetime/Makefile; do
+-      substituteInPlace "$x" --replace python3 "${pythonInterp}"
++      substituteInPlace "$x" --replace python3 "${passthru.pythonInterp}"
+     done
+ 
+     for x in $(find . -type f -iname '*.py'); do
+       substituteInPlace "$x" \
+-        --replace '/usr/bin/env python3' '${pythonInterp}'
++        --replace '/usr/bin/env python3' '${passthru.pythonInterp}'
+     done
+   '';
+ 
