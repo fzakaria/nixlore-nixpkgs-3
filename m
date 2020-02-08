@@ -1,32 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joker: 0.14.0 -> 0.14.1
-Date: Sat, 08 Feb 2020 17:14:40 +0000
-Message-ID: <79523.rc376721592@nixpkgs.nixlore.dev>
-In-Reply-To: <79523.rc376721277@nixpkgs.nixlore.dev>
-References: <79523@nixpkgs.nixlore.dev> <79523.rc376721277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/stage-1: fix predictable interface names in initrd
+Date: Sat, 08 Feb 2020 17:32:49 +0000
+Message-ID: <79532.c583758618@nixpkgs.nixlore.dev>
+In-Reply-To: <79532@nixpkgs.nixlore.dev>
+References: <79532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79523#discussion_r376721592
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79532#issuecomment-583758618
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-> @@ -17,6 +17,8 @@ buildGoModule rec {
->      go generate ./...
->    '';
->  
-> +  subPackages = [ "." ];
+Just tested the backport to 19.09, everything worked like a charm after removing the workaround from my config.
+My setup is a classic one where I log in to an interactive `cryptsetup-askpass` running in dropbear.
 
->is this a new feature for buildGoModule?
-
-@kalbasit sorry, I added that change because it was building unrelated packages
-```
-🗁  ydbf8885yk2i9qzdi6zwjfky4y9h6h55-joker-0.14.1
-└── 🗁  bin
-   ├── 🗋  gen
-   ├── 🗋  gen_data
-   ├── 🗋  joker
-   └── 🗋  sum256dir
-```
+I can confirm that static IP configuration via cmdline arguments also still works.
