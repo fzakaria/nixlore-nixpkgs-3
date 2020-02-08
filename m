@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluespec: init at unstable-2020.02.07
-Date: Sat, 08 Feb 2020 11:03:24 +0000
-Message-ID: <79468.rc376703504@nixpkgs.nixlore.dev>
-In-Reply-To: <79468.rc376647417@nixpkgs.nixlore.dev>
-References: <79468@nixpkgs.nixlore.dev> <79468.rc376647417@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2020 11:03:32 +0000
+Message-ID: <79468.rc376703508@nixpkgs.nixlore.dev>
+In-Reply-To: <79468.rc376647716@nixpkgs.nixlore.dev>
+References: <79468@nixpkgs.nixlore.dev> <79468.rc376647716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468#discussion_r376703504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468#discussion_r376703508
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/bluespec-bsc/default.nix b/pkgs/development/compilers/bluespec-bsc/default.nix
 > @@ -0,0 +1,104 @@
 > [...]
+> +    (fetchpatch {
+> +      url = "https://github.com/B-Lang-org/bsc/pull/15/commits/9f6a5449c1db10d6124133c3ae2f442ebcc4f6b1.patch";
+> +      sha256 = "0nlvpmw8blfwihlvaygx1ai0mihgiwajmp8zkkivi2gvk83cccs0";
+> +    })
+> +  ];
 > +
-> +  meta = {
-> +    description = "Bluespec Compiler (BSC)";
-> +    longDescription = ''
-> +      Compiler, simulator, and associated tools for Bluespec High Level
-> +      Hardware Design Language (HL-HDL), supporting the two optional
-> +      syntaxes, BSV and BH.
-> +      '';
+> +  preBuild = ''
+> +    chmod +x src/comp/wrapper.sh
 
-Ok.
+Thanks! Updated.
