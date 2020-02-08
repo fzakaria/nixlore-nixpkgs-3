@@ -1,35 +1,44 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gi-gdkx11: restrict to versions below 4
-Date: Sat, 08 Feb 2020 10:23:14 +0000
-Message-ID: <79525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gi-gdkx11: restrict to versions below 4
+Date: Sat, 08 Feb 2020 10:23:15 +0000
+Message-ID: <79525.patch.3e1f60b63fae@nixpkgs.nixlore.dev>
+In-Reply-To: <79525@nixpkgs.nixlore.dev>
+References: <79525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79525/commits/3e1f60b63fae0f8803d488ac7be405756d5429f5
 X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-...because later versions depend on gtk4 which is not provided
+... because gi-gdkx11-4.x requires gtk-4.x, which is still under
+development and not yet available in Nixpkgs
 
 Fixes #77588
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79525
-base-commit: 6706f2a94a5f422c1c94af33322bf7f6599d0c25
+ .../haskell-modules/configuration-hackage2nix.yaml            | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index db3201eaf97c..8e147842fe0a 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -69,6 +69,9 @@ core-packages:
+ default-package-overrides:
+   # pandoc-2.9 does not accept the 0.3 version yet
+   - doclayout < 0.3
++  # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
++  # not yet available in Nixpkgs
++  - gi-gdkx11 < 4
+   # LTS Haskell 14.23
+   - abstract-deque ==0.3
+   - abstract-deque-tests ==0.3
+@@ -5068,7 +5071,6 @@ broken-packages:
+   - ghcprofview
+   - ght
+   - gi-cairo-again
+-  - gi-gdkx11
+   - gi-graphene
+   - gi-gsk
+   - gi-gstpbutils
