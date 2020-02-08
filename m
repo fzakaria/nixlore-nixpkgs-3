@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen: 1.8.15 -> 1.8.17
-Date: Thu, 06 Feb 2020 19:13:57 +0000
-Message-ID: <77042.merged.1581016437@nixpkgs.nixlore.dev>
-In-Reply-To: <77042@nixpkgs.nixlore.dev>
-References: <77042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Traefik: 1.7.14 -> 2.2.0
+Date: Sat, 08 Feb 2020 11:42:53 +0000
+Message-ID: <76723.rc376705286@nixpkgs.nixlore.dev>
+In-Reply-To: <76723.rc373875776@nixpkgs.nixlore.dev>
+References: <76723@nixpkgs.nixlore.dev> <76723.rc373875776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77042
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723#discussion_r376705286
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6bc3c1b306e8f824d061ae9503a0624e112a277d.
+> diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
+> @@ -1,39 +1,37 @@
+> [...]
+> +    go generate
+> +
+> +    CODENAME=$(awk -F "=" '/CODENAME=/ { print $2}' script/binary)
+> +
+> +    export buildFlagsArray="-ldflags=\
+> +      -X github.com/containous/traefik/version.Version=${version} \
+> +      -X github.com/containous/traefik/version.Codename=$CODENAME"
+>    '';
+
+I had them there because of the `CODENAME` variable, which gets evaluated at the `preBuild` phase. Are you sure that `buildFlagsArray` is going to be evaluated properly?
