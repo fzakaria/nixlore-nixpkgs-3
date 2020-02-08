@@ -1,35 +1,28 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_10: init at rc2
-Date: Sat, 08 Feb 2020 15:00:03 +0000
-Message-ID: <78482.c583743945@nixpkgs.nixlore.dev>
-In-Reply-To: <78482@nixpkgs.nixlore.dev>
-References: <78482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsduck: init at 3.19-1520
+Date: Sat, 08 Feb 2020 17:50:19 +0000
+Message-ID: <78131.c583760173@nixpkgs.nixlore.dev>
+In-Reply-To: <78131@nixpkgs.nixlore.dev>
+References: <78131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78482#issuecomment-583743945
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78131#issuecomment-583760173
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was from a Darwin build.
-
-On 2/8/20, Holger Wünsche <notifications@github.com> wrote:
-> I don't get the substitution error on my build, even though
-> enableSharedLibraries is true by default and an -lib output is created (so I
-> am certain I build with this option set to true). For Darwin build the
-> replace should be a different one:
-> ```
-> --replace "\''${_IMPORT_PREFIX}/lib/libLLVM.dylib" "$lib/lib/libLLVM.dylib"
-> ```
-> was your lastlog-output from a no-Darwin build?
->
-> The `rmdir` messages are because we only move some files from the lib
-> folder. The same is true for the other llvm-packages (starting with the now
-> removed 3.9 in commit d2965a7d85f7ce3f5ce265ca8dc3b73feaae226f ), so I think
-> this is not a problem.
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/78482#issuecomment-583731037
+```
+builder for '/nix/store/1p2fja8d3i583sfkn68gznmlhmvsi9si-tsduck-3.19-1520.drv' failed with exit code 2; last 10 log lines:
+  configuring
+  no configure script, doing nothing
+  building
+  build flags: SHELL=/nix/store/715fljdrspphbdk255r729zxp4w7lcgk-bash-4.4-p23/bin/bash NOPCSC=1 LDFLAGS_EXTRA=/nix/store/wwaln2rihi440sybf79ij0lif73sm8ic-dtapi-2019.11.0/Lib/GCC5.1_CXX11_ABI1/DTAPI64.o
+  ./dtapi-config.sh --url >LinuxSDK.version
+  curl: (6) Could not resolve host: www.dektec.com
+  curl: (6) Could not resolve host: www.dektec.com
+  dtapi-config.sh: cannot locate LinuxSDK location from Dektec
+  make[1]: *** [Makefile:71: geturl] Error 1
+  make: *** [Makefile:58: default] Error 2
+cannot build derivation '/nix/store/i3g93hp5y6j5dsyxr5h646y6msiilibb-env.drv': 1 dependencies couldn't be built
+```
