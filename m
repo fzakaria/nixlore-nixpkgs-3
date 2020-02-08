@@ -1,40 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdevelop-pg-qt: 2.2.0 -> 2.2.1
-Date: Sat, 08 Feb 2020 14:58:25 +0000
-Message-ID: <79536.patch.76e748889ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <79536@nixpkgs.nixlore.dev>
-References: <79536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Sat, 08 Feb 2020 14:59:30 +0000
+Message-ID: <79370.c583743887@nixpkgs.nixlore.dev>
+In-Reply-To: <79370@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79536/commits/76e748889ca744237e9d68ad5e3963926be2f211
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-583743887
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kdevelop5/kdevelop-pg-qt.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I don't like the testing for `/compatible`, I feel like trying to apply an overlay to an incompatible device-tree should give a visible error rather than being silently ignored. Any thoughts from others?
 
-diff --git a/pkgs/applications/editors/kdevelop5/kdevelop-pg-qt.nix b/pkgs/applications/editors/kdevelop5/kdevelop-pg-qt.nix
-index 0ed4fe0aaad7..b33153138130 100644
---- a/pkgs/applications/editors/kdevelop5/kdevelop-pg-qt.nix
-+++ b/pkgs/applications/editors/kdevelop5/kdevelop-pg-qt.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "kdevelop-pg-qt";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
- in
- stdenv.mkDerivation rec {
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   
-   src = fetchurl {
-     url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
--    sha256 = "01a4y98hf8zlrdf5l8f4izqh4n3j3xs93j8ny5a3f4z50nb6hxq7";
-+    sha256 = "0ay6m6j6zgrbcm48f14bass83bk4w5qnx76xihc05p69i9w32ff1";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig extra-cmake-modules ];
+At first I've tried applying overlays to all devices but that results in tons of errors on the output as most are incompatible (I've thought `fdtoverlay` respects compatible automatically but that's not the case).
+
+Then my second version had `overlay.match` POSIX regex for `find` but that looked needlessly complicated and redundant to `compatible` strings in `dts` itself so I've stripped that and used `fdtget` instead to query both. It now results in following log output:
+
+```
+Applying overlay spi to bcm2835-rpi-zero-w.dtb
+Applying overlay pps to bcm2835-rpi-zero-w.dtb
+Applying overlay spi to bcm2836-rpi-2-b.dtb
+Applying overlay pps to bcm2836-rpi-2-b.dtb
+...
+```
+
+Which I think is better than seeing bunch of errors due to incompatibilities.
