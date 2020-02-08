@@ -1,17 +1,15 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.0.0 -> 2.0.2
-Date: Sat, 08 Feb 2020 20:39:32 +0000
-Message-ID: <79423.r355567824@nixpkgs.nixlore.dev>
-In-Reply-To: <79423@nixpkgs.nixlore.dev>
-References: <79423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefoxPackages.*: remove unsupported packages, clean up derivation
+Date: Sat, 08 Feb 2020 20:40:56 +0000
+Message-ID: <79115.c583774875@nixpkgs.nixlore.dev>
+In-Reply-To: <79115@nixpkgs.nixlore.dev>
+References: <79115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79423#pullrequestreview-355567824
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79115#issuecomment-583774875
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jollheef <jollheef@users.noreply.github.com>
+Also, after having a look at this thread in GitHub interface, I have to note that marking critical comments as "off-topic" and even "disruptive content" is, clearly, very mature.
