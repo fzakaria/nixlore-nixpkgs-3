@@ -1,27 +1,19 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluespec: init at unstable-2020.02.07
-Date: Sat, 08 Feb 2020 21:16:56 +0000
-Message-ID: <79468.rc376735004@nixpkgs.nixlore.dev>
-In-Reply-To: <79468.rc376647956@nixpkgs.nixlore.dev>
-References: <79468@nixpkgs.nixlore.dev> <79468.rc376647956@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2020 21:19:39 +0000
+Message-ID: <79468.c583777886@nixpkgs.nixlore.dev>
+In-Reply-To: <79468@nixpkgs.nixlore.dev>
+References: <79468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468#discussion_r376735004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79468#issuecomment-583777886
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bluespec-bsc/default.nix b/pkgs/development/compilers/bluespec-bsc/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    owner  = "B-Lang-org";
-> +    repo   = "bsc";
-> +    rev    = "553f21df9fa4703fe117720862997390024304d2";
-> +    sha256 = "1dqrkm8j2pki8hc4c5i4xl0jxba21y3wf589xrw8849yld6qgpki";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  enableParallelBuilding = true;
+@jcumming thanks for the good vibes, but also a huge thanks to @thoughtpolice and everybody else filing PRs to the upstream repo to get it to build, and to the bluespec people to review and merge these :-)
 
-Okay, I had another occurence, and decided to set `enableParallelBuilding = false;`, and opened https://github.com/B-Lang-org/bsc/issues/38.
+@thoughtpolice With your remarks addressed (except for the static gmp, which is also the case for our nixpkgs `yices` derivation) - what do you think about merging this?
+
+Having it in the 20.03 release would probably be really nice, and happy to backport bumps and fixes there as well :-)
