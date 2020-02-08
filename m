@@ -1,52 +1,71 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] pythonPackages.pyvcd: 0.1.6 -> 0.1.7
-Date: Sat, 08 Feb 2020 22:44:39 +0000
-Message-ID: <79572.patch.69f6e551129d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.nmigen: unstable-2019-10-17 -> unstable-2019-02-08
+Date: Sat, 08 Feb 2020 22:44:40 +0000
+Message-ID: <79572.patch.6a7759a57b18@nixpkgs.nixlore.dev>
 In-Reply-To: <79572@nixpkgs.nixlore.dev>
 References: <79572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572/commits/69f6e551129db29590f3b27df1555b1bd6199c8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572/commits/6a7759a57b18b6fdf4691f4a06a3263d88102a1f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also correct license to BSD2.
 ---
- pkgs/development/python-modules/pyvcd/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/nmigen/default.nix           | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
-index aff3280e86ce..be6d10d0a0ea 100644
---- a/pkgs/development/python-modules/pyvcd/default.nix
-+++ b/pkgs/development/python-modules/pyvcd/default.nix
-@@ -3,15 +3,16 @@
- , fetchPypi
+diff --git a/pkgs/development/python-modules/nmigen/default.nix b/pkgs/development/python-modules/nmigen/default.nix
+index 8269c07cba0e..010b44729661 100644
+--- a/pkgs/development/python-modules/nmigen/default.nix
++++ b/pkgs/development/python-modules/nmigen/default.nix
+@@ -5,7 +5,6 @@
+ , setuptools
  , setuptools_scm
- , six
--, pytest }:
-+, pytest
-+}:
+ , pyvcd
+-, bitarray
+ , jinja2
+ 
+ # for tests
+@@ -16,22 +15,22 @@
  
  buildPythonPackage rec {
--  version = "0.1.6";
-+  version = "0.1.7";
-   pname = "pyvcd";
+   pname = "nmigen";
+-  version = "unstable-2019-10-17";
++  version = "unstable-2019-02-08";
+   # python setup.py --version
+-  realVersion = "0.1.rc2.dev5+g${lib.substring 0 7 src.rev}";
++  realVersion = "0.2.dev49+g${lib.substring 0 7 src.rev}";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "285fcd96c3ee482e7b222bdd01d5dd19c2f5a0ad9b8e950baa98d386a2758c8f";
-+    sha256 = "1ixpdl0qiads81h8s9h9r9z0cyc9dlmvi01nfjggxixvbb17305y";
+   src = fetchFromGitHub {
+-    owner = "m-labs";
++    owner = "nmigen";
+     repo = "nmigen";
+-    rev = "9fba5ccb513cfbd53f884b1efca699352d2471b9";
+-    sha256 = "02bjry4sqjsrhl0s42zl1zl06gk5na9i6br6vmz7fvxic29vl83v";
++    rev = "66f4510c4465be5d0763d7835770553434e4ee91";
++    sha256 = "19y39c4ywckm4yzrpjzcdl9pqy9d1sf1zsb4zpzajpmnfqccc3b0";
    };
  
-   buildInputs = [ setuptools_scm ];
-@@ -26,7 +27,8 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.6";
+ 
+   nativeBuildInputs = [ setuptools_scm ];
+ 
+-  propagatedBuildInputs = [ setuptools pyvcd bitarray jinja2 ];
++  propagatedBuildInputs = [ setuptools pyvcd jinja2 ];
+ 
+   checkInputs = [ yosys symbiyosys yices ];
+ 
+@@ -41,8 +40,8 @@ buildPythonPackage rec {
+ 
    meta = with lib; {
-     description = "Python package for writing Value Change Dump (VCD) files";
-     homepage = https://github.com/SanDisk-Open-Source/pyvcd;
-+    changelog = "https://github.com/SanDisk-Open-Source/pyvcd/blob/${version}/CHANGELOG.rst";
-     license = licenses.mit;
--    maintainers = [ maintainers.sb0 ];
-+    maintainers = [ maintainers.sb0 maintainers.emily ];
+     description = "A refreshed Python toolbox for building complex digital hardware";
+-    homepage = https://github.com/m-labs/nmigen;
+-    license = licenses.bsd0;
++    homepage = https://github.com/nmigen/nmigen;
++    license = licenses.bsd2;
+     maintainers = with maintainers; [ emily ];
    };
  }
