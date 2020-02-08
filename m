@@ -1,156 +1,77 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] home-assistant/parse-requirements: write missing deps to component-packages.nix
-Date: Sat, 08 Feb 2020 18:30:01 +0000
-Message-ID: <79551.patch.de1119f5fb42@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3.pkgs.pushover-complete: init at 1.1.1
+Date: Sat, 08 Feb 2020 18:30:02 +0000
+Message-ID: <79551.patch.059ee2a8b1c5@nixpkgs.nixlore.dev>
 In-Reply-To: <79551@nixpkgs.nixlore.dev>
 References: <79551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79551/commits/de1119f5fb42d614baff5f67e54e74d7f1652d6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79551/commits/059ee2a8b1c526acc216c2f3cfc7f3de345041bc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../home-assistant/parse-requirements.py      | 113 ++++++++++--------
- 1 file changed, 62 insertions(+), 51 deletions(-)
+ .../pushover-complete/default.nix             | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pushover-complete/default.nix
 
-diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
-index bf81ce2afbe2..3efdc01c9141 100755
---- a/pkgs/servers/home-assistant/parse-requirements.py
-+++ b/pkgs/servers/home-assistant/parse-requirements.py
-@@ -24,6 +24,7 @@ import sys
- import tarfile
- import tempfile
- from io import BytesIO
-+from typing import Dict, Optional
- from urllib.request import urlopen
- 
- COMPONENT_PREFIX = "homeassistant.components"
-@@ -78,22 +79,23 @@ def get_reqs(components, component):
-     return requirements
- 
- 
--# Store a JSON dump of Nixpkgs' python3Packages
--output = subprocess.check_output(
--    [
--        "nix-env",
--        "-f",
--        os.path.dirname(sys.argv[0]) + "/../../..",
--        "-qa",
--        "-A",
--        PKG_SET,
--        "--json",
--    ]
--)
--packages = json.loads(output)
-+def dump_packages() -> Dict[str, Dict[str, str]]:
-+    # Store a JSON dump of Nixpkgs' python3Packages
-+    output = subprocess.check_output(
-+        [
-+            "nix-env",
-+            "-f",
-+            os.path.dirname(sys.argv[0]) + "/../../..",
-+            "-qa",
-+            "-A",
-+            PKG_SET,
-+            "--json",
-+        ]
-+    )
-+    return json.loads(output)
- 
- 
--def name_to_attr_path(req):
-+def name_to_attr_path(req: str, packages: Dict[str, Dict[str, str]]) -> Optional[str]:
-     attr_paths = set()
-     names = [req]
-     # E.g. python-mpd2 is actually called python3.6-mpd2
-@@ -124,41 +126,50 @@ def name_to_attr_path(req):
-         return None
- 
- 
--version = get_version()
--print("Generating component-packages.nix for version {}".format(version))
--components = parse_components(version=version)
--build_inputs = {}
--for component in sorted(components.keys()):
--    attr_paths = []
--    missing_reqs = []
--    reqs = sorted(get_reqs(components, component))
--    for req in reqs:
--        # Some requirements are specified by url, e.g. https://example.org/foobar#xyz==1.0.0
--        # Therefore, if there's a "#" in the line, only take the part after it
--        req = req[req.find("#") + 1 :]
--        name = req.split("==")[0]
--        attr_path = name_to_attr_path(name)
--        if attr_path is not None:
--            # Add attribute path without "python3Packages." prefix
--            attr_paths.append(attr_path[len(PKG_SET + ".") :])
-+def main() -> None:
-+    packages = dump_packages()
-+    version = get_version()
-+    print("Generating component-packages.nix for version {}".format(version))
-+    components = parse_components(version=version)
-+    build_inputs = {}
-+    for component in sorted(components.keys()):
-+        attr_paths = []
-+        missing_reqs = []
-+        reqs = sorted(get_reqs(components, component))
-+        for req in reqs:
-+            # Some requirements are specified by url, e.g. https://example.org/foobar#xyz==1.0.0
-+            # Therefore, if there's a "#" in the line, only take the part after it
-+            req = req[req.find("#") + 1 :]
-+            name = req.split("==")[0]
-+            attr_path = name_to_attr_path(name, packages)
-+            if attr_path is not None:
-+                # Add attribute path without "python3Packages." prefix
-+                attr_paths.append(attr_path[len(PKG_SET + ".") :])
-+            else:
-+                missing_reqs.append(name)
-         else:
--            missing_reqs.append(name)
--    else:
--        build_inputs[component] = attr_paths
--    n_diff = len(reqs) > len(build_inputs[component])
--    if n_diff > 0:
--        print("Component {} is missing {} dependencies".format(component, n_diff))
--        print("missing requirements: {}".format(missing_reqs))
--
--with open(os.path.dirname(sys.argv[0]) + "/component-packages.nix", "w") as f:
--    f.write("# Generated by parse-requirements.py\n")
--    f.write("# Do not edit!\n\n")
--    f.write("{\n")
--    f.write(f'  version = "{version}";\n')
--    f.write("  components = {\n")
--    for component, attr_paths in build_inputs.items():
--        f.write('    "{component}" = ps: with ps; [ ')
--        f.write(" ".join(attr_paths))
--        f.write(" ];\n")
--    f.write("  };\n")
--    f.write("}\n")
-+            build_inputs[component] = (attr_paths, missing_reqs)
-+        n_diff = len(reqs) > len(build_inputs[component])
-+        if n_diff > 0:
-+            print("Component {} is missing {} dependencies".format(component, n_diff))
-+            print("missing requirements: {}".format(missing_reqs))
+diff --git a/pkgs/development/python-modules/pushover-complete/default.nix b/pkgs/development/python-modules/pushover-complete/default.nix
+new file mode 100644
+index 000000000000..b526ba6cab11
+--- /dev/null
++++ b/pkgs/development/python-modules/pushover-complete/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, requests
++, six
++, tox
++, pytest
++, pythonOlder
++}:
 +
-+    with open(os.path.dirname(sys.argv[0]) + "/component-packages.nix", "w") as f:
-+        f.write("# Generated by parse-requirements.py\n")
-+        f.write("# Do not edit!\n\n")
-+        f.write("{\n")
-+        f.write(f'  version = "{version}";\n')
-+        f.write("  components = {\n")
-+        for component, deps in build_inputs.items():
-+            available, missing = deps
-+            f.write(f"    \"{component}\" = ps: with ps; [ ")
-+            f.write(" ".join(available))
-+            f.write("];")
-+            if len(missing) > 0:
-+                f.write(f" # missing inputs: {' '.join(missing)}")
-+            f.write("\n")
-+        f.write("  };\n")
-+        f.write("}\n")
++buildPythonPackage rec {
++  pname = "pushover-complete";
++  version = "1.1.1";
 +
-+if __name__ == '__main__':
-+    main()
++  src = fetchPypi {
++    pname = "pushover_complete";
++    inherit version;
++    sha256 = "8a8f867e1f27762a28a0832c33c6003ca54ee04c935678d124b4c071f7cf5a1f";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    six
++  ];
++
++  checkInputs = [ pytest tox ];
++
++  # Fails also on their travis right now:
++  # - https://travis-ci.org/scolby33/pushover_complete/builds?utm_medium=notification&utm_source=github_status
++  doCheck = pythonOlder "3.7";
++
++  meta = with lib; {
++    description = "A Python package for interacting with *all* aspects of the Pushover API";
++    homepage = https://github.com/scolby33/pushover_complete;
++    license = licenses.mit;
++    maintainers = [ maintainers.mic92 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 409fff8994c8..b5c9ae1da451 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -965,6 +965,8 @@ in {
+ 
+   pdfx = callPackage ../development/python-modules/pdfx { };
+ 
++  pushover-complete = callPackage ../development/python-modules/pushover-complete { };
++
+   pyicloud = callPackage ../development/python-modules/pyicloud { };
+ 
+   pyperf = callPackage ../development/python-modules/pyperf { };
