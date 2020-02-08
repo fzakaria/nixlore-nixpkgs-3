@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4ri: 20200115 -> 20200125
-Date: Sat, 08 Feb 2020 21:20:09 +0000
-Message-ID: <79541.merged.1581196809@nixpkgs.nixlore.dev>
-In-Reply-To: <79541@nixpkgs.nixlore.dev>
-References: <79541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 2019-11-13 -> 2020-02-06
+Date: Sat, 08 Feb 2020 21:27:28 +0000
+Message-ID: <79387.merged.1581197248@nixpkgs.nixlore.dev>
+In-Reply-To: <79387@nixpkgs.nixlore.dev>
+References: <79387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79541
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79387
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e1ca22f664dc53a2c4a6258665463f7df42d9c9.
+Merged into master as 1d6bf548078bc6085a54c0af67bc6c3f894b49e5.
