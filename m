@@ -1,24 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/knot: add keyFiles option
-Date: Sat, 08 Feb 2020 18:23:24 +0000
-Message-ID: <79266.rc376725453@nixpkgs.nixlore.dev>
-In-Reply-To: <79266.rc376701741@nixpkgs.nixlore.dev>
-References: <79266@nixpkgs.nixlore.dev> <79266.rc376701741@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2020 18:26:09 +0000
+Message-ID: <79266.c583763582@nixpkgs.nixlore.dev>
+In-Reply-To: <79266@nixpkgs.nixlore.dev>
+References: <79266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79266#discussion_r376725453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79266#issuecomment-583763582
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
-> @@ -5,14 +5,16 @@ with lib;
->  let
->    cfg = config.services.knot;
->  
-> -  configFile = pkgs.writeText "knot.conf" cfg.extraConfig;
-> -  socketFile = "/run/knot/knot.sock";
-> +  configFile = pkgs.writeTextFile {
+Here is a real-world example: https://github.com/Mic92/dotfiles/blob/34a97d3292b833fbad8f716f9c37a28eb4121eb1/nixos/eve/modules/knot/default.nix
 
-I had an issue with an acl rule where the `id` key was not the first key, which lead to an error. This broke already in the nixos test. Anyway this PR should not interfere with migrating to a different contribute type...
+Also the nixos test covers the new feature as well.
