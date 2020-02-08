@@ -1,36 +1,60 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] home-assistant/frontent: 20200108.0 -> 20200220.4
-Date: Sat, 08 Feb 2020 18:30:05 +0000
-Message-ID: <79551.patch.a8d4fc718b32@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] homeassistant/parse-requirements: run mypy check
+Date: Sat, 08 Feb 2020 18:30:06 +0000
+Message-ID: <79551.patch.9497ce5dd3b7@nixpkgs.nixlore.dev>
 In-Reply-To: <79551@nixpkgs.nixlore.dev>
 References: <79551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79551/commits/a8d4fc718b32e48f82f7fcdd41773f9a420c41a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79551/commits/9497ce5dd3b718c5424cb1b64912fdf3bbbd24fc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/parse-requirements.py | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index 75d02ed06351..f297212442c3 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -4,11 +4,11 @@ buildPythonPackage rec {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20200108.0";
-+  version = "20200220.4";
+diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+index 3efdc01c9141..65c2bcfbfd45 100755
+--- a/pkgs/servers/home-assistant/parse-requirements.py
++++ b/pkgs/servers/home-assistant/parse-requirements.py
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ attrs ])
++#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ mypy attrs ])
+ #
+ # This script downloads Home Assistant's source tarball.
+ # Inside the homeassistant/components directory, each integration has an associated manifest.json,
+@@ -40,6 +40,12 @@ PKG_PREFERENCES = {
+ }
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1h6fgkx8fffzs829893gjbh0wbjgxjzz2ca64v8r5sb938bfayg8";
-+    sha256 = "0cb8b6xizxz1q5r0qgwsqs53va9bxdqnp4vwf5lh8ppv9zy7hssc";
-   };
  
-   # no Python tests implemented
++def run_mypy() -> None:
++    cmd = ["mypy", "--ignore-missing-imports", __file__]
++    print(f"$ {' '.join(cmd)}")
++    subprocess.run(cmd, check=True)
++
++
+ def get_version():
+     with open(os.path.dirname(sys.argv[0]) + "/default.nix") as f:
+         # A version consists of digits, dots, and possibly a "b" (for beta)
+@@ -162,7 +168,7 @@ def main() -> None:
+         f.write("  components = {\n")
+         for component, deps in build_inputs.items():
+             available, missing = deps
+-            f.write(f"    \"{component}\" = ps: with ps; [ ")
++            f.write(f'    "{component}" = ps: with ps; [ ')
+             f.write(" ".join(available))
+             f.write("];")
+             if len(missing) > 0:
+@@ -171,5 +177,7 @@ def main() -> None:
+         f.write("  };\n")
+         f.write("}\n")
+ 
+-if __name__ == '__main__':
++
++if __name__ == "__main__":
++    run_mypy()
+     main()
