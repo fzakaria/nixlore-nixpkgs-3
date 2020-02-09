@@ -1,23 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Update EDA tools
-Date: Sun, 09 Feb 2020 22:05:28 +0000
-Message-ID: <79572.c583899321@nixpkgs.nixlore.dev>
-In-Reply-To: <79572@nixpkgs.nixlore.dev>
-References: <79572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cemu: init at 1.3
+Date: Sun, 09 Feb 2020 22:23:24 +0000
+Message-ID: <79661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572#issuecomment-583899321
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79661
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*sigh* I was hoping this issue would not come up here too...
+###### Motivation for this change
 
-For context, @sbourdeauducq is the developer of nMigen's predecessor Migen, and CEO of M-Labs, whitequark's former employer. The `nmigen/nmigen` repository is the repository where active development happens and is controlled by nMigen's lead and almost sole developer (@whitequark, see https://github.com/nmigen/nmigen/graphs/contributors). whitequark is also the sole controller of the PyPI packages, which the nixpkgs packages should move over to once there is an official stable release there. Currently, the only change in the m-labs repositories, other than being several days out of date, is to [remove the credit for whitequark's current employer and the current funder of nMigen development](https://github.com/m-labs/nmigen/commit/7245b1e4c2c852e8a7b03028fe4614553ceddac5). You can also see a [long and unpleasant Twitter thread about this issue](https://twitter.com/M_Labs_Ltd/status/1225400771732267009).
+Added cemu app
 
-Obviously, the decision is up to those with nixpkgs commit access, but I do not believe this request is being made in good faith, and as the sole maintainer of these packages I am definitely uninterested in pointing them to a disgruntled former employer's clearly-downstream repository. Indeed, it would have been impossible to; at the time of this pull request, the current versions in m-labs' repository did not build together.
+###### Things done
 
-Sébastien – my sincerest hope is that you can reflect on [what people are telling you](https://twitter.com/ktemkin/status/1226453047145971713) about this situation and act in a less toxically passive-aggressive manner towards your (ex-)employees; it would be better for yourself, for M-Labs, and for the EDA community as a whole. I realize that GitHub is not the appropriate place for life advice, but nor is it the appropriate place for you to continue your vendetta against your ex-employee.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-To the nixpkgs maintainers – sorry that this interpersonal dispute has reached your shores.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79661
+base-commit: e94a7366e71626ad3710ab3b498edfb9f832b99e
