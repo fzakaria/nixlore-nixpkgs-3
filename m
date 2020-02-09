@@ -1,15 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig warning: "/etc/fonts/fonts.conf": blank doesn't take any effect anymore
-Date: Tue, 04 Feb 2020 13:02:36 +0000
-Message-ID: <40219.c581899552@nixpkgs.nixlore.dev>
-In-Reply-To: <40219@nixpkgs.nixlore.dev>
-References: <40219@nixpkgs.nixlore.dev>
+Subject: Re: Zero Test Failures (ZTF) for NixOS 18.09
+Date: Sun, 09 Feb 2020 03:19:50 +0000
+Message-ID: <40145.c583800379@nixpkgs.nixlore.dev>
+In-Reply-To: <40145@nixpkgs.nixlore.dev>
+References: <40145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40219#issuecomment-581899552
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40145#issuecomment-583800379
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the same warning with `meld` and `okular`.
+Stale, closing.
