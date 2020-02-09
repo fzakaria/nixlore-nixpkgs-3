@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amtk: 5.0.1 -> 5.0.2
-Date: Sun, 09 Feb 2020 08:49:53 +0000
-Message-ID: <78564.merged.1581238193@nixpkgs.nixlore.dev>
-In-Reply-To: <78564@nixpkgs.nixlore.dev>
-References: <78564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-checksums: 0.1.3 -> 0.1.5
+Date: Sun, 09 Feb 2020 08:50:16 +0000
+Message-ID: <78563.merged.1581238216@nixpkgs.nixlore.dev>
+In-Reply-To: <78563@nixpkgs.nixlore.dev>
+References: <78563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78563
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09c6a82f16e257d0727a907798311d4e0ae9d241.
+Merged into master as 3096b3e6cc717f98192bd9d17b8514117940d563.
