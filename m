@@ -1,40 +1,36 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/65] ffmpeg: fix vdpauSupport=false
-Date: Sun, 09 Feb 2020 15:43:47 +0000
-Message-ID: <79628.patch.4ac6c244ccfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/65] check: 0.13.0 -> 0.14.0
+Date: Sun, 09 Feb 2020 15:43:48 +0000
+Message-ID: <79628.patch.1841351f3412@nixpkgs.nixlore.dev>
 In-Reply-To: <79628@nixpkgs.nixlore.dev>
 References: <79628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/4ac6c244ccfaf69f1c0a15c6194cb22e3a4f4388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/1841351f3412f1e3b42b093bbf6d8cdcd43645d0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 4 ++--
+ pkgs/development/libraries/check/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 26a3206d2056..bc423dbd7cae 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -136,7 +136,7 @@ stdenv.mkDerivation rec {
-       (ifMinVer "2.1" "--enable-libssh")
-       (ifMinVer "0.6" (enableFeature vaapiSupport "vaapi"))
-       (ifMinVer "3.4" (enableFeature vaapiSupport "libdrm"))
--      "--enable-vdpau"
-+      (enableFeature vdpauSupport "vdpau")
-       "--enable-libvorbis"
-       (ifMinVer "0.6" (enableFeature vpxSupport "libvpx"))
-       (ifMinVer "2.4" "--enable-lzma")
-@@ -171,7 +171,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/check/default.nix b/pkgs/development/libraries/check/default.nix
+index 6a94d9a71ce3..334a4758f2b7 100644
+--- a/pkgs/development/libraries/check/default.nix
++++ b/pkgs/development/libraries/check/default.nix
+@@ -4,11 +4,11 @@
  
-   buildInputs = [
-     bzip2 fontconfig freetype gnutls libiconv lame libass libogg libssh libtheora
--    libvdpau libvorbis lzma soxr x264 x265 xvidcore zlib libopus speex nv-codec-headers
-+    libvorbis lzma soxr x264 x265 xvidcore zlib libopus speex nv-codec-headers
-   ] ++ optionals openglSupport [ libGL libGLU ]
-     ++ optional libmfxSupport intel-media-sdk
-     ++ optional vpxSupport libaom
+ stdenv.mkDerivation rec {
+   pname = "check";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/libcheck/check/releases/download/${version}/check-${version}.tar.gz";
+-    sha256 = "02crar51gniijrrl9p8f9maibnwc33n76kw5cqr7xk3s8hqnncy4";
++    sha256 = "02zkfiyklckmivrfvdsrlzvzphkdsgjrz3igncw05dv5pshhq3xx";
+   };
+ 
+   # Test can randomly fail: http://hydra.nixos.org/build/7243912
