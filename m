@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Genymotion can't find virtualbox
-Date: Sun, 09 Feb 2020 08:37:23 +0000
-Message-ID: <79440.c583819806@nixpkgs.nixlore.dev>
-In-Reply-To: <79440@nixpkgs.nixlore.dev>
-References: <79440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
+Date: Sun, 09 Feb 2020 08:38:07 +0000
+Message-ID: <79068.c583819875@nixpkgs.nixlore.dev>
+In-Reply-To: <79068@nixpkgs.nixlore.dev>
+References: <79068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79440#issuecomment-583819806
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-583819875
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @puffnfresh
+I've confirmed that TerryCavanagh/VVVVVV#155 does fix the segfault.
