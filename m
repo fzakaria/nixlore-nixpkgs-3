@@ -1,33 +1,38 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chipsec: 1.4.1 -> 1.4.7
-Date: Sun, 09 Feb 2020 12:57:38 +0000
-Message-ID: <79620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chipsec: 1.4.1 -> 1.4.7
+Date: Sun, 09 Feb 2020 12:57:39 +0000
+Message-ID: <79620.patch.27808bace15a@nixpkgs.nixlore.dev>
+In-Reply-To: <79620@nixpkgs.nixlore.dev>
+References: <79620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79620/commits/27808bace15adadbb7c35e03033f3ffcec387c4a
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lots of new changes in new releases: https://github.com/chipsec/chipsec/releases
-Python3 still isn't fully supported.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79620
-base-commit: 80ef6e58b3dd21b518ec052c4207187428c57bed
+ pkgs/tools/security/chipsec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
+index 7b4c8cf68eb8..7d7456309899 100644
+--- a/pkgs/tools/security/chipsec/default.nix
++++ b/pkgs/tools/security/chipsec/default.nix
+@@ -2,13 +2,13 @@
+ , kernel ? null, withDriver ? false }:
+ pythonPackages.buildPythonApplication rec {
+   name = "chipsec-${version}";
+-  version = "1.4.1";
++  version = "1.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "chipsec";
+     repo = "chipsec";
+     rev = version;
+-    sha256 = "043gf21zygvrzvvkwv5xxpcv3ryj5m8klkgyhq0lnh6k594qrg77";
++    sha256 = "11qi4m4hqkylf1wd7f921r0p7xg5prpmfkmb7l9nn7sb95zz0sjr";
+   };
+ 
+   nativeBuildInputs = [
