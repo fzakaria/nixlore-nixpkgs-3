@@ -1,17 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS/auto-upgrade: offer the possibility to define a reboot window during which the system may be automatically rebooted
-Date: Sun, 09 Feb 2020 22:46:25 +0000
-Message-ID: <77622.r355640179@nixpkgs.nixlore.dev>
-In-Reply-To: <77622@nixpkgs.nixlore.dev>
-References: <77622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Added the option to enable Gitlab Container Registry
+Date: Sun, 09 Feb 2020 23:11:20 +0000
+Message-ID: <77639.rc376824905@nixpkgs.nixlore.dev>
+In-Reply-To: <77639.rc373875477@nixpkgs.nixlore.dev>
+References: <77639@nixpkgs.nixlore.dev> <77639.rc373875477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#pullrequestreview-355640179
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77639#discussion_r376824905
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -381,6 +389,34 @@ in {
+> [...]
+> +          default = null;
+> +          description = "Path to gitLab container registry certificate.";
+> +        };
+> +        keyFile = mkOption {
+> +          type = types.path;
+> +          default = null;
+> +          description = "Path to gitLab container registry certificate-key.";
+> +        };
 
-This doesn't show correct behavior when the time span goes through midnight. E.g. with `lower = "23:00"`, `upper = "02:00"` and let's say it runs on Tuesday 01:00, then the condition makes it only reboot if "Tuesday 01:00 is before Tuesday 02:00 and after Tuesday 23:00", which won't be the case.
+These are the options, which control the endpoint, which is presented to the user. I think this should stay there.
