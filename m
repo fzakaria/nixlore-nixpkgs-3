@@ -1,27 +1,17 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-ext4-fs: fall back to resize2fs -M if exact resize fails
-Date: Sun, 09 Feb 2020 16:24:51 +0000
-Message-ID: <79368.rc376796449@nixpkgs.nixlore.dev>
-In-Reply-To: <79368.rc376729036@nixpkgs.nixlore.dev>
-References: <79368@nixpkgs.nixlore.dev> <79368.rc376729036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gi-gdkx11: restrict to versions below 4
+Date: Sun, 09 Feb 2020 17:30:20 +0000
+Message-ID: <79525.c583871269@nixpkgs.nixlore.dev>
+In-Reply-To: <79525@nixpkgs.nixlore.dev>
+References: <79525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79368#discussion_r376796449
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79525#issuecomment-583871269
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
-> @@ -85,7 +85,11 @@ pkgs.stdenv.mkDerivation {
-> [...]
->  
->          echo "Resizing from $blocks blocks to $size blocks. (~ $((size*blocksize/1024/1024))MiB)"
-> -        EXT2FS_NO_MTAB_OK=yes resize2fs $img -f $size
-> +        resize2fs $img -f $size || (
-> +          echo "Failed, resizing to minimum allowed by resize2fs"
-> +          fsck.ext4 -y -f $img
-> +          resize2fs $img -M
-> +        )
+I have tested it like you do and yes, then it fails, but when I regenerate the hackage-packages.nix using hackage2nix and then build the package it succeeds. 
 
-I'm all for it when it comes to deleting redundant code, updated with snuggly resize dropped.
+Don't know whats the difference in the generated derivations, but there is one. Maybe @peti knows more about it?
