@@ -1,29 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-resource: 7.0.0 -> 8.0.1
-Date: Sun, 09 Feb 2020 21:39:09 +0000
-Message-ID: <79612.r355635595@nixpkgs.nixlore.dev>
-In-Reply-To: <79612@nixpkgs.nixlore.dev>
-References: <79612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sdk-cpp: build shared libraries
+Date: Sun, 09 Feb 2020 21:40:31 +0000
+Message-ID: <79660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79612#pullrequestreview-355635595
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79660
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Same fix as #79616
 
-```
-cannot build derivation '/nix/store/w8ka1ixvp7j7ymhzqbmkad66q8kadf01-env.drv': 1 dependencies couldn't be built
-[6 built (1 failed), 221 copied (1016.6 MiB), 81.9 MiB DL]
-error: build of '/nix/store/w8ka1ixvp7j7ymhzqbmkad66q8kadf01-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/79612
-1 package failed to build:
-fluidasserts
+###### Motivation for this change
 
-3 package built:
-azure-cli python27Packages.azure-mgmt-resource python37Packages.azure-mgmt-resource
-```
+###### Things done
 
-EDIT: cc @kamadorueda
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79660
+base-commit: d2c86759b45bf26fe443e25cda921d32aba3fe66
