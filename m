@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 28.8.1 -> 28.8.2.1
-Date: Sun, 09 Feb 2020 04:42:02 +0000
-Message-ID: <79587.patch.9bf6c5d7da6d@nixpkgs.nixlore.dev>
-In-Reply-To: <79587@nixpkgs.nixlore.dev>
-References: <79587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update EDA tools
+Date: Sun, 09 Feb 2020 04:57:08 +0000
+Message-ID: <79572.rc376755133@nixpkgs.nixlore.dev>
+In-Reply-To: <79572.patch.9daef31b0ce2@nixpkgs.nixlore.dev>
+References: <79572@nixpkgs.nixlore.dev> <79572.patch.9daef31b0ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79587/commits/9bf6c5d7da6d15024c006012daaf8f5d66f3dd2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572#discussion_r376755133
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+> @@ -58,12 +59,7 @@ with stdenv; mkDerivation rec {
+> [...]
+>          "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks");
+>  
+> -  # Fix the version number. This is a bit stupid (and fragile) in practice
+> -  # but works ok. We should probably make this overrideable upstream.
+>    patchPhase = with builtins; ''
+> -    substituteInPlace ./CMakeLists.txt \
+> -      --replace 'git log -1 --format=%h' 'echo ${substring 0 11 (elemAt srcs 0).rev}'
+> -
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 76417d482b53..1065f3499726 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -13,13 +13,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "28.8.1";
-+  version = "28.8.2.1";
- 
-   src = fetchFromGitHub {
-     owner  = "MoonchildProductions";
-     repo   = "UXP";
-     rev    = "PM${version}_Release";
--    sha256 = "055bmfgasxf7azjqry06bbgwx6ryrdc1zrcq8b217b6zb1in037x";
-+    sha256 = "1m7dfgy5vjw1ndjsh0aksvsp0ii2kj7gxn0sp3h0xgwi0yq7lwyb";
-   };
- 
-   desktopItem = makeDesktopItem {
+❤️
