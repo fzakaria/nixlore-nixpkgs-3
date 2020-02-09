@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nvidia: prime render offload
-Date: Wed, 05 Feb 2020 17:10:48 +0000
-Message-ID: <66601.c582512235@nixpkgs.nixlore.dev>
-In-Reply-To: <66601@nixpkgs.nixlore.dev>
-References: <66601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.furl
+Date: Sun, 09 Feb 2020 09:23:44 +0000
+Message-ID: <66675.merged.1581240224@nixpkgs.nixlore.dev>
+In-Reply-To: <66675@nixpkgs.nixlore.dev>
+References: <66675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-582512235
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66675
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/114
+Merged into master as f4f450f3a5f217ec956df5b4c63a0e6bb200ea70.
