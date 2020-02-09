@@ -1,68 +1,66 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] guile-gcrypt: init at 0.2.1
-Date: Sun, 09 Feb 2020 19:40:04 +0000
-Message-ID: <79650.patch.6ba2a549024d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] guile-json: init at 3.3.0
+Date: Sun, 09 Feb 2020 19:40:05 +0000
+Message-ID: <79650.patch.9b5e0c5e6357@nixpkgs.nixlore.dev>
 In-Reply-To: <79650@nixpkgs.nixlore.dev>
 References: <79650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79650/commits/6ba2a549024d80d40b3708fb9fc6a69ac33c4e04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79650/commits/9b5e0c5e6357803a5ea6be6c3a3941237321e6d1
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-gcrypt/default.nix    | 29 +++++++++++++++++++
+ .../guile-modules/guile-json/default.nix      | 27 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/guile-modules/guile-gcrypt/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/guile-modules/guile-json/default.nix
 
-diff --git a/pkgs/development/guile-modules/guile-gcrypt/default.nix b/pkgs/development/guile-modules/guile-gcrypt/default.nix
+diff --git a/pkgs/development/guile-modules/guile-json/default.nix b/pkgs/development/guile-modules/guile-json/default.nix
 new file mode 100644
-index 000000000000..69bf5d42a65a
+index 000000000000..87423ef1886e
 --- /dev/null
-+++ b/pkgs/development/guile-modules/guile-gcrypt/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, autoreconfHook, pkgconfig, texinfo, guile, libgcrypt }:
++++ b/pkgs/development/guile-modules/guile-json/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, guile }:
 +stdenv.mkDerivation rec {
-+  pname = "guile-gcrypt";
-+  version = "0.2.1";
++  pname = "guile-json";
++  version = "3.3.0";
 +
 +  src = fetchurl {
-+    url = "https://notabug.org/cwebber/${pname}/archive/v${version}.tar.gz";
-+    sha256 = "1qj1yw0kman984x584jjjxnjdhm0pwgp09iyn3b5rqajx7svpqcd";
++    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "0gbqiii8yl5vg5d2gf8j6pd1wwy9c37sxpdvv94rqnnp11rkbdyf";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig texinfo ];
-+  buildInputs = [ guile libgcrypt ];
-+
-+  GUILE_AUTO_COMPILE = 0;
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  buildInputs = [ guile ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Guile bindings to Libgcrypt";
++    description = "JSON module for Guile";
 +    longDescription = ''
-+      Guile-Gcrypt provides modules for cryptographic hash functions,
-+      message authentication codes (MAC), public-key cryptography, strong
-+      randomness, and more. It is implemented using the foreign function
-+      interface (FFI) of Guile.
++      - Strictly complies to http://json.org specification.
++      - Build JSON documents programmatically via macros.
++      - Unicode support for strings.
++      - Allows JSON pretty printing.
 +    '';
-+    homepage = "https://notabug.org/cwebber/guile-gcrypt";
-+    license = licenses.lgpl3Plus;
++    homepage = "https://savannah.nongnu.org/projects/guile-json/";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ johnazoidberg ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55600e6cc16b..2d80424a9c87 100644
+index 2d80424a9c87..6a90ee4b8bc3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9560,6 +9560,8 @@ in
-     inherit (gnome2) gnome_vfs libglade libgnome libgnomecanvas libgnomeui;
-   };
+@@ -9564,6 +9564,8 @@ in
  
-+  guile-gcrypt = callPackage ../development/guile-modules/guile-gcrypt { };
-+
    guile-lib = callPackage ../development/guile-modules/guile-lib { };
  
++  guile-json = callPackage ../development/guile-modules/guile-json { };
++
    guile-ncurses = callPackage ../development/guile-modules/guile-ncurses { };
+ 
+   guile-opengl = callPackage ../development/guile-modules/guile-opengl { };
