@@ -1,24 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv can't run installers
-Date: Wed, 05 Feb 2020 14:08:27 +0000
-Message-ID: <54647.c582424359@nixpkgs.nixlore.dev>
-In-Reply-To: <54647@nixpkgs.nixlore.dev>
-References: <54647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.just-start: init at 2018-10-25
+Date: Sun, 09 Feb 2020 09:05:38 +0000
+Message-ID: <54907.c583822042@nixpkgs.nixlore.dev>
+In-Reply-To: <54907@nixpkgs.nixlore.dev>
+References: <54907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54647#issuecomment-582424359
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54907#issuecomment-583822042
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://youtu.be/2JxEyYQXA28 ^_^
-
-On Wed, Feb 5, 2020 at 05:48, ryanfitzsimon <notifications@github.com>
-wrote:
-> @yegortimoshenko Awesome, thank you!
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub, or unsubscribe.
->
+Nothing happening so closing.
