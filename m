@@ -1,38 +1,15 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chipsec: 1.4.1 -> 1.4.7
-Date: Sun, 09 Feb 2020 12:57:39 +0000
-Message-ID: <79620.patch.27808bace15a@nixpkgs.nixlore.dev>
-In-Reply-To: <79620@nixpkgs.nixlore.dev>
-References: <79620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 66.0.3515.36 -> 66.0.3515.72
+Date: Sun, 09 Feb 2020 12:58:33 +0000
+Message-ID: <79580.merged.1581253113@nixpkgs.nixlore.dev>
+In-Reply-To: <79580@nixpkgs.nixlore.dev>
+References: <79580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79620/commits/27808bace15adadbb7c35e03033f3ffcec387c4a
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79580
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/chipsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index 7b4c8cf68eb8..7d7456309899 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -2,13 +2,13 @@
- , kernel ? null, withDriver ? false }:
- pythonPackages.buildPythonApplication rec {
-   name = "chipsec-${version}";
--  version = "1.4.1";
-+  version = "1.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "chipsec";
-     repo = "chipsec";
-     rev = version;
--    sha256 = "043gf21zygvrzvvkwv5xxpcv3ryj5m8klkgyhq0lnh6k594qrg77";
-+    sha256 = "11qi4m4hqkylf1wd7f921r0p7xg5prpmfkmb7l9nn7sb95zz0sjr";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as eab57b9266457265a77728e0305ff6862b36d353.
