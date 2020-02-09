@@ -1,15 +1,15 @@
-From: "Zer0-" <Zer0-@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Help fix quodlibet! (Doesn't find icons)
-Date: Tue, 04 Feb 2020 00:12:06 +0000
-Message-ID: <61219.closed.1580775126@nixpkgs.nixlore.dev>
-In-Reply-To: <61219@nixpkgs.nixlore.dev>
-References: <61219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.i3ipc: 1.6.0 -> 1.7.1
+Date: Sun, 09 Feb 2020 09:15:03 +0000
+Message-ID: <61176.c583822810@nixpkgs.nixlore.dev>
+In-Reply-To: <61176@nixpkgs.nixlore.dev>
+References: <61176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61219
-X-GitHub-Login: Zer0-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61176#issuecomment-583822810
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Synthetica9 will you continue with this PR?
