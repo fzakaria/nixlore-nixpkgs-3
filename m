@@ -1,17 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afterburn: init at 4.6.0
-Date: Sat, 08 Feb 2020 14:07:35 +0000
-Message-ID: <68680.c583739675@nixpkgs.nixlore.dev>
-In-Reply-To: <68680@nixpkgs.nixlore.dev>
-References: <68680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Carla: properly wrap plugin programs
+Date: Sun, 09 Feb 2020 15:47:46 +0000
+Message-ID: <68795.c583859691@nixpkgs.nixlore.dev>
+In-Reply-To: <68795@nixpkgs.nixlore.dev>
+References: <68795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68680#issuecomment-583739675
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68795#issuecomment-583859691
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do we want to proceed with this?
+Bumped into the pyQt5 problem with Carla VST today.
 
-@vyp We're referring to `cargo`, the Rust package manager (as afterburn is written in Rust).
+I can confirm that this updated expression *fixes* the pyQt5 library problem. It is definitely an improvement over the current version, and this could be merged now.
+
+I could obsevre too that carla-patchbay loads carla-rack instead. Not clear whether it comes from this nix expression or the upstream project.
