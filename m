@@ -1,15 +1,17 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vvvvvv: init at 2.3-git-2020-11-22
-Date: Sun, 09 Feb 2020 08:38:07 +0000
-Message-ID: <79068.c583819875@nixpkgs.nixlore.dev>
-In-Reply-To: <79068@nixpkgs.nixlore.dev>
-References: <79068@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/scripts/update-python-libraries: cannot update babelgladeextractor
+Date: Sun, 09 Feb 2020 08:40:32 +0000
+Message-ID: <79411.c583820062@nixpkgs.nixlore.dev>
+In-Reply-To: <79411@nixpkgs.nixlore.dev>
+References: <79411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79068#issuecomment-583819875
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79411#issuecomment-583820062
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've confirmed that TerryCavanagh/VVVVVV#155 does fix the segfault.
+There are a lot of improvements possible with that script, I am not sure whether we should track them here. It's an ugly way to get most of the packages to update.
+
+By the way, you can just run `maintainers/scripts/update-python-libraries` directly, instead of using `nix run`.
