@@ -1,16 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xournalpp / xournal++ crashes at startup
-Date: Fri, 07 Feb 2020 14:28:26 +0000
-Message-ID: <63715.c583412019@nixpkgs.nixlore.dev>
-In-Reply-To: <63715@nixpkgs.nixlore.dev>
-References: <63715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldh_client
+Date: Sun, 09 Feb 2020 09:19:31 +0000
+Message-ID: <63789.c583823171@nixpkgs.nixlore.dev>
+In-Reply-To: <63789@nixpkgs.nixlore.dev>
+References: <63789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63715#issuecomment-583412019
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63789#issuecomment-583823171
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed IMO. It is very against the nix ideology to require one package to be installed for another to function.
-cc @andrew-d  @sikmir
+Nothing happening so closing.
