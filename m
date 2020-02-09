@@ -1,27 +1,26 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] testing-python: readd auto displayManager
-Date: Sun, 09 Feb 2020 21:29:11 +0000
-Message-ID: <79659.patch.88f76812f23a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] testing: fix runInMachineWithX
+Date: Sun, 09 Feb 2020 21:29:12 +0000
+Message-ID: <79659.patch.5507e09618c2@nixpkgs.nixlore.dev>
 In-Reply-To: <79659@nixpkgs.nixlore.dev>
 References: <79659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79659/commits/88f76812f23a15546ec4455a0ecb9ca735150b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79659/commits/5507e09618c2e2d4a51377d73eb77b3cb9eef01c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we import it for the runInMachineWithX
 ---
- nixos/lib/testing-python.nix | 5 ++++-
+ nixos/lib/testing.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-index 36394c594b2b..6663864f1e56 100644
---- a/nixos/lib/testing-python.nix
-+++ b/nixos/lib/testing-python.nix
-@@ -263,9 +263,12 @@ in rec {
+diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+index ae8ecd6270ce..68c18eff1d06 100644
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -246,9 +246,12 @@ in rec {
          { ... }:
          {
            inherit require;
