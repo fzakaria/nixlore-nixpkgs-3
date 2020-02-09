@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/65] libheif: 1.6.1 -> 1.6.2
-Date: Sun, 09 Feb 2020 15:42:52 +0000
-Message-ID: <79628.patch.0987b0ad2b8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/65] Merge pull request #79323 from r-ryantm/auto-update/libheif
+Date: Sun, 09 Feb 2020 15:42:53 +0000
+Message-ID: <79628.patch.025be8586868@nixpkgs.nixlore.dev>
 In-Reply-To: <79628@nixpkgs.nixlore.dev>
 References: <79628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/0987b0ad2b8a414c469e4dc731f3f8f83e608639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/025be858686817c09d4b6fb176bd12da978231ce
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libheif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
-index a6e072ef76f7..b5717034da0e 100644
---- a/pkgs/development/libraries/libheif/default.nix
-+++ b/pkgs/development/libraries/libheif/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libheif";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   outputs = [ "bin" "out" "dev" "man" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${version}";
--    sha256 = "0l3mj11lp4974kaym3aidm4wriqzls13gz22s67l6341yhsc42n6";
-+    sha256 = "0ngbzban585hsgs6fb6fkhccc91kxn1n59qvqjp8bw41l24i3nr2";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+[nixlore: commit 025be858686817c09d4b6fb176bd12da978231ce is a merge and has no patch of its own.]
