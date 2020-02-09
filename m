@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rngd: Start early during boot and encrypted swap entropy fix
-Date: Sat, 08 Feb 2020 16:56:56 +0000
-Message-ID: <71302.r355557208@nixpkgs.nixlore.dev>
-In-Reply-To: <71302@nixpkgs.nixlore.dev>
-References: <71302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dask: 2.2.0 -> 2.5.2, distributed: 2.4.0 -> 2.5.2, dask-ml: 0.11.0 -> 1.0.0, dask-jobqueue: 0.4.1 -> 0.7.0
+Date: Sun, 09 Feb 2020 09:36:00 +0000
+Message-ID: <71141.c583824562@nixpkgs.nixlore.dev>
+In-Reply-To: <71141@nixpkgs.nixlore.dev>
+References: <71141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71302#pullrequestreview-355557208
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71141#issuecomment-583824562
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Nothing happening so closing.
