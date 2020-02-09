@@ -1,15 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hll2340dw brother: added driver to cups
-Date: Sun, 09 Feb 2020 11:14:56 +0000
-Message-ID: <78560.merged.1581246896@nixpkgs.nixlore.dev>
-In-Reply-To: <78560@nixpkgs.nixlore.dev>
-References: <78560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vulkan: 1.1 -> 1.2
+Date: Sun, 09 Feb 2020 11:42:18 +0000
+Message-ID: <78746.c583835505@nixpkgs.nixlore.dev>
+In-Reply-To: <78746@nixpkgs.nixlore.dev>
+References: <78746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78560
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78746#issuecomment-583835505
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f69f31a11bf25d83465ed349e1621942a7f1cf12.
+lgtm
