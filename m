@@ -1,63 +1,58 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/65] pythonPackages.sqlalchemy: 1.3.10 -> 1.3.13
-Date: Sun, 09 Feb 2020 15:43:17 +0000
-Message-ID: <79628.patch.ec63edf6fdb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/65] python: docutils: 0.15.2 -> 0.16
+Date: Sun, 09 Feb 2020 15:43:18 +0000
+Message-ID: <79628.patch.43a0755d82e3@nixpkgs.nixlore.dev>
 In-Reply-To: <79628@nixpkgs.nixlore.dev>
 References: <79628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/ec63edf6fdb62c0a4e9f31483ba5a4f1046ead91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/43a0755d82e36530f08f57956d144c274b00c4c2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlalchemy/default.nix     | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+ .../python-modules/docutils/default.nix            | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index e77f2e0e7b2d..93a2fa233f6e 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -1,17 +1,16 @@
- { stdenv, lib, fetchPypi, buildPythonPackage, isPy3k, isPy35
- , mock
- , pysqlite
--, fetchpatch
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+index 31dd58cdf6a9..e81a502742c7 100644
+--- a/pkgs/development/python-modules/docutils/default.nix
++++ b/pkgs/development/python-modules/docutils/default.nix
+@@ -9,20 +9,18 @@
  
  buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.3.10";
-+  version = "1.3.13";
+   pname = "docutils";
+-  version = "0.15.2";
++  version = "0.16";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0f0768b5db594517e1f5e1572c73d14cf295140756431270d89496dc13d5e46c";
-+    sha256 = "64a7b71846db6423807e96820993fa12a03b89127d278290ca25c0b11ed7b4fb";
+-    sha256 = "168s5v7bff5ar9jspr6wn823q1sbn0jhnbp9clk41nl8j09fmbm2";
++    sha256 = "c2de3a60e9e7d07be26b7f2b00ca0309c207e06c100f9cc2a94931fc75a478fc";
    };
  
-   checkInputs = [
-@@ -29,20 +28,6 @@ buildPythonPackage rec {
-   disabledTests = lib.optionals isPy35 [ "exception_persistent_flush_py3k "]
-     ++ lib.optionals stdenv.isDarwin [ "MemUsageWBackendTest" "MemUsageTest" ];
+   # Only Darwin needs LANG, but we could set it in general.
+   # It's done here conditionally to prevent mass-rebuilds.
+-  checkPhase = lib.optionalString (isPy3k && stdenv.isDarwin) ''LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8" '' + (if isPy3k then ''
+-    ${python.interpreter} test3/alltests.py
+-  '' else ''
++  checkPhase = lib.optionalString (isPy3k && stdenv.isDarwin) ''LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8" '' + ''
+     ${python.interpreter} test/alltests.py
+-  '');
++  '';
  
--  patches = [
--    # Two patches for sqlite 3.30 compatibility.
--    # https://github.com/sqlalchemy/sqlalchemy/pull/4921
--    (fetchpatch {
--      url = https://github.com/sqlalchemy/sqlalchemy/commit/8b35ba54ab31aab13a34c360a31d014da1f5c809.patch;
--      sha256 = "065csr6pd7j1fjnv72wbz8s6xhydi5f161gj7nyqq86rxkh0nl0n";
--    })
--    (fetchpatch {
--      url = https://github.com/sqlalchemy/sqlalchemy/commit/e18534a9045786efdaf4963515222838c62e0300.patch;
--      sha256 = "0bwfwp5gmgg12qilvwdd2a5xi76bllzzapb23ybh1k34c5pla195";
--    })
+   # Create symlinks lacking a ".py" suffix, many programs depend on these names
+   postFixup = ''
+@@ -31,10 +29,6 @@ buildPythonPackage rec {
+     done
+   '';
+ 
+-  # Four tests are broken with 3.8.
+-  # test_writers.test_odt.DocutilsOdtTestCase
+-  doCheck = !isPy38;
 -
--  ];
--
-   meta = with lib; {
-     homepage = http://www.sqlalchemy.org/;
-     description = "A Python SQL toolkit and Object Relational Mapper";
+   meta = {
+     description = "Docutils -- Python Documentation Utilities";
+     homepage = http://docutils.sourceforge.net/;
