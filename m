@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add an option to suppress system units
-Date: Sun, 09 Feb 2020 12:37:54 +0000
-Message-ID: <59827.c583840395@nixpkgs.nixlore.dev>
-In-Reply-To: <59827@nixpkgs.nixlore.dev>
-References: <59827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fetcher improvements
+Date: Sun, 09 Feb 2020 12:44:12 +0000
+Message-ID: <59858.closed.1581252252@nixpkgs.nixlore.dev>
+In-Reply-To: <59858@nixpkgs.nixlore.dev>
+References: <59858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59827#issuecomment-583840395
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59858
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed without merging.
