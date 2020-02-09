@@ -1,15 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Sun, 09 Feb 2020 11:34:49 +0000
-Message-ID: <77578.c583834778@nixpkgs.nixlore.dev>
-In-Reply-To: <77578@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez-alsa: 1.4.0 -> 2.0.0
+Date: Sun, 09 Feb 2020 12:42:59 +0000
+Message-ID: <77635.merged.1581252179@nixpkgs.nixlore.dev>
+In-Reply-To: <77635@nixpkgs.nixlore.dev>
+References: <77635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-583834778
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77635
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed it - http-01 validation was running before nginx was started. :) This is ready for review again
+Merged into master as ccaad56a32c6e1c1917422c5972089ecd5292dd9.
