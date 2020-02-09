@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libexif: add patch for CVE-2019-9278
-Date: Sun, 09 Feb 2020 18:20:21 +0000
-Message-ID: <79639.merged.1581272421@nixpkgs.nixlore.dev>
-In-Reply-To: <79639@nixpkgs.nixlore.dev>
-References: <79639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: consistent formatting on python manual section
+Date: Sun, 09 Feb 2020 18:20:39 +0000
+Message-ID: <79631.c583876351@nixpkgs.nixlore.dev>
+In-Reply-To: <79631@nixpkgs.nixlore.dev>
+References: <79631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79639
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79631#issuecomment-583876351
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db8434a6945561fc94284f1e8fc5c2baac298f9b.
+@bhipple can you add some rules to the `.editorconfig` matching the changes you did here?
