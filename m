@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sslmate: 1.7.0 -> 1.7.1
-Date: Sun, 09 Feb 2020 09:01:31 +0000
-Message-ID: <79232.merged.1581238891@nixpkgs.nixlore.dev>
-In-Reply-To: <79232@nixpkgs.nixlore.dev>
-References: <79232@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/17]_flatpak:_1.4.2_=E2=86=92_1.6.1?=
+Date: Sun, 09 Feb 2020 09:08:39 +0000
+Message-ID: <79416.c583822298@nixpkgs.nixlore.dev>
+In-Reply-To: <79416@nixpkgs.nixlore.dev>
+References: <79416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79232
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416#issuecomment-583822298
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7daa7310bd131a84afbaf4d223aa21c14902781c.
+Turns out it was picking up the triggers from the system service :woman_facepalming: Now ostree and flatpak tests pass in my profile, trying installed tests. Marked the xdg-desktop-portal as broken since there is too many patches needed.
