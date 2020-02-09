@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smtube: 19.6.0 -> 20.1.0
-Date: Sun, 09 Feb 2020 08:59:17 +0000
-Message-ID: <78851.merged.1581238757@nixpkgs.nixlore.dev>
-In-Reply-To: <78851@nixpkgs.nixlore.dev>
-References: <78851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hll2340dw brother: added driver to cups
+Date: Sun, 09 Feb 2020 11:14:56 +0000
+Message-ID: <78560.merged.1581246896@nixpkgs.nixlore.dev>
+In-Reply-To: <78560@nixpkgs.nixlore.dev>
+References: <78560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78851
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78560
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3302d37632032300d2524290412951e3e47b5d2.
+Merged into master as f69f31a11bf25d83465ed349e1621942a7f1cf12.
