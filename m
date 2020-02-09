@@ -1,31 +1,40 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twinkle: patch manual link since old domain got re-used
-Date: Sun, 09 Feb 2020 01:23:30 +0000
-Message-ID: <79579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twinkle: patch manual link since old domain got re-used
+Date: Sun, 09 Feb 2020 01:23:31 +0000
+Message-ID: <79579.patch.b7e12a3ed246@nixpkgs.nixlore.dev>
+In-Reply-To: <79579@nixpkgs.nixlore.dev>
+References: <79579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79579/commits/b7e12a3ed24672aefb14bcd384afdd6e1e37cc84
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79579
-base-commit: 59e3cc9b165467cff3de8ec6f0336e57731bbbce
+ .../networking/instant-messengers/twinkle/default.nix     | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/twinkle/default.nix b/pkgs/applications/networking/instant-messengers/twinkle/default.nix
+index 0378f50a9c00..b6f0b87dc848 100644
+--- a/pkgs/applications/networking/instant-messengers/twinkle/default.nix
++++ b/pkgs/applications/networking/instant-messengers/twinkle/default.nix
+@@ -47,10 +47,16 @@ mkDerivation rec {
+   ];
+ 
+   patches = [
+-    (fetchurl { # https://github.com/LubosD/twinkle/pull/152 patch for bcg729 1.0.2+
++    # patch for bcg729 1.0.2+
++    (fetchurl { # https://github.com/LubosD/twinkle/pull/152
+       url = "https://github.com/LubosD/twinkle/compare/05082ae12051821b1d969e6672d9e4e5afe1bc07...7a6c533cda387652b5b4cb2a867be1a18585890c.patch";
+       sha256 = "39fc6cef3e88cfca8db44612b2d082fb618027b0f99509138d3c0d2777a494c2";
+     })
++    # patch manual link to not link to old url, which now points to NSFW page
++    (fetchurl { # https://github.com/LubosD/twinkle/commit/05082ae12051821b1d969e6672d9e4e5afe1bc07
++      url = "https://github.com/LubosD/twinkle/commit/05082ae12051821b1d969e6672d9e4e5afe1bc07.diff";
++      sha256 = "1iamragr9wp2vczsnp6n261fpr1ai2nc2abp0228jlar9zafksw0";
++    })
+   ];
+ 
+   nativeBuildInputs = [
