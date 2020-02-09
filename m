@@ -1,36 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.sphinxcontrib-tikz: 0.4.6 -> 0.4.8
-Date: Sun, 09 Feb 2020 15:43:36 +0000
-Message-ID: <79629.patch.ca3d23304e25@nixpkgs.nixlore.dev>
-In-Reply-To: <79629@nixpkgs.nixlore.dev>
-References: <79629@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/65] pythonPackages.django_appconf: backport support for django-2.2
+Date: Sun, 09 Feb 2020 15:43:37 +0000
+Message-ID: <79628.patch.5cecdbf83402@nixpkgs.nixlore.dev>
+In-Reply-To: <79628@nixpkgs.nixlore.dev>
+References: <79628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79629/commits/ca3d23304e2514d6f5f019686d1d413d451ab31a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/5cecdbf83402a1a8de1b2243d5a934486784a435
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/sphinxcontrib-tikz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django_appconf/default.nix          | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix b/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
-index 15585679a293..747fa1cb2434 100644
---- a/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
-@@ -9,11 +9,11 @@
- 
+diff --git a/pkgs/development/python-modules/django_appconf/default.nix b/pkgs/development/python-modules/django_appconf/default.nix
+index 67345cd8d6af..0d077b4f268d 100644
+--- a/pkgs/development/python-modules/django_appconf/default.nix
++++ b/pkgs/development/python-modules/django_appconf/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, six, django }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, six, django, fetchpatch }:
  buildPythonPackage rec {
-   pname = "sphinxcontrib-tikz";
--  version = "0.4.6";
-+  version = "0.4.8";
+   pname = "django-appconf";
+   version = "1.0.3";
+@@ -12,6 +12,14 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4f362b11e3c2bd17d5f0f07fec03917c16fc5bbcda6fe31ee137c547ed6b03a3";
-+    sha256 = "1rvm0l40iz1z03d09irkqdwzi9gs6pn0203hylaqbix5c7gabwhy";
-   };
+   propagatedBuildInputs = [ six django ];
  
-   patches = [
++  patches = [
++    (fetchpatch {
++      name = "backport_django_2_2.patch";
++      url = "https://github.com/django-compressor/django-appconf/commit/1526a842ee084b791aa66c931b3822091a442853.patch";
++      sha256 = "1vl2s6vlf15089s8p4c3g4d5iqm8jva66bdw683r8440f80ixgmw";
++    })
++  ];
++
+   checkPhase = ''
+     # prove we're running tests against installed package, not build dir
+     rm -r appconf
