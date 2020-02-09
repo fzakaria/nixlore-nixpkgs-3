@@ -1,27 +1,17 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
-Date: Sun, 09 Feb 2020 18:43:41 +0000
-Message-ID: <77578.rc376805572@nixpkgs.nixlore.dev>
-In-Reply-To: <77578.rc376795832@nixpkgs.nixlore.dev>
-References: <77578@nixpkgs.nixlore.dev> <77578.rc376795832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS/auto-upgrade: offer the possibility to define a reboot window during which the system may be automatically rebooted
+Date: Sun, 09 Feb 2020 22:46:25 +0000
+Message-ID: <77622.r355640179@nixpkgs.nixlore.dev>
+In-Reply-To: <77622@nixpkgs.nixlore.dev>
+References: <77622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#discussion_r376805572
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#pullrequestreview-355640179
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-> @@ -79,15 +108,48 @@ in import ./make-test-python.nix {
-> [...]
-> +            group = config.services.nginx.group;
-> +          };
-> +          systemd.targets."acme-finished-example.com" = {};
-> +          systemd.services."acme-example.com" = {
-> +            wants = [ "acme-finished-example.com.target" ];
-> +            before = [ "acme-finished-example.com.target" "nginx.service" ];
-> +            wantedBy = [ "nginx.service" ];
-> +          };
+Changes requested.
 
-No it was for the HTTP-01 challenge certs, aka the ones using `enableACME`
+This doesn't show correct behavior when the time span goes through midnight. E.g. with `lower = "23:00"`, `upper = "02:00"` and let's say it runs on Tuesday 01:00, then the condition makes it only reboot if "Tuesday 01:00 is before Tuesday 02:00 and after Tuesday 23:00", which won't be the case.
