@@ -1,36 +1,26 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] testing: fix runInMachineWithX
-Date: Sun, 09 Feb 2020 21:29:12 +0000
-Message-ID: <79659.patch.5507e09618c2@nixpkgs.nixlore.dev>
-In-Reply-To: <79659@nixpkgs.nixlore.dev>
-References: <79659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.uproot: 3.11.1 -> 3.11.2
+Date: Sun, 09 Feb 2020 21:35:02 +0000
+Message-ID: <79649.r355635314@nixpkgs.nixlore.dev>
+In-Reply-To: <79649@nixpkgs.nixlore.dev>
+References: <79649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79659/commits/5507e09618c2e2d4a51377d73eb77b3cb9eef01c
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79649#pullrequestreview-355635314
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/testing.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
-index ae8ecd6270ce..68c18eff1d06 100644
---- a/nixos/lib/testing.nix
-+++ b/nixos/lib/testing.nix
-@@ -246,9 +246,12 @@ in rec {
-         { ... }:
-         {
-           inherit require;
-+          imports = [
-+            ../tests/common/auto.nix
-+          ];
-           virtualisation.memorySize = 1024;
-           services.xserver.enable = true;
--          services.xserver.displayManager.auto.enable = true;
-+          test-support.displayManager.auto.enable = true;
-           services.xserver.displayManager.defaultSession = "none+icewm";
-           services.xserver.windowManager.icewm.enable = true;
-         };
+LGTM
+
+```
+[4 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/79649
+3 package built:
+python27Packages.uproot python37Packages.uproot python38Packages.uproot
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
