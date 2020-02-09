@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnscrypt-proxy2: 2.0.15 -> 2.0.17, add NixOS module
-Date: Sun, 26 Jan 2020 23:29:19 +0000
-Message-ID: <48289.closed.1580081359@nixpkgs.nixlore.dev>
-In-Reply-To: <48289@nixpkgs.nixlore.dev>
-References: <48289@nixpkgs.nixlore.dev>
+Subject: Re: conkeror doesn't work
+Date: Sun, 09 Feb 2020 07:43:39 +0000
+Message-ID: <48285.closed.1581234219@nixpkgs.nixlore.dev>
+In-Reply-To: <48285@nixpkgs.nixlore.dev>
+References: <48285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48285
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
