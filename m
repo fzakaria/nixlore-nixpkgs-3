@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "doshitan" <doshitan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to get $buildPhase from a sub-shell of nix-shell
-Date: Sun, 12 Jan 2020 18:19:54 +0000
-Message-ID: <43405.closed.1578853194@nixpkgs.nixlore.dev>
-In-Reply-To: <43405@nixpkgs.nixlore.dev>
-References: <43405@nixpkgs.nixlore.dev>
+Subject: Re: Port nixos/dnscrypt-proxy to dnscrypt-proxy2
+Date: Sun, 09 Feb 2020 17:59:56 +0000
+Message-ID: <43298.c583874235@nixpkgs.nixlore.dev>
+In-Reply-To: <43298@nixpkgs.nixlore.dev>
+References: <43298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43405
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43298#issuecomment-583874235
+X-GitHub-Login: doshitan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This looks to have been resolved by https://github.com/NixOS/nixpkgs/pull/78543.
