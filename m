@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera: 66.0.3515.36 -> 66.0.3515.72
-Date: Sun, 09 Feb 2020 02:48:25 +0000
-Message-ID: <79580.patch.556bc2832679@nixpkgs.nixlore.dev>
-In-Reply-To: <79580@nixpkgs.nixlore.dev>
-References: <79580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchzip, fetchgit: cleanup handling of optional features and whitespace
+Date: Sun, 09 Feb 2020 02:52:22 +0000
+Message-ID: <79581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79580/commits/556bc2832679acc261c2e5bed06414473e74cd40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79581
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No intended functional difference, just trying to polish to make this easier to
+extend and more aligned with other nix conventions.
 
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index b92c3d58741a..f5eea57b483d 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -47,11 +47,11 @@ let
- in stdenv.mkDerivation rec {
- 
-   pname = "opera";
--  version = "66.0.3515.36";
-+  version = "66.0.3515.72";
- 
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    sha256 = "1kmd8dxdid593a98a13n8k22hi1whvichda6qam2bqcz99rsczdd";
-+    sha256 = "1mw4sfjf9ijbgghkbkg45b6kzbd0qa0mxb88ajrjnxf4g26brhra";
-   };
- 
-   unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79581
+base-commit: 8396961c9cc67d0a12c0bcf475de77d9a849fd7b
