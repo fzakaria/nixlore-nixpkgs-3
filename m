@@ -1,15 +1,25 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verifast: 18.02 -> 19.12
-Date: Sun, 09 Feb 2020 20:29:32 +0000
-Message-ID: <79476.merged.1581280172@nixpkgs.nixlore.dev>
-In-Reply-To: <79476@nixpkgs.nixlore.dev>
-References: <79476@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/17]_flatpak:_1.4.2_=E2=86=92_1.6.1?=
+Date: Sun, 09 Feb 2020 20:29:41 +0000
+Message-ID: <79416.rc376812778@nixpkgs.nixlore.dev>
+In-Reply-To: <79416.patch.0f76b3c61dac@nixpkgs.nixlore.dev>
+References: <79416@nixpkgs.nixlore.dev> <79416.patch.0f76b3c61dac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79476
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416#discussion_r376812778
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d4fd7f5f28f4edb930555b642b378f2ef77c680.
+> diff --git a/pkgs/development/libraries/xdg-dbus-proxy/default.nix b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
+> @@ -22,7 +41,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with stdenv.lib; {
+>      description = "DBus proxy for Flatpak and others";
+> -    homepage = https://flatpak.org/;
+> +    homepage = "https://flatpak.org/";
+
+```suggestion
+    homepage = "https://github.com/flatpak/xdg-dbus-proxy";
+```
