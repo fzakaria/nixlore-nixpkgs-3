@@ -1,22 +1,33 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dwarf-fortress-packages.dwarf-fortress_0_47_02: init
-Date: Sun, 09 Feb 2020 21:26:37 +0000
-Message-ID: <79630.rc376816855@nixpkgs.nixlore.dev>
-In-Reply-To: <79630.rc376816633@nixpkgs.nixlore.dev>
-References: <79630@nixpkgs.nixlore.dev> <79630.rc376816633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] testing: fix runInMachineWithX/runInMachine
+Date: Sun, 09 Feb 2020 21:29:09 +0000
+Message-ID: <79659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79630#discussion_r376816855
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79659
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/unfuck.nix b/pkgs/games/dwarf-fortress/unfuck.nix
-> @@ -33,6 +33,10 @@ let
->        sha256 = "1kszkb1d1vll8p04ja41nangsaxb5lv4p3xh2jhmsmipfixw7nvz";
->      };
->      "0.47.01" = {
-> +      unfuckrelease = "0.47.01";
+###### Motivation for this change
+This is for both the python and perl driver.
+The both shared the same breakage from https://github.com/NixOS/nixpkgs/commit/c95612a5a2d4bd93011c042066c6c3deacfd436d, and the python driver had unported testing scripts for these functions.
 
-Aha!! Good catch, on my phone right now but I'll confirm tonight.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79659
+base-commit: d12524fd51285917f741b7b20233fdfdb7ca6c00
