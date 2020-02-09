@@ -1,10 +1,12 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-combined: readd keymap tests
-Date: Sun, 09 Feb 2020 21:01:26 +0000
-Message-ID: <79656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-combined: readd keymap tests
+Date: Sun, 09 Feb 2020 21:01:27 +0000
+Message-ID: <79656.patch.bf4918137364@nixpkgs.nixlore.dev>
+In-Reply-To: <79656@nixpkgs.nixlore.dev>
+References: <79656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79656/commits/bf49181373643d3e2df1a06cb6e1efde1a2dec3e
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,32 @@ I restricted them from bulding on aarch64-linux because
 there's still issues there.
 
 [0]: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.keymap.dvorak.x86_64-linux/all
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79656
-base-commit: c10ecb9372de74094798d59e92844b2c0681d9a5
+ nixos/release-combined.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index b46731863cab..641699818769 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -95,14 +95,12 @@ in rec {
+         (all nixos.tests.env)
+         (all nixos.tests.ipv6)
+         (all nixos.tests.i3wm)
+-        # 2018-06-06: keymap tests temporarily removed from tested job
+-        # since non-deterministic failure are blocking the channel (#41538)
+-        #(all nixos.tests.keymap.azerty)
+-        #(all nixos.tests.keymap.colemak)
+-        #(all nixos.tests.keymap.dvorak)
+-        #(all nixos.tests.keymap.dvp)
+-        #(all nixos.tests.keymap.neo)
+-        #(all nixos.tests.keymap.qwertz)
++        (except ["aarch64-linux"] nixos.tests.keymap.azerty)
++        (except ["aarch64-linux"] nixos.tests.keymap.colemak)
++        (except ["aarch64-linux"] nixos.tests.keymap.dvorak)
++        (except ["aarch64-linux"] nixos.tests.keymap.dvp)
++        (except ["aarch64-linux"] nixos.tests.keymap.neo)
++        (except ["aarch64-linux"] nixos.tests.keymap.qwertz)
+         (all nixos.tests.plasma5)
+         (all nixos.tests.lightdm)
+         (all nixos.tests.login)
