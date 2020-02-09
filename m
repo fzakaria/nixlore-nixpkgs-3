@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python virtualenv not working because of sys.prefix mismatch
-Date: Sat, 08 Feb 2020 05:47:28 +0000
-Message-ID: <66366.c583705900@nixpkgs.nixlore.dev>
-In-Reply-To: <66366@nixpkgs.nixlore.dev>
-References: <66366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-anymail: init at 6.1.0
+Date: Sun, 09 Feb 2020 09:26:45 +0000
+Message-ID: <66350.merged.1581240405@nixpkgs.nixlore.dev>
+In-Reply-To: <66350@nixpkgs.nixlore.dev>
+References: <66350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-583705900
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66350
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use bash, and haven't encountered an issue, but i also just use `python3 -m venv` instead of the package.
+Merged into master as 9c8716af6892b22d1772d037275bcb4d97afd283.
