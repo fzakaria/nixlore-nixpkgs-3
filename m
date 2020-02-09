@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldpd: 1.0.4 -> 1.0.5
-Date: Sun, 09 Feb 2020 12:13:19 +0000
-Message-ID: <79546.merged.1581250399@nixpkgs.nixlore.dev>
-In-Reply-To: <79546@nixpkgs.nixlore.dev>
-References: <79546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zoneminder: 1.32.3 -> 1.34.3
+Date: Sun, 09 Feb 2020 12:31:56 +0000
+Message-ID: <79488.c583839813@nixpkgs.nixlore.dev>
+In-Reply-To: <79488@nixpkgs.nixlore.dev>
+References: <79488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79546
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79488#issuecomment-583839813
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4ec5044daff78b1fe55f71f082cc9f495fd51b.
+@danielfullmer can we run `zmupdate.pl` on every service start so the user doesn't have to? Or do we add notes somewhere mentioning this?
