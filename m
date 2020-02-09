@@ -1,84 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uw-ttyp0: split outputs in out and otb
-Date: Sun, 09 Feb 2020 16:49:40 +0000
-Message-ID: <79633.patch.c412f11cc825@nixpkgs.nixlore.dev>
-In-Reply-To: <79633@nixpkgs.nixlore.dev>
-References: <79633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Upgrade brave 1.1.23 to 1.3.113
+Date: Sun, 09 Feb 2020 16:52:51 +0000
+Message-ID: <79634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79633/commits/c412f11cc8253fde661d450ed3c3e47ee4f90567
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79634
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/uw-ttyp0/default.nix | 32 ++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+###### Motivation for this change
+I wanted the latest version of brave and thought that the community would benifit as well
 
-diff --git a/pkgs/data/fonts/uw-ttyp0/default.nix b/pkgs/data/fonts/uw-ttyp0/default.nix
-index eae820fb0d11..1d63b3fa54c8 100644
---- a/pkgs/data/fonts/uw-ttyp0/default.nix
-+++ b/pkgs/data/fonts/uw-ttyp0/default.nix
-@@ -19,10 +19,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ perl bdftopcf bdf2psf fonttosfnt mkfontdir ];
- 
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash     = "0hzhaakbbcnz5ksi5p8mavw9578rsqlqadkrirrkhfnyqqlrii4j";
--
-   # configure sizes, encodings and variants
-   preConfigure =
-     (if targetsDat == null
-@@ -45,7 +41,7 @@ stdenv.mkDerivation rec {
-       else ''cp "${variantsDat}" VARIANTS.dat'');
- 
-   postBuild = ''
--    # convert bdf to psf and otb fonts
-+    # convert bdf fonts to psf
-     build=$(pwd)
-     mkdir {psf,otb}
-     cd ${bdf2psf}/share/bdf2psf
-@@ -55,19 +51,37 @@ stdenv.mkDerivation rec {
-         --fb "$i" standard.equivalents \
-         ascii.set+useful.set+linux.set 512 \
-         "$build/psf/$name.psf"
-+    done
-+    cd -
-+
-+    # convert unicode bdf fonts to otb
-+    for i in $build/genbdf/*-uni.bdf; do
-+      name="$(basename $i .bdf)"
-       fonttosfnt -v -o "$build/otb/$name.otb" "$i"
-     done
--    cd $build
-   '';
- 
-   postInstall = ''
-     # install psf fonts
-     fontDir="$out/share/consolefonts"
--    mkdir -p "$fontDir"
--    mv -t "$fontDir" psf/*.psf
--    mv -t "$out/share/fonts/X11/misc" otb/*.otb
-+    install -m 644 -D psf/*.psf -t "$fontDir"
-+
-+    # install otb fonts
-+    fontDir="$otb/share/fonts/X11/misc"
-+    install -m 644 -D otb/*.otb -t "$fontDir"
-+    mkfontdir "$fontDir"
-+  '';
-+
-+  # Nix with multiple outputs adds several flags
-+  # that the ./configure script doesn't understand.
-+  configurePhase = ''
-+    runHook preConfigure
-+    ./configure --prefix="$out"
-+    runHook postConfigure
-   '';
- 
-+  outputs = [ "out" "otb" ];
-+
-   meta = with stdenv.lib; {
-     description = "Monospace bitmap screen fonts for X11";
-     homepage = https://people.mpi-inf.mpg.de/~uwe/misc/uw-ttyp0/;
+###### Things done
+Changed the version to the latest stable version available today, changed the checksum to
+match the checksum of the new deb.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79634
+base-commit: 50273a1e837cc381b34d788b4d7d384a7c5fff32
