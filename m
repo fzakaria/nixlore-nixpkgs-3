@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylightning: init at 0.0.7.3
-Date: Sun, 09 Feb 2020 09:32:01 +0000
-Message-ID: <68311.c583824185@nixpkgs.nixlore.dev>
-In-Reply-To: <68311@nixpkgs.nixlore.dev>
-References: <68311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libphonenumber: 8.9.9 -> 8.10.17
+Date: Sun, 09 Feb 2020 19:03:31 +0000
+Message-ID: <68067.c583880717@nixpkgs.nixlore.dev>
+In-Reply-To: <68067@nixpkgs.nixlore.dev>
+References: <68067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68311#issuecomment-583824185
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68067#issuecomment-583880717
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.pylightning
+We've got 8.10.20 since ##70496, even with the additional proposed changes.
