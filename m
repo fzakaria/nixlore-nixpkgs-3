@@ -1,51 +1,30 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/65] pythonPackages.django-sesame: fix build
-Date: Sun, 09 Feb 2020 15:43:41 +0000
-Message-ID: <79628.patch.862688a30128@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/65] rubyPackages: alias to rubyPackages_2_6
+Date: Sun, 09 Feb 2020 15:43:42 +0000
+Message-ID: <79628.patch.659579c6af2c@nixpkgs.nixlore.dev>
 In-Reply-To: <79628@nixpkgs.nixlore.dev>
 References: <79628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/862688a30128c29577c710bbff858780e92ea2d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/659579c6af2cca99ebe31fc2b2a326576ee2f646
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-sesame/default.nix       | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/django-sesame/default.nix b/pkgs/development/python-modules/django-sesame/default.nix
-index e7de9c824a1f..cdf737061ba9 100644
---- a/pkgs/development/python-modules/django-sesame/default.nix
-+++ b/pkgs/development/python-modules/django-sesame/default.nix
-@@ -1,21 +1,21 @@
--{ lib, buildPythonPackage, fetchPypi
-+{ lib, buildPythonPackage, fetchFromGitHub
- , django }:
- 
- buildPythonPackage rec {
-   pname = "django-sesame";
-   version = "1.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "e68bad4a6ef44322380f1f01d009f9d3cb55d1ffef0b669574b511db5ab0c6c0";
-+  src = fetchFromGitHub {
-+    owner = "aaugustin";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0k8s44zn2jmasp0w064vrx685fn4pbmdfx8qmhkab1hd5ys6pi44";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7adcc3c99c09..08494a9ca315 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9454,6 +9454,7 @@ in
    };
  
-   checkInputs = [ django ];
+   ruby = ruby_2_6;
++  rubyPackages = rubyPackages_2_6;
  
-   checkPhase = ''
--    PYTHONPATH="$(pwd):$PYTHONPATH" \
--    DJANGO_SETTINGS_MODULE=sesame.test_settings \
--      django-admin test sesame
-+    make test
-   '';
- 
-   meta = with lib; {
+   rubyPackages_2_4 = recurseIntoAttrs ruby_2_4.gems;
+   rubyPackages_2_5 = recurseIntoAttrs ruby_2_5.gems;
