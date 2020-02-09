@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeFontsCache: Fix cross-compilation, use nativeBuildInputs
-Date: Sat, 08 Feb 2020 17:55:29 +0000
-Message-ID: <73344.c583760699@nixpkgs.nixlore.dev>
-In-Reply-To: <73344@nixpkgs.nixlore.dev>
-References: <73344@nixpkgs.nixlore.dev>
+Subject: Re: KDE print manager fails to build
+Date: Sun, 09 Feb 2020 21:15:42 +0000
+Message-ID: <73334.c583894267@nixpkgs.nixlore.dev>
+In-Reply-To: <73334@nixpkgs.nixlore.dev>
+References: <73334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73344#issuecomment-583760699
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73334#issuecomment-583894267
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something about `nativeBuildInputs` splicing being a derivation+callPackage thing, that is hurting us in the nixos module?
+This builds now and I believe kdeApplications will/has an update that should make the work around unneeded.
