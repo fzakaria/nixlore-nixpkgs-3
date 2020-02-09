@@ -1,37 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/65] modemmanager: 1.12.2 -> 1.12.4
-Date: Sun, 09 Feb 2020 15:43:06 +0000
-Message-ID: <79628.patch.0f5a51d3c247@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/65] nspr: 4.24 -> 4.25
+Date: Sun, 09 Feb 2020 15:43:07 +0000
+Message-ID: <79628.patch.75a3405046f5@nixpkgs.nixlore.dev>
 In-Reply-To: <79628@nixpkgs.nixlore.dev>
 References: <79628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/0f5a51d3c247480f16c469dc96060bcb80efd288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79628/commits/75a3405046f5f094477427beca64cf7fd449f3b1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/modem-manager/default.nix | 4 ++--
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 8d173997d712..70107d2c74da 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 44195ce325ba..5733fd41d6a4 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -2,7 +2,7 @@
+ , CoreServices ? null
+ , buildPackages }:
  
- stdenv.mkDerivation rec {
-   pname = "modem-manager";
--  version = "1.12.2";
-+  version = "1.12.4";
+-let version = "4.24"; in
++let version = "4.25"; in
  
-   package = "ModemManager";
+ stdenv.mkDerivation {
+   pname = "nspr";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+ 
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
--    sha256 = "1si5bnm0d3b5ccpgj7xakl7pgy9mypm8ds6xgj1q0rzds2yx4xjg";
-+    sha256 = "0nx9b6wfz2r29gb3wgsi5vflycibfhnij5wvc068s6hcbrsn2bc5";
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "1l0ksiny032jijgk0g76wf0kiq673i01izj7jrs2h5d1yq6rm9ch";
++    sha256 = "0mjjk2b7ika3v4y99cnaqz3z1iq1a50r1psn9i3s87gr46z0khqb";
    };
  
-   nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
+   patches = [
