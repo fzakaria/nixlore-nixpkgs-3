@@ -1,22 +1,15 @@
-From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails, when xserver.videoDrivers is set to [ "amdgpu-pro" ]
-Date: Sat, 08 Feb 2020 20:05:45 +0000
-Message-ID: <78031.c583771779@nixpkgs.nixlore.dev>
-In-Reply-To: <78031@nixpkgs.nixlore.dev>
-References: <78031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
+Date: Sun, 09 Feb 2020 02:11:33 +0000
+Message-ID: <77578.c583796556@nixpkgs.nixlore.dev>
+In-Reply-To: <77578@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78031#issuecomment-583771779
-X-GitHub-Login: DieGoldeneEnte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-583796556
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't debug this, because I need a newer kernel than amdgpu-pro supports :/ (I will look into that, but that is not a high priority for me at the moment)
-At the moment the newest release of amdgpu-pro seems to require something around kernel 4.16 (I could only find the supported Distributions), the build using 5.4 failed for me, but I can't say I fully understand the video-driver setup.
-
-Maybe @corngood could take a look at it? The main problem in this issue is the xorg-version expected by amdgpu-pro (as set in the package) and the xorg version in nixpkgs.
-
-There also is a new version [19.50](https://www.amd.com/en/support/kb/release-notes/rn-rad-lin-19-50-unified).
-
-If someone gets it working on a newer kernel I would gladly help testing.
+Ok it was super difficult to figure out, but I got the DNS-01 challenge test working. However in doing this I've somehow broken the test for b.example.com and I'm not sure how. Would someone else be able to take a look at it(@arianvp)?
