@@ -1,15 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.postcss-cli: init at 7.1.0
-Date: Sun, 09 Feb 2020 04:48:06 +0000
-Message-ID: <68171.c583804556@nixpkgs.nixlore.dev>
-In-Reply-To: <68171@nixpkgs.nixlore.dev>
-References: <68171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylightning: init at 0.0.7.3
+Date: Sun, 09 Feb 2020 09:32:01 +0000
+Message-ID: <68311.c583824185@nixpkgs.nixlore.dev>
+In-Reply-To: <68311@nixpkgs.nixlore.dev>
+References: <68311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68171#issuecomment-583804556
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68311#issuecomment-583824185
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to master
+@GrahamcOfBorg build python3.pkgs.pylightning
