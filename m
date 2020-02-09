@@ -1,15 +1,32 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dwarf-fortress-packages.dwarf-fortress_0_47_02: init
-Date: Sun, 09 Feb 2020 16:42:04 +0000
-Message-ID: <79630.c583866265@nixpkgs.nixlore.dev>
-In-Reply-To: <79630@nixpkgs.nixlore.dev>
-References: <79630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uw-ttyp0: split outputs in out and otb
+Date: Sun, 09 Feb 2020 16:49:39 +0000
+Message-ID: <79633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79630#issuecomment-583866265
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79633
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I might have missed something with unfuck, but not quite sure what.
+###### Motivation for this change
+Issue #75160
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested fonts are working in X11 and GTK application
+- [x] Tested compilation of all pkgs that depend on this change using
+- [x] Tested execution of all binary files (none)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79633
+base-commit: 95f735008a4d3a1a82af58cd76e1667b8e28cae5
