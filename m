@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python27Packages.nwdiag: 1.0.4 -> 2.0.0
-Date: Sun, 09 Feb 2020 20:55:57 +0000
-Message-ID: <79654.c583892225@nixpkgs.nixlore.dev>
-In-Reply-To: <79654@nixpkgs.nixlore.dev>
-References: <79654@nixpkgs.nixlore.dev>
+Subject: Re: xfce+xmonad no longer an available option in NixOS
+Date: Sun, 09 Feb 2020 20:56:37 +0000
+Message-ID: <79655.c583892301@nixpkgs.nixlore.dev>
+In-Reply-To: <79655@nixpkgs.nixlore.dev>
+References: <79655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79654#issuecomment-583892225
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79655#issuecomment-583892301
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build asciidoc-full-with-plugins nwdiag python27Packages.nwdiag python38Packages.nwdiag
+I believe this was fixed in https://github.com/NixOS/nixpkgs/commit/5e307dc68d9ba72a056543fb0b9b9b8772515313
