@@ -1,33 +1,31 @@
 From: "chamatht" <chamatht@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] calibre: add missing dependency
-Date: Sun, 09 Feb 2020 10:03:22 +0000
-Message-ID: <79608.patch.1c762a517665@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calibre: replace pyqt5_with_qtwebkit with pyqt5
+Date: Sun, 09 Feb 2020 10:03:23 +0000
+Message-ID: <79608.patch.bb8366587c04@nixpkgs.nixlore.dev>
 In-Reply-To: <79608@nixpkgs.nixlore.dev>
 References: <79608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79608/commits/1c762a5176657e7c2ea4108059bf6ccdabeac4b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79608/commits/bb8366587c0467d4f31d7c8c1bba1dc3d1afe7d8
 X-GitHub-Login: chamatht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds pyqtwebengine.
-Without pyqtwebengine, viewing ebooks yeild the error
- "ImportError: No module named QtWebEngineCore".
 ---
- pkgs/applications/misc/calibre/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/misc/calibre/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index fd86f21dff0d..fae0588e084b 100644
+index fae0588e084b..fc7575ea92ce 100644
 --- a/pkgs/applications/misc/calibre/default.nix
 +++ b/pkgs/applications/misc/calibre/default.nix
-@@ -99,6 +99,7 @@ mkDerivation rec {
+@@ -93,7 +93,7 @@ mkDerivation rec {
+       netifaces
+       pillow
+       python
+-      pyqt5_with_qtwebkit
++      pyqt5
+       sip
+       regex
        msgpack
-       beautifulsoup4
-       html2text
-+      pyqtwebengine
-       # the following are distributed with calibre, but we use upstream instead
-       odfpy
-     ]
