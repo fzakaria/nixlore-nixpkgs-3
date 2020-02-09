@@ -1,62 +1,68 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] guile-ssh: init at 0.12.0
-Date: Sun, 09 Feb 2020 19:40:03 +0000
-Message-ID: <79650.patch.064bb8a4bfae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] guile-gcrypt: init at 0.2.1
+Date: Sun, 09 Feb 2020 19:40:04 +0000
+Message-ID: <79650.patch.6ba2a549024d@nixpkgs.nixlore.dev>
 In-Reply-To: <79650@nixpkgs.nixlore.dev>
 References: <79650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79650/commits/064bb8a4bfae482da50c155e6238c37a3ba2fbf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79650/commits/6ba2a549024d80d40b3708fb9fc6a69ac33c4e04
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-ssh/default.nix       | 23 +++++++++++++++++++
+ .../guile-modules/guile-gcrypt/default.nix    | 29 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/guile-modules/guile-ssh/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/guile-modules/guile-gcrypt/default.nix
 
-diff --git a/pkgs/development/guile-modules/guile-ssh/default.nix b/pkgs/development/guile-modules/guile-ssh/default.nix
+diff --git a/pkgs/development/guile-modules/guile-gcrypt/default.nix b/pkgs/development/guile-modules/guile-gcrypt/default.nix
 new file mode 100644
-index 000000000000..de05fecdb1b8
+index 000000000000..69bf5d42a65a
 --- /dev/null
-+++ b/pkgs/development/guile-modules/guile-ssh/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkgconfig, which, texinfo, guile, libssh }:
++++ b/pkgs/development/guile-modules/guile-gcrypt/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, texinfo, guile, libgcrypt }:
 +stdenv.mkDerivation rec {
-+  pname = "guile-ssh";
-+  version = "0.12.0";
++  pname = "guile-gcrypt";
++  version = "0.2.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "artyom-poptsov";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "054hd9rzfhb48gc1hw3rphhp0cnnd4bs5qmidy5ygsyvy9ravlad";
++  src = fetchurl {
++    url = "https://notabug.org/cwebber/${pname}/archive/v${version}.tar.gz";
++    sha256 = "1qj1yw0kman984x584jjjxnjdhm0pwgp09iyn3b5rqajx7svpqcd";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig which texinfo ];  # Which is probably a hack
-+  buildInputs = [ guile libssh ]; # Maybe use libssh2
++  nativeBuildInputs = [ autoreconfHook pkgconfig texinfo ];
++  buildInputs = [ guile libgcrypt ];
++
++  GUILE_AUTO_COMPILE = 0;
 +
 +  meta = with stdenv.lib; {
-+    description = "Provides access to the SSH protocol for GNU Guile";
-+    homepage = "https://github.com/artyom-poptsov/guile-ssh";
-+    license = licenses.gpl3Plus;
++    description = "Guile bindings to Libgcrypt";
++    longDescription = ''
++      Guile-Gcrypt provides modules for cryptographic hash functions,
++      message authentication codes (MAC), public-key cryptography, strong
++      randomness, and more. It is implemented using the foreign function
++      interface (FFI) of Guile.
++    '';
++    homepage = "https://notabug.org/cwebber/guile-gcrypt";
++    license = licenses.lgpl3Plus;
 +    maintainers = with maintainers; [ johnazoidberg ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f83ffc7197e6..55600e6cc16b 100644
+index 55600e6cc16b..2d80424a9c87 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9574,6 +9574,8 @@ in
- 
-   guile-sqlite3 = callPackage ../development/guile-modules/guile-sqlite3 { };
- 
-+  guile-ssh = callPackage ../development/guile-modules/guile-ssh { };
-+
-   guile-xcb = callPackage ../development/guile-modules/guile-xcb {
-     guile = guile_2_0;
+@@ -9560,6 +9560,8 @@ in
+     inherit (gnome2) gnome_vfs libglade libgnome libgnomecanvas libgnomeui;
    };
+ 
++  guile-gcrypt = callPackage ../development/guile-modules/guile-gcrypt { };
++
+   guile-lib = callPackage ../development/guile-modules/guile-lib { };
+ 
+   guile-ncurses = callPackage ../development/guile-modules/guile-ncurses { };
