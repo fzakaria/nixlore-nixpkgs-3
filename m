@@ -1,15 +1,27 @@
 From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Sun, 09 Feb 2020 16:23:25 +0000
-Message-ID: <79370.c583864299@nixpkgs.nixlore.dev>
-In-Reply-To: <79370@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-ext4-fs: fall back to resize2fs -M if exact resize fails
+Date: Sun, 09 Feb 2020 16:24:51 +0000
+Message-ID: <79368.rc376796449@nixpkgs.nixlore.dev>
+In-Reply-To: <79368.rc376729036@nixpkgs.nixlore.dev>
+References: <79368@nixpkgs.nixlore.dev> <79368.rc376729036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#issuecomment-583864299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79368#discussion_r376796449
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed option is now addressed via `mkRemovedOptionModule`.
+> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+> @@ -85,7 +85,11 @@ pkgs.stdenv.mkDerivation {
+> [...]
+>  
+>          echo "Resizing from $blocks blocks to $size blocks. (~ $((size*blocksize/1024/1024))MiB)"
+> -        EXT2FS_NO_MTAB_OK=yes resize2fs $img -f $size
+> +        resize2fs $img -f $size || (
+> +          echo "Failed, resizing to minimum allowed by resize2fs"
+> +          fsck.ext4 -y -f $img
+> +          resize2fs $img -M
+> +        )
+
+I'm all for it when it comes to deleting redundant code, updated with snuggly resize dropped.
