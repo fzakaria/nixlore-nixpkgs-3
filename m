@@ -1,40 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nspr: 4.24 -> 4.25
-Date: Sat, 08 Feb 2020 23:50:51 +0000
-Message-ID: <79577.patch.73bd650bfd31@nixpkgs.nixlore.dev>
-In-Reply-To: <79577@nixpkgs.nixlore.dev>
-References: <79577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: enable zsh completion
+Date: Sun, 09 Feb 2020 00:10:37 +0000
+Message-ID: <79578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79577/commits/73bd650bfd3134a428c9145726b4029cef6278c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79578
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nspr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 44195ce325ba..5733fd41d6a4 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -2,7 +2,7 @@
- , CoreServices ? null
- , buildPackages }:
- 
--let version = "4.24"; in
-+let version = "4.25"; in
- 
- stdenv.mkDerivation {
-   pname = "nspr";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    sha256 = "1l0ksiny032jijgk0g76wf0kiq673i01izj7jrs2h5d1yq6rm9ch";
-+    sha256 = "0mjjk2b7ika3v4y99cnaqz3z1iq1a50r1psn9i3s87gr46z0khqb";
-   };
- 
-   patches = [
+Git ships with a zsh completion script, but this script was previously
+only available at $out/share/git/contrib/completion/git-completion.zsh,
+which is not a path (or a filename) that would be discovered by a
+typical zsh installation. This commit symlinks that file to
+$out/share/zsh/site-functions/_git, which is a more standard location.
+
+That zsh completion script is mostly a wrapper around the Bash
+completion script, so this commit also patches the former so that it can
+"find" the latter.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @peti @the-kenny @wmertens @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79578
+base-commit: 8847d57763ec4bdb71264fc0f19b24901a345705
