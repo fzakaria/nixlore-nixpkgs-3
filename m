@@ -1,15 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: consistent formatting on python manual section
-Date: Sun, 09 Feb 2020 18:20:39 +0000
-Message-ID: <79631.c583876351@nixpkgs.nixlore.dev>
-In-Reply-To: <79631@nixpkgs.nixlore.dev>
-References: <79631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octaveHg: drop
+Date: Sun, 09 Feb 2020 18:23:04 +0000
+Message-ID: <79643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79631#issuecomment-583876351
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79643
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple can you add some rules to the `.editorconfig` matching the changes you did here?
+
+###### Motivation for this change
+
+This package is broken and unmaintained (no updates since 2017) and lags
+behind octave.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79643
+base-commit: db8434a6945561fc94284f1e8fc5c2baac298f9b
