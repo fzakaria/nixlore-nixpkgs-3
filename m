@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: 0.7.19 -> 0.8.10, use python3
-Date: Mon, 10 Feb 2020 19:35:22 +0000
-Message-ID: <76988.c584311397@nixpkgs.nixlore.dev>
-In-Reply-To: <76988@nixpkgs.nixlore.dev>
-References: <76988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.npy: init at unstable-2019-04-02
+Date: Mon, 10 Feb 2020 20:31:30 +0000
+Message-ID: <77000.c584339236@nixpkgs.nixlore.dev>
+In-Reply-To: <77000@nixpkgs.nixlore.dev>
+References: <77000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76988#issuecomment-584311397
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77000#issuecomment-584339236
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may also need a release note considering the potential risk.
+@GrahamcOfBorg build  ocamlPackages.npy
