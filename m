@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arviz: 0.5.1 -> 0.6.1
-Date: Mon, 10 Feb 2020 17:21:23 +0000
-Message-ID: <79169.merged.1581355283@nixpkgs.nixlore.dev>
-In-Reply-To: <79169@nixpkgs.nixlore.dev>
-References: <79169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hey: init at 0.1.3
+Date: Mon, 10 Feb 2020 17:23:38 +0000
+Message-ID: <79281.c584235747@nixpkgs.nixlore.dev>
+In-Reply-To: <79281@nixpkgs.nixlore.dev>
+References: <79281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79169
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79281#issuecomment-584235747
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acb0317520fb30efe9e84be441ce9ca4a0935900.
+Change LGTM, verified with `nixpkgs-review`, binary works correctly (NixOS, x86_64). Thank you!
