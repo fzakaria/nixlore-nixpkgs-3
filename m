@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtirpc: 1.1.4 -> 1.2.5
-Date: Sun, 09 Feb 2020 15:54:41 +0000
-Message-ID: <76304.merged.1581263681@nixpkgs.nixlore.dev>
-In-Reply-To: <76304@nixpkgs.nixlore.dev>
-References: <76304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: Enable configuring permissions of home dir
+Date: Mon, 10 Feb 2020 14:00:16 +0000
+Message-ID: <76552.c584135764@nixpkgs.nixlore.dev>
+In-Reply-To: <76552@nixpkgs.nixlore.dev>
+References: <76552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76304
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76552#issuecomment-584135764
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29b85537c3c320c361ce93b6bea6ea6c2e7f875f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-policy-as-for-systemd-prestart-setup-scripts-vs-systemd-tmpfiles/5839/1
