@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update dotnet documentation
-Date: Mon, 10 Feb 2020 02:18:49 +0000
-Message-ID: <78054.c583928634@nixpkgs.nixlore.dev>
-In-Reply-To: <78054@nixpkgs.nixlore.dev>
-References: <78054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Replace simp-le with lego and support DNS-01 challenge
+Date: Mon, 10 Feb 2020 02:40:44 +0000
+Message-ID: <77578.c583932518@nixpkgs.nixlore.dev>
+In-Reply-To: <77578@nixpkgs.nixlore.dev>
+References: <77578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78054#issuecomment-583928634
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77578#issuecomment-583932518
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is mostly me being picky with the tests being a bit too complicated for my taste - the module itself was already tested in "production" environments.
 
-https://discourse.nixos.org/t/what-are-your-goals-for-20-03/4773/16
+FWIW, this can and should be merged for 20.03 - the tests can be improved later on, too.
