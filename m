@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Added the option to enable Gitlab Container Registry
-Date: Sun, 09 Feb 2020 23:36:40 +0000
-Message-ID: <77639.c583908003@nixpkgs.nixlore.dev>
-In-Reply-To: <77639@nixpkgs.nixlore.dev>
-References: <77639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minidlna: provide configuration option for announce interval
+Date: Mon, 10 Feb 2020 00:25:47 +0000
+Message-ID: <78024.merged.1581294347@nixpkgs.nixlore.dev>
+In-Reply-To: <78024@nixpkgs.nixlore.dev>
+References: <78024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77639#issuecomment-583908003
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78024
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add registry usage to the VM test, so people see how to use it, and we make sure it works (well, at least ensure the registry service starts successfully)?
+Merged into master as 6169eef798826eabc3d8b3205d5723ad74942d2b.
