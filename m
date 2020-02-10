@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next (with glibc 2.30)
-Date: Mon, 10 Feb 2020 12:02:16 +0000
-Message-ID: <79293.c584090258@nixpkgs.nixlore.dev>
-In-Reply-To: <79293@nixpkgs.nixlore.dev>
-References: <79293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-platform: fix build on aarch64
+Date: Mon, 10 Feb 2020 12:05:39 +0000
+Message-ID: <79106.merged.1581336339@nixpkgs.nixlore.dev>
+In-Reply-To: <79106@nixpkgs.nixlore.dev>
+References: <79106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79293#issuecomment-584090258
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79106
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After 811448e4 the -small channel should succeed, at least.
+Merged into master as aaa8fe26d166720c42588637f12b54615fcd5fc7.
