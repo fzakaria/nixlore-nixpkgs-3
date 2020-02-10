@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 6.4.1 -> 6.5.1
-Date: Mon, 10 Feb 2020 02:30:09 +0000
-Message-ID: <78420.merged.1581301809@nixpkgs.nixlore.dev>
-In-Reply-To: <78420@nixpkgs.nixlore.dev>
-References: <78420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pip: 19.3.1 -> 20.0.2
+Date: Mon, 10 Feb 2020 03:28:01 +0000
+Message-ID: <78344.c583940254@nixpkgs.nixlore.dev>
+In-Reply-To: <78344@nixpkgs.nixlore.dev>
+References: <78344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78420
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78344#issuecomment-583940254
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c22a82d2bb23f6cf5808cb27f2fa92a17cdd75e.
+20.02 doesn't seem to have many major regressions, was able to build `azure-cli` (~300 packages) with it.
