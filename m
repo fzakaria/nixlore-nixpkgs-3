@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc, openssl: unbreak cross eval (with minor caveats)
-Date: Mon, 10 Feb 2020 18:24:52 +0000
-Message-ID: <79738.c584269855@nixpkgs.nixlore.dev>
-In-Reply-To: <79738@nixpkgs.nixlore.dev>
-References: <79738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elixir_1_10: 1.10.0 -> 1.10.1
+Date: Mon, 10 Feb 2020 18:30:30 +0000
+Message-ID: <79717.merged.1581359430@nixpkgs.nixlore.dev>
+In-Reply-To: <79717@nixpkgs.nixlore.dev>
+References: <79717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79738#issuecomment-584269855
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79717
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged relatively fast to avoid additional cherry-pick after 20.03 branch-off.  We can improve later if there's an idea how.
+Merged into master as a41b9c64afb4c93caea23f1cadf3336397e4e7e1.
