@@ -1,17 +1,17 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tailscale: init at 0.94-236.
-Date: Mon, 10 Feb 2020 23:49:09 +0000
-Message-ID: <78008.c584415188@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2020 23:53:20 +0000
+Message-ID: <78008.c584416248@nixpkgs.nixlore.dev>
 In-Reply-To: <78008@nixpkgs.nixlore.dev>
 References: <78008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78008#issuecomment-584415188
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78008#issuecomment-584416248
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, you already built the OSS version as tailscaled!
+Totally reasonable! I'm just excited to be able to play with it now, but I did end up adding the relaynode subpackage to get things to work.
 
-Hmm. I think I'd prefer to delay "official" Nix/NixOS support by a couple of days, until I have a few more changes ready in tailscaled (to avoid having to do data migrations and other nonsense later on).
+Didn't you also already make a NixOS module? I thought I saw that somewhere :thinking:
