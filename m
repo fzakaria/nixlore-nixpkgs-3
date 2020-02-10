@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.1.0 -> 5.2.0
-Date: Mon, 10 Feb 2020 14:17:33 +0000
-Message-ID: <79424.merged.1581344253@nixpkgs.nixlore.dev>
-In-Reply-To: <79424@nixpkgs.nixlore.dev>
-References: <79424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-icon-theme: 20191018 -> 20191122
+Date: Mon, 10 Feb 2020 15:47:27 +0000
+Message-ID: <79505.merged.1581349647@nixpkgs.nixlore.dev>
+In-Reply-To: <79505@nixpkgs.nixlore.dev>
+References: <79505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79424
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79505
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60fadaa7932c49ca7a815e38c2a0d7de372b2883.
+Merged into master as c4214295d7c90e543f7ab8bd6a059014ad487c43.
