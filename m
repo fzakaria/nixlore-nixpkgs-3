@@ -1,28 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.pysnow: init at 0.7.14
-Date: Mon, 10 Feb 2020 19:12:38 +0000
-Message-ID: <79687.rc377261227@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2020 19:12:53 +0000
+Message-ID: <79687.rc377261352@nixpkgs.nixlore.dev>
 In-Reply-To: <79687.patch.13ca17f026de@nixpkgs.nixlore.dev>
 References: <79687@nixpkgs.nixlore.dev> <79687.patch.13ca17f026de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79687#discussion_r377261227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79687#discussion_r377261352
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysnow/default.nix b/pkgs/development/python-modules/pysnow/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0a6ce8b5f247fbfe5a53829c2f22391161e88646742283f861bce32bfe1626f1";
-> +  };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4908,6 +4908,9 @@ in {
+>  
+>    pyshp = callPackage ../development/python-modules/pyshp { };
+>  
+> +  pysnow = callPackage ../development/python-modules/pysnow { };
 > +
-> +  # https://pypi.org/project/pysnow/0.7.14/
-> +  disabled = !(isPy27 || pythonAtLeast "3.5");
+> +
 
+extra line
 ```suggestion
 ```
