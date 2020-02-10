@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zoneminder: 1.32.3 -> 1.34.3
-Date: Mon, 10 Feb 2020 11:24:40 +0000
-Message-ID: <79488.c584077376@nixpkgs.nixlore.dev>
-In-Reply-To: <79488@nixpkgs.nixlore.dev>
-References: <79488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] glibc: 2.30 -> 2.31
+Date: Mon, 10 Feb 2020 11:36:26 +0000
+Message-ID: <79391.c584081546@nixpkgs.nixlore.dev>
+In-Reply-To: <79391@nixpkgs.nixlore.dev>
+References: <79391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79488#issuecomment-584077376
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79391#issuecomment-584081546
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danielfullmer sorry my bad. I forgot that automatic database schema updates aren't universally accepted among the team. This is a judgement call that you can make. Keep the schema update or not. I think I'll start a discourse thread to get some feedback on the topic in general.
+Agreed, that's why I added this to the 20.09 milestone :) Was mainly interested how much that one would break.
