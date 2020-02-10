@@ -1,33 +1,67 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "Alexander Krupenkin" <mail@akru.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btcdeb: init at 0.2.19
-Date: Mon, 10 Feb 2020 11:25:28 +0000
-Message-ID: <79698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btcdeb: init at 0.2.19
+Date: Mon, 10 Feb 2020 11:25:29 +0000
+Message-ID: <79698.patch.d23e44893bad@nixpkgs.nixlore.dev>
+In-Reply-To: <79698@nixpkgs.nixlore.dev>
+References: <79698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79698/commits/d23e44893baded5354a0dd4fe976b7b96e64c5f4
 X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Introducing the [Bitcoin Script Debugger](https://github.com/kallewoof/btcdeb) tool that used in tutorial https://github.com/ChristopherA/Learning-Bitcoin-from-the-Command-Line.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79698
-base-commit: 32d9e5c27bcc619fd7f6844e4350e8fe55821012
+ .../blockchains/btcdeb/default.nix            | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/btcdeb/default.nix
+
+diff --git a/pkgs/applications/blockchains/btcdeb/default.nix b/pkgs/applications/blockchains/btcdeb/default.nix
+new file mode 100644
+index 000000000000..9a8db94401cd
+--- /dev/null
++++ b/pkgs/applications/blockchains/btcdeb/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkgconfig
++, openssl
++}:
++
++with stdenv.lib;
++stdenv.mkDerivation rec {
++  pname = "btcdeb";
++  version = "0.2.19";
++
++  src = fetchFromGitHub {
++    owner = "kallewoof";
++    repo = pname;
++    rev = "fb2dace4cd115dc9529a81515cee855b8ce94784";
++    sha256 = "0l0niamcjxmgyvc6w0wiygfgwsjam3ypv8mvjglgsj50gyv1vnb3";
++  };
++
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  buildInputs = [ openssl ];
++
++  meta = {
++    description = "Bitcoin Script Debugger";
++    homepage = "https://github.com/kallewoof/btcdeb";
++    license = licenses.mit;
++    maintainers = with maintainers; [ akru ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 71fb2a3134e2..6da50209d307 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26168,4 +26168,6 @@ in
+   go-license-detector = callPackage ../development/tools/misc/go-license-detector { };
+ 
+   fluxboxlauncher = callPackage ../applications/misc/fluxboxlauncher {};
++
++  btcdeb = callPackage ../applications/blockchains/btcdeb {};
+ }
