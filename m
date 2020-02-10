@@ -1,55 +1,33 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-cloud-sdk: gsutil does not work
-Date: Mon, 10 Feb 2020 18:34:05 +0000
-Message-ID: <79754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osm2pgsql: enable on darwin
+Date: Mon, 10 Feb 2020 18:35:36 +0000
+Message-ID: <79755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79754
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79755
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-$ gsutil cp this gs://there
-Traceback (most recent call last):
-  File "/nix/store/w6sf268nsl8zbirfy8659wnrsbwiwjsq-google-cloud-sdk-268.0.0/google-cloud-sdk/platform/gsutil/gsutil", line 21, in <module>
-    gsutil.RunMain()
-  File "/nix/store/w6sf268nsl8zbirfy8659wnrsbwiwjsq-google-cloud-sdk-268.0.0/google-cloud-sdk/platform/gsutil/gsutil.py", line 123, in RunMain
-    import gslib.__main__
-  File "/nix/store/w6sf268nsl8zbirfy8659wnrsbwiwjsq-google-cloud-sdk-268.0.0/google-cloud-sdk/platform/gsutil/gslib/__main__.py", line 75, in <module>
-    from gslib.command_runner import CommandRunner
-  File "/nix/store/w6sf268nsl8zbirfy8659wnrsbwiwjsq-google-cloud-sdk-268.0.0/google-cloud-sdk/platform/gsutil/gslib/command_runner.py", line 64, in <module>
-    from gslib.tests.util import HAS_NON_DEFAULT_GS_HOST
-ImportError: No module named tests.util
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix run -f '<nixpkgs>' google-cloud-sdk -c gsutil --help`
+###### Motivation for this change
+* Enable on Darwin
+* Add `withLuaJIT` option, see [README](https://github.com/openstreetmap/osm2pgsql#luajit-support):
+> Performance measurements have shown about 25% runtime reduction for a planet import, with about 40% reduction on parsing time.
 
-**Expected behavior**
-
-Works.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.0, NixOS, 20.03pre202933.bbeed8b9e7e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre212209.eee784a1bb6"`
- - channels(nagisa): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: google-cloud-sdk
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79754
+GitHub: https://github.com/NixOS/nixpkgs/pull/79755
+base-commit: a41b9c64afb4c93caea23f1cadf3336397e4e7e1
