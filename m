@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsmbios: 2.4.2 -> 2.4.3
-Date: Mon, 10 Feb 2020 12:30:20 +0000
-Message-ID: <79324.merged.1581337820@nixpkgs.nixlore.dev>
-In-Reply-To: <79324@nixpkgs.nixlore.dev>
-References: <79324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.1.0 -> 5.2.0
+Date: Mon, 10 Feb 2020 13:03:04 +0000
+Message-ID: <79424.r355917730@nixpkgs.nixlore.dev>
+In-Reply-To: <79424@nixpkgs.nixlore.dev>
+References: <79424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79324
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79424#pullrequestreview-355917730
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7e67bf0886e8151cdb90c42327aff9fd89d3087.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
