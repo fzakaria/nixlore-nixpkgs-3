@@ -1,27 +1,35 @@
-From: "thmzlt" <thmzlt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hobbes: init at latest
-Date: Mon, 10 Feb 2020 17:47:45 +0000
-Message-ID: <79699.rc377217755@nixpkgs.nixlore.dev>
-In-Reply-To: <79699.rc377207516@nixpkgs.nixlore.dev>
-References: <79699@nixpkgs.nixlore.dev> <79699.rc377207516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luarocks: 3.2.1 -> 3.3.1
+Date: Mon, 10 Feb 2020 17:49:13 +0000
+Message-ID: <79750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#discussion_r377217755
-X-GitHub-Login: thmzlt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79750
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    llvm_6
-> +    ncurses
-> +    python27
-> +    readline
-> +    zlib
-> +  ];
-> +
-> +  doCheck = true;
+###### Motivation for this change
 
-Builder didn't run the tests without this flag (even with the right target).
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @raskin @teto
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79750
+base-commit: eaeb87add1ec31b3b088b65aa601b3c4f6d78e51
