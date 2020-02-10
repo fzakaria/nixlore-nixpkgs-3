@@ -1,36 +1,35 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechatScripts.weechat-matrix: unstable-2019-11-10 -> unstable-2020-01-21
-Date: Mon, 10 Feb 2020 17:54:27 +0000
-Message-ID: <79669.c584249420@nixpkgs.nixlore.dev>
-In-Reply-To: <79669@nixpkgs.nixlore.dev>
-References: <79669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.mpris: 0.3 -> 0.4
+Date: Mon, 10 Feb 2020 17:56:43 +0000
+Message-ID: <79751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79669#issuecomment-584249420
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79751
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I'm aware that's just due to the nature of the nixpkgs WeeChat configuration; you need to ensure WeeChat's Python picks up the necessary package dependencies:
+###### Motivation for this change
 
-```nix
-{ pkgs, ... }:
+###### Things done
 
-{
-  environment.systemPackages = with pkgs; [
-    # ...
-    (weechat.override {
-      configure = {availablePlugins, ...}: with weechatScripts; {
-        plugins = with availablePlugins; [
-          (python.withPackages (_: weechat-matrix.propagatedBuildInputs))
-        ];
-        scripts = [ weechat-matrix ];
-      };
-    })
-    weechatScripts.weechat-matrix
-  ];
-}
-```
+Quote URL.
 
-It would be nicer if this happened automatically, but unless I'm mistaken I think it's orthogonal to this update.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@jfrankenau
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79751
+base-commit: eaeb87add1ec31b3b088b65aa601b3c4f6d78e51
