@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen: 0.52.0 -> 0.53.1
-Date: Mon, 10 Feb 2020 11:14:55 +0000
-Message-ID: <79697.patch.3b1608a94bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <79697@nixpkgs.nixlore.dev>
-References: <79697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btcdeb: init at 0.2.19
+Date: Mon, 10 Feb 2020 11:25:28 +0000
+Message-ID: <79698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79697/commits/3b1608a94bf9a4e3c419e5bbe1fd3ce10889950b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79698
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/bindgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index a87ef4d2228a..29f6fe5bd42d 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -3,7 +3,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen";
--  version = "0.52.0";
-+  version = "0.53.1";
- 
-   RUSTFLAGS = "--cap-lints warn"; # probably OK to remove after update
- 
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rf5sg9136f4j7s07iz2gd481h8gzdd106jc1jw1p5pw4zaiz5l0";
-+    sha256 = "0zxqryqks9in9q7az0lrw8fq9wnc5p4yf6b1fxnzy2j6qhlw2c5c";
-   };
- 
-   cargoSha256 = "1wy5xdkf9ql2l9qavi0fh7hwjvly108f4l2m1k947412fyjwr7x7";
+Introducing the [Bitcoin Script Debugger](https://github.com/kallewoof/btcdeb) tool that used in tutorial https://github.com/ChristopherA/Learning-Bitcoin-from-the-Command-Line.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79698
+base-commit: 32d9e5c27bcc619fd7f6844e4350e8fe55821012
