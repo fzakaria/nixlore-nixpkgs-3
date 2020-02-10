@@ -1,35 +1,38 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] run: 0.7.0 -> 0.7.1
-Date: Mon, 10 Feb 2020 14:10:44 +0000
-Message-ID: <79718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] run: 0.7.0 -> 0.7.1
+Date: Mon, 10 Feb 2020 14:10:45 +0000
+Message-ID: <79718.patch.b74dbc9f0f93@nixpkgs.nixlore.dev>
+In-Reply-To: <79718@nixpkgs.nixlore.dev>
+References: <79718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79718/commits/b74dbc9f0f93bb7ec066d795ed3ff4f47e4c1d9f
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/TekWizely/run/releases/tag/v0.7.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/79718)
+ pkgs/development/tools/run/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/79718
-base-commit: 15418a017ee771ef673b09d09570ae1d0fa58e9a
+diff --git a/pkgs/development/tools/run/default.nix b/pkgs/development/tools/run/default.nix
+index 18c08a0f3f57..b57869603317 100644
+--- a/pkgs/development/tools/run/default.nix
++++ b/pkgs/development/tools/run/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildGoModule, fetchFromGitHub }:
+ buildGoModule rec {
+   pname = "run";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "TekWizely";
+     repo = "run";
+     rev = "v${version}";
+-    sha256 = "0365nvsqrlagrp08sifbdk3rgy7r4hmp3sx5zhizamadfcj2fsv6";
++    sha256 = "0q9f8lzrzybdablqph5wihqhfbfzb3bbnnxvhy7g5ccg1kzy7mgp";
+   };
+ 
+   modSha256 = "0s2lw9q5jskj41jqr8bv5w45pkrp2s0yfd2hgjgsd0q4ifm07k7s";
