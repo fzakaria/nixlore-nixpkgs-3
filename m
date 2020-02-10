@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "y-usuzumi" <y-usuzumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.4.8 -> 3.4.9
-Date: Mon, 10 Feb 2020 17:02:15 +0000
-Message-ID: <79591.merged.1581354135@nixpkgs.nixlore.dev>
-In-Reply-To: <79591@nixpkgs.nixlore.dev>
-References: <79591@nixpkgs.nixlore.dev>
+Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
+Date: Mon, 10 Feb 2020 17:07:12 +0000
+Message-ID: <79707.c584228008@nixpkgs.nixlore.dev>
+In-Reply-To: <79707@nixpkgs.nixlore.dev>
+References: <79707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79591
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707#issuecomment-584228008
+X-GitHub-Login: y-usuzumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6884a530899e7ccb02ed64920493685f5b795415.
+Hi @ttuegel , yes, I noticed the regression right after I upgraded my system with`nix-channel --update` followed by `nix build --no-link -f '<nixpkgs/nixos>' config.system.build.toplevel` followed by `nixos-rebuild switch` (I have network issues and I found this workaround somewhere on GitHub).
+
+Before the upgrade I was running plasma 5.16.5 where it worked well.
+
+Might be stupid but how can I clear the cache of `ksycoca`? I tried things like `kbuildsycoca5  --noincremental` with no luck. I also tried with a new user but had the same issue.
