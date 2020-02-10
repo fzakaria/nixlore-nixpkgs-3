@@ -1,73 +1,35 @@
-From: "Troels Henriksen" <athas@sigkill.dk>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ispc: 1.10.0 -> 1.12.0
-Date: Mon, 10 Feb 2020 16:56:59 +0000
-Message-ID: <79746.patch.6fffafc48ff1@nixpkgs.nixlore.dev>
-In-Reply-To: <79746@nixpkgs.nixlore.dev>
-References: <79746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos: fix bunch of mangled usernames
+Date: Mon, 10 Feb 2020 16:59:10 +0000
+Message-ID: <79747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79746/commits/6fffafc48ff1cdaafcb58b5b449391b1a97b2eb7
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79747
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ispc/default.nix | 12 ++++++++----
- pkgs/top-level/all-packages.nix             |  4 ++--
- 2 files changed, 10 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-index c6431363ae63..cb1c39693c26 100644
---- a/pkgs/development/compilers/ispc/default.nix
-+++ b/pkgs/development/compilers/ispc/default.nix
-@@ -1,9 +1,9 @@
--{stdenv, fetchFromGitHub, cmake, which, m4, python, bison, flex, llvmPackages,
-+{stdenv, fetchFromGitHub, cmake, which, m4, python3, bison, flex, llvmPackages,
- testedTargets ? ["sse2"] # the default test target is sse4, but that is not supported by all Hydra agents
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.10.0";
-+  version = "1.12.0";
-   rev = "v${version}";
- 
-   inherit testedTargets;
-@@ -14,16 +14,20 @@ stdenv.mkDerivation rec {
-     owner = "ispc";
-     repo = "ispc";
-     inherit rev;
--    sha256 = "1x07n2gaff3v32yvddrb659mx5gg12bnbsqbyfimp396wn04w60b";
-+    sha256 = "1g0a17c1b5s0272awcg210k4lfcx857agmcm2a2a6rsh0afhmy7w";
-   };
- 
-   doCheck = stdenv.isLinux;
- 
-+  # LLVM uses -Werror but also runs clang on assembly files, which
-+  # makes -fno-strict-overflow break the build.
-+  hardeningDisable = ["strictoverflow"];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = with llvmPackages; [
-     which
-     m4
--    python
-+    python3
-     bison
-     flex
-     llvm
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20016724d171..d5e568e699f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12138,8 +12138,8 @@ in
-   isocodes = callPackage ../development/libraries/iso-codes { };
- 
-   ispc = callPackage ../development/compilers/ispc {
--    llvmPackages = llvmPackages_6;
--    stdenv = llvmPackages_6.stdenv;
-+    llvmPackages = llvmPackages_9;
-+    stdenv = llvmPackages_9.stdenv;
-   };
- 
-   isso = callPackage ../servers/isso { };
+Fix what looks like regex-went-wrong @ 1d61efb7f177f7b70c467ab4940fde0a3481d4dc
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @rnhmjoj #63103
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79747
+base-commit: b78092a5511bfedb9b344543d30acb176d2b840d
