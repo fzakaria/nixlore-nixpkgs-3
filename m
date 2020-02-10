@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pin nodejs to 12.x for 20.03
-Date: Mon, 10 Feb 2020 18:38:15 +0000
-Message-ID: <79144.c584286147@nixpkgs.nixlore.dev>
-In-Reply-To: <79144@nixpkgs.nixlore.dev>
-References: <79144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngt: init at 1.8.4
+Date: Mon, 10 Feb 2020 18:38:35 +0000
+Message-ID: <79247.c584286350@nixpkgs.nixlore.dev>
+In-Reply-To: <79247@nixpkgs.nixlore.dev>
+References: <79247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79144#issuecomment-584286147
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79247#issuecomment-584286350
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @adisbladis ?
+Can you [squash](https://stackoverflow.com/a/5189600) the commits?
