@@ -1,40 +1,65 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xmlschema: 1.0.18 -> 1.1.0
-Date: Mon, 10 Feb 2020 22:26:04 +0000
-Message-ID: <79770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xmlschema: 1.0.18 -> 1.1.0
+Date: Mon, 10 Feb 2020 22:26:05 +0000
+Message-ID: <79770.patch.fd0e1dd056ba@nixpkgs.nixlore.dev>
+In-Reply-To: <79770@nixpkgs.nixlore.dev>
+References: <79770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79770/commits/fd0e1dd056ba9c90550345d56fd34f2b784dc20d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-routine update
-
-upstreamed version patch https://github.com/sissaschool/xmlschema/pull/169
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[8 built, 7 copied (8.1 MiB), 1.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/79770
-6 package built:
-python37Packages.fints python37Packages.sepaxml python37Packages.xmlschema python38Packages.fints python38Packages.sepaxml python38Packages.xmlschema
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79770
-base-commit: 84506b6c18bb8db47de21577c5a6299f0a1c3ba4
+ .../python-modules/xmlschema/default.nix       | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
+index ade478bf82c5..d3db09bc022e 100644
+--- a/pkgs/development/python-modules/xmlschema/default.nix
++++ b/pkgs/development/python-modules/xmlschema/default.nix
+@@ -4,14 +4,14 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.0.18";
++  version = "1.1.0";
+   pname = "xmlschema";
+ 
+   src = fetchFromGitHub {
+     owner = "sissaschool";
+     repo = "xmlschema";
+     rev = "v${version}";
+-    sha256 = "1pwq2sfh7klcxismsqzgw80cp3cdkq9wv8x9g3h1zx1p66xpas9p";
++    sha256 = "1h8321jb6q3dhlh3608y3f3sbbzfd3jg1psyirxkrm4w5xs3lbvy";
+   };
+ 
+   propagatedBuildInputs = [ elementpath ];
+@@ -20,19 +20,17 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "elementpath~=1.3.0" "elementpath~=1.3"
++      --replace "elementpath~=1.4.0" "elementpath~=1.4"
+   '';
+ 
+   # Ignore broken fixtures, and tests for files which don't exist.
+   # For darwin, we need to explicity say we can't reach network
+   checkPhase = ''
+-    substituteInPlace xmlschema/tests/__init__.py \
+-      --replace "SKIP_REMOTE_TESTS = " "SKIP_REMOTE_TESTS = True #"
+-    pytest . \
+-      --ignore=xmlschema/tests/test_factory.py \
+-      --ignore=xmlschema/tests/test_memory.py \
+-      --ignore=xmlschema/tests/test_validators.py \
+-      --ignore=xmlschema/tests/test_schemas.py \
++    pytest tests \
++      --ignore=tests/test_factory.py \
++      --ignore=tests/test_schemas.py \
++      --ignore=tests/test_memory.py \
++      --ignore=tests/test_validation.py \
+       -k 'not element_tree_import_script'
+   '';
+ 
