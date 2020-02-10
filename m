@@ -1,73 +1,38 @@
-From: "Emily" <vcs@emily.moe>
+From: "a1mac" <a1mac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] merriweather-sans: init at 1.008
-Date: Mon, 10 Feb 2020 04:12:50 +0000
-Message-ID: <79686.patch.7f1ab0505ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <79686@nixpkgs.nixlore.dev>
-References: <79686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pysnow: init at 0.7.14
+Date: Mon, 10 Feb 2020 04:24:17 +0000
+Message-ID: <79687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79686/commits/7f1ab0505ca3e3b0a7458affa31f0f544ba80d86
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79687
+X-GitHub-Login: a1mac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/merriweather-sans/default.nix | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/data/fonts/merriweather-sans/default.nix
+###### Motivation for this change
+Adding pysnow into nixpkgs and adding myself as the maintainer for the package.
 
-diff --git a/pkgs/data/fonts/merriweather-sans/default.nix b/pkgs/data/fonts/merriweather-sans/default.nix
-new file mode 100644
-index 000000000000..397f42236b52
---- /dev/null
-+++ b/pkgs/data/fonts/merriweather-sans/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenvNoCC
-+, lib
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "merriweather-sans";
-+  version = "1.008";
-+
-+  src = fetchFromGitHub {
-+    owner = "SorkinType";
-+    repo = "Merriweather-Sans";
-+    rev = "8a1b078e3aeec6aecc856c3422898816af9b9dc7";
-+    sha256 = "1f6a64bv4b4b1v3g2pgrzxcys8rk12wq6wfxamgzligcq5fxaffd";
-+  };
-+
-+  # TODO: it would be nice to build this from scratch, but lots of
-+  # Python dependencies to package (fontmake, gftools)
-+
-+  installPhase = ''
-+    install -m444 -Dt $out/share/fonts/truetype/${pname} fonts/ttfs/*.ttf
-+    install -m444 -Dt $out/share/fonts/woff/${pname} fonts/woff/*.woff
-+    install -m444 -Dt $out/share/fonts/woff2/${pname} fonts/woff2/*.woff2
-+    # TODO: install variable version?
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/SorkinType/Merriweather-Sans";
-+    description = "Merriweather Sans is a low-contrast semi-condensed sans-serif text typeface family designed to be pleasant to read at very small sizes";
-+    license = licenses.ofl;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ emily ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f07d66007ab9..33724732691a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1953,6 +1953,8 @@ in
- 
-   merriweather = callPackage ../data/fonts/merriweather { };
- 
-+  merriweather-sans = callPackage ../data/fonts/merriweather-sans { };
-+
-   meson = callPackage ../development/tools/build-managers/meson { };
- 
-   meson-tools = callPackage ../misc/meson-tools { };
+###### Note
+Separate commit with the maintainer info only was denied: https://github.com/NixOS/nixpkgs/pull/79160
+I have a few more packages that I would like to add given that this one is accepted
+
+###### Things done
+I tested builds with different versions of python on centos with nixpkgs.
+I did integration testing with py37 on nixos (nix-shell).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79687
+base-commit: c384edd32e0a85be29cd24b1b6b7506250d80eb2
