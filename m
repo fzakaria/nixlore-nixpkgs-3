@@ -1,17 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/39] Flake support
-Date: Mon, 10 Feb 2020 14:55:43 +0000
-Message-ID: <68897.c584161594@nixpkgs.nixlore.dev>
-In-Reply-To: <68897@nixpkgs.nixlore.dev>
-References: <68897@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2020 15:11:38 +0000
+Message-ID: <68897.rc377121783@nixpkgs.nixlore.dev>
+In-Reply-To: <68897.rc375983736@nixpkgs.nixlore.dev>
+References: <68897@nixpkgs.nixlore.dev> <68897.rc375983736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#issuecomment-584161594
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68897#discussion_r377121783
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well and you have to nix-env --set it right? Would there be a way to do that in one step?
+> diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+> @@ -358,15 +410,37 @@ fi
+> [...]
+> +            pathToConfig="$(readlink -f ./result)"
+> +        fi
+>      elif [ "$action" = build-vm ]; then
+> -        pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vm -k "${extraBuildFlags[@]}")"
+> +        if [[ -z $flake ]]; then
+> +            pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vm -k "${extraBuildFlags[@]}")"
+> +        else
+> +            echo "TODO: not implemented" >&2
 
-Yes, you can do `nix build --profile /nix/var/nix/profiles/system $flake#nixosConfigurations.$hostname.config.system.build.toplevel` to do the build and the profile update in one step.
+I use it almost all the time, to do integration tests of modules. It's fairly prominent in the documentation and one of nixos's selling points.
