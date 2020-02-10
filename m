@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: build shared libraries
-Date: Mon, 10 Feb 2020 11:54:49 +0000
-Message-ID: <79660.closed.1581335689@nixpkgs.nixlore.dev>
-In-Reply-To: <79660@nixpkgs.nixlore.dev>
-References: <79660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: 0.2.0 -> 0.3.0
+Date: Mon, 10 Feb 2020 12:02:15 +0000
+Message-ID: <79675.merged.1581336135@nixpkgs.nixlore.dev>
+In-Reply-To: <79675@nixpkgs.nixlore.dev>
+References: <79675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79660
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79675
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 66bc1aecfc1468826226dc45ab61eacfe47c23fc.
