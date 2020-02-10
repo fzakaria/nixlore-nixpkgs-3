@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: use qt5's mkDerivation
-Date: Mon, 10 Feb 2020 01:57:01 +0000
-Message-ID: <74381.c583925302@nixpkgs.nixlore.dev>
-In-Reply-To: <74381@nixpkgs.nixlore.dev>
-References: <74381@nixpkgs.nixlore.dev>
+Subject: Re: Fix far2l version
+Date: Mon, 10 Feb 2020 19:40:47 +0000
+Message-ID: <74490.closed.1581363647@nixpkgs.nixlore.dev>
+In-Reply-To: <74490@nixpkgs.nixlore.dev>
+References: <74490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74381#issuecomment-583925302
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74490
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, so it's to help with managing r packages. Sounds good
+Closed.
