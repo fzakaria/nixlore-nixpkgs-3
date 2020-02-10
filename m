@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Plasma 5.17.5
-Date: Mon, 10 Feb 2020 00:34:13 +0000
-Message-ID: <79011.c583914204@nixpkgs.nixlore.dev>
-In-Reply-To: <79011@nixpkgs.nixlore.dev>
-References: <79011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: add framework doc
+Date: Mon, 10 Feb 2020 02:57:29 +0000
+Message-ID: <78719.c583935299@nixpkgs.nixlore.dev>
+In-Reply-To: <78719@nixpkgs.nixlore.dev>
+References: <78719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79011#issuecomment-583914204
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78719#issuecomment-583935299
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I believe such a change would qualify as a bugfix so you have during beta to produce such a change.
-> 
-> Yeah, you're right. I don't like merging something that I know is buggy, but at least merging this part reduces the bus factor.
-
-I opened an issue in the tracker so it doesn't get lost.
+I would like this merged before the 20.03 freeze, I think it could be improved, but it's better than having 0 documentation.
