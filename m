@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] rxvt-unicode: rewrite plugin system
-Date: Mon, 10 Feb 2020 14:22:23 +0000
-Message-ID: <77347.rc377091179@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2020 14:25:34 +0000
+Message-ID: <77347.rc377093159@nixpkgs.nixlore.dev>
 In-Reply-To: <77347.rc365295310@nixpkgs.nixlore.dev>
 References: <77347@nixpkgs.nixlore.dev> <77347.rc365295310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77347#discussion_r377091179
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77347#discussion_r377093159
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +   path accordingly.
 > +  </para>
 
-If you mean documenting dependecies of the user, I don't think there will be any need: with this method users don't have to worry about them. All a package author has to do is to specify the the dependencies like in any other derivation (buildInputs, patching shebangs, whatever..). The only special case I can think of is urxvt-bidi, which requires setting a special value in the .passthru to signal it depends on the perl module it self provides.
+O.K, nice :) Feel free to mark this conversation and the others as resolved.
