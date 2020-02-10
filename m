@@ -1,26 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python27Packages.ua-parser: 0.8.0 -> 0.9.0
-Date: Mon, 10 Feb 2020 02:26:45 +0000
-Message-ID: <79647.r355664813@nixpkgs.nixlore.dev>
-In-Reply-To: <79647@nixpkgs.nixlore.dev>
-References: <79647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildkit: 0.4.0 -> 0.6.3
+Date: Mon, 10 Feb 2020 02:30:29 +0000
+Message-ID: <79678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79647#pullrequestreview-355664813
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79678
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
-```
-[5 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/79647
-6 package built:
-python27Packages.ua-parser python27Packages.user-agents python37Packages.ua-parser python37Packages.user-agents python38Packages.ua-parser python38Packages.user-agents
-```
-thanks @marsam
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79678
+base-commit: 9c22a82d2bb23f6cf5808cb27f2fa92a17cdd75e
