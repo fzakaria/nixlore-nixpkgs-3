@@ -1,15 +1,15 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs/brlaser: upgrade to v6
-Date: Mon, 10 Feb 2020 00:11:45 +0000
-Message-ID: <79246.c583911646@nixpkgs.nixlore.dev>
-In-Reply-To: <79246@nixpkgs.nixlore.dev>
-References: <79246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/testing: add deprecation notice for Perl VM tests
+Date: Mon, 10 Feb 2020 00:17:48 +0000
+Message-ID: <79335.c583912365@nixpkgs.nixlore.dev>
+In-Reply-To: <79335@nixpkgs.nixlore.dev>
+References: <79335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79246#issuecomment-583911646
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79335#issuecomment-583912365
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's missing to merge this?
+This PR does update `nixosTest` to use the python driver, and you can't use the nixpkgs function to access the perl one anymore. @flokli noted in IRC that he didn't think that would be problematic.
