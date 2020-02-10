@@ -1,65 +1,38 @@
-From: "Lancelot SIX" <lsix+github@lancelotsix.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aspell: 0.60.6.1 -> 0.60.8
-Date: Mon, 10 Feb 2020 22:40:33 +0000
-Message-ID: <79772.patch.24ad80200f6e@nixpkgs.nixlore.dev>
-In-Reply-To: <79772@nixpkgs.nixlore.dev>
-References: <79772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [r19.09] pythonPackages.pysaml2: add patch for CVE-2020-5390
+Date: Mon, 10 Feb 2020 22:41:28 +0000
+Message-ID: <79773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79772/commits/24ad80200f6edc99a64c0c242165e530496d07d4
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79773
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://aspell.net/aspell-0.60.8.txt for release information.
-(#71242)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2020-5390
 
-The fix for CVE-2019-20433 may break compatibility for some
-applications, hence a version bump instead of adding a patch.
+Patching this instead of bumping allows us to keep it enabled for python 2.7 for this release.
 
-Also: backport of 648678f6e14ab473e4d52cd98d7c97afcc158dc2
+See #79662 for master.
+
+Entertainingly, while I was working on this one of the packages tests with fixed timestamps expired and started failing, which was confusing. Fixed by applying https://github.com/IdentityPython/pysaml2/commit/1d97d2d26f63e42611558fdd0e439bb8a7496a27, which it looks like I'll have to apply to master too.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/aspell/default.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
-index 94ccd28b4de1..ad0f910dcbf6 100644
---- a/pkgs/development/libraries/aspell/default.nix
-+++ b/pkgs/development/libraries/aspell/default.nix
-@@ -15,31 +15,20 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "aspell-0.60.6.1";
-+  name = "aspell-0.60.8";
- 
-   src = fetchurl {
-     url = "mirror://gnu/aspell/${name}.tar.gz";
--    sha256 = "1qgn5psfyhbrnap275xjfrzppf5a83fb67gpql0kfqv37al869gm";
-+    sha256 = "1wi60ankalmh8ds7nplz434jd7j94gdvbahdwsr539rlad8pxdzr";
-   };
- 
--  patches = [
--    (fetchpatch { # remove in >= 0.60.7
--      name = "gcc-7.patch";
--      url = "https://github.com/GNUAspell/aspell/commit/8089fa02122fed0a.diff";
--      sha256 = "1b3p1zy2lqr2fknddckm58hyk95hw4scf6hzjny1v9iaic2p37ix";
--    })
--    (fetchpatch {
--      name = "CVE-2019-17544.patch";
--      url = "https://github.com/GNUAspell/aspell/commit/80fa26c74279fced8d778351cff19d1d8f44fe4e.patch";
--      sha256 = "0k5dnh8gcb7chnyx7jgkksqmz2hm05hmrvcd0znsfib975pvp4rg";
--    })
--  ] ++ stdenv.lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
-+  patches = stdenv.lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
- 
-   postPatch = ''
-     patch interfaces/cc/aspell.h < ${./clang.patch}
-   '';
- 
--  nativeBuildInputs = [ perl ];
-+  buildInputs = [ perl ];
- 
-   doCheck = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/79773
+base-commit: 5e8966d73a6fe105b48241568918d00ef9899e60
