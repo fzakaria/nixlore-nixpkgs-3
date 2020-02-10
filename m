@@ -1,15 +1,25 @@
-From: "happy-river" <happy-river@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Mon, 10 Feb 2020 14:49:05 +0000
-Message-ID: <78810.c584158317@nixpkgs.nixlore.dev>
-In-Reply-To: <78810@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add `types.secretPath`
+Date: Mon, 10 Feb 2020 15:45:13 +0000
+Message-ID: <78640.r355980260@nixpkgs.nixlore.dev>
+In-Reply-To: <78640@nixpkgs.nixlore.dev>
+References: <78640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-584158317
-X-GitHub-Login: happy-river
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78640#pullrequestreview-355980260
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My point was that you can set those two variables to whatever you want using `services.mastodon.extraConfig`, and the values you set there will override the values set by the other module options.
+:+1: for the idea, it's good that somebody is tackling this.
+
+In terms of implementation, I think we can get away with much less machinery by introducing:
+```
+lib.secretPath = path: { type = "path to secret"; __toString = _: toString path; };
+```
+This is enough to encapsulate the original path so it doesn't get added to the store when interpolated in values no?
+
+Then the module option would also wrap the value in a secretPath if it's not already a secretPath.
+
+I might be missing a use-case. It would be interesting to lay the out with a few examples.
