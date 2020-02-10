@@ -1,39 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unit: 1.14.0 -> 1.15.0
-Date: Mon, 10 Feb 2020 16:04:16 +0000
-Message-ID: <79742.patch.3815de80c0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <79742@nixpkgs.nixlore.dev>
-References: <79742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazydocker: 0.7.6 -> 0.8
+Date: Mon, 10 Feb 2020 16:08:31 +0000
+Message-ID: <79714.r356062531@nixpkgs.nixlore.dev>
+In-Reply-To: <79714@nixpkgs.nixlore.dev>
+References: <79714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79742/commits/3815de80c0e1b4d97d46bf181ffdd02aa68f1843
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79714#pullrequestreview-356062531
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/unit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
-index c3af0d555438..9077bc21654a 100644
---- a/pkgs/servers/http/unit/default.nix
-+++ b/pkgs/servers/http/unit/default.nix
-@@ -18,14 +18,14 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "1.14.0";
-+  version = "1.15.0";
-   pname = "unit";
- 
-   src = fetchFromGitHub {
-     owner = "nginx";
-     repo = "unit";
-     rev = version;
--    sha256 = "01anczfcdwd22hb0y4zw647f86ivk5zq8lcd13xfxjvkmnsnbj9w";
-+    sha256 = "1dj21fcssrvbspppbhg8684vfcbn0m1abiy1r60h5fzb470k21jb";
-   };
- 
-   patches = [
+- [x] Tested compilation of all pkgs that depend on this change using `nix run nixpkgs.nixpkgs-review -c nixpkgs-review pr 79714`
+   - (unsurprisingly, it's only `lazydocker` itself)
+
+Change looks good to me. Tested resulting executable on NixOS.
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
