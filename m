@@ -1,40 +1,109 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-container: minor fixes
-Date: Mon, 10 Feb 2020 14:47:34 +0000
-Message-ID: <79736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nixos-container: ensure that the state-dir is cleaned up if a build fails
+Date: Mon, 10 Feb 2020 14:47:35 +0000
+Message-ID: <79736.patch.93943acbc5d7@nixpkgs.nixlore.dev>
+In-Reply-To: <79736@nixpkgs.nixlore.dev>
+References: <79736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79736/commits/93943acbc5d795a34a0f933d3b31094fc2c7b78f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-While there are plans to rework the nixos-container infrastructure (#69414) in the long-term, the imperative `nixos-container` tool is pretty helpful to e.g. test new modules in an isolated environment.
-
-This PR fixes two issues that bothered me for quite some time:
-
-* 3909f50990ef2a33828c2b43b89846f718d72ea2 - to avoid inconsistent state in case of a failing eval during `nixos-container create`, the entire state/config is removed in that case (until now you'd still have the `/etc/containers/<name>.conf`, but no running instance which breaks recreation-attempts).
-
-* 7d51c490b58977f725710d839c8f0aefa39947ba - add `--nixos-path` to `nixos-container update` as well. Helpful when hacking e.g. on new modules in a local checkout.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79736
-base-commit: c6fa3c201c1ef175ea58f5c0919b39a48a83bb3c
+ nixos/tests/containers-imperative.nix         | 15 +++++++++++
+ .../nixos-container/nixos-container.pl        | 26 ++++++++++++++-----
+ 2 files changed, 34 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
+index 61df74042cb3..c4f2002918fc 100644
+--- a/nixos/tests/containers-imperative.nix
++++ b/nixos/tests/containers-imperative.nix
+@@ -46,6 +46,15 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+           };
+         }
+       '';
++      brokenCfg = pkgs.writeText "broken.nix" ''
++        {
++          assertions = [
++            { assertion = false;
++              message = "I never evaluate";
++            }
++          ];
++        }
++      '';
+     in ''
+       with subtest("Make sure we have a NixOS tree (required by ‘nixos-container create’)"):
+           machine.succeed("PAGER=cat nix-env -qa -A nixos.hello >&2")
+@@ -130,5 +139,11 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+       with subtest("Ensure that the container path is gone"):
+           print(machine.succeed("ls -lsa /var/lib/containers"))
+           machine.succeed(f"test ! -e /var/lib/containers/{id1}")
++
++      with subtest("Ensure that a failed container creation doesn'leave any state"):
++          machine.fail(
++              "nixos-container create b0rk --config-file ${brokenCfg}"
++          )
++          machine.succeed(f"test ! -e /var/lib/containers/b0rk")
+     '';
+ })
+diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+index 727c0333b275..a14926a9767b 100755
+--- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
++++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+@@ -149,6 +149,16 @@ sub buildFlake {
+     unlink("$systemPath.tmp");
+ }
+ 
++sub clearContainerState {
++    my ($profileDir, $gcRootsDir, $root, $configFile) = @_;
++
++    safeRemoveTree($profileDir) if -e $profileDir;
++    safeRemoveTree($gcRootsDir) if -e $gcRootsDir;
++    system("chattr", "-i", "$root/var/empty") if -e "$root/var/empty";
++    safeRemoveTree($root) if -e $root;
++    unlink($configFile) or die;
++}
++
+ if ($action eq "create") {
+     # Acquire an exclusive lock to prevent races with other
+     # invocations of ‘nixos-container create’.
+@@ -226,7 +236,10 @@ if ($action eq "create") {
+ 
+     if (defined $systemPath) {
+         system("nix-env", "-p", "$profileDir/system", "--set", $systemPath) == 0
+-            or die "$0: failed to set initial container configuration\n";
++            or do {
++                clearContainerState($profileDir, "$profileDir/$containerName", $root, $confFile);
++                die "$0: failed to set initial container configuration\n";
++            };
+     } else {
+         mkpath("$root/etc/nixos", 0, 0755);
+ 
+@@ -237,7 +250,10 @@ if ($action eq "create") {
+         system("nix-env", "-p", "$profileDir/system",
+                "-I", "nixos-config=$nixosConfigFile", "-f", "$nixenvF",
+                "--set", "-A", "system") == 0
+-            or die "$0: failed to build initial container configuration\n";
++            or do {
++                clearContainerState($profileDir, "$profileDir/$containerName", $root, $confFile);
++                die "$0: failed to build initial container configuration\n"
++            };
+     }
+ 
+     print "$containerName\n" if $ensureUniqueName;
+@@ -331,11 +347,7 @@ if ($action eq "destroy") {
+ 
+     terminateContainer if (isContainerRunning);
+ 
+-    safeRemoveTree($profileDir) if -e $profileDir;
+-    safeRemoveTree($gcRootsDir) if -e $gcRootsDir;
+-    system("chattr", "-i", "$root/var/empty") if -e "$root/var/empty";
+-    safeRemoveTree($root) if -e $root;
+-    unlink($confFile) or die;
++    clearContainerState($profileDir, $gcRootsDir, $root, $confFile);
+ }
+ 
+ elsif ($action eq "restart") {
