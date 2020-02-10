@@ -1,35 +1,32 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elixir_1_10: 1.10.0 -> 1.10.1
-Date: Mon, 10 Feb 2020 14:06:24 +0000
-Message-ID: <79717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elixir_1_10: 1.10.0 -> 1.10.1
+Date: Mon, 10 Feb 2020 14:06:25 +0000
+Message-ID: <79717.patch.611019c6197d@nixpkgs.nixlore.dev>
+In-Reply-To: <79717@nixpkgs.nixlore.dev>
+References: <79717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79717/commits/611019c6197d7f927097f682caef8aa8bbc6b5cf
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/elixir-lang/elixir/releases/tag/v1.10.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/79717)
+ pkgs/development/interpreters/elixir/1.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/79717
-base-commit: 15418a017ee771ef673b09d09570ae1d0fa58e9a
+diff --git a/pkgs/development/interpreters/elixir/1.10.nix b/pkgs/development/interpreters/elixir/1.10.nix
+index f9e1451354d6..7f4162cade8f 100644
+--- a/pkgs/development/interpreters/elixir/1.10.nix
++++ b/pkgs/development/interpreters/elixir/1.10.nix
+@@ -3,7 +3,7 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/elixir-lang/elixir/archive/v${version}.tar.gz
+ mkDerivation {
+-  version = "1.10.0";
+-  sha256 = "1fz22c2jqqm2jvzxar11bh1djg3kqdn5rbxdddlz0cv6mfz7hvgv";
++  version = "1.10.1";
++  sha256 = "07iccn90yp11ms58mwkwd9ixd9vma0025l9zm6l7y0jjzrj3vycy";
+   minimumOTPVersion = "21";
+ }
