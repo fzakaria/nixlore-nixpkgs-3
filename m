@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumkv1: 0.9.11 -> 0.9.12
-Date: Sun, 09 Feb 2020 08:54:32 +0000
-Message-ID: <77052.c583821140@nixpkgs.nixlore.dev>
-In-Reply-To: <77052@nixpkgs.nixlore.dev>
-References: <77052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_2_4: remove
+Date: Mon, 10 Feb 2020 02:20:07 +0000
+Message-ID: <76600.c583928870@nixpkgs.nixlore.dev>
+In-Reply-To: <76600@nixpkgs.nixlore.dev>
+References: <76600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77052#issuecomment-583821140
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76600#issuecomment-583928870
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build drumkv1
+Marking sonic-pi as broken here is fine, just read https://github.com/samaaron/sonic-pi/issues/2179#issuecomment-569311134 and you'll get the idea.
