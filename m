@@ -1,15 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fonts/gdouros: correct license to unfree [19.09]
-Date: Mon, 10 Feb 2020 04:27:57 +0000
-Message-ID: <79681.c583950044@nixpkgs.nixlore.dev>
-In-Reply-To: <79681@nixpkgs.nixlore.dev>
-References: <79681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Python3 Packages - digi-xbee and srp
+Date: Mon, 10 Feb 2020 05:06:06 +0000
+Message-ID: <79688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79681#issuecomment-583950044
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79688
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build aegan aegyptus akkadian assyrian eemusic maya symbola textfonts unidings
+###### Motivation for this change
+
+Those are packages that I use at work for some of my devices, I felt like it would be a good idea
+to share with the community packages I made for myself.
+
+###### Things done
+
+Create package called digi-xbee 1.3.0 and srp 1.0.15
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79688
+base-commit: c6ec7b613ad6c2b5c149afa548446aecc71f263d
