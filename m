@@ -1,151 +1,47 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy: update to python3
-Date: Mon, 10 Feb 2020 08:23:51 +0000
-Message-ID: <79692.patch.c43e268e54d1@nixpkgs.nixlore.dev>
-In-Reply-To: <79692@nixpkgs.nixlore.dev>
-References: <79692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: build shared libraries
+Date: Mon, 10 Feb 2020 08:35:34 +0000
+Message-ID: <79660.c584011395@nixpkgs.nixlore.dev>
+In-Reply-To: <79660@nixpkgs.nixlore.dev>
+References: <79660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79692/commits/c43e268e54d18c448a0b891413c73b7986f4c423
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79660#issuecomment-584011395
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mopidy: 2.3.1 -> 3.0.1
-mopidy-iris: 3.43.0 -> 3.44.0
-mopidy-spotify: 3.1.0 -> 4.0.1
-pykka: 1.2.0 -> 2.0.1
----
- nixos/modules/services/audio/mopidy.nix           |  4 ++--
- pkgs/applications/audio/mopidy/default.nix        | 10 +++++-----
- pkgs/applications/audio/mopidy/iris.nix           | 13 ++++++-------
- pkgs/applications/audio/mopidy/spotify.nix        | 10 +++++-----
- pkgs/development/python-modules/pykka/default.nix |  4 ++--
- 5 files changed, 20 insertions(+), 21 deletions(-)
+On `staging-next` cffec212dcd2f6999191359778b13ede28fffa68:
+```
+CMake Error at /nix/store/hl0wvz7gvh1c05zc0a7nn2c1cmk9bxpw-aws-checksums-0.1.5/lib/aws-checksums/cmake/aws-checksums-config.cmake:2 (include):
+  include could not find load file:
 
-diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
-index a534b692f177..d30c227db429 100644
---- a/nixos/modules/services/audio/mopidy.nix
-+++ b/nixos/modules/services/audio/mopidy.nix
-@@ -13,11 +13,11 @@ let
-   mopidyEnv = buildEnv {
-     name = "mopidy-with-extensions-${mopidy.version}";
-     paths = closePropagation cfg.extensionPackages;
--    pathsToLink = [ "/${python.sitePackages}" ];
-+    pathsToLink = [ "/${python3.sitePackages}" ];
-     buildInputs = [ makeWrapper ];
-     postBuild = ''
-       makeWrapper ${mopidy}/bin/mopidy $out/bin/mopidy \
--        --prefix PYTHONPATH : $out/${python.sitePackages}
-+        --prefix PYTHONPATH : $out/${python3.sitePackages}
-     '';
-   };
- in {
-diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
-index 2df54fa7fb46..c1c8bb964e46 100644
---- a/pkgs/applications/audio/mopidy/default.nix
-+++ b/pkgs/applications/audio/mopidy/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchFromGitHub, pythonPackages, wrapGAppsHook
-+{ stdenv, fetchFromGitHub, python3Packages, wrapGAppsHook
- , gst_all_1, glib-networking, gobject-introspection
- }:
- 
--pythonPackages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "mopidy";
--  version = "2.3.1";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy";
-     rev = "v${version}";
--    sha256 = "1qdflxr0an6l2m3j90h55bzyj7rjlkkwmxx945hwv8xi472rcgdj";
-+    sha256 = "0fpjprjw143ixak68iwxjpscdjgyb7rsr1cxj7fsdrw6hc83nq4z";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-@@ -20,7 +20,7 @@ pythonPackages.buildPythonApplication rec {
-     glib-networking gobject-introspection
-   ];
- 
--  propagatedBuildInputs = with pythonPackages; [
-+  propagatedBuildInputs = with python3Packages; [
-     gst-python pygobject3 pykka tornado_4 requests setuptools
-   ] ++ stdenv.lib.optional (!stdenv.isDarwin) dbus-python;
- 
-diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
-index 88cdde2ceb2a..6d9147a7f5d9 100644
---- a/pkgs/applications/audio/mopidy/iris.nix
-+++ b/pkgs/applications/audio/mopidy/iris.nix
-@@ -1,18 +1,17 @@
--{ stdenv, pythonPackages, mopidy, mopidy-local-images }:
-+{ stdenv, python3Packages, mopidy, mopidy-local-images }:
- 
--pythonPackages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "Mopidy-Iris";
--  version = "3.43.0";
-+  version = "3.44.0";
- 
--  src = pythonPackages.fetchPypi {
-+  src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "1qg9xyjf27dp0810h4kdliyfb8r3kvi37lq8r93d01xwfphdzs05";
-+    sha256 = "0gap0cyw6sfb4487i1x220rr9fbsz6xyw68l15ar0vfll0zv0760";
-   };
- 
-   propagatedBuildInputs = [
-     mopidy
--    mopidy-local-images
--  ] ++ (with pythonPackages; [
-+  ] ++ (with python3Packages; [
-     configobj
-     requests
-     tornado_4
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index 483852455aa7..a01bf6c80d3d 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -1,15 +1,15 @@
--{ stdenv, fetchurl, pythonPackages, mopidy }:
-+{ stdenv, fetchurl, python3Packages, mopidy }:
- 
--pythonPackages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "mopidy-spotify";
--  version = "3.1.0";
-+  version = "4.0.1";
- 
-   src = fetchurl {
-     url = "https://github.com/mopidy/mopidy-spotify/archive/v${version}.tar.gz";
--    sha256 = "1mh87w4j0ypvsrnax7kkjgfxfpnw3l290jvfzg56b8qlwf20khjl";
-+    sha256 = "1ac8r8050i5r3ag1hlblbcyskqjqz7wgamndbzsmw52qi6hxk44f";
-   };
- 
--  propagatedBuildInputs = [ mopidy pythonPackages.pyspotify ];
-+  propagatedBuildInputs = [ mopidy python3Packages.pyspotify ];
- 
-   doCheck = false;
- 
-diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
-index c07f1b46cbe1..8482b1e1bc80 100644
---- a/pkgs/development/python-modules/pykka/default.nix
-+++ b/pkgs/development/python-modules/pykka/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "pykka";
--  version = "1.2.0";
-+  version = "2.0.1";
- 
-   src = fetchgit {
-     url = "https://github.com/jodal/pykka.git";
-     rev = "refs/tags/v${version}";
--    sha256 = "0qlfw1054ap0cha1m6dbnq51kjxqxaf338g7jwnwy33b3gr8x0hg";
-+    sha256 = "011rvv3vzj9rpwaq6vfpz9hfwm6gx1jmad4iri6z12g8nnlpydhs";
-   };
- 
-   # There are no tests
+    /nix/store/hl0wvz7gvh1c05zc0a7nn2c1cmk9bxpw-aws-checksums-0.1.5/lib/aws-checksums/cmake/shared/aws-checksums-targets.cmake
+Call Stack (most recent call first):
+  /nix/store/7akhja8x44zxxd3fkydxsa5m78whw2ff-cmake-3.16.3/share/cmake-3.16/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+  /nix/store/9s7a9hgpcmypqpzdinqqd51s3jpxq7ar-aws-c-event-stream-0.1.1/lib/aws-c-event-stream/cmake/aws-c-event-stream-config.cmake:3 (find_dependency)
+  aws-cpp-sdk-core/CMakeLists.txt:468 (find_package)
+
+
+-- Looking for include file pulse/simple.h
+-- Looking for include file pulse/simple.h - not found
+CMake Warning at aws-cpp-sdk-text-to-speech/CMakeLists.txt:31 (message):
+  We've detected that you are building on linux, but the header files for
+  pulseaudio are not available.  If you are providing your own audio
+  implementation or you will not be using the text-to-speech library, this is
+  fine.  However, if you are not providing your own implemenation and you
+  want to use text-to-speech, you need to install the dev files for
+  pulseAudio.  e.g.  apt-get install libpulse-dev or yum install
+  pulseaudio-libs-devel.  Currently, no audio implementation will be built
+  into this library.
+
+
+-- Configuring incomplete, errors occurred!
+See also "/build/source/build/CMakeFiles/CMakeOutput.log".
+See also "/build/source/build/CMakeFiles/CMakeError.log".
+builder for '/nix/store/js8xfkqhhhsybaiznj21fwylgdlpj9qi-aws-sdk-cpp-1.7.90.drv' failed with exit code 1
+error: build of '/nix/store/js8xfkqhhhsybaiznj21fwylgdlpj9qi-aws-sdk-cpp-1.7.90.drv' failed
+```
+
+The warning must be unrelated I think.
