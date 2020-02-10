@@ -1,15 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsis: 3.04 -> 3.05
-Date: Mon, 10 Feb 2020 19:36:52 +0000
-Message-ID: <79083.merged.1581363412@nixpkgs.nixlore.dev>
-In-Reply-To: <79083@nixpkgs.nixlore.dev>
-References: <79083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
+Date: Mon, 10 Feb 2020 19:53:12 +0000
+Message-ID: <79171.rc377281550@nixpkgs.nixlore.dev>
+In-Reply-To: <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
+References: <79171@nixpkgs.nixlore.dev> <79171.patch.539417ba74dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79083
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#discussion_r377281550
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0f535606ffba2c270997097d1de8b5f82e0c46.
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -623,6 +623,14 @@ auth required pam_succeed_if.so uid >= 1000 quiet
+> [...]
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     The <package>gettext</package> has been split into 3 components:
+> +     <package>gettext-runtime</package>, <package>gettext-tools</package>
+> +     and <package>libtextstyle</package>. As a convenience, <package>gettext</package>
+> +     now points to <package>gettext-runtime</package>.
+
+```suggestion
+     now points to <package>gettext</package>.
+```
