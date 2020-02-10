@@ -1,35 +1,48 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.mpris: 0.3 -> 0.4
-Date: Mon, 10 Feb 2020 17:56:43 +0000
-Message-ID: <79751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.mpris: 0.3 -> 0.4
+Date: Mon, 10 Feb 2020 17:56:44 +0000
+Message-ID: <79751.patch.fe560588a5df@nixpkgs.nixlore.dev>
+In-Reply-To: <79751@nixpkgs.nixlore.dev>
+References: <79751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79751/commits/fe560588a5df26bb0f76a0547164afd9ca7de5c4
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-Quote URL.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@jfrankenau
-
+Quote URL as well.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79751
-base-commit: eaeb87add1ec31b3b088b65aa601b3c4f6d78e51
+ pkgs/applications/video/mpv/scripts/mpris.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/mpris.nix b/pkgs/applications/video/mpv/scripts/mpris.nix
+index e383823f2ccd..e318c7afa676 100644
+--- a/pkgs/applications/video/mpv/scripts/mpris.nix
++++ b/pkgs/applications/video/mpv/scripts/mpris.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mpv-mpris-${version}.so";
+-  version = "0.3";
++  version = "0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "hoyon";
+     repo = "mpv-mpris";
+     rev = version;
+-    sha256 = "02lqsgp296s8wr0yh6wm8h7nhn53rj254zahpzbwdv15apgy0z17";
++    sha256 = "1fr3jvja8s2gdpx8qyk9r17977flms3qpm8zci62nd9r5wjdvr5i";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "MPRIS plugin for mpv";
+-    homepage = https://github.com/hoyon/mpv-mpris;
++    homepage = "https://github.com/hoyon/mpv-mpris";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jfrankenau ];
+   };
