@@ -1,39 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] findomain: 0.9.3 -> 1.4.0
-Date: Mon, 10 Feb 2020 13:57:47 +0000
-Message-ID: <79712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] findomain: 0.9.3 -> 1.4.0
+Date: Mon, 10 Feb 2020 13:57:48 +0000
+Message-ID: <79712.patch.68c553a0d2cd@nixpkgs.nixlore.dev>
+In-Reply-To: <79712@nixpkgs.nixlore.dev>
+References: <79712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79712/commits/68c553a0d2cd68c57c1cedd6503ac3cd0dd93068
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Edu4rdSHL/findomain/releases/tag/1.4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/10znvlrryxlm1dlywjz1xj1s60pdd183-findomain-0.9.3       39.6M
-/nix/store/vmxrvdm17fvs37sny4i5rbskj6b1hw07-findomain-1.4.0       34.5M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/79712)
+ pkgs/tools/networking/findomain/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/79712
-base-commit: 15418a017ee771ef673b09d09570ae1d0fa58e9a
+diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
+index abc34abd77f7..3eb037d50a11 100644
+--- a/pkgs/tools/networking/findomain/default.nix
++++ b/pkgs/tools/networking/findomain/default.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "findomain";
+-  version = "0.9.3";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Edu4rdSHL";
+     repo = pname;
+     rev = version;
+-    sha256 = "1p7bj8q3zwn92nn6d71bk7cczclcsjvan6m8znlzr4lrwircp1y1";
++    sha256 = "1hqvs6h6cfimg0y6hggnmc0mlddajwmh3h36n160n6imq0lfixka";
+   };
+ 
+-  cargoSha256 = "1grb0frc1kp3z6vs2906h9v1yx9qxn6x0gf9jy1msqgnqjw0bgn9";
++  cargoSha256 = "0brkza04b38hcjjmqz4bkd8gj0n0mrh0p7427007f5xlnhj7hrn4";
+ 
+   nativeBuildInputs = [ installShellFiles perl ];
+   buildInputs = lib.optional stdenv.isDarwin Security;
