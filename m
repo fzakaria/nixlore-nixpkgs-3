@@ -1,26 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_10: 1.10.0 -> 1.10.1
-Date: Mon, 10 Feb 2020 16:30:13 +0000
-Message-ID: <79717.r356080548@nixpkgs.nixlore.dev>
-In-Reply-To: <79717@nixpkgs.nixlore.dev>
-References: <79717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc, openssl: unbreak cross eval (with minor caveats)
+Date: Mon, 10 Feb 2020 16:33:50 +0000
+Message-ID: <79738.rc377175327@nixpkgs.nixlore.dev>
+In-Reply-To: <79738.patch.c2038483fda4@nixpkgs.nixlore.dev>
+References: <79738@nixpkgs.nixlore.dev> <79738.patch.c2038483fda4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79717#pullrequestreview-356080548
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79738#discussion_r377175327
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -36,7 +36,9 @@ let
+>  
+>      outputs = [ "bin" "dev" "out" "man" ] ++ optional withDocs "doc";
+>      setOutputFlags = false;
+> -    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
+> +    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false)
+> +      && stdenv.hostPlatform == stdenv.buildPlatform # unable to fix infinite recursion on stdenv.cc
+> +      && stdenv.cc.isGNU;
 
-LGTM
-
-```
-[8 built, 18 copied (320.3 MiB), 52.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/79717
-2 package built:
-elixir pantheon.nixpkgs-github-update
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+the fix is good, but it sounds like we need to tweak llvm to work with separate-debug-info.sh, since I bet that everything is broken, not just openssl.
