@@ -1,35 +1,38 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazydocker: 0.7.6 -> 0.8
-Date: Mon, 10 Feb 2020 14:00:15 +0000
-Message-ID: <79714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazydocker: 0.7.6 -> 0.8
+Date: Mon, 10 Feb 2020 14:00:16 +0000
+Message-ID: <79714.patch.388693482e6b@nixpkgs.nixlore.dev>
+In-Reply-To: <79714@nixpkgs.nixlore.dev>
+References: <79714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79714/commits/388693482e6bb125df13845ff765eb4bcd5fa727
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/jesseduffield/lazydocker/releases/tag/v0.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/79714)
+ pkgs/tools/misc/lazydocker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/79714
-base-commit: 15418a017ee771ef673b09d09570ae1d0fa58e9a
+diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
+index 96c13010fac2..b63892178d91 100644
+--- a/pkgs/tools/misc/lazydocker/default.nix
++++ b/pkgs/tools/misc/lazydocker/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "lazydocker";
+-  version = "0.7.6";
++  version = "0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "jesseduffield";
+     repo = "lazydocker";
+     rev = "v${version}";
+-    sha256 = "1sp5f9lkysqkyhd6gvrlpszrih78bj67yidkkd6azv9ianrndx0b";
++    sha256 = "02x03nmkbj0133bziaqmqlh3x515w3n01iqvg7q6b55r7nan7hv7";
+   };
+ 
+   goPackagePath = "github.com/jesseduffield/lazydocker";
