@@ -1,33 +1,40 @@
-From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.taffybar: Mark as unbroken
-Date: Mon, 10 Feb 2020 14:31:08 +0000
-Message-ID: <79735.patch.1bf82a68d0a7@nixpkgs.nixlore.dev>
-In-Reply-To: <79735@nixpkgs.nixlore.dev>
-References: <79735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-container: minor fixes
+Date: Mon, 10 Feb 2020 14:47:34 +0000
+Message-ID: <79736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79735/commits/1bf82a68d0a7b211b3919d915536e3ca7a8d5251
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79736
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...it builds because gi-gdkx11 is no longer broken
 
-Fixes #63500
+###### Motivation for this change
+
+While there are plans to rework the nixos-container infrastructure (#69414) in the long-term, the imperative `nixos-container` tool is pretty helpful to e.g. test new modules in an isolated environment.
+
+This PR fixes two issues that bothered me for quite some time:
+
+* 3909f50990ef2a33828c2b43b89846f718d72ea2 - to avoid inconsistent state in case of a failing eval during `nixos-container create`, the entire state/config is removed in that case (until now you'd still have the `/etc/containers/<name>.conf`, but no running instance which breaks recreation-attempts).
+
+* 7d51c490b58977f725710d839c8f0aefa39947ba - add `--nixos-path` to `nixos-container update` as well. Helpful when hacking e.g. on new modules in a local checkout.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 4be3a14cb72d..fc757f407d5e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9490,7 +9490,6 @@ broken-packages:
-   - Tablify
-   - tabloid
-   - tabs
--  - taffybar
-   - tag-bits
-   - tag-stream
-   - tagged-exception-core
+GitHub: https://github.com/NixOS/nixpkgs/pull/79736
+base-commit: c6fa3c201c1ef175ea58f5c0919b39a48a83bb3c
