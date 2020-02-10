@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pip: 19.3.1 -> 20.0.2
-Date: Mon, 10 Feb 2020 03:28:01 +0000
-Message-ID: <78344.c583940254@nixpkgs.nixlore.dev>
-In-Reply-To: <78344@nixpkgs.nixlore.dev>
-References: <78344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchcargo: use flat tar.gz file for vendored src instead of recursive hash dir
+Date: Mon, 10 Feb 2020 04:56:59 +0000
+Message-ID: <78501.c583955470@nixpkgs.nixlore.dev>
+In-Reply-To: <78501@nixpkgs.nixlore.dev>
+References: <78501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78344#issuecomment-583940254
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78501#issuecomment-583955470
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20.02 doesn't seem to have many major regressions, was able to build `azure-cli` (~300 packages) with it.
+I rebased onto staging and cherry-picked in the broot update so I could re-compute the sha, but made no other material changes.  I think this will (probably?) still cause git merge conflicts on broot, but as stacked my final commit has the "right" value.
