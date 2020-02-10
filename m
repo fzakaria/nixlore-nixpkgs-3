@@ -1,63 +1,70 @@
-From: "Emily" <vcs@emily.moe>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noto-fonts-cjk: 1.004 -> 2.001
-Date: Mon, 10 Feb 2020 21:35:06 +0000
-Message-ID: <79762.patch.cf792da8357d@nixpkgs.nixlore.dev>
-In-Reply-To: <79762@nixpkgs.nixlore.dev>
-References: <79762@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Reaper_=E2=80=93_jack_backend_not_configured?=
+Date: Mon, 10 Feb 2020 21:36:02 +0000
+Message-ID: <79763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79762/commits/cf792da8357df593068d4f47c38ddb83fb5fd837
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79763
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/noto-fonts/default.nix | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+**Describe the bug**
+NixOS’ Reaper package is not configured to work with Jack2 backend.
 
-diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
-index c8b8de8c12ef..9681bb50efac 100644
---- a/pkgs/data/fonts/noto-fonts/default.nix
-+++ b/pkgs/data/fonts/noto-fonts/default.nix
-@@ -73,19 +73,21 @@ in
-     weights = "{Black,Condensed,Extra,Medium,Semi,Thin}*";
-   };
- 
--  noto-fonts-cjk = let version = "1.004"; in fetchzip {
--    name = "noto-fonts-cjk-${version}";
--
--    # Same as https://noto-website.storage.googleapis.com/pkgs/NotoSansCJK.ttc.zip but versioned & with no extra SIL license file
--    url = "https://raw.githubusercontent.com/googlei18n/noto-cjk/40d9f5b179a59a06b98373c76bdc3e2119e4e6b2/NotoSansCJK.ttc.zip";
--    postFetch = ''
--      mkdir -p $out/share/fonts
--      unzip -j $downloadedFile \*.ttc -d $out/share/fonts/noto
-+  noto-fonts-cjk = let zip = fetchzip {
-+    url = let rev = "be6c059ac1587e556e2412b27f5155c8eb3ddbe6"; in
-+      "https://raw.githubusercontent.com/googlefonts/noto-cjk/${rev}/NotoSansCJK.ttc.zip";
-+    # __MACOSX...
-+    stripRoot = false;
-+    sha256 = "0ik4z2b15i0pghskgfm3adzb0h35fr4gyzvz3bq49hhkhn9h85vi";
-+  }; in stdenvNoCC.mkDerivation {
-+    pname = "noto-fonts-cjk";
-+    version = "2.001";
-+
-+    buildCommand = ''
-+      install -m444 -Dt $out/share/fonts/opentype/noto-cjk ${zip}/*.ttc
-     '';
--    sha256 = "0ghw2azqq3nkcxsbvf53qjmrhcfsnry79rq7jsr0wwi2pn7d3dsq";
- 
-     meta = with lib; {
--      inherit version;
-       description = "Beautiful and free fonts for CJK languages";
-       homepage = https://www.google.com/get/noto/help/cjk/;
-       longDescription =
-@@ -102,7 +104,7 @@ in
-       '';
-       license = licenses.ofl;
-       platforms = platforms.all;
--      maintainers = with maintainers; [ mathnerd314 ];
-+      maintainers = with maintainers; [ mathnerd314 emily ];
-     };
-   };
- 
+**To Reproduce**
+```nix
+# install jack2 libjack2 and reaper
+environment.systemPackages = with pkgs;
+    [
+      jack2
+      libjack2
+      reaper
+    ];
+
+# enable jack2
+services.jack = {
+    jackd.enable = true;
+    # device depends on your audiocard (cat /proc/asound/cards)
+    jackd.extraOptions = [ "-dalsa" "--device" "hw:1" "--period" "128" "--nperiods" "2" "--rate" "48000" ];
+    alsa.enable = false;
+    loopback = {
+      enable = true;
+      dmixConfig = ''
+        period_size 2048
+      '';
+    };
+  };
+
+# add user to "jackaudio"
+users.users.tcip = {
+    extraGroups = ["jackaudio" ];
+  };
+```
+
+**Expected behavior**
+Reaper should manage jack backend. See for instance [ardour](https://github.com/NixOS/nixpkgs/blob/c49da6435f314e04fc58ca29807221817ac2ac6b/pkgs/applications/audio/ardour/default.nix).
+For now, Reaper only says `JACK [not installed on system]` in Reaper Preferences/Audio/Device.
+
+**Additional context**
+Everything is working fine on my system with jack2 (Ardour, Supercollider, VLC, etc.), except Reaper.
+
+**Metadata**
+```console
+[tcip@tlap:~]$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/5h35s50503spks8gkxdv3kk4szz8vx9g-bash-interactive-4.4-p23-dev
+copying path '/nix/store/5h35s50503spks8gkxdv3kk4szz8vx9g-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.17, NixOS, 19.09.2036.c49da6435f3 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-19.09.2036.c49da6435f3, musnix"`
+ - channels(tcip): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79763
