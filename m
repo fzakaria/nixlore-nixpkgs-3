@@ -1,19 +1,26 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
-Date: Mon, 10 Feb 2020 07:18:06 +0000
-Message-ID: <70910.c583987200@nixpkgs.nixlore.dev>
-In-Reply-To: <70910@nixpkgs.nixlore.dev>
-References: <70910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: use cmake for building.
+Date: Mon, 10 Feb 2020 16:26:52 +0000
+Message-ID: <70851.r356077836@nixpkgs.nixlore.dev>
+In-Reply-To: <70851@nixpkgs.nixlore.dev>
+References: <70851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910#issuecomment-583987200
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70851#pullrequestreview-356077836
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should probably get this in before the feature freeze tomorrow
+Approved.
 
-Agreed! I think the same counts for
+LGTM
 
-https://github.com/NixOS/nixpkgs/pull/75827
+```
+[5 built, 80 copied (1632.2 MiB), 288.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70851
+3 package built:
+embree2 ispc luxcorerender
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
