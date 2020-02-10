@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
-Date: Mon, 10 Feb 2020 13:39:41 +0000
-Message-ID: <78373.merged.1581341981@nixpkgs.nixlore.dev>
-In-Reply-To: <78373@nixpkgs.nixlore.dev>
-References: <78373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchcargo: use flat tar.gz file for vendored src instead of recursive hash dir
+Date: Mon, 10 Feb 2020 15:19:39 +0000
+Message-ID: <78501.c584173460@nixpkgs.nixlore.dev>
+In-Reply-To: <78501@nixpkgs.nixlore.dev>
+References: <78501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78501#issuecomment-584173460
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3c5d299dc2087db429e24c96afa0b781f6e387c.
+Rebased again to fix `broot` merge conflict.  Yes I'd say let's merge this :)
