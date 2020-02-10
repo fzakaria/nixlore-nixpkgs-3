@@ -1,52 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libstdc++ fails to build on master
-Date: Mon, 10 Feb 2020 21:12:15 +0000
-Message-ID: <79761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] noto-fonts{,-extra,-cjk}: update
+Date: Mon, 10 Feb 2020 21:35:04 +0000
+Message-ID: <79762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79761
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79762
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When trying to build libstdc++ from nixpkgs master the build fails with the following error messages:
+###### Motivation for this change
 
-`/nix/store/0n7bssaiibw6zagg9m2p04994rzjab4m-bash-4.4-p23/bin/bash: -c: line 5: unexpected EOF while looking for matching ``'`
-`/nix/store/0n7bssaiibw6zagg9m2p04994rzjab4m-bash-4.4-p23/bin/bash: -c: line 6: syntax error: unexpected end of file`
-`make: *** [Makefile:1293: all-ash] Error 1`
+It's been over a year since the Noto package has been updated, so I refactored and bumped it. This new version adds support for multiple new Unicode scripts previously not covered in NixOS to my knowledge, including [Siddham](https://en.wikipedia.org/wiki/Siddha%E1%B9%83_script) and [Tangut](https://en.wikipedia.org/wiki/Tangut_script). The license also [changed to SIL OFL 1.1](https://github.com/googlefonts/noto-fonts/blob/master/NEWS.md#all-noto-fonts-now-licensed-under-open-font-license-11).
 
-I have uploaded the full build log to [Gist](https://gist.github.com/smgb66/5e72272f0d3a404c56ef8b4d2f760606).
+@GrahamcOfBorg build noto-fonts noto-fonts-extra noto-fonts-cjk
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Clone the nixpkgs repository into a folder 
-2. Try to build the `libstdcxx5` package from that folder using `nix-build`
+###### Things done
 
-**Expected behavior**
-The package builds without errors.
-
-**Additional context**
-By running git bisect I narrowed the bug down to commit 162a935d3cc. Builds work after checking out the commit right before that.
-This issue is unrelated to #41585 which seems to have already been fixed, since it was opened in 2018 and the last successful build was in 2019.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.101, NixOS, 19.09.2036.c49da6435f3 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.2036.c49da6435f3, nixos-unstable-20.03pre211015.8539d5f48f9"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: libstdcxx5
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79761
+GitHub: https://github.com/NixOS/nixpkgs/pull/79762
+base-commit: 7948e6785b4aa6a1289645575816e423d85f6aea
