@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safe: init at 1.5.1
-Date: Mon, 10 Feb 2020 17:36:48 +0000
-Message-ID: <79325.r356130340@nixpkgs.nixlore.dev>
-In-Reply-To: <79325@nixpkgs.nixlore.dev>
-References: <79325@nixpkgs.nixlore.dev>
+Subject: Re: "No space left on device" running out of Inodes on server
+Date: Mon, 10 Feb 2020 17:56:44 +0000
+Message-ID: <79109.c584250392@nixpkgs.nixlore.dev>
+In-Reply-To: <79109@nixpkgs.nixlore.dev>
+References: <79109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79325#pullrequestreview-356130340
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79109#issuecomment-584250392
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Happened to me as well recently and the error message `No space left on device` is not very helpful. Not much we can do about that I guess.
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Documenting this is a good idea (not sure which section of the manual) but `nix.gc.options = "--delete-older-than 60d";` not so.
