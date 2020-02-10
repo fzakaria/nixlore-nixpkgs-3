@@ -1,33 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncdu: 1.14.1 -> 1.14.2
-Date: Mon, 10 Feb 2020 22:44:14 +0000
-Message-ID: <79775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncdu: 1.14.1 -> 1.14.2
+Date: Mon, 10 Feb 2020 22:44:15 +0000
+Message-ID: <79775.patch.4dfac925a66f@nixpkgs.nixlore.dev>
+In-Reply-To: <79775@nixpkgs.nixlore.dev>
+References: <79775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79775/commits/4dfac925a66fd6695331192235627bf9901c6afe
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://dev.yorhel.nl/ncdu/changes
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79775
-base-commit: 7d927677f494c07a81613547105b95b534840513
+ pkgs/tools/misc/ncdu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ncdu/default.nix b/pkgs/tools/misc/ncdu/default.nix
+index d29626c99d18..f47a43ab5d24 100644
+--- a/pkgs/tools/misc/ncdu/default.nix
++++ b/pkgs/tools/misc/ncdu/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ncdu";
+-  version = "1.14.1";
++  version = "1.14.2";
+ 
+   src = fetchurl {
+     url = "https://dev.yorhel.nl/download/${pname}-${version}.tar.gz";
+-    sha256 = "0gp1aszzrh8b6fhv8fspvkmr0qwc55z6z4w6l7r8j09sq7lf0cdy";
++    sha256 = "1cf6a9qw7ljaw09b0g7c5i252dl7wb2mnkrbwwwf7m0c3mf7yyll";
+   };
+ 
+   buildInputs = [ ncurses ];
