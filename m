@@ -1,15 +1,34 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdcc: 3.9.0 -> 4.0.0
-Date: Mon, 10 Feb 2020 13:52:54 +0000
-Message-ID: <79701.c584132448@nixpkgs.nixlore.dev>
-In-Reply-To: <79701@nixpkgs.nixlore.dev>
-References: <79701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: 8.3.1 -> 9.1
+Date: Mon, 10 Feb 2020 13:54:22 +0000
+Message-ID: <79711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79701#issuecomment-584132448
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79711
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me check if this breaks `glasgow`.
+See https://www.gnu.org/software/gdb/download/ANNOUNCEMENT for release
+information
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79711
+base-commit: c3c47544e06cc028f1a9b590e7e16edddce8b2ee
