@@ -1,32 +1,15 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/supybot: fix username
-Date: Mon, 10 Feb 2020 16:59:13 +0000
-Message-ID: <79747.patch.d99808c7201b@nixpkgs.nixlore.dev>
-In-Reply-To: <79747@nixpkgs.nixlore.dev>
-References: <79747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.4.8 -> 3.4.9
+Date: Mon, 10 Feb 2020 17:02:15 +0000
+Message-ID: <79591.merged.1581354135@nixpkgs.nixlore.dev>
+In-Reply-To: <79591@nixpkgs.nixlore.dev>
+References: <79591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79747/commits/d99808c7201b7cc89d8615e813d2c056df482b3a
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79591
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken in 1d61efb7f177f7b70c467ab4940fde0a3481d4dc.
----
- nixos/modules/services/networking/supybot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/supybot.nix b/nixos/modules/services/networking/supybot.nix
-index 92c84bd0e1e2..d5b9a97a1c1a 100644
---- a/nixos/modules/services/networking/supybot.nix
-+++ b/nixos/modules/services/networking/supybot.nix
-@@ -45,7 +45,7 @@ in
- 
-     environment.systemPackages = [ pkgs.pythonPackages.limnoria ];
- 
--    users.users.supybotrs = {
-+    users.users.supybot = {
-       uid = config.ids.uids.supybot;
-       group = "supybot";
-       description = "Supybot IRC bot user";
+Merged into master as 6884a530899e7ccb02ed64920493685f5b795415.
