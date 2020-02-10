@@ -1,15 +1,25 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add patches for CVE-2020-7039 and CVE-2020-7211
-Date: Mon, 10 Feb 2020 15:52:26 +0000
-Message-ID: <79050.merged.1581349946@nixpkgs.nixlore.dev>
-In-Reply-To: <79050@nixpkgs.nixlore.dev>
-References: <79050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sane module: support overriding config files
+Date: Mon, 10 Feb 2020 16:12:56 +0000
+Message-ID: <78773.rc377161993@nixpkgs.nixlore.dev>
+In-Reply-To: <78773.rc376717083@nixpkgs.nixlore.dev>
+References: <78773@nixpkgs.nixlore.dev> <78773.rc376717083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79050
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78773#discussion_r377161993
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edfd9642537af313e621bfb3ba52ce5c6a62dc72.
+> diff --git a/pkgs/applications/graphics/sane/config.nix b/pkgs/applications/graphics/sane/config.nix
+> @@ -33,6 +33,14 @@ stdenv.mkDerivation {
+>    phases = "installPhase";
+>  
+>    installPhase = ''
+> +    function symlink () {
+> +      local target=$1 linkname=$2
+> +      if [ -e "$linkname" ]; then
+> +        echo "warning: conflict for $linkname. Overriding."
+
+Sure, that sounds good!
