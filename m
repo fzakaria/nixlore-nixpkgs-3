@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mage: 1.8.0 -> 1.9.0
-Date: Mon, 10 Feb 2020 12:33:34 +0000
-Message-ID: <78515.merged.1581338014@nixpkgs.nixlore.dev>
-In-Reply-To: <78515@nixpkgs.nixlore.dev>
-References: <78515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/buildkite-agents: support multiple buildkite agents
+Date: Mon, 10 Feb 2020 12:36:10 +0000
+Message-ID: <78373.rc377036473@nixpkgs.nixlore.dev>
+In-Reply-To: <78373.rc370247024@nixpkgs.nixlore.dev>
+References: <78373@nixpkgs.nixlore.dev> <78373.rc370247024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78515
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78373#discussion_r377036473
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40c98652e235a47bc465a6c1059c4b08d7d23007.
+> diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+> @@ -29,12 +29,13 @@ let
+> [...]
+> -
+> -{
+> -  options = {
+> -    services.buildkite-agent = {
+> -      enable = mkEnableOption "buildkite-agent";
+> +  buildkiteOptions = { name ? "", config, ... }: {
+> +    options = {
+> +      enable = mkOption {
+
+Do we still want to have the option to then explicitly disable it? Seems weird, as we filter by enabled agents…
