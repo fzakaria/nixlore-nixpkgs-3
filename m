@@ -1,34 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] azure-cli: force PEP420 for azure-mgmt packages
-Date: Mon, 10 Feb 2020 21:54:43 +0000
-Message-ID: <79765.patch.96356d57f133@nixpkgs.nixlore.dev>
-In-Reply-To: <79765@nixpkgs.nixlore.dev>
-References: <79765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lxml: 4.4.2 -> 4.5.0
+Date: Mon, 10 Feb 2020 21:56:30 +0000
+Message-ID: <79766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79765/commits/96356d57f13361158b0c4e46259339919c9aebd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79766
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/azure-cli/python-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
+routine update
 
-diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-index f0bebeed679d..4cf0a5d35545 100644
---- a/pkgs/tools/admin/azure-cli/python-packages.nix
-+++ b/pkgs/tools/admin/azure-cli/python-packages.nix
-@@ -37,6 +37,11 @@ let
-         substituteInPlace setup.cfg \
-           --replace "azure-namespace-package = azure-mgmt-nspkg" ""
-       '';
-+
-+      # force PEP420
-+      postInstall = ''
-+        rm -f $out/${py.sitePackages}/azure/{,mgmt/}__init__.py
-+      '';
-     });
- 
-   py = python.override {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79766
+base-commit: 3668d993a32d69b40e3784c60d27b68e74a25ba6
