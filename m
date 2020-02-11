@@ -1,29 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtasn1: fix on darwin
-Date: Tue, 11 Feb 2020 01:19:17 +0000
-Message-ID: <79777.rc377409350@nixpkgs.nixlore.dev>
-In-Reply-To: <79777.patch.ee52e539761e@nixpkgs.nixlore.dev>
-References: <79777@nixpkgs.nixlore.dev> <79777.patch.ee52e539761e@nixpkgs.nixlore.dev>
+Subject: Re: Failed to install lumo because of `repo1.maven.org: Name or service not known`
+Date: Tue, 11 Feb 2020 01:55:59 +0000
+Message-ID: <79781.c584447035@nixpkgs.nixlore.dev>
+In-Reply-To: <79781@nixpkgs.nixlore.dev>
+References: <79781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79777#discussion_r377409350
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79781#issuecomment-584447035
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtasn1/default.nix b/pkgs/development/libraries/libtasn1/default.nix
-> @@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ texinfo perl ];
->  
->    doCheck = true;
-> +  preCheck = stdenv.lib.optionalString stdenv.isDarwin ''
-> +    export DYLD_LIBRARY_PATH=`pwd`/lib/.libs
-> +  '';
+I was looking into this earlier tonight, I was already notified about this from @Mic92 
 
-would you mind changing it so we can avoid the mass rebuild on NixOS?
-
-    preCheck =
-      if stdenv.isDarwin
-      then "export DYLD_LIBRARY_PATH=`pwd`/lib/.libs"
-      else null;
+I discussed with core clojure developers (including Alex Miller) and it seems that there was a regression introduced where a network call is made without any clear reason. I will find a solution tomorrow night via https://github.com/NixOS/nixpkgs/pull/59414 it's always possible to start and run clojure trough java directly, or preferably use older version of clojure command line tool/exec while I make sure this regression gets looked at. I hope this isn't blocking too many people.
