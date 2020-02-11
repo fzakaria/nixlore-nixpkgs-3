@@ -1,30 +1,34 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glibc: error nixops deploy
-Date: Tue, 11 Feb 2020 17:51:18 +0000
-Message-ID: <79849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo: install man pages
+Date: Tue, 11 Feb 2020 17:54:07 +0000
+Message-ID: <79850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79849
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79850
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error deploy virtual machines with nixops:
-```
-vm01-web.> error: Traceback (most recent call last):
-  File "/nix/store/q8mf0lbfmivwhi81aj8pxc6xr9130jvp-nixops-1.7/lib/python2.7/site-packages/nixops/deployment.py", line 743, in worker
-    raise Exception("unable to activate new configuration (exit code {})".format(res))
-Exception: unable to activate new configuration (exit code 1)
-```
-nix-shell -p nix-info --run "nix-info -m"
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/bgpkj0876waccxc1vrxj76b9kvvv21hd-bash-interactive-4.4-p23-dev
-copying path '/nix/store/bgpkj0876waccxc1vrxj76b9kvvv21hd-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
-bash: symbol lookup error: /nix/store/y9zg6ryffgc5c9y67fcmfdkyyiivjzpj-glibc-2.27/lib/libpthread.so.0: undefined symbol: __libc_vfork, version GLIBC_PRIVATE
-```
-Nix-channels - https://nixos.org/channels/nixos-unstable-small
+###### Motivation for this change
+
+I thought about doing a seperate output for these, but they're tiny
+compared to the size of the binary, so there's no point.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79849
+GitHub: https://github.com/NixOS/nixpkgs/pull/79850
+base-commit: d40256f0e5059e358c9d55c7d36af0388f38e645
