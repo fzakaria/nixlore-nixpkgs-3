@@ -1,43 +1,31 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jetbrains.jdk: 520.30 -> 520.38
-Date: Tue, 11 Feb 2020 22:58:22 +0000
-Message-ID: <79873.patch.9481196957dd@nixpkgs.nixlore.dev>
-In-Reply-To: <79873@nixpkgs.nixlore.dev>
-References: <79873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinycbor: init at 0.5.3
+Date: Tue, 11 Feb 2020 23:05:00 +0000
+Message-ID: <79874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79873/commits/9481196957ddb41c30bb890c8d47eb9460598104
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79874
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 54d95fbd8a88..e9b3ad151ca8 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -7,17 +7,17 @@
- 
- let drv = stdenv.mkDerivation rec {
-   pname = "jetbrainsjdk";
--  version = "520.30";
-+  version = "520.38";
- 
-   src = if stdenv.hostPlatform.system == "x86_64-linux" then
-     fetchurl {
-       url = "https://bintray.com/jetbrains/intellij-jbr/download_file?file_path=jbrsdk-11_0_5-linux-x64-b${version}.tar.gz";
--      sha256 = "0xmr5jjnr4af7byz5w01phyrrdyizfhqmwhs4k8ih566fkhyzj02";
-+      sha256 = "13hqp9ww9afkl70yrslyyx0z7fqcc8nrcqax69d6jaj587qfjqvz";
-     }
-   else if stdenv.hostPlatform.system == "x86_64-darwin" then
-     fetchurl {
-       url = "https://bintray.com/jetbrains/intellij-jbr/download_file?file_path=jbrsdk-11_0_5-osx-x64-b${version}.tar.gz";
--      sha256 = "0wfcw66wv5rkkjzyzi9j7zk7c2fgi33ny09drgihxi2kdzyfrpcb";
-+      sha256 = "1qrw4rpyznx7pkcjlfhi889l3a7gydz9yrqp6phz1rszmklpyk07";
-     }
-   else
-     throw "unsupported system: ${stdenv.hostPlatform.system}";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79874
+base-commit: f98f625b8497a14bf1ea2176ad1c6de965c6ab73
