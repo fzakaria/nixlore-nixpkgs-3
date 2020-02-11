@@ -1,34 +1,30 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/52] haskellPackages.Chart-tests: Fix build
-Date: Tue, 11 Feb 2020 11:36:23 +0000
-Message-ID: <79819.patch.df0392dc3c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/52] haskellPackages.bitwise-enum: Fix build
+Date: Tue, 11 Feb 2020 11:36:24 +0000
+Message-ID: <79819.patch.87fc484219eb@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/df0392dc3c0f83c0a17ada119c1cc3b35be3f489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/87fc484219eb157dcfb6df08a7aec668d31b13fe
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 086c8c8df64c..9771b4518c0e 100644
+index 9771b4518c0e..35aba7e8fa6b 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1460,4 +1460,11 @@ self: super: {
-       # The appendConfigureFlags should remain even after we can drop patchedGtk.
-       appendConfigureFlags patchedGtk (pkgs.lib.optional pkgs.stdenv.isDarwin "-f have-quartz-gtk");
+@@ -1467,4 +1467,7 @@ self: super: {
+     '';
+   });
  
-+  # Chart-tests needs and compiles some modules from Chart itself
-+  Chart-tests = (addExtraLibrary super.Chart-tests self.QuickCheck).overrideAttrs (old: {
-+    preCheck = old.postPatch or "" + ''
-+      tar --one-top-level=../chart --strip-components=1 -xf ${self.Chart.src}
-+    '';
-+  });
++  # Unnecessary upper bound on vector <0.12.1
++  bitwise-enum = doJailbreak super.bitwise-enum;
 +
  } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
