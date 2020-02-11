@@ -1,20 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: don't chown /run/keys recursively
-Date: Tue, 11 Feb 2020 21:01:21 +0000
-Message-ID: <79862.r356991079@nixpkgs.nixlore.dev>
-In-Reply-To: <79862@nixpkgs.nixlore.dev>
-References: <79862@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell can't be run
+Date: Tue, 11 Feb 2020 21:03:06 +0000
+Message-ID: <79800.c584850073@nixpkgs.nixlore.dev>
+In-Reply-To: <79800@nixpkgs.nixlore.dev>
+References: <79800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79862#pullrequestreview-356991079
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79800#issuecomment-584850073
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm going to close this as expected behavior. The `nix-shell` is meant to provide an environment identical to the one used for `nix-build`, which means bash is used.
 
-This is much better idea :+1:
-Thanks @flokli!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+For what you seem to want to do, use `nix run` instead, e.g.:
+```
+nix run nixpkgs.python3
+```
