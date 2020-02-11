@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: remove superfluous dependency overrides
-Date: Tue, 11 Feb 2020 11:03:09 +0000
-Message-ID: <79816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: remove superfluous dependency overrides
+Date: Tue, 11 Feb 2020 11:03:10 +0000
+Message-ID: <79816.patch.be5597fc9d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <79816@nixpkgs.nixlore.dev>
+References: <79816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79816/commits/be5597fc9d2f4fefac097d3c6e9364bedf548078
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 By overriding each dependency on every level of the dependency tree we
 are creating a lot of unnecessary instances of the same derivation
@@ -29,22 +29,32 @@ consumers to override specific aspects of the crates. Some (older?)
 crates might need different `crateOverrides` then newer crates with the
 same name. Currently such situations can not (easily) be implemented
 with the override in-place.
-
-cc https://github.com/kolloch/crate2nix/issues/90 @nagisa @kolloch
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79816
-base-commit: 6a9ba2f5f483028f5a111862765b8bb9b8a2ed00
+ pkgs/build-support/rust/build-rust-crate/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
+index 569b48d25aea..94b64a1225cb 100644
+--- a/pkgs/build-support/rust/build-rust-crate/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/default.nix
+@@ -62,9 +62,6 @@ let crate = crate_ // (lib.attrByPath [ crate_.crateName ] (attr: {}) crateOverr
+     extraRustcOpts_ = extraRustcOpts;
+     buildTests_ = buildTests;
+ 
+-    # take a list of crates that we depend on and override them to fit our overrides, rustc, release, …
+-    makeDependencies = map (dep: lib.getLib (dep.override { inherit release verbose crateOverrides; }));
+-
+     # crate2nix has a hack for the old bash based build script that did split
+     # entries at `,`. No we have to work around that hack.
+     # https://github.com/kolloch/crate2nix/blame/5b19c1b14e1b0e5522c3e44e300d0b332dc939e7/crate2nix/templates/build.nix.tera#L89
+@@ -93,8 +90,8 @@ stdenv.mkDerivation (rec {
+     name = "rust_${crate.crateName}-${crate.version}${lib.optionalString buildTests_ "-test"}";
+     depsBuildBuild = [ rust stdenv.cc ];
+     buildInputs = (crate.buildInputs or []) ++ buildInputs_;
+-    dependencies = makeDependencies dependencies_;
+-    buildDependencies = makeDependencies buildDependencies_;
++    dependencies = map lib.getLib dependencies_;
++    buildDependencies = map lib.getLib buildDependencies_;
+ 
+     completeDeps = lib.unique (dependencies ++ lib.concatMap (dep: dep.completeDeps) dependencies);
+     completeBuildDeps = lib.unique (
