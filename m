@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quodlibet-full fails to install on nixos-unstable
-Date: Thu, 30 Jan 2020 23:38:48 +0000
-Message-ID: <53938.closed.1580427528@nixpkgs.nixlore.dev>
-In-Reply-To: <53938@nixpkgs.nixlore.dev>
-References: <53938@nixpkgs.nixlore.dev>
+Subject: Re: Discord has been updated, does not work anymore
+Date: Tue, 11 Feb 2020 02:41:10 +0000
+Message-ID: <54003.c584456706@nixpkgs.nixlore.dev>
+In-Reply-To: <54003@nixpkgs.nixlore.dev>
+References: <54003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53938
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54003#issuecomment-584456706
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I used discord last night, I don't think this is relevant anymore. Please open a new ticket if this persists
