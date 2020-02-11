@@ -1,58 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] libgit2: 0.27.8 -> 0.28.4
-Date: Tue, 11 Feb 2020 07:05:43 +0000
-Message-ID: <79801.patch.e8a766883fe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] gitfs: Switch to Python 3
+Date: Tue, 11 Feb 2020 07:05:44 +0000
+Message-ID: <79801.patch.02f174074495@nixpkgs.nixlore.dev>
 In-Reply-To: <79801@nixpkgs.nixlore.dev>
 References: <79801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/e8a766883fe0061ef60e5f0b70a95844957ec777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/02f17407449598e36b95dd3add77307fffa294d9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/libgit2/libgit2/releases/tag/v0.28.0
-* https://github.com/libgit2/libgit2/releases/tag/v0.28.1
-* https://github.com/libgit2/libgit2/releases/tag/v0.28.2
-* https://github.com/libgit2/libgit2/releases/tag/v0.28.3
-* https://github.com/libgit2/libgit2/releases/tag/v0.28.4
+Supported since 0.5 at least
 ---
- pkgs/development/libraries/git2/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/filesystems/gitfs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
-index 2d89355cffe0..ed32f68635b0 100644
---- a/pkgs/development/libraries/git2/default.nix
-+++ b/pkgs/development/libraries/git2/default.nix
-@@ -1,25 +1,25 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, python3
--, zlib, libssh2, openssl, http-parser, curl
-+, zlib, libssh2, openssl, http-parser
- , libiconv, Security
- }:
+diff --git a/pkgs/tools/filesystems/gitfs/default.nix b/pkgs/tools/filesystems/gitfs/default.nix
+index 5b3794146665..7c36e37b33fd 100644
+--- a/pkgs/tools/filesystems/gitfs/default.nix
++++ b/pkgs/tools/filesystems/gitfs/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchFromGitHub, python2Packages }:
++{ stdenv, fetchFromGitHub, python3Packages }:
  
- stdenv.mkDerivation rec {
-   pname = "libgit2";
--  version = "0.27.8";
--  # keep the version in sync with pythonPackages.pygit2 and libgit2-glib
-+  version = "0.28.4";
-+  # keep the version in sync with python3.pkgs.pygit2 and libgit2-glib
+-python2Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "gitfs";
+   version = "0.5.2";
  
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${version}";
--    sha256 = "0wzx8nkyy9m7mx6cks58chjd4289vjsw97mxm9w6f1ggqsfnmbr9";
-+    sha256 = "171b25aym4q88bidc4c76y4l6jmdwifm3q9zjqsll0wjhlkycfy1";
-   };
+@@ -16,8 +16,8 @@ python2Packages.buildPythonApplication rec {
+     echo > requirements.txt
+   '';
  
-   cmakeFlags = [ "-DTHREADSAFE=ON" ];
+-  buildInputs = with python2Packages; [ pytest pytestcov mock ];
+-  propagatedBuildInputs = with python2Packages; [ atomiclong fusepy pygit2 ];
++  checkInputs = with python3Packages; [ pytest pytestcov mock ];
++  propagatedBuildInputs = with python3Packages; [ atomiclong fusepy pygit2 six ];
  
-   nativeBuildInputs = [ cmake python3 pkgconfig ];
- 
--  buildInputs = [ zlib libssh2 openssl http-parser curl ]
-+  buildInputs = [ zlib libssh2 openssl http-parser ]
-     ++ stdenv.lib.optional stdenv.isDarwin Security;
- 
-   propagatedBuildInputs = stdenv.lib.optional (!stdenv.isLinux) libiconv;
+   checkPhase = "py.test";
+   doCheck = false;
