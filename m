@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Tue, 11 Feb 2020 19:05:24 +0000
-Message-ID: <73223.c584799231@nixpkgs.nixlore.dev>
-In-Reply-To: <73223@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yq: 2.8.1 -> 2.9.2
+Date: Tue, 11 Feb 2020 19:14:33 +0000
+Message-ID: <73424.c584803152@nixpkgs.nixlore.dev>
+In-Reply-To: <73424@nixpkgs.nixlore.dev>
+References: <73424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#issuecomment-584799231
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73424#issuecomment-584803152
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 there are still issues unresolved. I haven't had time to figure out exactly how to reproduce them, but this should **not** be merged as it will break something. I'm hoping to get back to this at some point...
+ping @womfoo
