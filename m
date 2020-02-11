@@ -1,40 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.64.0 -> 0.64.1
-Date: Tue, 11 Feb 2020 09:10:58 +0000
-Message-ID: <79811.patch.5dc70e89c48e@nixpkgs.nixlore.dev>
-In-Reply-To: <79811@nixpkgs.nixlore.dev>
-References: <79811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
+Date: Tue, 11 Feb 2020 09:15:06 +0000
+Message-ID: <79793.c584539014@nixpkgs.nixlore.dev>
+In-Reply-To: <79793@nixpkgs.nixlore.dev>
+References: <79793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79811/commits/5dc70e89c48edf4be3a2e6cccce576572536487c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79793#issuecomment-584539014
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 6ab297c69700..18f7153b1eb9 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.64.0";
-+  version = "0.64.1";
- 
-   goPackagePath = "github.com/gohugoio/hugo";
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "10zbi2414c9grqhi9vcj3sczjh7hf20dihvcsirj551fmiqxrvpy";
-+    sha256 = "1h5n5d7g3l2lp25sjrcmavbkqqm1csgv2q5z7afwbb57j0m1nkn8";
-   };
- 
-   modSha256 = "18wfsp3ypfxj5qljmb19kzyc5byf413nkabz5mfvq8srjhcq1ifl";
+This seems to get a little further, but fails on xz:
+```
+libtool: link: gcc -fvisibility=hidden -Wall -Wextra -Wvla -Wformat=2 -Winit-self -Wmissing-include-dirs -Wstrict-aliasing -Wfloat-equal -Wundef -Wshadow -Wpointer-arith -Wbad-function-cast -Wwrite-strings -Wlogical-op -Waggregate-return -Wstrict-prototypes -Wold-style-definition -Wmissing-prototypes -Wmissing-declarations -Wmissing-noreturn -Wredundant-decls -g -O2 -o .libs/xzdec xzdec-xzdec.o xzdec-tuklib_progname.o xzdec-tuklib_exit.o  ../../src/liblzma/.libs/liblzma.so -Wl,-rpath -Wl,/nix/store/njjhdzw71igfdy9zibyij8nv8nqgapac-xz-5.2.4/lib
+/nix/store/xhkjbgb64krykh5mij8zryvswaayr9j8-bootstrap-tools/bin/ld: ../../src/liblzma/.libs/liblzma.so: undefined reference to `pthread_sigmask'
+/nix/store/xhkjbgb64krykh5mij8zryvswaayr9j8-bootstrap-tools/bin/ld: ../../src/liblzma/.libs/liblzma.so: undefined reference to `pthread_join'
+/nix/store/xhkjbgb64krykh5mij8zryvswaayr9j8-bootstrap-tools/bin/ld: ../../src/liblzma/.libs/liblzma.so: undefined reference to `pthread_create'
+```
