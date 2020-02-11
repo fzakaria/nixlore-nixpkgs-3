@@ -1,27 +1,27 @@
 From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] [WIP] HPC improvements
-Date: Tue, 11 Feb 2020 10:18:50 +0000
-Message-ID: <79771.rc377544915@nixpkgs.nixlore.dev>
-In-Reply-To: <79771.rc377523477@nixpkgs.nixlore.dev>
-References: <79771@nixpkgs.nixlore.dev> <79771.rc377523477@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2020 10:23:30 +0000
+Message-ID: <79771.rc377547411@nixpkgs.nixlore.dev>
+In-Reply-To: <79771.rc377521900@nixpkgs.nixlore.dev>
+References: <79771@nixpkgs.nixlore.dev> <79771.rc377521900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79771#discussion_r377544915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79771#discussion_r377547411
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -29,6 +33,14 @@ in stdenv.mkDerivation rec {
+> @@ -40,21 +52,28 @@ in stdenv.mkDerivation rec {
 > [...]
->    };
->  
-> +  # TODO: Remove these, when a new release gets out
-> +  # https://github.com/open-mpi/ompi/commit/526775dfd7ad75c308532784de4fb3ffed25458f.patch
-> +  # https://github.com/open-mpi/ompi/commit/a3026c016a6a8be379f62585b6ddc070175c8106.patch
-> +  patches = [
-> +    ./ucx-1.8.patch
-> +    ./ucx-1.7.patch
+> +  configureFlags = with stdenv; [
+> +    "--with-cma"
+> +    "--with-hwloc=${hwloc.dev}"
+> +    "--with-ofi=${libfabric}"
+> +    "--with-pmi=${pmix}"
+> +    "--with-pmix=${pmix} --enable-install-libpmix"
+> +    "--with-verbs=${rdma-core}"
+> +    "--with-ucx=${ucx}"
 
-i usually prefer to build the package as a whole, to give all options to users - but i've tested `--enable-mca-no-build=btl-uct` and it also works that way.
+yes, i've tested it and it seems to work (setting up the env with `OMPI_MCA_btl=^openib,uct,tcp` `UCX_TLS=ib,sm,self`)
