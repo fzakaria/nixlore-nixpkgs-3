@@ -1,77 +1,56 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/23]_python3.pkgs.pygit2:_0.27.2_=E2=86=92_1.0.3?=
-Date: Tue, 11 Feb 2020 07:05:45 +0000
-Message-ID: <79801.patch.5308a8694e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] ninja: 1.9.0 -> 1.10.0
+Date: Tue, 11 Feb 2020 07:05:46 +0000
+Message-ID: <79801.patch.3a39ea06d20f@nixpkgs.nixlore.dev>
 In-Reply-To: <79801@nixpkgs.nixlore.dev>
 References: <79801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/5308a8694e838539b52f7c1e9a36d999f1839c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/3a39ea06d20fb062658c36afa70eba700dfb4b36
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes Python 2 support.
-
-https://github.com/libgit2/pygit2/blob/v1.0.3/CHANGELOG.rst
 ---
- .../python-modules/pygit2/default.nix         | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ .../tools/build-managers/ninja/default.nix    | 20 ++-----------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
-index 313a3e5ab189..cd2994a4dc0f 100644
---- a/pkgs/development/python-modules/pygit2/default.nix
-+++ b/pkgs/development/python-modules/pygit2/default.nix
-@@ -1,25 +1,21 @@
--{ stdenv, lib, buildPythonPackage, fetchPypi, fetchpatch, isPyPy, libgit2, six, cffi }:
-+{ stdenv, lib, buildPythonPackage, fetchPypi, isPyPy, isPy3k, libgit2, pytestCheckHook, cffi, cacert }:
+diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+index 7001510d52d6..9702a1979030 100644
+--- a/pkgs/development/tools/build-managers/ninja/default.nix
++++ b/pkgs/development/tools/build-managers/ninja/default.nix
+@@ -4,31 +4,15 @@ with stdenv.lib;
  
- buildPythonPackage rec {
-   pname = "pygit2";
--  version = "0.27.2";
-+  version = "1.0.3";
+ stdenv.mkDerivation rec {
+   pname = "ninja";
+-  version = "1.9.0";
++  version = "1.10.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0d9bgxd6ch5jxz0j5cmx7c4kw933g8pgm2zxf3id1a6w9g2r7hpw";
-+    sha256 = "1ql7hkcxrh8yszglrg7d3y0ivh1l56xdc3j34j2fjy4qq06ifv6y";
+   src = fetchFromGitHub {
+     owner = "ninja-build";
+     repo = "ninja";
+     rev = "v${version}";
+-    sha256 = "1q0nld3g0d210zmdjyjzjz2xb2bw1s58gj6zsx7p8q30yh0wg610";
++    sha256 = "1fbzl7mrcrwp527sgkc1npfl3k6bbpydpiq98xcf1a1hkrx0z5x4";
    };
  
-   preConfigure = lib.optionalString stdenv.isDarwin ''
-     export DYLD_LIBRARY_PATH="${libgit2}/lib"
-   '';
+-  patches = [
+-    # Make builds reproducible by generating the same IDs from the same inputs.
+-    (fetchpatch {
+-      name = "consistent-doc-ids";
+-      url = "https://github.com/ninja-build/ninja/commit/9aa947471fcfc607bec6d92a1a6eed5c692edbaf.patch";
+-      sha256 = "0zsg46jflsh644jccrcgyfalr7fkzrv041kyi8644nyk923gcrl9";
+-    })
+-    # https://github.com/ninja-build/ninja/issues/1510 - fix w/musl, possibly BSDs?
+-    #
+-    (fetchpatch {
+-      name = "fix-issue-1510.patch";
+-      url = https://github.com/makepost/ninja/commit/567815df38a2ff54ad7478a90bd75c91e434236a.patch;
+-      sha256 = "0zd0xyi7h2066nw1dsk76c7yf71b0f7v4p5nljda7jxi01vpdh69";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ python3 re2c ] ++ optionals buildDocs [ asciidoc docbook_xml_dtd_45 docbook_xsl libxslt.bin ];
  
--  patches = [ (fetchpatch {
--    name = "dont-require-old-pycparser"; # https://github.com/libgit2/pygit2/issues/819
--    url = https://github.com/libgit2/pygit2/commit/1eaba181577de206d3d43ec7886d0353fc0c9f2a.patch;
--    sha256 = "18x1fpmywhjjr4lvakwmy34zpxfqi8pqqj48g1wcib39lh3s7l4f";
--  }) ];
-+  propagatedBuildInputs = [ libgit2 ] ++ lib.optional (!isPyPy) cffi;
- 
--  propagatedBuildInputs = [ libgit2 six ] ++ lib.optional (!isPyPy) cffi;
-+  checkInputs = [ pytestCheckHook ];
- 
-   preCheck = ''
-     # disable tests that require networking
-@@ -28,6 +24,20 @@ buildPythonPackage rec {
-     rm test/test_submodule.py
-   '';
- 
-+  # Tests require certificates
-+  # https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-582674047
-+  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+
-+  # setup.py check is broken
-+  # https://github.com/libgit2/pygit2/issues/868
-+  dontUseSetuptoolsCheck = true;
-+
-+  # TODO: Test collection is failing
-+  # https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-582681068
-+  doCheck = false;
-+
-+  disabled = !isPy3k;
-+
-   meta = with lib; {
-     description = "A set of Python bindings to the libgit2 shared library";
-     homepage = https://pypi.python.org/pypi/pygit2;
+   buildPhase = ''
