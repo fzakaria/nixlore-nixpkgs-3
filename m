@@ -1,45 +1,43 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Simon Chatterjee" <code@chatts.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/52] haskell-brick: update overrides to the latest version
-Date: Tue, 11 Feb 2020 11:36:18 +0000
-Message-ID: <79819.patch.ee52b6ac6835@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/52] haskell-cabal-fmt: override Cabal to version 3.0.x
+Date: Tue, 11 Feb 2020 11:36:19 +0000
+Message-ID: <79819.patch.3d7b19344d8e@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/ee52b6ac6835479363b26dd6c03ff1b4a7a4652e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/3d7b19344d8e3c81ac5f23af776f09ec88962099
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 2 +-
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7e91964b481b..47b030d77cf8 100644
+index 47b030d77cf8..13ce36eff06d 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1353,7 +1353,7 @@ self: super: {
-   # There are more complicated ways of doing this but I was able to make it fairly simple -- kiwi
-   matterhorn = doJailbreak (super.matterhorn.override {
-     brick-skylighting = self.brick-skylighting.override {
--      brick = self.brick_0_51;
-+      brick = self.brick_0_52;
-     };
+@@ -1403,4 +1403,7 @@ self: super: {
+     '';
    });
  
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index f2f7b0cd2914..2a9e6babd6d3 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -70,7 +70,7 @@ self: super: {
-   xmobar = doJailbreak super.xmobar;
- 
-   # use latest version to fix the build
--  brick = self.brick_0_51;
-+  brick = self.brick_0_52;
-   dbus = self.dbus_1_2_11;
-   doctemplates = self.doctemplates_0_8;
-   exact-pi = doJailbreak super.exact-pi;
++  # cabal-fmt requires Cabal3
++  cabal-fmt = super.cabal-fmt.override { Cabal = self.Cabal_3_0_0_0; };
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index f69e068d6370..a25977eff3b6 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3328,7 +3328,6 @@ broken-packages:
+   - cabal-dev
+   - cabal-dir
+   - cabal-flatpak
+-  - cabal-fmt
+   - cabal-ghc-dynflags
+   - cabal-ghci
+   - cabal-graphdeps
