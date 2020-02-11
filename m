@@ -1,66 +1,31 @@
-From: "Armin Leuprecht" <armin.leuprecht@uni-graz.at>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] liberfa: init at 1.7.0
-Date: Tue, 11 Feb 2020 15:45:51 +0000
-Message-ID: <79842.patch.5fe5be3d8690@nixpkgs.nixlore.dev>
-In-Reply-To: <79842@nixpkgs.nixlore.dev>
-References: <79842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.ydiff: init at 1.1
+Date: Tue, 11 Feb 2020 15:47:01 +0000
+Message-ID: <79843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842/commits/5fe5be3d8690f9cb89ec34c829862572994fb216
-X-GitHub-Login: mir06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79843
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/liberfa/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/liberfa/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/liberfa/default.nix b/pkgs/development/libraries/liberfa/default.nix
-new file mode 100644
-index 000000000000..097b0b85e3e8
---- /dev/null
-+++ b/pkgs/development/libraries/liberfa/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "erfa";
-+  version = "1.7.0";
-+
-+  buildInputs = [ autoreconfHook ];
-+
-+  src = fetchFromGitHub {
-+    owner = "liberfa";
-+    repo = "erfa";
-+    rev = "v${version}";
-+    sha256 = "1z4k2phrw6wwi0kax6ac80jk9c036gi7pmhmg6gaf3lk81k6xz2r";
-+  };
-+
-+  configureFlags = [ "--enable-shared" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Essential Routines for Fundamental Astronomy";
-+    homepage = "https://github.com/liberfa/erfa";
-+    maintainers = with maintainers; [ mir06 ];
-+    license = {
-+      url = "https://github.com/liberfa/erfa/blob/master/LICENSE";
-+      free = true;
-+    };
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d71a039199cb..0c72c8daa8ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4670,6 +4670,8 @@ in
- 
-   libepc = callPackage ../development/libraries/libepc { };
- 
-+  liberfa = callPackage ../development/libraries/liberfa { };
-+
-   libestr = callPackage ../development/libraries/libestr { };
- 
-   libevdev = callPackage ../development/libraries/libevdev { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79843
+base-commit: 8979d2dde534eb7d8f979c4b8283697a789f5b0a
