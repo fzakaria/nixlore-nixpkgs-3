@@ -1,56 +1,45 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/52] ghc-8.10.x: add overrides to fix regex-* packages
-Date: Tue, 11 Feb 2020 11:36:38 +0000
-Message-ID: <79819.patch.9347a3e5bebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/52] haskell-spacecookie & matterhorn: clean up overrides
+Date: Tue, 11 Feb 2020 11:36:39 +0000
+Message-ID: <79819.patch.1299f72e8bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/9347a3e5bebbb5104c2b32ed96ceaddb4850802d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/1299f72e8bc0d5d1ab668d17f24014e17d9ccbc2
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-8.10.x.nix              | 21 +++++++------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+ .../haskell-modules/configuration-common.nix     | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 96c50aa43d30..734e6ac29774 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -45,26 +45,19 @@ self: super: {
-   # Jailbreak to fix the build.
-   async = doJailbreak super.async;
-   hashable = doJailbreak super.hashable;
--  primitive_0_7_0_0 = doJailbreak (dontCheck super.primitive_0_7_0_0);  # evaluating the test suite gives an infinite recursion
--  regex-base_0_94_0_0 = doJailbreak super.regex-base_0_94_0_0;
--  regex-compat_0_95_2_0 = doJailbreak super.regex-compat_0_95_2_0;
--  regex-posix_0_96_0_0 = doJailbreak super.regex-posix_0_96_0_0;
-+  parallel = doJailbreak super.parallel;
-+  regex-base = doJailbreak super.regex-base;
-+  regex-compat = doJailbreak super.regex-compat;
-+  regex-pcre-builtin = doJailbreak super.regex-pcre-builtin;
-+  regex-posix = doJailbreak super.regex-posix;
-+  regex-tdfa = doJailbreak super.regex-tdfa;
-+  split = doJailbreak super.split;
-   tar = doJailbreak super.tar;
-   tasty-expected-failure = doJailbreak super.tasty-expected-failure;
-   unliftio-core = doJailbreak super.unliftio-core;
-   vector = doJailbreak super.vector;
-   zlib = doJailbreak super.zlib;
--  parallel = doJailbreak super.parallel;
--  split = doJailbreak super.split;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 91a7c7c89919..2b5793c11a1f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1268,20 +1268,8 @@ self: super: {
+   # https://github.com/kazu-yamamoto/dns/issues/150
+   dns = dontCheck super.dns;
  
-   # Use the latest version to fix the build.
--  generic-deriving = self.generic-deriving_1_13_1;
--  optparse-applicative = self.optparse-applicative_0_15_1_0;
--  primitive = self.primitive_0_7_0_0;
--  regex-base = self.regex-base_0_94_0_0;
--  regex-compat = self.regex-compat_0_95_2_0;
--  regex-pcre-builtin = self.regex-pcre-builtin_0_95_1_1_8_43;
--  regex-posix = self.regex-posix_0_96_0_0;
--  regex-tdfa = self.regex-tdfa_1_3_1_0;
+-  # needs newer version of the systemd package
+-  spacecookie = super.spacecookie.override { systemd = self.systemd_2_2_0; };
+-
+-  # 2020-01-19 - there were conflicting versions of brick, vty, and brick-skylighting;
+-  # multiple versions of them were being pulled in by the others which is not allowed.
+-  # There are more complicated ways of doing this but I was able to make it fairly simple -- kiwi
+-  matterhorn = doJailbreak (super.matterhorn.override {
+-    brick-skylighting = self.brick-skylighting.override {
+-      brick = self.brick_0_52;
+-    };
+-  });
+-
+-  # 2020-01-19 - because of QuickCheck bounds | was broken anyway and is needed for matterhorn -- kiwi
+-  Unique = doJailbreak super.Unique;
++  # Support recent versions of fast-logger.
++  spacecookie = doJailbreak super.spacecookie;
  
- }
+   # apply patches from https://github.com/snapframework/snap-server/pull/126
+   # manually until they are accepted upstream
