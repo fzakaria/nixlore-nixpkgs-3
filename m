@@ -1,17 +1,36 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
-Date: Tue, 11 Feb 2020 04:32:59 +0000
-Message-ID: <79793.c584474500@nixpkgs.nixlore.dev>
-In-Reply-To: <79793@nixpkgs.nixlore.dev>
-References: <79793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doomseeker: fix build by using qt wrapper hook
+Date: Tue, 11 Feb 2020 04:34:18 +0000
+Message-ID: <79794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79793#issuecomment-584474500
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79794
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the URLs to point to Hydra. The busybox `sha256` does not match if I use the value obtained from Hydra or manual `sha256sum`. I fixed the armv7l one by TOFU but the others are still incorrect.
+Current master immediately crashes; this fixes the build and the program runs
+successfully. See #65399 for details.
 
-gcc in the bootstrap tarball is nonfunctional because it is missing libssp.
+Closed #79128
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79794
+base-commit: 48704fbd4fc4dc9660ab04f938048b4894ecb140
