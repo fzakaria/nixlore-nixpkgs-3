@@ -1,27 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [WIP] HPC improvements
-Date: Tue, 11 Feb 2020 09:41:37 +0000
-Message-ID: <79771.rc377525796@nixpkgs.nixlore.dev>
-In-Reply-To: <79771.patch.cdd2985320de@nixpkgs.nixlore.dev>
-References: <79771@nixpkgs.nixlore.dev> <79771.patch.cdd2985320de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
+Date: Tue, 11 Feb 2020 09:43:55 +0000
+Message-ID: <79793.c584550193@nixpkgs.nixlore.dev>
+In-Reply-To: <79793@nixpkgs.nixlore.dev>
+References: <79793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79771#discussion_r377525796
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79793#issuecomment-584550193
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-> @@ -2,10 +2,20 @@
-> [...]
-> +, buildEnv, libibmad, libibumad, pmix, ucx
->  # enable internal X11 support via libssh2
->  , enableX11 ? true
->  }:
->  
-> +let
-> +
-> +  ofed = buildEnv {
+> The next step might be to somewhat automatize this step [...]
 
-`libibmad` and `libibumad` should be included in `rdma-core` now. Those packages are outdated.
+In any case I believe updates of bootstrap tarball (or busybox) should be rather rare events, hopefully years apart.  Right now the various failures and fixups seem to need much more work than the automatizable parts.
