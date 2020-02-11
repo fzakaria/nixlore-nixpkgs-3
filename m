@@ -1,33 +1,34 @@
 From: =?utf-8?q?Christian_L=C3=BCtke-Stetzkamp?= <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/52] hackage2nix: mark taffybar as unbroken
-Date: Tue, 11 Feb 2020 11:36:07 +0000
-Message-ID: <79819.patch.cf8e796dd1f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/52] hackage2nix: restrict gi-gdkx11 to versions below 4
+Date: Tue, 11 Feb 2020 11:36:08 +0000
+Message-ID: <79819.patch.15d71ed75bff@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/cf8e796dd1f3d058c7c69a4b771d703478dc3365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/15d71ed75bffc04157416c4d9fa5be24b5a532b7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...it builds because gi-gdkx11 is no longer broken
+... because gi-gdkx11-4.x requires gtk-4.x, which is still under
+development and not yet available in Nixpkgs
 
-Fixes #63500
+Fixes #77588
 ---
  pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
  1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 0b61d13000c0..f4552499f3a1 100644
+index f4552499f3a1..4958a8bddc7e 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9337,7 +9337,6 @@ broken-packages:
-   - Tablify
-   - tabloid
-   - tabs
--  - taffybar
-   - tag-bits
-   - tag-stream
-   - tagged-exception-core
+@@ -4914,7 +4914,6 @@ broken-packages:
+   - ghcprofview
+   - ght
+   - gi-cairo-again
+-  - gi-gdkx11
+   - gi-graphene
+   - gi-gsk
+   - gi-gstpbutils
