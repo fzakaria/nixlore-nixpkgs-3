@@ -1,23 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How should we build packages with clang and OpenMP?
-Date: Tue, 11 Feb 2020 11:14:51 +0000
-Message-ID: <79818.c584586622@nixpkgs.nixlore.dev>
-In-Reply-To: <79818@nixpkgs.nixlore.dev>
-References: <79818@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/52] Update Haskell package set to LTS 15.1 (plus other fixes)
+Date: Tue, 11 Feb 2020 11:36:02 +0000
+Message-ID: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79818#issuecomment-584586622
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages just use `lib.optional stdenv.cc.isClang llvmPackages.openmp`, ignoring the the fact that the `openmp` version is tied to a specific LLVM release.
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-02-29 [20:00 CET](http://www.thetimezoneconverter.com/?t=21:00&tz=Berlin). You can watch this live on Twitch at https://www.twitch.tv/peti343.
 
-This might result in the package being built with e.g. `llvmPackages_9` but using `llvmPackages_7.openmp`; I suspect that's wrong and might be buggy.
+## TODO
 
-Examples:
+- [x] Switch default compiler to ghc-8.8.2.
+- [x] Update list of core libraries and compiler version in `hackage2nix.yaml`.
+- [ ] Try to revive `haskell-ci` build.
+- [ ] Try running `krank` on our override files.
+- [ ] https://github.com/NixOS/docker/pull/13
 
-* `darktable`: https://github.com/NixOS/nixpkgs/blob/6a9ba2f5f483028f5a111862765b8bb9b8a2ed00/pkgs/applications/graphics/darktable/default.nix#L28 (https://github.com/NixOS/nixpkgs/commit/db60032141518698f653f3057e2b8247dce97551) -- CC @hamishmack 
-* `bayescan`: https://github.com/NixOS/nixpkgs/blob/6a9ba2f5f483028f5a111862765b8bb9b8a2ed00/pkgs/applications/science/biology/bayescan/default.nix#L13 -- CC @bzizou 
-* `nextpnr`: https://github.com/NixOS/nixpkgs/blob/6a9ba2f5f483028f5a111862765b8bb9b8a2ed00/pkgs/development/compilers/nextpnr/default.nix#L44 (https://github.com/NixOS/nixpkgs/commit/cd4cba3e88c7d04f8d88232c35c48575664bc679) -- CC @emilazy @thoughtpolice
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79819
+base-commit: a1ce8740facd1dce8e79b0b92d661d6bbedbf551
