@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngt: init at 1.8.4
-Date: Tue, 11 Feb 2020 06:49:37 +0000
-Message-ID: <79247.merged.1581403777@nixpkgs.nixlore.dev>
-In-Reply-To: <79247@nixpkgs.nixlore.dev>
-References: <79247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.7.1 -> 0.7.2
+Date: Tue, 11 Feb 2020 07:05:11 +0000
+Message-ID: <79224.r356445014@nixpkgs.nixlore.dev>
+In-Reply-To: <79224@nixpkgs.nixlore.dev>
+References: <79224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79247
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79224#pullrequestreview-356445014
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d6e3bf1272b839cd8978c9f3aac98c7d9126055.
+Changes requested.
+
+The test fails on ofborg (the build bot). Could you take a look?
