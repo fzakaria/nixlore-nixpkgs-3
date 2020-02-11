@@ -1,40 +1,42 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nss: 3.48 -> 3.49.2
-Date: Tue, 11 Feb 2020 00:21:33 +0000
-Message-ID: <79786.patch.48603cd9d7ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] rust-cbindgen: 0.10.0 -> 0.13.1
+Date: Tue, 11 Feb 2020 00:21:34 +0000
+Message-ID: <79786.patch.82d9ce45fe0b@nixpkgs.nixlore.dev>
 In-Reply-To: <79786@nixpkgs.nixlore.dev>
 References: <79786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79786/commits/48603cd9d7ec51d5d5f4d46916ede48d1f19bac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79786/commits/82d9ce45fe0b67e3708ab6ba47ffcb4bba09945d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 2e611c8975d7..fc2763486d1e 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -5,7 +5,7 @@ let
-     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
--  version = "3.48";
-+  version = "3.49.2";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index fb71c2fbdff4..0cb2eb602069 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -2,16 +2,16 @@
  
- in stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+ rustPlatform.buildRustPackage rec {
+   pname = "rust-cbindgen";
+-  version = "0.10.0";
++  version = "0.13.1";
  
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "1b7qs1q7jqhw9dvkdznanzhc5dyq4bwx0biywszy3qx4hqm8571z";
-+    sha256 = "1ck0c4ikr0d747pn63h62b2iqzfgi0yzd25aw95hs9797hn519zs";
+   src = fetchFromGitHub {
+     owner = "eqrion";
+     repo = "cbindgen";
+     rev = "v${version}";
+-    sha256 = "0g82ikn5yricihl064q57dhrd4m475aykclrjf145hgl4qy2bjly";
++    sha256 = "1x21g66gri6z9bnnfn7zmnf2lwdf5ing76pcmw0ilx4nzpvfhkg0";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  cargoSha256 = "1y96m2my0h8fxglxz20y68fr8mnw031pxvzjsq801gwz2p858d75";
++  cargoSha256 = "13fb8cdg6r0g5jb3vaznvv5aaywrnsl2yp00h4k8028vl8jwwr79";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
