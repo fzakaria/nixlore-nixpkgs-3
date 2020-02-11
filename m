@@ -1,82 +1,74 @@
 From: "hlolli" <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clojure 1.10.1.492 -> 1.10.1.507 plus cache bugfix
-Date: Tue, 11 Feb 2020 22:28:41 +0000
-Message-ID: <79868.patch.355e4878cd8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] use patch instead of string substitution
+Date: Tue, 11 Feb 2020 22:28:42 +0000
+Message-ID: <79868.patch.5f0836a7da6d@nixpkgs.nixlore.dev>
 In-Reply-To: <79868@nixpkgs.nixlore.dev>
 References: <79868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79868/commits/355e4878cd8b6ad72f95308b4d042fbc7f2c1ae4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79868/commits/5f0836a7da6daac41fabbc3b0369d2e0a2246834
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/clojure/default.nix          | 43 ++++++++++++-------
- 1 file changed, 28 insertions(+), 15 deletions(-)
+ .../interpreters/clojure/TDEPS-150.patch      | 23 +++++++++++++++++++
+ .../interpreters/clojure/default.nix          |  7 ++----
+ 2 files changed, 25 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/interpreters/clojure/TDEPS-150.patch
 
+diff --git a/pkgs/development/interpreters/clojure/TDEPS-150.patch b/pkgs/development/interpreters/clojure/TDEPS-150.patch
+new file mode 100644
+index 000000000000..611134e8e3fa
+--- /dev/null
++++ b/pkgs/development/interpreters/clojure/TDEPS-150.patch
+@@ -0,0 +1,23 @@
++--- a/clojure
+++++ b/clojure
++@@ -317,17 +317,17 @@ if "$stale" || "$pom"; then
++     tools_args+=("--threads" "$threads")
++   fi
++   if "$trace"; then
++     tools_args+=("--trace")
++   fi
++ fi
++
++ # If stale, run make-classpath to refresh cached classpath
++-if [[ "$stale" = true && "$describe" = false ]]; then
+++if [[ "$stale" = true && "$describe" = false && -z "$force_cp" ]]; then
++   if "$verbose"; then
++     echo "Refreshing classpath"
++   fi
++
++   "$JAVA_CMD" -classpath "$tools_cp" clojure.main -m clojure.tools.deps.alpha.script.make-classpath2 --config-user "$config_user" --config-project "$config_project" --libs-file "$libs_file" --cp-file "$cp_file" --jvm-file "$jvm_file" --main-file "$main_file" "${tools_args[@]}"
++ fi
++
++ if "$describe"; then
++--
++2.25.0
 diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 8187bf4af8e1..e68a5f232c57 100644
+index e68a5f232c57..01fba17f104f 100644
 --- a/pkgs/development/interpreters/clojure/default.nix
 +++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,31 +2,44 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.10.1.492";
-+  version = "1.10.1.507";
- 
-   src = fetchurl {
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "09mhy5xw9kdr10a1xpbn5v97qyyhngw5s1n1alrs45a4m3l11iky";
-+    sha256 = "1k0jwa3481g3mkalwlb9gkcz9aq9zjpwmzckv823fr2d8djp41cc";
+@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1k0jwa3481g3mkalwlb9gkcz9aq9zjpwmzckv823fr2d8djp41cc";
    };
  
++  patches = [ ./TDEPS-150.patch ];
++
    buildInputs = [ makeWrapper ];
  
--  installPhase = let
--    binPath = stdenv.lib.makeBinPath [ rlwrap jdk11 ];
--  in
--    ''
--      mkdir -p $out/libexec
--      cp clojure-tools-${version}.jar $out/libexec
--      cp example-deps.edn $out
--      cp deps.edn $out
-+  installPhase =
-+    let
-+      binPath = stdenv.lib.makeBinPath [ rlwrap jdk11 ];
-+    in
-+      ''
-+        mkdir -p $out/libexec
-+        cp clojure-tools-${version}.jar $out/libexec
-+        cp example-deps.edn $out
-+        cp deps.edn $out
+   installPhase =
+@@ -23,11 +25,6 @@ stdenv.mkDerivation rec {
  
--      substituteInPlace clojure --replace PREFIX $out
-+        substituteInPlace clojure --replace PREFIX $out
+         substituteInPlace clojure --replace PREFIX $out
  
--      install -Dt $out/bin clj clojure
--      wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
--      wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
--    '';
-+        # hotfixes https://clojure.atlassian.net/browse/TDEPS-150
-+        substituteInPlace clojure --replace \
-+          'if [[ "$stale" = true && "$describe" = false ]];' \
-+          'if [[ "$stale" = true && "$describe" = false && -z "$force_cp" ]];'
-+
-+        install -Dt $out/bin clj clojure
-+        wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
-+        wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
-+      '';
- 
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    CLJ_CONFIG=$out CLJ_CACHE=$out/libexec $out/bin/clojure \
-+      -Spath \
-+      -Sverbose \
-+      -Scp $out/libexec/clojure-tools-${version}.jar
-+  '';
-   meta = with stdenv.lib; {
-     description = "A Lisp dialect for the JVM";
-     homepage = https://clojure.org/;
+-        # hotfixes https://clojure.atlassian.net/browse/TDEPS-150
+-        substituteInPlace clojure --replace \
+-          'if [[ "$stale" = true && "$describe" = false ]];' \
+-          'if [[ "$stale" = true && "$describe" = false && -z "$force_cp" ]];'
+-
+         install -Dt $out/bin clj clojure
+         wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
+         wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
