@@ -1,31 +1,96 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Simon Chatterjee" <code@chatts.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/52] configuration-ghc-8.8.x: fix eval
-Date: Tue, 11 Feb 2020 11:36:21 +0000
-Message-ID: <79819.patch.524535f18532@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/52] haskell-gtk2hs packges: fixes for building on Darwin
+Date: Tue, 11 Feb 2020 11:36:22 +0000
+Message-ID: <79819.patch.fdb4ed35edc8@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/524535f18532203c9835ce20eaf7b9839a8be7f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/fdb4ed35edc8fbdd952fb7ec91b9eafddd40f55e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This includes two layered changes so the gtk2hs packages build on Darwin:
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 2a9e6babd6d3..9c951b71e1ea 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -107,7 +107,7 @@ self: super: {
-   sop-core = self.sop-core_0_5_0_0;
-   texmath = self.texmath_0_12;
-   th-desugar = self.th-desugar_1_10;
--  tls = self.tls_1_5_3;
-+  tls = self.tls_1_5_4;
-   trifecta = self.trifecta_2_1;
-   vty = self.vty_5_26;
-   xml-conduit = overrideCabal super.xml-conduit (drv: { version = "1.9.0.0"; sha256 = "1p57v127882rxvvmwjmvnqdmk3x2wg1z4d8y03849h0xaz1vid0w"; });
+ - For `glib`, `gio`, `gtk`, `gtk3`, and `pango`: the fix for version 0.13.8.0
+   from https://github.com/gtk2hs/gtk2hs/pull/293 . I expect at some point the
+   referenced fix (or one like it) will be released and and brought into
+   nixpkgs, at which point the override and patch files here can (in fact must)
+   be removed.
+
+ - For `gtk` and `gtk3`: also apply the required cabal flag cited in
+   https://github.com/gtk2hs/gtk2hs/issues/249 to specify the Quartz rather than
+   X11 backend (Quartz is the one that both nixpkgs and macOS support
+   out-the-box). This override is likely to be wanted indefinitely.
+
+Both modifications are required for a successful build of `gtk` or `gtk3` on
+Darwin right now.
+---
+ .../haskell-modules/configuration-common.nix  | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 13ce36eff06d..086c8c8df64c 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1406,4 +1406,58 @@ self: super: {
+   # cabal-fmt requires Cabal3
+   cabal-fmt = super.cabal-fmt.override { Cabal = self.Cabal_3_0_0_0; };
+ 
++  # Several gtk2hs-provided packages at v0.13.8.0 fail to build on Darwin
++  # until we pick up https://github.com/gtk2hs/gtk2hs/pull/293 so apply that
++  # patch here. That single patch is for the gtk2hs super-repo, out of which
++  # we extract the patch for each indvidiual project (glib/gio/pango/gtk/gtk3).
++  glib = appendPatch super.glib (pkgs.fetchpatch {
++    url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
++    includes = [ "glib.cabal" ];
++    stripLen = 1;
++    sha256 = "1zdss1xgsbijs3kx8dp5a81qryrfc1zm1xrd20whna3dqakf8b7g";
++  });
++  gio = appendPatch super.gio (pkgs.fetchpatch {
++    url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
++    includes = [ "gio.cabal" ];
++    stripLen = 1;
++    sha256 = "0d72k6gqvgax9jcqi3gz1gqnar7jg8p5065z3mw2fcwvdw46s2zv";
++  });
++  pango = appendPatch super.pango (pkgs.fetchpatch {
++    url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
++    includes = [ "pango.cabal" ];
++    stripLen = 1;
++    sha256 = "0dc221wlmyhc24h6ybfhbkxmcx4i6bvkbr1zgqidbnj3yp6w0l5w";
++  });
++  # gtk/gtk3 have an additional complication: independent of the above
++  # 0.13.8.0-specific fix, they need to be told on Darwin to use the Quartz
++  # rather than X11 backend (see eg https://github.com/gtk2hs/gtk2hs/issues/249).
++  gtk3 =
++    let
++      patchedGtk3 = appendPatch super.gtk3 (pkgs.fetchpatch {
++        url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
++        includes = [ "gtk3.cabal" ];
++        stripLen = 1;
++        sha256 = "0zvj0dzfwf9bksfhi0m4v0h5aij236gd0qhyr1adpdcjrkd8zbkd";
++      });
++    in
++      # The appendConfigureFlags should remain even after we can drop patchedGtk3.
++      appendConfigureFlags patchedGtk3 (pkgs.lib.optional pkgs.stdenv.isDarwin "-f have-quartz-gtk");
++  gtk =
++    let
++      patchedGtk = appendPatch super.gtk (pkgs.fetchpatch {
++        url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
++        includes = [ "gtk.cabal-renamed" ];
++        stripLen = 1;
++        sha256 = "0wb0scvmhg8b42hxpns9m6zak3r8b25a2z7wg6vl56n17nb635l7";
++        # One final complication: the gtk cabal file in the source repo (as seen
++        # by the patch) is `gtk.cabal-renamed`, but this gets changed to the usual
++        # `gtk.cabal` before uploading to Hackage by a script.
++        postFetch = ''
++          substituteInPlace $out --replace "-renamed" ""
++        '';
++      });
++    in
++      # The appendConfigureFlags should remain even after we can drop patchedGtk.
++      appendConfigureFlags patchedGtk (pkgs.lib.optional pkgs.stdenv.isDarwin "-f have-quartz-gtk");
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
