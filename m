@@ -1,41 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] google-chrome-dev: Add the newly required dependencies
-Date: Tue, 11 Feb 2020 20:47:11 +0000
-Message-ID: <79860.patch.3fadc45499fc@nixpkgs.nixlore.dev>
-In-Reply-To: <79860@nixpkgs.nixlore.dev>
-References: <79860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] AlephOne and Marathon scenarios
+Date: Tue, 11 Feb 2020 20:50:45 +0000
+Message-ID: <79861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79860/commits/3fadc45499fc4cbf91349b0173061d04691b01bf
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79861
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-google-chrome-unstable won't launch without the following shared object
-files: libdrm.so.2 and libgbm.so.1.
----
- .../applications/networking/browsers/google-chrome/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 9f49925b2672..89599158ea03 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -5,7 +5,7 @@
- , libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
- , alsaLib, libXdamage, libXtst, libXrandr, expat, cups
- , dbus, gtk2, gtk3, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
--, kerberos
-+, kerberos, libdrm, mesa
- 
- # command line arguments which are always set e.g "--disable-gpu"
- , commandLineArgs ? ""
-@@ -60,6 +60,7 @@ let
-     bzip2 libcap at-spi2-atk at-spi2-core
-     kerberos
-   ] ++ optional pulseSupport libpulseaudio
-+    ++ optionals (channel == "dev") [ libdrm mesa ]
-     ++ [ gtk ];
- 
-   suffix = if channel != "stable" then "-" + channel else "";
+The Marathon Trilogy is a science fiction first-person shooter video game series from Bungie, originally released for Mac OS - https://en.wikipedia.org/wiki/Marathon_Trilogy.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79861
+base-commit: 6709eabe51353d7b39037642e85a4d80bde4b322
