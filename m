@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "y-usuzumi" <y-usuzumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grabserial: 1.9.9 -> 2.0.2
-Date: Tue, 11 Feb 2020 08:38:12 +0000
-Message-ID: <79808.patch.7e8a31126d4a@nixpkgs.nixlore.dev>
-In-Reply-To: <79808@nixpkgs.nixlore.dev>
-References: <79808@nixpkgs.nixlore.dev>
+Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
+Date: Tue, 11 Feb 2020 08:52:46 +0000
+Message-ID: <79707.c584531115@nixpkgs.nixlore.dev>
+In-Reply-To: <79707@nixpkgs.nixlore.dev>
+References: <79707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79808/commits/7e8a31126d4ab5e03ec4b9f018cdbbf074602fb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707#issuecomment-584531115
+X-GitHub-Login: y-usuzumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/grabserial/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Beside 'desktop', some other protocols are not working either. By checking `journalctl` I found similar error messages in other programs:
 
-diff --git a/pkgs/development/tools/grabserial/default.nix b/pkgs/development/tools/grabserial/default.nix
-index 5e06e9f771d9..ce336241b65d 100644
---- a/pkgs/development/tools/grabserial/default.nix
-+++ b/pkgs/development/tools/grabserial/default.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "grabserial";
--  version = "1.9.9";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "tbird20d";
-     repo = "grabserial";
-     rev = "v${version}";
--    sha256 = "0cwrajkh605gfhshrlpbc32gmx86a8kv3pq7cv713k60sgqrgpqx";
-+    sha256 = "0ryk4w8q6zfmia71nwnk5b7xaxw0sf45dw9q50xp7k76i3k5f9f3";
-   };
- 
-   propagatedBuildInputs = [ pythonPackages.pyserial ];
+```
+...
+2月 10 10:16:04 DCHORUS-LEGION-NIXOS org.freedesktop.FileManager1[1119]: kf5.kio.core: couldn't create slave: "klauncher 回应：Unknown protocol 'desktop'.\n"
+...
+2月 10 11:36:48 DCHORUS-LEGION-NIXOS org.kde.kdeconnect[1119]: kf5.kio.core: couldn't create slave: "klauncher 回应：Unknown protocol 'tags'.\n"
+...
+2月 10 12:03:04 DCHORUS-LEGION-NIXOS xsession[1112]: kf5.kio.core: couldn't create slave: "klauncher 回应：Unknown protocol 'tags'.\n"
+...
+2月 10 12:03:04 DCHORUS-LEGION-NIXOS xsession[1112]: kf5.kio.core: couldn't create slave: "klauncher 回应：Unknown protocol 'thumbnail'.\n"
+...
+```
