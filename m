@@ -1,27 +1,33 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [WIP] HPC improvements
-Date: Tue, 11 Feb 2020 14:07:51 +0000
-Message-ID: <79771.rc377654893@nixpkgs.nixlore.dev>
-In-Reply-To: <79771.rc377523477@nixpkgs.nixlore.dev>
-References: <79771@nixpkgs.nixlore.dev> <79771.rc377523477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.OpenAPIClient: init at 0.24
+Date: Tue, 11 Feb 2020 14:10:11 +0000
+Message-ID: <79829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79771#discussion_r377654893
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79829
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -29,6 +33,14 @@ in stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  # TODO: Remove these, when a new release gets out
-> +  # https://github.com/open-mpi/ompi/commit/526775dfd7ad75c308532784de4fb3ffed25458f.patch
-> +  # https://github.com/open-mpi/ompi/commit/a3026c016a6a8be379f62585b6ddc070175c8106.patch
-> +  patches = [
-> +    ./ucx-1.8.patch
-> +    ./ucx-1.7.patch
+###### Motivation for this change
 
-should be resolved with the `fetchpatch` approach from above and can be removed when the next openmpi release lands.
+Add the OpenAPI::Client Perl module
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79829
+base-commit: c6fa3c201c1ef175ea58f5c0919b39a48a83bb3c
