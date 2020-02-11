@@ -1,33 +1,45 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.OpenAPIClient: init at 0.24
-Date: Tue, 11 Feb 2020 14:10:11 +0000
-Message-ID: <79829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.OpenAPIClient: init at 0.24
+Date: Tue, 11 Feb 2020 14:10:12 +0000
+Message-ID: <79829.patch.9729f2be9514@nixpkgs.nixlore.dev>
+In-Reply-To: <79829@nixpkgs.nixlore.dev>
+References: <79829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79829/commits/9729f2be9514c6f08785767285764939fceb4186
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the OpenAPI::Client Perl module
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79829
-base-commit: c6fa3c201c1ef175ea58f5c0919b39a48a83bb3c
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7a34d1f8ee6a..6ea1b2e88ce8 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14023,6 +14023,22 @@ let
+     };
+   };
+ 
++  OpenAPIClient = buildPerlPackage rec {
++    pname = "OpenAPI-Client";
++    version = "0.24";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/OpenAPI-Client-0.24.tar.gz";
++      sha256 = "2420a2d1a9bc24a644c9ba12d77f1252ac2209ef0ac5a432153fe49c840faf28";
++    };
++    propagatedBuildInputs = [ JSONValidator MojoliciousPluginOpenAPI ];
++    meta = {
++      homepage = "https://github.com/jhthorsen/openapi-client";
++      description = "A client for talking to an Open API powered server";
++      license = stdenv.lib.licenses.artistic2;
++      maintainers = [ maintainers.sgo ];
++    };
++  };
++
+   OpenGL = buildPerlPackage rec {
+     pname = "OpenGL";
+     version = "0.70";
