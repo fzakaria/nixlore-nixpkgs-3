@@ -1,27 +1,22 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python3 Packages - digi-xbee and srp
-Date: Tue, 11 Feb 2020 02:39:24 +0000
-Message-ID: <79688.rc377424661@nixpkgs.nixlore.dev>
-In-Reply-To: <79688.rc376903521@nixpkgs.nixlore.dev>
-References: <79688@nixpkgs.nixlore.dev> <79688.rc376903521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox: 72.0.3 -> 73.0
+Date: Tue, 11 Feb 2020 02:41:43 +0000
+Message-ID: <79786.rc377425095@nixpkgs.nixlore.dev>
+In-Reply-To: <79786.patch.7a625e745346@nixpkgs.nixlore.dev>
+References: <79786@nixpkgs.nixlore.dev> <79786.patch.7a625e745346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79688#discussion_r377424661
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79786#discussion_r377425095
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/digi-xbee/default.nix b/pkgs/development/python-modules/digi-xbee/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "2ed798faee0853bf7ae9ca5aa4bdcbab496e3c2d56c9f0719a8e3e0d13270891";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pyserial srp ];
-> +
-> +  # Package doesn't distribute tests.
-> +  doCheck = false;
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -88,6 +88,7 @@ in
+>    fancontrol = handleTest ./fancontrol.nix {};
+>    ferm = handleTest ./ferm.nix {};
+>    firefox = handleTest ./firefox.nix {};
+> +  firefox-esr = handleTest ./firefox.nix { esr = true; };
 
-The tests are functionnal tests that requires to have an xbee radio connected to the PC which might not be wanted if you only want to have to access to the library for a test or two.
+Should this be in the tested jobset too?
