@@ -1,31 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/52] git-annex: update sha256 hash for version 8.20200226
-Date: Tue, 11 Feb 2020 11:36:46 +0000
-Message-ID: <79819.patch.045f95d9b905@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/52] haskell-feed: disable test suite to fix the build
+Date: Tue, 11 Feb 2020 11:36:47 +0000
+Message-ID: <79819.patch.188587edf67b@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/045f95d9b90545a7bb0cd7cecc8d3d1675558602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/188587edf67bfd66eda3da200a4123a626c0eefc
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream ships a messed up tarball that lacks the proper test files.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6d59e9129555..2a55d8095a4f 100644
+index 2a55d8095a4f..67afb5c0bc2d 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -74,7 +74,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "1shb1jgm78bx88rbsr1nmimjzzfqw96qdr38mcrr1c2qz5ky820v";
-+      sha256 = "0pl0yip7zp4i78cj9jqkmm33wqaaaxjq3ggnfmv95y79yijd6yh4";
-     };
-   }).override {
-     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
+@@ -1384,4 +1384,7 @@ self: super: {
+   # Therefore we jailbreak it.
+   hakyll-contrib-hyphenation = doJailbreak super.hakyll-contrib-hyphenation;
+ 
++  # https://github.com/bergmark/feed/issues/43
++  feed = dontCheck super.feed;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
