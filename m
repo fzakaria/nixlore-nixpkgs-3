@@ -1,22 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "leira" <leira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox: 72.0.3 -> 73.0
-Date: Tue, 11 Feb 2020 02:41:43 +0000
-Message-ID: <79786.rc377425095@nixpkgs.nixlore.dev>
-In-Reply-To: <79786.patch.7a625e745346@nixpkgs.nixlore.dev>
-References: <79786@nixpkgs.nixlore.dev> <79786.patch.7a625e745346@nixpkgs.nixlore.dev>
+Subject: Re: Failed to install lumo because of `repo1.maven.org: Name or service not known`
+Date: Tue, 11 Feb 2020 02:47:31 +0000
+Message-ID: <79781.c584457749@nixpkgs.nixlore.dev>
+In-Reply-To: <79781@nixpkgs.nixlore.dev>
+References: <79781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79786#discussion_r377425095
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79781#issuecomment-584457749
+X-GitHub-Login: leira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -88,6 +88,7 @@ in
->    fancontrol = handleTest ./fancontrol.nix {};
->    ferm = handleTest ./ferm.nix {};
->    firefox = handleTest ./firefox.nix {};
-> +  firefox-esr = handleTest ./firefox.nix { esr = true; };
+Thanks @hlolli, looking forward to the fix.
 
-Should this be in the tested jobset too?
+I was on Nix on Debian, how do I help to test #59414? I suppose I should add your remote, and checkout hlolli:lumo-bump. What's next then?
