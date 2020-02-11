@@ -1,17 +1,16 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws-sam-cli: 0.40.0 -> 0.41.0
-Date: Tue, 11 Feb 2020 17:18:17 +0000
-Message-ID: <79351.c584747282@nixpkgs.nixlore.dev>
-In-Reply-To: <79351@nixpkgs.nixlore.dev>
-References: <79351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: add `buildEnv` function for additional config on the CLI SAPI
+Date: Tue, 11 Feb 2020 17:36:34 +0000
+Message-ID: <79377.c584758839@nixpkgs.nixlore.dev>
+In-Reply-To: <79377@nixpkgs.nixlore.dev>
+References: <79377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79351#issuecomment-584747282
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79377#issuecomment-584758839
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @dhl,
-
-I’m would be happy to maintain `aws-sam-cli`. I’ve pushed a new commit to change the maintainers accordingly. PTAL.
+@FRidh you're absolutely right, fixed!
+@aanderse regarding php-fpm support: I actually added it to the php-package now, it does *not* work with our module though as this adds yet another `-c ${iniFile}` :)
