@@ -1,45 +1,15 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] libssh2-1.9.0: apply patch for CVE-2019-17498
-Date: Tue, 11 Feb 2020 07:05:51 +0000
-Message-ID: <79801.patch.4682b29aad05@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] Merge #79740: libssh2: patch CVE-2019-17498 (into staging)
+Date: Tue, 11 Feb 2020 07:05:52 +0000
+Message-ID: <79801.patch.4ff2a1641c7f@nixpkgs.nixlore.dev>
 In-Reply-To: <79801@nixpkgs.nixlore.dev>
 References: <79801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/4682b29aad054b4ead15135c1d59db063497eafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/4ff2a1641c7fbb429354832b208f5f6a68721b16
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No upstream release yet, but https://github.com/libssh2/libssh2/pull/402
-has been accepted by upstream devs.
-
-Original advisory:
-https://blog.semmle.com/libssh2-integer-overflow-CVE-2019-17498/
-
-Re #73662
----
- pkgs/development/libraries/libssh2/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
-index d4205981499c..365c836c9fdb 100644
---- a/pkgs/development/libraries/libssh2/default.nix
-+++ b/pkgs/development/libraries/libssh2/default.nix
-@@ -14,6 +14,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [ openssl zlib ]
-     ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64;
- 
-+  patches = [
-+    # not able to use fetchpatch here: infinite recursion
-+    (fetchurl {
-+      name = "CVE-2019-17498.patch";
-+      url = "https://github.com/libssh2/libssh2/pull/402.patch";
-+      sha256 = "1n9s2mcz5dkw0xpm3c5x4hzj8bar4i6z0pr1rmqjplhfg888vdvc";
-+    })
-+  ];
-+
-   meta = with stdenv.lib; {
-     description = "A client-side C library implementing the SSH2 protocol";
-     homepage = https://www.libssh2.org;
+[nixlore: commit 4ff2a1641c7fbb429354832b208f5f6a68721b16 is a merge and has no patch of its own.]
