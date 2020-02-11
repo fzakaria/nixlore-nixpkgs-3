@@ -1,15 +1,16 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: libssh2-1.9.0: 1 advisory
-Date: Mon, 10 Feb 2020 15:46:00 +0000
-Message-ID: <73662.c584186684@nixpkgs.nixlore.dev>
-In-Reply-To: <73662@nixpkgs.nixlore.dev>
-References: <73662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brotab: init at 0.0.5
+Date: Tue, 11 Feb 2020 19:48:36 +0000
+Message-ID: <73777.c584818389@nixpkgs.nixlore.dev>
+In-Reply-To: <73777@nixpkgs.nixlore.dev>
+References: <73777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73662#issuecomment-584186684
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73777#issuecomment-584818389
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I do :-)
+This is actually a pretty cool tool!
+Let's see how helpful it is for managing my 500+ tabs :P
