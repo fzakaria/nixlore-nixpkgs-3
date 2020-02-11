@@ -1,40 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] you-get: 0.4.1388 -> 0.4.1403
-Date: Tue, 11 Feb 2020 04:38:16 +0000
-Message-ID: <79795.patch.6cb26aecd009@nixpkgs.nixlore.dev>
-In-Reply-To: <79795@nixpkgs.nixlore.dev>
-References: <79795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doomseeker: fix build by using qt wrapper hook
+Date: Tue, 11 Feb 2020 04:41:40 +0000
+Message-ID: <79794.rc377443960@nixpkgs.nixlore.dev>
+In-Reply-To: <79794.patch.4f868f6d36b2@nixpkgs.nixlore.dev>
+References: <79794@nixpkgs.nixlore.dev> <79794.patch.4f868f6d36b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79795/commits/6cb26aecd009480e46cf268875972e06a9a73a11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79794#discussion_r377443960
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/you-get/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/doomseeker/default.nix b/pkgs/applications/misc/doomseeker/default.nix
+> @@ -19,9 +19,7 @@ stdenv.mkDerivation {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang "-Wno-error=format-security";
 
-diff --git a/pkgs/tools/misc/you-get/default.nix b/pkgs/tools/misc/you-get/default.nix
-index 223fb4883aee..466813ee75f7 100644
---- a/pkgs/tools/misc/you-get/default.nix
-+++ b/pkgs/tools/misc/you-get/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonApplication rec {
-   pname = "you-get";
--  version = "0.4.1388";
-+  version = "0.4.1403";
- 
-   # Tests aren't packaged, but they all hit the real network so
-   # probably aren't suitable for a build environment anyway.
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1afnyb5srs0prqm73pz5qbfk5j4lb5g70nqg41r4igh753p2yi13";
-+    sha256 = "195c91xxcv3l3rd0v8ls5ghncf92ndfx0lpcbjr5zb41bl8alkcl";
-   };
- 
-   meta = with stdenv.lib; {
+Is there a way I can test with clang here to see if we should still pass in `stdenv.cc` explicitly just for the `isClang`?  I scanned through the manual but didn't see the clang stdenv documentation.
+
+Dunno if we still need this.
