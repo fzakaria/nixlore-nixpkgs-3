@@ -1,16 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Creating an official NixOS Discord Server
-Date: Tue, 11 Feb 2020 23:20:17 +0000
-Message-ID: <79787.c584908573@nixpkgs.nixlore.dev>
-In-Reply-To: <79787@nixpkgs.nixlore.dev>
-References: <79787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan4: 0.4.4-4 -> 0.4.8-1
+Date: Tue, 11 Feb 2020 23:25:34 +0000
+Message-ID: <79872.r357070692@nixpkgs.nixlore.dev>
+In-Reply-To: <79872@nixpkgs.nixlore.dev>
+References: <79872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79787#issuecomment-584908573
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79872#pullrequestreview-357070692
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already had a group created a while ago. Do you want to re-use this @jonringer?: https://discord.gg/MyQ3MpJ
-My Discord ID: zimbatm#5991
+Approved.
+
+Code is fine. Tested the amd64 binaries by cherry-picking on my 19.09 config. Still scans fine.
+
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
