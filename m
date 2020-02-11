@@ -1,34 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mono build broken
-Date: Tue, 11 Feb 2020 15:40:04 +0000
-Message-ID: <79841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fftw: Re-enable OpenMP with non-GCC and musl
+Date: Tue, 11 Feb 2020 15:41:01 +0000
+Message-ID: <79815.r356762435@nixpkgs.nixlore.dev>
+In-Reply-To: <79815@nixpkgs.nixlore.dev>
+References: <79815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79841
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79815#pullrequestreview-356762435
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-mono does not build on master right now. 3d1007716c2295162274cb9faceca494e29aa104
+Approved.
 
-See https://gist.github.com/ajs124/cdf4bc7dcbe5f33867345f2f5eb57c42 for build logs.
-The first one is from my hydra, the second one from a manual `nix-build`.
+- The change looks good to me
+- It builds on darwin for me
+- The build finds the `-fopenmp` flag
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Try to build steam from master
-2. Notice that mono does not compile
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-mono
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/79841
+Reviewed-by: acowley <acowley@users.noreply.github.com>
