@@ -1,32 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] octave: remove old fix for build issue
-Date: Tue, 11 Feb 2020 21:13:25 +0000
-Message-ID: <79864.patch.b3a20c4febe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] octave: mark package as broken if JIT is enabled
+Date: Tue, 11 Feb 2020 21:13:26 +0000
+Message-ID: <79864.patch.2b18e7206417@nixpkgs.nixlore.dev>
 In-Reply-To: <79864@nixpkgs.nixlore.dev>
 References: <79864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79864/commits/b3a20c4febe4c6565b5340bee9cfdace294a3aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79864/commits/2b18e72064173e195ceabffb322803ae35e4a426
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/octave/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/interpreters/octave/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index 355dcb07d957..df886088f322 100644
+index df886088f322..473176ec9a9a 100644
 --- a/pkgs/development/interpreters/octave/default.nix
 +++ b/pkgs/development/interpreters/octave/default.nix
-@@ -89,9 +89,6 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  # See https://savannah.gnu.org/bugs/?50339
--  F77_INTEGER_8_FLAG = if openblas.blas64 then "-fdefault-integer-8" else "";
--
-   configureFlags = [
-     "--enable-readline"
-     "--with-blas=openblas"
+@@ -116,6 +116,8 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.gpl3Plus;
+     maintainers = with stdenv.lib.maintainers; [raskin];
+     description = "Scientific Pragramming Language";
++    # https://savannah.gnu.org/bugs/?func=detailitem&item_id=56425 is the best attempt to fix JIT
++    broken = enableJIT;
+     platforms = if overridePlatforms == null then
+       (with stdenv.lib.platforms; linux ++ darwin)
+     else overridePlatforms;
