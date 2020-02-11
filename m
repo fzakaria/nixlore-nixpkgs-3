@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 1.3.6 -> 1.3.7
-Date: Tue, 11 Feb 2020 10:42:08 +0000
-Message-ID: <79804.merged.1581417728@nixpkgs.nixlore.dev>
-In-Reply-To: <79804@nixpkgs.nixlore.dev>
-References: <79804@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 83: aspell-0.60.6.1: 1 advisory
+Date: Tue, 11 Feb 2020 10:42:12 +0000
+Message-ID: <79719.closed.1581417732@nixpkgs.nixlore.dev>
+In-Reply-To: <79719@nixpkgs.nixlore.dev>
+References: <79719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79804
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79719
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a9ba2f5f483028f5a111862765b8bb9b8a2ed00.
+Closed.
