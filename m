@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlockmore: 5.61 -> 5.62
-Date: Tue, 11 Feb 2020 03:29:20 +0000
-Message-ID: <79791.patch.e49df10da448@nixpkgs.nixlore.dev>
-In-Reply-To: <79791@nixpkgs.nixlore.dev>
-References: <79791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gunicorn: fix homepage
+Date: Tue, 11 Feb 2020 03:30:10 +0000
+Message-ID: <79792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79791/commits/e49df10da448ba85fcd9ee99c2b2eff8f3ccefe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79792
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/xlockmore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
+noticed it was incorrect on #79782
 
-diff --git a/pkgs/misc/screensavers/xlockmore/default.nix b/pkgs/misc/screensavers/xlockmore/default.nix
-index c43a8acf8850..f18099d3840e 100644
---- a/pkgs/misc/screensavers/xlockmore/default.nix
-+++ b/pkgs/misc/screensavers/xlockmore/default.nix
-@@ -2,11 +2,11 @@
- , libXdmcp, libXt }:
- 
- stdenv.mkDerivation rec {
--  name = "xlockmore-5.61";
-+  name = "xlockmore-5.62";
- 
-   src = fetchurl {
-     url = "http://sillycycle.com/xlock/${name}.tar.xz";
--    sha256 = "012wsfcphahwwylyfk9c848nwj1v08hpnja2yfs0j8pnq7milnva";
-+    sha256 = "0b05wgj4mpssy4hd7km5c48i454dfg45p11mfmsr7xjd2gnz5gqi";
-     curlOpts = "--user-agent 'Mozilla/5.0'";
-   };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79792
+base-commit: b86f4d52cf83890cb8d2558cf7010efe90ef8323
