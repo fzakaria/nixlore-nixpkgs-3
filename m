@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: helpful 'fetchFromGithub' typo message
-Date: Tue, 11 Feb 2020 18:46:00 +0000
-Message-ID: <79854.c584790292@nixpkgs.nixlore.dev>
-In-Reply-To: <79854@nixpkgs.nixlore.dev>
-References: <79854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts{,-extra,-cjk}: update
+Date: Tue, 11 Feb 2020 18:48:14 +0000
+Message-ID: <79762.rc377827897@nixpkgs.nixlore.dev>
+In-Reply-To: <79762.patch.cf792da8357d@nixpkgs.nixlore.dev>
+References: <79762@nixpkgs.nixlore.dev> <79762.patch.cf792da8357d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79854#issuecomment-584790292
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79762#discussion_r377827897
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais I did this ALL THE TIME when I first used NixOS, and I had to add a texteditor snippet to just never need to type it :smile:
+> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+> @@ -39,37 +54,39 @@ let
+> [...]
+>  in
+>  
+>  {
+>    noto-fonts = mkNoto {
+> -    name = "noto-fonts";
+> +    pname = "noto-fonts";
+>      weights = "{Regular,Bold,Light,Italic,BoldItalic,LightItalic}";
+> -    sha256 = "0kvq5ldip2ra2njlxg9fxj46nfqzq5l3n359d3kwfbsld7hixm2d";
+
+Is there a reason you removed these hashes? There was a big cleanup a while back: https://github.com/NixOS/nixpkgs/issues/27754
