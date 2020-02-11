@@ -1,23 +1,19 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python3 Packages - digi-xbee and srp
-Date: Tue, 11 Feb 2020 03:57:12 +0000
-Message-ID: <79688.c584469066@nixpkgs.nixlore.dev>
-In-Reply-To: <79688@nixpkgs.nixlore.dev>
-References: <79688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
+Date: Tue, 11 Feb 2020 04:17:50 +0000
+Message-ID: <79793.c584472264@nixpkgs.nixlore.dev>
+In-Reply-To: <79793@nixpkgs.nixlore.dev>
+References: <79793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79688#issuecomment-584469066
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79793#issuecomment-584472264
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should be 3 commits
-> 
-> ```
-> maintainers: add jefflabonte
-> pythonPackages.digi-xbee: init at 1.3.0
-> pythonPackages.srp: init at 1.0.15
-> ```
+I figure those are the [`.dist` jobs](https://hydra.nixos.org/jobset/nixpkgs/cross-trunk/jobs-tab?filter=.dist), right?
 
-Yup, I changed my commit messages
+Assuming one doesn't trust your tarballs, they could use those instead, right?
+
+The next step might be to somewhat automatize this step of taking the latest bootstrap tarballs? Any issues with the idea? I'm thinking a maintainer script that could be run manually to produce the update and a list of tarballs to download from hydra, with appropriate names.
