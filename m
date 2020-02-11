@@ -1,102 +1,103 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] sundials: Add version 2.7.0 as sundials_2
-Date: Tue, 11 Feb 2020 21:13:20 +0000
-Message-ID: <79864.patch.749afca8dcf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] octave: cleanup callPackages and use sundials_2
+Date: Tue, 11 Feb 2020 21:13:21 +0000
+Message-ID: <79864.patch.0df00a6cebb0@nixpkgs.nixlore.dev>
 In-Reply-To: <79864@nixpkgs.nixlore.dev>
 References: <79864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79864/commits/749afca8dcf424aad3dfd22ec5b904e94609accf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79864/commits/0df00a6cebb02086db5bca5c317e3ddbc3addf8c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sundials/2.x.nix | 61 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 ++
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/libraries/sundials/2.x.nix
+ pkgs/top-level/all-packages.nix | 70 ++++++++++++++++++++++++++-------
+ 1 file changed, 56 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/sundials/2.x.nix b/pkgs/development/libraries/sundials/2.x.nix
-new file mode 100644
-index 000000000000..12840b769403
---- /dev/null
-+++ b/pkgs/development/libraries/sundials/2.x.nix
-@@ -0,0 +1,61 @@
-+{ stdenv
-+, cmake
-+, fetchurl
-+, python
-+# GNU Octave needs KLU for ODE solvers
-+, suitesparse
-+, liblapack
-+, gfortran
-+, lapackSupport ? true }:
-+
-+let liblapackShared = liblapack.override {
-+  shared = true;
-+};
-+
-+in stdenv.mkDerivation rec {
-+  pname = "sundials";
-+  version = "2.7.0";
-+
-+  buildInputs = [ python ] ++ stdenv.lib.optionals (lapackSupport) [
-+    gfortran
-+    suitesparse
-+  ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  src = fetchurl {
-+    url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
-+    sha256 = "01513g0j7nr3rh7hqjld6mw0mcx5j9z9y87bwjc16w2x2z3wm7yk";
-+  };
-+
-+  patches = [
-+    (fetchurl {
-+      # https://github.com/LLNL/sundials/pull/19
-+      url = "https://github.com/LLNL/sundials/commit/1350421eab6c5ab479de5eccf6af2dcad1eddf30.patch";
-+      sha256 = "0g67lixp9m85fqpb9rzz1hl1z8ibdg0ldwq5z6flj5zl8a7cw52l";
-+    })
-+  ];
-+
-+  cmakeFlags = [
-+    "-DEXAMPLES_INSTALL_PATH=${placeholder "out"}/share/examples"
-+  ] ++ stdenv.lib.optionals (lapackSupport) [
-+    "-DSUNDIALS_INDEX_TYPE=int32_t"
-+    # GNU Octave needs KLU for ODE solvers
-+    "-DKLU_ENABLE=ON"
-+    "-DKLU_INCLUDE_DIR=${suitesparse}/include"
-+    "-DKLU_LIBRARY_DIR=${suitesparse}/lib"
-+    "-DLAPACK_ENABLE=ON"
-+    "-DLAPACK_LIBRARIES=${liblapackShared}/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary};${liblapackShared}/lib/libblas${stdenv.hostPlatform.extensions.sharedLibrary}"
-+  ];
-+
-+  # flaky tests, and patch in https://github.com/LLNL/sundials/pull/21 doesn't apply cleanly for sundials_3
-+  doCheck = false;
-+  checkPhase = "make test";
-+
-+  meta = with stdenv.lib; {
-+    description = "Suite of nonlinear differential/algebraic equation solvers";
-+    homepage    = https://computation.llnl.gov/projects/sundials;
-+    platforms   = platforms.all;
-+    maintainers = with maintainers; [ flokli idontgetoutmuch ];
-+    license     = licenses.bsd3;
-+  };
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 025c6a4631cc..37023b220efb 100644
+index 37023b220efb..0ae81aac45a1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14400,6 +14400,10 @@ in
+@@ -9220,24 +9220,66 @@ in
+     git = gitMinimal;
+   };
  
-   sundials = callPackage ../development/libraries/sundials { };
- 
-+  sundials_2 = callPackage ../development/libraries/sundials/2.x.nix {
++  # Build summary for this flavor
++  # - Build Octave Qt GUI:                  no (missing:QtCore QtGui QtNetwork QtHelp QtXml)
++  # - JIT compiler for loops:               no
++  # - Build Java interface:                 yes
++  # - Build static libraries:               no
++  # - Build shared libraries:               yes
++  # - Dynamic Linking API:                  dlopen
++  # - Include support for GNU readline:     yes
++  # - 64-bit array dims and indexing:       yes
++  # - 64-bit BLAS array dims and indexing:  yes
++  # - OpenMP SMP multithreading:            yes
++  # - Truncate intermediate FP results:     yes
++  # - Build cross tools:                    no
++  # - Build docs:                           yes
+   octave = callPackage ../development/interpreters/octave {
+-    qt = null;
+-    qscintilla = null;
+-    ghostscript = null;
+-    graphicsmagick = null;
+-    llvm = null;
+-    hdf5 = null;
+-    glpk = null;
+-    suitesparse = null;
+-    jdk = null;
 +    python = python3;
++    sundials = sundials_2;
+     openblas = if stdenv.isDarwin then openblasCompat else openblas;
+   };
+-
+-  octaveFull = (lowPrio (octave.override {
+-    qt = qt4;
+-    inherit qscintilla;
+-    overridePlatforms = ["x86_64-linux" "x86_64-darwin"];
++  # Build summary for this flavor
++  # - Build Octave Qt GUI:                  no (missing:QtCore QtGui QtNetwork QtHelp QtXml)
++  # - JIT compiler for loops:               yes
++  # - Build Java interface:                 yes
++  # - Build static libraries:               no
++  # - Build shared libraries:               yes
++  # - Dynamic Linking API:                  dlopen
++  # - Include support for GNU readline:     yes
++  # - 64-bit array dims and indexing:       yes
++  # - 64-bit BLAS array dims and indexing:  yes
++  # - OpenMP SMP multithreading:            yes
++  # - Truncate intermediate FP results:     yes
++  # - Build cross tools:                    no
++  # - Build docs:                           yes
++  octave-jit = callPackage ../development/interpreters/octave {
++    python = python3;
++    sundials = sundials_2;
++    openblas = if stdenv.isDarwin then openblasCompat else openblas;
++    enableJIT = true;
 +  };
-+
-   sutils = callPackage ../tools/misc/sutils { };
++  # Build summary for this flavor
++  # - Build Octave Qt GUI:                  yes
++  # - JIT compiler for loops:               no
++  # - Build Java interface:                 yes
++  # - Build static libraries:               no
++  # - Build shared libraries:               yes
++  # - Dynamic Linking API:                  dlopen
++  # - Include support for GNU readline:     yes
++  # - 64-bit array dims and indexing:       yes
++  # - 64-bit BLAS array dims and indexing:  yes
++  # - OpenMP SMP multithreading:            yes
++  # - Truncate intermediate FP results:     yes
++  # - Build cross tools:                    no
++  # - Build docs:                           yes
++  # Build summary for this flavor
++  octaveFull = (lowPrio (libsForQt512.callPackage ../development/interpreters/octave {
++    python = python3;
++    sundials = sundials_2;
+     openblas = if stdenv.isDarwin then openblasCompat else openblas;
++    enableQt = true;
++    overridePlatforms = ["x86_64-linux" "x86_64-darwin"];
+   }));
  
-   svrcore = callPackage ../development/libraries/svrcore { };
+   ocropus = callPackage ../applications/misc/ocropus { };
