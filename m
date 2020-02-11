@@ -1,12 +1,12 @@
 From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] [WIP] HPC improvements
-Date: Tue, 11 Feb 2020 10:31:11 +0000
-Message-ID: <79771.rc377551486@nixpkgs.nixlore.dev>
-In-Reply-To: <79771.rc377516334@nixpkgs.nixlore.dev>
-References: <79771@nixpkgs.nixlore.dev> <79771.rc377516334@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2020 10:31:59 +0000
+Message-ID: <79771.rc377551825@nixpkgs.nixlore.dev>
+In-Reply-To: <79771.rc377515793@nixpkgs.nixlore.dev>
+References: <79771@nixpkgs.nixlore.dev> <79771.rc377515793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79771#discussion_r377551486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79771#discussion_r377551825
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
 > @@ -40,21 +52,28 @@ in stdenv.mkDerivation rec {
 > [...]
-> -  configureFlags = with stdenv; lib.optional (!cudaSupport) "--disable-mca-dso"
-> +  configureFlags = with stdenv; [
-> +    "--with-cma"
-> +    "--with-hwloc=${hwloc.dev}"
-> +    "--with-ofi=${libfabric}"
-> +    "--with-pmi=${pmix}"
 > +    "--with-pmix=${pmix} --enable-install-libpmix"
 > +    "--with-verbs=${rdma-core}"
+> +    "--with-ucx=${ucx}"
+> +    ]
+> +    ++ lib.optional (!cudaSupport) "--disable-mca-dso"
+>      ++ lib.optional isLinux  "--with-libnl=${libnl.dev}"
+>      ++ lib.optional enableSGE "--with-sge"
+> +    ++ lib.optional enableSLURM "--with-slurm"
 
-yeah, i've got a bit verbose in some places. will remove that line.
+will revert the `enableSLURM` option
