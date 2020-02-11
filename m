@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
-Date: Tue, 11 Feb 2020 18:48:21 +0000
-Message-ID: <79793.c584791272@nixpkgs.nixlore.dev>
-In-Reply-To: <79793@nixpkgs.nixlore.dev>
-References: <79793@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.gsconnect build error on master
+Date: Tue, 11 Feb 2020 18:57:07 +0000
+Message-ID: <79806.c584795485@nixpkgs.nixlore.dev>
+In-Reply-To: <79806@nixpkgs.nixlore.dev>
+References: <79806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79793#issuecomment-584791272
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79806#issuecomment-584795485
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For that it's enough to write some docs/howto :-)
+@hedning: Thank you!
