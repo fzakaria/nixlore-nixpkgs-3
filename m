@@ -1,47 +1,65 @@
 From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] vulkan-loader: 1.1.144.0 -> 1.2.131.2
-Date: Tue, 11 Feb 2020 18:23:02 +0000
-Message-ID: <79852.patch.3a746e2d4afd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] glslang: 7.11.3214 -> 8.13.3559
+Date: Tue, 11 Feb 2020 18:23:03 +0000
+Message-ID: <79852.patch.b927b88eeadf@nixpkgs.nixlore.dev>
 In-Reply-To: <79852@nixpkgs.nixlore.dev>
 References: <79852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79852/commits/3a746e2d4afd3637922a6ba220b6a3e92d16b6d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79852/commits/b927b88eeadf458f137df2ffdc5168c04ec2c8ec
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb250b9a00179df46fcc8a6bde602bf4a79fc928)
+(cherry picked from commit 533e7c229688001b2c9f59929758dc331615ba25)
 ---
- pkgs/development/libraries/vulkan-loader/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/glslang/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index 3cdf8f08651f..c12c3ca640ba 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -1,20 +1,15 @@
- { stdenv, fetchFromGitHub, cmake, python3, vulkan-headers, pkgconfig
- , xlibsWrapper, libxcb, libXrandr, libXext, wayland, addOpenGLRunpath }:
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index 161e57b54792..b9d6866cc432 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -9,13 +9,13 @@
  
--let
--  version = "1.1.114.0";
--in
--
--assert version == vulkan-headers.version;
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "vulkan-loader";
--  inherit version;
-+  version = "1.2.131.2";
+ stdenv.mkDerivation rec {
+   pname = "glslang";
+-  version = "7.11.3214";
++  version = "8.13.3559";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-Loader";
-     rev = "sdk-${version}";
--    sha256 = "08nibkbjf3g32qyp5bpdvj7i0zdv5ds1n5y52z8pvyzkpiz7s6ww";
-+    sha256 = "12n4mxc6db89258k8i47ql1zna7k94lkwv7lpxg39nm8ypa1ywrv";
+     repo = "glslang";
+     rev = version;
+-    sha256 = "0dqjga0lcza006fhac26zp2plbq4gx8a6nsmrwkqlzji6lw1jins";
++    sha256 = "0waamlh2vqh1k40m169294xdlm0iqjkx2vis4qyxfki0r0cnsmnk";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   # These get set at all-packages, keep onto them for child drvs
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 447e5fee395d..6be00c3a5a82 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8299,16 +8299,16 @@ in
+       src = fetchFromGitHub {
+         owner = "KhronosGroup";
+         repo = "SPIRV-Tools";
+-        rev = "26c1b8878315a7a5c188df45e0bc236bb222b698";
+-        sha256 = "1q76vaqwxf4q2l4rd7j2p2jqgcqpys0m235drzx0drkn2qd50n1b";
++        rev = "5c019b5923c1f6bf00a3ac28114ec4a7b1faa0e2";
++        sha256 = "17a0kiyb7zjsg7ws12diip84vds1ajl98ni9c2wria6ymcvbvsvz";
+       };
+     });
+     spirv-headers = spirv-headers.overrideAttrs (_: {
+       src = fetchFromGitHub {
+         owner = "KhronosGroup";
+         repo = "SPIRV-Headers";
+-        rev = "2434b89345a50c018c84f42a310b0fad4f3fd94f";
+-        sha256 = "1m902q1alm0rbh69zlskkx4n453xijijp9mf3wzwphi2j36gygwm";
++        rev = "204cd131c42b90d129073719f2766293ce35c081";
++        sha256 = "1gp0mlbfccqnalaix97jxsa5i337xyzyr55wgssapy56p0q04wv2";
+       };
+     });
+   };
