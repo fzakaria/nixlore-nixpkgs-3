@@ -1,35 +1,66 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] firefox-esr: 68.4.2esr -> 68.5.0esr
-Date: Tue, 11 Feb 2020 00:21:38 +0000
-Message-ID: <79786.patch.f43fdd115103@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/tests/firefox: support running the test with the firefox ESR version
+Date: Tue, 11 Feb 2020 00:21:39 +0000
+Message-ID: <79786.patch.7a625e745346@nixpkgs.nixlore.dev>
 In-Reply-To: <79786@nixpkgs.nixlore.dev>
 References: <79786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79786/commits/f43fdd115103e4fbe846fa8ff9bcb40c3997c86c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79786/commits/7a625e745346fbc87952a7af23ae6c88ade80ede
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also adds this to the release jobset.
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/release-combined.nix | 1 +
+ nixos/tests/all-tests.nix  | 1 +
+ nixos/tests/firefox.nix    | 6 ++++--
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 4f611f296b13..dd9222fef034 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -42,10 +42,10 @@ rec {
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 641699818769..41f8c3d9d52f 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -66,6 +66,7 @@ in rec {
+         (all nixos.tests.containers-ip)
+         nixos.tests.chromium.x86_64-linux or []
+         (all nixos.tests.firefox)
++        (all nixos.tests.firefox-esr)
+         (all nixos.tests.firewall)
+         (all nixos.tests.fontconfig-default-fonts)
+         (all nixos.tests.gnome3-xorg)
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 33c6441dbc80..671f87a43944 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -88,6 +88,7 @@ in
+   fancontrol = handleTest ./fancontrol.nix {};
+   ferm = handleTest ./ferm.nix {};
+   firefox = handleTest ./firefox.nix {};
++  firefox-esr = handleTest ./firefox.nix { esr = true; };
+   firewall = handleTest ./firewall.nix {};
+   fish = handleTest ./fish.nix {};
+   flannel = handleTestOn ["x86_64-linux"] ./flannel.nix {};
+diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
+index 56ddabbae771..7071baceba73 100644
+--- a/nixos/tests/firefox.nix
++++ b/nixos/tests/firefox.nix
+@@ -1,4 +1,4 @@
+-import ./make-test-python.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ pkgs, esr ? false, ... }: {
+   name = "firefox";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ eelco shlevy ];
+@@ -8,7 +8,9 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     { pkgs, ... }:
  
-   firefox-esr-68 = common rec {
-     pname = "firefox-esr";
--    ffversion = "68.4.2esr";
-+    ffversion = "68.5.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "1n7ssx4w5b822bq8zcv6vsy5ph1xjyj9qh6zbnknym5bc0spzk19nrkrpl8a2m26z6xj2lgw1n19gjf4ab6jpfxv3cqq4qwmm0v2fz1";
-+      sha512 = "39i05r7r4rh2jvc8v4m2s2i6d33qaa075a1lc8m9gx7s3rw8yxja2c42cv5hq1imr9zc4dldbk88paz6lv1w8rhncm0dkxw8z6lxkqa";
+     { imports = [ ./common/x11.nix ];
+-      environment.systemPackages = [ pkgs.firefox pkgs.xdotool ];
++      environment.systemPackages =
++        (if esr then [ pkgs.firefox-esr ] else [ pkgs.firefox ])
++        ++ [ pkgs.xdotool ];
      };
  
-     patches = [
+   testScript = ''
