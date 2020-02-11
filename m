@@ -1,60 +1,36 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustCrate: remove superfluous dependency overrides
-Date: Tue, 11 Feb 2020 11:03:10 +0000
-Message-ID: <79816.patch.be5597fc9d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <79816@nixpkgs.nixlore.dev>
-References: <79816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] arrow-cpp: 0.15.1 -> 0.16.0
+Date: Tue, 11 Feb 2020 11:06:00 +0000
+Message-ID: <79817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79816/commits/be5597fc9d2f4fefac097d3c6e9364bedf548078
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79817
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By overriding each dependency on every level of the dependency tree we
-are creating a lot of unnecessary instances of the same derivation
+Changelog: https://arrow.apache.org/release/0.16.0.html
 
-Looking at the output size of `nix-instantiate --trace-function-calls
--vvvv …` and the execution time I got about a 10x improvement after
-applying this change.
+This switches to explicitly enabling dependency lookups for optional features (they were not picked up before).
+It also enables building of the Parquet command line tools.
 
-It was probably good intentions that lead to these overrides but in
-practice no tooling (that I know of) really needs this. `carnix` and
-`crate2nix` are fine without those overrides. Furthermore I believe that
-it is the job of the tooling around `buildRustCrate` to provide a
-coherent set of overrides. By not enforcing all of the overrides, debug
-flags, verbosity, … to be the same throughout the closure we also allow
-consumers to override specific aspects of the crates. Some (older?)
-crates might need different `crateOverrides` then newer crates with the
-same name. Currently such situations can not (easily) be implemented
-with the override in-place.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/rust/build-rust-crate/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-index 569b48d25aea..94b64a1225cb 100644
---- a/pkgs/build-support/rust/build-rust-crate/default.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/default.nix
-@@ -62,9 +62,6 @@ let crate = crate_ // (lib.attrByPath [ crate_.crateName ] (attr: {}) crateOverr
-     extraRustcOpts_ = extraRustcOpts;
-     buildTests_ = buildTests;
- 
--    # take a list of crates that we depend on and override them to fit our overrides, rustc, release, …
--    makeDependencies = map (dep: lib.getLib (dep.override { inherit release verbose crateOverrides; }));
--
-     # crate2nix has a hack for the old bash based build script that did split
-     # entries at `,`. No we have to work around that hack.
-     # https://github.com/kolloch/crate2nix/blame/5b19c1b14e1b0e5522c3e44e300d0b332dc939e7/crate2nix/templates/build.nix.tera#L89
-@@ -93,8 +90,8 @@ stdenv.mkDerivation (rec {
-     name = "rust_${crate.crateName}-${crate.version}${lib.optionalString buildTests_ "-test"}";
-     depsBuildBuild = [ rust stdenv.cc ];
-     buildInputs = (crate.buildInputs or []) ++ buildInputs_;
--    dependencies = makeDependencies dependencies_;
--    buildDependencies = makeDependencies buildDependencies_;
-+    dependencies = map lib.getLib dependencies_;
-+    buildDependencies = map lib.getLib buildDependencies_;
- 
-     completeDeps = lib.unique (dependencies ++ lib.concatMap (dep: dep.completeDeps) dependencies);
-     completeBuildDeps = lib.unique (
+GitHub: https://github.com/NixOS/nixpkgs/pull/79817
+base-commit: 55beed9922c2f6b030af61ca7e33bd47850c68f2
