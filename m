@@ -1,159 +1,179 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/strings: Add levenshtein distance functions
-Date: Tue, 11 Feb 2020 23:55:07 +0000
-Message-ID: <79877.patch.8372ae27f973@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib/tests: Add tests for levenshtein functions
+Date: Tue, 11 Feb 2020 23:55:08 +0000
+Message-ID: <79877.patch.2673a1368968@nixpkgs.nixlore.dev>
 In-Reply-To: <79877@nixpkgs.nixlore.dev>
 References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877/commits/8372ae27f973d235565c0cf443c657359a360a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877/commits/2673a136896816ebc5f4ae5ea004ab0265068329
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds some functions related to string similarity:
-- lib.strings.commonPrefixLength
-- lib.strings.commonSuffixLength
-- lib.strings.levenshtein
-- lib.strings.levenshteinAtMost
 ---
- lib/strings.nix | 127 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 127 insertions(+)
+ lib/tests/misc.nix | 152 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index b2fd495e4c84..d34263c99494 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -774,4 +774,131 @@ rec {
-     (x: if stringLength x == 0 then "unknown" else x)
-   ];
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 271119031395..1eb2d953ebbe 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -913,4 +913,156 @@ runTests {
+     };
+   };
  
-+  /* Computes the Levenshtein distance between two strings.
-+     Complexity O(n*m) where n and m are the lengths of the strings.
-+     Algorithm adjusted from https://stackoverflow.com/a/9750974/6605742
++  ## Levenshtein distance functions and co.
++  testCommonPrefixLengthEmpty = {
++    expr = strings.commonPrefixLength "" "hello";
++    expected = 0;
++  };
 +
-+     Type: levenshtein :: string -> string -> int
++  testCommonPrefixLengthSame = {
++    expr = strings.commonPrefixLength "hello" "hello";
++    expected = 5;
++  };
 +
-+     Example:
-+       levenshtein "foo" "foo"
-+       => 0
-+       levenshtein "book" "hook"
-+       => 1
-+       levenshtein "hello" "Heyo"
-+       => 3
-+  */
-+  levenshtein = a: b: let
-+    # Two dimensional array with dimensions (stringLength a + 1, stringLength b + 1)
-+    arr = lib.genList (i:
-+      lib.genList (j:
-+        dist i j
-+      ) (stringLength b + 1)
-+    ) (stringLength a + 1);
-+    d = x: y: lib.elemAt (lib.elemAt arr x) y;
-+    dist = i: j:
-+      let c = if substring (i - 1) 1 a == substring (j - 1) 1 b
-+        then 0 else 1;
-+      in
-+      if j == 0 then i
-+      else if i == 0 then j
-+      else lib.min
-+        ( lib.min (d (i - 1) j + 1) (d i (j - 1) + 1))
-+        ( d (i - 1) (j - 1) + c );
-+  in d (stringLength a) (stringLength b);
++  testCommonPrefixLengthDiffering = {
++    expr = strings.commonPrefixLength "hello" "hey";
++    expected = 2;
++  };
 +
-+  /* Returns the length of the prefix common to both strings.
-+  */
-+  commonPrefixLength = a: b:
-+    let
-+      m = lib.min (stringLength a) (stringLength b);
-+      go = i: if i >= m then m else if substring i 1 a == substring i 1 b then go (i + 1) else i;
-+    in go 0;
++  testCommonSuffixLengthEmpty = {
++    expr = strings.commonSuffixLength "" "hello";
++    expected = 0;
++  };
 +
-+  /* Returns the length of the suffix common to both strings.
-+  */
-+  commonSuffixLength = a: b:
-+    let
-+      m = lib.min (stringLength a) (stringLength b);
-+      go = i: if i >= m then m else if substring (stringLength a - i - 1) 1 a == substring (stringLength b - i - 1) 1 b then go (i + 1) else i;
-+    in go 0;
++  testCommonSuffixLengthSame = {
++    expr = strings.commonSuffixLength "hello" "hello";
++    expected = 5;
++  };
 +
-+  /* Returns whether the levenshtein distance between two strings is at most some value
-+     Complexity is O(min(n,m)) for k <= 2 and O(n*m) otherwise
++  testCommonSuffixLengthDiffering = {
++    expr = strings.commonSuffixLength "test" "rest";
++    expected = 3;
++  };
 +
-+     Type: levenshteinAtMost :: int -> string -> string -> bool
++  testLevenshteinEmpty = {
++    expr = strings.levenshtein "" "";
++    expected = 0;
++  };
 +
-+     Example:
-+       levenshteinAtMost 0 "foo" "foo"
-+       => true
-+       levenshteinAtMost 1 "foo" "boa"
-+       => false
-+       levenshteinAtMost 2 "foo" "boa"
-+       => true
-+       levenshteinAtMost 2 "This is a sentence" "this is a sentense."
-+       => false
-+       levenshteinAtMost 3 "This is a sentence" "this is a sentense."
-+       => true
++  testLevenshteinOnlyAdd = {
++    expr = strings.levenshtein "" "hello there";
++    expected = 11;
++  };
 +
-+  */
-+  levenshteinAtMost = let
-+    infixDifferAtMost1 = x: y: stringLength x <= 1 && stringLength y <= 1;
++  testLevenshteinOnlyRemove = {
++    expr = strings.levenshtein "hello there" "";
++    expected = 11;
++  };
 +
-+    # This function takes two strings stripped by their common pre and suffix,
-+    # and returns whether they differ by at most two by Levenshtein distance.
-+    # Because of this stripping, if they do indeed differ by at most two edits,
-+    # we know that those edits were (if at all) done at the start or the end,
-+    # while the middle has to have stayed the same. This fact is used in the
-+    # implementation.
-+    infixDifferAtMost2 = x: y:
-+      let
-+        xlen = stringLength x;
-+        ylen = stringLength y;
-+        # This function is only called with |x| >= |y| and |x| - |y| <= 2, so
-+        # diff is one of 0, 1 or 2
-+        diff = xlen - ylen;
++  testLevenshteinOnlyTransform = {
++    expr = strings.levenshtein "abcdef" "ghijkl";
++    expected = 6;
++  };
 +
-+        # Infix of x and y, stripped by the left and right most character
-+        xinfix = substring 1 (xlen - 2) x;
-+        yinfix = substring 1 (ylen - 2) y;
++  testLevenshteinMixed = {
++    expr = strings.levenshtein "kitchen" "sitting";
++    expected = 5;
++  };
 +
-+        # x and y but a character deleted at the left or right
-+        xdelr = substring 0 (xlen - 1) x;
-+        xdell = substring 1 (xlen - 1) x;
-+        ydelr = substring 0 (ylen - 1) y;
-+        ydell = substring 1 (ylen - 1) y;
-+      in
-+        # A length difference of 2 can only be gotten with 2 delete edits,
-+        # which have to have happened at the start and end of x
-+        # Example: "abcdef" -> "bcde"
-+        if diff == 2 then xinfix == y
-+        # A length difference of 1 can only be gotten with a deletion on the
-+        # right and a replacement on the left or vice versa.
-+        # Example: "abcdef" -> "bcdez" or "zbcde"
-+        else if diff == 1 then xinfix == ydelr || xinfix == ydell
-+        # No length difference can either happen through replacements on both
-+        # sides, or a deletion on the left and an insertion on the right or
-+        # vice versa
-+        # Example: "abcdef" -> "zbcdez" or "bcdefz" or "zabcde"
-+        else xinfix == yinfix || xdelr == ydell || xdell == ydelr;
++  testLevenshteinAtMostZeroFalse = {
++    expr = strings.levenshteinAtMost 0 "foo" "boo";
++    expected = false;
++  };
 +
-+    in k: if k <= 0 then a: b: a == b else
-+      let f = a: b:
-+        let
-+          alen = stringLength a;
-+          blen = stringLength b;
-+          prelen = commonPrefixLength a b;
-+          suflen = commonSuffixLength a b;
-+          presuflen = prelen + suflen;
-+          ainfix = substring prelen (alen - presuflen) a;
-+          binfix = substring prelen (blen - presuflen) b;
-+        in
-+        # Make a be the bigger string
-+        if alen < blen then f b a
-+        # If a has over k more characters than b, even with k deletes on a, b can't be reached
-+        else if alen - blen > k then false
-+        else if k == 1 then infixDifferAtMost1 ainfix binfix
-+        else if k == 2 then infixDifferAtMost2 ainfix binfix
-+        else levenshtein ainfix binfix <= k;
-+      in f;
++  testLevenshteinAtMostZeroTrue = {
++    expr = strings.levenshteinAtMost 0 "foo" "foo";
++    expected = true;
++  };
++
++  testLevenshteinAtMostOneFalse = {
++    expr = strings.levenshteinAtMost 1 "car" "ct";
++    expected = false;
++  };
++
++  testLevenshteinAtMostOneTrue = {
++    expr = strings.levenshteinAtMost 1 "car" "cr";
++    expected = true;
++  };
++
++  # We test levenshteinAtMost 2 particularly well because it uses a complicated
++  # implementation
++  testLevenshteinAtMostTwoIsEmpty = {
++    expr = strings.levenshteinAtMost 2 "" "";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoIsZero = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "abcdef";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoIsOne = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "abddef";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoDiff0False = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "aczyef";
++    expected = false;
++  };
++
++  testLevenshteinAtMostTwoDiff0Outer = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "zbcdez";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoDiff0DelLeft = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "bcdefz";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoDiff0DelRight = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "zabcde";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoDiff1False = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "bddez";
++    expected = false;
++  };
++
++  testLevenshteinAtMostTwoDiff1DelLeft = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "bcdez";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoDiff1DelRight = {
++    expr = strings.levenshteinAtMost 2 "abcdef" "zbcde";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoDiff2False = {
++    expr = strings.levenshteinAtMost 2 "hello" "hxo";
++    expected = false;
++  };
++
++  testLevenshteinAtMostTwoDiff2True = {
++    expr = strings.levenshteinAtMost 2 "hello" "heo";
++    expected = true;
++  };
++
++  testLevenshteinAtMostTwoDiff3 = {
++    expr = strings.levenshteinAtMost 2 "hello" "ho";
++    expected = false;
++  };
++
++  testLevenshteinAtMostThreeFalse = {
++    expr = strings.levenshteinAtMost 3 "hello" "Holla!";
++    expected = false;
++  };
++
++  testLevenshteinAtMostThreeTrue = {
++    expr = strings.levenshteinAtMost 3 "hello" "Holla";
++    expected = true;
++  };
  }
