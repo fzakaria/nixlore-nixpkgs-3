@@ -1,51 +1,35 @@
-From: "Bernardo Meurer" <meurerbernardo@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-udeps: 0.1.5 -> 0.1.7
-Date: Tue, 11 Feb 2020 00:19:26 +0000
-Message-ID: <79785.patch.720181abab01@nixpkgs.nixlore.dev>
-In-Reply-To: <79785@nixpkgs.nixlore.dev>
-References: <79785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] firefox: 72.0.3 -> 73.0
+Date: Tue, 11 Feb 2020 00:21:32 +0000
+Message-ID: <79786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79785/commits/720181abab01cfe0871dc667141651132227e228
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79786
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-udeps/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
-index 829f9aa3740d..d05b7dd92218 100644
---- a/pkgs/development/tools/rust/cargo-udeps/default.nix
-+++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
-@@ -2,22 +2,25 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-udeps";
--  version = "0.1.5";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "est31";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0lrfnrxqmpp06fargb5s5fc9y4w4h0ahbd7rgibqqx1la23l9r5q";
-+    sha256 = "1wh8w5p9rb9cqgpmclaywfsz3ckfi9mw38hhg31w7hkgjmqalyj9";
-   };
- 
--  cargoSha256 = "18rwzcsrlwds3nx90y03dkqm1hl4dpvclm32i9zy9bhpm9hkypwr";
-+  cargoSha256 = "0vb2qr03qv66mmxgs1d5fvs63cdfxaldlg7pilhmdzha1kgy7ib0";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-   buildInputs = [ openssl ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security libiconv ];
- 
-+  # Requires network access
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
-     description = "Find unused dependencies in Cargo.toml";
-     homepage = "https://github.com/est31/cargo-udeps";
+Update to latest Firefox release.
+
+The NSS update is a huge rebuild in here thus **this should only go in if it has serious security fixes or #79784 has gone through the staging cycle**.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79786
+base-commit: ef399ee03542dcc45c9f3572eb75d4a36abd589b
