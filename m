@@ -1,31 +1,35 @@
-From: "mothsART" <mothsART@users.noreply.github.com>
+From: =?utf-8?q?Ferry_J=C3=A9r=C3=A9mie?= <ferryjeremie@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] drawing: init at 0.4.10
-Date: Tue, 11 Feb 2020 23:53:40 +0000
-Message-ID: <79876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mothsart
+Date: Tue, 11 Feb 2020 23:53:41 +0000
+Message-ID: <79876.patch.f1d1cae1a163@nixpkgs.nixlore.dev>
+In-Reply-To: <79876@nixpkgs.nixlore.dev>
+References: <79876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79876/commits/f1d1cae1a1634eeec7e5f6708741e604fe923655
 X-GitHub-Login: mothsART
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79876
-base-commit: 0cc83f884a2a78725efba55f1f801b912c3d511b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 34d1bc876c85..537e0ed11c21 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4899,6 +4899,12 @@
+     githubId = 118035;
+     name = "Corbin Simpson";
+   };
++  mothsart = {
++    email = "jerem.ferry@gmail.com";
++    github = "mothsart";
++    githubId = 10601196;
++    name = "Jérémie Ferry";
++  };
+   mounium = {
+     email = "muoniurn@gmail.com";
+     github = "mounium";
