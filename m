@@ -1,23 +1,15 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mimesis: init at 3.3.0
-Date: Tue, 11 Feb 2020 09:47:02 +0000
-Message-ID: <79278.rc377528656@nixpkgs.nixlore.dev>
-In-Reply-To: <79278.rc376818555@nixpkgs.nixlore.dev>
-References: <79278@nixpkgs.nixlore.dev> <79278.rc376818555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: remap the current build dir to / for (more) reproducible builds
+Date: Tue, 11 Feb 2020 10:38:51 +0000
+Message-ID: <79299.merged.1581417531@nixpkgs.nixlore.dev>
+In-Reply-To: <79299@nixpkgs.nixlore.dev>
+References: <79299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79278#discussion_r377528656
-X-GitHub-Login: arnoldfarkas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79299
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mimesis/default.nix b/pkgs/development/python-modules/mimesis/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, buildPythonPackage, fetchFromGitHub, pytest, pytest-flake8, pytest-isort, pytest-mock, pytz }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "mimesis";
-> +  version = "3.3.0";
-
-good point, missed this package is Python 3. let me update
+Merged into master as a352631a71dc81e0039065b9168fea7362e430e5.
