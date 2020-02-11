@@ -1,15 +1,16 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lc0: init at 0.18.0-rc1
-Date: Wed, 22 Jan 2020 11:31:33 +0000
-Message-ID: <47392.closed.1579692693@nixpkgs.nixlore.dev>
-In-Reply-To: <47392@nixpkgs.nixlore.dev>
-References: <47392@nixpkgs.nixlore.dev>
+Subject: Re: Firefox extension that uses native messaging does not work
+Date: Tue, 11 Feb 2020 15:58:35 +0000
+Message-ID: <47340.c584706873@nixpkgs.nixlore.dev>
+In-Reply-To: <47340@nixpkgs.nixlore.dev>
+References: <47340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47392
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47340#issuecomment-584706873
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This came up when I was helping someone on mastodon https://mastodon.social/web/statuses/103631567654364956.
+We need to get some sort of warning or information about firefox vs firefox-bin, and in particular that the native messaging stuff doesn't work as expected.
