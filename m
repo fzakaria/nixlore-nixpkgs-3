@@ -1,42 +1,33 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cloudflare-wrangler: adding dependencies for darwin
-Date: Tue, 11 Feb 2020 12:18:04 +0000
-Message-ID: <79822.patch.6274ce11a130@nixpkgs.nixlore.dev>
-In-Reply-To: <79822@nixpkgs.nixlore.dev>
-References: <79822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polybar: remove doing nothing postConfigure
+Date: Tue, 11 Feb 2020 12:22:20 +0000
+Message-ID: <79823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79822/commits/6274ce11a1301a12f024f0ae592d7cdec1df399e
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79823
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cloudflare-wrangler/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/cloudflare-wrangler/default.nix b/pkgs/development/tools/cloudflare-wrangler/default.nix
-index 76e227aace08..88c52318da46 100644
---- a/pkgs/development/tools/cloudflare-wrangler/default.nix
-+++ b/pkgs/development/tools/cloudflare-wrangler/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl
-+{ stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, curl, darwin
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -18,7 +18,12 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [ openssl ] ++ stdenv.lib.optionals stdenv.isDarwin [
-+                  curl
-+                  darwin.apple_sdk.frameworks.Security
-+                  darwin.apple_sdk.frameworks.CoreServices
-+                  darwin.apple_sdk.frameworks.CoreFoundation
-+                ];
- 
-   # tries to use "/homeless-shelter" and fails
-   doCheck = false;
+The substitueInPlace is no longer needed, and it warns during build that it didn't find matches for what's ever in `${stdenv.cc}`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79823
+base-commit: 6a9ba2f5f483028f5a111862765b8bb9b8a2ed00
