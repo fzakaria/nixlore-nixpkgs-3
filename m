@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: `steamlink`
-Date: Mon, 10 Feb 2020 21:44:44 +0000
-Message-ID: <77026.c584372476@nixpkgs.nixlore.dev>
-In-Reply-To: <77026@nixpkgs.nixlore.dev>
-References: <77026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 0.7.19 -> 0.8.10, use python3
+Date: Tue, 11 Feb 2020 01:44:43 +0000
+Message-ID: <76988.merged.1581385483@nixpkgs.nixlore.dev>
+In-Reply-To: <76988@nixpkgs.nixlore.dev>
+References: <76988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77026#issuecomment-584372476
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76988
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to package Steam Link at the moment.
-Steam Link is dependent on the libstdc++ library, which currently fails to build, see  #79761.
-Until that is fixed I am going to try to get Steam Link to work on an older version of nixpkgs.
+Merged into master as c3a68446a861b2f15ef26caddce581c2cdb8503a.
