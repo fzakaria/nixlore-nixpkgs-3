@@ -1,33 +1,39 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] haskell.packages.ghc882.policeman: fix up ansi-terminal dep
-Date: Tue, 11 Feb 2020 02:56:52 +0000
-Message-ID: <79788.patch.edeb82d77ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <79788@nixpkgs.nixlore.dev>
-References: <79788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskell-updates: get evaluating again
+Date: Tue, 11 Feb 2020 02:58:44 +0000
+Message-ID: <79789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79788/commits/edeb82d77ba1800c3992ccea95c57f7908d5f732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79789
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index d492c69db4dc..27b3d7bb858c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -145,7 +145,9 @@ self: super: {
-   haskell-src = markBrokenVersion "1.0.3.0" super.haskell-src;
- 
-   # The LTS-14.x version of the dependencies are too old.
--  policeman = super.policeman.overrideScope (self: super: { ansi-terminal = self.ansi-terminal_0_10_2; relude = self.relude_0_6_0_0; });
-+  policeman = super.policeman.overrideScope (self: super: {
-+    ansi-terminal = self.ansi-terminal_0_10_3; relude = self.relude_0_6_0_0;
-+  });
- 
-   # https://github.com/kowainik/relude/issues/241
-   relude_0_6_0_0 = dontCheck super.relude_0_6_0_0;
+`cabal-plan` and `policeman` weren't evaluating because they were using the latest version of `ansi-terminal`, which got bumped to a later version:
+
+https://hydra.nixos.org/eval/1569658?name=haskell-updates#tabs-removed
+
+This PR fixes `cabal-plan` and `policeman` so they build, and makes sure `haskell-updates` can be evaluated.
+
+Also fixup `prettyprinter` (and `dhall`, which depends on `prettyprinter`).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79789
+base-commit: f709636c8abfec7d7940d1985fa0547510386fcf
