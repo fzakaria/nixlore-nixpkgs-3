@@ -1,56 +1,39 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] ninja: 1.9.0 -> 1.10.0
-Date: Tue, 11 Feb 2020 07:05:46 +0000
-Message-ID: <79801.patch.3a39ea06d20f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] python3Packages.pip: 19.3.1 -> 20.0.2
+Date: Tue, 11 Feb 2020 07:05:47 +0000
+Message-ID: <79801.patch.5ca385e1e9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <79801@nixpkgs.nixlore.dev>
 References: <79801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/3a39ea06d20fb062658c36afa70eba700dfb4b36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79801/commits/5ca385e1e9f2db0caa93721d147f89c0d9ea0f0d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/ninja/default.nix    | 20 ++-----------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/pip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
-index 7001510d52d6..9702a1979030 100644
---- a/pkgs/development/tools/build-managers/ninja/default.nix
-+++ b/pkgs/development/tools/build-managers/ninja/default.nix
-@@ -4,31 +4,15 @@ with stdenv.lib;
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index e1af281b9e91..d1ffd0931b8b 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -14,14 +14,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "ninja";
--  version = "1.9.0";
-+  version = "1.10.0";
+ buildPythonPackage rec {
+   pname = "pip";
+-  version = "19.3.1";
++  version = "20.0.2";
+   format = "other";
  
    src = fetchFromGitHub {
-     owner = "ninja-build";
-     repo = "ninja";
-     rev = "v${version}";
--    sha256 = "1q0nld3g0d210zmdjyjzjz2xb2bw1s58gj6zsx7p8q30yh0wg610";
-+    sha256 = "1fbzl7mrcrwp527sgkc1npfl3k6bbpydpiq98xcf1a1hkrx0z5x4";
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    sha256 = "079gz0v37ah1l4i5iwyfb0d3mni422yv5ynnxa0wcqpnvkc7sfnw";
++    sha256 = "1jj0qa47d7pqn2r379p434hxk14ij2qgmr83x65w9ib9l8092fhg";
+     name = "${pname}-${version}-source";
    };
  
--  patches = [
--    # Make builds reproducible by generating the same IDs from the same inputs.
--    (fetchpatch {
--      name = "consistent-doc-ids";
--      url = "https://github.com/ninja-build/ninja/commit/9aa947471fcfc607bec6d92a1a6eed5c692edbaf.patch";
--      sha256 = "0zsg46jflsh644jccrcgyfalr7fkzrv041kyi8644nyk923gcrl9";
--    })
--    # https://github.com/ninja-build/ninja/issues/1510 - fix w/musl, possibly BSDs?
--    #
--    (fetchpatch {
--      name = "fix-issue-1510.patch";
--      url = https://github.com/makepost/ninja/commit/567815df38a2ff54ad7478a90bd75c91e434236a.patch;
--      sha256 = "0zd0xyi7h2066nw1dsk76c7yf71b0f7v4p5nljda7jxi01vpdh69";
--    })
--  ];
--
-   nativeBuildInputs = [ python3 re2c ] ++ optionals buildDocs [ asciidoc docbook_xml_dtd_45 docbook_xsl libxslt.bin ];
- 
-   buildPhase = ''
