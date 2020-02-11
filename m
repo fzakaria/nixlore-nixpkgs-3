@@ -1,74 +1,50 @@
-From: "hlolli" <hlolli@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] use patch instead of string substitution
-Date: Tue, 11 Feb 2020 22:28:42 +0000
-Message-ID: <79868.patch.5f0836a7da6d@nixpkgs.nixlore.dev>
-In-Reply-To: <79868@nixpkgs.nixlore.dev>
-References: <79868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mailman-web: prevent error from crashing eval
+Date: Tue, 11 Feb 2020 22:36:41 +0000
+Message-ID: <79869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79868/commits/5f0836a7da6daac41fabbc3b0369d2e0a2246834
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79869
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/clojure/TDEPS-150.patch      | 23 +++++++++++++++++++
- .../interpreters/clojure/default.nix          |  7 ++----
- 2 files changed, 25 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/interpreters/clojure/TDEPS-150.patch
+###### Motivation for this change
+throwing an error prevents nix-review from evaluating if the package is affected
+```
+$ nixpkgs-review pr 78754
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/78754/head:refs/nixpkgs-review/1
+$ git worktree add /home/jon/.cache/nixpkgs-review/pr-78754-3/nixpkgs f77e057cda60a3f96a4010a698ff3be311bf18c6
+Preparing worktree (detached HEAD f77e057cda6)
+HEAD is now at f77e057cda6 pythonPackages.pysaml2: fix tests with fixed & now-expired timestamps
+$ git merge --no-commit a7b890985513cad46c7a158553890d9b52f11d87
+Automatic merge went well; stopped before committing as requested
+error: mailman-web requires django < 2.2
+(use '--show-trace' to show detailed location information)
+nix eval --json (import /nix/store/9yy1gv7az9mqxak6jsqkyppb4g1zvzl0-nixpkgs-review-2.1.1/lib/python3.7/site-packages/nixpkgs_review/nix/evalAttrs.nix /tmp/tmpbcmvt646) failed to run, /tmp/tmpbcmvt646 was stored inspection
+https://github.com/NixOS/nixpkgs/pull/78754 failed to build
+```
+regression introduced in https://github.com/NixOS/nixpkgs/commit/2711c7477db765cabb0cad506bfb1b6f3b1e0fc2
+###### Things done
 
-diff --git a/pkgs/development/interpreters/clojure/TDEPS-150.patch b/pkgs/development/interpreters/clojure/TDEPS-150.patch
-new file mode 100644
-index 000000000000..611134e8e3fa
---- /dev/null
-+++ b/pkgs/development/interpreters/clojure/TDEPS-150.patch
-@@ -0,0 +1,23 @@
-+--- a/clojure
-++++ b/clojure
-+@@ -317,17 +317,17 @@ if "$stale" || "$pom"; then
-+     tools_args+=("--threads" "$threads")
-+   fi
-+   if "$trace"; then
-+     tools_args+=("--trace")
-+   fi
-+ fi
-+
-+ # If stale, run make-classpath to refresh cached classpath
-+-if [[ "$stale" = true && "$describe" = false ]]; then
-++if [[ "$stale" = true && "$describe" = false && -z "$force_cp" ]]; then
-+   if "$verbose"; then
-+     echo "Refreshing classpath"
-+   fi
-+
-+   "$JAVA_CMD" -classpath "$tools_cp" clojure.main -m clojure.tools.deps.alpha.script.make-classpath2 --config-user "$config_user" --config-project "$config_project" --libs-file "$libs_file" --cp-file "$cp_file" --jvm-file "$jvm_file" --main-file "$main_file" "${tools_args[@]}"
-+ fi
-+
-+ if "$describe"; then
-+--
-+2.25.0
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index e68a5f232c57..01fba17f104f 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1k0jwa3481g3mkalwlb9gkcz9aq9zjpwmzckv823fr2d8djp41cc";
-   };
- 
-+  patches = [ ./TDEPS-150.patch ];
-+
-   buildInputs = [ makeWrapper ];
- 
-   installPhase =
-@@ -23,11 +25,6 @@ stdenv.mkDerivation rec {
- 
-         substituteInPlace clojure --replace PREFIX $out
- 
--        # hotfixes https://clojure.atlassian.net/browse/TDEPS-150
--        substituteInPlace clojure --replace \
--          'if [[ "$stale" = true && "$describe" = false ]];' \
--          'if [[ "$stale" = true && "$describe" = false && -z "$force_cp" ]];'
--
-         install -Dt $out/bin clj clojure
-         wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
-         wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+Nothing changed
+https://github.com/NixOS/nixpkgs/pull/79869
+$ nix-shell /home/jon/.cache/nixpkgs-review/pr-79869/shell.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79869
+base-commit: a01d0bc1a9d6415d932baad48a296befb9c44c62
