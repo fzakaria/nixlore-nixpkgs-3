@@ -1,23 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Creating an official NixOS Discord Server
-Date: Tue, 11 Feb 2020 02:53:32 +0000
-Message-ID: <79787@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Fix up haskell updates
+Date: Tue, 11 Feb 2020 02:56:34 +0000
+Message-ID: <79788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79787
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79788
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be great to have a community "home" in which people can hang out and talk about NixOS in a more informal setting than Github/discourse and without the issues of irc (no chat history, no voice, non-intuitive UI's).
+###### Motivation for this change
 
-full detailed write up is on discourse here: https://discourse.nixos.org/t/nixos-nixpkgs-nix-discord-for-voice-communication/5845
+`cabal-plan` and `policeman` weren't evaluating because they were using the latest version of `ansi-terminal`, which got bumped to a later version.
 
-I'm fine with setting up the channels and moderating (even though my time is limited), I think the role structure could reflect the github permissions, namely:
- - Committer -> Admin
- - Nixpkgs org member -> Moderator
- - Contributor -> Contributor
+This PR fixes `cabal-plan` and `policeman` so they build, and makes sure `haskell-updates` can be evaluated.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/79787
+GitHub: https://github.com/NixOS/nixpkgs/pull/79788
+base-commit: b99e12f4fe0a28e78cbdbb8bd31c139bd08f3548
