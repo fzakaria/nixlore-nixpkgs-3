@@ -1,31 +1,34 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/52] hackage2nix: stick to older hackage-security version to make cabal-install happy
-Date: Tue, 11 Feb 2020 11:36:44 +0000
-Message-ID: <79819.patch.c9b2100e0ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/52] haskell-streamly-bytestring: drop obsolete override
+Date: Tue, 11 Feb 2020 11:36:45 +0000
+Message-ID: <79819.patch.482b910b72fb@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/c9b2100e0ba7b55fdf9b4adb771efd14a23d9ad4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/482b910b72fb8e32c91b4b0f46d93bf869c68133
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 86f058a0e383..7a4f3a83c223 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -67,6 +67,8 @@ core-packages:
- # comment saying "# LTS Haskell x.y". Any changes after that commend will be
- # lost the next time `update-stackage.sh` runs.
- default-package-overrides:
-+  # for cabal-install-3.0.0.0
-+  - hackage-security >=0.5.2.2 && <0.6
-   # pandoc-2.9 does not accept the 0.3 version yet
-   - doclayout < 0.3
-   # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 56f56c38fa29..6d59e9129555 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1378,11 +1378,6 @@ self: super: {
+   # Unnecessary upper bound on vector <0.12.1
+   bitwise-enum = doJailbreak super.bitwise-enum;
+ 
+-  # Needs more recent streamly version
+-  streamly-bytestring = super.streamly-bytestring.override {
+-    streamly = self.streamly_0_7_1;
+-  };
+-
+   # This breaks because of version bounds, but compiles and runs fine.
+   # Last commit is 5 years ago, so we likely won't get upstream fixed soon.
+   # https://bitbucket.org/rvlm/hakyll-contrib-hyphenation/src/master/
