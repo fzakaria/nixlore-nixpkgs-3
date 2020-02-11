@@ -1,19 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fetch source and log hash when hash is missing instead of exploding
-Date: Tue, 11 Feb 2020 08:33:50 +0000
-Message-ID: <79077.c584525318@nixpkgs.nixlore.dev>
-In-Reply-To: <79077@nixpkgs.nixlore.dev>
-References: <79077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mimesis: init at 3.3.0
+Date: Tue, 11 Feb 2020 09:47:02 +0000
+Message-ID: <79278.rc377528656@nixpkgs.nixlore.dev>
+In-Reply-To: <79278.rc376818555@nixpkgs.nixlore.dev>
+References: <79278@nixpkgs.nixlore.dev> <79278.rc376818555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79077#issuecomment-584525318
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79278#discussion_r377528656
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Putting in the hash of a different package in cargoSha256 for some reason starts fetching and building that package instead of the one for which you've specified the source.
+> diff --git a/pkgs/development/python-modules/mimesis/default.nix b/pkgs/development/python-modules/mimesis/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub, pytest, pytest-flake8, pytest-isort, pytest-mock, pytz }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "mimesis";
+> +  version = "3.3.0";
 
-That might be due to the fact that sources are looked up by that hash in the tarball mirror (name is ignored). So if you copy the exact hash from another packet, you actually get that other package! What you can do is copy a sha256 and replace a few chars with '0' to force download and hash calculation.
-
-I agree it would be nice to not having to pass a correct length hash to get the fetcher to do its thing.
+good point, missed this package is Python 3. let me update
