@@ -1,29 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gunicorn: add 19.x branch for python2.7 support
-Date: Tue, 11 Feb 2020 00:33:21 +0000
-Message-ID: <79782.rc377397280@nixpkgs.nixlore.dev>
-In-Reply-To: <79782.patch.d202e9eac2b3@nixpkgs.nixlore.dev>
-References: <79782@nixpkgs.nixlore.dev> <79782.patch.d202e9eac2b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.xapps: move gobject-introspection to buildInputs
+Date: Tue, 11 Feb 2020 00:36:08 +0000
+Message-ID: <79780.r356362777@nixpkgs.nixlore.dev>
+In-Reply-To: <79780@nixpkgs.nixlore.dev>
+References: <79780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79782#discussion_r377397280
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79780#pullrequestreview-356362777
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gunicorn/19.nix b/pkgs/development/python-modules/gunicorn/19.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  checkPhase = ''
-> +    $out/bin/gunicorn --help > /dev/null
-> +  '';
-> +
-> +  pythonImportsCheck = [ "gunicorn" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://pypi.python.org/pypi/gunicorn;
+Changes requested.
 
-```suggestion
-    homepage = "https://github.com/benoitc/gunicorn;
-```
+Since the bindings are generated using `g-ir-*` tools, this needs to be in `nativeBuildInputs`. If this project also links against `libgirepository-1.0.so` or depends on one of the typelibs shipped along, then it should go to `buildInputs` as well.
+
+Could you mention the reason in the commit message?
+
+Also the message is confusing, as gobject (GLib’s object system) ≠ gobject-introspection (set of tooling for introspecting libraries based on GObject and generating bindable typelib libraries from the introspected data). To add to the confusion, `gobject-introspection` package also does provide typelibs for glib (including `GObject-2.0.typelib`).
