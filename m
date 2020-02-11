@@ -1,17 +1,27 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to install lumo because of `repo1.maven.org: Name or service not known`
-Date: Tue, 11 Feb 2020 01:55:59 +0000
-Message-ID: <79781.c584447035@nixpkgs.nixlore.dev>
-In-Reply-To: <79781@nixpkgs.nixlore.dev>
-References: <79781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Python3 Packages - digi-xbee and srp
+Date: Tue, 11 Feb 2020 02:39:24 +0000
+Message-ID: <79688.rc377424661@nixpkgs.nixlore.dev>
+In-Reply-To: <79688.rc376903521@nixpkgs.nixlore.dev>
+References: <79688@nixpkgs.nixlore.dev> <79688.rc376903521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79781#issuecomment-584447035
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79688#discussion_r377424661
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was looking into this earlier tonight, I was already notified about this from @Mic92 
+> diff --git a/pkgs/development/python-modules/digi-xbee/default.nix b/pkgs/development/python-modules/digi-xbee/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "2ed798faee0853bf7ae9ca5aa4bdcbab496e3c2d56c9f0719a8e3e0d13270891";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pyserial srp ];
+> +
+> +  # Package doesn't distribute tests.
+> +  doCheck = false;
 
-I discussed with core clojure developers (including Alex Miller) and it seems that there was a regression introduced where a network call is made without any clear reason. I will find a solution tomorrow night via https://github.com/NixOS/nixpkgs/pull/59414 it's always possible to start and run clojure trough java directly, or preferably use older version of clojure command line tool/exec while I make sure this regression gets looked at. I hope this isn't blocking too many people.
+The tests are functionnal tests that requires to have an xbee radio connected to the PC which might not be wanted if you only want to have to access to the library for a test or two.
