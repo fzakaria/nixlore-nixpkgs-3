@@ -1,38 +1,323 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "y-usuzumi" <y-usuzumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/locate: only create output directory if != /var/cache
-Date: Tue, 11 Feb 2020 11:40:06 +0000
-Message-ID: <79820.patch.8e8ad8054ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <79820@nixpkgs.nixlore.dev>
-References: <79820@nixpkgs.nixlore.dev>
+Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
+Date: Tue, 11 Feb 2020 11:50:50 +0000
+Message-ID: <79707.c584599243@nixpkgs.nixlore.dev>
+In-Reply-To: <79707@nixpkgs.nixlore.dev>
+References: <79707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79820/commits/8e8ad8054ed1ee7da9036f4a783b613fa4f01c2e
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707#issuecomment-584599243
+X-GitHub-Login: y-usuzumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already create /var/cache as part of systemd default rules.
+Below is my configuration:
 
-Continuation of:
-https://github.com/NixOS/nixpkgs/commit/c9d6dee9e469fe752bacf3fb885e23e4e01e7b8f
+## configuration.nix:
+```
+# Edit this configuration file to define what should be installed on
+# your system.  Help is available in the configuration.nix(5) man page
+# and in the NixOS manual (accessible by running ‘nixos-help’).
 
-Reported in:
-https://github.com/NixOS/nixpkgs/pull/79022#issuecomment-584497397
----
- nixos/modules/misc/locate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+{ config, pkgs, lib, ... }:
 
-diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
-index 449149e4bb65..f3d2bf6b3e62 100644
---- a/nixos/modules/misc/locate.nix
-+++ b/nixos/modules/misc/locate.nix
-@@ -128,7 +128,7 @@ in {
- 
-     # directory creation needs to be separated from main service
-     # because ReadWritePaths fails when the directory doesn't already exist
--    systemd.tmpfiles.rules = [ "d ${dirOf cfg.output} 0755 root root -" ];
-+    systemd.tmpfiles.rules = mkIf ((dirOf cfg.output) != "/var/cache") [ "d ${dirOf cfg.output} 0755 root root -" ];
- 
-     systemd.services.update-locatedb =
-       { description = "Update Locate Database";
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./users.nix
+      ./fonts.nix
+      ./networking.nix
+      ./packages.nix
+      ./services.nix
+      ./hardware-configuration.nix
+    ];
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = false;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.efi.efiSysMountPoint = "/boot/efi";
+  boot.loader.grub.efiSupport = true;
+  boot.loader.grub.enable = true;
+  boot.loader.grub.device = "nodev";
+
+  # Select internationalisation properties.
+  i18n = {
+    defaultLocale = "zh_CN.UTF-8";
+    inputMethod = {
+      enabled = "fcitx";
+      fcitx.engines = with pkgs.fcitx-engines; [ anthy ];
+    };
+  };
+  console = {
+    keyMap = "us";
+    font = "Lat2-Terminus16";
+  };
+
+  # Set your time zone.
+  time.timeZone = "Asia/Shanghai";
+
+  # Security
+  # security.sudo.extraConfig = ''
+  #   %usuzumi ALL=(ALL:ALL) NOPASSWD
+  # '';
+
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
+  environment.systemPackages = with pkgs; [
+    # see ./packages.nix
+  ];
+  environment.pathsToLink = [ "/share/locale" ];
+  # nix.binaryCaches = lib.mkForce [ "https://sdf.org" ];
+
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  # programs.mtr.enable = true;
+  programs.gnupg.agent = { enable = true; enableSSHSupport = true; };
+
+  # Enable sound.
+  sound.enable = true;
+  hardware.pulseaudio = {
+    enable = true;
+    extraModules = [ pkgs.pulseaudio-modules-bt ];
+    package = pkgs.pulseaudioFull;
+  };
+
+  # Enable Bluetooth
+  hardware.bluetooth = {
+    enable = true;
+    config = {
+      General = {
+        Enable = "Source,Sink,Media,Socket";
+      };
+    };
+  };
+
+  hardware.opengl.driSupport32Bit = true;
+  hardware.opengl.extraPackages = with pkgs; [ vaapiIntel ];
+
+  # This value determines the NixOS release with which your system is to be
+  # compatible, in order to avoid breaking some software such as database
+  # servers. You should change this only after NixOS release notes say you
+  # should.
+  system.stateVersion = "19.09"; # Did you read the comment?
+}
+```
+## fonts.nix
+```
+{ config, pkgs, ... }:
+
+{
+  imports = [
+  ];
+
+  config = {
+    fonts = {
+      enableDefaultFonts = true;
+      fonts = with pkgs; [
+        emacs-all-the-icons-fonts
+        noto-fonts
+        noto-fonts-cjk
+        noto-fonts-emoji
+	powerline-fonts
+	# sarasa-gothic
+      ];
+      fontconfig = {
+        penultimate.enable = false;
+        defaultFonts = {
+          serif = [ "Noto Serif CJK SC" "Noto Serif" ];
+          sansSerif = [ "Noto Sans CJK SC" "Noto Sans" ];
+          monospace = [ "Noto Sans Mono CJK SC" "Noto Sans Mono" ];
+        };
+      };
+    };
+  };
+}
+```
+## hardware-configuration.nix
+```
+# Do not modify this file!  It was generated by ‘nixos-generate-config’
+# and may be overwritten by future invocations.  Please make changes
+# to /etc/nixos/configuration.nix instead.
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [ <nixpkgs/nixos/modules/installer/scan/not-detected.nix>
+    ];
+
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ehci_pci" "ahci" "usbhid" "sd_mod" ];
+  boot.initrd.kernelModules = [ "dm-snapshot" ];
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/532835da-b2fb-485a-bfdc-e60a097591a0";
+      fsType = "ext4";
+    };
+
+  fileSystems."/boot/efi" =
+    { device = "/dev/disk/by-uuid/2C36-0290";
+      fsType = "vfat";
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/disk/by-uuid/74d4b26c-d02b-4729-ac2b-42f7b77558e6";
+      fsType = "ext4";
+    };
+
+  fileSystems."/lab" =
+    { device = "/dev/disk/by-uuid/552ec1de-f94c-4756-b46f-11c97fcbcd60";
+      fsType = "ext4";
+    };
+
+  swapDevices = [ ];
+
+  nix.maxJobs = lib.mkDefault 8;
+  powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
+}
+```
+## networking.nix
+```
+{ config, ... }:
+
+{
+    imports = [ ];
+    config = {
+      networking = {
+        hostName = "DCHORUS-LEGION-NIXOS"; # Define your hostname.
+	# wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+	networkmanager.enable = true;
+        # The global useDHCP flag is deprecated, therefore explicitly set to false here.    
+        # Per-interface useDHCP will be mandatory in the future, so this generated config    
+        # replicates the default behaviour.    
+        useDHCP = false;    
+        interfaces.enp3s0.useDHCP = true;    
+        interfaces.wlp4s0.useDHCP = true;    
+        firewall.enable = false;
+	firewall.autoLoadConntrackHelpers = true;
+        # Configure network proxy if necessary    
+        # proxy.default = "http://user:password@proxy:port/";    
+        # proxy.default = "socks5://localhost:1080/";
+        # proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+        # Open ports in the firewall.
+        # firewall.allowedTCPPorts = [ ... ];
+        # firewall.allowedUDPPorts = [ ... ];
+        # Or disable the firewall altogether.    
+        # firewall.enable = false;
+      };
+    };
+}
+```
+## packages.nix
+```
+{ config, pkgs, ... }:
+
+{
+  imports = [
+  ];
+
+  environment.systemPackages = with pkgs;
+  [
+    # KDE applications
+    ark
+    dolphin
+    filelight
+    gwenview
+    kate
+    kcalc
+    kcachegrind
+    kcontacts
+    kgpg
+    khelpcenter
+    kig
+    kompare
+    kwalletmanager
+    okteta
+    okular
+    plasma-integration
+    spectacle
+
+    audacity
+    chromium
+    dconf
+    emacs
+    git
+    go-shadowsocks2
+    inetutils
+    linuxPackages.bbswitch
+    netease-cloud-music
+    kdeconnect
+    konversation
+    neovim
+    nix-prefetch-git
+    privoxy
+    proxychains
+    screenkey
+    simplescreenrecorder
+    tdesktop
+    teamviewer
+    tilix
+    tree
+    vivaldi
+    vlc
+    wqy_microhei
+    wqy_zenhei
+
+    (python3.withPackages(ps: with ps; [
+      virtualenvwrapper
+    ]))
+  ];
+  nixpkgs.config = {
+    allowUnfree = true;
+    packageOverrides = pkgs: {
+      vivaldi = pkgs.vivaldi.override { proprietaryCodecs = true; };
+    };
+  };
+}
+```
+## services.nix
+```
+{ ... }:
+{
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
+
+  # Enable CUPS to print documents.
+  services.printing.enable = true;
+  services.teamviewer.enable = true;
+
+  # Enable the X11 windowing system.
+  services.xserver.enable = true;
+  services.xserver.layout = "us";
+  # services.xserver.xkbOptions = "eurosign:e";
+
+  # Enable touchpad support.
+  services.xserver.libinput.enable = true;
+
+  # Enable the KDE Desktop Environment.
+  services.xserver.displayManager.sddm.enable = true;
+  services.xserver.desktopManager.plasma5.enable = true;
+}
+```
+## users.nix
+```
+{ config, ... }:
+
+{
+  imports = [];
+
+  # Groups
+  users.groups.usuzumi = {
+    gid = 1003;
+  };
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.kj = {
+    group = "usuzumi";
+    isNormalUser = true;
+    description = "Yukio Usuzumi";
+    extraGroups = [ "wheel" "usuzumi" "video" "audio" "networkmanager" ]; # Enable ‘sudo’ for the user.
+  };
+}
+```
