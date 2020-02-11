@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: helpful 'fetchFromGithub' typo message
-Date: Tue, 11 Feb 2020 18:43:18 +0000
-Message-ID: <79854.c584789169@nixpkgs.nixlore.dev>
-In-Reply-To: <79854@nixpkgs.nixlore.dev>
-References: <79854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipman: 1.2.0 -> unstable-2019-12-10
+Date: Tue, 11 Feb 2020 18:43:28 +0000
+Message-ID: <79606.r356901297@nixpkgs.nixlore.dev>
+In-Reply-To: <79606@nixpkgs.nixlore.dev>
+References: <79606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79854#issuecomment-584789169
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79606#pullrequestreview-356901297
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is the right solution for this. It might be possible for it to automatically throw such an error, I'll take a look at implementing this now.
+Approved.
+
+Whenever we update something to a git rev that doesn't point to a release, using the `yyyy-mm-dd` notation is the way to go :)
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
