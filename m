@@ -1,45 +1,30 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/52] haskell-spacecookie & matterhorn: clean up overrides
-Date: Tue, 11 Feb 2020 11:36:39 +0000
-Message-ID: <79819.patch.1299f72e8bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/52] haskell-ChasingBottoms: jailbreak to fix build with ghc-8.10.x
+Date: Tue, 11 Feb 2020 11:36:40 +0000
+Message-ID: <79819.patch.73af2522be06@nixpkgs.nixlore.dev>
 In-Reply-To: <79819@nixpkgs.nixlore.dev>
 References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/1299f72e8bc0d5d1ab668d17f24014e17d9ccbc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819/commits/73af2522be0648a523cf9368358de722dcc58419
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix     | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 91a7c7c89919..2b5793c11a1f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1268,20 +1268,8 @@ self: super: {
-   # https://github.com/kazu-yamamoto/dns/issues/150
-   dns = dontCheck super.dns;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 734e6ac29774..f9e9e189a9a5 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -44,6 +44,7 @@ self: super: {
  
--  # needs newer version of the systemd package
--  spacecookie = super.spacecookie.override { systemd = self.systemd_2_2_0; };
--
--  # 2020-01-19 - there were conflicting versions of brick, vty, and brick-skylighting;
--  # multiple versions of them were being pulled in by the others which is not allowed.
--  # There are more complicated ways of doing this but I was able to make it fairly simple -- kiwi
--  matterhorn = doJailbreak (super.matterhorn.override {
--    brick-skylighting = self.brick-skylighting.override {
--      brick = self.brick_0_52;
--    };
--  });
--
--  # 2020-01-19 - because of QuickCheck bounds | was broken anyway and is needed for matterhorn -- kiwi
--  Unique = doJailbreak super.Unique;
-+  # Support recent versions of fast-logger.
-+  spacecookie = doJailbreak super.spacecookie;
- 
-   # apply patches from https://github.com/snapframework/snap-server/pull/126
-   # manually until they are accepted upstream
+   # Jailbreak to fix the build.
+   async = doJailbreak super.async;
++  ChasingBottoms = doJailbreak super.ChasingBottoms;
+   hashable = doJailbreak super.hashable;
+   parallel = doJailbreak super.parallel;
+   regex-base = doJailbreak super.regex-base;
