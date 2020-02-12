@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gti: 1.6.1 -> 1.7.0
-Date: Wed, 12 Feb 2020 12:37:05 +0000
-Message-ID: <79921.patch.ab34d0d15bb6@nixpkgs.nixlore.dev>
-In-Reply-To: <79921@nixpkgs.nixlore.dev>
-References: <79921@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.libffi fails in test suite
+Date: Wed, 12 Feb 2020 12:46:26 +0000
+Message-ID: <79863.c585188977@nixpkgs.nixlore.dev>
+In-Reply-To: <79863@nixpkgs.nixlore.dev>
+References: <79863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79921/commits/ab34d0d15bb64a18fbbc30349da97cf929d469c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79863#issuecomment-585188977
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gti/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/gti/default.nix b/pkgs/tools/misc/gti/default.nix
-index bca481cade45..cdb6be992539 100644
---- a/pkgs/tools/misc/gti/default.nix
-+++ b/pkgs/tools/misc/gti/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gti";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "rwos";
-     repo = "gti";
-     rev = "v${version}";
--    sha256 = "19q3r4v22z2q1j4njap356f3mcq6kwh6v8nbbq2rw4x3cdxwdv51";
-+    sha256 = "1jivnjswlhwjfg5v9nwfg3vfssvqbdxxf9znwmfb5dgfblg9wxw9";
-   };
- 
-   installPhase = ''
+Note that removing the [`autoreconfHook` from `expect`'s `nativeBuildInputs`](https://github.com/NixOS/nixpkgs/blob/91801c0b45e2d667a77c7ce4332ec30a0715d036/pkgs/tools/misc/expect/default.nix#L13) prevents the `pkgsMusl.libffi` test failure.
