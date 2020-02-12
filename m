@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashrom: 1.1 -> 1.2
-Date: Wed, 12 Feb 2020 16:09:21 +0000
-Message-ID: <79906.c585281029@nixpkgs.nixlore.dev>
-In-Reply-To: <79906@nixpkgs.nixlore.dev>
-References: <79906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nix-store-gcs-proxy service
+Date: Wed, 12 Feb 2020 16:09:40 +0000
+Message-ID: <79925.rc378352426@nixpkgs.nixlore.dev>
+In-Reply-To: <79925.rc378323116@nixpkgs.nixlore.dev>
+References: <79925@nixpkgs.nixlore.dev> <79925.rc378323116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79906#issuecomment-585281029
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79925#discussion_r378352426
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are currently building fwupd without flashrom on aarch64, the failure appears to be unrelated (hscolour transitive dependency failed). It would be nice if flashrom was fixed on aarch64 but it is not on my list of priorities.
+> diff --git a/nixos/modules/services/networking/nix-store-gcs-proxy.nix b/nixos/modules/services/networking/nix-store-gcs-proxy.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    '';
+> +  };
+> +
+> +  config.systemd.services = mapProxies (name: cfg: {
+> +    "nix-store-gcs-proxy-${name}" = {
+> +      description = "A HTTP nix store that proxies requests to Google Storage";
+> +      wantedBy = ["multi-user.target"];
+> +      serviceConfig = {
+
+The service is just a process that does everything in memory. It can run as a unprivileged user and doesn't require disk storage.
