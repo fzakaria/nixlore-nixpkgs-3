@@ -1,52 +1,36 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nix: 2.3.1 -> 2.3.2
-Date: Wed, 12 Feb 2020 03:02:54 +0000
-Message-ID: <79886.patch.543b12a47b60@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] firefox-esr-68: 68.3.0esr -> 68.4.0esr
+Date: Wed, 12 Feb 2020 03:02:55 +0000
+Message-ID: <79886.patch.18e4675e8500@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/543b12a47b600e3a55fff8600105b2f71437e743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/18e4675e85002d00f0fca45793b8a915db07a9d3
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b154512916b09f658f3531cc208022e5ea854f1)
+(cherry picked from commit 2ad59bdf8c5940acc29509decc72fee2ffa3c983)
 ---
- nixos/modules/installer/tools/nix-fallback-paths.nix | 8 ++++----
- pkgs/tools/package-management/nix/default.nix        | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index d7149b35d4c0..c2f2578733ba 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,6 +1,6 @@
- {
--  x86_64-linux = "/nix/store/6chjfy4j6hjwj5f8zcbbdg02i21x1qsi-nix-2.3.1";
--  i686-linux = "/nix/store/xa8z7fwszjjm4kiwrxfc8xv9c1pzzm7a-nix-2.3.1";
--  aarch64-linux = "/nix/store/8cac1ivcnchlpzmdjby2f71l1fwpnymr-nix-2.3.1";
--  x86_64-darwin = "/nix/store/6639l9815ggdnb4aka22qcjy7p8w4hb9-nix-2.3.1";
-+  x86_64-linux = "/nix/store/0q5qnh10m2sfrriszc1ysmggw659q6qm-nix-2.3.2";
-+  i686-linux = "/nix/store/i7ad7r5d8a5b3l22hg4a1im2qq05y6vd-nix-2.3.2";
-+  aarch64-linux = "/nix/store/bv06pavfw0dbqzr8w3l7s71nx27gnxa0-nix-2.3.2";
-+  x86_64-darwin = "/nix/store/x6mnl1nij7y4v5ihlplr4k937ayr403r-nix-2.3.2";
- }
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 0d3ce7a38560..1f563eb54eb5 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -174,10 +174,10 @@ in rec {
-   };
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 6dcd479b9e5e..eed8e87b5cd0 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -98,10 +98,10 @@ rec {
  
-   nixStable = callPackage common (rec {
--    name = "nix-2.3.1";
-+    name = "nix-2.3.2";
+   firefox-esr-68 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "68.3.0esr";
++    ffversion = "68.4.0esr";
      src = fetchurl {
-       url = "http://nixos.org/releases/nix/${name}/${name}.tar.xz";
--      sha256 = "bb6578e9f20eebab6d78469ecc59c450ac54f276e5a86a882015d98fecb1bc7b";
-+      sha256 = "9fea4b52db0b296dcf05d36f7ecad9f48396af3a682bb21e31f8d04c469beef8";
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "31zisy4l07hhm9yvxz7sx04kz1f5rl20z1w072jxaabi42sw07xr6lcflv88gwl21y902n7vwd1q1zfavpnipn65wap4i0vm8c4m6pr";
++      sha512 = "29h0fm929jrk9nbb40bajf6a6s4x9w8zc2qw1hrg5jki1pabx30wdgn372pb51ak371a0q59k8p1vab6j31q7par6xvpwh7aiydfq04";
      };
  
-     inherit storeDir stateDir confDir boehmgc;
+     patches = [
