@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] bind: 9.14.8 -> 9.14.9
-Date: Wed, 12 Feb 2020 03:02:58 +0000
-Message-ID: <79886.patch.90b5bae0a24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] firefox: 72.0 -> 72.0.1
+Date: Wed, 12 Feb 2020 03:02:59 +0000
+Message-ID: <79886.patch.71b2829106be@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/90b5bae0a24dd4d30761364ffe8a8196298d1075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/71b2829106be53796cc1c193e073169d057eac2b
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 603e3b13451e6c4f7e92df06bd27f6a5d04fb56c)
+(cherry picked from commit aab1f2dfe28be4ea826ac1ec375e29471405aea1)
 ---
- pkgs/servers/dns/bind/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 19eb0f633460..98353ea6c85c 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -10,11 +10,11 @@ assert enablePython -> python3 != null;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index eed8e87b5cd0..41b49a7559c4 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -16,10 +16,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "72.0";
++    ffversion = "72.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "3ri375myxn040avylz3xdvbgyb0ixn0q1sszrsc4b9jp620j1732qixylw0lyfym5a0vkhpmihbp5kdjrmc4r26myjar5c9zjzisnd0";
++      sha512 = "37ryimi6yfpcha4c9mcv8gjk38kia1lr5xrj2lglwsr1jai7qxrcd8ljcry8bg87qfwwb9fa13prmn78f5pzpxr7jf8gnsbvr6adxld";
+     };
  
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.14.8";
-+  version = "9.14.9";
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/bind9/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0xm0xrpgxq6gk6r6aa2w0lygnq02y1p614dmyjdmlsfnrrsslig5";
-+    sha256 = "0g2ph3hlw86yib8hv13qgkb4i84s9zv22r4k6yqlycm2izamwmr9";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+     patches = [
