@@ -1,19 +1,28 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra: nixos/release-20.03 and unstable fails to evaluate
-Date: Wed, 12 Feb 2020 19:48:05 +0000
-Message-ID: <79907.c585385205@nixpkgs.nixlore.dev>
-In-Reply-To: <79907@nixpkgs.nixlore.dev>
-References: <79907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update EDA tools
+Date: Wed, 12 Feb 2020 21:05:10 +0000
+Message-ID: <79572.c585416965@nixpkgs.nixlore.dev>
+In-Reply-To: <79572@nixpkgs.nixlore.dev>
+References: <79572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79907#issuecomment-585385205
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572#issuecomment-585416965
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify, @edolstra's suggestion short-term is to remove some of the tests. For example, those key map tests were commented for a very long time. It would be sad to drop them again but it may be the best short-term solution. Long-term, there is a branch for a more precise GC, and possibly some optimisation work which could be made in how NixOS is evaluated.
+> Software development is largely a social process, and sometimes you get situations like these. I don't know how much patience you have for behavior where your fellow maintainers are practically hunted down and abused because the annoying CEO of a company is obsessed enough with a stupid grudge to shoot their mouth off about private relationships with prior employees to win an internet argument (a ridiculous and flagrant ethical issue, I'd add) -- because I have absolutely zero patience for it.
 
-but I don't know if either of these more long-term things are possible _today_. 
+I don't see an ethical issue with calling out the bad behavior of former employees (or anyone else really) especially when it is relevant to explaining the issue at hand. You are simply trying to find excuses to silence me because the truth I am speaking offends you.
 
-That said, I'm 100% not the right person for this problem, and possibly @LnL7, @samueldr, or @fpletz, @Ma27  have advice on how to tune hydra's evaluator.
+> abusive interlopers aside.
+
+Surely you are aware that the "abusive interloper":
+* designed and wrote much of the original Migen, from which nMigen is largely inspired
+* came up with several nMigen-specific ideas even if he did not implement them himself. There is more to it than the lines of code in the GitHub statistics.
+* provided financial and administrative support to whitequark
+* hired someone to work on nmigen-stdio and nmigen-soc
+* encouraged Lambdaconcept and others to use and sponsor nMigen
+
+Not bad for an interloper, heh?
