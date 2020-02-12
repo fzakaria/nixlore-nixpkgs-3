@@ -1,36 +1,45 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/47] mate.caja-dropbox: 1.22.1 -> 1.24.0
-Date: Wed, 12 Feb 2020 18:10:18 +0000
-Message-ID: <79939.patch.d5f9737d1a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/47] mate.caja-extensions: 1.22.1 -> 1.24.0
+Date: Wed, 12 Feb 2020 18:10:19 +0000
+Message-ID: <79939.patch.97631fe8b3a9@nixpkgs.nixlore.dev>
 In-Reply-To: <79939@nixpkgs.nixlore.dev>
 References: <79939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939/commits/d5f9737d1a676968cc264939a6a7c6d8d2893a89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939/commits/97631fe8b3a973c1e0cde3a326498db718cddb06
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/caja-dropbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/mate/caja-extensions/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/mate/caja-dropbox/default.nix b/pkgs/desktops/mate/caja-dropbox/default.nix
-index 820b1e905ecd..2ced1ddf62b3 100644
---- a/pkgs/desktops/mate/caja-dropbox/default.nix
-+++ b/pkgs/desktops/mate/caja-dropbox/default.nix
-@@ -7,11 +7,11 @@ let
- in
+diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
+index 10595bbbaecc..1704b5051b2e 100644
+--- a/pkgs/desktops/mate/caja-extensions/default.nix
++++ b/pkgs/desktops/mate/caja-extensions/default.nix
+@@ -2,11 +2,11 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "caja-dropbox";
+   pname = "caja-extensions";
 -  version = "1.22.1";
 +  version = "1.24.0";
  
    src = fetchurl {
      url = "https://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "18cnd3yw2ingvl38mhmfbl5k0kfg8pzcf2649j00i6v90cwiril5";
-+    sha256 = "1rcn82q58mv9hn5xamvzay2pw1szfk6zns94362476fcp786lji2";
+-    sha256 = "0xzhphzvaxbwyyp242pnhl5zjrkiznj90i0xjmy7pvi155pmp16h";
++    sha256 = "175v5c05nrdliya23rbqma49alldq67dklmvpq18nq71sfry4pp6";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Set of extensions for Caja file manager";
+-    homepage = https://mate-desktop.org;
++    homepage = "https://mate-desktop.org";
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.romildo ];
