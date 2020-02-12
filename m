@@ -1,31 +1,52 @@
-From: "ldelelis" <ldelelis@users.noreply.github.com>
+From: "Lucio Delelis" <ldelelis@est.frba.utn.edu.ar>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdesktop: creates desktop item post install
-Date: Wed, 12 Feb 2020 03:21:15 +0000
-Message-ID: <79888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdesktop: creates desktop item post install
+Date: Wed, 12 Feb 2020 03:21:16 +0000
+Message-ID: <79888.patch.c400dec83ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <79888@nixpkgs.nixlore.dev>
+References: <79888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79888/commits/c400dec83ba17c3c206daa4a7901df33fd126c37
 X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79888
-base-commit: 50273a1e837cc381b34d788b4d7d384a7c5fff32
+ .../telegram/tdesktop/default.nix                | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index f4ade0767261..ae3e0bcce00b 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -4,7 +4,7 @@
+ , dee, ffmpeg_4, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
+ # TODO: Shouldn't be required:
+ , pcre, xorg, utillinux, libselinux, libsepol, epoxy, at-spi2-core, libXtst
+-, xdg_utils
++, xdg_utils, makeDesktopItem
+ }:
+ 
+ with lib;
+@@ -94,6 +94,20 @@ mkDerivation rec {
+       -e "s,'XDG-RUNTIME-DIR',\"\''${XDG_RUNTIME_DIR:-/run/user/\$(id --user)}\","
+   '';
+ 
++  postInstall = ''
++    ${desktopItem.buildCommand}
++  '';
++
++  desktopItem = makeDesktopItem {
++    name = pname;
++    exec = pname;
++    icon = pname;
++    desktopName = "Telegram";
++    genericName = meta.description;
++    categories = "Network;InstantMessaging;";
++    mimeType = "x-scheme-handler/tg";
++  };
++
+   meta = {
+     description = "Telegram Desktop messaging app";
+     longDescription = ''
