@@ -1,19 +1,17 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: 0.52.0 -> 0.53.1
-Date: Wed, 12 Feb 2020 04:41:48 +0000
-Message-ID: <79697.r357185551@nixpkgs.nixlore.dev>
-In-Reply-To: <79697@nixpkgs.nixlore.dev>
-References: <79697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: creates desktop item post install
+Date: Wed, 12 Feb 2020 04:46:28 +0000
+Message-ID: <79888.r357186656@nixpkgs.nixlore.dev>
+In-Reply-To: <79888@nixpkgs.nixlore.dev>
+References: <79888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79697#pullrequestreview-357185551
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79888#pullrequestreview-357186656
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Tested in real-world use, LGTM.
-
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+I am confused why we would need this. Telegram already has a desktop file that is installed.
