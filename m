@@ -1,36 +1,112 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Leonhard Markert" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] firefox-esr-60: mark as vulnerable
-Date: Wed, 12 Feb 2020 03:03:19 +0000
-Message-ID: <79886.patch.2fab43b409d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] lorri: unstable-2019-10-30 -> unstable-2020-01-09
+Date: Wed, 12 Feb 2020 03:03:20 +0000
+Message-ID: <79886.patch.80d1b7de16b4@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/2fab43b409d8f4814daddcd79b7d7ebaa059d9bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/80d1b7de16b41196eaff44426541ec018cd86bb2
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last release was in September, so it's surely "vulnerable" now.
-https://www.mozilla.org/en-US/firefox/60.9.0/releasenotes/
+`rustfmt` is now a compile time dependency because the varlink generated
+code is formatted with it.
 
-This is the same appproach we've taken for esr-52.
-
-(cherry picked from commit f703a3a04a657b569c0881326ffaffad31ac0bca)
+(cherry picked from commit c976dc165b69c30f54d8fd42ec541285c598a345)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/lorri/default.nix | 10 ++++-----
+ pkgs/tools/misc/lorri/runtime.nix | 35 ++++++++++++++++++-------------
+ 2 files changed, 25 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 1b2aec044f72..485eec1013d2 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -88,6 +88,7 @@ rec {
+diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+index 914578c47ec9..0261a6040065 100644
+--- a/pkgs/tools/misc/lorri/default.nix
++++ b/pkgs/tools/misc/lorri/default.nix
+@@ -15,7 +15,7 @@
  
-     meta = firefox.meta // {
-       description = "A web browser built from Firefox Extended Support Release source tree";
-+      knownVulnerabilities = [ "Support ended around October 2019." ];
-     };
-     updateScript = callPackage ./update.nix {
-       attrPath = "firefox-esr-60-unwrapped";
+ rustPlatform.buildRustPackage rec {
+   pname = "lorri";
+-  version = "unstable-2019-10-30";
++  version = "unstable-2020-01-09";
+ 
+   meta = with stdenv.lib; {
+     description = "Your project's nix-env";
+@@ -28,17 +28,17 @@ rustPlatform.buildRustPackage rec {
+     owner = "target";
+     repo = pname;
+     # Run `eval $(nix-build -A lorri.updater)` after updating the revision!
+-    rev = "03f10395943449b1fc5026d3386ab8c94c520ee3";
+-    sha256 = "0fcl79ndaziwd8d74mk1lsijz34p2inn64b4b4am3wsyk184brzq";
++    rev = "7b84837b9988d121dd72178e81afd440288106c5";
++    sha256 = "0rkga944jl6i0051vbsddfqbvzy12168cbg4ly2ng1rk0x97dbr8";
+   };
+ 
+-  cargoSha256 = "1daff4plh7hwclfp21hkx4fiflh9r80y2c7k2sd3zm4lmpy0jpfz";
++  cargoSha256 = "0k7l0zhk2vzf4nlwv4xr207irqib2dqjxfdjk1fprff84c4kblx8";
+   doCheck = false;
+ 
+   BUILD_REV_COUNT = src.revCount or 1;
+   RUN_TIME_CLOSURE = pkgs.callPackage ./runtime.nix {};
+ 
+-  nativeBuildInputs = with pkgs; [ nix direnv which ];
++  nativeBuildInputs = with pkgs; [ rustPackages.rustfmt ];
+   buildInputs =
+     stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security cf-private ];
+ 
+diff --git a/pkgs/tools/misc/lorri/runtime.nix b/pkgs/tools/misc/lorri/runtime.nix
+index 71bc89b5af32..96b14b26e82c 100644
+--- a/pkgs/tools/misc/lorri/runtime.nix
++++ b/pkgs/tools/misc/lorri/runtime.nix
+@@ -1,9 +1,13 @@
+ {
+   # Plumbing tools:
+-  closureInfo, runCommand, writeText, buildEnv,
+-
+-  # Actual dependencies to propagate:
+-  bash, coreutils }:
++  closureInfo
++, runCommand
++, writeText
++, buildEnv
++, # Actual dependencies to propagate:
++  bash
++, coreutils
++}:
+ let
+   tools = buildEnv {
+     name = "lorri-runtime-tools";
+@@ -15,19 +19,20 @@ let
+   };
+ 
+   closureToNix = runCommand "closure.nix" {}
+-  ''
+-    (
+-      echo '{ dep, ... }: ['
+-      sed -E 's/^(.*)$/    (dep \1)/' ${runtimeClosureInfo}/store-paths
+-      echo ']'
+-    ) > $out
+-  '';
++    ''
++      (
++        echo '{ dep, ... }: ['
++        sed -E 's/^(.*)$/    (dep \1)/' ${runtimeClosureInfo}/store-paths
++        echo ']'
++      ) > $out
++    '';
+ 
+   runtimeClosureInfoAsNix = runCommand "runtime-closure.nix" {
+     runtime_closure_list = closureToNix;
+     tools_build_host = tools;
+   }
+-  ''
+-    substituteAll ${./runtime-closure.nix.template} $out
+-  '';
+-in runtimeClosureInfoAsNix
++    ''
++      substituteAll ${./runtime-closure.nix.template} $out
++    '';
++in
++runtimeClosureInfoAsNix
