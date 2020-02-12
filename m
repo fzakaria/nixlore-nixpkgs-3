@@ -1,17 +1,15 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencc: enable on darwin
-Date: Wed, 12 Feb 2020 21:43:35 +0000
-Message-ID: <79570.r357809388@nixpkgs.nixlore.dev>
-In-Reply-To: <79570@nixpkgs.nixlore.dev>
-References: <79570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quilter: 2.1.0 -> 2.1.1
+Date: Wed, 12 Feb 2020 21:48:31 +0000
+Message-ID: <79858.merged.1581544111@nixpkgs.nixlore.dev>
+In-Reply-To: <79858@nixpkgs.nixlore.dev>
+References: <79858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79570#pullrequestreview-357809388
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79858
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+Merged into master as ac26d3aec379c7abf34eb11c3f2b3df549887771.
