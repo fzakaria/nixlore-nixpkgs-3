@@ -1,68 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/tests/firefox: support running the test with the firefox ESR version
-Date: Wed, 12 Feb 2020 10:29:21 +0000
-Message-ID: <79914.patch.ae03096e5003@nixpkgs.nixlore.dev>
-In-Reply-To: <79914@nixpkgs.nixlore.dev>
-References: <79914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 32.0.0.314 -> 32.0.0.330 [Critical security fixes]
+Date: Wed, 12 Feb 2020 10:32:41 +0000
+Message-ID: <79915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79914/commits/ae03096e50035398d83b326dce341d9b3a318cb8
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79915
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adds this to the release jobset.
+###### Motivation for this change
 
-(cherry picked from commit 7a625e745346fbc87952a7af23ae6c88ade80ede)
+- Critical security fixes
+- Other updates
+
+https://helpx.adobe.com/flash-player/release-note/fp_32_air_32_release_notes.html
+https://helpx.adobe.com/security/products/flash-player/apsb20-06.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested only standalone versions and Chromium.
+
 ---
- nixos/release-combined.nix | 1 +
- nixos/tests/all-tests.nix  | 1 +
- nixos/tests/firefox.nix    | 6 ++++--
- 3 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 641699818769..41f8c3d9d52f 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -66,6 +66,7 @@ in rec {
-         (all nixos.tests.containers-ip)
-         nixos.tests.chromium.x86_64-linux or []
-         (all nixos.tests.firefox)
-+        (all nixos.tests.firefox-esr)
-         (all nixos.tests.firewall)
-         (all nixos.tests.fontconfig-default-fonts)
-         (all nixos.tests.gnome3-xorg)
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 33c6441dbc80..671f87a43944 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -88,6 +88,7 @@ in
-   fancontrol = handleTest ./fancontrol.nix {};
-   ferm = handleTest ./ferm.nix {};
-   firefox = handleTest ./firefox.nix {};
-+  firefox-esr = handleTest ./firefox.nix { esr = true; };
-   firewall = handleTest ./firewall.nix {};
-   fish = handleTest ./fish.nix {};
-   flannel = handleTestOn ["x86_64-linux"] ./flannel.nix {};
-diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
-index 56ddabbae771..7071baceba73 100644
---- a/nixos/tests/firefox.nix
-+++ b/nixos/tests/firefox.nix
-@@ -1,4 +1,4 @@
--import ./make-test-python.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, esr ? false, ... }: {
-   name = "firefox";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ eelco shlevy ];
-@@ -8,7 +8,9 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     { pkgs, ... }:
- 
-     { imports = [ ./common/x11.nix ];
--      environment.systemPackages = [ pkgs.firefox pkgs.xdotool ];
-+      environment.systemPackages =
-+        (if esr then [ pkgs.firefox-esr ] else [ pkgs.firefox ])
-+        ++ [ pkgs.xdotool ];
-     };
- 
-   testScript = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/79915
+base-commit: e6b2d88b2a76c52922160ac134fce59a13d55341
