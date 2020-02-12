@@ -1,25 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to build on master (due to lua / luarocks)
-Date: Wed, 12 Feb 2020 10:37:11 +0000
-Message-ID: <79870.c585141991@nixpkgs.nixlore.dev>
-In-Reply-To: <79870@nixpkgs.nixlore.dev>
-References: <79870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 32.0.0.314 -> 32.0.0.330 [Critical security fixes][19.09]
+Date: Wed, 12 Feb 2020 10:39:04 +0000
+Message-ID: <79916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79870#issuecomment-585141991
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79916
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `Warning: unmatched variable LUA_LIBDIR`
+###### Motivation for this change
 
-This seems to be the root cause of the issue. 
+ #79915 for release-19.09.
 
-That's a hard issue to debug. What I've done in the meantime is test `luarocks install luv` (with the right environment from a `shell.nix`) and it ran flawlessly. Moreover, I couldn't figure out the difference between `libluv` and `luv` - they both install different `.so` files but I can't point a difference between the two upstream.
+###### Things done
 
-I've opened an issue on Luarocks' end: https://github.com/luarocks/luarocks/issues/1155 .
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Besides that, I noticed that https://github.com/luvit/luv (whether that's `libluv` or `luv`) is outdated - we have `1.30.0` and they have `1.34.1`. @teto perhaps we should update it so we'd be more confident the issue wasn't fixed upstream and hasn't landed here yet?
-
-I'm ccing @manveru, @rvolosatovs and @Ma27 as the maintainers of Neovim which is the sole user of `lua.pkgs.libluv`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79916
+base-commit: 492d1a2145336b838528a7c7f43820df92230c86
