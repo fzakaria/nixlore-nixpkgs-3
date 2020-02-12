@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos: add environment.gnome3.enableExtensions
-Date: Wed, 22 Jan 2020 07:05:28 +0000
-Message-ID: <46433.c577038810@nixpkgs.nixlore.dev>
-In-Reply-To: <46433@nixpkgs.nixlore.dev>
-References: <46433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] top-level, stdenv: Make `system` and `stdenv.system` describe the hostPlatform
+Date: Wed, 12 Feb 2020 02:39:13 +0000
+Message-ID: <46148.rc378012465@nixpkgs.nixlore.dev>
+In-Reply-To: <46148.patch.773233ca771a@nixpkgs.nixlore.dev>
+References: <46148@nixpkgs.nixlore.dev> <46148.patch.773233ca771a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433#issuecomment-577038810
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46148#discussion_r378012465
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -127,6 +127,9 @@ let
+>          "`stdenv.isArm` is deprecated after 18.03. Please use `stdenv.isAarch32` instead"
+>          hostPlatform.isAarch32;
+>  
+> +      # The derivation's `system` is `buildPlatform.system`.
+> +      inherit (buildPlatform) system;
 
-https://discourse.nixos.org/t/recommended-way-to-add-gnome-extensions/5589/3
+Was this supposed to be `hostPlatform`? I just came across this and thought it seemed like a no-op as is.
