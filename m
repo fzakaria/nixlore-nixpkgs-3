@@ -1,15 +1,47 @@
-From: "brcha" <brcha@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge pull request #71271 from danderson/release-19.09
-Date: Wed, 12 Feb 2020 03:03:27 +0000
-Message-ID: <79886.patch.01423cbae4ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] joker: 0.12.7 -> 0.14.0
+Date: Wed, 12 Feb 2020 03:03:28 +0000
+Message-ID: <79886.patch.c961094d9142@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/01423cbae4ef10f90cd25835e31c97dd8f5a197a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/c961094d91422bd34b5f72f7d36d7c59b6b786d7
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 01423cbae4ef10f90cd25835e31c97dd8f5a197a is a merge and has no patch of its own.]
+(cherry picked from commit 174190dae1ef010e937043c6126abd56e6b9fe49)
+---
+ pkgs/development/interpreters/joker/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
+index 233900cadd03..df8ad2fbe4d7 100644
+--- a/pkgs/development/interpreters/joker/default.nix
++++ b/pkgs/development/interpreters/joker/default.nix
+@@ -2,17 +2,21 @@
+ 
+ buildGoModule rec {
+   pname = "joker";
+-  version = "0.12.7";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "candid82";
+     repo = "joker";
+-    sha256 = "0panmhrg1i158xbvqvq3s3217smbj7ynwlaiks18pmss36xx9dk4";
++    sha256 = "1b38alajxs89a9x3f3ldk1nlynp6j90qhl1m2c6561rsm41sqfz0";
+   };
+ 
+   modSha256 = "0i16vf7n1xfz5kp9w3fvyc9y9wgz4h396glgpdaznpxjr12rb43j";
+ 
++  preBuild = ''
++    go generate ./...
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/candid82/joker;
+     description = "A small Clojure interpreter and linter written in Go";
