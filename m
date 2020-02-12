@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: upstream no longer ships .el files for emacs
-Date: Tue, 11 Feb 2020 06:59:34 +0000
-Message-ID: <77071.c584500783@nixpkgs.nixlore.dev>
-In-Reply-To: <77071@nixpkgs.nixlore.dev>
-References: <77071@nixpkgs.nixlore.dev>
+Subject: Re: KDE wallet crashes on start (plasma5)
+Date: Wed, 12 Feb 2020 22:48:28 +0000
+Message-ID: <77290.c585457507@nixpkgs.nixlore.dev>
+In-Reply-To: <77290@nixpkgs.nixlore.dev>
+References: <77290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77071#issuecomment-584500783
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77290#issuecomment-585457507
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build git
+I wouldn't mind picking this up, however I'm not sure how to do this exactly. Could you give me some pointers @matthewbauer ? (or anyone else ofc)
