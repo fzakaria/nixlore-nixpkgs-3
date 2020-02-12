@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.libopenshot-audio: 0.1.8 -> 0.1.9
-Date: Wed, 12 Feb 2020 19:45:30 +0000
-Message-ID: <79942.patch.4e53f3324e9c@nixpkgs.nixlore.dev>
-In-Reply-To: <79942@nixpkgs.nixlore.dev>
-References: <79942@nixpkgs.nixlore.dev>
+Subject: Re: Hydra: nixos/release-20.03 and unstable fails to evaluate
+Date: Wed, 12 Feb 2020 19:48:05 +0000
+Message-ID: <79907.c585385205@nixpkgs.nixlore.dev>
+In-Reply-To: <79907@nixpkgs.nixlore.dev>
+References: <79907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79942/commits/4e53f3324e9c8eb9df4b43fd675dbc39aaaa6e49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79907#issuecomment-585385205
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/openshot-qt/libopenshot-audio.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To clarify, @edolstra's suggestion short-term is to remove some of the tests. For example, those key map tests were commented for a very long time. It would be sad to drop them again but it may be the best short-term solution. Long-term, there is a branch for a more precise GC, and possibly some optimisation work which could be made in how NixOS is evaluated.
 
-diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
-index 9bf211164553..a1c75b05e321 100644
---- a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
-+++ b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
-@@ -3,13 +3,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "libopenshot-audio";
--  version = "0.1.8";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "OpenShot";
-     repo = "libopenshot-audio";
-     rev = "v${version}";
--    sha256 = "1fvp6nmf30xzkmcznakh8dv5vn9d7nq051pqcqv638hsfppkmcrl";
-+    sha256 = "0mclxyb9vbyf76jrs5545cishgbkg0g44lass2ni557pyk3jagh3";
-   };
- 
-   nativeBuildInputs =
+but I don't know if either of these more long-term things are possible _today_. 
+
+That said, I'm 100% not the right person for this problem, and possibly @LnL7, @samueldr, or @fpletz, @Ma27  have advice on how to tune hydra's evaluator.
