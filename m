@@ -1,15 +1,35 @@
-From: "brcha" <brcha@users.noreply.github.com>
+From: "Denys Pavlov" <me@denys.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Merge pull request #77345 from markuskowa/upd-bind-19.09
-Date: Wed, 12 Feb 2020 03:03:17 +0000
-Message-ID: <79886.patch.f0bcd0da1c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] nixos/powertop: wait for hardware to initialize
+Date: Wed, 12 Feb 2020 03:03:18 +0000
+Message-ID: <79886.patch.b9d8057840ba@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/f0bcd0da1c0fd9caecdaff18e93f73cbad0e923f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/b9d8057840bad4e89ee7445e8210caa56df62533
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f0bcd0da1c0fd9caecdaff18e93f73cbad0e923f is a merge and has no patch of its own.]
+We should wait until after `multi-user.target` is triggered to allow
+hardware to finish initializing, such as network devices and USB drives.
+This ensures `powertop --auto-tune` sets more tunables to "Good".
+
+Fixes #66820
+---
+ nixos/modules/tasks/powertop.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/tasks/powertop.nix b/nixos/modules/tasks/powertop.nix
+index 609831506e16..e8064f9fa80c 100644
+--- a/nixos/modules/tasks/powertop.nix
++++ b/nixos/modules/tasks/powertop.nix
+@@ -15,6 +15,7 @@ in {
+     systemd.services = {
+       powertop = {
+         wantedBy = [ "multi-user.target" ];
++        after = [ "multi-user.target" ];
+         description = "Powertop tunings";
+         path = [ pkgs.kmod ];
+         serviceConfig = {
