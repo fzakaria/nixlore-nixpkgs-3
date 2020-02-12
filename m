@@ -1,33 +1,41 @@
-From: "Daniel Kuehn" <daniel@kuehn.se>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] nixos/ceph: Rename old ceph test and add new multi-node test to all-tests.nix
-Date: Wed, 12 Feb 2020 03:04:05 +0000
-Message-ID: <79886.patch.87c5282f7a9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] gitaly: a4b6c71d4b7c1588587345e2dfe0c6bd7cc63a83 -> 1.77.1
+Date: Wed, 12 Feb 2020 03:04:06 +0000
+Message-ID: <79886.patch.644e25f7520a@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/87c5282f7a9d9e97ea64b21922c7fe52b6885503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/644e25f7520a1c9147b22581a32030552719a5b8
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fbf0cf5ce17402beece5c836c5fe9ee20b09edd)
+(cherry picked from commit e1e61f31a3b0f5521c0242590d672615c83dc061)
 ---
- nixos/tests/all-tests.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../version-management/gitlab/gitaly/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d1ffd4320478..db9ce2e69bec 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -37,7 +37,8 @@ in
-   buildbot = handleTest ./buildbot.nix {};
-   cadvisor = handleTestOn ["x86_64-linux"] ./cadvisor.nix {};
-   cassandra = handleTest ./cassandra.nix {};
--  ceph = handleTestOn ["x86_64-linux"] ./ceph.nix {};
-+  ceph-single-node = handleTestOn ["x86_64-linux"] ./ceph-single-node.nix {};
-+  ceph-multi-node = handleTestOn ["x86_64-linux"] ./ceph-multi-node.nix {};
-   certmgr = handleTest ./certmgr.nix {};
-   cfssl = handleTestOn ["x86_64-linux"] ./cfssl.nix {};
-   chromium = (handleTestOn ["x86_64-linux"] ./chromium.nix {}).stable or {};
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index 97d7404de8b1..a4b4540e87aa 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -17,14 +17,14 @@ let
+       };
+   };
+ in buildGoPackage rec {
+-  version = "a4b6c71d4b7c1588587345e2dfe0c6bd7cc63a83";
++  version = "1.77.1";
+   pname = "gitaly";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitaly";
+-    rev = version;
+-    sha256 = "1pxmhq1nrc8q2kk83bz5afx14hshqgzqm6j4vgmyjvbmdvgl80wv";
++    rev = "v${version}";
++    sha256 = "08xc9lxlvga36yq1wdvb1h4zk70c36qspyd7azhkw84kzwfrif1c";
+   };
+ 
+   # Fix a check which assumes that hook files are writeable by their
