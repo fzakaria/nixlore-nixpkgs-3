@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gitRemoteGcrypt: 1.2 -> 1.3
-Date: Wed, 12 Feb 2020 11:18:20 +0000
-Message-ID: <79912.merged.1581506300@nixpkgs.nixlore.dev>
-In-Reply-To: <79912@nixpkgs.nixlore.dev>
-References: <79912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: 1.7.7 -> 2.1.0
+Date: Wed, 12 Feb 2020 11:35:48 +0000
+Message-ID: <79764.c585164600@nixpkgs.nixlore.dev>
+In-Reply-To: <79764@nixpkgs.nixlore.dev>
+References: <79764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79912
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79764#issuecomment-585164600
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 72ce1ffa9dc1faa8e145dc307357c0f20aaea5b9.
+Changelog looks okay https://github.com/coldfix/udiskie/blob/a7e5cc1ce16a2334e974a13ae82998618bf30200/CHANGES.rst
+Merging based on approval from maintainer.
