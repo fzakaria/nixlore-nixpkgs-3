@@ -1,15 +1,42 @@
-From: "brcha" <brcha@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Merge pull request #77349 from andir/19.09-firefox72
-Date: Wed, 12 Feb 2020 03:03:04 +0000
-Message-ID: <79886.patch.9175907322ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] libxml: add patch for CVE-2019-19956
+Date: Wed, 12 Feb 2020 03:03:05 +0000
+Message-ID: <79886.patch.4bbd82f1adf7@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/9175907322ef1f8acf8289534c2462c92db886ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/4bbd82f1adf78eab997c1a0e20e78bec09c0fb58
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9175907322ef1f8acf8289534c2462c92db886ce is a merge and has no patch of its own.]
+See https://nvd.nist.gov/vuln/detail/CVE-2019-19956
+---
+ pkgs/development/libraries/libxml2/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 04954f3e1f5f..6e4b9f4cf1d0 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl
++{ stdenv, lib, fetchurl, fetchpatch
+ , zlib, xz, python2, ncurses, findXMLCatalogs
+ , pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform
+ , icuSupport ? false, icu ? null
+@@ -18,6 +18,12 @@ in stdenv.mkDerivation rec {
+     sha256 = "0wd881jzvqayx0ihzba29jl80k06xj9ywp16kxacdqs3064p1ywl";
+   };
+ 
++  patches = [ (fetchpatch {
++    name = "CVE-2019-19956"; # Upstream patch
++    url = "https://gitlab.gnome.org/GNOME/libxml2/commit/5a02583c7e683896d84878bd90641d8d9b0d0549.patch";
++    sha256 = "05r36wb3jfiqqr595v8y1djb535pk99lvajvsi5rq7x90k8s6g61";
++  })];
++
+   outputs = [ "bin" "dev" "out" "man" "doc" ]
+     ++ lib.optional pythonSupport "py"
+     ++ lib.optional (enableStatic && enableShared) "static";
