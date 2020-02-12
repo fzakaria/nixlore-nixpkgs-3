@@ -1,56 +1,62 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/47] mate.mate-session-manager: 1.22.3 -> 1.24.0
-Date: Wed, 12 Feb 2020 18:10:43 +0000
-Message-ID: <79939.patch.d1353577654d@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/47] mate.mate-settings-daemon: 1.22.1 -> 1.24.0
+Date: Wed, 12 Feb 2020 18:10:44 +0000
+Message-ID: <79939.patch.4f501cdebca3@nixpkgs.nixlore.dev>
 In-Reply-To: <79939@nixpkgs.nixlore.dev>
 References: <79939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939/commits/d1353577654ddd165d35d640ecc23557475c8824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939/commits/4f501cdebca3ad7ceef14f9795551b1e60e6ff53
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-session-manager/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../mate/mate-settings-daemon/default.nix       | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
-index 61dec6b34845..6fe1996c6b56 100644
---- a/pkgs/desktops/mate/mate-session-manager/default.nix
-+++ b/pkgs/desktops/mate/mate-session-manager/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, pkgconfig, intltool, xtrans, dbus-glib, systemd,
--  libSM, libXtst, gtk3, hicolor-icon-theme, mate,
-+  libSM, libXtst, gtk3, epoxy, polkit, hicolor-icon-theme, mate,
-   wrapGAppsHook
- }:
+diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+index f126918afca8..2eff667511d7 100644
+--- a/pkgs/desktops/mate/mate-settings-daemon/default.nix
++++ b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+@@ -1,27 +1,18 @@
+ { stdenv, fetchurl, pkgconfig, intltool, glib, dbus-glib, libxklavier,
+   libcanberra-gtk3, libnotify, nss, polkit, dconf, gtk3, mate,
+   pulseaudioSupport ? stdenv.config.pulseaudio or true, libpulseaudio,
+-  wrapGAppsHook, fetchpatch, autoreconfHook }:
++  wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   pname = "mate-session-manager";
--  version = "1.22.3";
+   pname = "mate-settings-daemon";
+-  version = "1.22.1";
 +  version = "1.24.0";
  
    src = fetchurl {
      url = "https://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1ys26af75xl1psck8v32gygxipd8ms1xgpvdhwmnj7bqhabhh249";
-+    sha256 = "01scj5d1xlri9b2id8gm9kfni9nzhdjdf7rag7fvcxwqp7baz3h3";
+-    sha256 = "0idw02z0iig0pfxvlhc4dq4sr7kl1w50xscvg0jzzswnxid2l4ip";
++    sha256 = "1hc5a36wqpjv9i2lgrn1h12s8y910xab3phx5vzbzq47kj6m3gw9";
    };
  
+-  patches = [
+-    # Don't use etc/dbus-1/system.d
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/mate-desktop/mate-settings-daemon/pull/296.patch";
+-      sha256 = "00dfn8h47zw3wr7yya82vvp19wsw51whn8jwgayn4hkjd161s9nm";
+-    })
+-  ];
+-
    nativeBuildInputs = [
-@@ -27,11 +27,13 @@ stdenv.mkDerivation rec {
-     gtk3
-     mate.mate-desktop
-     hicolor-icon-theme
-+    epoxy
-+    polkit
-   ];
+-    autoreconfHook # drop with the above patch
+     intltool
+     pkgconfig
+     wrapGAppsHook
+@@ -47,7 +38,7 @@ stdenv.mkDerivation rec {
  
    meta = with stdenv.lib; {
-     description = "MATE Desktop session manager";
--    homepage = https://github.com/mate-desktop/mate-session-manager;
-+    homepage = "https://github.com/mate-desktop/mate-session-manager";
-     license = with licenses; [ gpl2 lgpl2 ];
+     description = "MATE settings daemon";
+-    homepage = https://github.com/mate-desktop/mate-settings-daemon;
++    homepage = "https://github.com/mate-desktop/mate-settings-daemon";
+     license = with licenses; [ gpl2 lgpl21 ];
      platforms = platforms.unix;
      maintainers = [ maintainers.romildo ];
