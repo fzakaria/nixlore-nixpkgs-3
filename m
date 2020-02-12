@@ -1,36 +1,45 @@
-From: "MicrosoftTakeover" <49256525+MicrosoftTakeover@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] minetest 5.0.1 -> 5.1.0
-Date: Wed, 12 Feb 2020 03:03:41 +0000
-Message-ID: <79886.patch.3c85582be234@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] nixos/wpa_supplicant: fix #61391
+Date: Wed, 12 Feb 2020 03:03:42 +0000
+Message-ID: <79886.patch.47e03159da3c@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/3c85582be234cd752ebe46cd0d7a53532cfdddcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/47e03159da3c2614cafe72e26ab20e540b64c36c
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8479d2b54d7a0c3c0da3030e846355b3bec4c493)
 ---
- pkgs/games/minetest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/wpa_supplicant.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-index 52a911655373..0f457cc688ba 100644
---- a/pkgs/games/minetest/default.nix
-+++ b/pkgs/games/minetest/default.nix
-@@ -73,9 +73,9 @@ let
-   };
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 294c0d70edea..3a1051b0923a 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -233,18 +233,19 @@ in {
+       path = [ pkgs.wpa_supplicant ];
  
-   v5 = {
--    version = "5.0.1";
--    sha256 = "11i8fqjpdggqfdlx440k5758zy0nbf9phxan9r63mavc7mph88ay";
--    dataSha256 = "1hw3n7qqpasq6bivxhq01kr0d58w0gp46s0baxixp1fakd79p8a7";
-+    version = "5.1.0";
-+    sha256 = "184n9gxfa7yr0j85z2x736maaymsnppd5jzm326wlqri3c0qqy3z";
-+    dataSha256 = "1r9fxz2j24q74a9injvbxbf2xk67fzabv616i676zw2cvgv9hn39";
-   };
+       script = ''
++        iface_args="-s -u -D${cfg.driver} -c ${configFile}"
+         ${if ifaces == [] then ''
+           for i in $(cd /sys/class/net && echo *); do
+             DEVTYPE=
+             source /sys/class/net/$i/uevent
+             if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
+-              ifaces="$ifaces''${ifaces:+ -N} -i$i"
++              args+="''${args:+ -N} -i$i $iface_args"
+             fi
+           done
+         '' else ''
+-          ifaces="${concatStringsSep " -N " (map (i: "-i${i}") ifaces)}"
++          args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
+         ''}
+-        exec wpa_supplicant -s -u -D${cfg.driver} -c ${configFile} $ifaces
++        exec wpa_supplicant $args
+       '';
+     };
  
- in {
