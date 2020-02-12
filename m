@@ -1,15 +1,60 @@
-From: "brcha" <brcha@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] Merge #77366: libxml2: patch CVE-2019-19956
-Date: Wed, 12 Feb 2020 03:03:32 +0000
-Message-ID: <79886.patch.8c96cdf8e87a@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] Revert "add doc to ghc wrapper"
+Date: Wed, 12 Feb 2020 03:03:33 +0000
+Message-ID: <79886.patch.2395ac641b09@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/8c96cdf8e87a4683b4c160b4be1aeab809e9aa4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/2395ac641b09e6ca442f69e45269e8ade87cd2f1
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8c96cdf8e87a4683b4c160b4be1aeab809e9aa4c is a merge and has no patch of its own.]
+This reverts commit 93aabab7605c21f5962df2dffa7fee9ac17ba848.
+This reverts commit e9156086187b09970e5cdb5178450c73ae59ecd6.
+
+Based on change in master at d1bd0fbfcc0ee6b0fcaf662cca5ee4ba8932f141
+opened in https://github.com/NixOS/nixpkgs/pull/77442
+---
+ .../haskell-modules/with-packages-wrapper.nix      | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index 404fd0d94408..49beed8549db 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, ghc, llvmPackages, packages, buildEnv, makeWrapper
++{ lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
+ , withLLVM ? false
+ , postBuild ? ""
+ , ghcLibdir ? null # only used by ghcjs, when resolving plugins
+@@ -51,25 +51,15 @@ let
+                    ++ lib.optional stdenv.targetPlatform.isDarwin llvmPackages.clang);
+ in
+ if paths == [] && !withLLVM then ghc else
+-buildEnv {
++symlinkJoin {
+   # this makes computing paths from the name attribute impossible;
+   # if such a feature is needed, the real compiler name should be saved
+   # as a dedicated drv attribute, like `compiler-name`
+   name = ghc.name + "-with-packages";
+   paths = paths ++ [ghc];
+-  extraOutputsToInstall = ["doc"];
+   postBuild = ''
+     . ${makeWrapper}/nix-support/setup-hook
+ 
+-    # We make changes to ghc binaries in $out/bin. buildEnv gives a
+-    # symlink if only one of the paths has the subdirectory. If so,
+-    # we need to remove it for our new wrappers.
+-
+-    if [ -L "$out/bin" ]; then
+-      rm -f "$out/bin"
+-      mkdir -p "$out/bin"
+-    fi
+-
+     # wrap compiler executables with correct env variables
+ 
+     for prg in ${ghcCommand} ${ghcCommand}i ${ghcCommand}-${ghc.version} ${ghcCommand}i-${ghc.version}; do
