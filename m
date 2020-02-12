@@ -1,37 +1,64 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcmtk: 3.6.5 -> 3.6.5+_20191213
-Date: Wed, 12 Feb 2020 06:28:25 +0000
-Message-ID: <79899.patch.fe9200a21f99@nixpkgs.nixlore.dev>
-In-Reply-To: <79899@nixpkgs.nixlore.dev>
-References: <79899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add Nixpkgs support for Dhall
+Date: Wed, 12 Feb 2020 06:28:33 +0000
+Message-ID: <79900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79899/commits/fe9200a21f996baf1737ad1ebcbe1070dbea4839
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79900
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/medicine/dcmtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+One of the motivations for this change is the following Discourse
+discussion:
 
-diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
-index 817ab578a82d..6b0f174d1d07 100644
---- a/pkgs/applications/science/medicine/dcmtk/default.nix
-+++ b/pkgs/applications/science/medicine/dcmtk/default.nix
-@@ -3,12 +3,12 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "dcmtk";
--  version = "3.6.5";
-+  version = "3.6.5+_20191213";
-   src = fetchFromGitHub {
-     owner = "DCMTK";
-     repo = pname;
-     rev = "DCMTK-${version}";
--    sha256 = "0i38k1s0wdpbxxpiwsx490mszhxi45wp0z67iksvh60wfkaw54na";
-+    sha256 = "14x1lfb8760i9jnpfds1gkn1vjcp8xbh7ddhykx023b8fdcmv9w9";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+https://discourse.dhall-lang.org/t/offline-use-of-prelude/137
+
+Many users have requested Dhall support for "offline" packages
+that can be fetched/built/installed using ordinary package
+management tools (like Nix) instead of using Dhall's HTTP import system.
+I will continue to use the term "offline" to mean Dhall package
+builds that do not use Dhall's language support for HTTP imports (and
+instead use the package manager's support for HTTP requests, such
+as `pkgs.fetchFromGitHub`)
+
+The goal of this change is to document what is the idiomatic way to
+implement "offline" Dhall builds by implementing Nixpkgs support
+for such builds.  That way when other package management tools ask
+me how to package Dhall with their tools I can refer them to how it
+is done in Nixpkgs.
+
+This change contains a fully "offline" build for the largest Dhall
+package in existence, known as "dhall-packages" (not to be confused
+with `dhallPackages`, which is our Nix attribute set containing
+Dhall packages).
+
+The trick to implementing offline builds in Dhall is to take
+advantage of Dhall's support for semantic integrity checks.  If an
+HTTP import is protected by an integrity check and a cached build
+product matches the integrity check then the HTTP import is never
+resolved and the expression is instead fetched from cache.
+
+By "installing" dependencies in a pre-seeded and isolated cache
+we can replace remote HTTP imports with dependencies that have
+been built and supplied by Nix instead.
+
+The offline nature of the builds are enforced by compiling the
+Haskell interpreter with the `-f-with-http` flag, which disables
+the interpreter's support for HTTP imports.  If a user forgets
+to supply a necessary dependency as a Nix build product then the
+build fails informing them that HTTP imports are disabled.
+
+By default, built packages are "binary distributions", containing
+just a cache product and a Dhall expression which can be used to
+resolve the corresponding cache product.
+
+Users can also optionally enable a "source distribution" of a package
+which already includes the equivalent fully-evaluated Dhall code (for
+convenience), but this is disabled by default to keep `/nix/store`
+utilization as compact as possible.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79900
+base-commit: 50273a1e837cc381b34d788b4d7d384a7c5fff32
