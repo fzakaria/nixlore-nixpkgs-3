@@ -1,15 +1,15 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Activate AppIndicator support in onboard
-Date: Wed, 12 Feb 2020 03:23:33 +0000
-Message-ID: <79831.c585007073@nixpkgs.nixlore.dev>
-In-Reply-To: <79831@nixpkgs.nixlore.dev>
-References: <79831@nixpkgs.nixlore.dev>
+Subject: Re: How should we build packages with clang and OpenMP?
+Date: Wed, 12 Feb 2020 03:29:33 +0000
+Message-ID: <79818.c585009142@nixpkgs.nixlore.dev>
+In-Reply-To: <79818@nixpkgs.nixlore.dev>
+References: <79818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79831#issuecomment-585007073
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79818#issuecomment-585009142
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It [appears](https://wiki.debian.org/Ayatana/IndicatorsTransition#Package:_onboard) that's what they did in debian. Doesn't look like it's packaged yet though. Seems that's been mentioned as a good option in https://github.com/NixOS/nixpkgs/pull/54130 , not sure if it never went anywhere.
+From my understanding I'd lean towards including `openmp` in the clang stdenv by default, but someone who actually understands stdenv (or OpenMP) should probably weigh in before making such a drastic change.
