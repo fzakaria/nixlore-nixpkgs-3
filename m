@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ldelelis" <ldelelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.libffi fails in test suite
-Date: Wed, 12 Feb 2020 13:13:30 +0000
-Message-ID: <79863.c585198908@nixpkgs.nixlore.dev>
-In-Reply-To: <79863@nixpkgs.nixlore.dev>
-References: <79863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: creates desktop item post install
+Date: Wed, 12 Feb 2020 13:14:29 +0000
+Message-ID: <79888.c585199245@nixpkgs.nixlore.dev>
+In-Reply-To: <79888@nixpkgs.nixlore.dev>
+References: <79888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79863#issuecomment-585198908
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79888#issuecomment-585199245
+X-GitHub-Login: ldelelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof, that sounds rather nasty :(
-Currently building the packages on the community builder, will try to investigate what's going on there today :)
+@jtojnar that wasn't the case for me at least. After installing tdesktop via home-manager, my drun launcher wasn't picking up a desktop item for Telegram. I'll investigate if it wasn't a one off issue however (or a configuration issue), and close this PR if it's necessary
