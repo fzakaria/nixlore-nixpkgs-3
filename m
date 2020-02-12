@@ -1,21 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.4.2 -> 68.5.0 [High security fixes]
-Date: Wed, 12 Feb 2020 17:16:13 +0000
-Message-ID: <79917.r357637043@nixpkgs.nixlore.dev>
-In-Reply-To: <79917@nixpkgs.nixlore.dev>
-References: <79917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] r128gain: 0.9.3 -> 1.0.1
+Date: Wed, 12 Feb 2020 17:28:02 +0000
+Message-ID: <79924.rc378401412@nixpkgs.nixlore.dev>
+In-Reply-To: <79924.rc378309297@nixpkgs.nixlore.dev>
+References: <79924@nixpkgs.nixlore.dev> <79924.rc378309297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79917#pullrequestreview-357637043
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79924#discussion_r378401412
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ffmpeg-python/default.nix b/pkgs/development/python-modules/ffmpeg-python/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    owner = "kkroening";
+> +    repo = "ffmpeg-python";
+> +    rev = version;
+> +    sha256 = "0mmydmfz3yiclbgi4lqrv9fh2nalafg4bkm92y2qi50mwqgffk8f";
+> +  };
+> +
+> +  buildInputs = [ pytestrunner ];
+> +  propagatedBuildInputs = [ ffmpeg future ];
 
-Both seem to run fine for me.
-
-On current master some dependencies of `thunderbird` need #79930 to build.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+I've moved ffmpeg to `buildInputs` in both packages using it, but I'm not sure that's where it belongs.
