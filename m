@@ -1,16 +1,15 @@
-From: "eoli3n" <eoli3n@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anbox not working : session-manager, network connectivity
-Date: Wed, 12 Feb 2020 13:14:10 +0000
-Message-ID: <79258.c585199133@nixpkgs.nixlore.dev>
-In-Reply-To: <79258@nixpkgs.nixlore.dev>
-References: <79258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wayland: 1.17.0 -> 1.18.0
+Date: Wed, 12 Feb 2020 13:16:23 +0000
+Message-ID: <79237.c585199914@nixpkgs.nixlore.dev>
+In-Reply-To: <79237@nixpkgs.nixlore.dev>
+References: <79237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79258#issuecomment-585199133
-X-GitHub-Login: eoli3n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79237#issuecomment-585199914
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Archlinux has a way to install an image with googleapps : https://aur.archlinux.org/packages/anbox-image-gapps/
-It would be great
+Didn't notice any issues/regressions, should be good to go :)
