@@ -1,15 +1,17 @@
 From: "dhl" <dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli: disable telemetry
-Date: Wed, 12 Feb 2020 12:06:28 +0000
-Message-ID: <79478.c585174978@nixpkgs.nixlore.dev>
-In-Reply-To: <79478@nixpkgs.nixlore.dev>
-References: <79478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aws-sam-cli: 0.40.0 -> 0.41.0
+Date: Wed, 12 Feb 2020 12:08:57 +0000
+Message-ID: <79351.r357401697@nixpkgs.nixlore.dev>
+In-Reply-To: <79351@nixpkgs.nixlore.dev>
+References: <79351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79478#issuecomment-585174978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79351#pullrequestreview-357401697
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build aws-sam-cli
+Approved.
+
+Reviewed-by: dhl <dhl@users.noreply.github.com>
