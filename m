@@ -1,335 +1,256 @@
-From: "Daniel Kuehn" <daniel@kuehn.se>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] nixos/ceph: Rewrite old single-node test with new framework
-Date: Wed, 12 Feb 2020 03:04:02 +0000
-Message-ID: <79886.patch.9fdba84c07d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] nixos/tests/ceph: Perl test fixup for 3 osds
+Date: Wed, 12 Feb 2020 03:04:03 +0000
+Message-ID: <79886.patch.73475e966489@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/9fdba84c07d7b0b264fec76cd70d51c5bdaa6bb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/73475e96648935ec6299b17a36f4eb56137db056
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ac9d1fbdcccdc744dd9a8b63b36ff2d56eac44e)
 ---
- nixos/tests/ceph-single-node.nix | 268 +++++++++++++++++--------------
- 1 file changed, 150 insertions(+), 118 deletions(-)
+ nixos/tests/ceph-multi-node.nix  | 53 +++++++++++++++++++++++++++++---
+ nixos/tests/ceph-single-node.nix | 28 ++++++++++++-----
+ 2 files changed, 69 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/tests/ceph-single-node.nix b/nixos/tests/ceph-single-node.nix
-index 57120ff978f7..10b77cff5a31 100644
---- a/nixos/tests/ceph-single-node.nix
-+++ b/nixos/tests/ceph-single-node.nix
-@@ -1,161 +1,193 @@
--import ./make-test.nix ({pkgs, lib, ...}: {
--  name = "All-in-one-basic-ceph-cluster";
--  meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ johanot lejonet ];
-+import ./make-test.nix ({pkgs, lib, ...}:
-+
-+let
-+  cfg = {
-+    clusterId = "066ae264-2a5d-4729-8001-6ad265f50b03";
-+    monA = {
-+      name = "a";
-+      ip = "192.168.1.1";
-+    };
-+    osd0 = {
-+      name = "0";
-+      key = "AQBCEJNa3s8nHRAANvdsr93KqzBznuIWm2gOGg==";
-+      uuid = "55ba2294-3e24-478f-bee0-9dca4c231dd9";
-+    };
-+    osd1 = {
-+      name = "1";
-+      key = "AQBEEJNac00kExAAXEgy943BGyOpVH1LLlHafQ==";
-+      uuid = "5e97a838-85b6-43b0-8950-cb56d554d1e5";
-+    };
-   };
-+  generateCephConfig = { daemonConfig }: {
-+    enable = true;
-+    global = {
-+      fsid = cfg.clusterId;
-+      monHost = cfg.monA.ip;
-+      monInitialMembers = cfg.monA.name;
-+    };
-+  } // daemonConfig;
- 
--  nodes = {
--    aio = { pkgs, ... }: {
--      virtualisation = {
--        memorySize = 1536;
--        emptyDiskImages = [ 20480 20480 ];
--        vlans = [ 1 ];
--      };
--
--      networking = {
--        useDHCP = false;
--        interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
--          { address = "192.168.1.1"; prefixLength = 24; }
--        ];
--      };
--
--      environment.systemPackages = with pkgs; [
--        bash
--        sudo
--        ceph
--        xfsprogs
--      ];
--
--      boot.kernelModules = [ "xfs" ];
--
--      services.ceph.enable = true;
--      services.ceph.global = {
--        fsid = "066ae264-2a5d-4729-8001-6ad265f50b03";
--        monInitialMembers = "aio";
--        monHost = "192.168.1.1";
--      };
--
--      services.ceph.mon = {
--        enable = true;
--        daemons = [ "aio" ];
--      };
--
--      services.ceph.mgr = {
--        enable = true;
--        daemons = [ "aio" ];
--      };
--
--      services.ceph.osd = {
--        enable = true;
--        daemons = [ "0" "1" ];
--      };
--
--      # So that we don't have to battle systemd when bootstraping
--      systemd.targets.ceph.wantedBy = lib.mkForce [];
-+  generateHost = { pkgs, cephConfig, networkConfig, ... }: {
-+    virtualisation = {
-+      memorySize = 512;
-+      emptyDiskImages = [ 20480 20480 ];
-+      vlans = [ 1 ];
+diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+index a42d2b87c4a4..667085f53f09 100644
+--- a/nixos/tests/ceph-multi-node.nix
++++ b/nixos/tests/ceph-multi-node.nix
+@@ -87,6 +87,22 @@ let
+       daemons = [ "1" ];
      };
+   }; };
 +
-+    networking = networkConfig;
-+
-+    environment.systemPackages = with pkgs; [
-+      bash
-+      sudo
-+      ceph
-+      xfsprogs
-+    ];
-+
-+    boot.kernelModules = [ "xfs" ];
-+
-+    services.ceph = cephConfig;
-+
-+    # So that we don't have to battle systemd when bootstraping
-+    systemd.targets.ceph.wantedBy = lib.mkForce [];
-   };
- 
--  testScript = { ... }: ''
-+  networkMonA = {
++  networkOsd2 = {
 +    dhcpcd.enable = false;
 +    interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
-+      { address = cfg.monA.ip; prefixLength = 24; }
++      { address = "192.168.1.4"; prefixLength = 24; }
 +    ];
++    firewall = {
++      allowedTCPPortRanges = [ { from = 6800; to = 7300; } ];
++    };
 +  };
-+  cephConfigMonA = generateCephConfig { daemonConfig = {
-+    mon = {
-+      enable = true;
-+      daemons = [ cfg.monA.name ];
-+    };
-+    mgr = {
-+      enable = true;
-+      daemons = [ cfg.monA.name ];
-+    };
++  cephConfigOsd2 = generateCephConfig { daemonConfig = {
 +    osd = {
 +      enable = true;
-+      daemons = [ cfg.osd0.name cfg.osd1.name ];
++      daemons = [ "2" ];
 +    };
 +  }; };
-+
-+  testscript = { ... }: ''
-     startAll;
+ in {
+   name = "basic-multi-node-ceph-cluster";
+   meta = with pkgs.stdenv.lib.maintainers; {
+@@ -97,6 +113,7 @@ in {
+     monA = generateHost { pkgs = pkgs; cephConfig = cephConfigMonA; networkConfig = networkMonA; };
+     osd0 = generateHost { pkgs = pkgs; cephConfig = cephConfigOsd0; networkConfig = networkOsd0; };
+     osd1 = generateHost { pkgs = pkgs; cephConfig = cephConfigOsd1; networkConfig = networkOsd1; };
++    osd2 = generateHost { pkgs = pkgs; cephConfig = cephConfigOsd2; networkConfig = networkOsd2; };
+   };
  
--    $aio->waitForUnit("network.target");
-+    $monA->waitForUnit("network.target");
+   testScript = { ... }: ''
+@@ -105,6 +122,7 @@ in {
+     $monA->waitForUnit("network.target");
+     $osd0->waitForUnit("network.target");
+     $osd1->waitForUnit("network.target");
++    $osd2->waitForUnit("network.target");
  
      # Create the ceph-related directories
--    $aio->mustSucceed(
--      "mkdir -p /var/lib/ceph/mgr/ceph-aio",
--      "mkdir -p /var/lib/ceph/mon/ceph-aio",
--      "mkdir -p /var/lib/ceph/osd/ceph-{0,1}",
--      "chown ceph:ceph -R /var/lib/ceph/",
-+    $monA->mustSucceed(
-+      "mkdir -p /var/lib/ceph/mgr/ceph-${cfg.monA.name}",
-+      "mkdir -p /var/lib/ceph/mon/ceph-${cfg.monA.name}",
-+      "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
-+      "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
+     $monA->mustSucceed(
+@@ -126,6 +144,12 @@ in {
        "mkdir -p /etc/ceph",
--      "chown ceph:ceph -R /etc/ceph"
-+      "chown ceph:ceph -R /etc/ceph",
-+      "chown ceph:ceph -R /var/lib/ceph/",
+       "chown ceph:ceph -R /etc/ceph"
      );
++    $osd2->mustSucceed(
++      "mkdir -p /var/lib/ceph/osd/ceph-2",
++      "chown ceph:ceph -R /var/lib/ceph/",
++      "mkdir -p /etc/ceph",
++      "chown ceph:ceph -R /etc/ceph"
++    );
  
      # Bootstrap ceph-mon daemon
--    $aio->mustSucceed(
-+    $monA->mustSucceed(
-       "sudo -u ceph ceph-authtool --create-keyring /tmp/ceph.mon.keyring --gen-key -n mon. --cap mon 'allow *'",
-       "sudo -u ceph ceph-authtool --create-keyring /etc/ceph/ceph.client.admin.keyring --gen-key -n client.admin --cap mon 'allow *' --cap osd 'allow *' --cap mds 'allow *' --cap mgr 'allow *'",
-       "sudo -u ceph ceph-authtool /tmp/ceph.mon.keyring --import-keyring /etc/ceph/ceph.client.admin.keyring",
--      "monmaptool --create --add aio 192.168.1.1 --fsid 066ae264-2a5d-4729-8001-6ad265f50b03 /tmp/monmap",
--      "sudo -u ceph ceph-mon --mkfs -i aio --monmap /tmp/monmap --keyring /tmp/ceph.mon.keyring",
--      "sudo -u ceph touch /var/lib/ceph/mon/ceph-aio/done",
--      "systemctl start ceph-mon-aio"
-+      "monmaptool --create --add ${cfg.monA.name} ${cfg.monA.ip} --fsid ${cfg.clusterId} /tmp/monmap",
-+      "sudo -u ceph ceph-mon --mkfs -i ${cfg.monA.name} --monmap /tmp/monmap --keyring /tmp/ceph.mon.keyring",
-+      "sudo -u ceph touch /var/lib/ceph/mon/ceph-${cfg.monA.name}/done",
-+      "systemctl start ceph-mon-${cfg.monA.name}"
+     $monA->mustSucceed(
+@@ -155,14 +179,17 @@ in {
+     # Send the admin keyring to the OSD machines
+     $osd0->mustSucceed("nc -vlkN 6800 > /etc/ceph/ceph.client.admin.keyring &");
+     $osd1->mustSucceed("nc -vlkN 6800 > /etc/ceph/ceph.client.admin.keyring &");
++    $osd2->mustSucceed("nc -vlkN 6800 > /etc/ceph/ceph.client.admin.keyring &");
+     $osd0->waitForOpenPort("6800");
+     $osd1->waitForOpenPort("6800");
++    $osd2->waitForOpenPort("6800");
+     $monA->mustSucceed(
+       "nc 192.168.1.2 6800 < /etc/ceph/ceph.client.admin.keyring",
+-      "nc 192.168.1.3 6800 < /etc/ceph/ceph.client.admin.keyring"
++      "nc 192.168.1.3 6800 < /etc/ceph/ceph.client.admin.keyring",
++      "nc 192.168.1.4 6800 < /etc/ceph/ceph.client.admin.keyring"
      );
--    $aio->waitForUnit("ceph-mon-aio");
--    $aio->mustSucceed("ceph mon enable-msgr2");
-+    $monA->waitForUnit("ceph-mon-${cfg.monA.name}");
-+    $monA->mustSucceed("ceph mon enable-msgr2");
  
-     # Can't check ceph status until a mon is up
--    $aio->succeed("ceph -s | grep 'mon: 1 daemons'");
-+    $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
- 
-     # Start the ceph-mgr daemon, it has no deps and hardly any setup
--    $aio->mustSucceed(
--      "ceph auth get-or-create mgr.aio mon 'allow profile mgr' osd 'allow *' mds 'allow *' > /var/lib/ceph/mgr/ceph-aio/keyring",
--      "systemctl start ceph-mgr-aio"
-+    $monA->mustSucceed(
-+      "ceph auth get-or-create mgr.${cfg.monA.name} mon 'allow profile mgr' osd 'allow *' mds 'allow *' > /var/lib/ceph/mgr/ceph-${cfg.monA.name}/keyring",
-+      "systemctl start ceph-mgr-${cfg.monA.name}"
+-    # Bootstrap both OSDs
++    # Bootstrap OSDs
+     $osd0->mustSucceed(
+       "mkfs.xfs /dev/vdb",
+       "mount /dev/vdb /var/lib/ceph/osd/ceph-0",
+@@ -175,6 +202,12 @@ in {
+       "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-1/keyring --name osd.1 --add-key AQBEEJNac00kExAAXEgy943BGyOpVH1LLlHafQ==",
+       "echo '{\"cephx_secret\": \"AQBEEJNac00kExAAXEgy943BGyOpVH1LLlHafQ==\"}' | ceph osd new 5e97a838-85b6-43b0-8950-cb56d554d1e5 -i -"
      );
--    $aio->waitForUnit("ceph-mgr-aio");
--    $aio->waitUntilSucceeds("ceph -s | grep 'quorum aio'");
--    $aio->waitUntilSucceeds("ceph -s | grep 'mgr: aio(active,'");
-+    $monA->waitForUnit("ceph-mgr-a");
-+    $monA->waitUntilSucceeds("ceph -s | grep 'quorum ${cfg.monA.name}'");
-+    $monA->waitUntilSucceeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'");
++    $osd2->mustSucceed(
++      "mkfs.xfs /dev/vdb",
++      "mount /dev/vdb /var/lib/ceph/osd/ceph-2",
++      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-2/keyring --name osd.2 --add-key AQAdyhZeIaUlARAAGRoidDAmS6Vkp546UFEf5w==",
++      "echo '{\"cephx_secret\": \"AQAdyhZeIaUlARAAGRoidDAmS6Vkp546UFEf5w==\"}' | ceph osd new ea999274-13d0-4dd5-9af9-ad25a324f72f -i -"
++    );
  
-     # Bootstrap both OSDs
--    $aio->mustSucceed(
-+    $monA->mustSucceed(
+     # Initialize the OSDs with regular filestore
+     $osd0->mustSucceed(
+@@ -187,7 +220,12 @@ in {
+       "chown -R ceph:ceph /var/lib/ceph/osd",
+       "systemctl start ceph-osd-1"
+     );
+-    $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
++    $osd2->mustSucceed(
++      "ceph-osd -i 2 --mkfs --osd-uuid ea999274-13d0-4dd5-9af9-ad25a324f72f",
++      "chown -R ceph:ceph /var/lib/ceph/osd",
++      "systemctl start ceph-osd-2"
++    );
++    $monA->waitUntilSucceeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'mgr: a(active,'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
+ 
+@@ -195,7 +233,9 @@ in {
+       "ceph osd pool create multi-node-test 100 100",
+       "ceph osd pool ls | grep 'multi-node-test'",
+       "ceph osd pool rename multi-node-test multi-node-other-test",
+-      "ceph osd pool ls | grep 'multi-node-other-test'",
++      "ceph osd pool ls | grep 'multi-node-other-test'"
++    );
++    $monA->waitUntilSucceeds(
+       "ceph -s | grep '1 pools, 100 pgs'",
+       "ceph osd pool set multi-node-other-test size 2"
+     );
+@@ -209,6 +249,7 @@ in {
+     # As we disable the target in the config, we still want to test that it works as intended
+     $osd0->mustSucceed("systemctl stop ceph-osd-0");
+     $osd1->mustSucceed("systemctl stop ceph-osd-1");
++    $osd2->mustSucceed("systemctl stop ceph-osd-2");
+     $monA->mustSucceed(
+       "systemctl stop ceph-mgr-a",
+       "systemctl stop ceph-mon-a"
+@@ -221,10 +262,12 @@ in {
+     $osd0->waitForUnit("ceph-osd-0");
+     $osd1->succeed("systemctl start ceph.target");
+     $osd1->waitForUnit("ceph-osd-1");
++    $osd2->succeed("systemctl start ceph.target");
++    $osd2->waitForUnit("ceph-osd-2");
+     
+     $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'quorum a'");
+-    $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
++    $monA->waitUntilSucceeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'mgr: a(active,'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
+   '';
+diff --git a/nixos/tests/ceph-single-node.nix b/nixos/tests/ceph-single-node.nix
+index 10b77cff5a31..556b6c27b491 100644
+--- a/nixos/tests/ceph-single-node.nix
++++ b/nixos/tests/ceph-single-node.nix
+@@ -17,6 +17,11 @@ let
+       key = "AQBEEJNac00kExAAXEgy943BGyOpVH1LLlHafQ==";
+       uuid = "5e97a838-85b6-43b0-8950-cb56d554d1e5";
+     };
++    osd2 = {
++      name = "2";
++      key = "AQAdyhZeIaUlARAAGRoidDAmS6Vkp546UFEf5w==";
++      uuid = "ea999274-13d0-4dd5-9af9-ad25a324f72f";
++    };
+   };
+   generateCephConfig = { daemonConfig }: {
+     enable = true;
+@@ -30,7 +35,7 @@ let
+   generateHost = { pkgs, cephConfig, networkConfig, ... }: {
+     virtualisation = {
+       memorySize = 512;
+-      emptyDiskImages = [ 20480 20480 ];
++      emptyDiskImages = [ 20480 20480 20480 ];
+       vlans = [ 1 ];
+     };
+ 
+@@ -68,7 +73,7 @@ let
+     };
+     osd = {
+       enable = true;
+-      daemons = [ cfg.osd0.name cfg.osd1.name ];
++      daemons = [ cfg.osd0.name cfg.osd1.name cfg.osd2.name ];
+     };
+   }; };
+ 
+@@ -83,6 +88,7 @@ let
+       "mkdir -p /var/lib/ceph/mon/ceph-${cfg.monA.name}",
+       "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
+       "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
++      "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd2.name}",
+       "mkdir -p /etc/ceph",
+       "chown ceph:ceph -R /etc/ceph",
+       "chown ceph:ceph -R /var/lib/ceph/",
+@@ -113,27 +119,33 @@ let
+     $monA->waitUntilSucceeds("ceph -s | grep 'quorum ${cfg.monA.name}'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'");
+ 
+-    # Bootstrap both OSDs
++    # Bootstrap OSDs
+     $monA->mustSucceed(
        "mkfs.xfs /dev/vdb",
        "mkfs.xfs /dev/vdc",
--      "mount /dev/vdb /var/lib/ceph/osd/ceph-0",
--      "mount /dev/vdc /var/lib/ceph/osd/ceph-1",
--      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-0/keyring --name osd.0 --add-key AQBCEJNa3s8nHRAANvdsr93KqzBznuIWm2gOGg==",
--      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-1/keyring --name osd.1 --add-key AQBEEJNac00kExAAXEgy943BGyOpVH1LLlHafQ==",
--      "echo '{\"cephx_secret\": \"AQBCEJNa3s8nHRAANvdsr93KqzBznuIWm2gOGg==\"}' | ceph osd new 55ba2294-3e24-478f-bee0-9dca4c231dd9 -i -",
--      "echo '{\"cephx_secret\": \"AQBEEJNac00kExAAXEgy943BGyOpVH1LLlHafQ==\"}' | ceph osd new 5e97a838-85b6-43b0-8950-cb56d554d1e5 -i -"
-+      "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
-+      "mount /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
-+      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd0.name}/keyring --name osd.${cfg.osd0.name} --add-key ${cfg.osd0.key}",
-+      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
-+      "echo '{\"cephx_secret\": \"${cfg.osd0.key}\"}' | ceph osd new ${cfg.osd0.uuid} -i -",
-+      "echo '{\"cephx_secret\": \"${cfg.osd1.key}\"}' | ceph osd new ${cfg.osd1.uuid} -i -"
++      "mkfs.xfs /dev/vdd",
+       "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
+       "mount /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
++      "mount /dev/vdd /var/lib/ceph/osd/ceph-${cfg.osd2.name}",
+       "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd0.name}/keyring --name osd.${cfg.osd0.name} --add-key ${cfg.osd0.key}",
+       "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
++      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd2.name}/keyring --name osd.${cfg.osd2.name} --add-key ${cfg.osd2.key}",
+       "echo '{\"cephx_secret\": \"${cfg.osd0.key}\"}' | ceph osd new ${cfg.osd0.uuid} -i -",
+-      "echo '{\"cephx_secret\": \"${cfg.osd1.key}\"}' | ceph osd new ${cfg.osd1.uuid} -i -"
++      "echo '{\"cephx_secret\": \"${cfg.osd1.key}\"}' | ceph osd new ${cfg.osd1.uuid} -i -",
++      "echo '{\"cephx_secret\": \"${cfg.osd2.key}\"}' | ceph osd new ${cfg.osd2.uuid} -i -"
      );
  
      # Initialize the OSDs with regular filestore
--    $aio->mustSucceed(
--      "ceph-osd -i 0 --mkfs --osd-uuid 55ba2294-3e24-478f-bee0-9dca4c231dd9",
--      "ceph-osd -i 1 --mkfs --osd-uuid 5e97a838-85b6-43b0-8950-cb56d554d1e5",
-+    $monA->mustSucceed(
-+      "ceph-osd -i ${cfg.osd0.name} --mkfs --osd-uuid ${cfg.osd0.uuid}",
-+      "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
+     $monA->mustSucceed(
+       "ceph-osd -i ${cfg.osd0.name} --mkfs --osd-uuid ${cfg.osd0.uuid}",
+       "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
++      "ceph-osd -i ${cfg.osd2.name} --mkfs --osd-uuid ${cfg.osd2.uuid}",
        "chown -R ceph:ceph /var/lib/ceph/osd",
--      "systemctl start ceph-osd-0",
--      "systemctl start ceph-osd-1"
-+      "systemctl start ceph-osd-${cfg.osd0.name}",
-+      "systemctl start ceph-osd-${cfg.osd1.name}"
+       "systemctl start ceph-osd-${cfg.osd0.name}",
+-      "systemctl start ceph-osd-${cfg.osd1.name}"
++      "systemctl start ceph-osd-${cfg.osd1.name}",
++      "systemctl start ceph-osd-${cfg.osd2.name}"
      );
--
--    $aio->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
--    $aio->waitUntilSucceeds("ceph -s | grep 'mgr: aio(active,'");
--    $aio->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
--
--    $aio->mustSucceed(
--      "ceph osd pool create aio-test 100 100",
--      "ceph osd pool ls | grep 'aio-test'",
--      "ceph osd pool rename aio-test aio-other-test",
--      "ceph osd pool ls | grep 'aio-other-test'",
--      "ceph -s | grep '1 pools, 100 pgs'",
-+    $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
-+    $monA->waitUntilSucceeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'");
-+    $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
-+
-+    $monA->mustSucceed(
-+      "ceph osd pool create single-node-test 100 100",
-+      "ceph osd pool ls | grep 'single-node-test'",
-+      "ceph osd pool rename single-node-test single-node-other-test",
-+      "ceph osd pool ls | grep 'single-node-other-test'"
-+    );
-+    $monA->waitUntilSucceeds("ceph -s | grep '1 pools, 100 pgs'");
-+    $monA->mustSucceed(
-       "ceph osd getcrushmap -o crush",
-       "crushtool -d crush -o decrushed",
-       "sed 's/step chooseleaf firstn 0 type host/step chooseleaf firstn 0 type osd/' decrushed > modcrush",
-       "crushtool -c modcrush -o recrushed",
-       "ceph osd setcrushmap -i recrushed",
--      "ceph osd pool set aio-other-test size 2"
-+      "ceph osd pool set single-node-other-test size 2"
-     );
--    $aio->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
--    $aio->waitUntilSucceeds("ceph -s | grep '100 active+clean'");
--    $aio->mustFail(
--      "ceph osd pool ls | grep 'aio-test'",
--      "ceph osd pool delete aio-other-test aio-other-test --yes-i-really-really-mean-it"
-+    $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
-+    $monA->waitUntilSucceeds("ceph -s | grep '100 active+clean'");
-+    $monA->mustFail(
-+      "ceph osd pool ls | grep 'multi-node-test'",
-+      "ceph osd pool delete single-node-other-test single-node-other-test --yes-i-really-really-mean-it"
-     );
+-    $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
++    $monA->waitUntilSucceeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
  
-     # As we disable the target in the config, we still want to test that it works as intended
--    $aio->mustSucceed(
--      "systemctl stop ceph-osd-0",
--      "systemctl stop ceph-osd-1",
--      "systemctl stop ceph-mgr-aio",
--      "systemctl stop ceph-mon-aio"
-+    $monA->mustSucceed(
-+      "systemctl stop ceph-osd-${cfg.osd0.name}",
-+      "systemctl stop ceph-osd-${cfg.osd1.name}",
-+      "systemctl stop ceph-mgr-${cfg.monA.name}",
-+      "systemctl stop ceph-mon-${cfg.monA.name}"
+@@ -163,6 +175,7 @@ let
+     $monA->mustSucceed(
+       "systemctl stop ceph-osd-${cfg.osd0.name}",
+       "systemctl stop ceph-osd-${cfg.osd1.name}",
++      "systemctl stop ceph-osd-${cfg.osd2.name}",
+       "systemctl stop ceph-mgr-${cfg.monA.name}",
+       "systemctl stop ceph-mon-${cfg.monA.name}"
      );
--    $aio->succeed("systemctl start ceph.target");
--    $aio->waitForUnit("ceph-mon-aio");
--    $aio->waitForUnit("ceph-mgr-aio");
--    $aio->waitForUnit("ceph-osd-0");
--    $aio->waitForUnit("ceph-osd-1");
--    $aio->succeed("ceph -s | grep 'mon: 1 daemons'");
--    $aio->waitUntilSucceeds("ceph -s | grep 'quorum aio'");
--    $aio->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
--    $aio->waitUntilSucceeds("ceph -s | grep 'mgr: aio(active,'");
--    $aio->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
-+    
-+    $monA->succeed("systemctl start ceph.target");
-+    $monA->waitForUnit("ceph-mon-${cfg.monA.name}");
-+    $monA->waitForUnit("ceph-mgr-${cfg.monA.name}");
-+    $monA->waitForUnit("ceph-osd-${cfg.osd0.name}");
-+    $monA->waitForUnit("ceph-osd-${cfg.osd1.name}");
-+    
-+    $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
-+    $monA->waitUntilSucceeds("ceph -s | grep 'quorum ${cfg.monA.name}'");
-+    $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
-+    $monA->waitUntilSucceeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'");
-+    $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
+@@ -172,10 +185,11 @@ let
+     $monA->waitForUnit("ceph-mgr-${cfg.monA.name}");
+     $monA->waitForUnit("ceph-osd-${cfg.osd0.name}");
+     $monA->waitForUnit("ceph-osd-${cfg.osd1.name}");
++    $monA->waitForUnit("ceph-osd-${cfg.osd2.name}");
+     
+     $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'quorum ${cfg.monA.name}'");
+-    $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
++    $monA->waitUntilSucceeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
    '';
-+in {
-+  name = "basic-single-node-ceph-cluster";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ lejonet johanot ];
-+  };
-+
-+  nodes = {
-+    monA = generateHost { pkgs = pkgs; cephConfig = cephConfigMonA; networkConfig = networkMonA; };
-+  };
-+
-+  testScript = testscript;
- })
