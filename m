@@ -1,17 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Wed, 12 Feb 2020 00:45:17 +0000
-Message-ID: <79877.c584949864@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seabios: 1.11.0 -> 1.13.0
+Date: Wed, 12 Feb 2020 00:50:25 +0000
+Message-ID: <79880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-584949864
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79880
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah so I'm pretty sure now. This only works due to the fact that `callPackageWith` has knowledge of all available packages in addition to the function arguments. To implement this in Nix would mean to implement `callPackageWith` as a builtin. Since this function depends on many other things however, this would mean implementing pretty much all of `lib/customisation.nix` as builtins. That might not even be too unreasonable, so if anybody wants to do this feel free.
+###### Motivation for this change
+Includes changes from #79181
 
-Edit: Though really, there's not much benefit to implementing this in Nix with something like `builtins.callPackageWith`, because the only use of that builtin would be as `lib.callPackageWith = builtins.callPackageWith`. It's not functionality that can reasonably be introduced into the syntax of the language, so it's only something available with such a `callPackageWith` function, at which point people may as well use the one from nixpkgs. This is in contrast with builtins like `builtins.isFunction` and `builtins.sort`, which are builtins because it's not possible to implement them otherwise or it would be too slow respectively.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79880
+base-commit: 48704fbd4fc4dc9660ab04f938048b4894ecb140
