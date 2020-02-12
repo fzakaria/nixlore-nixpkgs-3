@@ -1,32 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] ppp: remove falsifian from meta.maintainers
-Date: Wed, 12 Feb 2020 03:03:11 +0000
-Message-ID: <79886.patch.7fa2160f7308@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] linux: 4.14.162 -> 4.14.163
+Date: Wed, 12 Feb 2020 03:03:12 +0000
+Message-ID: <79886.patch.7fcd7aace702@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/7fa2160f7308ef4dd721bef57723a71c5ba464d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/7fcd7aace70261abb4244804a423373bd6955cf9
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e0c8f0cbed9e413eaca113e72d7d36e3e630008)
-I think it's better to reflect the status quo in 19.09 as well.
 ---
- pkgs/tools/networking/ppp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
-index 987960c9c50a..0efef74f6c35 100644
---- a/pkgs/tools/networking/ppp/default.nix
-+++ b/pkgs/tools/networking/ppp/default.nix
-@@ -64,6 +64,6 @@ stdenv.mkDerivation rec {
-     description = "Point-to-point implementation for Linux and Solaris";
-     license = with licenses; [ bsdOriginal publicDomain gpl2 lgpl2 ];
-     platforms = platforms.linux;
--    maintainers = [ maintainers.falsifian ];
-+    maintainers = [ ];
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index c65a94f9bb2a..ca09ecca12cf 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.162";
++  version = "4.14.163";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0jwbr7q17khv0174hl0kp78bsyhjv0mljfvrnbl9qdfl9hi70lgn";
++    sha256 = "0jdh54rqdsb3b908v2q4xjn8y45b7rdnwgab0s4qf5alznfcqagb";
    };
- }
+ } // (args.argsOverride or {}))
