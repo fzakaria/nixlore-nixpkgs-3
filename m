@@ -1,15 +1,15 @@
-From: "bene1618" <bene1618@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add background option to dhcpcd
-Date: Wed, 29 Jan 2020 06:07:43 +0000
-Message-ID: <58526.c579609515@nixpkgs.nixlore.dev>
-In-Reply-To: <58526@nixpkgs.nixlore.dev>
-References: <58526@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 64: python-2.7.16: 2 advisories
+Date: Wed, 12 Feb 2020 15:54:02 +0000
+Message-ID: <58271.c585273209@nixpkgs.nixlore.dev>
+In-Reply-To: <58271@nixpkgs.nixlore.dev>
+References: <58271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#issuecomment-579609515
-X-GitHub-Login: bene1618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58271#issuecomment-585273209
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I also realized that shortly after I had opened this pull request. I have now opened a new one at https://github.com/NixOS/nixpkgs/pull/78745.
+This was fixed (see #68582), please close.
