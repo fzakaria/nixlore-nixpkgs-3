@@ -1,41 +1,31 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "Jos van Bakel" <jos@codeaddict.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] ceph: 14.2.5 -> 14.2.6
-Date: Wed, 12 Feb 2020 03:03:52 +0000
-Message-ID: <79886.patch.938da23f97c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos/gitea: fix typo
+Date: Wed, 12 Feb 2020 03:03:53 +0000
+Message-ID: <79886.patch.f9ab4936ec81@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/938da23f97c7c816da73bdc63fc1eb5d08de727b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/f9ab4936ec8154167eb95e5e2c695cf32e73ca75
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe4d21309130e05608b770904158f18e018a8080)
 ---
- pkgs/tools/filesystems/ceph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 9c7704410251..f3e985edbff6 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -92,7 +92,7 @@ let
-     ps.pyyaml
-   ]);
- 
--  version = "14.2.5";
-+  version = "14.2.6";
- in rec {
-   ceph = stdenv.mkDerivation {
-     pname = "ceph";
-@@ -100,7 +100,7 @@ in rec {
- 
-     src = fetchurl {
-       url = "http://download.ceph.com/tarballs/ceph-${version}.tar.gz";
--      sha256 = "0wbkdplxs8higmlj57a7rydmx9rq08h0arjrmxmp0s80bn0v5x2c";
-+      sha256 = "0qkyrb25r2a57n6k8ncb43x7hvhkmpi7abhfyi98mlz2lhmhzlm1";
-     };
- 
-     patches = [
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 4992b13c9d4a..52c06012f14b 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -364,7 +364,7 @@ in
+           ''}
+           sed -e "s,#secretkey#,$KEY,g" \
+               -e "s,#dbpass#,$DBPASS,g" \
+-              -e "s,#jwtsecet#,$JWTSECET,g" \
++              -e "s,#jwtsecret#,$JWTSECRET,g" \
+               -e "s,#mailerpass#,$MAILERPASSWORD,g" \
+               -i ${runConfig}
+           chmod 640 ${runConfig} ${secretKey} ${jwtSecret}
