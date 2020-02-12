@@ -1,15 +1,15 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
-Date: Wed, 12 Feb 2020 12:05:22 +0000
-Message-ID: <79707.c585174604@nixpkgs.nixlore.dev>
-In-Reply-To: <79707@nixpkgs.nixlore.dev>
-References: <79707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2-1.9.0: apply patch for CVE-2019-17498
+Date: Wed, 12 Feb 2020 12:12:03 +0000
+Message-ID: <79740.c585176878@nixpkgs.nixlore.dev>
+In-Reply-To: <79740@nixpkgs.nixlore.dev>
+References: <79740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707#issuecomment-585174604
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79740#issuecomment-585176878
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the firefox plasma integration seems to be failing, it has the error "Failed to connect to the native host" even though the `plasma-browser-integration` package was installed.
+In `staging-20.03` as 78a273da0af.
