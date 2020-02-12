@@ -1,34 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Wed, 12 Feb 2020 00:25:26 +0000
-Message-ID: <79877.rc377978623@nixpkgs.nixlore.dev>
-In-Reply-To: <79877.rc377976424@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev> <79877.rc377976424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
+Date: Wed, 12 Feb 2020 00:25:30 +0000
+Message-ID: <79793.c584939817@nixpkgs.nixlore.dev>
+In-Reply-To: <79793@nixpkgs.nixlore.dev>
+References: <79793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#discussion_r377978623
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79793#issuecomment-584939817
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -117,8 +117,41 @@ rec {
-> [...]
-> +        if lib.isFunction fn then ""
-> +        else if lib.sources.pathIsDirectory fn then "in ${toString fn}/default.nix "
-> +        else "in ${toString fn} ";
-> +
-> +      errorForArg = arg: "Function ${prettyLocation}"
-> +        + "called without required argument \"${arg}\"${prettySuggestions (getSuggestions arg)}";
-> +      error = lib.concatMapStringsSep "\n" errorForArg missingArgs;
-> +    in if missingArgs == [] then makeOverridable f allArgs else throw error;
-
-I guess you mean something like this:
-```nix
-(lib.callPackageWith {} ({ foo }: foo) {}).override { foo = 10; }
-```
-
-However this also throws an error even before this change.
-
-Yeah the performance needs to be investigated, I think it's going to be minor though
+I can't reproduce the xz failure. I was able to build armv7l stdenv except for a failing `allowedRequisites` check because `expand-response-params` and `zlib` are getting `libssp.so` from bootstrap-tools.
