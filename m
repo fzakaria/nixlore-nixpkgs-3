@@ -1,39 +1,55 @@
-From: "brcha" <brcha@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Fix/vscode dbusmenu support
-Date: Wed, 12 Feb 2020 03:02:28 +0000
-Message-ID: <79886@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] vim-plugins: direnv-vim: hardcode the default path to direnv (#76926) (#76951)
+Date: Wed, 12 Feb 2020 03:02:29 +0000
+Message-ID: <79886.patch.a3070689aef6@nixpkgs.nixlore.dev>
+In-Reply-To: <79886@nixpkgs.nixlore.dev>
+References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/a3070689aef665ba1f5cc7903a205d3eff082ce9
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to enable global menus (appmenus, unity menus, dbusmenus, …) for VSCode and VSCodium. It's worth mentioning the issue: #65680
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-As can be seen on the following screenshot, I've built the VSCode package and it now works with DBusMenus as it should. The only thing I did was to add libdbusmenu-gtk3 to dependencies in several places in the file. I've also tried to honor the Darwin target by adding libdbusmenu-gtk3 only where it didn't apply to Darwin, but, since I don't have a Mac to test this change, nor am I overly versed in Nix{,OS,Pkgs,…} ecosystem, I implore you to check that before accepting this push request. I'm guessing libdbusmenu doesn't work in Mac to provide global menus, but perhaps I'm wrong about that.
-
-![Screenshot_20200212_032522](https://user-images.githubusercontent.com/37038/74298074-fe70a280-4d48-11ea-829e-80bf5a1a908b.png)
-
-As suggested by the [nixpkgs manual](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) I've made a patch for the branch I'm currently using, stable 19.09, tag c49da6435f3. That is a bit strange approach to me, usually patches are made for master, but I don't think there should be too much difference between this patch and the patch to master, when this concrete file is concerned.
-
+(cherry picked from commit 2f22e67c994653171ce5f0d6ac2f6b89fbf9b27d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79886
-base-commit: 50273a1e837cc381b34d788b4d7d384a7c5fff32
+ pkgs/misc/vim-plugins/overrides.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 03b8576bd32a..174d06e213c1 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -14,12 +14,15 @@
+ # coc-go dependency
+ , go
+ 
+-# vim-go denpencies
++# vim-go dependencies
+ , asmfmt, delve, errcheck, godef, golint
+ , gomodifytags, gotags, gotools, go-motion
+ , gnused, reftools, gogetdoc, gometalinter
+ , impl, iferr, gocode, gocode-gomod, go-tools
+ 
++# direnv-vim dependencies
++, direnv
++
+ # vCoolor dependency
+ , gnome3
+ }:
+@@ -108,6 +111,14 @@ self: super: {
+     '';
+   });
+ 
++  direnv-vim = super.direnv-vim.overrideAttrs(oa: {
++    preFixup = oa.preFixup or "" + ''
++      substituteInPlace $out/share/vim-plugins/direnv-vim/autoload/direnv.vim \
++        --replace "let s:direnv_cmd = get(g:, 'direnv_cmd', 'direnv')" \
++          "let s:direnv_cmd = get(g:, 'direnv_cmd', '${lib.getBin direnv}/bin/direnv')"
++    '';
++  });
++
+   clighter8 = super.clighter8.overrideAttrs(old: {
+     preFixup = ''
+       sed "/^let g:clighter8_libclang_path/s|')$|${llvmPackages.clang.cc.lib}/lib/libclang.so')|" \
