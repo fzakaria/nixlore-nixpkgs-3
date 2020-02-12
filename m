@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udiskie: 1.7.7 -> 2.1.0
-Date: Wed, 12 Feb 2020 11:35:53 +0000
-Message-ID: <79764.merged.1581507353@nixpkgs.nixlore.dev>
-In-Reply-To: <79764@nixpkgs.nixlore.dev>
-References: <79764@nixpkgs.nixlore.dev>
+Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
+Date: Wed, 12 Feb 2020 11:42:32 +0000
+Message-ID: <79707.c585166861@nixpkgs.nixlore.dev>
+In-Reply-To: <79707@nixpkgs.nixlore.dev>
+References: <79707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79764
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707#issuecomment-585166861
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fb6c2b6d5aade1ccf866f00d23fcd9426f7da97.
+Also getting the same problem, ktorrent and yakuake are also reporting the same issue where they cannot find the desktop component (i.e. yakuake cannot find konsole).
+
+Also ktorrent is unable to find the plasma theme
+
+@ttuegel Clearing the `ksycoca5` cache had zero effect, here is my configuration https://gist.github.com/mdedetrich/e28c49be1356d0894b86c8b0987b397b
