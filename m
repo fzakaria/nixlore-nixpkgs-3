@@ -1,19 +1,23 @@
-From: "tviti" <tviti@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Should HDF5 be unmarked as broken on Darwin?
-Date: Wed, 12 Feb 2020 23:11:02 +0000
-Message-ID: <79952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update EDA tools
+Date: Wed, 12 Feb 2020 23:22:25 +0000
+Message-ID: <79572.c585468371@nixpkgs.nixlore.dev>
+In-Reply-To: <79572@nixpkgs.nixlore.dev>
+References: <79572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79952
-X-GitHub-Login: tviti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79572#issuecomment-585468371
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package was [marked as broken](https://github.com/nixos/nixpkgs/commit/8836c4d71b13a3052fc5f360a987dea859c9bf5e) on macOS (w/ gfortran) in 2017, but as far as I can tell the issue encountered then (based on the associated [hydra build log](https://hydra.nixos.org/build/62044922/nixlog/1)) is no longer a problem ([if I re-enable it](https://github.com/tviti/nixpkgs/commit/5933a0699cfaeab19f19a04f265e824bc20d0539), the compilation plows through the section where it would normally throw an error).
+> I don't see an ethical issue with...
 
-I admittedly haven't done a whole lot of testing to see if something more subtle
-could be amiss.
+Yes, that much is clear.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/79952
+> You are simply trying to find excuses to silence me because the truth I am speaking offends you.
+
+You can clutch at straws all you want, but let me be clear: this bug tracker is for Nixpkgs relevant discussions, not for you and your surrogates mysteriously appear and harass maintainers because you've decided they "started" something with you, and think you can get away with it.
+
+Eelco, if you'd like to discuss this further, please contact me directly, but do not unlock this issue. There's little point in this issue being open, and nothing is going to change here regardless (neither derivation name or upstream).
