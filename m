@@ -1,34 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ydiff: init at 1.1
-Date: Wed, 12 Feb 2020 16:01:15 +0000
-Message-ID: <79843.rc378346809@nixpkgs.nixlore.dev>
-In-Reply-To: <79843.patch.02cdeb8bc708@nixpkgs.nixlore.dev>
-References: <79843@nixpkgs.nixlore.dev> <79843.patch.02cdeb8bc708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo: use bundled libgit2
+Date: Wed, 12 Feb 2020 16:04:41 +0000
+Message-ID: <79930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79843#discussion_r378346809
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79930
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ydiff/default.nix b/pkgs/development/python-modules/ydiff/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  pname = "ydiff";
-> +  version = "1.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0mxcl17sx1d4vaw22ammnnn3y19mm7r6ljbarcjzi519klz26bnf";
-> +  };
-> +
+###### Motivation for this change
 
-```suggestion
+This unbreaks cargo-vendor generated sources on master and potentially other breakage that I haven't found yet.
 
-  # test suite requires a multitude of other version control tooling
-  # currently only a single file, an import/usage should suffice
-  checkPhase = ''
-    $out/bin/ydiff --help
-  '';
-```
+Cargo uses git-rs which is made to be built against the bundled libgit2
+version that hasn't been part of a stable release yet. Using our libgit2
+instead of the master version fails during runtime as they are not
+compatible anymore.
+
+After the next libgit2 update we can try again but it is likely that
+there will also be yet another cargo release at that point in time…
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @mweinelt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79930
+base-commit: c6ec7b613ad6c2b5c149afa548446aecc71f263d
