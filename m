@@ -1,62 +1,67 @@
 From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.mutagen: 1.42.0 -> 1.43.0
-Date: Wed, 12 Feb 2020 13:54:10 +0000
-Message-ID: <79924.patch.ccafe2b9207c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] beets: Fix test to work with mutagen>=1.43
+Date: Wed, 12 Feb 2020 13:54:11 +0000
+Message-ID: <79924.patch.746ab5ad7402@nixpkgs.nixlore.dev>
 In-Reply-To: <79924@nixpkgs.nixlore.dev>
 References: <79924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79924/commits/ccafe2b9207ca1654c8cc4a69b9e674cbe7c5b04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79924/commits/746ab5ad740258528e64d1623181cf0d7b9f5f70
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not updating to 1.44.0 due to it dropping Python 2 support.
 ---
- .../python-modules/mutagen/default.nix            | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/tools/audio/beets/default.nix        |  1 +
+ pkgs/tools/audio/beets/mutagen-1.43.patch | 29 +++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/audio/beets/mutagen-1.43.patch
 
-diff --git a/pkgs/development/python-modules/mutagen/default.nix b/pkgs/development/python-modules/mutagen/default.nix
-index 0bd08a82b937..304aeead76ff 100644
---- a/pkgs/development/python-modules/mutagen/default.nix
-+++ b/pkgs/development/python-modules/mutagen/default.nix
-@@ -6,24 +6,20 @@
- , pycodestyle
- , pyflakes
- , pytest
-+, setuptools
- , pkgs
- }:
+diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
+index b4dfa71ca965..1eb8dd114f5f 100644
+--- a/pkgs/tools/audio/beets/default.nix
++++ b/pkgs/tools/audio/beets/default.nix
+@@ -177,6 +177,7 @@ in pythonPackages.buildPythonApplication rec {
+   patches = [
+     ./replaygain-default-bs1770gain.patch
+     ./keyfinder-default-bin.patch
++    ./mutagen-1.43.patch
+   ];
  
- buildPythonPackage rec {
-   pname = "mutagen";
--  version = "1.42.0";
-+  version = "1.43.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bb61e2456f59a9a4a259fbc08def6d01ba45a42da8eeaa97d00633b0ec5de71c";
--  };
--
--  # fix tests with updated pycodestyle
--  patches = fetchpatch {
--    url = https://github.com/quodlibet/mutagen/commit/0ee86ef9d7e06639a388d0638732810b79998608.patch;
--    sha256 = "1bj3mpbv7krh5m1mvfl0z18s8wdxb1949zcnkcqxp2xl5fzsi288";
-+    sha256 = "3a982d39f1b800520a32afdebe3543f972e83a6ddd0c0198739a161ee705b588";
-   };
- 
-+  propagatedBuildInputs = [ setuptools ];
-   checkInputs = [
-     pkgs.faad2 pkgs.flac pkgs.vorbis-tools pkgs.liboggz
-     pkgs.glibcLocales pycodestyle pyflakes pytest hypothesis
-@@ -32,7 +28,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python multimedia tagging library";
--    homepage = https://mutagen.readthedocs.io/;
-+    homepage = "https://mutagen.readthedocs.io";
-     license = licenses.lgpl2Plus;
-+    platforms = platforms.all;
-   };
- }
+   postPatch = ''
+diff --git a/pkgs/tools/audio/beets/mutagen-1.43.patch b/pkgs/tools/audio/beets/mutagen-1.43.patch
+new file mode 100644
+index 000000000000..84cf1bab03ec
+--- /dev/null
++++ b/pkgs/tools/audio/beets/mutagen-1.43.patch
+@@ -0,0 +1,29 @@
++Backport https://github.com/beetbox/mediafile/commit/b3343c4ee08d1251ae5e2344401a2f5892b4e868
++to Beets 1.4.9.
++
++diff --git i/setup.py w/setup.py
++index 79278f8..b8d6068 100755
++--- i/setup.py
+++++ w/setup.py
++@@ -87,7 +87,7 @@ setup(
++ 
++     install_requires=[
++         'six>=1.9',
++-        'mutagen>=1.33',
+++        'mutagen>=1.43',
++         'unidecode',
++         'musicbrainzngs>=0.4',
++         'pyyaml',
++diff --git i/test/test_mediafile.py w/test/test_mediafile.py
++index 36a2c53..54ef9dd 100644
++--- i/test/test_mediafile.py
+++++ w/test/test_mediafile.py
++@@ -912,7 +912,7 @@ class AIFFTest(ReadWriteTestBase, unittest.TestCase):
++         'bitrate': 705600,
++         'format': u'AIFF',
++         'samplerate': 44100,
++-        'bitdepth': 0,
+++        'bitdepth': 16,
++         'channels': 1,
++     }
++ 
