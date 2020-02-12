@@ -1,27 +1,53 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Julien Moutinho" <julm@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add nix-store-gcs-proxy service
+Subject: [PATCH 1/1] knot: fix keymgr permissions
 Date: Wed, 12 Feb 2020 15:27:08 +0000
-Message-ID: <79925.rc378323116@nixpkgs.nixlore.dev>
-In-Reply-To: <79925.patch.96b472e95d66@nixpkgs.nixlore.dev>
-References: <79925@nixpkgs.nixlore.dev> <79925.patch.96b472e95d66@nixpkgs.nixlore.dev>
+Message-ID: <79928.patch.42e3c87d0a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <79928@nixpkgs.nixlore.dev>
+References: <79928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79925#discussion_r378323116
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79928/commits/42e3c87d0a8b7a9b5a6ff1945f14db67ab9122a7
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nix-store-gcs-proxy.nix b/nixos/modules/services/networking/nix-store-gcs-proxy.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    '';
-> +  };
-> +
-> +  config.systemd.services = mapProxies (name: cfg: {
-> +    "nix-store-gcs-proxy-${name}" = {
-> +      description = "A HTTP nix store that proxies requests to Google Storage";
-> +      wantedBy = ["multi-user.target"];
-> +      serviceConfig = {
+---
+ nixos/modules/services/networking/knot.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Does it have to run as root? Which privileges does this need? Systemd offers a lot of features to reduce the surface of a service.
+diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+index 47364ecb8464..05060dbab487 100644
+--- a/nixos/modules/services/networking/knot.nix
++++ b/nixos/modules/services/networking/knot.nix
+@@ -13,7 +13,12 @@ let
+     ln -s ${configFile} $out
+     knotc --config=${configFile} conf-check
+   '';
+-
++  keymgr = pkgs.writeShellScriptBin "keymgr" ''
++    ${pkgs.systemd}/bin/systemd-run --pipe \
++     --uid knot --working-directory="$PWD" \
++     -p DynamicUser=yes -p StateDirectory=knot \
++    ${cfg.package}/bin/keymgr --config=${configFile} "$@"
++  '';
+   knot-cli-wrappers = pkgs.stdenv.mkDerivation {
+     name = "knot-cli-wrappers";
+     buildInputs = [ pkgs.makeWrapper ];
+@@ -22,8 +27,6 @@ let
+       makeWrapper ${cfg.package}/bin/knotc "$out/bin/knotc" \
+         --add-flags "--config=${configFile}" \
+         --add-flags "--socket=${socketFile}"
+-      makeWrapper ${cfg.package}/bin/keymgr "$out/bin/keymgr" \
+-        --add-flags "--config=${configFile}"
+       for executable in kdig khost kjournalprint knsec3hash knsupdate kzonecheck
+       do
+         ln -s "${cfg.package}/bin/$executable" "$out/bin/$executable"
+@@ -90,6 +93,6 @@ in {
+       };
+     };
+ 
+-    environment.systemPackages = [ knot-cli-wrappers ];
++    environment.systemPackages = [ knot-cli-wrappers keymgr ];
+   };
+ }
