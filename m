@@ -1,39 +1,39 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libubox: 2017-09-29 -> unstable-2020-01-20
-Date: Wed, 12 Feb 2020 01:11:12 +0000
-Message-ID: <79882.patch.8f583860c8ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] uqmi: 2016-12-19 -> unstable-2019-06-27
+Date: Wed, 12 Feb 2020 01:11:13 +0000
+Message-ID: <79882.patch.e9cb7037f961@nixpkgs.nixlore.dev>
 In-Reply-To: <79882@nixpkgs.nixlore.dev>
 References: <79882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79882/commits/8f583860c8ecb111752256284894f2a2113b9eb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79882/commits/e9cb7037f961bf367cb7da7cc758abc1a4d8dcef
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libubox/default.nix | 7 ++++---
+ pkgs/tools/networking/uqmi/default.nix | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libubox/default.nix b/pkgs/development/libraries/libubox/default.nix
-index 71ac22e85a8f..2cd5bd8a3412 100644
---- a/pkgs/development/libraries/libubox/default.nix
-+++ b/pkgs/development/libraries/libubox/default.nix
+diff --git a/pkgs/tools/networking/uqmi/default.nix b/pkgs/tools/networking/uqmi/default.nix
+index 010d6a7f8e85..17a55d86b9a3 100644
+--- a/pkgs/tools/networking/uqmi/default.nix
++++ b/pkgs/tools/networking/uqmi/default.nix
 @@ -1,12 +1,13 @@
- { stdenv, lib, fetchgit, cmake, pkgconfig, json_c }:
+ { stdenv, lib, fetchgit, cmake, perl, libubox, json_c }:
  
  stdenv.mkDerivation {
--  name = "libubox-2017-09-29";
-+  pname = "libubox";
-+  version = "unstable-2020-01-20";
+-  name = "uqmi-2016-12-19";
++  pname = "uqmi";
++  version = "unstable-2019-06-27";
  
    src = fetchgit {
-     url = "https://git.openwrt.org/project/libubox.git";
--    rev = "632688e8d6cde32781e4ec685d59afb0938300ad";
--    sha256 = "1rkwn287k7p802hbd9ap13xxrxsghq6827r86ymqbbcmbcrna13c";
-+    rev = "43a103ff17ee5872669f8712606578c90c14591d";
-+    sha256 = "0cihgckghamcfxrvqjjn69giib80xhsqaj98ldn0gd96zqh96sd4";
+     url = "https://git.openwrt.org/project/uqmi.git";
+-    rev = "8ceeab690d8c6f1e3afbd4bcaee7bc2ba3fbe165";
+-    sha256 = "1fw9r36d024iiq6bq2cikaq5pams5pnbc4z6pcmcny2k4l5cdb6m";
++    rev = "1965c713937495a5cb029165c16acdb6572c3f87";
++    sha256 = "1gn8sdcl4lwfs3lwabmnjbvdhhk1l42bwbajwds7j4936fpbklx0";
    };
  
-   cmakeFlags = [ "-DBUILD_LUA=OFF" "-DBUILD_EXAMPLES=OFF" ];
+   postPatch = ''
