@@ -1,53 +1,18 @@
-From: "David Terry" <me@xwvvvvwx.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.jellybeans-vim: init at 2019-06-22
-Date: Wed, 12 Feb 2020 09:36:28 +0000
-Message-ID: <79911.patch.d558c0883b08@nixpkgs.nixlore.dev>
-In-Reply-To: <79911@nixpkgs.nixlore.dev>
-References: <79911@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 83: gparted-1.1.0: 1 advisory
+Date: Wed, 12 Feb 2020 09:36:38 +0000
+Message-ID: <79724.c585116472@nixpkgs.nixlore.dev>
+In-Reply-To: <79724@nixpkgs.nixlore.dev>
+References: <79724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79911/commits/d558c0883b0896c4beca2a1aa84e00a4a12d75e7
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79724#issuecomment-585116472
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+Looks like false positive.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index d25a768d39ef..796029e26067 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1585,6 +1585,17 @@ let
-     };
-   };
- 
-+  jellybeans-vim = buildVimPluginFrom2Nix {
-+    pname = "jellybeans-vim";
-+    version = "2019-06-22";
-+    src = fetchFromGitHub {
-+      owner = "nanotech";
-+      repo = "jellybeans.vim";
-+      rev = "ef83bf4dc8b3eacffc97bf5c96ab2581b415c9fa";
-+      sha256 = "1zy3gjz5bna3l5a7k2ddqa0w7x8wbndy2vc9gmqfdsxdbhrgpvaz";
-+    };
-+  };
-+
-   Jenkinsfile-vim-syntax = buildVimPluginFrom2Nix {
-     pname = "Jenkinsfile-vim-syntax";
-     version = "2019-12-31";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 8584ab759598..0d93fbbb6a7b 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -277,6 +277,7 @@ mopp/sky-color-clock.vim
- morhetz/gruvbox
- motus/pig.vim
- mpickering/hlint-refactor-vim
-+nanotech/jellybeans.vim
- natebosch/vim-lsc
- nathanaelkane/vim-indent-guides
- nathangrigg/vim-beancount
+https://seclists.org/fulldisclosure/2014/Dec/77
+``` vulnerable version: <=0.14.1``` and we are shipping ```1.1.0```.
