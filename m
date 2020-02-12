@@ -1,39 +1,40 @@
-From: "nek0" <nek0@nek0.eu>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] texstudio: fix missing xcb platform plugin error
-Date: Wed, 12 Feb 2020 03:02:32 +0000
-Message-ID: <79886.patch.b926503738cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] linux: 4.19.92 -> 4.19.93
+Date: Wed, 12 Feb 2020 03:02:33 +0000
+Message-ID: <79886.patch.26349218448e@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/b926503738cc5b19f3ee66f8a5745c41318a82ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/26349218448e29f623b892dfae3e4cb04979c3d3
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c42dbad3091f8811d3bf36ace77b6042748e6ed)
+(cherry picked from commit 0afc8450fd8638c0edd7a804663d1cfb178d3dab)
 ---
- pkgs/applications/editors/texstudio/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-index f986d79ec50b..13b7f4db0c5b 100644
---- a/pkgs/applications/editors/texstudio/default.nix
-+++ b/pkgs/applications/editors/texstudio/default.nix
-@@ -1,5 +1,5 @@
- { lib, mkDerivation, fetchFromGitHub, qmake, qtbase, qtscript, qtsvg,
--  poppler, zlib, pkgconfig }:
-+  wrapQtAppsHook, poppler, zlib, pkgconfig }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index 458d5a1c76ef..93c5220549b1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- mkDerivation rec {
-   pname = "texstudio";
-@@ -12,7 +12,7 @@ mkDerivation rec {
-     sha256 = "0ck65fvz6mzfpqdb1ndgyvgxdnslrwhdr1swgck4gaghcrgbg3gq";
+ buildLinux (args // rec {
+-  version = "4.19.92";
++  version = "4.19.93";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "18l3k0hgyanh6axgmmaaff139vpw6lf3fcf9iglpqwgspgw7rhr9";
++    sha256 = "0d2qgwnmvnwbsijc8k85sgmywyrv55wpah6qwjk6kgx8h8zx5x9a";
    };
- 
--  nativeBuildInputs = [ qmake pkgconfig ];
-+  nativeBuildInputs = [ qmake wrapQtAppsHook pkgconfig ];
-   buildInputs = [ qtbase qtscript qtsvg poppler zlib ];
- 
-   qmakeFlags = [ "NO_APPDATA=True" ];
+ } // (args.argsOverride or {}))
