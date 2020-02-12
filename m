@@ -1,31 +1,25 @@
-From: "Filip Brcic" <brcha@yandex.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Removed libdbusmenu-gtk3 from buildInputs as suggested
-Date: Wed, 12 Feb 2020 03:33:30 +0000
-Message-ID: <79889.patch.294bd6b38580@nixpkgs.nixlore.dev>
-In-Reply-To: <79889@nixpkgs.nixlore.dev>
-References: <79889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libindicator: Fix indicator path
+Date: Wed, 12 Feb 2020 03:40:26 +0000
+Message-ID: <79832.c585011913@nixpkgs.nixlore.dev>
+In-Reply-To: <79832@nixpkgs.nixlore.dev>
+References: <79832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79889/commits/294bd6b38580621977370cab3c5c4d33b37fa5e3
-X-GitHub-Login: brcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79832#issuecomment-585011913
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+pkg-config actually supports installing relative to a package prefix, so a package would do
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 80a90ff20e6d..20e2600d382f 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -59,7 +59,7 @@ in
- 
-     buildInputs = (if stdenv.isDarwin
-       then [ unzip ]
--      else [ gtk2 at-spi2-atk libdbusmenu-gtk3 wrapGAppsHook ] ++ atomEnv.packages)
-+      else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
-         ++ [ libsecret libXScrnSaver ];
- 
-     nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+```ShellSession
+$ libdir=/nix/store/my-app/lib
+$ nix-shell -p pkg-config libindicator --run "pkg-config indicator3-0.4 --define-variable=libdir='$libdir' --variable indicatordir"
+/nix/store/my-app/lib/indicators3/7/
+```
+
+See https://www.bassi.io/articles/2018/03/15/pkg-config-and-paths/
+
+If there are such packages, they would work before but not after this patch removed `${libdir}` from the .pc file.
