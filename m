@@ -1,23 +1,35 @@
-From: "brcha" <brcha@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: Added libdbusmenu support
-Date: Wed, 12 Feb 2020 18:07:42 +0000
-Message-ID: <79889.rc378422425@nixpkgs.nixlore.dev>
-In-Reply-To: <79889.rc378313532@nixpkgs.nixlore.dev>
-References: <79889@nixpkgs.nixlore.dev> <79889.rc378313532@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/47] mate: update to version 1.24.0
+Date: Wed, 12 Feb 2020 18:10:14 +0000
+Message-ID: <79939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79889#discussion_r378422425
-X-GitHub-Login: brcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -59,7 +59,7 @@ in
->  
->      buildInputs = (if stdenv.isDarwin
->        then [ unzip ]
-> -      else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
-> +      else [ gtk2 at-spi2-atk libdbusmenu-gtk3 wrapGAppsHook ] ++ atomEnv.packages)
+###### Motivation for this change
 
-Yes, only LD_LIB_P is needed, thanks. I removed that from the PR.
+Update to version 1.24.0.
+
+[Announcement](https://mate-desktop.org/blog/2020-02-10-mate-1-24-released/).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79939
+base-commit: 7b61246b95bd8a6e22a568f8070671713419b85e
