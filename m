@@ -1,36 +1,48 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] firefox: fix build of >=72 on aarch64
-Date: Wed, 12 Feb 2020 03:03:01 +0000
-Message-ID: <79886.patch.8141b69dca25@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] lib/types: Fix path type check
+Date: Wed, 12 Feb 2020 03:03:02 +0000
+Message-ID: <79886.patch.86bbfc0f4329@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/8141b69dca25bd057341ce43448b6058317428dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/86bbfc0f432964df118fabfb6a179c1c6231965c
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4983fe20be4bd1ec1341a198e02ee111f0e6393)
----
- pkgs/applications/networking/browsers/firefox/common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Previously when this function was called without a value coercible to a
+string it would throw an error instead of returning false. Now it does.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 34b06c964dc0..ba9a8e524039 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -381,5 +381,12 @@ stdenv.mkDerivation (rec {
- # unfortunately we can't just set this to `false` when we do not want it.
- # See https://github.com/NixOS/nixpkgs/issues/77289 for more details
- lib.optionalAttrs (lib.versionAtLeast ffversion "72") {
-+  # Ideally we would figure out how to tell the build system to not
-+  # care about changed hashes as we are already doing that when we
-+  # fetch the sources. Any further modifications of the source tree
-+  # is on purpose by some of our tool (or by accident and a bug?).
-   dontFixLibtool = true;
-+
-+  # on aarch64 this is also required
-+  dontUpdateAutotoolsGnuConfigScripts = true;
- })
+As a result this now allows the use of a type like `either path attrs`
+without it erroring out when a definition is an attribute set.
+
+The warning about there not being a isPath primop was removed because
+this is not the case anymore, there is builtins.isPath. But also there
+always was `builtins.typeOf x == "path"` that could've been used
+instead. However the path type now stands for more than just path types,
+but absolute paths in general.
+
+(cherry picked from commit d7a109b59f18756fa36a6f6439f11a9eb07e8d86)
+
+See https://github.com/NixOS/nixpkgs/pull/76861#issuecomment-571643864
+for why this is cherry-picked
+---
+ lib/types.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index 5e9a28ac4f0a..505cfa48ce7f 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -242,8 +242,7 @@ rec {
+ 
+     path = mkOptionType {
+       name = "path";
+-      # Hacky: there is no ‘isPath’ primop.
+-      check = x: builtins.substring 0 1 (toString x) == "/";
++      check = x: isCoercibleToString x && builtins.substring 0 1 (toString x) == "/";
+       merge = mergeEqualOption;
+     };
+ 
