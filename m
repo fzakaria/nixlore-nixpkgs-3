@@ -1,15 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot: fix keymgr permissions
-Date: Wed, 12 Feb 2020 16:15:55 +0000
-Message-ID: <79928.c585284445@nixpkgs.nixlore.dev>
-In-Reply-To: <79928@nixpkgs.nixlore.dev>
-References: <79928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo: use bundled libgit2
+Date: Wed, 12 Feb 2020 16:16:58 +0000
+Message-ID: <79930.rc378357311@nixpkgs.nixlore.dev>
+In-Reply-To: <79930.rc378353624@nixpkgs.nixlore.dev>
+References: <79930@nixpkgs.nixlore.dev> <79930.rc378353624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79928#issuecomment-585284445
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79930#discussion_r378357311
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given all these problems I think it might be better not using `DynamicUser` at all for `knot`. cc @mweinelt @vcunat
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -21,7 +21,9 @@ rustPlatform.buildRustPackage {
+>    buildInputs = [ cacert file curl python3 openssl zlib libgit2 ]
+>      ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation Security libiconv ];
+>  
+> -  LIBGIT2_SYS_USE_PKG_CONFIG = 1;
+> +  # cargo uses git-rs which is made for a version of libgit2 from recent master that
+> +  # is not compatible with the current version in nixpkgs.
+> +  #LIBGIT2_SYS_USE_PKG_CONFIG = 1;
+
+Good point, fixed.
