@@ -1,34 +1,32 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/47] mate.mate-user-guide: use absolute path of yelp
-Date: Wed, 12 Feb 2020 18:10:59 +0000
-Message-ID: <79939.patch.b13ccf503b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/47] nixos/mate: add yelp to systemPackages
+Date: Wed, 12 Feb 2020 18:11:00 +0000
+Message-ID: <79939.patch.ba42fef9a76d@nixpkgs.nixlore.dev>
 In-Reply-To: <79939@nixpkgs.nixlore.dev>
 References: <79939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939/commits/b13ccf503b1240a3c043e60532a33cf3a4fe1448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939/commits/ba42fef9a76dd9b7b0d3e4f56d445f1506f52002
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Without this the Contents item in the Help menu of applications fails
+to launch.
 ---
- pkgs/desktops/mate/mate-user-guide/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/services/x11/desktop-managers/mate.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
-index 89a5e9720e65..c092bb569618 100644
---- a/pkgs/desktops/mate/mate-user-guide/default.nix
-+++ b/pkgs/desktops/mate/mate-user-guide/default.nix
-@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index 4a6f2ca727d9..910a246d776c 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -86,6 +86,7 @@ in
+         pkgs.shared-mime-info
+         pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
+         pkgs.mate.mate-settings-daemon
++        pkgs.yelp # for 'Contents' in 'Help' menus
+       ];
  
-   buildInputs = [ yelp ];
- 
-+  postPatch = ''
-+    substituteInPlace mate-user-guide.desktop.in.in \
-+      --replace "Exec=yelp" "Exec=${yelp}/bin/yelp"
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "MATE User Guide";
-     homepage = "https://mate-desktop.org";
+     programs.dconf.enable = true;
