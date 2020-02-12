@@ -1,17 +1,15 @@
-From: "xeppaka" <xeppaka@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
-Date: Wed, 12 Feb 2020 13:02:13 +0000
-Message-ID: <79707.c585194697@nixpkgs.nixlore.dev>
-In-Reply-To: <79707@nixpkgs.nixlore.dev>
-References: <79707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashrom: 1.1 -> 1.2
+Date: Wed, 12 Feb 2020 13:09:36 +0000
+Message-ID: <79906.c585197478@nixpkgs.nixlore.dev>
+In-Reply-To: <79906@nixpkgs.nixlore.dev>
+References: <79906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707#issuecomment-585194697
-X-GitHub-Login: xeppaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79906#issuecomment-585197478
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also the firefox plasma integration seems to be failing, it has the error "Failed to connect to the native host" even though the `plasma-browser-integration` package was installed.
-
-Firefox plasma integration works fine for me despite I have the same problem with 'desktop' protocol.
+fwupd fails as aarch64 without this package, @jtojnar is this something that needs to be fixed?
