@@ -1,31 +1,46 @@
-From: "cohei" <cohei@users.noreply.github.com>
+From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: 78.0.3904.70 -> 80.0.3987.16
-Date: Wed, 12 Feb 2020 13:30:43 +0000
-Message-ID: <79923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: 78.0.3904.70 -> 80.0.3987.16
+Date: Wed, 12 Feb 2020 13:30:44 +0000
+Message-ID: <79923.patch.07ba5ae8f726@nixpkgs.nixlore.dev>
+In-Reply-To: <79923@nixpkgs.nixlore.dev>
+References: <79923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79923/commits/07ba5ae8f7268d002bf1552f499c689f3ca4e7c3
 X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79923
-base-commit: 91801c0b45e2d667a77c7ce4332ec30a0715d036
+ pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index aed384ba61f9..435588953db2 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,12 +6,12 @@ let
+   allSpecs = {
+     x86_64-linux = {
+       system = "linux64";
+-      sha256 = "155yilj9w8a6jbkx1axhhkizwdc12krl4xixn10j7n94bvny4w2y";
++      sha256 = "0cx6x5akmawyzm5dmd3xvj9a2vg4dnai1qs1v9p4acw9hai559c8";
+     };
+ 
+     x86_64-darwin = {
+       system = "mac64";
+-      sha256 = "0dzy9ihhbhx4byr2kalwfbn6jbk1hinacdqi25lvhaprdbrh2igh";
++      sha256 = "1nh7h2wpljpblwqr0km7nzg3ky5xw6cxqmgdmgvw6qia8bryw1lj";
+     };
+   };
+ 
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "chromedriver";
+-  version = "78.0.3904.70";
++  version = "80.0.3987.16";
+ 
+   src = fetchurl {
+     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
