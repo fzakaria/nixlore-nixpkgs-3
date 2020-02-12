@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] allegro5: 5.2.5.0 -> 5.2.6.0
-Date: Wed, 12 Feb 2020 00:39:42 +0000
-Message-ID: <79879.patch.1905a3719359@nixpkgs.nixlore.dev>
-In-Reply-To: <79879@nixpkgs.nixlore.dev>
-References: <79879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve callPackage error message!
+Date: Wed, 12 Feb 2020 00:45:17 +0000
+Message-ID: <79877.c584949864@nixpkgs.nixlore.dev>
+In-Reply-To: <79877@nixpkgs.nixlore.dev>
+References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79879/commits/1905a3719359d237d5e36257bef9b2d892d40d3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-584949864
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/allegro/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah so I'm pretty sure now. This only works due to the fact that `callPackageWith` has knowledge of all available packages in addition to the function arguments. To implement this in Nix would mean to implement `callPackageWith` as a builtin. Since this function depends on many other things however, this would mean implementing pretty much all of `lib/customisation.nix` as builtins. That might not even be too unreasonable, so if anybody wants to do this feel free.
 
-diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
-index 5f5368f2866d..d2021e23b533 100644
---- a/pkgs/development/libraries/allegro/5.nix
-+++ b/pkgs/development/libraries/allegro/5.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "allegro";
--  version = "5.2.5.0";
-+  version = "5.2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "liballeg";
-     repo = "allegro5";
-     rev = version;
--    sha256 = "1jrnizpwznyxz2c7zb75lfy7l51ww5jlqfaahcrycfj1xay9mpqp";
-+    sha256 = "1xbhvriyh10ka2j7jgjkpa6mlzp6av909hhr9sk317vjvf0z0mqz";
-   };
- 
-   buildInputs = [
+Edit: Though really, there's not much benefit to implementing this in Nix with something like `builtins.callPackageWith`, because the only use of that builtin would be as `lib.callPackageWith = builtins.callPackageWith`. It's not functionality that can reasonably be introduced into the syntax of the language, so it's only something available with such a `callPackageWith` function, at which point people may as well use the one from nixpkgs. This is in contrast with builtins like `builtins.isFunction` and `builtins.sort`, which are builtins because it's not possible to implement them otherwise or it would be too slow respectively.
