@@ -1,42 +1,15 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "brcha" <brcha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] cawbird: 1.0.2 -> 1.0.4
-Date: Wed, 12 Feb 2020 03:03:58 +0000
-Message-ID: <79886.patch.1f0b057f869c@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] Merge #77528: chromium: 79.0.3945.79 -> 79.0.3945.88
+Date: Wed, 12 Feb 2020 03:03:59 +0000
+Message-ID: <79886.patch.fb6a164d8f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <79886@nixpkgs.nixlore.dev>
 References: <79886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/1f0b057f869c118f55504678f8383e8c54d7064b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79886/commits/fb6a164d8f8a5529b1649be688ede02b192c5e01
 X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes a crash caused by invalid Twitter API data
-
-(cherry picked from commit e86c767ee1b6d0e63eddca2f89bd732fb4116b07)
----
- pkgs/applications/networking/cawbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
-index ccbd2d925b33..5b1d18160a48 100644
---- a/pkgs/applications/networking/cawbird/default.nix
-+++ b/pkgs/applications/networking/cawbird/default.nix
-@@ -3,14 +3,14 @@
- , glib-networking, python3 }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.2";
-+  version = "1.0.4";
-   pname = "cawbird";
- 
-   src = fetchFromGitHub {
-     owner = "IBBoard";
-     repo = "cawbird";
-     rev = "v${version}";
--    sha256 = "sha256:0b79ngwilicqkgacva93cir4rmk15yzgsih56yb3a4n6bqjispay";
-+    sha256 = "sha256:1gqi7bn08b9cjpb0mgs6bk1a2npdfhn56ckps95nck0jyqzfbnir";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit fb6a164d8f8a5529b1649be688ede02b192c5e01 is a merge and has no patch of its own.]
