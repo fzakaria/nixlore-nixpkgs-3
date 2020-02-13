@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 75: mcpp-2.7.2: 1 advisory
-Date: Thu, 13 Feb 2020 08:59:46 +0000
-Message-ID: <68571.c585620907@nixpkgs.nixlore.dev>
-In-Reply-To: <68571@nixpkgs.nixlore.dev>
-References: <68571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
+Date: Thu, 13 Feb 2020 10:34:58 +0000
+Message-ID: <68938.c585660139@nixpkgs.nixlore.dev>
+In-Reply-To: <68938@nixpkgs.nixlore.dev>
+References: <68938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68571#issuecomment-585620907
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#issuecomment-585660139
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not me.  I don't know what it's for (yet).
+The PR ist ready to be merged at any time.  I'm using the version in this branch via an overlay and there have been no issues so far.
+
+Using the update script to keep track of the upstream releases is painless now and works really well.
+
+Any idea who to ping to get this merged?
