@@ -1,10 +1,12 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zoom-us: fix launch
-Date: Thu, 13 Feb 2020 10:24:09 +0000
-Message-ID: <80005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zoom-us: fix launch
+Date: Thu, 13 Feb 2020 10:24:10 +0000
+Message-ID: <80005.patch.26f0535237b1@nixpkgs.nixlore.dev>
+In-Reply-To: <80005@nixpkgs.nixlore.dev>
+References: <80005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80005/commits/26f0535237b1a7ba7eb3917f48f01282950063c0
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,34 @@ Seem like nowadays this is fixed by Zoom itself, so I'm disabling it.
 Fixes https://github.com/NixOS/nixpkgs/issues/79954
 
 Co-authored-by: @mmlb
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80005
-base-commit: 21b31c4e51b43c3ba7c30d09492e08e9cbdc875a
+ .../networking/instant-messengers/zoom-us/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index cc19bbd7156f..d3825870c164 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -5,7 +5,8 @@
+ , qtimageformats, qtlocation, qtquickcontrols, qtquickcontrols2, qtscript, qtsvg
+ , qttools, qtwayland, qtwebchannel, qtwebengine
+ # Runtime
+-, coreutils, libjpeg_turbo, pciutils, procps, utillinux, libv4l
++, coreutils, libjpeg_turbo, pciutils, procps, utillinux
++, enableV4l ? false, libv4l
+ , pulseaudioSupport ? true, libpulseaudio ? null
+ }:
+ 
+@@ -101,11 +102,10 @@ in mkDerivation {
+ 
+   qtWrapperArgs = [
+     ''--prefix PATH : ${makeBinPath [ coreutils glib.dev pciutils procps qttools.dev utillinux ]}''
+-    ''--prefix LD_PRELOAD : ${libv4l}/lib/libv4l/v4l2convert.so''
+     # --run "cd ${placeholder "out"}/share/zoom-us"
+     # ^^ unfortunately, breaks run arg into multiple array elements, due to
+     # some bad array propagation. We'll do that in bash below
+-  ];
++  ] ++ stdenv.lib.optional enableV4l ''--prefix LD_PRELOAD : ${libv4l}/lib/libv4l/v4l2convert.so'';
+ 
+   postFixup = ''
+     # Zoom expects "zopen" executable (needed for web login) to be present in CWD. Or does it expect
