@@ -1,79 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fetchgit: Sync hash support with fetchurl
-Date: Thu, 13 Feb 2020 06:48:16 +0000
-Message-ID: <79987.patch.87086e2ea6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fetchpatch: Allow using SRI hash instead of sha256
+Date: Thu, 13 Feb 2020 06:48:17 +0000
+Message-ID: <79987.patch.1eef9f46e2d1@nixpkgs.nixlore.dev>
 In-Reply-To: <79987@nixpkgs.nixlore.dev>
 References: <79987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79987/commits/87086e2ea6b159d85665c134ec76703779437006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79987/commits/1eef9f46e2d1033c5301483ec8f0f543283cf847
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Including SRI hash support
 ---
- pkgs/build-support/fetchgit/default.nix | 34 ++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 7 deletions(-)
+ pkgs/build-support/fetchpatch/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index df97ef1492d9..0688f879cfcd 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -12,7 +12,22 @@
-       else "";
-   in "${if matched == null then base else builtins.head matched}${appendShort}";
+diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
+index 71c0d4664983..92d049cce47c 100644
+--- a/pkgs/build-support/fetchpatch/default.nix
++++ b/pkgs/build-support/fetchpatch/default.nix
+@@ -13,7 +13,7 @@ in
+ 
+ let
+   # Make base-64 encoded SRI hash filename-safe using RFC 4648 §5
+-  tmpname = lib.replaceStrings [ "+" "/" "=" ] [ "-" "_" "" ] args.sha256;
++  tmpname = lib.replaceStrings [ "+" "/" "=" ] [ "-" "_" "" ] (args.hash or args.sha256);
  in
--{ url, rev ? "HEAD", md5 ? "", sha256 ? "", leaveDotGit ? deepClone
-+{ url
-+, rev ? "HEAD"
-+
-+, # SRI hash.
-+  hash ? ""
-+
-+, # Legacy ways of specifying the hash.
-+  outputHash ? ""
-+, outputHashAlgo ? ""
-+, md5 ? ""
-+, sha1 ? ""
-+, sha256 ? ""
-+, sha512 ? ""
-+
-+, # Git-related options.
-+  leaveDotGit ? deepClone
- , fetchSubmodules ? true, deepClone ? false
- , branchName ? null
- , name ? urlToName url rev
-@@ -47,10 +62,16 @@ in
- 
- assert deepClone -> leaveDotGit;
- 
--if md5 != "" then
--  throw "fetchgit does not support md5 anymore, please use sha256"
--else
--stdenvNoCC.mkDerivation {
-+let
-+  hash_ =
-+    if hash != "" then { outputHashAlgo = null; outputHash = hash; }
-+    else if md5 != "" then throw "fetchgit does not support md5 anymore, please use hash (in SRI format), sha256 or sha512 attribute"
-+    else if (outputHash != "" && outputHashAlgo != "") then { inherit outputHashAlgo outputHash; }
-+    else if sha512 != "" then { outputHashAlgo = "sha512"; outputHash = sha512; }
-+    else if sha256 != "" then { outputHashAlgo = "sha256"; outputHash = sha256; }
-+    else if sha1   != "" then { outputHashAlgo = "sha1";   outputHash = sha1; }
-+    else throw "fetchgit requires a hash for fixed-output derivation: ${url} @ ${rev}";
-+in stdenvNoCC.mkDerivation {
-   inherit name;
-   builder = ./builder.sh;
-   fetcher = ./nix-prefetch-git;  # This must be a string to ensure it's called with bash.
-@@ -58,9 +79,8 @@ stdenvNoCC.mkDerivation {
-   nativeBuildInputs = [ git ]
-     ++ lib.optionals fetchLFS [ git-lfs ];
- 
--  outputHashAlgo = "sha256";
-+  inherit (hash_) outputHashAlgo outputHash;
-   outputHashMode = "recursive";
--  outputHash = sha256;
- 
-   inherit url rev leaveDotGit fetchLFS fetchSubmodules deepClone branchName postFetch;
- 
+ fetchurl ({
+   postFetch = ''
