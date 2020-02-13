@@ -1,12 +1,12 @@
 From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] build-support/composer: add `buildComposerPackage`
-Date: Thu, 13 Feb 2020 17:58:51 +0000
-Message-ID: <80037.patch.57b5fb15f6a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] snipe-it: init at 4.8.0
+Date: Thu, 13 Feb 2020 17:58:52 +0000
+Message-ID: <80037.patch.8fae48d1d494@nixpkgs.nixlore.dev>
 In-Reply-To: <80037@nixpkgs.nixlore.dev>
 References: <80037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037/commits/57b5fb15f6a0059c7d98836ac65db363091371c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037/commits/8fae48d1d4944028282c6295f681b61fd4b29e68
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,136 +14,639 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wood <david.wood@codeplay.com>
 ---
- pkgs/build-support/composer/default.nix       | 35 +++++++++++
- pkgs/build-support/composer/fetchcomposer.nix | 63 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++
- 3 files changed, 103 insertions(+)
- create mode 100644 pkgs/build-support/composer/default.nix
- create mode 100644 pkgs/build-support/composer/fetchcomposer.nix
+ .../web-apps/snipe-it/00-laravel-env.patch    |  58 +++
+ .../01-snipeit-public-upload-env.patch        | 468 ++++++++++++++++++
+ .../02-display-framework-errors.patch         |  19 +
+ pkgs/servers/web-apps/snipe-it/default.nix    |  43 ++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 5 files changed, 590 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/snipe-it/00-laravel-env.patch
+ create mode 100644 pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch
+ create mode 100644 pkgs/servers/web-apps/snipe-it/02-display-framework-errors.patch
+ create mode 100644 pkgs/servers/web-apps/snipe-it/default.nix
 
-diff --git a/pkgs/build-support/composer/default.nix b/pkgs/build-support/composer/default.nix
+diff --git a/pkgs/servers/web-apps/snipe-it/00-laravel-env.patch b/pkgs/servers/web-apps/snipe-it/00-laravel-env.patch
 new file mode 100644
-index 000000000000..ed20af02ba30
+index 000000000000..dccea30073fc
 --- /dev/null
-+++ b/pkgs/build-support/composer/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchComposer }:
++++ b/pkgs/servers/web-apps/snipe-it/00-laravel-env.patch
+@@ -0,0 +1,58 @@
++diff --git a/vendor/laravel/framework/src/Illuminate/Foundation/Application.php b/vendor/laravel/framework/src/Illuminate/Foundation/Application.php
++index 2f05a4844..ab0a4a250 100755
++--- a/vendor/laravel/framework/src/Illuminate/Foundation/Application.php
+++++ b/vendor/laravel/framework/src/Illuminate/Foundation/Application.php
++@@ -393,7 +393,7 @@ class Application extends Container implements ApplicationContract, HttpKernelIn
++      */
++     public function storagePath()
++     {
++-        return $this->storagePath ?: $this->basePath.DIRECTORY_SEPARATOR.'storage';
+++        return getenv('LARAVEL_NIX_STORAGE_PATH');
++     }
 +
-+{ name ? "${args.pname}-${args.version}"
-+, src ? null
-+, srcs ? null
-+, composerHash ? "unset"
-+, composerHashAlgo ? "sha256"
-+, composerAttrs ? {}
-+, ...
-+} @ args:
++     /**
++@@ -429,7 +429,7 @@ class Application extends Container implements ApplicationContract, HttpKernelIn
++      */
++     public function environmentPath()
++     {
++-        return $this->environmentPath ?: $this->basePath;
+++        return getenv('LARAVEL_NIX_ENVIRONMENT_PATH');
++     }
 +
-+let
-+  composerDeps = fetchComposer ({
-+    inherit name src srcs;
-+    hash = composerHash;
-+    hashAlgo = composerHashAlgo;
-+  } // composerAttrs);
-+in
-+stdenv.mkDerivation (args // {
-+  inherit composerDeps;
++     /**
++@@ -858,7 +858,7 @@ class Application extends Container implements ApplicationContract, HttpKernelIn
++      */
++     public function getCachedServicesPath()
++     {
++-        return $this->bootstrapPath().'/cache/services.php';
+++        return getenv('LARAVEL_NIX_BOOTSTRAP_CACHE_PATH') . '/services.php';
++     }
 +
-+  # `vendor` directory is copied into `sourceRoot` during `postUnpack` so that it is available
-+  # to patch.
-+  postUnpack = ''
-+    mkdir -p $sourceRoot/vendor
-+    cp -r $composerDeps/* $sourceRoot/vendor
++     /**
++@@ -868,7 +868,7 @@ class Application extends Container implements ApplicationContract, HttpKernelIn
++      */
++     public function getCachedPackagesPath()
++     {
++-        return $this->bootstrapPath().'/cache/packages.php';
+++        return getenv('LARAVEL_NIX_BOOTSTRAP_CACHE_PATH') . '/packages.php';
++     }
 +
-+    # Respect `dontMakeSourcesWritable` variable from `unpackPhase`.
-+    if [ "''\${dontMakeSourcesWritable:-0}" != 1 ]; then
-+        chmod -R u+w -- "$sourceRoot/vendor"
-+    fi
-+  '';
++     /**
++@@ -888,7 +888,7 @@ class Application extends Container implements ApplicationContract, HttpKernelIn
++      */
++     public function getCachedConfigPath()
++     {
++-        return $this->bootstrapPath().'/cache/config.php';
+++        return getenv('LARAVEL_NIX_BOOTSTRAP_CACHE_PATH') . '/config.php';
++     }
 +
-+  passthru = { inherit composerDeps; } // (args.passthru or {});
-+})
-diff --git a/pkgs/build-support/composer/fetchcomposer.nix b/pkgs/build-support/composer/fetchcomposer.nix
++     /**
++@@ -908,7 +908,7 @@ class Application extends Container implements ApplicationContract, HttpKernelIn
++      */
++     public function getCachedRoutesPath()
++     {
++-        return $this->bootstrapPath().'/cache/routes.php';
+++        return getenv('LARAVEL_NIX_BOOTSTRAP_CACHE_PATH') . '/routes.php';
++     }
++
++     /**
+diff --git a/pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch b/pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch
 new file mode 100644
-index 000000000000..c16539c55269
+index 000000000000..8ae0933c9dd4
 --- /dev/null
-+++ b/pkgs/build-support/composer/fetchcomposer.nix
-@@ -0,0 +1,63 @@
-+{ stdenv, cacert, composer, git, openssh, jq }:
++++ b/pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch
+@@ -0,0 +1,468 @@
++diff --git a/app/Http/Controllers/AccessoriesController.php b/app/Http/Controllers/AccessoriesController.php
++index 36e8a9921..7c20e2431 100755
++--- a/app/Http/Controllers/AccessoriesController.php
+++++ b/app/Http/Controllers/AccessoriesController.php
++@@ -85,7 +85,7 @@ class AccessoriesController extends Controller
++         $accessory->qty                     = request('qty');
++         $accessory->user_id                 = Auth::user()->id;
++         $accessory->supplier_id             = request('supplier_id');
++-        $accessory = $request->handleImages($accessory,600, public_path().'/uploads/accessories');
+++        $accessory = $request->handleImages($accessory,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/accessories');
++ 
++ 
++         // Was the accessory created?
++@@ -146,7 +146,7 @@ class AccessoriesController extends Controller
++         $accessory->qty                     = request('qty');
++         $accessory->supplier_id             = request('supplier_id');
++ 
++-        $accessory = $request->handleImages($accessory,600, public_path().'/uploads/accessories');
+++        $accessory = $request->handleImages($accessory,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/accessories');
++ 
++ 
++         // Was the accessory updated?
++diff --git a/app/Http/Controllers/Api/AssetModelsController.php b/app/Http/Controllers/Api/AssetModelsController.php
++index 08a2cd68d..e601896b4 100644
++--- a/app/Http/Controllers/Api/AssetModelsController.php
+++++ b/app/Http/Controllers/Api/AssetModelsController.php
++@@ -180,7 +180,7 @@ class AssetModelsController extends Controller
++ 
++         if ($assetmodel->image) {
++             try  {
++-                unlink(public_path().'/uploads/models/'.$assetmodel->image);
+++                unlink(getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/models/' . $assetmodel->image);
++             } catch (\Exception $e) {
++                 \Log::info($e);
++             }
++diff --git a/app/Http/Controllers/AssetModelsController.php b/app/Http/Controllers/AssetModelsController.php
++index 7c3531e47..0156b7f30 100755
++--- a/app/Http/Controllers/AssetModelsController.php
+++++ b/app/Http/Controllers/AssetModelsController.php
++@@ -90,7 +90,7 @@ class AssetModelsController extends Controller
++             $model->fieldset_id = e($request->input('custom_fieldset'));
++         }
++ 
++-        $model = $request->handleImages($model,600, public_path().'/uploads/models');
+++        $model = $request->handleImages($model,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/models');
++ 
++             // Was it created?
++         if ($model->save()) {
++@@ -166,7 +166,7 @@ class AssetModelsController extends Controller
++             }
++         }
++ 
++-        $model = $request->handleImages($model,600, public_path().'/uploads/models');
+++        $model = $request->handleImages($model,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/models');
++ 
++         if ($model->save()) {
++             return redirect()->route("models.index")->with('success', trans('admin/models/message.update.success'));
++@@ -198,7 +198,7 @@ class AssetModelsController extends Controller
++ 
++         if ($model->image) {
++             try  {
++-                unlink(public_path().'/uploads/models/'.$model->image);
+++                unlink(getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/models/'.$model->image);
++             } catch (\Exception $e) {
++                 \Log::info($e);
++             }
++@@ -388,7 +388,7 @@ class AssetModelsController extends Controller
++         }
++ 
++ 
++-        
+++
++         if (count($update_array) > 0) {
++             AssetModel::whereIn('id', $models_raw_array)->update($update_array);
++             return redirect()->route('models.index')
++diff --git a/app/Http/Controllers/AssetsController.php b/app/Http/Controllers/AssetsController.php
++index fe8c2b4d0..261ae7d93 100755
++--- a/app/Http/Controllers/AssetsController.php
+++++ b/app/Http/Controllers/AssetsController.php
++@@ -156,12 +156,12 @@ class AssetsController extends Controller
++ 
++             $file_name = str_random(25).".".$extension;
++ 
++-            $directory= public_path('uploads/assets/');
+++            $directory= getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/assets/';
++             // Check if the uploads directory exists.  If not, try to create it.
++             if (!file_exists($directory)) {
++                 mkdir($directory, 0755, true);
++             }
++-            $path = public_path('uploads/assets/'.$file_name);
+++            $path = getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/assets/' . $file_name;
++             try {
++                 Image::make($image)->resize(800, 800, function ($constraint) {
++                     $constraint->aspectRatio();
++@@ -323,7 +323,7 @@ class AssetsController extends Controller
++ 
++         if ($request->filled('image_delete')) {
++             try {
++-                unlink(public_path().'/uploads/assets/'.$asset->image);
+++                unlink(getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/assets/' . $asset->image);
++                 $asset->image = '';
++             } catch (\Exception $e) {
++                 \Log::info($e);
++@@ -350,14 +350,14 @@ class AssetsController extends Controller
++             $extension = substr($header, strpos($header, '/')+1);
++             $image = substr($image, strpos($image, ',')+1);
++ 
++-            $directory= public_path('uploads/assets/');
+++            $directory= getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/assets/';
++             // Check if the uploads directory exists.  If not, try to create it.
++             if (!file_exists($directory)) {
++                 mkdir($directory, 0755, true);
++             }
++ 
++             $file_name = str_random(25).".".$extension;
++-            $path = public_path('uploads/assets/'.$file_name);
+++            $path = getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/assets/' . $file_name;
++             try {
++                 Image::make($image)->resize(800, 800, function ($constraint) {
++                     $constraint->aspectRatio();
++@@ -471,7 +471,7 @@ class AssetsController extends Controller
++             $asset = Asset::withTrashed()->find($assetId);
++             if ($asset) {
++                 $size = Helper::barcodeDimensions($settings->barcode_type);
++-                $qr_file = public_path().'/uploads/barcodes/qr-'.str_slug($asset->asset_tag).'-'.str_slug($asset->id).'.png';
+++                $qr_file = getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/barcodes/qr-' . str_slug($asset->asset_tag) . '-' . str_slug($asset->id) . '.png';
++ 
++                 if (isset($asset->id, $asset->asset_tag)) {
++                     if (file_exists($qr_file)) {
++@@ -502,7 +502,7 @@ class AssetsController extends Controller
++     {
++         $settings = Setting::getSettings();
++         $asset = Asset::find($assetId);
++-        $barcode_file = public_path().'/uploads/barcodes/'.str_slug($settings->alt_barcode).'-'.str_slug($asset->asset_tag).'.png';
+++        $barcode_file = getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/barcodes/' . str_slug($settings->alt_barcode) . '-' . str_slug($asset->asset_tag) . '.png';
++ 
++         if (isset($asset->id, $asset->asset_tag)) {
++             if (file_exists($barcode_file)) {
++diff --git a/app/Http/Controllers/CategoriesController.php b/app/Http/Controllers/CategoriesController.php
++index f57ec2b4c..9f5213df5 100755
++--- a/app/Http/Controllers/CategoriesController.php
+++++ b/app/Http/Controllers/CategoriesController.php
++@@ -83,7 +83,7 @@ class CategoriesController extends Controller
++         $category->checkin_email        = $request->input('checkin_email', '0');
++         $category->user_id              = Auth::id();
++ 
++-        $category = $request->handleImages($category,600, public_path().'/uploads/categories');
+++        $category = $request->handleImages($category,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/categories');
++ 
++         if ($category->save()) {
++             return redirect()->route('categories.index')->with('success', trans('admin/categories/message.create.success'));
++@@ -147,7 +147,7 @@ class CategoriesController extends Controller
++             $category->image = null;
++         }
++ 
++-        $category = $request->handleImages($category,600, public_path().'/uploads/categories');
+++        $category = $request->handleImages($category,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/categories');
++ 
++         if ($category->save()) {
++             // Redirect to the new category page
++diff --git a/app/Http/Controllers/CompaniesController.php b/app/Http/Controllers/CompaniesController.php
++index 637f11b1d..d94e0e0b7 100644
++--- a/app/Http/Controllers/CompaniesController.php
+++++ b/app/Http/Controllers/CompaniesController.php
++@@ -63,7 +63,7 @@ final class CompaniesController extends Controller
++         $company = new Company;
++         $company->name = $request->input('name');
++ 
++-        $company = $request->handleImages($company,600, public_path().'/uploads/companies');
+++        $company = $request->handleImages($company,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/companies');
++ 
++         if ($company->save()) {
++             return redirect()->route('companies.index')
++@@ -117,7 +117,7 @@ final class CompaniesController extends Controller
++             $company->image = null;
++         }
++ 
++-        $company = $request->handleImages($company,600, public_path().'/uploads/companies');
+++        $company = $request->handleImages($company,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/companies');
++ 
++ 
++         if ($company->save()) {
++diff --git a/app/Http/Controllers/ComponentsController.php b/app/Http/Controllers/ComponentsController.php
++index f4106b420..c2b0a068d 100644
++--- a/app/Http/Controllers/ComponentsController.php
+++++ b/app/Http/Controllers/ComponentsController.php
++@@ -91,7 +91,7 @@ class ComponentsController extends Controller
++         $component->user_id                = Auth::id();
++ 
++ 
++-        $component = $request->handleImages($component,600, public_path().'/uploads/components');
+++        $component = $request->handleImages($component,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/components');
++ 
++         if ($component->save()) {
++             return redirect()->route('components.index')->with('success', trans('admin/components/message.create.success'));
++@@ -155,7 +155,7 @@ class ComponentsController extends Controller
++         $component->purchase_cost          = request('purchase_cost');
++         $component->qty                    = Input::get('qty');
++ 
++-        $component = $request->handleImages($component,600, public_path().'/uploads/components');
+++        $component = $request->handleImages($component,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/components');
++ 
++         if ($component->save()) {
++             return redirect()->route('components.index')->with('success', trans('admin/components/message.update.success'));
++diff --git a/app/Http/Controllers/ConsumablesController.php b/app/Http/Controllers/ConsumablesController.php
++index afe36a6e4..41ac86a57 100644
++--- a/app/Http/Controllers/ConsumablesController.php
+++++ b/app/Http/Controllers/ConsumablesController.php
++@@ -87,7 +87,7 @@ class ConsumablesController extends Controller
++         $consumable->user_id                = Auth::id();
++ 
++ 
++-        $consumable = $request->handleImages($consumable,600, public_path().'/uploads/components');
+++        $consumable = $request->handleImages($consumable,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/components');
++ 
++ 
++         if ($consumable->save()) {
++@@ -153,7 +153,7 @@ class ConsumablesController extends Controller
++         if ($request->file('image')) {
++             $image = $request->file('image');
++             $file_name = str_random(25).".".$image->getClientOriginalExtension();
++-            $path = public_path('uploads/consumables/'.$file_name);
+++            $path = getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/consumables/'.$file_name;
++             Image::make($image->getRealPath())->resize(800, null, function ($constraint) {
++                 $constraint->aspectRatio();
++                 $constraint->upsize();
++diff --git a/app/Http/Controllers/DepartmentsController.php b/app/Http/Controllers/DepartmentsController.php
++index 965c98b4f..8a1c54473 100644
++--- a/app/Http/Controllers/DepartmentsController.php
+++++ b/app/Http/Controllers/DepartmentsController.php
++@@ -53,7 +53,7 @@ class DepartmentsController extends Controller
++         $department->user_id = Auth::user()->id;
++         $department->manager_id = ($request->filled('manager_id' ) ? $request->input('manager_id') : null);
++ 
++-        $department = $request->handleImages($department,600, public_path().'/uploads/departments');
+++        $department = $request->handleImages($department,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/departments');
++ 
++         if ($department->save()) {
++             return redirect()->route("departments.index")->with('success', trans('admin/departments/message.create.success'));
++@@ -155,7 +155,7 @@ class DepartmentsController extends Controller
++         $department->fill($request->all());
++         $department->manager_id = ($request->filled('manager_id' ) ? $request->input('manager_id') : null);
++ 
++-        $department = $request->handleImages($department,600, public_path().'/uploads/departments');
+++        $department = $request->handleImages($department,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/departments');
++ 
++         if ($department->save()) {
++             return redirect()->route("departments.index")->with('success', trans('admin/departments/message.update.success'));
++diff --git a/app/Http/Controllers/LocationsController.php b/app/Http/Controllers/LocationsController.php
++index d31b8a13b..81e46b16e 100755
++--- a/app/Http/Controllers/LocationsController.php
+++++ b/app/Http/Controllers/LocationsController.php
++@@ -88,7 +88,7 @@ class LocationsController extends Controller
++         $location->manager_id       = $request->input('manager_id');
++         $location->user_id          = Auth::id();
++ 
++-        $location = $request->handleImages($location,600, public_path().'/uploads/locations');
+++        $location = $request->handleImages($location,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/locations');
++ 
++         if ($location->save()) {
++             return redirect()->route("locations.index")->with('success', trans('admin/locations/message.create.success'));
++@@ -153,7 +153,7 @@ class LocationsController extends Controller
++         $location->zip          = $request->input('zip');
++         $location->ldap_ou      = $request->input('ldap_ou');
++         $location->manager_id   = $request->input('manager_id');
++-        $location = $request->handleImages($location,600, public_path().'/uploads/locations');
+++        $location = $request->handleImages($location,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/locations');
++ 
++ 
++         if ($location->save()) {
++diff --git a/app/Http/Controllers/ManufacturersController.php b/app/Http/Controllers/ManufacturersController.php
++index fdcfe6903..07d6667b2 100755
++--- a/app/Http/Controllers/ManufacturersController.php
+++++ b/app/Http/Controllers/ManufacturersController.php
++@@ -75,7 +75,7 @@ class ManufacturersController extends Controller
++         $manufacturer->support_url     = $request->input('support_url');
++         $manufacturer->support_phone    = $request->input('support_phone');
++         $manufacturer->support_email    = $request->input('support_email');
++-        $manufacturer = $request->handleImages($manufacturer,600, public_path().'/uploads/manufacturers');
+++        $manufacturer = $request->handleImages($manufacturer,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/manufacturers');
++ 
++ 
++ 
++@@ -131,13 +131,13 @@ class ManufacturersController extends Controller
++         $manufacturer->support_url     = $request->input('support_url');
++         $manufacturer->support_phone    = $request->input('support_phone');
++         $manufacturer->support_email    = $request->input('support_email');
++-        
+++
++         // Set the model's image property to null if the image is being deleted
++         if ($request->input('image_delete') == 1) {
++             $manufacturer->image = null;
++         }
++ 
++-        $manufacturer = $request->handleImages($manufacturer,600, public_path().'/uploads/manufacturers');
+++        $manufacturer = $request->handleImages($manufacturer,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/manufacturers');
++ 
++ 
++ 
++@@ -171,7 +171,7 @@ class ManufacturersController extends Controller
++ 
++         if ($manufacturer->image) {
++             try  {
++-                unlink(public_path().'/uploads/manufacturers/'.$manufacturer->image);
+++                unlink(getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/manufacturers/'.$manufacturer->image);
++             } catch (\Exception $e) {
++                 \Log::info($e);
++             }
++@@ -234,7 +234,7 @@ class ManufacturersController extends Controller
++ 
++     }
++ 
++-   
+++
++ 
++ 
++ }
++diff --git a/app/Http/Controllers/ProfileController.php b/app/Http/Controllers/ProfileController.php
++index a255aa34b..488da26d8 100755
++--- a/app/Http/Controllers/ProfileController.php
+++++ b/app/Http/Controllers/ProfileController.php
++@@ -68,7 +68,7 @@ class ProfileController extends Controller
++         if (Input::file('avatar')) {
++             $image = Input::file('avatar');
++             $file_name = str_slug($user->first_name."-".$user->last_name).".".$image->getClientOriginalExtension();
++-            $path = public_path('uploads/avatars/'.$file_name);
+++            $path = getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/avatars/' .$file_name;
++             Image::make($image->getRealPath())->resize(84, 84)->save($path);
++             $user->avatar = $file_name;
++         }
++diff --git a/app/Http/Controllers/SettingsController.php b/app/Http/Controllers/SettingsController.php
++index 7eecd5476..24b2e36ac 100755
++--- a/app/Http/Controllers/SettingsController.php
+++++ b/app/Http/Controllers/SettingsController.php
++@@ -425,7 +425,7 @@ class SettingsController extends Controller
++             if (!config('app.lock_passwords')) {
++                 $image = $request->file('image');
++                 $file_name = "logo.".$image->getClientOriginalExtension();
++-                $path = public_path('uploads');
+++                $path = getenv('SNIPEIT_PUBLIC_UPLOADS_DIR');
++                 if ($image->getClientOriginalExtension()!='svg') {
++ 
++                     Image::make($image->getRealPath())->resize(null, 150, function ($constraint) {
++diff --git a/app/Http/Controllers/SuppliersController.php b/app/Http/Controllers/SuppliersController.php
++index bc7934abc..da5d86e31 100755
++--- a/app/Http/Controllers/SuppliersController.php
+++++ b/app/Http/Controllers/SuppliersController.php
++@@ -78,7 +78,7 @@ class SuppliersController extends Controller
++         $supplier->notes                = request('notes');
++         $supplier->url                  = $supplier->addhttp(request('url'));
++         $supplier->user_id              = Auth::id();
++-        $supplier = $request->handleImages($supplier,600, public_path().'/uploads/suppliers');
+++        $supplier = $request->handleImages($supplier,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/suppliers');
++ 
++ 
++         if ($supplier->save()) {
++@@ -136,7 +136,7 @@ class SuppliersController extends Controller
++         $supplier->email                = request('email');
++         $supplier->url                  = $supplier->addhttp(request('url'));
++         $supplier->notes                = request('notes');
++-        $supplier = $request->handleImages($supplier,600, public_path().'/uploads/suppliers');
+++        $supplier = $request->handleImages($supplier,600, getenv('SNIPEIT_PUBLIC_UPLOADS_DIR').'/suppliers');
++ 
++         if ($supplier->save()) {
++             return redirect()->route('suppliers.index')->with('success', trans('admin/suppliers/message.update.success'));
++diff --git a/app/Providers/SettingsServiceProvider.php b/app/Providers/SettingsServiceProvider.php
++index 7577b94f5..e64db8bb0 100644
++--- a/app/Providers/SettingsServiceProvider.php
+++++ b/app/Providers/SettingsServiceProvider.php
++@@ -41,7 +41,7 @@ class SettingsServiceProvider extends ServiceProvider
++          */
++         // Model paths and URLs
++         \App::singleton('models_upload_path', function(){
++-            return public_path('/uploads/models/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/models/';
++         });
++ 
++         \App::singleton('models_upload_url', function(){
++@@ -50,7 +50,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Categories
++         \App::singleton('categories_upload_path', function(){
++-            return public_path('/uploads/categories/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/categories/';
++         });
++ 
++         \App::singleton('categories_upload_url', function(){
++@@ -59,7 +59,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Locations
++         \App::singleton('locations_upload_path', function(){
++-            return public_path('/uploads/locations/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/locations/';
++         });
++ 
++         \App::singleton('locations_upload_url', function(){
++@@ -68,7 +68,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Users
++         \App::singleton('users_upload_path', function(){
++-            return public_path('/uploads/users/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/users/';
++         });
++ 
++         \App::singleton('users_upload_url', function(){
++@@ -77,7 +77,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Manufacturers
++         \App::singleton('manufacturers_upload_path', function(){
++-            return public_path('/uploads/manufacturers/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/manufacturers/';
++         });
++ 
++         \App::singleton('manufacturers_upload_url', function(){
++@@ -86,7 +86,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Suppliers
++         \App::singleton('suppliers_upload_path', function(){
++-            return public_path('/uploads/suppliers/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/suppliers/';
++         });
++ 
++         \App::singleton('suppliers_upload_url', function(){
++@@ -95,7 +95,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Departments
++         \App::singleton('departments_upload_path', function(){
++-            return public_path('/uploads/departments/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/departments/';
++         });
++ 
++         \App::singleton('departments_upload_url', function(){
++@@ -104,7 +104,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Company paths and URLs
++         \App::singleton('companies_upload_path', function(){
++-            return public_path('/uploads/companies/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/companies/';
++         });
++ 
++         \App::singleton('companies_upload_url', function(){
++@@ -113,7 +113,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Accessories paths and URLs
++         \App::singleton('accessories_upload_path', function(){
++-            return public_path('/uploads/accessories/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/accessories/';
++         });
++ 
++         \App::singleton('accessories_upload_url', function(){
++@@ -122,7 +122,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Consumables paths and URLs
++         \App::singleton('consumables_upload_path', function(){
++-            return public_path('/uploads/consumables/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/consumables/';
++         });
++ 
++         \App::singleton('consumables_upload_url', function(){
++@@ -132,7 +132,7 @@ class SettingsServiceProvider extends ServiceProvider
++ 
++         // Components paths and URLs
++         \App::singleton('components_upload_path', function(){
++-            return public_path('/uploads/components/');
+++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/components/';
++         });
++ 
++         \App::singleton('components_upload_url', function(){
+diff --git a/pkgs/servers/web-apps/snipe-it/02-display-framework-errors.patch b/pkgs/servers/web-apps/snipe-it/02-display-framework-errors.patch
+new file mode 100644
+index 000000000000..0e593ee7f7c1
+--- /dev/null
++++ b/pkgs/servers/web-apps/snipe-it/02-display-framework-errors.patch
+@@ -0,0 +1,19 @@
++diff --git a/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php b/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php
++index 04f0e4a..2a99071 100644
++--- a/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php
+++++ b/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php
++@@ -115,10 +115,14 @@ class Kernel implements KernelContract
 +
-+{ name ? "composer-deps", hash, hashAlgo, ... } @ args:
-+stdenv.mkDerivation ({
-+  name = "${name}-vendor";
-+  buildInputs = [ jq ];
-+  nativeBuildInputs = [ composer git ];
++             $response = $this->sendRequestThroughRouter($request);
++         } catch (Exception $e) {
+++            die("{$e->getMessage()} {$e->getTraceAsString()}");
+++
++             $this->reportException($e);
 +
-+  phases = [ "unpackPhase" "patchPhase" "installPhase" ];
++             $response = $this->renderException($request, $e);
++         } catch (Throwable $e) {
+++            die("{$e->getMessage()} {$e->getTraceAsString()}");
+++
++             $this->reportException($e = new FatalThrowableError($e));
++
++             $response = $this->renderException($request, $e);
+diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
+new file mode 100644
+index 000000000000..00bac3087075
+--- /dev/null
++++ b/pkgs/servers/web-apps/snipe-it/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv
++, fetchFromGitHub
++, buildComposerPackage
++  # If Laravel fails to bootstrap the application, then it fails with a cryptic
++  # "class Log not found" error, which could be due to a syntax error in the configuration,
++  # failed database connection, PHP syntax error or any number of other things - swapping this
++  # value prints the actual exception to the browser.
++, revealLaravelError ? false,
++}:
++
++buildComposerPackage rec {
++  pname = "snipe-it";
++  version = "4.8.0";
++
++  src = fetchFromGitHub {
++    owner = "snipe";
++    repo = "${pname}";
++    rev = "v${version}";
++    sha256 = "1r00g5pf428zc501jw1bcjg9w73m41mq510r8an38ad3x51w8nxf";
++  };
++
++  composerHash = "0zrlqgg8dgb18qnvl2jhl38pllcqhzrjhib9m8h0b5n0ia5dip7q";
++
++  patches = [
++    ./00-laravel-env.patch
++    ./01-snipeit-public-upload-env.patch
++  ] ++ stdenv.lib.optional revealLaravelError [
++    ./02-display-framework-errors.patch
++  ];
 +
 +  installPhase = ''
-+    if [[ ! -f composer.lock ]]; then
-+        echo
-+        echo "ERROR: The composer.lock file doesn't exist"
-+        echo
-+        echo "composer.lock is needed to make sure that composerSha256 doesn't change"
-+        echo "when the registry is updated."
-+        echo
-+
-+        exit 1
-+    fi
-+
-+    # Various composer configuration options need to be set to ensure reproducibility.
-+    #
-+    # - `autoloader-suffix` is used in the generated Composer autoloader, if this isn't set then it
-+    #   will be randomly generated.
-+    # - `github-protocols` forces HTTPS to be used when downloading from GitHub - this avoids
-+    #   clones happening with SSH and trying to authenticate with a public key.
-+    # - `preferred-install` forces cloning over zip downloads, which can fail due to rate limiting.
-+    #   When zip downloads fail, cloning happens as a fallback, and that can cause
-+    #   irreproducibility.
-+    cat <<EOF >filter
-+      .config."autoloader-suffix" = "nixfetchcomposer" |
-+      .config."github-protocols" = ["https"] |
-+      .config."preferred-install" = "source"
-+    EOF
-+
-+    # Apply filter to `composer.json`.
-+    jq -f filter composer.json > composer.json.tmp
-+    mv composer.json.tmp composer.json
-+
-+    # Cannot use `COMPOSER_VENDOR_DIR` to install directly to `$out`, some packages use Composer
-+    # events (`post-update`, `post-autoload-dump`, etc.) to require files relative to `vendor-dir`
-+    # (which they request from `getComposer()->getConfig()->get(..)`) - unfortunately, this appears
-+    # to return the default vendor path, not `COMPOSER_VENDOR_DIR`, so the file that they are
-+    # looking for isn't found.
-+    composer install -o
-+
-+    # Remove the `.git` folder in each dependency directory, these aren't reproducible or required.
-+    find vendor/ -name .git -type d -print0 | xargs -0 rm -r --
-+
-+    mv vendor/ $out/
++    mkdir $out
++    cp -r * $out/
 +  '';
 +
-+  GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+
-+  outputHashAlgo = hashAlgo;
-+  outputHashMode = "recursive";
-+  outputHash = hash;
-+
-+  impureEnvVars = stdenv.lib.fetchers.proxyImpureEnvVars;
-+  preferLocalBuild = true;
-+} // (builtins.removeAttrs args [ "name" "hash" "hashAlgo" ]))
++  meta = with stdenv.lib; {
++    description = "A free open source IT asset/license management system";
++    license = licenses.agpl3;
++    homepage = "https://snipeitapp.com/";
++    platforms = platforms.all;
++    maintainers = with maintainers; [ davidtwco ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 17bd3fc93ef3..b4cb0d7801bd 100644
+index b4cb0d7801bd..3e6ffdf0ad79 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -370,6 +370,11 @@ in
+@@ -2124,6 +2124,8 @@ in
  
-   fetchzip = callPackage ../build-support/fetchzip { };
+   snipes = callPackage ../games/snipes { };
  
-+  fetchComposer = callPackage ../build-support/composer/fetchcomposer.nix {
-+    inherit (phpPackages) composer;
-+  };
-+  buildComposerPackage = callPackage ../build-support/composer { };
++  snipe-it = callPackage ../servers/web-apps/snipe-it { };
 +
-   fetchCrate = callPackage ../build-support/rust/fetchcrate.nix { };
+   snippetpixie = callPackage ../tools/text/snippetpixie { };
  
-   fetchFromGitHub = callPackage ../build-support/fetchgithub {};
+   socklog = callPackage ../tools/system/socklog { };
