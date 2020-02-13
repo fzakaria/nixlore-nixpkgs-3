@@ -1,44 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] iwd: drop tmpfiles snippet, services use StateDirectory already
-Date: Thu, 13 Feb 2020 01:15:00 +0000
-Message-ID: <79961.patch.ac8a92543bab@nixpkgs.nixlore.dev>
-In-Reply-To: <79961@nixpkgs.nixlore.dev>
-References: <79961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.mplayer-spot: add runtime dependency on mplayer
+Date: Thu, 13 Feb 2020 01:25:33 +0000
+Message-ID: <79962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79961/commits/ac8a92543babf3cc9c500a69d37905d286be261f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79962
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally added in [1], and iwd added StateDirectory to its services
-in [2] -- 4 days later.
+###### Motivation for this change
 
-("StateDirectory wasn't used when tmpfile snippet was added to NixOS")
-(nevermind git -> release delay)
+[`mplayer-spot`](http://hackage.haskell.org/package/mplayer-spot) is a wrapper around `mplayer` adding functionality, so it needs a runtime dependency on `mplayer`.
 
-[1] 6e54e9253a28d1fe5c507b76ce45965c31ecab70
-[2] upstream iwd git rev: 71ae0bee9c6320dae0083ed8c1700bc8fff1defb
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/iwd.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-index 839fa48d9a42..6be67a8b96f4 100644
---- a/nixos/modules/services/networking/iwd.nix
-+++ b/nixos/modules/services/networking/iwd.nix
-@@ -23,12 +23,7 @@ in {
-     systemd.packages = [ pkgs.iwd ];
- 
-     systemd.services.iwd.wantedBy = [ "multi-user.target" ];
--
--    systemd.tmpfiles.rules = [
--      "d /var/lib/iwd 0700 root root -"
--      "d /var/lib/ead 0700 root root -"
--    ];
-   };
- 
--  meta.maintainers = with lib.maintainers; [ mic92 ];
-+  meta.maintainers = with lib.maintainers; [ mic92 dtzWill ];
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/79962
+base-commit: 9237cf32122f8deb36f97bccde8ad98de6cb83b8
