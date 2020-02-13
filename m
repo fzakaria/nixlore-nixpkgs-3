@@ -1,45 +1,39 @@
-From: "Frank Doepper" <fd@taz.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] zfs: fix PATH for zpool.d scripts
-Date: Thu, 13 Feb 2020 11:15:57 +0000
-Message-ID: <80008.patch.502654d37dc3@nixpkgs.nixlore.dev>
-In-Reply-To: <80008@nixpkgs.nixlore.dev>
-References: <80008@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] wolfssl: 4.2.0 -> 4.3.0
+Date: Thu, 13 Feb 2020 11:15:58 +0000
+Message-ID: <80007.patch.c16dd6d9ce56@nixpkgs.nixlore.dev>
+In-Reply-To: <80007@nixpkgs.nixlore.dev>
+References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80008/commits/502654d37dc30719376de161360b0520bde6fdad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/c16dd6d9ce56a7fa2e6047942023da32a0c24499
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 17f76a906ef15f7f62986741c7c494d997363719)
+(cherry picked from commit 0d9600f2df53e72badaf6072a30aaa12a1788f3c)
 ---
- pkgs/os-specific/linux/zfs/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/wolfssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 985faa519510..ae72aad6c077 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -7,6 +7,7 @@
- , libtirpc
- , nfs-utils
- , gawk, gnugrep, gnused, systemd
-+, smartmontools, sysstat, sudo
+diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+index 1bad9c5eb2a6..438b40d91404 100644
+--- a/pkgs/development/libraries/wolfssl/default.nix
++++ b/pkgs/development/libraries/wolfssl/default.nix
+@@ -2,13 +2,13 @@
  
- # Kernel dependencies
- , kernel ? null
-@@ -131,6 +132,13 @@ let
-         (cd $out/share/bash-completion/completions; ln -s zfs zpool)
-       '';
+ stdenv.mkDerivation rec {
+   pname = "wolfssl";
+-  version = "4.2.0";
++  version = "4.3.0";
  
-+      postFixup = ''
-+        path="PATH=${makeBinPath [ coreutils gawk gnused gnugrep utillinux smartmontools sysstat sudo ]}"
-+        for i in $out/libexec/zfs/zpool.d/*; do
-+          sed -i "2i$path" $i
-+        done
-+      '';
-+
-       outputs = [ "out" ] ++ optionals buildUser [ "lib" "dev" ];
+   src = fetchFromGitHub {
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     rev = "v${version}-stable";
+-    sha256 = "16s7jx2brgii6jbpmr30ggkc7rrf388jl26g357sm7ggwliiwask";
++    sha256 = "1gd613k4qh9yhl0d8yh0flqn2cvm9qb5pp2p0khk31b1fh1p4vin";
+   };
  
-       meta = {
+   configureFlags = [ "--enable-all" ];
