@@ -1,167 +1,30 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: fix build w/glibc-2.30
-Date: Thu, 13 Feb 2020 21:38:41 +0000
-Message-ID: <80050.c585984307@nixpkgs.nixlore.dev>
-In-Reply-To: <80050@nixpkgs.nixlore.dev>
-References: <80050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3d: unbreak via stdenv -> gcc8Stdenv
+Date: Thu, 13 Feb 2020 21:43:18 +0000
+Message-ID: <80046.r358572768@nixpkgs.nixlore.dev>
+In-Reply-To: <80046@nixpkgs.nixlore.dev>
+References: <80046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80050#issuecomment-585984307
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80046#pullrequestreview-358572768
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit late probably, but:
+Changes requested.
 
-Result of `nix-review pr 80050` [1](https://github.com/Mic92/nix-review)
-
-  14 package failed to build:
-- dotnetPackages.FSharpAutoComplete (keepass-keepassrpc)
-  - dotnetPackages.FSharpCompilerService (keepass-keepassrpc)
-  - foundationdb51 (keepass-keepassrpc)
-  - foundationdb52 (keepass-keepassrpc)
-  - foundationdb60 (keepass-keepassrpc)
-  - python27Packages.foundationdb51 (keepass-keepassrpc)
-  - python27Packages.foundationdb52 (keepass-keepassrpc)
-  - python27Packages.foundationdb60 (keepass-keepassrpc)
-  - python37Packages.foundationdb51 (keepass-keepassrpc)
-  - python37Packages.foundationdb52 (keepass-keepassrpc)
-  - python37Packages.foundationdb60 (keepass-keepassrpc)
-  - python38Packages.foundationdb51 (keepass-keepassrpc)
-  - python38Packages.foundationdb52 (keepass-keepassrpc)
-  - python38Packages.foundationdb60 (keepass-keepassrpc)
-
-  128 package were built:
-- avrdudess (keepass-keepassrpc)
-  - bless (keepass-keepassrpc)
-  - boogie (keepass-keepassrpc)
-  - ckan (keepass-keepassrpc)
-  - convchain (keepass-keepassrpc)
-  - dafny (keepass-keepassrpc)
-  - dbus-sharp-1_0 (keepass-keepassrpc)
-  - dbus-sharp-2_0 (keepass-keepassrpc)
-  - dbus-sharp-glib-1_0 (keepass-keepassrpc)
-  - dbus-sharp-glib-2_0 (keepass-keepassrpc)
-  - dotnetPackages.Autofac (keepass-keepassrpc)
-  - dotnetPackages.Deedle (keepass-keepassrpc)
-  - dotnetPackages.ExcelDna (keepass-keepassrpc)
-  - dotnetPackages.ExcelDnaRegistration (keepass-keepassrpc)
-  - dotnetPackages.FSharpCompilerCodeDom (keepass-keepassrpc)
-  - dotnetPackages.FSharpCompilerTools (keepass-keepassrpc)
-  - dotnetPackages.FSharpCore302 (keepass-keepassrpc)
-  - dotnetPackages.FSharpCore3125 (keepass-keepassrpc)
-  - dotnetPackages.FSharpCore4001 (keepass-keepassrpc)
-  - dotnetPackages.FSharpCore4117 (keepass-keepassrpc)
-  - dotnetPackages.FSharpData (keepass-keepassrpc)
-  - dotnetPackages.FSharpData225 (keepass-keepassrpc)
-  - dotnetPackages.FSharpDataSQLProvider (keepass-keepassrpc)
-  - dotnetPackages.FSharpFormatting (keepass-keepassrpc)
-  - dotnetPackages.Fake (keepass-keepassrpc)
-  - dotnetPackages.Fantomas (keepass-keepassrpc)
-  - dotnetPackages.FsCheck (keepass-keepassrpc)
-  - dotnetPackages.FsCheck262 (keepass-keepassrpc)
-  - dotnetPackages.FsCheckNunit (keepass-keepassrpc)
-  - dotnetPackages.FsLexYacc (keepass-keepassrpc)
-  - dotnetPackages.FsLexYacc706 (keepass-keepassrpc)
-  - dotnetPackages.FsLexYaccRuntime (keepass-keepassrpc)
-  - dotnetPackages.FsPickler (keepass-keepassrpc)
-  - dotnetPackages.FsUnit (keepass-keepassrpc)
-  - dotnetPackages.FuzzyLogicLibrary (keepass-keepassrpc)
-  - dotnetPackages.GitVersionTree (keepass-keepassrpc)
-  - dotnetPackages.MathNetNumerics (keepass-keepassrpc)
-  - dotnetPackages.MaxMindDb (keepass-keepassrpc)
-  - dotnetPackages.MaxMindGeoIP2 (keepass-keepassrpc)
-  - dotnetPackages.MicrosoftDiaSymReader (keepass-keepassrpc)
-  - dotnetPackages.MicrosoftDiaSymReaderPortablePdb (keepass-keepassrpc)
-  - dotnetPackages.MonoAddins (keepass-keepassrpc)
-  - dotnetPackages.MonoNat (keepass-keepassrpc)
-  - dotnetPackages.NDeskOptions (keepass-keepassrpc)
-  - dotnetPackages.NUnit (keepass-keepassrpc)
-  - dotnetPackages.NUnit3 (keepass-keepassrpc)
-  - dotnetPackages.NUnit350 (keepass-keepassrpc)
-  - dotnetPackages.NUnitConsole (keepass-keepassrpc)
-  - dotnetPackages.NUnitRunners (keepass-keepassrpc)
-  - dotnetPackages.NewtonsoftJson (keepass-keepassrpc)
-  - dotnetPackages.Nuget (keepass-keepassrpc)
-  - dotnetPackages.OpenNAT (keepass-keepassrpc)
-  - dotnetPackages.Paket (keepass-keepassrpc)
-  - dotnetPackages.Projekt (keepass-keepassrpc)
-  - dotnetPackages.RestSharp (keepass-keepassrpc)
-  - dotnetPackages.SharpFont (keepass-keepassrpc)
-  - dotnetPackages.SharpZipLib (keepass-keepassrpc)
-  - dotnetPackages.SmartIrc4net (keepass-keepassrpc)
-  - dotnetPackages.StyleCopMSBuild (keepass-keepassrpc)
-  - dotnetPackages.StyleCopPlusMSBuild (keepass-keepassrpc)
-  - dotnetPackages.Suave (keepass-keepassrpc)
-  - dotnetPackages.SystemCollectionsImmutable (keepass-keepassrpc)
-  - dotnetPackages.SystemCollectionsImmutable131 (keepass-keepassrpc)
-  - dotnetPackages.SystemReflectionMetadata (keepass-keepassrpc)
-  - dotnetPackages.SystemValueTuple (keepass-keepassrpc)
-  - dotnetPackages.UnionArgParser (keepass-keepassrpc)
-  - dotnetbuildhelpers (keepass-keepassrpc)
-  - duplicati (keepass-keepassrpc)
-  - eventstore (keepass-keepassrpc)
-  - foundationdb (keepass-keepassrpc)
-  - fsharp (keepass-keepassrpc)
-  - fsharp41 (keepass-keepassrpc)
-  - gio-sharp (keepass-keepassrpc)
-  - gnome-sharp (keepass-keepassrpc)
-  - gtk-sharp-2_0 (keepass-keepassrpc)
-  - gtk-sharp-beans (keepass-keepassrpc)
-  - haxePackages.hxcs (keepass-keepassrpc)
-  - hyena (keepass-keepassrpc)
-  - keepass (keepass-keepassrpc)
-  - keepass-keeagent (keepass-keepassrpc)
-  - keepass-keefox (keepass-keepassrpc)
-  - keepass-keepasshttp (keepass-keepassrpc)
-  - keepass-otpkeyprov (keepass-keepassrpc)
-  - kodiPlugins.steam-launcher (keepass-keepassrpc)
-  - lidarr (keepass-keepassrpc)
-  - linux-steam-integration (keepass-keepassrpc)
-  - lutris (keepass-keepassrpc)
-  - midisheetmusic (keepass-keepassrpc)
-  - mono (keepass-keepassrpc)
-  - mono-addins (keepass-keepassrpc)
-  - mono4 (keepass-keepassrpc)
-  - mono6 (keepass-keepassrpc)
-  - msbuild (keepass-keepassrpc)
-  - omnisharp-roslyn (keepass-keepassrpc)
-  - openra (keepass-keepassrpc)
-  - openraPackages.engines.bleed (keepass-keepassrpc)
-  - openraPackages.engines.playtest (keepass-keepassrpc)
-  - openraPackages.mods.ca (keepass-keepassrpc)
-  - openraPackages.mods.d2 (keepass-keepassrpc)
-  - openraPackages.mods.dr (keepass-keepassrpc)
-  - openraPackages.mods.gen (keepass-keepassrpc)
-  - openraPackages.mods.kknd (keepass-keepassrpc)
-  - openraPackages.mods.mw (keepass-keepassrpc)
-  - openraPackages.mods.ra2 (keepass-keepassrpc)
-  - openraPackages.mods.raclassic (keepass-keepassrpc)
-  - openraPackages.mods.rv (keepass-keepassrpc)
-  - openraPackages.mods.sp (keepass-keepassrpc)
-  - openraPackages.mods.ss (keepass-keepassrpc)
-  - openraPackages.mods.ura (keepass-keepassrpc)
-  - openraPackages.mods.yr (keepass-keepassrpc)
-  - pash (keepass-keepassrpc)
-  - pdfmod (keepass-keepassrpc)
-  - pinta (keepass-keepassrpc)
-  - python27Packages.foundationdb61 (keepass-keepassrpc)
-  - python37Packages.foundationdb61 (keepass-keepassrpc)
-  - python38Packages.foundationdb61 (keepass-keepassrpc)
-  - radarr (keepass-keepassrpc)
-  - scallion (keepass-keepassrpc)
-  - sonarr (keepass-keepassrpc)
-  - steam (keepass-keepassrpc)
-  - steam-run (keepass-keepassrpc)
-  - steam-run-native (keepass-keepassrpc)
-  - steamcmd (keepass-keepassrpc)
-  - supertux-editor (keepass-keepassrpc)
-  - syntex (keepass-keepassrpc)
-  - taglib-sharp (keepass-keepassrpc)
-  - tomboy (keepass-keepassrpc)
-  - wavefunctioncollapse (keepass-keepassrpc)
-
-`FoundationDB` errors are unrelated (c++ compilation failure) and `FSharpCompilerService` also probably unrelated. The rest of the failures depends on these two.
-
-[logs of FSharpCompilerService](https://gist.github.com/minijackson/6eb8cd766ec3e49e88cd379306c13768)
+Can you mark this as broken on aarch64-linux?
+AFAICT, it's never built there https://hydra.nixos.org/job/nixpkgs/trunk/c3d.aarch64-linux/all.
+```
+meta = {
+  ...
+  broken = stdenv.isAarch64;
+};
+```
+A comment with the error would be cool too.
+```
+/build/git-3453f61/itkextras/OneDimensionalInPlaceAccumulateFilter.txx:311:10: fatal error: xmmintrin.h: No such file or directory
+ #include <xmmintrin.h>
+```
+^ it seems it can't find a header that's in gcc on that platform.
