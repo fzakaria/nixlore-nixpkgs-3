@@ -1,88 +1,42 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: run tests and show the proper version number
-Date: Thu, 13 Feb 2020 10:19:52 +0000
-Message-ID: <80004.patch.ee027c128bea@nixpkgs.nixlore.dev>
-In-Reply-To: <80004@nixpkgs.nixlore.dev>
-References: <80004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zoom-us: fix launch
+Date: Thu, 13 Feb 2020 10:24:09 +0000
+Message-ID: <80005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80004/commits/ee027c128beaa78c3e143f1422bb3b1d2ba758e8
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80005
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/crun/default.nix           | 52 +++++++++++++++----
- 1 file changed, 42 insertions(+), 10 deletions(-)
+Probably due to glibc update, ZoomLauncher became broken when v4l is present in
+LD_PRELOAD path. It can be fixed by a) removing ZoomLauncher from startup chain,
+so `zoom` is started directly or b) removing v4l from LD_PRELOAD.
 
-diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
-index f976ede79c46..224bee784cfa 100644
---- a/pkgs/applications/virtualization/crun/default.nix
-+++ b/pkgs/applications/virtualization/crun/default.nix
-@@ -1,6 +1,36 @@
--{ stdenv, lib, fetchFromGitHub, autoreconfHook, go-md2man, pkgconfig
--, libcap, libseccomp, python3, systemd, yajl }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, autoreconfHook
-+, go-md2man
-+, pkgconfig
-+, libcap
-+, libseccomp
-+, python3
-+, systemd
-+, yajl
-+}:
- 
-+let
-+  # these tests require additional permissions
-+  disabledTests = [
-+    "test_capabilities.py"
-+    "test_cwd.py"
-+    "test_detach.py"
-+    "test_exec.py"
-+    "test_hooks.py"
-+    "test_hostname.py"
-+    "test_paths.py"
-+    "test_pid.py"
-+    "test_pid_file.py"
-+    "test_preserve_fds.py"
-+    "test_start.py"
-+    "test_uid_gid.py"
-+    "test_update.py"
-+    "tests_libcrun_utils"
-+  ];
-+
-+in
- stdenv.mkDerivation rec {
-   pname = "crun";
-   version = "0.12.1";
-@@ -19,16 +49,18 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  preBuild = ''
--    cat > git-version.h <<EOF
--    #ifndef GIT_VERSION
--    # define GIT_VERSION "nixpkgs-${version}"
--    #endif
--    EOF
-+  # we need this before autoreconfHook does its thing in order to initialize
-+  # config.h with the correct values
-+  postPatch = ''
-+    echo ${version} > .tarball-version
-+    echo '#define GIT_VERSION "${src.rev}"' > git-version.h
-+
-+    ${lib.concatMapStringsSep "\n" (e:
-+      "substituteInPlace Makefile.am --replace 'tests/${e}' ''"
-+    ) disabledTests}
-   '';
- 
--  # the tests require additional permissions
--  doCheck = false;
-+  doCheck = true;
- 
-   meta = with lib; {
-     description = "A fast and lightweight fully featured OCI runtime and C library for running containers";
+The reason v4l was added before was because my video was rotated upside down without it.
+Seem like nowadays this is fixed by Zoom itself, so I'm disabling it.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/79954
+
+Co-authored-by: @mmlb
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80005
+base-commit: 21b31c4e51b43c3ba7c30d09492e08e9cbdc875a
