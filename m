@@ -1,35 +1,31 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] dockerTools.exportImage: Make $out a tarball again
-Date: Thu, 13 Feb 2020 22:41:35 +0000
-Message-ID: <80068.patch.1a0edf135a30@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/docker-tools: check explicitly for file in exportImage
+Date: Thu, 13 Feb 2020 22:41:36 +0000
+Message-ID: <80068.patch.020e88bf7a46@nixpkgs.nixlore.dev>
 In-Reply-To: <80068@nixpkgs.nixlore.dev>
 References: <80068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068/commits/1a0edf135a3000a6af7200d4f2e4e344922f186d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068/commits/020e88bf7a46a089b94cc6ae962d5bada7233341
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/docker/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/tests/docker-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index edb8837015c8..47fd99c12f8e 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -287,6 +287,12 @@ rec {
-         echo "Packing raw image..."
-         tar -C mnt --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf $out/layer.tar .
-       '';
-+
-+      postUmount = ''
-+        mv $out/layer.tar .
-+        rm -rf $out
-+        mv layer.tar $out
-+      '';
-     };
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 1f0088d63fda..a3ab5826960e 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -381,7 +381,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
  
-   # Create an executable shell script which has the coreutils in its
+     with subtest("exportImage produces a valid tarball"):
+         docker.succeed(
+-            "tar -tf ${examples.exportBash} > /dev/null"
++            "tar -tf ${examples.exportBash} | grep '\./bin/bash' > /dev/null"
+         )
+   '';
+ })
