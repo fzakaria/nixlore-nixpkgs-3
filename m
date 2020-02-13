@@ -1,31 +1,76 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "Julien Dehos" <dehos@univ-littoral.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.bayesian-optimization: init at 1.0.1
-Date: Thu, 13 Feb 2020 12:41:46 +0000
-Message-ID: <80017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.bayesian-optimization: init at 1.0.1
+Date: Thu, 13 Feb 2020 12:41:47 +0000
+Message-ID: <80017.patch.c03b4b5e3ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <80017@nixpkgs.nixlore.dev>
+References: <80017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017/commits/c03b4b5e3ce2981409a2fdbde1c82b4fea17e948
 X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80017
-base-commit: 497c0a43a5982081f8310e9c0b7fcf91d33c0001
+ .../bayesian-optimization/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bayesian-optimization/default.nix
+
+diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
+new file mode 100644
+index 000000000000..1f1d33fe329e
+--- /dev/null
++++ b/pkgs/development/python-modules/bayesian-optimization/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, python
++, scikitlearn
++, scipy
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "bayesian-optimization";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "fmfn";
++    repo = "BayesianOptimization";
++    rev = "v${version}";
++    sha256 = "07sqymg6k5512k7wq4kbp7rsrkb4g90n0ck1f0b9s6glyfpcy4pq";
++  };
++
++  propagatedBuildInputs = [
++    scikitlearn
++    scipy
++  ];
++  
++  checkInputs = [ pytest ];
++  checkPhase = ''
++    pytest tests
++  '';
++
++  meta = with lib; {
++    description = "A Python implementation of global optimization with gaussian processes";
++    homepage = "https://github.com/fmfn/BayesianOptimization";
++    license = licenses.mit;
++    maintainers = [ maintainers.juliendehos ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02c6ef3cd265..2b61164bab7d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -484,6 +484,8 @@ in {
+ 
+   bashlex = callPackage ../development/python-modules/bashlex { };
+ 
++  bayesian-optimization = callPackage ../development/python-modules/bayesian-optimization { };
++
+   bayespy = callPackage ../development/python-modules/bayespy { };
+ 
+   beanstalkc = callPackage ../development/python-modules/beanstalkc { };
