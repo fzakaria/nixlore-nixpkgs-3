@@ -1,49 +1,34 @@
-From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pcmanfm typing to search broken
-Date: Thu, 13 Feb 2020 16:35:37 +0000
-Message-ID: <80030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nethack: 3.6.2 -> 3.6.5
+Date: Thu, 13 Feb 2020 16:36:37 +0000
+Message-ID: <80031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80030
-X-GitHub-Login: Soundtoxin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80031
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When focused in your pcmanfm window, typing some letters should focus the best matching file and continue cycling through selections as you type. It does not work this way on NixOS. Each new keypress is treated like a new search, starting over what was typed. I also occasionally get graphical glitching when I type, in the form of flashes that I can't quite screenshot.
+###### Motivation for this change
+[3.6.3 release notes](https://www.nethack.org/v363/release.html)
+[3.6.4 release notes](https://www.nethack.org/v364/release.html)
+[3.6.5 release notes](https://www.nethack.org/v365/release.html)
 
-**To Reproduce**
-Open up pcmanfm in a directory with multiple files and start typing one of their names.
+###### Things done
 
-**Expected behavior**
-If I have files "dab", "dabber", and "dob", typing d should go to "dab" because it's first alphabetically, but then if I type an o it should go to "dob", or if I type "dabb" it should go to "dabber".
-
-**Additional context**
-I am running Sway on Wayland. This bug did not seem to exist on Guix System, however I believe it has been a problem the whole time I've ran NixOS the last few months.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.98, NixOS, 20.03pre212208.8130f3c1c2b (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03pre212208.8130f3c1c2b"`
- - channels(brad): `"home-manager, nixos-20.03pre199897.471869c9185"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-**Notify maintainers**
-
-@ttuegel
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pcmanfm
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80030
+GitHub: https://github.com/NixOS/nixpkgs/pull/80031
+base-commit: 1ac4319bcc06cb4d20f996c96655ebdc18ea9ec1
