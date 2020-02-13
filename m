@@ -1,31 +1,36 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rxvt-unicode: fix typo in aliases.nix
-Date: Thu, 13 Feb 2020 08:44:55 +0000
-Message-ID: <79998.patch.72bdf27771cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/urxvtd: use new package name for rxvt-unicode
+Date: Thu, 13 Feb 2020 08:44:56 +0000
+Message-ID: <79998.patch.9290e6e7bab4@nixpkgs.nixlore.dev>
 In-Reply-To: <79998@nixpkgs.nixlore.dev>
 References: <79998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79998/commits/72bdf27771cde873090af3f303f5c1d7a485b0db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79998/commits/9290e6e7bab4fe27e0f2e9979565ce5f991bcc89
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/x11/urxvtd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4b4991cf9791..5baec5689f1a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -384,7 +384,7 @@ mapAliases ({
-   ruby_2_5_0 = throw "deprecated 2018-0213: use a newer version of ruby";
-   rubyPackages_2_4 = throw "deprecated 2019-12: use a newer version of rubyPackages instead";
-   rubygems = throw "deprecated 2016-03-02: rubygems is now bundled with ruby";
--  rxvt_unicode_with-plugins = rxvt-unicode; # added 2020-02-02
-+  rxvt_unicode-with-plugins = rxvt-unicode; # added 2020-02-02
-   rxvt_unicode = rxvt-unicode-unwrapped; # added 2020-02-02
-   urxvt_autocomplete_all_the_things = rxvt-unicode-plugins.autocomplete-all-the-things; # added 2020-02-02
-   urxvt_perl = rxvt-unicode-plugins.perl; # added 2020-02-02
+diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
+index 9bfcfa9b065d..867ac38a944f 100644
+--- a/nixos/modules/services/x11/urxvtd.nix
++++ b/nixos/modules/services/x11/urxvtd.nix
+@@ -18,10 +18,10 @@ in {
+     };
+ 
+     package = mkOption {
+-      default = pkgs.rxvt_unicode-with-plugins;
+-      defaultText = "pkgs.rxvt_unicode-with-plugins";
++      default = pkgs.rxvt-unicode;
++      defaultText = "pkgs.rxvt-unicode";
+       description = ''
+-        Package to install. Usually pkgs.rxvt_unicode-with-plugins or pkgs.rxvt_unicode
++        Package to install. Usually pkgs.rxvt-unicode.
+       '';
+       type = types.package;
+     };
