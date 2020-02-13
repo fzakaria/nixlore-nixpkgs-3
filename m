@@ -1,27 +1,35 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Disable most VM tests
-Date: Thu, 13 Feb 2020 20:25:17 +0000
-Message-ID: <80036.rc379099333@nixpkgs.nixlore.dev>
-In-Reply-To: <80036.patch.2ea4427e3299@nixpkgs.nixlore.dev>
-References: <80036@nixpkgs.nixlore.dev> <80036.patch.2ea4427e3299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.bump2version: init at 1.0.0
+Date: Thu, 13 Feb 2020 20:25:20 +0000
+Message-ID: <80053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80036#discussion_r379099333
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80053
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -21,298 +21,298 @@ let
-> [...]
-> -  cfssl = handleTestOn ["x86_64-linux"] ./cfssl.nix {};
-> +  #borgbackup = handleTest ./borgbackup.nix {};
-> +  #buildbot = handleTest ./buildbot.nix {};
-> +  #caddy = handleTest ./caddy.nix {};
-> +  #cadvisor = handleTestOn ["x86_64-linux"] ./cadvisor.nix {};
-> +  #cassandra = handleTest ./cassandra.nix {};
-> +  #ceph-single-node = handleTestOn ["x86_64-linux"] ./ceph-single-node.nix {};
-> +  #ceph-multi-node = handleTestOn ["x86_64-linux"] ./ceph-multi-node.nix {};
+###### Motivation for this change
 
-Ouch. Ceph without tests make me feel queasy.
+I need it at my work to bump my versions in my software
+
+###### Things done
+
+Create a new package to install in python 3 bump2version from Pypi
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80053
+base-commit: 8de09faad16428b16ed2dff64cbfa6db82d31857
