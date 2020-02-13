@@ -1,27 +1,29 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Disable most VM tests
-Date: Thu, 13 Feb 2020 18:16:30 +0000
-Message-ID: <80036.rc379034034@nixpkgs.nixlore.dev>
-In-Reply-To: <80036.rc379032893@nixpkgs.nixlore.dev>
-References: <80036@nixpkgs.nixlore.dev> <80036.rc379032893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: fix gsutil startup crash
+Date: Thu, 13 Feb 2020 18:19:03 +0000
+Message-ID: <80010.rc379035472@nixpkgs.nixlore.dev>
+In-Reply-To: <80010.patch.0c403efde9a5@nixpkgs.nixlore.dev>
+References: <80010@nixpkgs.nixlore.dev> <80010.patch.0c403efde9a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80036#discussion_r379034034
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80010#discussion_r379035472
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-> @@ -66,12 +66,11 @@ in rec {
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/gsutil-disable-updates.patch b/pkgs/tools/admin/google-cloud-sdk/gsutil-disable-updates.patch
+> @@ -0,0 +1,147 @@
 > [...]
->          (all nixos.tests.firefox)
-> -        (all nixos.tests.firefox-esr)
-> +        #(all nixos.tests.firefox-esr)
->          (all nixos.tests.firewall)
->          (all nixos.tests.fontconfig-default-fonts)
->          (all nixos.tests.gnome3-xorg)
->          (all nixos.tests.gnome3)
-> -        (all nixos.tests.pantheon)
+> +-      print('\n'.join(
+> +-          textwrap.wrap(
+> +-              'Update was successful. Exiting with code 1 as the original command '
+> +-              'issued prior to the update was not executed and should be re-run.'
+> +-          )))
+> +     return return_code
+> +-
+> +-  def MaybeCheckForAndOfferSoftwareUpdate(self, command_name, debug):
 
-Given the complexity of the pantheon ecosystem and the fact that it is one test, I am +1 on putting pantheon back.
+Can we just patch in an early `return false` here?
+
+I assume this would cause way less friction on future package bumps.
