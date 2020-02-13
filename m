@@ -1,40 +1,35 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazygit: 0.14.2 -> 0.14.3
-Date: Thu, 13 Feb 2020 10:19:04 +0000
-Message-ID: <80002.patch.8b4999e8cbb5@nixpkgs.nixlore.dev>
-In-Reply-To: <80002@nixpkgs.nixlore.dev>
-References: <80002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elisa: move into kdeApplications
+Date: Thu, 13 Feb 2020 10:19:10 +0000
+Message-ID: <80003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80002/commits/8b4999e8cbb57e4e9bf71b1fb4c4b6adf7016825
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80003
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lazygit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-index 7a4276b4c9a7..aaccfe8ee762 100644
---- a/pkgs/development/tools/lazygit/default.nix
-+++ b/pkgs/development/tools/lazygit/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "lazygit";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   goPackagePath = "github.com/jesseduffield/lazygit";
- 
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "jesseduffield";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "001j663l851lg59rjjkpf915rsr9c9lm1vynzw05rfwszicgkdaa";
-+    sha256 = "163d05081yrbnzvpkjd7knsl50pkqg9g22ncc2hi54i1i0h5pp80";
-   };
- 
-   meta = with stdenv.lib; {
+elisa is now part of the upstream kdeApplications bundle
+
+We should however *not* merge this until kde applications 19.12.2 hits master as this PR would otherwise downgrade elisa.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80003
+base-commit: 9abfffdc4a048512c5e046c047b6b5880fab6618
