@@ -1,35 +1,38 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hunspellDicts: add Czech and Slovak dictionary
-Date: Thu, 13 Feb 2020 20:14:48 +0000
-Message-ID: <80052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hunspellDicts: libreoffice: 6.2.0.3 -> 6.3.0.4
+Date: Thu, 13 Feb 2020 20:14:49 +0000
+Message-ID: <80052.patch.873a6650bbe6@nixpkgs.nixlore.dev>
+In-Reply-To: <80052@nixpkgs.nixlore.dev>
+References: <80052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80052/commits/873a6650bbe68cf5f781fb32c1e77ca7fc9868e9
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also bumps libreoffice dicts version `6.2.0.3 -> 6.3.0.4`.
-
-###### Motivation for this change
-
-* missing Czech dictionary
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80052
-base-commit: be1635933fe5fbf963972acc8877f6a640e6b4a9
+ pkgs/development/libraries/hunspell/dictionaries.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+index fb64aa81d1a0..386a18f641fe 100644
+--- a/pkgs/development/libraries/hunspell/dictionaries.nix
++++ b/pkgs/development/libraries/hunspell/dictionaries.nix
+@@ -272,13 +272,13 @@ let
+     , sourceRoot ? dictFileName }:
+     mkDict rec {
+       name = "hunspell-dict-${shortName}-libreoffice-${version}";
+-      version = "6.2.0.3";
++      version = "6.3.0.4";
+       inherit dictFileName readmeFile;
+       src = fetchFromGitHub {
+         owner = "LibreOffice";
+         repo = "dictionaries";
+         rev = "libreoffice-${version}";
+-        sha256 = "0rw9ahhynia5wsgyd67lrhinqqn1s1rizgiykb3palbyk0lv72xj";
++        sha256 = "14z4b0grn7cw8l9s7sl6cgapbpwhn1b3gwc3kn6b0k4zl3dq7y63";
+       };
+       buildPhase = ''
+         cp -a ${sourceRoot}/* .
