@@ -1,32 +1,31 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_10: init at rc2
-Date: Thu, 13 Feb 2020 09:15:57 +0000
-Message-ID: <78482.c585627469@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2020 12:51:00 +0000
+Message-ID: <78482.c585739815@nixpkgs.nixlore.dev>
 In-Reply-To: <78482@nixpkgs.nixlore.dev>
 References: <78482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78482#issuecomment-585627469
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78482#issuecomment-585739815
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DieGoldeneEnte rebased and squashed. PTAL, especially the commit message.
+@ggreif I added a PR to apply all changes since copying the llvmPackages_9, if it compiles on your machine just squash them in.
+Regarding the commit message, maybe add that manpages for lldb are now build into a separate package. Also I don't know which tweaks are backportable, so I will just trust you on that point :)
 
-I think the last unresolved problem is
+I don't get the substituteStream-Warning and have no idea what the cause is. Did you look at the file before substitution? The lines that match in my build are:
 ```
-substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libLLVM-' doesn't match anything in file '/nix/store/79zq8l1qcm5r84cisrxpvpx9la6zw903-llvm-10.0.0-branch/lib/cmake/llvm/LLVMExports-release.cmake'
-```
-what should we do on this?
+# Import target "LLVM" for configuration "Release"
+set_property(TARGET LLVM APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(LLVM PROPERTIES
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/lib/libLLVM-10git.so"
+  IMPORTED_SONAME_RELEASE "libLLVM-10git.so"
+  )
 
-Then we now have
-``` diff
-diff -u -r --color pkgs/development/compilers/llvm/9/clang/default.nix pkgs/development/compilers/llvm/10/clang/default.nix
---- pkgs/development/compilers/llvm/9/clang/default.nix      2020-02-05 13:50:53.682866235 +0100
-+++ pkgs/development/compilers/llvm/10/clang/default.nix     2020-02-13 10:12:19.021121376 +0100
-@@ -1,4 +1,4 @@
--{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python3, lld
-+{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python
- , fixDarwinDylibNames
+list(APPEND _IMPORT_CHECK_TARGETS LLVM )
+list(APPEND _IMPORT_CHECK_FILES_FOR_LLVM "${_IMPORT_PREFIX}/lib/libLLVM-10git.so" )
 ```
+
+I did run nix-review on this and it  builds fine (except tiledb, which seems to be broken but we didn't touch it, see #80018). I also compiled another program using it (tried chromium before and it worked, but I don't want to compile for so long again for the minor changes afterwards).
