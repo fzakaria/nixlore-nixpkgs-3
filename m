@@ -1,15 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python27Packages.sphinx-jinja: 1.1.0 -> 1.1.1
-Date: Thu, 13 Feb 2020 20:55:20 +0000
-Message-ID: <80043.c585967187@nixpkgs.nixlore.dev>
-In-Reply-To: <80043@nixpkgs.nixlore.dev>
-References: <80043@nixpkgs.nixlore.dev>
+Subject: nixosTests.mathics is broken
+Date: Thu, 13 Feb 2020 20:56:36 +0000
+Message-ID: <80055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80043#issuecomment-585967187
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80055
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops, messed up commit name...
+The mathics test does not work because:
+
+```bash
+$ nix-build nixos/tests/mathics.nix
+...
+error: Django-2.2.10 not supported for interpreter python2.7
+```
+
+/cc @volth @benley (commit history)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80055
