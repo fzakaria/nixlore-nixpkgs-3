@@ -1,35 +1,38 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/sway: use new package name for rxvt-unicode
-Date: Thu, 13 Feb 2020 08:44:57 +0000
-Message-ID: <79998.patch.ceb35dac5895@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rxvt-unicode/vtwheel: use new package name for rxvt-unicode
+Date: Thu, 13 Feb 2020 08:44:58 +0000
+Message-ID: <79998.patch.91f81e84de0d@nixpkgs.nixlore.dev>
 In-Reply-To: <79998@nixpkgs.nixlore.dev>
 References: <79998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79998/commits/ceb35dac589503aa6b9660bde427e52a00de4f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79998/commits/91f81e84de0d2e6923246e9a6873520c18860bb3
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/sway.nix | 4 ++--
+ .../misc/rxvt-unicode-plugins/urxvt-vtwheel/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-index 7e646f8737d6..364debddb0f1 100644
---- a/nixos/modules/programs/sway.nix
-+++ b/nixos/modules/programs/sway.nix
-@@ -88,10 +88,10 @@ in {
-       default = with pkgs; [
-         swaylock swayidle
-         xwayland alacritty dmenu
--        rxvt_unicode # For backward compatibility (old default terminal)
-+        rxvt-unicode # For backward compatibility (old default terminal)
-       ];
-       defaultText = literalExample ''
--        with pkgs; [ swaylock swayidle xwayland rxvt_unicode dmenu ];
-+        with pkgs; [ swaylock swayidle xwayland rxvt-unicode dmenu ];
-       '';
-       example = literalExample ''
-         with pkgs; [
+diff --git a/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-vtwheel/default.nix b/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-vtwheel/default.nix
+index 2f2c20558031..3d0dec20c9a4 100644
+--- a/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-vtwheel/default.nix
++++ b/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-vtwheel/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation {
+ 
+-  name = "rxvt_unicode-vtwheel-0.3.2";
++  name = "rxvt-unicode-vtwheel-0.3.2";
+ 
+   src = fetchgit {
+    url = "https://aur.archlinux.org/urxvt-vtwheel.git";
+@@ -24,4 +24,4 @@ stdenv.mkDerivation {
+     platforms = with platforms; unix;
+   };
+   
+-}
+\ No newline at end of file
++}
