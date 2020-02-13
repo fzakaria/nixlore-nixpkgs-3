@@ -1,48 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gh: 0.5.4 -> 0.5.5
-Date: Thu, 13 Feb 2020 23:52:32 +0000
-Message-ID: <80073.patch.66f50128dc06@nixpkgs.nixlore.dev>
-In-Reply-To: <80073@nixpkgs.nixlore.dev>
-References: <80073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm: 3.0.3 -> 3.1.0
+Date: Thu, 13 Feb 2020 23:58:21 +0000
+Message-ID: <80064.r358635380@nixpkgs.nixlore.dev>
+In-Reply-To: <80064@nixpkgs.nixlore.dev>
+References: <80064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80073/commits/66f50128dc065713ee6896dca3ea8ccdfbae7bb5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80064#pullrequestreview-358635380
+X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v0.5.5
----
- .../version-management/git-and-tools/gh/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index 4e461c490984..19f97e8994cf 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "1i8zxz1vwr86654bxrb8ryh9mk3hsgyrkaxx17dnvasdvym49vrs";
-+    sha256 = "0jmkcx95kngzylqhllg33s094rggpsrgky704z8v6j4969xgrfnc";
-   };
- 
-   modSha256 = "0ina3m2ixkkz2fws6ifwy34pmp6kn5s3j7w40alz6vmybn2smy1h";
-@@ -29,7 +29,7 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "GitHub CLI tool";
--    homepage = "https://github.com/cli/cli";
-+    homepage = "https://cli.github.com/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ zowoq ];
-   };
+Looks good to me!
+
+Reviewed-by: rlupton20 <rlupton20@users.noreply.github.com>
