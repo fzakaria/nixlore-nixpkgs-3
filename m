@@ -1,15 +1,36 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.solr: Port to python
-Date: Thu, 13 Feb 2020 21:42:08 +0000
-Message-ID: <80063.c585985747@nixpkgs.nixlore.dev>
-In-Reply-To: <80063@nixpkgs.nixlore.dev>
-References: <80063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helm: 3.0.3 -> 3.1.0
+Date: Thu, 13 Feb 2020 21:51:12 +0000
+Message-ID: <80064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80063#issuecomment-585985747
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80064
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg test solr
+###### Motivation for this change
+
+https://github.com/helm/helm/releases/tag/v3.1.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80064)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80064
+base-commit: d4169851a53c230d88392f3fdc15eefd3612b074
