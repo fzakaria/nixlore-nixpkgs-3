@@ -1,27 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.ec2: Port tests that depend on common/ec2.nix
-Date: Thu, 13 Feb 2020 12:15:57 +0000
-Message-ID: <79696.rc378824543@nixpkgs.nixlore.dev>
-In-Reply-To: <79696.patch.c32369676ba8@nixpkgs.nixlore.dev>
-References: <79696@nixpkgs.nixlore.dev> <79696.patch.c32369676ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpp-utilities: patch upstream issue #18
+Date: Thu, 13 Feb 2020 12:16:26 +0000
+Message-ID: <80014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79696#discussion_r378824543
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80014
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/common/ec2.nix b/nixos/tests/common/ec2.nix
-> @@ -20,30 +20,44 @@ with pkgs.lib;
-> [...]
-> +        # Note: we use net=169.0.0.0/8 rather than
-> +        # net=169.254.0.0/16 to prevent dhcpcd from getting horribly
-> +        # confused. (It would get a DHCP lease in the 169.254.*
-> +        # range, which it would then configure and prompty delete
-> +        # again when it deletes link-local addresses.) Ideally we'd
-> +        # turn off the DHCP server, but qemu does not have an option
-> +        # to do that.
-> +        start_command = (
+###### Motivation for this change
 
-I don't really understand why we invoke qemu here manually - shouldn't that be job of the testing harness and abstracted away entirely? If it's just to pass in the metadata, maybe add a knob in the harness, and wrap the creation of the metadata inside a nix derivation, instead of the test driver script?
+- Fix build of libsForQt5.qtutilities with patches that fixed https://github.com/Martchus/cpp-utilities/issues/18.
+- Fix #80908 .
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80014
+base-commit: a760b217c8bd5e46f41e21a555582e51ba26e151
