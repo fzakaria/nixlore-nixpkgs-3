@@ -1,47 +1,37 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] vim: 8.1.2407 -> 8.2.0013
-Date: Thu, 13 Feb 2020 11:17:16 +0000
-Message-ID: <80007.patch.7cb915305d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] matomo: 3.13.0 -> 3.13.1
+Date: Thu, 13 Feb 2020 11:17:17 +0000
+Message-ID: <80007.patch.4efac13c0036@nixpkgs.nixlore.dev>
 In-Reply-To: <80007@nixpkgs.nixlore.dev>
 References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/7cb915305d2ba69d4194814edac300adab100abf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/4efac13c0036bdd99fad861921382e7f72a18cff
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3e50d4a6f3e50dfe57001f200050102830f24d22)
+backport of 26c3e67ea4a67fbdbc8e2c51f913628ed6f9d019
 ---
- pkgs/applications/editors/vim/common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/matomo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index ceecfa73ce4c..485f1d0dca3d 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.1.2407";
-+  version = "8.2.0013";
+diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+index 64e6b185fa7d..f3b9a72b7540 100644
+--- a/pkgs/servers/web-apps/matomo/default.nix
++++ b/pkgs/servers/web-apps/matomo/default.nix
+@@ -2,11 +2,11 @@
  
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "1h23lncm8py0ip8p61y8hivmnd8fzf8xpwpkd73d3a3fpiyd2yx8";
-+    sha256 = "00sc9zdjdww6f3svwf0nxpx8q2zp1n1r978h7ijapgvn2ysx2z1f";
+ stdenv.mkDerivation rec {
+   pname = "matomo";
+-  version = "3.13.0";
++  version = "3.13.1";
+ 
+   src = fetchurl {
+     url = "https://builds.matomo.org/matomo-${version}.tar.gz";
+-    sha256 = "0h4jqibb86zw5l26r927qrbjhba8c79pc4xp3hgpi25p3fjncax8";
++    sha256 = "071m3sw3rrhlccbwdyklcn8rwp4mcnii5m2a7zmgx3rv87i9n2ni";
    };
  
-   enableParallelBuilding = true;
-@@ -24,7 +24,7 @@ rec {
-     description = "The most popular clone of the VI editor";
-     homepage    = http://www.vim.org;
-     license     = licenses.vim;
--    maintainers = with maintainers; [ lovek323 ];
-+    maintainers = with maintainers; [ lovek323 equirosa ];
-     platforms   = platforms.unix;
-   };
- }
+   nativeBuildInputs = [ makeWrapper ];
