@@ -1,30 +1,30 @@
-From: "rwanyoike" <rwanyoike@users.noreply.github.com>
+From: "zaynetro" <zaynetro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: aspell dictionary
-Date: Sun, 30 Jun 2019 17:59:00 +0000
-Message-ID: <1000.c507055128@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2020 11:03:42 +0000
+Message-ID: <1000.c585671355@nixpkgs.nixlore.dev>
 In-Reply-To: <1000@nixpkgs.nixlore.dev>
 References: <1000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-507055128
-X-GitHub-Login: rwanyoike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-585671355
+X-GitHub-Login: zaynetro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aspell config file is `~/.aspell.conf` not `.aspell-conf`:
+Everything seems to be working fine in macos.
+
+Instructions on how to get aspell working with a dictionary:
 ```
-$ < ~/.aspell.conf
-data-dir /Users/rwanyoike/.nix-profile/lib/aspell
-```
-An environment variable can also work:
-```
-ASPELL_CONF="data-dir ${HOME}/.nix-profile/lib/aspell"
-```
-You can confirm with `aspell dump config`:
-```
-$ aspell dump config | grep data-dir                                                                                                                                  # data-dir (string)
-data-dir /Users/rwanyoike/.nix-profile/lib/aspell
-# default: <data-dir> = /Users/rwanyoike/.nix-profile/lib/aspell
-# local-data-dir (string)
+# Install aspell
+nix-env -i aspell
+
+# Install dictionary
+nix-env -f '<nixpkgs>' -iA aspellDicts.en
+
+# Test
+echo "hi theree" | aspell -a
+
+# Bonus: search for available dictionaries
+nix-env -f '<nixpkgs>' -qaPA aspellDicts
 ```
