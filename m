@@ -1,35 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lwan: use jemalloc (not just ignored buildInput), but not w/musl
-Date: Thu, 13 Feb 2020 02:30:41 +0000
-Message-ID: <79970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lwan: indicate jemalloc should be used, or it won't be
+Date: Thu, 13 Feb 2020 02:30:42 +0000
+Message-ID: <79970.patch.0341e3d535bd@nixpkgs.nixlore.dev>
+In-Reply-To: <79970@nixpkgs.nixlore.dev>
+References: <79970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79970/commits/0341e3d535bd0856bd664bfcaa8f16824535d8ba
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-jemalloc and musl don't get along.
-
-Replaces #77844 .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d45a92fba512e8aeaf7bb904077ca8cd4ad988a8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79970
-base-commit: 648e29a94f8c3f89933a44aeb2a43d2eb2a71cd9
+ pkgs/servers/http/lwan/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/http/lwan/default.nix b/pkgs/servers/http/lwan/default.nix
+index 3e90857d8db8..7d6d34a6d2db 100644
+--- a/pkgs/servers/http/lwan/default.nix
++++ b/pkgs/servers/http/lwan/default.nix
+@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ jemalloc zlib ];
+ 
++  # Note: tcmalloc and mimalloc are also supported (and normal malloc)
++  cmakeFlags = [ "-DUSE_ALTERNATIVE_MALLOC=jemalloc" ];
++
+   meta = with lib; {
+     description = "Lightweight high-performance multi-threaded web server";
+     longDescription = "A lightweight and speedy web server with a low memory
