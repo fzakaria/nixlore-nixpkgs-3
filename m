@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: fix build w/glibc-2.30
-Date: Thu, 13 Feb 2020 20:11:04 +0000
-Message-ID: <80050.r358517823@nixpkgs.nixlore.dev>
-In-Reply-To: <80050@nixpkgs.nixlore.dev>
-References: <80050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: init at 1.4.2
+Date: Thu, 13 Feb 2020 20:12:29 +0000
+Message-ID: <79846.merged.1581624749@nixpkgs.nixlore.dev>
+In-Reply-To: <79846@nixpkgs.nixlore.dev>
+References: <79846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80050#pullrequestreview-358517823
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79846
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as be1635933fe5fbf963972acc8877f6a640e6b4a9.
