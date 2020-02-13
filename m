@@ -1,19 +1,23 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: init at 1.4.2
-Date: Thu, 13 Feb 2020 18:19:58 +0000
-Message-ID: <79846.rc379035958@nixpkgs.nixlore.dev>
-In-Reply-To: <79846.rc379000863@nixpkgs.nixlore.dev>
-References: <79846@nixpkgs.nixlore.dev> <79846.rc379000863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Disable most VM tests
+Date: Thu, 13 Feb 2020 18:20:00 +0000
+Message-ID: <80036.c585899555@nixpkgs.nixlore.dev>
+In-Reply-To: <80036@nixpkgs.nixlore.dev>
+References: <80036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79846#discussion_r379035958
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80036#issuecomment-585899555
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd/use-go-module.patch b/pkgs/applications/networking/cluster/argocd/use-go-module.patch
-> @@ -0,0 +1,3058 @@
-> +diff --git a/Gopkg.lock b/Gopkg.lock
+Perhaps conditionally disable? For a "quick-tests" vs "release-test-all-the-things" jobset?
 
-Fair enough. Let's submit the patch to the upstream project then.
+If resources are needed, perhaps a fundraising round would be a good idea? (or is the sort of agility lost w/these not easily addressed that way?)
+
+Perhaps there are ways to slim the eval impact of our vm tests, with some re-use or something? (not sure how much that's been looked at...)
+
+Disabled tests seem like they might as well be removed, which would be unfortunate indeed.
+Since most contributors don't have the ability to run these tests regularly, would pushing to flakes be useful for evaluation costs or because .. these tests aren't run anymore by NixOS infra?
+(not sure if the suggestion is to push into flakes for some eval-time improvements that don't require removing them...?)
