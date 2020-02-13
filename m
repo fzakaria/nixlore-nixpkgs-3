@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.diff_cover: 2.5.2 -> 2.6.0
-Date: Thu, 13 Feb 2020 12:04:50 +0000
-Message-ID: <80012.patch.39ab83dc8d1e@nixpkgs.nixlore.dev>
-In-Reply-To: <80012@nixpkgs.nixlore.dev>
-References: <80012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.4.2 -> 68.5.0 [High security fixes]
+Date: Thu, 13 Feb 2020 12:04:55 +0000
+Message-ID: <79917.merged.1581595495@nixpkgs.nixlore.dev>
+In-Reply-To: <79917@nixpkgs.nixlore.dev>
+References: <79917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80012/commits/39ab83dc8d1e09da2fcc695707409ac49c93a43c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79917
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diff_cover/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/diff_cover/default.nix b/pkgs/development/python-modules/diff_cover/default.nix
-index 7066a188c773..585f96341eef 100644
---- a/pkgs/development/python-modules/diff_cover/default.nix
-+++ b/pkgs/development/python-modules/diff_cover/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "diff_cover";
--  version = "2.5.2";
-+  version = "2.6.0";
- 
-   preCheck = ''
-     export LC_ALL=en_US.UTF-8;
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "09pgzx2m04hzpckwgz4iz9590ll5fk1mirlra89qps8ig1xmz5m5";
-+    sha256 = "1bsxc9x3yx5dy2r3b3lzi97wz0ma3ncd14jr27n6lbqvl20w92mm";
-   };
- 
-   propagatedBuildInputs = [ jinja2 jinja2_pluralize pygments six inflect ];
+Merged into master as 64fe2b7260acc39dbf592246f10f3544a0398874.
