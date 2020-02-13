@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sweep: 0.4.1 -> 0.5.0
-Date: Thu, 13 Feb 2020 12:48:57 +0000
-Message-ID: <79965.merged.1581598137@nixpkgs.nixlore.dev>
-In-Reply-To: <79965@nixpkgs.nixlore.dev>
-References: <79965@nixpkgs.nixlore.dev>
+Subject: Re: tiledb-0.5.6 python packages fail a test and can't be build
+Date: Thu, 13 Feb 2020 12:50:23 +0000
+Message-ID: <80018.c585739617@nixpkgs.nixlore.dev>
+In-Reply-To: <80018@nixpkgs.nixlore.dev>
+References: <80018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79965
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80018#issuecomment-585739617
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a708a3f7cc5bbd9809db4ff92581470feeaddea.
+@FRidh I think you are the maintainer, could you have a look at this? I have no idea how tiledb works and don't know a trivial fix.
