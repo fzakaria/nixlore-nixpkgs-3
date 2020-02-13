@@ -1,31 +1,36 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 4.8.0 -> 4.10.1
-Date: Thu, 13 Feb 2020 17:10:39 +0000
-Message-ID: <80033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 4.8.0 -> 4.10.1
+Date: Thu, 13 Feb 2020 17:10:40 +0000
+Message-ID: <80033.patch.324cd4d076c1@nixpkgs.nixlore.dev>
+In-Reply-To: <80033@nixpkgs.nixlore.dev>
+References: <80033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80033/commits/324cd4d076c1ed77bcced93750738eaceaa77164
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[CHANGELOG](https://calibre-ebook.com/whats-new)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80033
-base-commit: 5c403726bc0b81a09491b1ef1b23785dbdfa62bb
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index fc7575ea92ce..f3cb280c1b6a 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -30,11 +30,11 @@ let
+ in
+ mkDerivation rec {
+   pname = "calibre";
+-  version = "4.8.0";
++  version = "4.10.1";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1lk44qh3hzqhpz2b00iik7cgjg4xm36qjh2pxflkjnbk691gbpqk";
++    sha256 = "10iisfdymds3d802gjn7ci9xqpa60yxk2xskhlkfq7p5q2bkqd3l";
+   };
+ 
+   patches = [
