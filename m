@@ -1,38 +1,36 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "MicrosoftTakeover" <49256525+MicrosoftTakeover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] darwin.CF: fix retry condition (close PR #75528)
-Date: Thu, 13 Feb 2020 11:16:09 +0000
-Message-ID: <80007.patch.101fa7988d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] minetest 5.0.1 -> 5.1.0
+Date: Thu, 13 Feb 2020 11:16:10 +0000
+Message-ID: <80007.patch.3c85582be234@nixpkgs.nixlore.dev>
 In-Reply-To: <80007@nixpkgs.nixlore.dev>
 References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/101fa7988d5267733c76dd4266b1f2115e7d0818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/3c85582be234cd752ebe46cd0d7a53532cfdddcd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using a function in an if condition when set -e is set doesn't seem to
-break out or return false which means the workaround from 41ca86129fa18278758e177d1821351dc608d24c
-never gets triggered.
-
-(cherry picked from commit d5d8b3514d64fcd4022186795f604ec3f360ae17)
+(cherry picked from commit 8479d2b54d7a0c3c0da3030e846355b3bec4c493)
 ---
- pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/minetest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-index 1df7070e7a3f..4f2f84b3c0a5 100644
---- a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-+++ b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-@@ -76,8 +76,8 @@ stdenv.mkDerivation {
-   # later.
-   buildPhase = stdenv.lib.optionalString true ''
-     for i in {1..512}; do
--        if ninjaBuildPhase; then
--          break
-+        if ninja -j $NIX_BUILD_CORES; then
-+            break
-         fi
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+index 52a911655373..0f457cc688ba 100644
+--- a/pkgs/games/minetest/default.nix
++++ b/pkgs/games/minetest/default.nix
+@@ -73,9 +73,9 @@ let
+   };
  
-         echo >&2
+   v5 = {
+-    version = "5.0.1";
+-    sha256 = "11i8fqjpdggqfdlx440k5758zy0nbf9phxan9r63mavc7mph88ay";
+-    dataSha256 = "1hw3n7qqpasq6bivxhq01kr0d58w0gp46s0baxixp1fakd79p8a7";
++    version = "5.1.0";
++    sha256 = "184n9gxfa7yr0j85z2x736maaymsnppd5jzm326wlqri3c0qqy3z";
++    dataSha256 = "1r9fxz2j24q74a9injvbxbf2xk67fzabv616i676zw2cvgv9hn39";
+   };
+ 
+ in {
