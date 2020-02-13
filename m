@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "shahrukh330" <shahrukh330@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Brave 1.1.23 to 1.3.113
-Date: Thu, 13 Feb 2020 17:22:30 +0000
-Message-ID: <79974.c585872352@nixpkgs.nixlore.dev>
-In-Reply-To: <79974@nixpkgs.nixlore.dev>
-References: <79974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: init at 1.4.2
+Date: Thu, 13 Feb 2020 17:27:32 +0000
+Message-ID: <79846.rc379008716@nixpkgs.nixlore.dev>
+In-Reply-To: <79846.rc379000863@nixpkgs.nixlore.dev>
+References: <79846@nixpkgs.nixlore.dev> <79846.rc379000863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79974#issuecomment-585872352
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79846#discussion_r379008716
+X-GitHub-Login: shahrukh330
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try to backport this to 20.03 as well.
+> diff --git a/pkgs/applications/networking/cluster/argocd/use-go-module.patch b/pkgs/applications/networking/cluster/argocd/use-go-module.patch
+> @@ -0,0 +1,3058 @@
+> +diff --git a/Gopkg.lock b/Gopkg.lock
+
+This is not reproducible at the moment. I had to manually fix broken dependencies in `go.mod` after doing `go mod init`
