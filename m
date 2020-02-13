@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todoist-electron: init at 1.19
-Date: Thu, 13 Feb 2020 00:29:43 +0000
-Message-ID: <79167.c585487623@nixpkgs.nixlore.dev>
-In-Reply-To: <79167@nixpkgs.nixlore.dev>
-References: <79167@nixpkgs.nixlore.dev>
+Subject: Re: libuv: fails to build on darwin
+Date: Thu, 13 Feb 2020 00:55:06 +0000
+Message-ID: <79331.c585494428@nixpkgs.nixlore.dev>
+In-Reply-To: <79331@nixpkgs.nixlore.dev>
+References: <79331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79167#issuecomment-585487623
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79331#issuecomment-585494428
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think todo-electron seems to be the most appropriate: https://repology.org/projects/?search=todoist&maintainer=&category=&inrepo=&notinrepo=&repos=&families=&repos_newest=&families_newest=
+addressed by https://github.com/NixOS/nixpkgs/commit/97eda56797472f9a15e919e40ed14000c2878f78
