@@ -1,58 +1,15 @@
-From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.plotinus: Port to Python
-Date: Thu, 13 Feb 2020 22:37:20 +0000
-Message-ID: <80067.patch.acef369bc3a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.plotinus: Port to Python
+Date: Thu, 13 Feb 2020 22:37:39 +0000
+Message-ID: <80067.c586006437@nixpkgs.nixlore.dev>
 In-Reply-To: <80067@nixpkgs.nixlore.dev>
 References: <80067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80067/commits/acef369bc3a2851c7fca184d0bb67c554227eb22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80067#issuecomment-586006437
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/plotinus.nix | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
-
-diff --git a/nixos/tests/plotinus.nix b/nixos/tests/plotinus.nix
-index 609afe7b2145..39a4234dbf73 100644
---- a/nixos/tests/plotinus.nix
-+++ b/nixos/tests/plotinus.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "plotinus";
-   meta = {
-     maintainers = pkgs.plotinus.meta.maintainers;
-@@ -12,16 +12,17 @@ import ./make-test.nix ({ pkgs, ... }: {
-       environment.systemPackages = [ pkgs.gnome3.gnome-calculator pkgs.xdotool ];
-     };
- 
--  testScript =
--    ''
--      $machine->waitForX;
--      $machine->succeed("gnome-calculator &");
--      $machine->waitForWindow(qr/gnome-calculator/);
--      $machine->succeed("xdotool search --sync --onlyvisible --class gnome-calculator windowfocus --sync key ctrl+shift+p");
--      $machine->sleep(5); # wait for the popup
--      $machine->succeed("xdotool key --delay 100 p r e f e r e n c e s Return");
--      $machine->waitForWindow(qr/Preferences/);
--      $machine->screenshot("screen");
--    '';
--
-+  testScript = ''
-+    machine.wait_for_x()
-+    machine.succeed("gnome-calculator &")
-+    machine.wait_for_window("gnome-calculator")
-+    machine.succeed(
-+        "xdotool search --sync --onlyvisible --class gnome-calculator "
-+        + "windowfocus --sync key --clearmodifiers --delay 1 'ctrl+shift+p'"
-+    )
-+    machine.sleep(5)  # wait for the popup
-+    machine.succeed("xdotool key --delay 100 p r e f e r e n c e s Return")
-+    machine.wait_for_window("Preferences")
-+    machine.screenshot("screen")
-+  '';
- })
+@grahamcofborg test plotinus
