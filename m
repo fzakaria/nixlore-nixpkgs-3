@@ -1,27 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.docker-tools: Port to Python
-Date: Thu, 13 Feb 2020 21:14:52 +0000
-Message-ID: <80048.rc379122151@nixpkgs.nixlore.dev>
-In-Reply-To: <80048.patch.0a4969949907@nixpkgs.nixlore.dev>
-References: <80048@nixpkgs.nixlore.dev> <80048.patch.0a4969949907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.webassets: 0.12.1 -> 2.0
+Date: Thu, 13 Feb 2020 21:15:04 +0000
+Message-ID: <80054.r358555831@nixpkgs.nixlore.dev>
+In-Reply-To: <80054@nixpkgs.nixlore.dev>
+References: <80054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80048#discussion_r379122151
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80054#pullrequestreview-358555831
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-> @@ -1,87 +1,129 @@
-> [...]
-> +  testScript = with pkgs.dockerTools; ''
-> +    docker.wait_for_unit("sockets.target")
-> +
-> +    with subtest("Ensure Docker images use a stable date by default"):
-> +        docker.succeed(
-> +            "docker load --input='${examples.bash}'"
-> +        )
-> +        assert "1970-01-01T00:00:01Z" in docker.succeed(
+Approved.
 
-can we use a module in python to get this time instead of hardcoding it?
+```
+[12 built, 4 copied (0.2 MiB), 0.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80054
+6 package built:
+python27Packages.flask_assets python27Packages.webassets python37Packages.flask_assets python37Packages.webassets python38Packages.flask_assets python38Packages.webassets
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
