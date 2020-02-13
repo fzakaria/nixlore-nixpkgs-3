@@ -1,35 +1,36 @@
-From: "Denys Pavlov" <me@denys.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] nixos/powertop: wait for hardware to initialize
-Date: Thu, 13 Feb 2020 11:15:47 +0000
-Message-ID: <80007.patch.b9d8057840ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] firefox-esr-60: mark as vulnerable
+Date: Thu, 13 Feb 2020 11:15:48 +0000
+Message-ID: <80007.patch.2fab43b409d8@nixpkgs.nixlore.dev>
 In-Reply-To: <80007@nixpkgs.nixlore.dev>
 References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/b9d8057840bad4e89ee7445e8210caa56df62533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/2fab43b409d8f4814daddcd79b7d7ebaa059d9bd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should wait until after `multi-user.target` is triggered to allow
-hardware to finish initializing, such as network devices and USB drives.
-This ensures `powertop --auto-tune` sets more tunables to "Good".
+The last release was in September, so it's surely "vulnerable" now.
+https://www.mozilla.org/en-US/firefox/60.9.0/releasenotes/
 
-Fixes #66820
+This is the same appproach we've taken for esr-52.
+
+(cherry picked from commit f703a3a04a657b569c0881326ffaffad31ac0bca)
 ---
- nixos/modules/tasks/powertop.nix | 1 +
+ pkgs/applications/networking/browsers/firefox/packages.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/tasks/powertop.nix b/nixos/modules/tasks/powertop.nix
-index 609831506e16..e8064f9fa80c 100644
---- a/nixos/modules/tasks/powertop.nix
-+++ b/nixos/modules/tasks/powertop.nix
-@@ -15,6 +15,7 @@ in {
-     systemd.services = {
-       powertop = {
-         wantedBy = [ "multi-user.target" ];
-+        after = [ "multi-user.target" ];
-         description = "Powertop tunings";
-         path = [ pkgs.kmod ];
-         serviceConfig = {
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 1b2aec044f72..485eec1013d2 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -88,6 +88,7 @@ rec {
+ 
+     meta = firefox.meta // {
+       description = "A web browser built from Firefox Extended Support Release source tree";
++      knownVulnerabilities = [ "Support ended around October 2019." ];
+     };
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-esr-60-unwrapped";
