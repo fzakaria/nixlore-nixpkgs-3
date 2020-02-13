@@ -1,70 +1,35 @@
-From: "sjau" <github.com@sjau.ch>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zfs: 0.8.2 -> 0.8.3
-Date: Thu, 13 Feb 2020 11:15:58 +0000
-Message-ID: <80008.patch.e5d258509725@nixpkgs.nixlore.dev>
-In-Reply-To: <80008@nixpkgs.nixlore.dev>
-References: <80008@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] openssl_1_0_2: 1.0.2t -> 1.0.2u (low-severity security)
+Date: Thu, 13 Feb 2020 11:15:59 +0000
+Message-ID: <80007.patch.f7d050ed4e3a@nixpkgs.nixlore.dev>
+In-Reply-To: <80007@nixpkgs.nixlore.dev>
+References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80008/commits/e5d2585097251b02c1e45f5d5061b1781d286239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/f7d050ed4e3af90502c88bf0ae1fef62dcbde265
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88de34b160cec2915cb8ee4f5cd08542874eeaa6)
+Fixes #77266: CVE-2019-1551
+https://www.openssl.org/news/secadv/20191206.txt
 ---
- pkgs/os-specific/linux/zfs/default.nix | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index ae72aad6c077..738171bb5ec8 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -56,6 +56,22 @@ let
-         substituteInPlace ./config/zfs-build.m4       --replace "\$sysconfdir/init.d"     "$out/etc/init.d"
-         substituteInPlace ./etc/zfs/Makefile.am       --replace "\$(sysconfdir)"          "$out/etc"
-         substituteInPlace ./cmd/zed/Makefile.am       --replace "\$(sysconfdir)"          "$out/etc"
-+
-+        substituteInPlace ./contrib/initramfs/hooks/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/hooks" "$out/usr/share/initramfs-tools/hooks"
-+        substituteInPlace ./contrib/initramfs/Makefile.am \
-+          --replace "/usr/share/initramfs-tools" "$out/usr/share/initramfs-tools"
-+        substituteInPlace ./contrib/initramfs/scripts/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts" "$out/usr/share/initramfs-tools/scripts"
-+        substituteInPlace ./contrib/initramfs/scripts/local-top/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts/local-top" "$out/usr/share/initramfs-tools/scripts/local-top"
-+        substituteInPlace ./contrib/initramfs/scripts/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts" "$out/usr/share/initramfs-tools/scripts"
-+        substituteInPlace ./contrib/initramfs/scripts/local-top/Makefile.am \
-+          --replace "/usr/share/initramfs-tools/scripts/local-top" "$out/usr/share/initramfs-tools/scripts/local-top"
-+        substituteInPlace ./etc/systemd/system/Makefile.am \
-+          --replace '$(DESTDIR)$(systemdunitdir)' "$out"'$(DESTDIR)$(systemdunitdir)'
-+
-         substituteInPlace ./etc/systemd/system/zfs-share.service.in \
-           --replace "/bin/rm " "${coreutils}/bin/rm "
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 03b92ccbc776..e4adde714216 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -131,8 +131,8 @@ let
+ in {
  
-@@ -163,9 +179,9 @@ in {
-     # incompatibleKernelVersion = "4.20";
+   openssl_1_0_2 = common {
+-    version = "1.0.2t";
+-    sha256 = "1g67ra0ph7gpz6fgvv1i96d792jmd6ymci5kk53vbikszr74djql";
++    version = "1.0.2u";
++    sha256 = "ecd0c6ffb493dd06707d38b14bb4d8c2288bb7033735606569d8f90f89669d16";
+     patches = [
+       ./1.0.2/nix-ssl-cert-file.patch
  
-     # this package should point to the latest release.
--    version = "0.8.2";
-+    version = "0.8.3";
- 
--    sha256 = "0miax0h2wg4b2kn8n93804faajy2n1sh25knyy2hg3k77nlr4pni";
-+    sha256 = "0viql8rnqr32diapkpdsrwm6xj8vw5vi4dk2x2m7s7g0q2zdkahw";
-   };
- 
-   zfsUnstable = common {
-@@ -173,9 +189,9 @@ in {
-     # incompatibleKernelVersion = "4.19";
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "0.8.2";
-+    version = "0.8.3";
- 
--    sha256 = "0miax0h2wg4b2kn8n93804faajy2n1sh25knyy2hg3k77nlr4pni";
-+    sha256 = "0viql8rnqr32diapkpdsrwm6xj8vw5vi4dk2x2m7s7g0q2zdkahw";
-     isUnstable = true;
-   };
- }
