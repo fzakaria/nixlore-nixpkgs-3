@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: 0.9.7 -> 0.9.8.1
-Date: Wed, 12 Feb 2020 22:16:38 +0000
-Message-ID: <79533.merged.1581545798@nixpkgs.nixlore.dev>
-In-Reply-To: <79533@nixpkgs.nixlore.dev>
-References: <79533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] todoist-electron: init at 1.19
+Date: Thu, 13 Feb 2020 00:26:48 +0000
+Message-ID: <79167.c585486889@nixpkgs.nixlore.dev>
+In-Reply-To: <79167@nixpkgs.nixlore.dev>
+References: <79167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79533
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79167#issuecomment-585486889
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 036a1b2755369fd4b1931c49a73958a69cc8f58f.
+I'm just going by how it's called in the AUR, I think it should be kept that way.
