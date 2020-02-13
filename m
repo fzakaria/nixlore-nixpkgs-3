@@ -1,40 +1,48 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] iwd: drop systemd dep, not needed when specifying config flags too
-Date: Thu, 13 Feb 2020 01:14:58 +0000
-Message-ID: <79961.patch.54f35e4e40c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] iwd: tests, openssl check dep
+Date: Thu, 13 Feb 2020 01:14:59 +0000
+Message-ID: <79961.patch.f9b5108d916d@nixpkgs.nixlore.dev>
 In-Reply-To: <79961@nixpkgs.nixlore.dev>
 References: <79961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79961/commits/54f35e4e40c4a42982f20309d70f8279893ea73a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79961/commits/f9b5108d916d7e47872b8001f137afa2b099309d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only used to guess if systemd-y bits should be installed,
-which we manually specify already.  So drop unneeded dep.
 ---
- pkgs/os-specific/linux/iwd/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/os-specific/linux/iwd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 85dc6a1ba0c4..5c7645921bc2 100644
+index 5c7645921bc2..f6e98b047df6 100644
 --- a/pkgs/os-specific/linux/iwd/default.nix
 +++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -8,7 +8,6 @@
+@@ -7,6 +7,7 @@
+ , coreutils
  , docutils
  , readline
++, openssl
  , python3Packages
--, systemd
  }:
  
- stdenv.mkDerivation rec {
-@@ -32,7 +31,6 @@ stdenv.mkDerivation rec {
-     ell
-     python3Packages.python
+@@ -33,6 +34,8 @@ stdenv.mkDerivation rec {
      readline
--    systemd
    ];
  
++  checkInputs = [ openssl ];
++
    pythonPath = [
+     python3Packages.dbus-python
+     python3Packages.pygobject3
+@@ -53,6 +56,8 @@ stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
+ 
++  doCheck = true;
++
+   postInstall = ''
+     cp -a test/* $out/bin/
+     mkdir -p $out/share
