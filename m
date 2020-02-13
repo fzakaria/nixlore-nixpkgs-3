@@ -1,15 +1,15 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.bump2version: init at 1.0.0
-Date: Thu, 13 Feb 2020 20:28:35 +0000
-Message-ID: <80053.c585956452@nixpkgs.nixlore.dev>
-In-Reply-To: <80053@nixpkgs.nixlore.dev>
-References: <80053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.ec2: Port tests that depend on common/ec2.nix
+Date: Thu, 13 Feb 2020 20:32:28 +0000
+Message-ID: <79696.c585958077@nixpkgs.nixlore.dev>
+In-Reply-To: <79696@nixpkgs.nixlore.dev>
+References: <79696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80053#issuecomment-585956452
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79696#issuecomment-585958077
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just doing the cleanup when you left the comment! That was fast!
+@grahamcofborg test ec2-config
