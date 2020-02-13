@@ -1,33 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] refind: 0.11.4 -> 0.11.5
-Date: Thu, 13 Feb 2020 21:05:52 +0000
-Message-ID: <80059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] refind: 0.11.4 -> 0.11.5
+Date: Thu, 13 Feb 2020 21:05:53 +0000
+Message-ID: <80059.patch.f96163891a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <80059@nixpkgs.nixlore.dev>
+References: <80059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80059/commits/f96163891a4d09827ec5e7c31226a533c79a7e00
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- * https://www.rodsbooks.com/refind/revisions.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80059
-base-commit: 90ca2a49a0f1b8f32c4cc551a013ded95b057995
+ pkgs/tools/bootloaders/refind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
+index cf0ad78d1d7e..bebbb4d978ce 100644
+--- a/pkgs/tools/bootloaders/refind/default.nix
++++ b/pkgs/tools/bootloaders/refind/default.nix
+@@ -14,12 +14,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "refind";
+-  version = "0.11.4";
++  version = "0.11.5";
+   srcName = "refind-src-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/refind/${version}/${srcName}.tar.gz";
+-    sha256 = "1bjd0dl77bc5k6g3kc7s8m57vpbg2zscph9qh84xll9rc10g3fir";
++    sha256 = "0pphl37y1zfrcai821aab9k097yp669hn1j07cas1nppinafg78v";
+   };
+ 
+   patches = [
