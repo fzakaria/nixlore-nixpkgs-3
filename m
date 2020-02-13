@@ -1,24 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.av: 6.2.0 -> 7.0.1
-Date: Thu, 13 Feb 2020 16:22:14 +0000
-Message-ID: <79992.r358358423@nixpkgs.nixlore.dev>
-In-Reply-To: <79992@nixpkgs.nixlore.dev>
-References: <79992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-filter-repo: add package to git-and-tools
+Date: Thu, 13 Feb 2020 16:28:13 +0000
+Message-ID: <80028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79992#pullrequestreview-358358423
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80028
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a platform-agnostic tool to handle git history rewriting.
+It is recommended as a replacement for git-filter-branch in
+the official Git docs: https://git-scm.com/docs/git-filter-branch/en
 
-```
-[11 built, 2 copied (1.5 MiB), 0.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/79992
-5 package built:
-python27Packages.av python37Packages.av python37Packages.stytra python38Packages.av python38Packages.stytra
-```
+Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Motivation for this change
+Needed git-filter-repo as a replacement for bfg on macOS and Linux
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80028
+base-commit: 17c2ae932cfa2206d5f0b301946f6f508112dbcc
