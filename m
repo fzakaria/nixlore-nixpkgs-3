@@ -1,17 +1,19 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
-Date: Thu, 13 Feb 2020 21:13:24 +0000
-Message-ID: <79171.c585974310@nixpkgs.nixlore.dev>
-In-Reply-To: <79171@nixpkgs.nixlore.dev>
-References: <79171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve device-tree overlay support
+Date: Thu, 13 Feb 2020 22:22:22 +0000
+Message-ID: <79370.r358595023@nixpkgs.nixlore.dev>
+In-Reply-To: <79370@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#issuecomment-585974310
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#pullrequestreview-358595023
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I am a but busy at the moment, I’ll come back to this MR probably next week and try to make progress on it.
+Approved.
 
-Thanks for your feedbacks, they are really valuable!
+LGTM
+
+Reviewed-by: georgewhewell <georgewhewell@users.noreply.github.com>
