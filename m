@@ -1,38 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dwarf-therapist: 41.1.2 -> 41.1.3
-Date: Thu, 13 Feb 2020 23:41:50 +0000
-Message-ID: <80072.patch.01d265f050a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dwarf-fortress.twbt: add 6.61 release
+Date: Thu, 13 Feb 2020 23:41:51 +0000
+Message-ID: <80072.patch.ed4bf9d84dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <80072@nixpkgs.nixlore.dev>
 References: <80072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80072/commits/01d265f050a6329a2916c9a453d551820f0fb372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80072/commits/ed4bf9d84dcc5e469dab62053fce539f9c1fc11f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is just the latest release, there hasn't been
+a release for a few months.
 ---
- pkgs/games/dwarf-fortress/dwarf-therapist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/dwarf-fortress/twbt/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-index 388aaefc9606..be0d57f45d9c 100644
---- a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-+++ b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dwarf-therapist";
--  version = "41.1.2";
-+  version = "41.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "Dwarf-Therapist";
-     repo = "Dwarf-Therapist";
-     rev = "v${version}";
--    sha256 = "1qyyny2v4wxqs4ar02s8aawaxnkibz5aa5xgjm421k6v04iqxgcl";
-+    sha256 = "15f6npbfgsxsr6pm2vxpali8f6nyyk80bcyhy9s77n064q0qg2nj";
+diff --git a/pkgs/games/dwarf-fortress/twbt/default.nix b/pkgs/games/dwarf-fortress/twbt/default.nix
+index e191d372704b..86ff8a6bc446 100644
+--- a/pkgs/games/dwarf-fortress/twbt/default.nix
++++ b/pkgs/games/dwarf-fortress/twbt/default.nix
+@@ -36,6 +36,11 @@ let
+       sha256 = "10gfd6vv0vk4v1r5hjbz7vf1zqys06dsad695gysc7fbcik2dakh";
+       prerelease = false;
+     };
++    "0.47.02" = {
++      twbtRelease = "6.61";
++      sha256 = "07bqy9rkd64h033sxdpigp5zq4xrr0xd36wdr1b21g649mv8j6yw";
++      prerelease = false;
++    };
    };
  
-   nativeBuildInputs = [ texlive cmake ninja ];
+   release = if hasAttr dfVersion twbt-releases
