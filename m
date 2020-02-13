@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS/auto-upgrade: offer the possibility to define a reboot window during which the system may be automatically rebooted
-Date: Thu, 13 Feb 2020 11:19:48 +0000
-Message-ID: <77622.rc378799974@nixpkgs.nixlore.dev>
-In-Reply-To: <77622.rc377752733@nixpkgs.nixlore.dev>
-References: <77622@nixpkgs.nixlore.dev> <77622.rc377752733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sslh: make it possible (and the default) to listen on ipv6, plus regression test
+Date: Thu, 13 Feb 2020 21:28:56 +0000
+Message-ID: <77982.c585980448@nixpkgs.nixlore.dev>
+In-Reply-To: <77982@nixpkgs.nixlore.dev>
+References: <77982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#discussion_r378799974
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#issuecomment-585980448
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -91,24 +112,36 @@ let cfg = config.system.autoUpgrade; in
-> [...]
-> +
-> +          if [ "''${booted}" = "''${built}" ]; then
->              ${nixos-rebuild} switch ${toString cfg.flags}
-> -        '';
-> +          ${optionalString (cfg.rebootWindow != null) ''
-> +            elif [[ "''${current_time}" < "${cfg.rebootWindow.lower}" ]] || \
-> +                 [[ "''${current_time}" > "${cfg.rebootWindow.upper}" ]]; then
-> +              echo "Outside of configured reboot window, skipping."
-
-Ok. Sounds good enough to me than!
+I changed the implementation of the test to use `$SSH_CONNECTION` to find the apparent remote ip instead of journalctl. I expect this will solve the issues you experienced, @fpletz .
