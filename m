@@ -1,27 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Iodine: ipv6 support, updates, hardening, nixos test....
-Date: Thu, 13 Feb 2020 20:34:05 +0000
-Message-ID: <79120.rc379103701@nixpkgs.nixlore.dev>
-In-Reply-To: <79120.rc375159648@nixpkgs.nixlore.dev>
-References: <79120@nixpkgs.nixlore.dev> <79120.rc375159648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gettext: refactor and split in multiple packages
+Date: Thu, 13 Feb 2020 21:13:24 +0000
+Message-ID: <79171.c585974310@nixpkgs.nixlore.dev>
+In-Reply-To: <79171@nixpkgs.nixlore.dev>
+References: <79171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120#discussion_r379103701
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79171#issuecomment-585974310
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iodine.nix b/nixos/modules/services/networking/iodine.nix
-> @@ -35,45 +37,48 @@ in
-> [...]
-> +                  type = types.str;
-> +                  default = "";
-> +                  description = "Additional command line parameters";
-> +                  example = "-l 192.168.1.10 -p 23";
-> +                };
-> +
-> +                passwordFile = mkOption {
-> +                  type = types.str;
+@jtojnar I am a but busy at the moment, I’ll come back to this MR probably next week and try to make progress on it.
 
-I put uses of these options under `toString`. Was that what you meant? (your link is 404)
+Thanks for your feedbacks, they are really valuable!
