@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rxvt-unicode: fix typo in aliases.nix
-Date: Thu, 13 Feb 2020 10:04:57 +0000
-Message-ID: <79998.merged.1581588297@nixpkgs.nixlore.dev>
-In-Reply-To: <79998@nixpkgs.nixlore.dev>
-References: <79998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.35.1 -> 0.36.0
+Date: Thu, 13 Feb 2020 10:15:45 +0000
+Message-ID: <79983.c585652483@nixpkgs.nixlore.dev>
+In-Reply-To: <79983@nixpkgs.nixlore.dev>
+References: <79983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79998
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79983#issuecomment-585652483
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21b31c4e51b43c3ba7c30d09492e08e9cbdc875a.
+Can also confirm with `nixpkgs-review`.
