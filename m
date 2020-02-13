@@ -1,19 +1,27 @@
-From: "shahrukh330" <shahrukh330@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: init at 1.4.2
-Date: Thu, 13 Feb 2020 17:27:32 +0000
-Message-ID: <79846.rc379008716@nixpkgs.nixlore.dev>
-In-Reply-To: <79846.rc379000863@nixpkgs.nixlore.dev>
-References: <79846@nixpkgs.nixlore.dev> <79846.rc379000863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: 0.217 -> 0.218
+Date: Thu, 13 Feb 2020 17:27:45 +0000
+Message-ID: <80021.r358410709@nixpkgs.nixlore.dev>
+In-Reply-To: <80021@nixpkgs.nixlore.dev>
+References: <80021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79846#discussion_r379008716
-X-GitHub-Login: shahrukh330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80021#pullrequestreview-358410709
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd/use-go-module.patch b/pkgs/applications/networking/cluster/argocd/use-go-module.patch
-> @@ -0,0 +1,3058 @@
-> +diff --git a/Gopkg.lock b/Gopkg.lock
+Approved.
 
-This is not reproducible at the moment. I had to manually fix broken dependencies in `go.mod` after doing `go mod init`
+ran review a second time, and it's fine.
+Not sure if package has some flakiness, but not going to hold it against a version bump.
+
+```
+[2 built]
+https://github.com/NixOS/nixpkgs/pull/80021
+1 package built:
+mame
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
