@@ -1,18 +1,29 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p4: init at 2017.3.1601999
-Date: Thu, 13 Feb 2020 09:09:12 +0000
-Message-ID: <79339.c585624577@nixpkgs.nixlore.dev>
-In-Reply-To: <79339@nixpkgs.nixlore.dev>
-References: <79339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbtools: 0.7.2 -> 1.0.2
+Date: Thu, 13 Feb 2020 09:12:56 +0000
+Message-ID: <79338.rc378733154@nixpkgs.nixlore.dev>
+In-Reply-To: <79338.patch.9ff911614c8e@nixpkgs.nixlore.dev>
+References: <79338@nixpkgs.nixlore.dev> <79338.patch.9ff911614c8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79339#issuecomment-585624577
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79338#discussion_r378733154
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also updated p4v.
-It seems like the packages get updated in-place without changing the url though.
-So e.g. the p4 package that I originally proposed did not work anymore now.
-Any idea how to solve this? should we just use an older version which does not get updated anymore?
+> diff --git a/pkgs/development/python-modules/rbtools/default.nix b/pkgs/development/python-modules/rbtools/default.nix
+> @@ -1,26 +1,29 @@
+> [...]
+> +  version = "1.0.2";
+> +
+> +  disabled = !isPy3k;
+>  
+>    src = fetchurl {
+> -    url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
+> -    sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
+> +    url = "https://downloads.reviewboard.org/releases/RBTools/1.0/RBTools-${version}.tar.gz";
+
+```suggestion
+    url = "https://downloads.reviewboard.org/releases/RBTools/#{stdenv.lib.versions.majorMinor version}/RBTools-${version}.tar.gz";
+```
