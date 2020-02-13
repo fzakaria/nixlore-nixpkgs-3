@@ -1,25 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] mate: update to version 1.24.0
-Date: Thu, 13 Feb 2020 22:06:02 +0000
-Message-ID: <79939.r358586212@nixpkgs.nixlore.dev>
-In-Reply-To: <79939@nixpkgs.nixlore.dev>
-References: <79939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add enableRemoteAccess option
+Date: Thu, 13 Feb 2020 22:06:49 +0000
+Message-ID: <79559.rc379146267@nixpkgs.nixlore.dev>
+In-Reply-To: <79559.rc379124846@nixpkgs.nixlore.dev>
+References: <79559@nixpkgs.nixlore.dev> <79559.rc379124846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939#pullrequestreview-358586212
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79559#discussion_r379146267
+X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -14,6 +14,18 @@ let
+>  
+>    isLocalAddress = x: substring 0 3 x == "::1" || substring 0 9 x == "127.0.0.1";
+>  
+> +  remote =
+> +    optionalString (cfg.enableRemoteAccess) ''
+> +    remote-control:
+> +      control-enable: ${if cfg.enableRemoteAccess then "yes" else "no"}
 
-You're missing `mate-settings-daemon` in `marco`.
-
-I did also notice they ported several projects to using meson
-* https://github.com/mate-desktop/mate-desktop/blob/master/meson.build
-* https://github.com/mate-desktop/marco/blob/master/meson.build
-* https://github.com/mate-desktop/mate-backgrounds/blob/master/meson.build
-* https://github.com/mate-desktop/mozo/blob/master/meson.build
-
-It'd be cool to port to them.
+I reflected about it while writing it but thought "better safe than sorry". In hindsight I see it only adds unnecessary computation. 
+Fixed.
