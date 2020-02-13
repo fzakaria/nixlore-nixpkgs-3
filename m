@@ -1,34 +1,40 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nethack: 3.6.2 -> 3.6.5
-Date: Thu, 13 Feb 2020 16:36:37 +0000
-Message-ID: <80031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nethack: 3.6.2 -> 3.6.5
+Date: Thu, 13 Feb 2020 16:36:38 +0000
+Message-ID: <80031.patch.05928690e185@nixpkgs.nixlore.dev>
+In-Reply-To: <80031@nixpkgs.nixlore.dev>
+References: <80031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80031/commits/05928690e18573e91f9c1845a87e82ba2a4aee48
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[3.6.3 release notes](https://www.nethack.org/v363/release.html)
-[3.6.4 release notes](https://www.nethack.org/v364/release.html)
-[3.6.5 release notes](https://www.nethack.org/v365/release.html)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80031
-base-commit: 1ac4319bcc06cb4d20f996c96655ebdc18ea9ec1
+ pkgs/games/nethack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/nethack/default.nix b/pkgs/games/nethack/default.nix
+index 07f84e498db7..9a60abdc1500 100644
+--- a/pkgs/games/nethack/default.nix
++++ b/pkgs/games/nethack/default.nix
+@@ -19,14 +19,14 @@ let
+   binPath = lib.makeBinPath [ coreutils less ];
+ 
+ in stdenv.mkDerivation rec {
+-  version = "3.6.2";
++  version = "3.6.5";
+   name = if x11Mode then "nethack-x11-${version}"
+          else if qtMode then "nethack-qt-${version}"
+          else "nethack-${version}";
+ 
+   src = fetchurl {
+-    url = "https://nethack.org/download/3.6.2/nethack-362-src.tgz";
+-    sha256 = "07fvkm3v11a4pjrq2f66vjslljsvk6raal53skn4gqsfdbd0ml7v";
++    url = "https://nethack.org/download/3.6.5/nethack-365-src.tgz";
++    sha256 = "0xifs8pqfffnmkbpmrcd1xf14yakcj06nl2bbhy4dyacg8myysmv";
+   };
+ 
+   buildInputs = [ ncurses ]
