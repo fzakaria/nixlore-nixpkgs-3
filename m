@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 5.04 -> 5.05
-Date: Thu, 13 Feb 2020 02:33:21 +0000
-Message-ID: <79948.merged.1581561201@nixpkgs.nixlore.dev>
-In-Reply-To: <79948@nixpkgs.nixlore.dev>
-References: <79948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Nixpkgs support for Dhall
+Date: Thu, 13 Feb 2020 02:50:34 +0000
+Message-ID: <79900.c585523622@nixpkgs.nixlore.dev>
+In-Reply-To: <79900@nixpkgs.nixlore.dev>
+References: <79900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79948
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79900#issuecomment-585523622
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3749a8c10e5704457daa690b0e8cae256a8e3729.
+Will review tomorrow.
