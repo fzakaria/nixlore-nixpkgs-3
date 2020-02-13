@@ -1,44 +1,33 @@
-From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
+From: "Daniel Kuehn" <daniel@kuehn.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] piper: 0.2.903 -> 0.2.905 (#77551)
-Date: Thu, 13 Feb 2020 11:16:33 +0000
-Message-ID: <80007.patch.644045de8b97@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] nixos/ceph: Rename old ceph test and add new multi-node test to all-tests.nix
+Date: Thu, 13 Feb 2020 11:16:34 +0000
+Message-ID: <80007.patch.87c5282f7a9d@nixpkgs.nixlore.dev>
 In-Reply-To: <80007@nixpkgs.nixlore.dev>
 References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/644045de8b97234057b7c19afb44c6900687cafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/87c5282f7a9d9e97ea64b21922c7fe52b6885503
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Piper is a frontend for libratbag and their versions need to be kept
-in sync for piper to work.
-
-Fixes #76695
+(cherry picked from commit 5fbf0cf5ce17402beece5c836c5fe9ee20b09edd)
 ---
- pkgs/os-specific/linux/piper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
-index be3a5612a297..e3e02935a471 100644
---- a/pkgs/os-specific/linux/piper/default.nix
-+++ b/pkgs/os-specific/linux/piper/default.nix
-@@ -4,7 +4,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "piper";
--  version = "0.2.903";
-+  version = "0.2.905";
- 
-   format = "other";
- 
-@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner  = "libratbag";
-     repo   = "piper";
-     rev    =  version;
--    sha256 = "0zh4lm074x5gwvx663bapdyv8lf84yjwfg8cpf77rszyja1hx13a";
-+    sha256 = "1m686ir79kyk9rnl3d950vl34kgqiks5a117k0svbb8zxixw9aw1";
-   };
- 
-   nativeBuildInputs = [ meson ninja gettext pkgconfig wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d1ffd4320478..db9ce2e69bec 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -37,7 +37,8 @@ in
+   buildbot = handleTest ./buildbot.nix {};
+   cadvisor = handleTestOn ["x86_64-linux"] ./cadvisor.nix {};
+   cassandra = handleTest ./cassandra.nix {};
+-  ceph = handleTestOn ["x86_64-linux"] ./ceph.nix {};
++  ceph-single-node = handleTestOn ["x86_64-linux"] ./ceph-single-node.nix {};
++  ceph-multi-node = handleTestOn ["x86_64-linux"] ./ceph-multi-node.nix {};
+   certmgr = handleTest ./certmgr.nix {};
+   cfssl = handleTestOn ["x86_64-linux"] ./cfssl.nix {};
+   chromium = (handleTestOn ["x86_64-linux"] ./chromium.nix {}).stable or {};
