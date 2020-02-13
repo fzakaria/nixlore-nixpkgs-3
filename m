@@ -1,75 +1,15 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust: Replace migration README with GitHub issue
-Date: Thu, 13 Feb 2020 03:31:12 +0000
-Message-ID: <79976.patch.c1542fc4cd36@nixpkgs.nixlore.dev>
-In-Reply-To: <79976@nixpkgs.nixlore.dev>
-References: <79976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.xapps: move gobject-introspection to buildInputs
+Date: Thu, 13 Feb 2020 03:34:21 +0000
+Message-ID: <79780.merged.1581564861@nixpkgs.nixlore.dev>
+In-Reply-To: <79780@nixpkgs.nixlore.dev>
+References: <79780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79976/commits/c1542fc4cd3608c4188e61627c6908e4bc3e4018
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79780
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The readme was nice to discuss in the implementation PR, but now that this is
-merged it's better to have an issue that can be linked against in PRs and
-doesn't require further merges to update status.
-
-Ported with a status update in #79975
----
- pkgs/build-support/rust/README.md | 45 -------------------------------
- 1 file changed, 45 deletions(-)
- delete mode 100644 pkgs/build-support/rust/README.md
-
-diff --git a/pkgs/build-support/rust/README.md b/pkgs/build-support/rust/README.md
-deleted file mode 100644
-index 0e0ddb9648de..000000000000
---- a/pkgs/build-support/rust/README.md
-+++ /dev/null
-@@ -1,45 +0,0 @@
--# Updated fetchCargo behavior
--
--Changes to the `fetchcargo.nix` behavior that cause changes to the `cargoSha256`
--are somewhat disruptive, so historically we've added conditionals to provide
--backwards compatibility. We've now accumulated enough of these that it makes
--sense to do a clean sweep updating hashes, and delete the conditionals in the
--fetcher to simplify maintenance and implementation complexity. These
--conditionals are:
--
--1. When cargo vendors dependencies, it generates a config. Previously, we were
--   hard-coding our own config, but this fails if there are git dependencies. We
--   have conditional logic to sometimes copy the vendored cargo config in, and
--   sometimes not.
--
--2. When a user updates the src package, they may forget to update the
--   `cargoSha256`. We have an opt-in conditional flag to add the `Cargo.lock`
--   into the vendor dir for inspection and compare at build-time, but it defaults
--   to false.
--
--3. We were previously vendoring into a directory with a recursive hash, but
--   would like to vendor into a compressed tar.gz file instead, for the reasons
--   specified in the git commit message adding this feature.
--
--
--## Migration plan
--
--1. (DONE in this PR) Implement `fetchCargoTarball` as a separate, clean fetcher
--   implementation along-side `fetchcargo`. Rename `verifyCargoDeps` (default
--   false) to `legacyCargoFetcher` (default true), which switches the fetcher
--   implementation used. Replace `verifyCargoDeps = true;` with
--   `legacyCargoFetcher = false;` in Rust applications.
--
--2. Send a treewide Rust PR that sets `legacyCargoFetcher = true;` in all Rust
--   applications not using this (which is ~200 of them), with a note to
--   maintainers to delete if updating the package. Change the default in
--   `buildRustPackage` to false.
--
--3. Go through all Rust src packages deleting the `legacyCargoFetcher = false;`
--   line and re-computing the `cargoSha256`, merging as we go.
--
--4. Delete the `fetchcargo.nix` implementation entirely and also remove:
--  - All overrides in application-level packages
--  - The `fetchcargo-default-config.toml` and conditionals around using it when
--    no `$CARGO_CONFIG` exists
--  - This README.md file
+Merged into master as 129224e23b68813288b3fc0b4dd0d8eff1ed07cc.
