@@ -1,21 +1,15 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Adopt "clear linux" patches?
-Date: Wed, 12 Feb 2020 12:09:21 +0000
-Message-ID: <63708.c585176004@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2020 07:47:11 +0000
+Message-ID: <63708.c585595391@nixpkgs.nixlore.dev>
 In-Reply-To: <63708@nixpkgs.nixlore.dev>
 References: <63708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-585176004
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-585595391
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's unfortunate that LTO (and even -O3) breaks so many packages. It shouldn't by design, but projects like these help upstream find bugs so less workarounds are needed in the future.
-
-Does it break so many packages though? Clear Linux is already having a large package repository and it doesn't appear to be causing that many issues.
-
-I agree though that the sooner we find the breakages with LTO/O3 the sooner they can be fixed. Nixos already has great infrastructure in place to support patching of packages anyways.
-
-Personally I would like to see a distribution of NixOS with the same flags/adjustments that Clear Linux (or similar) uses. This of course would be opt in however in my eyes its well worth the effort considering the majority of desktop/laptop users would benefit from such a patchset.
+No, LTO should break only a relatively small fraction of packages, and it's an option (in principle) suitable for enabling by default.  I already posted [this SUSE link](https://hubicka.blogspot.com/2019/05/gcc-9-link-time-and-inter-procedural.html); I expect we'd be able to piggy-back on their work on fixing some of the breakages, too.
