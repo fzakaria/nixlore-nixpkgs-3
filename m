@@ -1,32 +1,17 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bino3d: use mkDerivation from qt
-Date: Thu, 13 Feb 2020 23:01:22 +0000
-Message-ID: <80069.patch.c9ca90af519b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bino3d: use mkDerivation from qt
+Date: Thu, 13 Feb 2020 23:13:06 +0000
+Message-ID: <80069.r358618464@nixpkgs.nixlore.dev>
 In-Reply-To: <80069@nixpkgs.nixlore.dev>
 References: <80069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80069/commits/c9ca90af519b06161e89974ed4024714b7b776cd
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80069#pullrequestreview-358618464
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adopted solution from commit 7e0dd3833d51294224ac5f5d8fd375e7935f2d0e
----
- pkgs/applications/video/bino3d/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/bino3d/default.nix b/pkgs/applications/video/bino3d/default.nix
-index 64b9613363c3..c3f5d7d796d4 100644
---- a/pkgs/applications/video/bino3d/default.nix
-+++ b/pkgs/applications/video/bino3d/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, lib, fetchurl, pkgconfig, ffmpeg, glew, libass, openal, qtbase }:
-+{ mkDerivation, lib, fetchurl, pkgconfig, ffmpeg, glew, libass, openal, qtbase }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "bino";
-   version = "1.6.7";
- 
+Reviewed-by: flokli <flokli@users.noreply.github.com>
