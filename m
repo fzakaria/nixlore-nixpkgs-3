@@ -1,36 +1,35 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/urxvtd: use new package name for rxvt-unicode
-Date: Thu, 13 Feb 2020 08:44:56 +0000
-Message-ID: <79998.patch.9290e6e7bab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/sway: use new package name for rxvt-unicode
+Date: Thu, 13 Feb 2020 08:44:57 +0000
+Message-ID: <79998.patch.ceb35dac5895@nixpkgs.nixlore.dev>
 In-Reply-To: <79998@nixpkgs.nixlore.dev>
 References: <79998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79998/commits/9290e6e7bab4fe27e0f2e9979565ce5f991bcc89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79998/commits/ceb35dac589503aa6b9660bde427e52a00de4f9a
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/urxvtd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/programs/sway.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
-index 9bfcfa9b065d..867ac38a944f 100644
---- a/nixos/modules/services/x11/urxvtd.nix
-+++ b/nixos/modules/services/x11/urxvtd.nix
-@@ -18,10 +18,10 @@ in {
-     };
- 
-     package = mkOption {
--      default = pkgs.rxvt_unicode-with-plugins;
--      defaultText = "pkgs.rxvt_unicode-with-plugins";
-+      default = pkgs.rxvt-unicode;
-+      defaultText = "pkgs.rxvt-unicode";
-       description = ''
--        Package to install. Usually pkgs.rxvt_unicode-with-plugins or pkgs.rxvt_unicode
-+        Package to install. Usually pkgs.rxvt-unicode.
+diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+index 7e646f8737d6..364debddb0f1 100644
+--- a/nixos/modules/programs/sway.nix
++++ b/nixos/modules/programs/sway.nix
+@@ -88,10 +88,10 @@ in {
+       default = with pkgs; [
+         swaylock swayidle
+         xwayland alacritty dmenu
+-        rxvt_unicode # For backward compatibility (old default terminal)
++        rxvt-unicode # For backward compatibility (old default terminal)
+       ];
+       defaultText = literalExample ''
+-        with pkgs; [ swaylock swayidle xwayland rxvt_unicode dmenu ];
++        with pkgs; [ swaylock swayidle xwayland rxvt-unicode dmenu ];
        '';
-       type = types.package;
-     };
+       example = literalExample ''
+         with pkgs; [
