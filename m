@@ -1,17 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stage-1: fix predictable interface names in initrd
-Date: Thu, 13 Feb 2020 17:59:31 +0000
-Message-ID: <79532.c585890595@nixpkgs.nixlore.dev>
-In-Reply-To: <79532@nixpkgs.nixlore.dev>
-References: <79532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Iodine: ipv6 support, updates, hardening, nixos test....
+Date: Thu, 13 Feb 2020 20:34:05 +0000
+Message-ID: <79120.rc379103701@nixpkgs.nixlore.dev>
+In-Reply-To: <79120.rc375159648@nixpkgs.nixlore.dev>
+References: <79120@nixpkgs.nixlore.dev> <79120.rc375159648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79532#issuecomment-585890595
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79120#discussion_r379103701
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the branchoff already happened, this won't happen for 20.03 anymore, still: can we add it to the 20.09 changelog?
+> diff --git a/nixos/modules/services/networking/iodine.nix b/nixos/modules/services/networking/iodine.nix
+> @@ -35,45 +37,48 @@ in
+> [...]
+> +                  type = types.str;
+> +                  default = "";
+> +                  description = "Additional command line parameters";
+> +                  example = "-l 192.168.1.10 -p 23";
+> +                };
+> +
+> +                passwordFile = mkOption {
+> +                  type = types.str;
 
-The multiple default routes are a good point - I assume it's fine to merge a version downing the interfaces, give it some time in master, and see if this causes any other problems (if we add a comment in the release notes why this was done)
+I put uses of these options under `toString`. Was that what you meant? (your link is 404)
