@@ -1,33 +1,58 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.plotinus: Port to Python
-Date: Thu, 13 Feb 2020 22:37:19 +0000
-Message-ID: <80067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.plotinus: Port to Python
+Date: Thu, 13 Feb 2020 22:37:20 +0000
+Message-ID: <80067.patch.acef369bc3a2@nixpkgs.nixlore.dev>
+In-Reply-To: <80067@nixpkgs.nixlore.dev>
+References: <80067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80067/commits/acef369bc3a2851c7fca184d0bb67c554227eb22
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80067
-base-commit: 7564f4faf3a0b8e5a5798ea6b5b7c1c43a8e3eba
+ nixos/tests/plotinus.nix | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/tests/plotinus.nix b/nixos/tests/plotinus.nix
+index 609afe7b2145..39a4234dbf73 100644
+--- a/nixos/tests/plotinus.nix
++++ b/nixos/tests/plotinus.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "plotinus";
+   meta = {
+     maintainers = pkgs.plotinus.meta.maintainers;
+@@ -12,16 +12,17 @@ import ./make-test.nix ({ pkgs, ... }: {
+       environment.systemPackages = [ pkgs.gnome3.gnome-calculator pkgs.xdotool ];
+     };
+ 
+-  testScript =
+-    ''
+-      $machine->waitForX;
+-      $machine->succeed("gnome-calculator &");
+-      $machine->waitForWindow(qr/gnome-calculator/);
+-      $machine->succeed("xdotool search --sync --onlyvisible --class gnome-calculator windowfocus --sync key ctrl+shift+p");
+-      $machine->sleep(5); # wait for the popup
+-      $machine->succeed("xdotool key --delay 100 p r e f e r e n c e s Return");
+-      $machine->waitForWindow(qr/Preferences/);
+-      $machine->screenshot("screen");
+-    '';
+-
++  testScript = ''
++    machine.wait_for_x()
++    machine.succeed("gnome-calculator &")
++    machine.wait_for_window("gnome-calculator")
++    machine.succeed(
++        "xdotool search --sync --onlyvisible --class gnome-calculator "
++        + "windowfocus --sync key --clearmodifiers --delay 1 'ctrl+shift+p'"
++    )
++    machine.sleep(5)  # wait for the popup
++    machine.succeed("xdotool key --delay 100 p r e f e r e n c e s Return")
++    machine.wait_for_window("Preferences")
++    machine.screenshot("screen")
++  '';
+ })
