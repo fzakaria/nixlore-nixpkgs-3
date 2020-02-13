@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchCargoTarball: backport to 20.03
-Date: Thu, 13 Feb 2020 11:49:41 +0000
-Message-ID: <79981.c585717894@nixpkgs.nixlore.dev>
-In-Reply-To: <79981@nixpkgs.nixlore.dev>
-References: <79981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pounce: 1.0p1 -> 1.1
+Date: Thu, 13 Feb 2020 11:52:33 +0000
+Message-ID: <79859.r358157134@nixpkgs.nixlore.dev>
+In-Reply-To: <79859@nixpkgs.nixlore.dev>
+References: <79859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79981#issuecomment-585717894
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79859#pullrequestreview-358157134
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me.
+Approved.
+
+Reviewed-by: edef1c <edef1c@users.noreply.github.com>
