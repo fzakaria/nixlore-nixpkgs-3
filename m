@@ -1,15 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closurecompiler: 20190909 -> 20200204
-Date: Thu, 13 Feb 2020 01:03:14 +0000
-Message-ID: <79893.merged.1581555794@nixpkgs.nixlore.dev>
-In-Reply-To: <79893@nixpkgs.nixlore.dev>
-References: <79893@nixpkgs.nixlore.dev>
+Subject: kubeval no longer builds
+Date: Thu, 13 Feb 2020 01:11:31 +0000
+Message-ID: <79960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79893
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79960
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08444aa09b1caf7179ade0a7cc5592933e50dc45.
+**Describe the bug**
+The kubeval derivation is no longer building. There have been no changes. I am not sure if the problem is due to the large size or something else.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/79960
