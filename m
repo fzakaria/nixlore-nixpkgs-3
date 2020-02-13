@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/openarena: run real openarena clients
-Date: Thu, 13 Feb 2020 09:01:55 +0000
-Message-ID: <79016.merged.1581584515@nixpkgs.nixlore.dev>
-In-Reply-To: <79016@nixpkgs.nixlore.dev>
-References: <79016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Lua for sile
+Date: Thu, 13 Feb 2020 12:43:24 +0000
+Message-ID: <78565.c585737269@nixpkgs.nixlore.dev>
+In-Reply-To: <78565@nixpkgs.nixlore.dev>
+References: <78565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79016
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78565#issuecomment-585737269
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 004b379cd5d7fd99327a0f2b42aa0deb5e2f7938.
+@teto along with fixing the conflict, there's an interesting package I think we could put in `luarocks-packages.csv`: https://github.com/Koihik/LuaFormatter
+
+Could you please try to add it and I'll test it?
