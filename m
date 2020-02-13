@@ -1,15 +1,15 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 66: python-2.7.16: 4 advisories
-Date: Wed, 12 Feb 2020 15:55:02 +0000
-Message-ID: <60113.c585273707@nixpkgs.nixlore.dev>
-In-Reply-To: <60113@nixpkgs.nixlore.dev>
-References: <60113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libobjc: 1.8.1 -> 1.9 -> 2.0
+Date: Thu, 13 Feb 2020 02:38:19 +0000
+Message-ID: <60296.c585520702@nixpkgs.nixlore.dev>
+In-Reply-To: <60296@nixpkgs.nixlore.dev>
+References: <60296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60113#issuecomment-585273707
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60296#issuecomment-585520702
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed (see #68582), please close.
+As mentioned, seems already included.  Thanks, sorry for the stall! :)
