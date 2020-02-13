@@ -1,23 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Disable most VM tests
-Date: Thu, 13 Feb 2020 18:20:00 +0000
-Message-ID: <80036.c585899555@nixpkgs.nixlore.dev>
-In-Reply-To: <80036@nixpkgs.nixlore.dev>
-References: <80036@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2020 18:20:25 +0000
+Message-ID: <80036.rc379036181@nixpkgs.nixlore.dev>
+In-Reply-To: <80036.rc379032893@nixpkgs.nixlore.dev>
+References: <80036@nixpkgs.nixlore.dev> <80036.rc379032893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80036#issuecomment-585899555
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80036#discussion_r379036181
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps conditionally disable? For a "quick-tests" vs "release-test-all-the-things" jobset?
+> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+> @@ -66,12 +66,11 @@ in rec {
+> [...]
+>          (all nixos.tests.firefox)
+> -        (all nixos.tests.firefox-esr)
+> +        #(all nixos.tests.firefox-esr)
+>          (all nixos.tests.firewall)
+>          (all nixos.tests.fontconfig-default-fonts)
+>          (all nixos.tests.gnome3-xorg)
+>          (all nixos.tests.gnome3)
+> -        (all nixos.tests.pantheon)
 
-If resources are needed, perhaps a fundraising round would be a good idea? (or is the sort of agility lost w/these not easily addressed that way?)
-
-Perhaps there are ways to slim the eval impact of our vm tests, with some re-use or something? (not sure how much that's been looked at...)
-
-Disabled tests seem like they might as well be removed, which would be unfortunate indeed.
-Since most contributors don't have the ability to run these tests regularly, would pushing to flakes be useful for evaluation costs or because .. these tests aren't run anymore by NixOS infra?
-(not sure if the suggestion is to push into flakes for some eval-time improvements that don't require removing them...?)
+there's also gnome's installed tests which are highly helpful for us that are commented https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/installed-tests/default.nix. But I do understand that's about 17 test cases.
