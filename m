@@ -1,31 +1,35 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] refind: Add samueldr to maintainers
-Date: Thu, 13 Feb 2020 21:05:54 +0000
-Message-ID: <80059.patch.9648094ec736@nixpkgs.nixlore.dev>
-In-Reply-To: <80059@nixpkgs.nixlore.dev>
-References: <80059@nixpkgs.nixlore.dev>
+Subject: nixosTests.postgresql-wal-receiver is broken
+Date: Thu, 13 Feb 2020 21:22:08 +0000
+Message-ID: <80060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80059/commits/9648094ec736b8b116ca818567b33b40ca3c2abf
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80060
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/bootloaders/refind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+When running the postgresql-wal-receiver test, the recovery-done step times out:
+```
+$ nix-build nixos/tests/postgresql-wal-receiver.nix
+...
+machine: running command: test -e /var/db/postgresql/test/recovery.done
+machine: exit status 1
+(0.00 seconds)
+(902.90 seconds)
+error: action timed out after -1 seconds at /nix/store/86hrdp84dfdpdp3iay64vn34srrbh4k0-nixos-test-driver/lib/perl5/site_perl/Machine.pm line 247, <__ANONIO__> line 14648.
+(984.92 seconds)
+action timed out after -1 seconds at /nix/store/86hrdp84dfdpdp3iay64vn34srrbh4k0-nixos-test-driver/lib/perl5/site_perl/Machine.pm line 247, <__ANONIO__> line 14648.
+cleaning up
+killing machine (pid 6)
+(0.00 seconds)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+builder for '/nix/store/zypb8rh7w5dcia0yklb6kwx7qny4pw95-vm-test-run-postgresql-wal-receiver-postgresql_12.drv' failed with exit code 255
+error: build of '/nix/store/zypb8rh7w5dcia0yklb6kwx7qny4pw95-vm-test-run-postgresql-wal-receiver-postgresql_12.drv' failed
+```
+/cc @pacien @danbst (commit history)
 
-diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
-index bebbb4d978ce..81686a456d07 100644
---- a/pkgs/tools/bootloaders/refind/default.nix
-+++ b/pkgs/tools/bootloaders/refind/default.nix
-@@ -121,7 +121,7 @@ stdenv.mkDerivation rec {
-       Linux kernels that provide EFI stub support.
-     '';
-     homepage = http://refind.sourceforge.net/;
--    maintainers = [ maintainers.AndersonTorres ];
-+    maintainers = with maintainers; [ AndersonTorres samueldr ];
-     platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
-     license = licenses.gpl3Plus;
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80060
