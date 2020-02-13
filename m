@@ -1,17 +1,18 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "ookhoi" <ookhoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-enter: redirect to fd2 instead of a file named /dev/stderr
-Date: Thu, 13 Feb 2020 14:27:05 +0000
-Message-ID: <79967.r358257713@nixpkgs.nixlore.dev>
-In-Reply-To: <79967@nixpkgs.nixlore.dev>
-References: <79967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sky: change
+Date: Thu, 13 Feb 2020 14:29:54 +0000
+Message-ID: <80022.c585782649@nixpkgs.nixlore.dev>
+In-Reply-To: <80022@nixpkgs.nixlore.dev>
+References: <80022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79967#pullrequestreview-358257713
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80022#issuecomment-585782649
+X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cleverca22 <cleverca22@users.noreply.github.com>
+sky cannot find `libcrypto`:
+```
+sky: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory
+```
