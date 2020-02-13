@@ -1,33 +1,54 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-workhorse: 8.20.0 -> 8.21.0
-Date: Thu, 13 Feb 2020 07:36:36 +0000
-Message-ID: <79993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-workhorse: 8.20.0 -> 8.21.0
+Date: Thu, 13 Feb 2020 07:36:37 +0000
+Message-ID: <79993.patch.de29c85764fc@nixpkgs.nixlore.dev>
+In-Reply-To: <79993@nixpkgs.nixlore.dev>
+References: <79993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79993/commits/de29c85764fc77b78abd853d20484e9997757da4
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gitlab-workhorse: 8.20.0 -> 8.21.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/79993
-base-commit: 3b7f5c6762bb174bd9951a697b636e1db531e98a
+ .../version-management/gitlab/gitlab-workhorse/default.nix    | 4 ++--
+ .../version-management/gitlab/gitlab-workhorse/deps.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index 9506a9a86c30..937c3576fc33 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -3,13 +3,13 @@
+ buildGoPackage rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "8.20.0";
++  version = "8.21.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-workhorse";
+     rev = "v${version}";
+-    sha256 = "0a64qrbyxvpqgf5ksczn3kisbhyx6fcw58g5nlag4jnjj6w5i0wr";
++    sha256 = "04vhshm9lwnx77q9l7znxwkvvwm3gxgxw12y1xwahfilj352xr7q";
+   };
+ 
+   goPackagePath = "gitlab.com/gitlab-org/gitlab-workhorse";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix
+index c27c5bbf5488..68580b03adc7 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/deps.nix
+@@ -1265,8 +1265,8 @@
+     fetch = {
+       type = "git";
+       url = "https://go.googlesource.com/sys";
+-      rev = "fde4db37ae7a";
+-      sha256 = "16k4w4pzziq1kln18k5fg01qgk4hpzb5xsm7175kaky6d6gwyhg3";
++      rev = "d101bd2416d5";
++      sha256 = "1ksxf37b0ym21n8j29m3wgbaiw1kcjw3hgf88kipc1ry2j13l98p";
+     };
+   }
+   {
