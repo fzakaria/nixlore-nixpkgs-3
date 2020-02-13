@@ -1,24 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixosTests.mathics is broken
-Date: Thu, 13 Feb 2020 20:56:36 +0000
-Message-ID: <80055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.bump2version: init at 1.0.0
+Date: Thu, 13 Feb 2020 20:57:56 +0000
+Message-ID: <80053.r358545722@nixpkgs.nixlore.dev>
+In-Reply-To: <80053@nixpkgs.nixlore.dev>
+References: <80053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80055
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80053#pullrequestreview-358545722
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mathics test does not work because:
+A small nitpick, but it would be nice if you could modify your commit message to match the specification found in [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
 
-```bash
-$ nix-build nixos/tests/mathics.nix
-...
-error: Django-2.2.10 not supported for interpreter python2.7
-```
-
-/cc @volth @benley (commit history)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/80055
+~E.g. `bump2version: init at 1.0.0`~ See below.
