@@ -1,38 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.docker-tools: Port to Python
-Date: Thu, 13 Feb 2020 23:38:15 +0000
-Message-ID: <80048.rc379179700@nixpkgs.nixlore.dev>
-In-Reply-To: <80048.rc379122151@nixpkgs.nixlore.dev>
-References: <80048@nixpkgs.nixlore.dev> <80048.rc379122151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: fix launch
+Date: Thu, 13 Feb 2020 23:41:31 +0000
+Message-ID: <80005.rc379180904@nixpkgs.nixlore.dev>
+In-Reply-To: <80005.rc379062218@nixpkgs.nixlore.dev>
+References: <80005@nixpkgs.nixlore.dev> <80005.rc379062218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80048#discussion_r379179700
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80005#discussion_r379180904
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-> @@ -1,87 +1,129 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+> @@ -101,11 +102,10 @@ in mkDerivation {
 > [...]
-> +  testScript = with pkgs.dockerTools; ''
-> +    docker.wait_for_unit("sockets.target")
-> +
-> +    with subtest("Ensure Docker images use a stable date by default"):
-> +        docker.succeed(
-> +            "docker load --input='${examples.bash}'"
-> +        )
-> +        assert "1970-01-01T00:00:01Z" in docker.succeed(
+>    qtWrapperArgs = [
+>      ''--prefix PATH : ${makeBinPath [ coreutils glib.dev pciutils procps qttools.dev utillinux ]}''
+> -    ''--prefix LD_PRELOAD : ${libv4l}/lib/libv4l/v4l2convert.so''
+>      # --run "cd ${placeholder "out"}/share/zoom-us"
+>      # ^^ unfortunately, breaks run arg into multiple array elements, due to
+>      # some bad array propagation. We'll do that in bash below
+> -  ];
+> +  ] ++ stdenv.lib.optional enableV4l ''--prefix LD_PRELOAD : ${libv4l}/lib/libv4l/v4l2convert.so'';
 
-I think it's fine.
-
-Python is really annoying with dates. This would require something like this:
-
-```
-from datetime import datetime
-import pytz # external python module
-
-datetime.fromtimestamp(1, tz=tzinfo.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-```
-
-I'd prefer to just keep the string ;-)
+Oh, it is `LD_PRELOAD`ed. Disregard this comment.
