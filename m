@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alexanderkranga" <alexanderkranga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.4.2 -> 68.5.0 [High security fixes]
-Date: Thu, 13 Feb 2020 13:52:47 +0000
-Message-ID: <79917.c585764017@nixpkgs.nixlore.dev>
-In-Reply-To: <79917@nixpkgs.nixlore.dev>
-References: <79917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromedriver 78.0.3904.70 => 80.0.3987.16
+Date: Thu, 13 Feb 2020 13:56:41 +0000
+Message-ID: <80020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79917#issuecomment-585764017
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80020
+X-GitHub-Login: alexanderkranga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-tested for 20.03 as well and pushed as 7e10d60c80 and 0ce2f4947.
+###### Motivation for this change
+
+To have chromedriver compatible with Google Chrome 80
+
+###### Things done
+
+This is the same change as in this pull request https://github.com/NixOS/nixpkgs/commit/07ba5ae8f7268d002bf1552f499c689f3ca4e7c3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80020
+base-commit: 8130f3c1c2bb0e533b5e150c39911d6e61dcecc2
