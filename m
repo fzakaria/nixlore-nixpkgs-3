@@ -1,37 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] matomo: 3.13.0 -> 3.13.1
-Date: Thu, 13 Feb 2020 11:17:17 +0000
-Message-ID: <80007.patch.4efac13c0036@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Add myself to maintainers list.
+Date: Thu, 13 Feb 2020 11:17:18 +0000
+Message-ID: <80007.patch.333c287a4f5c@nixpkgs.nixlore.dev>
 In-Reply-To: <80007@nixpkgs.nixlore.dev>
 References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/4efac13c0036bdd99fad861921382e7f72a18cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/333c287a4f5c4cdcd65b0132833e063a52af5097
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of 26c3e67ea4a67fbdbc8e2c51f913628ed6f9d019
----
- pkgs/servers/web-apps/matomo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes eval that 7cb915305d2ba69d4194814edac300adab100abf broke.
 
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index 64e6b185fa7d..f3b9a72b7540 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "matomo";
--  version = "3.13.0";
-+  version = "3.13.1";
- 
-   src = fetchurl {
-     url = "https://builds.matomo.org/matomo-${version}.tar.gz";
--    sha256 = "0h4jqibb86zw5l26r927qrbjhba8c79pc4xp3hgpi25p3fjncax8";
-+    sha256 = "071m3sw3rrhlccbwdyklcn8rwp4mcnii5m2a7zmgx3rv87i9n2ni";
+(cherry picked from commit 4f8e9b2d134ec24ef2fe6a8a84d399853ab57897)
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ad56c78e11a2..3e6baedc4889 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1983,6 +1983,12 @@
+     email = "mpcervin@uncg.edu";
+     name = "Mabry Cervin";
    };
- 
-   nativeBuildInputs = [ makeWrapper ];
++  equirosa = {
++    email = "eduardo@eduardoquiros.com";
++    github = "equirosa";
++    githubId = 39096810;
++    name = "Eduardo Quiros";
++  };
+   eqyiel = {
+     email = "ruben@maher.fyi";
+     github = "eqyiel";
