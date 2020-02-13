@@ -1,27 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Disable most VM tests
-Date: Thu, 13 Feb 2020 18:40:36 +0000
-Message-ID: <80036.rc379046829@nixpkgs.nixlore.dev>
-In-Reply-To: <80036.rc379043962@nixpkgs.nixlore.dev>
-References: <80036@nixpkgs.nixlore.dev> <80036.rc379043962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snipe-it: init at 4.8.0 + module
+Date: Thu, 13 Feb 2020 18:44:03 +0000
+Message-ID: <80037.rc379048642@nixpkgs.nixlore.dev>
+In-Reply-To: <80037.patch.57b5fb15f6a0@nixpkgs.nixlore.dev>
+References: <80037@nixpkgs.nixlore.dev> <80037.patch.57b5fb15f6a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80036#discussion_r379046829
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037#discussion_r379048642
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -21,298 +21,298 @@ let
-> [...]
-> -  overlayfs = handleTest ./overlayfs.nix {};
-> -  packagekit = handleTest ./packagekit.nix {};
-> -  pam-oath-login = handleTest ./pam-oath-login.nix {};
-> -  pam-u2f = handleTest ./pam-u2f.nix {};
-> +  #openstack-image-userdata = (handleTestOn ["x86_64-linux"] ./openstack-image.nix {}).userdata or {};
-> +  #openstack-image-metadata = (handleTestOn ["x86_64-linux"] ./openstack-image.nix {}).metadata or {};
-> +  #orangefs = handleTest ./orangefs.nix {};
-> +  #os-prober = handleTestOn ["x86_64-linux"] ./os-prober.nix {};
+> diff --git a/pkgs/build-support/composer/fetchcomposer.nix b/pkgs/build-support/composer/fetchcomposer.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv, composer }:
+> +
+> +{ name ? "composer-deps", sha256, ... } @ args:
+> +stdenv.mkDerivation ({
+> +  name = "${name}-vendor";
+> +  nativeBuildInputs = [ composer ];
+> +
+> +  phases = "unpackPhase patchPhase installPhase";
 
-https://github.com/NixOS/nixpkgs/issues/80041
+```suggestion
+  phases = [ "unpackPhase" "patchPhase" "installPhase" ];
+```
