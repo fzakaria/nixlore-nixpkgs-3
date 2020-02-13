@@ -1,15 +1,15 @@
-From: "Ailrun" <Ailrun@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build lean 3.4.2
-Date: Thu, 13 Feb 2020 19:23:24 +0000
-Message-ID: <80034.c585929258@nixpkgs.nixlore.dev>
-In-Reply-To: <80034@nixpkgs.nixlore.dev>
-References: <80034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.5 -> 0.1.7
+Date: Thu, 13 Feb 2020 19:26:55 +0000
+Message-ID: <79785.merged.1581622015@nixpkgs.nixlore.dev>
+In-Reply-To: <79785@nixpkgs.nixlore.dev>
+References: <79785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80034#issuecomment-585929258
-X-GitHub-Login: Ailrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79785
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to update it locally, and failed. It still gives me `what():  vm check failed: is_composite(o) (possibly due to incorrect axioms, or sorry)`.
+Merged into master as 0a33a4ab113ad7f89a694f93c91217af221cabe3.
