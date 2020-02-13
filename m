@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tempita: fix broken repo
-Date: Thu, 13 Feb 2020 16:24:19 +0000
-Message-ID: <79209.rc378969835@nixpkgs.nixlore.dev>
-In-Reply-To: <79209.patch.3f710c967d26@nixpkgs.nixlore.dev>
-References: <79209@nixpkgs.nixlore.dev> <79209.patch.3f710c967d26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/stage-1: fix predictable interface names in initrd
+Date: Thu, 13 Feb 2020 17:59:31 +0000
+Message-ID: <79532.c585890595@nixpkgs.nixlore.dev>
+In-Reply-To: <79532@nixpkgs.nixlore.dev>
+References: <79532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79209#discussion_r378969835
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79532#issuecomment-585890595
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tempita/default.nix b/pkgs/development/python-modules/tempita/default.nix
-> @@ -1,20 +1,18 @@
-> -{ lib, buildPythonPackage, fetchFromGitHub, nose }:
-> +{ lib, buildPythonPackage, fetchurl, nose }:
+As the branchoff already happened, this won't happen for 20.03 anymore, still: can we add it to the 20.09 changelog?
 
-```suggestion
-{ lib, buildPythonPackage, isPy3k, fetchurl, nose }:
-```
+The multiple default routes are a good point - I assume it's fine to merge a version downing the interfaces, give it some time in master, and see if this causes any other problems (if we add a comment in the release notes why this was done)
