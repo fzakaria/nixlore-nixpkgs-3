@@ -1,29 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: 6.1-20190112 -> 6.2
-Date: Thu, 13 Feb 2020 18:06:05 +0000
-Message-ID: <80016.rc379028838@nixpkgs.nixlore.dev>
-In-Reply-To: <80016.patch.4db7e54eb656@nixpkgs.nixlore.dev>
-References: <80016@nixpkgs.nixlore.dev> <80016.patch.4db7e54eb656@nixpkgs.nixlore.dev>
+Subject: systemd: improve our downstream patch situation
+Date: Thu, 13 Feb 2020 18:11:43 +0000
+Message-ID: <80038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80016#discussion_r379028838
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -14,17 +14,17 @@
-> [...]
->    name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
->  
->    # We cannot use fetchFromGitHub (which calls fetchzip)
->    # because we need to be able to use fetchurlBoot.
->    src = let
->      # Note the version needs to be adjusted.
-> -    rev = "acb4184f8f69fddd052a3daa8c8675f4bf8ce369";
-> +    rev = "47d2fb4537d9ad5bb14f4810561a327930ca4280";
+Currently, our release process of a new systemd version is quite complicated.
 
-can this use the tag, at least for 6.2? :grin:
+This is mostly due to the fact that we apply a lot of patches on top of systemd upstream (currently 27!).
+We currently track those in a custom https://github.com/nixos/systemd fork of systemd, which is very hard to maintain.
 
-https://github.com/mirror/ncurses/releases/tag/v6.2
+ - A separate repo needs separate commits there, very few people can push branches there, and PRs aren't really right
+ - It's hard to keep track with `systemd-stable`, and we don't want to rewrite history on pushed branches either.
+ - Legitimately removed patches (https://github.com/NixOS/nixpkgs/pull/67858, ) accidentially got reintroduced (https://github.com/NixOS/nixpkgs/pull/69284)
+ - It's way too many patches in general!
+
+Ideally, we'd end up with like 4-5 downstream patches, have upstreamed the others in a more generic fashion, or just handled differently.
+
+I pushed a WIP of that effort to https://github.com/flokli/nixpkgs/commits/systemd-mainline, would be happy to see some helping hands.
+
+cc @andir @edolstra @Mic92 @arianvp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80038
