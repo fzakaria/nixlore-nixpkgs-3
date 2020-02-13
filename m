@@ -1,16 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us can't change pulseaudio sinks
-Date: Thu, 13 Feb 2020 19:38:56 +0000
-Message-ID: <80042.c585936125@nixpkgs.nixlore.dev>
-In-Reply-To: <80042@nixpkgs.nixlore.dev>
-References: <80042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3d: unbreak via stdenv -> gcc8Stdenv
+Date: Thu, 13 Feb 2020 19:40:06 +0000
+Message-ID: <80046.c585936582@nixpkgs.nixlore.dev>
+In-Reply-To: <80046@nixpkgs.nixlore.dev>
+References: <80046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-585936125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80046#issuecomment-585936582
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I see `Same as system`(maybe that's different in another version).
-I don't understand why that's not a default.
+This should also be backported to 20.03 if it's broken there as well (was branched Feb 10).
