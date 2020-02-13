@@ -1,47 +1,52 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] dockerTools: fix export
-Date: Thu, 13 Feb 2020 22:41:32 +0000
-Message-ID: <80068.patch.fa0cc611ff8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] vmTools.createEmptyImage: Add destination parameter
+Date: Thu, 13 Feb 2020 22:41:33 +0000
+Message-ID: <80068.patch.8863a5199db5@nixpkgs.nixlore.dev>
 In-Reply-To: <80068@nixpkgs.nixlore.dev>
 References: <80068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068/commits/fa0cc611ff8ae49efd76e2ed7700a2cdef5707c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80068/commits/8863a5199db598b4a0d23c9997a525a9457cbcb7
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/docker/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/build-support/vm/default.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 4bda4d2a5c23..2d327a9426dd 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -280,9 +280,13 @@ rec {
-         '');
-     in
-     runCommand name { } ''
--      mkdir -p $out
-       cd ${result}
--      cp layer.tar json VERSION $out
-+      if [ -e json ] && [ -e VERSION ] ; then
-+        mkdir -p $out
-+        cp layer.tar json VERSION $out
-+      else
-+        cp layer.tar $out
-+      fi
-     '';
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 3f819b44e612..c501f63ef00a 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -257,14 +257,23 @@ rec {
+     eval "$postVM"
+   '';
  
-   exportImage = { name ? fromImage.name, fromImage, fromImageName ? null, fromImageTag ? null, diskSize ? 1024 }:
-@@ -291,7 +295,7 @@ rec {
+-
+-  createEmptyImage = {size, fullName}: ''
+-    mkdir $out
+-    diskImage=$out/disk-image.qcow2
++  /*
++    A bash script fragment that produces a disk image at `destination`.
++   */
++  createEmptyImage = {
++    # Disk image size in MiB
++    size,
++    # Name that will be written to ${destination}/nix-support/full-name
++    fullName,
++    # Where to write the image files, defaulting to $out
++    destination ? "$out"
++  }: ''
++    mkdir -p ${destination}
++    diskImage=${destination}/disk-image.qcow2
+     ${qemu}/bin/qemu-img create -f qcow2 $diskImage "${toString size}M"
  
-       postMount = ''
-         echo "Packing raw image..."
--        tar -C mnt --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf $out .
-+        tar -C mnt --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf $out/layer.tar .
-       '';
-     };
+-    mkdir $out/nix-support
+-    echo "${fullName}" > $out/nix-support/full-name
++    mkdir ${destination}/nix-support
++    echo "${fullName}" > ${destination}/nix-support/full-name
+   '';
+ 
  
