@@ -1,66 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imgaug: 0.3.0 -> 0.4.0
-Date: Thu, 13 Feb 2020 05:41:21 +0000
-Message-ID: <79982.patch.139c361b41d3@nixpkgs.nixlore.dev>
-In-Reply-To: <79982@nixpkgs.nixlore.dev>
-References: <79982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.35.1 -> 0.36.0
+Date: Thu, 13 Feb 2020 06:06:11 +0000
+Message-ID: <79983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79982/commits/139c361b41d38a0a99ba1b4f5bd540c8af50a8e7
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79983
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/imgaug/default.nix           | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
-index 48ea6004426c..fc43af9294f1 100644
---- a/pkgs/development/python-modules/imgaug/default.nix
-+++ b/pkgs/development/python-modules/imgaug/default.nix
-@@ -1,5 +1,5 @@
- { buildPythonPackage
--, fetchurl
-+, fetchFromGitHub
- , imageio
- , numpy
- , opencv3
-@@ -13,18 +13,20 @@
- 
- buildPythonPackage rec {
-   pname = "imgaug";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
--  src = fetchurl {
--    url = "https://github.com/aleju/imgaug/archive/c3d99a420efc45652a1264920dc20378a54b1325.zip";
--    sha256 = "sha256:174nvhyhdn3vz0i34rqmkn26840j3mnfr55cvv5bdf9l4y9bbjq2";
-+  src = fetchFromGitHub {
-+    owner = "aleju";
-+    repo = "imgaug";
-+    rev = version;
-+    sha256 = "17hbxndxphk3bfnq35y805adrfa6gnm5x7grjxbwdw4kqmbbqzah";
-   };
- 
-   postPatch = ''
-     substituteInPlace requirements.txt \
-       --replace "opencv-python-headless" ""
-     substituteInPlace setup.py \
--      --replace "opencv-python-headless" "" 
-+      --replace "opencv-python-headless" ""
-     substituteInPlace pytest.ini \
-       --replace "--xdoctest --xdoctest-global-exec=\"import imgaug as ia\nfrom imgaug import augmenters as iaa\"" ""
-   '';
-@@ -39,8 +41,9 @@ buildPythonPackage rec {
-     six
-   ];
- 
-+  # augmenters requires a significant increase in packages requires
-   checkPhase = ''
--     pytest ./test
-+     pytest ./test --ignore=test/augmenters
-   '';
- 
-   checkInputs = [ opencv3 pytest ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/sql2qq53vr19kgqxmamrwdkivsvhdksd-starship-0.35.1	  38.5M
+/nix/store/mrn2y1ai2ig3y6c12c2c4fs6qi7zd4c2-starship-0.36.0	  38.6M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/79983
+base-commit: a01d0bc1a9d6415d932baad48a296befb9c44c62
