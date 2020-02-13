@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pistol: init at 0.0.4
-Date: Thu, 13 Feb 2020 16:43:01 +0000
-Message-ID: <80015.r358376489@nixpkgs.nixlore.dev>
-In-Reply-To: <80015@nixpkgs.nixlore.dev>
-References: <80015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechatScripts.weechat-matrix: unstable-2019-11-10 -> unstable-2020-01-21
+Date: Thu, 13 Feb 2020 16:49:32 +0000
+Message-ID: <79669.c585856122@nixpkgs.nixlore.dev>
+In-Reply-To: <79669@nixpkgs.nixlore.dev>
+References: <79669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80015#pullrequestreview-358376489
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79669#issuecomment-585856122
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise diff LGTM
+@mjlbach not to my knowledge; feel free to submit a PR that changes it to `platforms.unix` or `platforms.all`, or I'll try to remember to get around to it if I bump the package again.
