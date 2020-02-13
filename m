@@ -1,31 +1,29 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.docker-preloader: mark as broken
-Date: Thu, 13 Feb 2020 19:56:47 +0000
-Message-ID: <80051.patch.33905f84221d@nixpkgs.nixlore.dev>
-In-Reply-To: <80051@nixpkgs.nixlore.dev>
-References: <80051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
+Date: Thu, 13 Feb 2020 20:02:41 +0000
+Message-ID: <79941.c585946307@nixpkgs.nixlore.dev>
+In-Reply-To: <79941@nixpkgs.nixlore.dev>
+References: <79941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80051/commits/33905f84221d5f9f22341f591def1d2b8ce280d3
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#issuecomment-585946307
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails with a "read-only file system" error.
----
- nixos/tests/docker-preloader.nix | 1 +
- 1 file changed, 1 insertion(+)
+Unfortunately, I don't have access to any Apple devices. If someone who uses `darwin` could play with this to try and find out what's happening, that would be fantastic. Anybody interested in bisecting it: I can post my `default.nix` I used to bisect another issue previously, but I won't have access to it until this evening.
 
-diff --git a/nixos/tests/docker-preloader.nix b/nixos/tests/docker-preloader.nix
-index acf7a3e8faa9..0cf001792e30 100644
---- a/nixos/tests/docker-preloader.nix
-+++ b/nixos/tests/docker-preloader.nix
-@@ -2,6 +2,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "docker-preloader";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ lewo ];
-+    broken = true; # fails with "read-only file system" error
-   };
- 
-   nodes = {
+EDIT: Here is a minimal `default.nix` I used to `nix-build` when I was bisecting. Just `git bisect good 3.0.2`, `git bisect bad 3.1.0` and go at it.
+```nix
+with import <nixpkgs> { };
+
+stdenv.mkDerivation {
+  name = "fish-shell";
+  version = ":(";
+
+  buildInputs = [ cmake ncurses pcre2 ];
+
+  src = ./.;
+}
+```
