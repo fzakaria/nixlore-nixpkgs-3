@@ -1,56 +1,47 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-enter: redirect to fd2 instead of a file named /dev/stderr
-Date: Thu, 13 Feb 2020 01:55:09 +0000
-Message-ID: <79967.patch.2d42fc240c40@nixpkgs.nixlore.dev>
-In-Reply-To: <79967@nixpkgs.nixlore.dev>
-References: <79967@nixpkgs.nixlore.dev>
+Subject: nix-prefetch-git derivation does not pull all the necessary dependencies
+Date: Thu, 13 Feb 2020 02:09:38 +0000
+Message-ID: <79968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79967/commits/2d42fc240c4035e6df5dbbef42a0e3693ede931d
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79968
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In some cases, /dev/stderr may not point to a sensible location. For
-example, running nixos-enter inside a systemd unit where the unit's
-StandardOutput and StandardError are set to be sockets. In these
-cases, this line would fail.
+**Describe the bug**
 
-Piping to fd2 directly works just as well, even under strange and
-twisted executions.
+The derivation for nix-prefetch-git does not properly specify all the dependencies it requires to run. Namely, at least `awk` is missing.
 
-Co-authored-by: Michael Bishop <michael.bishop@iohk.io>
+**To Reproduce**
+```
+$ PATH= $(which nix) run -f '<nixpkgs>' nix-prefetch-git -c nix-prefetch-git --fetch-submodules https://github.com/githubtraining/example-dependency
+Initialized empty Git repository in /run/user/1000/git-checkout-tmp-jRmv6W3w/example-dependency/.git/
+remote: Enumerating objects: 7, done.
+remote: Counting objects: 100% (7/7), done.
+remote: Compressing objects: 100% (6/6), done.
+remote: Total 7 (delta 0), reused 6 (delta 0), pack-reused 0
+Unpacking objects: 100% (7/7), 1.08 KiB | 1.08 MiB/s, done.
+From https://github.com/githubtraining/example-dependency
+ * branch            HEAD       -> FETCH_HEAD
+Switched to a new branch 'fetchgit'
+Submodule 'js' (https://github.com/githubtraining/example-submodule.git) registered for path 'js'
+/nix/store/0ddl3hxhkyvrxsi1zx4dfd6sj3bppj4x-nix-prefetch-git/bin/.nix-prefetch-git-wrapped: line 188: awk: command not found
+
+```
+**Expected behavior**
+It should work in a clean environment.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0, NixOS, 20.03pre202933.bbeed8b9e7e (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre212209.eee784a1bb6"`
+ - channels(nagisa): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- nixos/modules/installer/tools/nixos-enter.sh | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
-index 4680cd8ae95a..1fdd4627a902 100644
---- a/nixos/modules/installer/tools/nixos-enter.sh
-+++ b/nixos/modules/installer/tools/nixos-enter.sh
-@@ -60,15 +60,15 @@ chmod 0755 "$mountPoint/dev" "$mountPoint/sys"
- mount --rbind /dev "$mountPoint/dev"
- mount --rbind /sys "$mountPoint/sys"
- 
--# If silent, write both stdout and stderr of activation script to /dev/null
--# otherwise, write both streams to stderr of this process
--if [ "$silent" -eq 0 ]; then
--    PIPE_TARGET="/dev/stderr"
--else
--    PIPE_TARGET="/dev/null"
--fi
-+(
-+    # If silent, write both stdout and stderr of activation script to /dev/null
-+    # otherwise, write both streams to stderr of this process
-+    if [ "$silent" -eq 1 ]; then
-+        exec 2>/dev/null
-+    fi
- 
--# Run the activation script. Set $LOCALE_ARCHIVE to supress some Perl locale warnings.
--LOCALE_ARCHIVE="$system/sw/lib/locale/locale-archive" chroot "$mountPoint" "$system/activate" >>$PIPE_TARGET 2>&1 || true
-+    # Run the activation script. Set $LOCALE_ARCHIVE to supress some Perl locale warnings.
-+    LOCALE_ARCHIVE="$system/sw/lib/locale/locale-archive" chroot "$mountPoint" "$system/activate" 1>&2 || true
-+)
- 
- exec chroot "$mountPoint" "${command[@]}"
+GitHub: https://github.com/NixOS/nixpkgs/issues/79968
