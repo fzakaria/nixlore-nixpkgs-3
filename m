@@ -1,15 +1,28 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-enter: redirect to fd2 instead of a file named /dev/stderr
-Date: Thu, 13 Feb 2020 16:39:36 +0000
-Message-ID: <79967.merged.1581611976@nixpkgs.nixlore.dev>
-In-Reply-To: <79967@nixpkgs.nixlore.dev>
-References: <79967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bayesian-optimization: init at 1.0.1
+Date: Thu, 13 Feb 2020 16:39:42 +0000
+Message-ID: <80017.rc378979646@nixpkgs.nixlore.dev>
+In-Reply-To: <80017.patch.c03b4b5e3ce2@nixpkgs.nixlore.dev>
+References: <80017@nixpkgs.nixlore.dev> <80017.patch.c03b4b5e3ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79967
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017#discussion_r378979646
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddd09101c50ff93f47732a66ac6eb1f5084e67c7.
+> diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +, fetchPypi
+> +, python
+> +, scikitlearn
+> +, scipy
+> +}:
+> +
+> +buildPythonPackage rec {
+> +
+
+```suggestion
+```
