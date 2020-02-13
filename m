@@ -1,36 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] linux: 4.4.208 -> 4.4.209
-Date: Thu, 13 Feb 2020 11:16:15 +0000
-Message-ID: <80007.patch.1125f823fea9@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] linux: 4.9.208 -> 4.9.209
+Date: Thu, 13 Feb 2020 11:16:16 +0000
+Message-ID: <80007.patch.2a5b46aff9e5@nixpkgs.nixlore.dev>
 In-Reply-To: <80007@nixpkgs.nixlore.dev>
 References: <80007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/1125f823fea96c09b71d93dbb4ccb98f326ff36e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80007/commits/2a5b46aff9e58b7cc7b6ea1f1414729d4b3256ab
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 2ee7241396fb..0cdb2710b622 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index e95a0d98139c..a5fa03b774ad 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
 @@ -1,11 +1,11 @@
  { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.4.208";
-+  version = "4.4.209";
-   extraMeta.branch = "4.4";
+-  version = "4.9.208";
++  version = "4.9.209";
+   extraMeta.branch = "4.9";
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "03jj91z5dc0ybpjy9w6aanb3k53gcj7gsjc32h3ldf72hlmgz6aq";
-+    sha256 = "0m94795grq3sbj7jlmwc0ncq3vap9lf1z00sdiys17kjs3bcfbnh";
+-    sha256 = "0njjw1i8dilihn1hz62zra4b9y05fb3r2k2sqlkd0wfn86c1rbdp";
++    sha256 = "1qarm90l1r4y68v5swhf81z6v6gspa8sw9jab3fxrz8mz6zdan02";
    };
  } // (args.argsOverride or {}))
