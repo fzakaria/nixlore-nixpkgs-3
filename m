@@ -1,13 +1,13 @@
-From: "brano543" <brano543@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] corrected postgresql support for gdal 3.0+
-Date: Fri, 14 Feb 2020 21:13:57 +0000
-Message-ID: <80127.rc379646974@nixpkgs.nixlore.dev>
-In-Reply-To: <80127.rc379631124@nixpkgs.nixlore.dev>
-References: <80127@nixpkgs.nixlore.dev> <80127.rc379631124@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2020 21:21:26 +0000
+Message-ID: <80127.rc379649735@nixpkgs.nixlore.dev>
+In-Reply-To: <80127.patch.78b6642e5d5c@nixpkgs.nixlore.dev>
+References: <80127@nixpkgs.nixlore.dev> <80127.patch.78b6642e5d5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80127#discussion_r379646974
-X-GitHub-Login: brano543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80127#discussion_r379649735
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
 > @@ -20,22 +20,22 @@ stdenv.mkDerivation rec {
 > [...]
-> +  nativeBuildInputs = [ autoreconfHook pkg-config ];
->  
->    buildInputs = [ unzip libjpeg libtiff libpng proj openssl sqlite
->      libspatialite libgeotiff poppler hdf4 qhull giflib expat libxml2 ]
-> -  ++ (with pythonPackages; [ python numpy wrapPython ])
-> -  ++ stdenv.lib.optional stdenv.isDarwin libiconv
-> -  ++ stdenv.lib.optionals netcdfSupport [ netcdf hdf5 curl ];
-> +    ++ (with pythonPackages; [ python numpy wrapPython ])
+>      "--with-expat=${expat.dev}"
+>      "--with-jpeg=${libjpeg.dev}"
+>      "--with-libtiff=${libtiff.dev}" # optional (without largetiff support)
+>      "--with-png=${libpng.dev}"      # optional
+>      "--with-poppler=${poppler.dev}" # optional
+>      "--with-libz=${zlib.dev}"       # optional
+> -    "--with-pg=${postgresql}/bin/pg_config"
+> +    "--with-pg=yes"		    # since gdal 3.0 doesn't use ${postgresql}/bin/pg_config
 
-I have made this change, the build passes fine and everything is working for me correctly.
+There was some weird spacing.
+
+```suggestion
+    "--with-pg=yes" # since gdal 3.0 doesn't use ${postgresql}/bin/pg_config
+```
