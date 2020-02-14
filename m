@@ -1,27 +1,32 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Fri, 14 Feb 2020 22:32:45 +0000
-Message-ID: <80075.rc379674717@nixpkgs.nixlore.dev>
-In-Reply-To: <80075.patch.9b2b4afeafbd@nixpkgs.nixlore.dev>
-References: <80075@nixpkgs.nixlore.dev> <80075.patch.9b2b4afeafbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] ogdf: init at 2020.02
+Date: Fri, 14 Feb 2020 22:45:13 +0000
+Message-ID: <80143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#discussion_r379674717
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80143
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hover/default.nix b/pkgs/development/tools/hover/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    owner = "go-flutter-desktop";
-> +    repo = pname;
-> +    sha256 = "0pwdzd34zcbyspl7qiwfcrppr6zxp2zliqg9n8s6s3l6k7mffl9j";
-> +  };
-> +
-> +  libFlutter = fetchurl {
-> +    name = "libflutter_engine.zip";
-> +    url = "https://storage.googleapis.com/flutter_infra/flutter/051762798888ebea4666c5f9c9f4c0e4d3b3b481/linux-x64/linux-x64-embedder";
+###### Motivation for this change
+OGDF: Open Graph Drawing Framework C++ library is initially packaged.
 
-This won't work on Darwin, or on arm. You should either pull this for each arch or limit the platforms of this project.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80143
+base-commit: ee936405b73f9047f8acb68013486f2086a422d8
