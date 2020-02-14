@@ -1,17 +1,26 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub fails when the repo starts with "dot"
-Date: Fri, 14 Feb 2020 11:39:58 +0000
-Message-ID: <80109.c586239385@nixpkgs.nixlore.dev>
-In-Reply-To: <80109@nixpkgs.nixlore.dev>
-References: <80109@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.3.7_=E2=86=92_1.3.8?=
+Date: Fri, 14 Feb 2020 11:41:20 +0000
+Message-ID: <80101.rc379387554@nixpkgs.nixlore.dev>
+In-Reply-To: <80101.rc379363958@nixpkgs.nixlore.dev>
+References: <80101@nixpkgs.nixlore.dev> <80101.rc379363958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80109#issuecomment-586239385
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80101#discussion_r379387554
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would require changes in `fetchzip`, but I don't know if there is some package which depends on `fetchzip` ignoring directories starting with a dot.
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -162,6 +163,12 @@ stdenv.mkDerivation rec {
+>        # needs a different set of modules than po/make-images
+>        inherit installedTestsPython;
+>      })
+> +
+> +    # Find the correct lds and crt name when specifying -Defi_ldsdir
+> +    (fetchpatch {
+> +      url = "https://github.com/fwupd/fwupd/commit/52cda3db9ca9ab4faf99310edf29df926a713b5c.patch";
+> +      sha256 = "sha256-JtRsMJ5/Twsq5GcYrt6BYU1UGu88jvF9PtpX9Vs6UkM=";
 
-If that's not the case I could prepare a patch.
+Oh it is from `fechpatch` builder, will fix that in a separate PR.
