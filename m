@@ -1,15 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchCargoTarball: backport to 20.03
-Date: Fri, 14 Feb 2020 22:02:30 +0000
-Message-ID: <79981.r359245165@nixpkgs.nixlore.dev>
-In-Reply-To: <79981@nixpkgs.nixlore.dev>
-References: <79981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
+Date: Fri, 14 Feb 2020 22:10:08 +0000
+Message-ID: <79941.rc379667599@nixpkgs.nixlore.dev>
+In-Reply-To: <79941.patch.be2ceb2efc0a@nixpkgs.nixlore.dev>
+References: <79941@nixpkgs.nixlore.dev> <79941.patch.be2ceb2efc0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79981#pullrequestreview-359245165
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#discussion_r379667599
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before we backport this to a release branch, can you please check out if/why this patch breaks custom build commands for crates in the `buildPhase`? (Example: https://hydra.nixos.org/build/112753750, already fixed in ce84052ef78c2e6b94f76e974d294109bab78948 by using the new fetcher).
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -128,22 +127,22 @@ let
+> [...]
+>        sed -e "s|sed |${gnused}/bin/sed |"                  \
+>            -i "$out/share/fish/functions/alias.fish"        \
+> -            "$out/share/fish/functions/prompt_pwd.fish"
+> +             "$out/share/fish/functions/prompt_pwd.fish"
+>        sed -i "s|nroff |${groff}/bin/nroff |"               \
+> -            "$out/share/fish/functions/__fish_print_help.fish"
+> +             "$out/share/fish/functions/__fish_print_help.fish"
+>        sed -i "s|/sbin /usr/sbin||" \
+
+As previously mentioned the line was modified in 3.1.0 to be
+
+```fish
+set -lx -a PATH /usr/local/sbin /sbin /usr/sbin
+```
+
+So this is going to leave it as
+
+```fish
+set -lx -a PATH /usr/local/sbin
+```
+
+To that end, this should be modified as
+
+```suggestion
+      sed -i "s|/usr/local/sbin /sbin /usr/sbin||" \
+```
