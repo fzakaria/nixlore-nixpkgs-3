@@ -1,26 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.3.7_=E2=86=92_1.3.8?=
-Date: Fri, 14 Feb 2020 11:41:20 +0000
-Message-ID: <80101.rc379387554@nixpkgs.nixlore.dev>
-In-Reply-To: <80101.rc379363958@nixpkgs.nixlore.dev>
-References: <80101@nixpkgs.nixlore.dev> <80101.rc379363958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-cli: init at 0.5.5
+Date: Fri, 14 Feb 2020 11:44:23 +0000
+Message-ID: <80110.c586247017@nixpkgs.nixlore.dev>
+In-Reply-To: <80110@nixpkgs.nixlore.dev>
+References: <80110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80101#discussion_r379387554
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80110#issuecomment-586247017
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -162,6 +163,12 @@ stdenv.mkDerivation rec {
->        # needs a different set of modules than po/make-images
->        inherit installedTestsPython;
->      })
-> +
-> +    # Find the correct lds and crt name when specifying -Defi_ldsdir
-> +    (fetchpatch {
-> +      url = "https://github.com/fwupd/fwupd/commit/52cda3db9ca9ab4faf99310edf29df926a713b5c.patch";
-> +      sha256 = "sha256-JtRsMJ5/Twsq5GcYrt6BYU1UGu88jvF9PtpX9Vs6UkM=";
-
-Oh it is from `fechpatch` builder, will fix that in a separate PR.
+Already packaged as: [`gitAndTools.gh`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/git-and-tools/gh/default.nix)
