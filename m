@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamviewer: 15.1.3937 -> 15.2.2756
-Date: Fri, 14 Feb 2020 07:39:11 +0000
-Message-ID: <80097.patch.f0a6a458e6e5@nixpkgs.nixlore.dev>
-In-Reply-To: <80097@nixpkgs.nixlore.dev>
-References: <80097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
+Date: Fri, 14 Feb 2020 07:45:40 +0000
+Message-ID: <80098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80097/commits/f0a6a458e6e5509f622bf04a6c4b9adfd67dab2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80098
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/teamviewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
+fixes disabled tests from : https://github.com/NixOS/nixpkgs/pull/79982
+Tests pass post changes.
+[imgaug_tests.txt](https://github.com/NixOS/nixpkgs/files/4203327/imgaug_tests.txt)
 
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index 077e4157ef54..6fe77790b74a 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -6,11 +6,11 @@
- 
- mkDerivation rec {
-   pname = "teamviewer";
--  version = "15.1.3937";
-+  version = "15.2.2756";
- 
-   src = fetchurl {
-     url = "https://dl.tvcdn.de/download/linux/version_15x/teamviewer_${version}_amd64.deb";
--    sha256 = "0v7733g795b15l2fya26sq710p0mg3wqhkahrg4w84y69p9zz2pf";
-+    sha256 = "1g6a7yadvc6gc660m62yibj2hrj7bwy26z5ww0gk6rwqlz048i97";
-   };
- 
-   unpackPhase = ''
+**Depends upon**: https://github.com/NixOS/nixpkgs/pull/80095
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+@CMCDragonkai @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80098
+base-commit: 6f24be13ee1e28fb48dbd8cdc59edbf51633cbec
