@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
-Date: Fri, 14 Feb 2020 05:27:57 +0000
-Message-ID: <79941.c586104355@nixpkgs.nixlore.dev>
-In-Reply-To: <79941@nixpkgs.nixlore.dev>
-References: <79941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.bump2version: init at 1.0.0
+Date: Fri, 14 Feb 2020 05:32:15 +0000
+Message-ID: <80053.c586105278@nixpkgs.nixlore.dev>
+In-Reply-To: <80053@nixpkgs.nixlore.dev>
+References: <80053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#issuecomment-586104355
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80053#issuecomment-586105278
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll copy it locally, just to be safe. Thanks for tracking it down!
-
-(forgot to add a comment above the patch in the list to explain why it's necessary, so I force-pushed again)
+Make sense to move the package to gitAndTools, i made the change!
