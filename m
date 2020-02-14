@@ -1,19 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "codygman" <codygman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkFarmFromDrvs: Add a trivial builder to create a linkFarm from a list of derivations
-Date: Fri, 14 Feb 2020 04:52:35 +0000
-Message-ID: <70154.c586097216@nixpkgs.nixlore.dev>
-In-Reply-To: <70154@nixpkgs.nixlore.dev>
-References: <70154@nixpkgs.nixlore.dev>
+Subject: Re: systemd installation of docker is incomplete.
+Date: Fri, 14 Feb 2020 18:35:51 +0000
+Message-ID: <70407.c586415089@nixpkgs.nixlore.dev>
+In-Reply-To: <70407@nixpkgs.nixlore.dev>
+References: <70407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70154#issuecomment-586097216
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70407#issuecomment-586415089
+X-GitHub-Login: codygman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch Reorganizing the functions is a good idea.
+I unable migrate a coworker from apt to nix because of this today.
 
-I just added a new commit that reorders the functions in this file, adds an example output for `symlinkJoin` and `linkFarm`, and adds some documentation that explains the difference between `symlinkJoin` and `linkFarm`.
-
-I think this should be ready for a final review and hopefully a merge-in.
+Perhaps if I can create an overlay that adds the suggested fix they'll still be interested.
