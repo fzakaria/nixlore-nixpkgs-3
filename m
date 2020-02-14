@@ -1,15 +1,15 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Marcus7070/spyder
-Date: Fri, 14 Feb 2020 05:33:22 +0000
-Message-ID: <80084.c586105528@nixpkgs.nixlore.dev>
-In-Reply-To: <80084@nixpkgs.nixlore.dev>
-References: <80084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Fri, 14 Feb 2020 06:04:29 +0000
+Message-ID: <80075.c586112432@nixpkgs.nixlore.dev>
+In-Reply-To: <80075@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80084#issuecomment-586105528
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586112432
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So Spyder wants a later version of python-language-server (PLS). PLS now wants numpy, pandas, matplotlib, and pyqt5 for testing. Is there any concern with adding huge attributes to checkInputs, like there would be for closure size if they were added to buildInputs?
+I don't know much about flutter or hover, but gave it a build and noticed that `./result-bin/bin/app` wants `libflutter_engine.so` but can't find it -- does a path needed to be added to its RPATH or something?
