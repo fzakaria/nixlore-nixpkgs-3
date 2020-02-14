@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Fri, 14 Feb 2020 00:24:05 +0000
-Message-ID: <80075.c586037780@nixpkgs.nixlore.dev>
-In-Reply-To: <80075@nixpkgs.nixlore.dev>
-References: <80075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/unclutter: fix remaining typo
+Date: Fri, 14 Feb 2020 00:35:39 +0000
+Message-ID: <80077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586037780
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80077
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+###### Motivation for this change
+Fixup of #78018. This get rid of a warning during evaluation.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/116
+###### Things done
+
+- [x] Tested on my machine
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80077
+base-commit: c1741fc12a3329cf4c4509f22c60dfd4d54a192f
