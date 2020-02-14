@@ -1,65 +1,32 @@
-From: "AlexeyRaga" <AlexeyRaga@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchFromGitHub fails when the repo starts with "dot"
-Date: Fri, 14 Feb 2020 11:13:59 +0000
-Message-ID: <80109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-cli: init at 0.5.5
+Date: Fri, 14 Feb 2020 11:35:05 +0000
+Message-ID: <80110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80109
-X-GitHub-Login: AlexeyRaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80110
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-fetchFromGitHub fails when the repo starts with "dot". 
-The error is:
+###### Motivation for this change
+There's a new [Github cli](https://github.com/cli/cli).
 
-```
-trying https://github.com/gpakosz/.tmux/archive/f4fc2730cf1a2ae26ebf3707548945a73cd74ff1.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   155    0   155    0     0    210      0 --:--:-- --:--:-- --:--:--   210
-100 20032    0 20032    0     0  14318      0 --:--:--  0:00:01 --:--:-- 14318
-unpacking source archive /private/tmp/nix-build-source.drv-0/f4fc2730cf1a2ae26ebf3707548945a73cd74ff1.tar.gz
-error: zip file must contain a single file or directory.
-```
+###### Things done
 
-The file _does_ contain a single directory, in this case `.tmux-f4fc2730cf1a2ae26ebf3707548945a73cd74ff1`. 
-
-**To Reproduce**
-Steps to reproduce the behavior:
-
-Use the following expression:
-```
-let
-  oh-my-tmux = pkgs.fetchFromGitHub {
-    owner = "gpakosz";
-    repo = ".tmux";
-    rev = "f4fc2730cf1a2ae26ebf3707548945a73cd74ff1";
-    # sha256 = "1zg9k8yk1iw01vl8m44w4sv20lln4l0lq9dafc09lxmgxm9dllj4";
-  };
-in
-  {
-      programs.tmux = {
-      tmuxConfig = builtins.readFile "${oh-my-tmux.outPath}/.tmux.conf";
-  }
-```
-
-**Expected behavior**
-I expect the repository to be downloaded and the files in it to be accessible even when the directory or the files start with "dot".
-
-**Metadata**
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.2.0, macOS 10.14.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.2`
- - channels(araga): `"darwin"`
- - channels(root): `"darwin, nixpkgs-19.09pre184174.b5478fd1a2e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80109
+GitHub: https://github.com/NixOS/nixpkgs/pull/80110
+base-commit: 20bc3aa323fc4f20e2369be83c5b2d500bab1645
