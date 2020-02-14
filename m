@@ -1,38 +1,69 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus: 2.15.2 -> 2.16.0
-Date: Fri, 14 Feb 2020 09:36:31 +0000
-Message-ID: <80105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus: 2.15.2 -> 2.16.0
+Date: Fri, 14 Feb 2020 09:36:32 +0000
+Message-ID: <80105.patch.9a949b0e7ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <80105@nixpkgs.nixlore.dev>
+References: <80105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80105/commits/9a949b0e7ef245162830e14a4a81eaced5e3c058
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/prometheus/prometheus/releases/tag/v2.16.0
-
-`nixosTests.prometheus` passed ok
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80105)
+ pkgs/servers/monitoring/prometheus/default.nix        | 6 +++---
+ pkgs/servers/monitoring/prometheus/webui-package.json | 3 +--
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/80105
-base-commit: 30bc29280a07b595d26cb78e264c5a1fbd8355f0
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+index 4a27b7ac049e..a01f4559a118 100644
+--- a/pkgs/servers/monitoring/prometheus/default.nix
++++ b/pkgs/servers/monitoring/prometheus/default.nix
+@@ -1,13 +1,13 @@
+ { lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage }:
+ 
+ let
+-  version = "2.15.2";
++  version = "2.16.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "prometheus";
+     repo = "prometheus";
+-    sha256 = "0gl11qqbq57vkx226n8z4x07fwvly5f21y6dn20kjh2fxigmrb2n";
++    sha256 = "1bfcl3bvjb991ic8jw6y6i9pn7y03v8gwzzc78j1k5lhpqzbxkzd";
+   };
+ 
+   webui = mkYarnPackage {
+@@ -65,7 +65,7 @@ in buildGoPackage rec {
+     description = "Service monitoring system and time series database";
+     homepage = "https://prometheus.io";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ benley fpletz globin willibutz ];
++    maintainers = with maintainers; [ benley fpletz globin willibutz Frostman ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/servers/monitoring/prometheus/webui-package.json b/pkgs/servers/monitoring/prometheus/webui-package.json
+index 1a96845d15e0..71b9a45f9067 100644
+--- a/pkgs/servers/monitoring/prometheus/webui-package.json
++++ b/pkgs/servers/monitoring/prometheus/webui-package.json
+@@ -20,7 +20,6 @@
+     "bootstrap": "^4.2.1",
+     "downshift": "^3.2.2",
+     "enzyme-to-json": "^3.4.3",
+-    "flot": "^3.2.13",
+     "fuzzy": "^0.1.3",
+     "i": "^0.3.6",
+     "jest-fetch-mock": "^2.1.2",
+@@ -45,7 +44,7 @@
+   "scripts": {
+     "start": "react-scripts start",
+     "build": "react-scripts build",
+-    "test": "react-scripts test",
++    "test": "react-scripts test --runInBand",
+     "test:debug": "react-scripts --inspect-brk test --runInBand --no-cache",
+     "eject": "react-scripts eject",
+     "lint:ci": "eslint --quiet \"src/**/*.{ts,tsx}\"",
