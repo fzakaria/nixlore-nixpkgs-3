@@ -1,24 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unclutter: fix remaining typo
-Date: Fri, 14 Feb 2020 00:35:39 +0000
-Message-ID: <80077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unclutter: fix remaining typo
+Date: Fri, 14 Feb 2020 00:35:40 +0000
+Message-ID: <80077.patch.f01bcccd25ad@nixpkgs.nixlore.dev>
+In-Reply-To: <80077@nixpkgs.nixlore.dev>
+References: <80077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80077/commits/f01bcccd25adf7d151979036b238d3c409374c5d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixup of #78018. This get rid of a warning during evaluation.
-
-###### Things done
-
-- [x] Tested on my machine
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80077
-base-commit: c1741fc12a3329cf4c4509f22c60dfd4d54a192f
+ nixos/modules/services/x11/unclutter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/unclutter.nix b/nixos/modules/services/x11/unclutter.nix
+index c0868604a688..56e30c79d1f1 100644
+--- a/nixos/modules/services/x11/unclutter.nix
++++ b/nixos/modules/services/x11/unclutter.nix
+@@ -61,7 +61,7 @@ in {
+       serviceConfig.ExecStart = ''
+         ${cfg.package}/bin/unclutter \
+           -idle ${toString cfg.timeout} \
+-          -jitter ${toString (cfg.threeshold - 1)} \
++          -jitter ${toString (cfg.threshold - 1)} \
+           ${optionalString cfg.keystroke "-keystroke"} \
+           ${concatMapStrings (x: " -"+x) cfg.extraOptions} \
+           -not ${concatStringsSep " " cfg.excluded} \
