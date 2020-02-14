@@ -1,27 +1,44 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "btlvr" <btlvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fixed QT problem
-Date: Fri, 14 Feb 2020 23:35:32 +0000
-Message-ID: <80144.rc379689767@nixpkgs.nixlore.dev>
-In-Reply-To: <80144.patch.3f488a76df4c@nixpkgs.nixlore.dev>
-References: <80144@nixpkgs.nixlore.dev> <80144.patch.3f488a76df4c@nixpkgs.nixlore.dev>
+Subject: pyplot not working in ipython
+Date: Fri, 14 Feb 2020 23:45:28 +0000
+Message-ID: <80147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80144#discussion_r379689767
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147
+X-GitHub-Login: btlvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/inspectrum/default.nix b/pkgs/applications/radio/inspectrum/default.nix
-> @@ -19,7 +21,7 @@ stdenv.mkDerivation {
->      sha256 = "1fvnr8gca25i6s9mg9b2hyqs0zzr4jicw13mimc9dhrgxklrr1yv";
->    };
->  
-> -  nativeBuildInputs = [ pkgconfig ];
-> +  nativeBuildInputs = [ pkgconfig wrapQtAppsHook ];
+I'm using NixOS 19.09, and I'm unable to use pyplot from within `ipython`. It works in a normal Python interpreter. 
 
-```suggestion
-  nativeBuildInputs = [ pkgconfig ];
+```
+λ python3.7
+Python 3.7.5 (default, Oct 14 2019, 23:08:55) 
+[GCC 8.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import matplotlib.pyplot as plt
+>>> quit()
+λ 
 ```
 
-is automatically added
+
+
+```
+λ ipython3
+Python 3.7.5 (default, Oct 14 2019, 23:08:55) 
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.6.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: import matplotlib.pyplot as plt                                                                                                                                                                 
+
+In [2]: qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""                                                                                                                                
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+zsh: abort (core dumped)  ipython3
+λ    
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80147
