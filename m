@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] corrected postgresql support for gdal 3.0+
-Date: Fri, 14 Feb 2020 20:30:56 +0000
-Message-ID: <80127.rc379631124@nixpkgs.nixlore.dev>
-In-Reply-To: <80127.patch.78b6642e5d5c@nixpkgs.nixlore.dev>
-References: <80127@nixpkgs.nixlore.dev> <80127.patch.78b6642e5d5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dwarf-fortress: 0.44.12 -> 0.47.02
+Date: Fri, 14 Feb 2020 20:33:14 +0000
+Message-ID: <80072.r359203090@nixpkgs.nixlore.dev>
+In-Reply-To: <80072@nixpkgs.nixlore.dev>
+References: <80072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80127#discussion_r379631124
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80072#pullrequestreview-359203090
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -20,22 +20,22 @@ stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [ autoreconfHook pkg-config ];
->  
->    buildInputs = [ unzip libjpeg libtiff libpng proj openssl sqlite
->      libspatialite libgeotiff poppler hdf4 qhull giflib expat libxml2 ]
-> -  ++ (with pythonPackages; [ python numpy wrapPython ])
-> -  ++ stdenv.lib.optional stdenv.isDarwin libiconv
-> -  ++ stdenv.lib.optionals netcdfSupport [ netcdf hdf5 curl ];
-> +    ++ (with pythonPackages; [ python numpy wrapPython ])
+Approved.
 
-Is Python 3 `python3Packages` not supported ?
+Confirmed `nix-env -f . -i dwarf-fortress-full` builds as expected on NixOS, dfhack launches with the correct versions.
+
+Reviewed-by: shazow <shazow@users.noreply.github.com>
