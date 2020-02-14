@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgee: 0.20.2 -> 0.20.3
-Date: Fri, 14 Feb 2020 03:15:40 +0000
-Message-ID: <79932.merged.1581650140@nixpkgs.nixlore.dev>
-In-Reply-To: <79932@nixpkgs.nixlore.dev>
-References: <79932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver 78.0.3904.70 => 80.0.3987.16
+Date: Fri, 14 Feb 2020 03:31:50 +0000
+Message-ID: <80020.c586081505@nixpkgs.nixlore.dev>
+In-Reply-To: <80020@nixpkgs.nixlore.dev>
+References: <80020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79932
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80020#issuecomment-586081505
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 816e214c1838d7e7265cdf1ffa361bfac852b38d.
+Thank you for your interest. Usually, the changes happen in the [master branch](https://github.com/NixOS/nixpkgs/#contributing).
+`nixos-unstable` is a protected branch to for the unstable channel, it would automatically advance once the hydra builds succeeds.
+You can read more about channels here https://nixos.wiki/wiki/Nix_channels; unfortunately is a bit outdated given some recent changes https://github.com/NixOS/nixpkgs/issues/71176
