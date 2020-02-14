@@ -1,27 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
-Date: Fri, 14 Feb 2020 19:49:44 +0000
-Message-ID: <79941.rc379614688@nixpkgs.nixlore.dev>
-In-Reply-To: <79941.patch.be2ceb2efc0a@nixpkgs.nixlore.dev>
-References: <79941@nixpkgs.nixlore.dev> <79941.patch.be2ceb2efc0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: fix build w/glibc-2.30
+Date: Fri, 14 Feb 2020 19:52:25 +0000
+Message-ID: <80050.c586448065@nixpkgs.nixlore.dev>
+In-Reply-To: <80050@nixpkgs.nixlore.dev>
+References: <80050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#discussion_r379614688
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80050#issuecomment-586448065
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -109,12 +109,8 @@ let
-> [...]
-> -      # Fixes "Integer 243 in '243 (243)' followed by non-digit" error with systemctl completion.
-> -      # https://github.com/fish-shell/fish-shell/issues/5689 (will be included in fish 3.1.0)
-> -      (fetchpatch {
-> -        url = "https://github.com/fish-shell/fish-shell/commit/c6ec4235136e82c709e8d7b455f7c463f9714b48.patch";
-> -        sha256 = "02m6pkhhx6y21csydznsxkbpnwhcpzyz99xgd9ryh7s03v7wbigw";
-> -      })
-> +      # Fixes compilation on old Apple SDKs
-> +      ./old-sdk-compilation.patch
-
-Can we please use ```fetchpatch``` from https://github.com/fish-shell/fish-shell/pull/6602 instead of adding the patch in nixpkgs?
+backported to 20.03 in 10c6239bf34cb3c8c371d0c0730a7432b44d986c ...
