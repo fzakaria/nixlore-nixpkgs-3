@@ -1,35 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/alsa: replace list by attrset in environment.etc
-Date: Fri, 14 Feb 2020 00:23:48 +0000
-Message-ID: <80076.patch.2ad680ac731a@nixpkgs.nixlore.dev>
-In-Reply-To: <80076@nixpkgs.nixlore.dev>
-References: <80076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Fri, 14 Feb 2020 00:24:05 +0000
+Message-ID: <80075.c586037780@nixpkgs.nixlore.dev>
+In-Reply-To: <80075@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80076/commits/2ad680ac731ab58d09c628efd12fb307597e6e83
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586037780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/alsa.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
-index 990398e65463..3fe76a165401 100644
---- a/nixos/modules/services/audio/alsa.nix
-+++ b/nixos/modules/services/audio/alsa.nix
-@@ -91,11 +91,7 @@ in
-     environment.systemPackages = [ alsaUtils ];
- 
-     environment.etc = mkIf (!pulseaudioEnabled && config.sound.extraConfig != "")
--      [
--        { source = pkgs.writeText "asound.conf" config.sound.extraConfig;
--          target = "asound.conf";
--        }
--      ];
-+      { "asound.conf".text = config.sound.extraConfig; };
- 
-     # ALSA provides a udev rule for restoring volume settings.
-     services.udev.packages = [ alsaUtils ];
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/116
