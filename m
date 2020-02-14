@@ -1,15 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-my-aws: add runtime dependencies
-Date: Fri, 14 Feb 2020 15:01:25 +0000
-Message-ID: <79752.c586324982@nixpkgs.nixlore.dev>
-In-Reply-To: <79752@nixpkgs.nixlore.dev>
-References: <79752@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us can't change pulseaudio sinks
+Date: Fri, 14 Feb 2020 15:10:18 +0000
+Message-ID: <80042.c586328690@nixpkgs.nixlore.dev>
+In-Reply-To: <80042@nixpkgs.nixlore.dev>
+References: <80042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79752#issuecomment-586324982
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80042#issuecomment-586328690
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(also I've noticed you made a PR from `master` branch. It is fine _now_, but still better to rebase PR to a separate branch)
+> The view Settings -> Audio .
+
+The arrows next to the microphone/speaker in the meeting view should reveal the same settings
+
+![image](https://user-images.githubusercontent.com/7735145/74542717-63dcb300-4f44-11ea-8aa0-9f49e4ffe2d9.png)
