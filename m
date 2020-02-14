@@ -1,43 +1,34 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glibc: use python3Minimal instead of python3
-Date: Fri, 14 Feb 2020 12:35:38 +0000
-Message-ID: <80112.patch.f6519103bf8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssl: revert a workaround that's no longer needed
+Date: Fri, 14 Feb 2020 12:35:39 +0000
+Message-ID: <80112.patch.5a8000dc0517@nixpkgs.nixlore.dev>
 In-Reply-To: <80112@nixpkgs.nixlore.dev>
 References: <80112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80112/commits/f6519103bf8c8217c4007baaeb8bcaa1fcf95f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80112/commits/5a8000dc0517f10bafe386a534d0583b9e514889
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should improve the speed of bootstrapping process.
-Cost of evaluation also decreases a bit,
-but I don't expect that will be significant.
+Thanks to python3Minimal.  This reverts part of c2038483f #79738.
 ---
- pkgs/development/libraries/glibc/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openssl/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 7ccba0072e28..d1ff681097dd 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -24,7 +24,7 @@
- , gd ? null, libpng ? null
- , libidn2
- , bison
--, python3
-+, python3Minimal
- }:
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 9986c2217f7c..63657cfc5e6e 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -36,9 +36,7 @@ let
  
- { name
-@@ -155,7 +155,7 @@ stdenv.mkDerivation ({
-   outputs = [ "out" "bin" "dev" "static" ];
+     outputs = [ "bin" "dev" "out" "man" ] ++ optional withDocs "doc";
+     setOutputFlags = false;
+-    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false)
+-      && stdenv.hostPlatform == stdenv.buildPlatform # unable to fix infinite recursion on stdenv.cc
+-      && stdenv.cc.isGNU;
++    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ bison python3 ];
-+  nativeBuildInputs = [ bison python3Minimal ];
-   buildInputs = [ linuxHeaders ] ++ lib.optionals withGd [ gd libpng ];
- 
-   # Needed to install share/zoneinfo/zone.tab.  Set to impure /bin/sh to
+     nativeBuildInputs = [ perl ];
+     buildInputs = stdenv.lib.optional withCryptodev cryptodev;
