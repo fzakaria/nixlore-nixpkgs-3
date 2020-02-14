@@ -1,43 +1,34 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] rust-cbindgen: 0.10.0 -> 0.13.1
-Date: Fri, 14 Feb 2020 15:22:05 +0000
-Message-ID: <80119.patch.12b3a5dd6908@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] firefox: prepare for 73.0
+Date: Fri, 14 Feb 2020 15:22:06 +0000
+Message-ID: <80119.patch.ba05a0411666@nixpkgs.nixlore.dev>
 In-Reply-To: <80119@nixpkgs.nixlore.dev>
 References: <80119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80119/commits/12b3a5dd6908336659e98887c19740734cdd7325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80119/commits/ba05a041166665597862c3cec826835ec38529e4
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 82d9ce45fe0b67e3708ab6ba47ffcb4bba09945d)
+(cherry picked from commit 187d6912a8363daaed052387a062637368305901)
 ---
- pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-index fb71c2fbdff4..0cb2eb602069 100644
---- a/pkgs/development/tools/rust/cbindgen/default.nix
-+++ b/pkgs/development/tools/rust/cbindgen/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index ba9a8e524039..f2875a810539 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -117,10 +117,6 @@ let
+       sha256 = "1zg56v3lc346fkzcjjx21vjip2s9hb2xw4pvza1dsfdnhsnzppfp";
+     })
+   ]
+-  ++ lib.optional (lib.versionAtLeast ffversion "71") (fetchpatch {
+-    url = "https://phabricator.services.mozilla.com/D56873?download=true";
+-    sha256 = "183949phd2n27nhiq85a04j4fjn0jxmldic6wcjrczsd8g2rrr5k";
+-  })
+   ++ patches;
  
- rustPlatform.buildRustPackage rec {
-   pname = "rust-cbindgen";
--  version = "0.10.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "eqrion";
-     repo = "cbindgen";
-     rev = "v${version}";
--    sha256 = "0g82ikn5yricihl064q57dhrd4m475aykclrjf145hgl4qy2bjly";
-+    sha256 = "1x21g66gri6z9bnnfn7zmnf2lwdf5ing76pcmw0ilx4nzpvfhkg0";
-   };
- 
--  cargoSha256 = "1y96m2my0h8fxglxz20y68fr8mnw031pxvzjsq801gwz2p858d75";
-+  cargoSha256 = "13fb8cdg6r0g5jb3vaznvv5aaywrnsl2yp00h4k8028vl8jwwr79";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
+   nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_48 else nss;
