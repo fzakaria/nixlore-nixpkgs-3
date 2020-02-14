@@ -1,43 +1,44 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ifconfig-parser and jc: init
-Date: Fri, 14 Feb 2020 20:54:45 +0000
-Message-ID: <79452.rc379640170@nixpkgs.nixlore.dev>
-In-Reply-To: <79452.patch.b4dcb8fa4aa4@nixpkgs.nixlore.dev>
-References: <79452@nixpkgs.nixlore.dev> <79452.patch.b4dcb8fa4aa4@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2020 20:56:49 +0000
+Message-ID: <79452.rc379640893@nixpkgs.nixlore.dev>
+In-Reply-To: <79452.patch.cf724415cc65@nixpkgs.nixlore.dev>
+References: <79452@nixpkgs.nixlore.dev> <79452.patch.cf724415cc65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79452#discussion_r379640170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79452#discussion_r379640893
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, buildPythonPackage, fetchPypi,
-> +  ruamel_yaml, ifconfig-parser, xmltodict }:
-> +
+> diff --git a/pkgs/development/python-modules/ifconfig-parser/default.nix b/pkgs/development/python-modules/ifconfig-parser/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
 > +buildPythonPackage rec {
-> +  pname = "jc";
-> +  version = "1.7.2";
+> +  pname = "ifconfig-parser";
+> +  version = "0.0.5";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "12n52zqwwc2k8si74qlgx2c33mc9glnkx23gn55k2zqdv892ylbc";
+> +  };
 
-```suggestion
-  version = "1.7.2";
-  disabled = isPy27;
-```
+pypi sdist doesnt include tests, please pull from github and run unit tests. Important when bumping dependencies.
 
 ```
-warning: ignoring the user-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
-builder for '/nix/store/xy04rb7vh0k0idggcdj1rbvfgdsky8ky-python2.7-jc-1.7.2.drv' failed with exit code 1; last 10 log lines:
-  adding 'jc-1.7.2.dist-info/top_level.txt'
-  adding 'jc-1.7.2.dist-info/RECORD'
-  removing build/bdist.linux-x86_64/wheel
-  Finished executing setuptoolsBuildPhase
-  installing
-  Executing pipInstallPhase
-  /build/jc-1.7.2/dist /build/jc-1.7.2
-  DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. A future version of pip will drop support for Python 2.7. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
-  Processing ./jc-1.7.2-py2-none-any.whl
-  ERROR: Package 'jc' requires a different Python: 2.7.17 not in '>=3.6'
-cannot build derivation '/nix/store/9pnpxixng90alfndkvmc48ghpl47lflp-env.drv
+running egg_info
+writing ifconfig_parser.egg-info/PKG-INFO
+writing dependency_links to ifconfig_parser.egg-info/dependency_links.txt
+writing top-level names to ifconfig_parser.egg-info/top_level.txt
+reading manifest file 'ifconfig_parser.egg-info/SOURCES.txt'
+writing manifest file 'ifconfig_parser.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+Finished executing setuptoolsCheckPhase
+derivation '/nix/store/z2p3y5y32msdd1w82kgncrdnx1cdc3gr-python3.7-ifconfig-parser-0.0.5.drv'
 ```
