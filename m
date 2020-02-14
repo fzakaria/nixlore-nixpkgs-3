@@ -1,91 +1,60 @@
 From: "Marcus Boyd" <mwb@geosol.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python-language-server whinging about jedi, pandas and numpy in tests
-Date: Fri, 14 Feb 2020 03:17:17 +0000
-Message-ID: <80084.patch.dcebccfc741f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] pls still not passing tests
+Date: Fri, 14 Feb 2020 03:17:18 +0000
+Message-ID: <80084.patch.1bd49f9d5f85@nixpkgs.nixlore.dev>
 In-Reply-To: <80084@nixpkgs.nixlore.dev>
 References: <80084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80084/commits/dcebccfc741f91a2d1de74dc65c66e379084bec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80084/commits/1bd49f9d5f85b4c62b8737d94745fe4a063305b2
 X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/helpdev/default.nix        | 26 +++++++++++++++++++
- .../python-modules/qdarkstyle/default.nix     |  4 +--
- .../python-modules/spyder/default.nix         |  5 ++--
- 3 files changed, 31 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/python-modules/helpdev/default.nix
+ pkgs/development/python-modules/jedi/default.nix       | 10 +++++-----
+ .../python-modules/python-language-server/default.nix  |  4 ++++
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/helpdev/default.nix b/pkgs/development/python-modules/helpdev/default.nix
-new file mode 100644
-index 000000000000..2c6ad65af62b
---- /dev/null
-+++ b/pkgs/development/python-modules/helpdev/default.nix
-@@ -0,0 +1,26 @@
-+{ 
-+  lib
-+  , fetchPypi
-+  , buildPythonPackage
-+  , psutil
-+  , importlib-metadata
-+}:
+diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
+index eb3cdfaadd87..0c7f84898bfb 100644
+--- a/pkgs/development/python-modules/jedi/default.nix
++++ b/pkgs/development/python-modules/jedi/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "jedi";
+-  version = "0.15.2";
++  version = "0.16.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e909527104a903606dd63bea6e8e888833f0ef087057829b89a18364a856f807";
++    sha256 = "1mb5kmrk9bkc3kwzx02j62cdan1jqd92q1z7h7wi9d30jg5p3j6m";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt --replace "parso==0.1.0" "parso"
+-  '';
++  # postPatch = ''
++  #   substituteInPlace requirements.txt --replace "parso==0.1.0" "parso"
++  # '';
+ 
+   checkInputs = [ pytest glibcLocales tox pytestcov ];
+ 
+diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+index c59b55069a1a..f4da53bc6bca 100644
+--- a/pkgs/development/python-modules/python-language-server/default.nix
++++ b/pkgs/development/python-modules/python-language-server/default.nix
+@@ -30,6 +30,10 @@ buildPythonPackage rec {
+     sha256 = "1h0w7x7d9g3z7vmxn5w7qxdkjya3sl0xfnklfaaaj8dkb5mjldpi";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py --replace "jedi>=0.14.1,<0.16" "jedi>=0.14.1"
++  '';
 +
-+buildPythonPackage rec {
-+  pname = "helpdev";
-+  version = "0.6.10";
-+
-+  src = fetchPypi {
-+    inherit version pname;
-+    sha256 = "0kmlsx902y4rm0kx432kdka6g7hkddjwl8h2cw4nhl5pb12d4qcy";
-+  };
-+
-+  propagatedBuildInputs = [ psutil importlib-metadata ];
-+
-+  meta = with lib; {
-+    description = "Extracts information about the Python environment easily";
-+    homepage = "https://gitlab.com/dpizetta/helpdev";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ marcus7070 ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/qdarkstyle/default.nix b/pkgs/development/python-modules/qdarkstyle/default.nix
-index 92727f923042..7a48593a7861 100644
---- a/pkgs/development/python-modules/qdarkstyle/default.nix
-+++ b/pkgs/development/python-modules/qdarkstyle/default.nix
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
+   # The tests require all the providers, disable otherwise.
+   doCheck = providers == ["*"];
  
-   propagatedBuildInputs = [ helpdev qtpy ];
- 
--  # No tests available
--  # doCheck = false;
-+  # Checks fail due to Qt
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "A dark stylesheet for Python and Qt applications";
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index c1cbc42b6c2f..29ef807afc06 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -1,7 +1,8 @@
- { stdenv, buildPythonPackage, fetchPypi, makeDesktopItem, jedi, pycodestyle,
-   psutil, pyflakes, rope, numpy, scipy, matplotlib, pylint, keyring, numpydoc,
-   qtconsole, qtawesome, nbconvert, mccabe, pyopengl, cloudpickle, pygments,
--  spyder-kernels, qtpy, pyzmq, chardet, pyxdg, intervaltree
-+  spyder-kernels, qtpy, pyzmq, chardet, pyxdg, intervaltree, qdarkstyle,
-+  watchdog
- , pyqtwebengine
- }:
- 
-@@ -19,7 +20,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     jedi pycodestyle psutil pyflakes rope numpy scipy matplotlib pylint keyring
-     numpydoc qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle spyder-kernels
--    pygments qtpy pyzmq chardet pyqtwebengine pyxdg intervaltree
-+    pygments qtpy pyzmq chardet pyqtwebengine pyxdg intervaltree qdarkstyle watchdog
-   ];
- 
-   # There is no test for spyder
