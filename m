@@ -1,38 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.csvs-to-sqlite: remove pandas version constraint
-Date: Fri, 14 Feb 2020 16:41:23 +0000
-Message-ID: <80121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.csvs-to-sqlite: remove pandas version constraint
+Date: Fri, 14 Feb 2020 16:41:24 +0000
+Message-ID: <80121.patch.af92aa50858f@nixpkgs.nixlore.dev>
+In-Reply-To: <80121@nixpkgs.nixlore.dev>
+References: <80121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80121/commits/af92aa50858f657619daf7a151a70f70292a14e6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken reviewing another package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[2 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80121
-2 package built:
-csvs-to-sqlite python38Packages.csvs-to-sqlite
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80121
-base-commit: ab69c9f7e8393f14ef725f49e0e8a55bdd7a02e5
+ pkgs/development/python-modules/csvs-to-sqlite/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/csvs-to-sqlite/default.nix b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
+index 0e5e902be2e3..15f43eb994e6 100644
+--- a/pkgs/development/python-modules/csvs-to-sqlite/default.nix
++++ b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
+@@ -23,6 +23,11 @@ buildPythonPackage rec {
+     sha256 = "0n80y9a6qhbhhbz64jdpscx0nha9jn9nygp9nkgszmw04ri5j5hm";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace pandas~=0.25.0 pandas
++  '';
++
+   propagatedBuildInputs = [
+     click
+     dateparser
