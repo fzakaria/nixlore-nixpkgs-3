@@ -1,25 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] mate: update to version 1.24.0
-Date: Fri, 14 Feb 2020 12:59:36 +0000
-Message-ID: <79939.c586277586@nixpkgs.nixlore.dev>
-In-Reply-To: <79939@nixpkgs.nixlore.dev>
-References: <79939@nixpkgs.nixlore.dev>
+Subject: Re: Hydra: nixos/release-20.03 and unstable fails to evaluate
+Date: Fri, 14 Feb 2020 13:04:37 +0000
+Message-ID: <79907.c586279237@nixpkgs.nixlore.dev>
+In-Reply-To: <79907@nixpkgs.nixlore.dev>
+References: <79907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939#issuecomment-586277586
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79907#issuecomment-586279237
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you still reproduce #75447? I couldn't in the vm.
-
-I cannot reproduce it. I have closed the issue now.
-
-> Currently marco is crashing
-> 
-> ```
-> Feb 13 21:54:25 nixos .marco-wrapped[1036]: Settings schema 'org.mate.peripherals-mouse' is not installed
-> ```
-
-Fixed.
+If I look correctly, using `python3Minimal` recovers only a small fraction of this increase.
