@@ -1,33 +1,31 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.run-in-machine: Port to Python
-Date: Fri, 14 Feb 2020 07:53:03 +0000
-Message-ID: <80099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests: Make VLAN argument optional in python test driver
+Date: Fri, 14 Feb 2020 07:53:04 +0000
+Message-ID: <80099.patch.d772206c49f0@nixpkgs.nixlore.dev>
+In-Reply-To: <80099@nixpkgs.nixlore.dev>
+References: <80099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80099/commits/d772206c49f094a11eba39e892539ffab861d8d1
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80099
-base-commit: 62a7f80d50d4b65864d90f57ff09fb5f819b1937
+ nixos/lib/test-driver/test-driver.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 2b8dffec7d59..c27947bc610d 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -911,7 +911,7 @@ def subtest(name: str) -> Iterator[None]:
+ if __name__ == "__main__":
+     log = Logger()
+ 
+-    vlan_nrs = list(dict.fromkeys(os.environ["VLANS"].split()))
++    vlan_nrs = list(dict.fromkeys(os.environ.get("VLANS", "").split()))
+     vde_sockets = [create_vlan(v) for v in vlan_nrs]
+     for nr, vde_socket, _, _ in vde_sockets:
+         os.environ["QEMU_VDE_SOCKET_{}".format(nr)] = vde_socket
