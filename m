@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-cpp: 0.8.0 -> 0.9.0
-Date: Fri, 14 Feb 2020 22:08:24 +0000
-Message-ID: <80139.merged.1581718104@nixpkgs.nixlore.dev>
-In-Reply-To: <80139@nixpkgs.nixlore.dev>
-References: <80139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update and add some Octoprint plugins
+Date: Fri, 14 Feb 2020 22:09:49 +0000
+Message-ID: <80057.rc379667511@nixpkgs.nixlore.dev>
+In-Reply-To: <80057.rc379546224@nixpkgs.nixlore.dev>
+References: <80057@nixpkgs.nixlore.dev> <80057.rc379546224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80139
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80057#discussion_r379667511
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c7691dd15e92fdab454e5c3a4d27a2b6525b05f.
+> diff --git a/pkgs/applications/misc/octoprint/printtimegenius-logging.patch b/pkgs/applications/misc/octoprint/printtimegenius-logging.patch
+> @@ -0,0 +1,17 @@
+> [...]
+> ++++ b/setup.py
+> +@@ -35,9 +35,9 @@ plugin_license = "AGPLv3"
+> + # Any additional requirements besides OctoPrint should be listed here
+> + # For now, require the working release, which is only 1.3.9rc1.
+> + plugin_requires = ["OctoPrint>=1.3.9rc1", "psutil", "sarge"]
+> +-from sys import version_info
+> +-if version_info[0] < 3:
+> +-    plugin_requires.append("logging")
+
+Ok, that makes sense.
