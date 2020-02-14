@@ -1,15 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Disable most VM tests
-Date: Fri, 14 Feb 2020 19:29:46 +0000
-Message-ID: <80036.c586439810@nixpkgs.nixlore.dev>
-In-Reply-To: <80036@nixpkgs.nixlore.dev>
-References: <80036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
+Date: Fri, 14 Feb 2020 19:30:09 +0000
+Message-ID: <79941.rc379606369@nixpkgs.nixlore.dev>
+In-Reply-To: <79941.rc379290965@nixpkgs.nixlore.dev>
+References: <79941@nixpkgs.nixlore.dev> <79941.rc379290965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80036#issuecomment-586439810
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#discussion_r379606369
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS VM tests is a major selling point for me. Removing (so many of) them due to ~12 GiB of memory use and CPU cycles? I don't get that. Human cycles are much more expensive, and a change like this will mean more human cycles will have to be spent.
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -142,8 +138,6 @@ let
+>              "$out/share/fish/functions/prompt_pwd.fish"
+>        sed -i "s|nroff |${groff}/bin/nroff |"               \
+>              "$out/share/fish/functions/__fish_print_help.fish"
+> -      sed -i "s|/sbin /usr/sbin||" \
+> -            "$out/share/fish/functions/__fish_complete_subcommand_root.fish"
+
+This particular sed in question is mucking with the completions for `sudo` and `doas`. I wish I knew why Fish thought it had to muck with the `PATH` in general for completions of those two commands.
