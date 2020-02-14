@@ -1,15 +1,27 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: store all paths passed in final layer
-Date: Fri, 14 Feb 2020 14:16:49 +0000
-Message-ID: <78786.c586306547@nixpkgs.nixlore.dev>
-In-Reply-To: <78786@nixpkgs.nixlore.dev>
-References: <78786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywick: init at 0.5.6
+Date: Fri, 14 Feb 2020 16:23:47 +0000
+Message-ID: <78733.rc379522696@nixpkgs.nixlore.dev>
+In-Reply-To: <78733.rc379276634@nixpkgs.nixlore.dev>
+References: <78733@nixpkgs.nixlore.dev> <78733.rc379276634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78786#issuecomment-586306547
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78733#discussion_r379522696
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry! I've been swamped with work and life the past few weeks.
+> diff --git a/pkgs/development/python-modules/pywick/default.nix b/pkgs/development/python-modules/pywick/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "achaiah";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1gmlifnv9kji0d1jwg1pa8d96zg48w17qg0sgxwy1y1jf3hn37bm";
+> +  };
+> +
+> +  propagatedBuildInputs = [ h5py hickle numpy pandas pillow six pytorch torchvision tqdm ];
+
+Packages listed on a separate line, looks OK now?
