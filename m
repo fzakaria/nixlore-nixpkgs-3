@@ -1,19 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to download package nerdfonts
-Date: Thu, 13 Feb 2020 22:29:28 +0000
-Message-ID: <75606.c586003577@nixpkgs.nixlore.dev>
-In-Reply-To: <75606@nixpkgs.nixlore.dev>
-References: <75606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] js_of_ocaml: 3.4.0 -> 3.5.2
+Date: Fri, 14 Feb 2020 06:23:29 +0000
+Message-ID: <75766.c586116790@nixpkgs.nixlore.dev>
+In-Reply-To: <75766@nixpkgs.nixlore.dev>
+References: <75766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75606#issuecomment-586003577
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75766#issuecomment-586116790
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The command
-```console
-$ nix-prefetch-url file:///path/to/your/file --unpack --name source
-```
-may work, I haven't tried.
+@GrahamcOfBorg build ocamlPackages.js_of_ocaml-ppx_deriving_json
