@@ -1,30 +1,17 @@
-From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.krb5: Add to all-tests.nix
-Date: Fri, 14 Feb 2020 18:08:27 +0000
-Message-ID: <80130.patch.32e3d1563868@nixpkgs.nixlore.dev>
-In-Reply-To: <80130@nixpkgs.nixlore.dev>
-References: <80130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 4.026 -> 4.028
+Date: Fri, 14 Feb 2020 18:12:59 +0000
+Message-ID: <80104.r359126669@nixpkgs.nixlore.dev>
+In-Reply-To: <80104@nixpkgs.nixlore.dev>
+References: <80104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80130/commits/32e3d156386895bbe96dfcf33bcfc59fe3dca78b
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80104#pullrequestreview-359126669
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 671f87a43944..a854365f752e 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -145,6 +145,7 @@ in
-   kernel-testing = handleTest ./kernel-testing.nix {};
-   keymap = handleTest ./keymap.nix {};
-   knot = handleTest ./knot.nix {};
-+  krb5 = discoverTests (import ./krb5 {});
-   kubernetes.dns = handleTestOn ["x86_64-linux"] ./kubernetes/dns.nix {};
-   # kubernetes.e2e should eventually replace kubernetes.rbac when it works
-   #kubernetes.e2e = handleTestOn ["x86_64-linux"] ./kubernetes/e2e.nix {};
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
