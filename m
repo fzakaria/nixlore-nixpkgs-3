@@ -1,31 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procs: 0.9.6 -> 0.9.9
-Date: Fri, 14 Feb 2020 01:40:10 +0000
-Message-ID: <80079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procs: 0.9.6 -> 0.9.9
+Date: Fri, 14 Feb 2020 01:40:11 +0000
+Message-ID: <80079.patch.d799e3507940@nixpkgs.nixlore.dev>
+In-Reply-To: <80079@nixpkgs.nixlore.dev>
+References: <80079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80079/commits/d799e3507940d044b0d348bac8dc70fb909778a2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80079
-base-commit: c1741fc12a3329cf4c4509f22c60dfd4d54a192f
+ pkgs/tools/admin/procs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
+index 280949cfdcec..3b1e471a61ab 100644
+--- a/pkgs/tools/admin/procs/default.nix
++++ b/pkgs/tools/admin/procs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "procs";
+-  version = "0.9.6";
++  version = "0.9.9";
+ 
+   src = fetchFromGitHub {
+     owner = "dalance";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "06q18ynb4r9dcxc690291z9vvll9rfpc8j1gkkgfav2f1xdndzq3";
++    sha256 = "1dvwn991widribk563jn3461f1913bpga0yyfr5mnf4p4p8s59j6";
+   };
+ 
+   cargoSha256 = "11wv02nn6gp32zzcd6kmsh6ky0dzyk1qqhb5vxvmq2nxhxjlddwv";
