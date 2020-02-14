@@ -1,38 +1,49 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "rakesh Gupta" <rakeshgupta4u@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
-Date: Fri, 14 Feb 2020 07:45:40 +0000
-Message-ID: <80098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fixed disabled/broken augmenters tests
+Date: Fri, 14 Feb 2020 07:45:41 +0000
+Message-ID: <80098.patch.921ef837439e@nixpkgs.nixlore.dev>
+In-Reply-To: <80098@nixpkgs.nixlore.dev>
+References: <80098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80098/commits/921ef837439e5ef9329fb7ecde2a67efa7ef9d72
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
-fixes disabled tests from : https://github.com/NixOS/nixpkgs/pull/79982
-Tests pass post changes.
-[imgaug_tests.txt](https://github.com/NixOS/nixpkgs/files/4203327/imgaug_tests.txt)
-
-**Depends upon**: https://github.com/NixOS/nixpkgs/pull/80095
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-@CMCDragonkai @jonringer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80098
-base-commit: 6f24be13ee1e28fb48dbd8cdc59edbf51633cbec
+ pkgs/development/python-modules/imgaug/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
+index fc43af9294f1..603e25fce721 100644
+--- a/pkgs/development/python-modules/imgaug/default.nix
++++ b/pkgs/development/python-modules/imgaug/default.nix
+@@ -1,6 +1,7 @@
+ { buildPythonPackage
+ , fetchFromGitHub
+ , imageio
++, imagecorruptions
+ , numpy
+ , opencv3
+ , pytest
+@@ -33,6 +34,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     imageio
++    imagecorruptions
+     numpy
+     opencv3
+     scikitimage
+@@ -41,9 +43,8 @@ buildPythonPackage rec {
+     six
+   ];
+ 
+-  # augmenters requires a significant increase in packages requires
+   checkPhase = ''
+-     pytest ./test --ignore=test/augmenters
++     pytest ./test
+   '';
+ 
+   checkInputs = [ opencv3 pytest ];
