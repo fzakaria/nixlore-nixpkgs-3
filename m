@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
-Date: Fri, 14 Feb 2020 10:38:06 +0000
-Message-ID: <79941.c586203754@nixpkgs.nixlore.dev>
-In-Reply-To: <79941@nixpkgs.nixlore.dev>
-References: <79941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: 6.6.2p1 -> 6.6.3p1
+Date: Fri, 14 Feb 2020 11:08:06 +0000
+Message-ID: <79971.merged.1581678486@nixpkgs.nixlore.dev>
+In-Reply-To: <79971@nixpkgs.nixlore.dev>
+References: <79971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#issuecomment-586203754
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79971
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this fixes the build on OSX.
+Merged into master as da4d9241fc921766200ab34d82eeac090b21766e.
