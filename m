@@ -1,39 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webkitgtk: 2.26.3 -> 2.26.4 (security!)
-Date: Fri, 14 Feb 2020 16:23:45 +0000
-Message-ID: <80120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webkitgtk: 2.26.3 -> 2.26.4
+Date: Fri, 14 Feb 2020 16:23:46 +0000
+Message-ID: <80120.patch.72b3595b941a@nixpkgs.nixlore.dev>
+In-Reply-To: <80120@nixpkgs.nixlore.dev>
+References: <80120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80120/commits/72b3595b941a4f8f7effdb561b13d85a32197754
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Notes:
-
-https://webkitgtk.org/2020/02/14/webkitgtk2.26.4-released.html
-
-Security announcement/info:
-
-https://webkitgtk.org/security/WSA-2020-0002.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6b155e2269e2372b23ca84c502fddd6205d50eb1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80120
-base-commit: 7666bf47c79c3af0bf61ec86f248d125eee7bec1
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 8d1129c11685..aa3d874979f2 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -61,13 +61,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.26.3";
++  version = "2.26.4";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "04g6y0sv04d20bw401myq3k828ikysjhx383ly81vh9wji9i3mdd";
++    sha256 = "0gqi9f9njrdn8vad1zvr59b25arwc8r0n8bp25sgkbfz2c3r11j3";
+   };
+ 
+   patches = optionals stdenv.isLinux [
