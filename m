@@ -1,65 +1,30 @@
 From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.krb5: Port to python
-Date: Fri, 14 Feb 2020 18:08:26 +0000
-Message-ID: <80130.patch.0c0a338d20ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.krb5: Add to all-tests.nix
+Date: Fri, 14 Feb 2020 18:08:27 +0000
+Message-ID: <80130.patch.32e3d1563868@nixpkgs.nixlore.dev>
 In-Reply-To: <80130@nixpkgs.nixlore.dev>
 References: <80130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80130/commits/0c0a338d20ab628706fd645caa0257161e239c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80130/commits/32e3d156386895bbe96dfcf33bcfc59fe3dca78b
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/krb5/deprecated-config.nix | 6 ++++--
- nixos/tests/krb5/example-config.nix    | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/krb5/deprecated-config.nix b/nixos/tests/krb5/deprecated-config.nix
-index 7d7926309c95..be6ebce9e051 100644
---- a/nixos/tests/krb5/deprecated-config.nix
-+++ b/nixos/tests/krb5/deprecated-config.nix
-@@ -1,7 +1,7 @@
- # Verifies that the configuration suggested in deprecated example values
- # will result in the expected output.
- 
--import ../make-test.nix ({ pkgs, ...} : {
-+import ../make-test-python.nix ({ pkgs, ...} : {
-   name = "krb5-with-deprecated-config";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ eqyiel ];
-@@ -43,6 +43,8 @@ import ../make-test.nix ({ pkgs, ...} : {
- 
-     '';
-   in ''
--    $machine->succeed("diff /etc/krb5.conf ${snapshot}");
-+    machine.succeed(
-+        "diff /etc/krb5.conf ${snapshot}"
-+    )
-   '';
- })
-diff --git a/nixos/tests/krb5/example-config.nix b/nixos/tests/krb5/example-config.nix
-index f01cf6988eef..be195b513935 100644
---- a/nixos/tests/krb5/example-config.nix
-+++ b/nixos/tests/krb5/example-config.nix
-@@ -1,7 +1,7 @@
- # Verifies that the configuration suggested in (non-deprecated) example values
- # will result in the expected output.
- 
--import ../make-test.nix ({ pkgs, ...} : {
-+import ../make-test-python.nix ({ pkgs, ...} : {
-   name = "krb5-with-example-config";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ eqyiel ];
-@@ -101,6 +101,8 @@ import ../make-test.nix ({ pkgs, ...} : {
-         default      = SYSLOG:NOTICE
-     '';
-   in ''
--    $machine->succeed("diff /etc/krb5.conf ${snapshot}");
-+    machine.succeed(
-+        "diff /etc/krb5.conf ${snapshot}"
-+    )
-   '';
- })
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 671f87a43944..a854365f752e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -145,6 +145,7 @@ in
+   kernel-testing = handleTest ./kernel-testing.nix {};
+   keymap = handleTest ./keymap.nix {};
+   knot = handleTest ./knot.nix {};
++  krb5 = discoverTests (import ./krb5 {});
+   kubernetes.dns = handleTestOn ["x86_64-linux"] ./kubernetes/dns.nix {};
+   # kubernetes.e2e should eventually replace kubernetes.rbac when it works
+   #kubernetes.e2e = handleTestOn ["x86_64-linux"] ./kubernetes/e2e.nix {};
