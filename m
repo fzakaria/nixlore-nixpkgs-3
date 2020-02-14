@@ -1,15 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xpra: 2.5 -> 2.5.2, mark winswitch broken as discussed
-Date: Thu, 13 Feb 2020 02:37:17 +0000
-Message-ID: <62920.closed.1581561437@nixpkgs.nixlore.dev>
-In-Reply-To: <62920@nixpkgs.nixlore.dev>
-References: <62920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libclc: 2017-11-29 -> 2019-06-09
+Date: Fri, 14 Feb 2020 16:06:08 +0000
+Message-ID: <62890.c586353647@nixpkgs.nixlore.dev>
+In-Reply-To: <62890@nixpkgs.nixlore.dev>
+References: <62890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62920
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62890#issuecomment-586353647
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Let's re-check the builds.
+@GrahamcOfBorg build libclc
