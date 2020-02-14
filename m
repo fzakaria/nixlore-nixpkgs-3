@@ -1,39 +1,54 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "ivanbrennan" <ivan.brennan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rxvt-unicode-plugins.perls: 2.2 -> 2.3
-Date: Fri, 14 Feb 2020 04:56:44 +0000
-Message-ID: <80089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rxvt-unicode-plugins.perls: 2.2 -> 2.3
+Date: Fri, 14 Feb 2020 04:56:45 +0000
+Message-ID: <80089.patch.0e69b50b6014@nixpkgs.nixlore.dev>
+In-Reply-To: <80089@nixpkgs.nixlore.dev>
+References: <80089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80089/commits/0e69b50b60147d4a5c867c16772e814e44838643
 X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version 2.3 of urxvt-perls adds a useful option to the `keyboard-select` plugin:
-```
-URxvt.keyboard-select.clipboard: If true, copy to clipboard too
-```
-meaning pressing `y` or `Return` will yank the selected text into the clipboard in addition to the primary selection.
+This upgrade brings a new option to the keyboard-select plugin:
 
-This version also deprecates the `clipboard` and `url-select` plugins, as versions 9.20 and 9.21 of urxvt made them unnecessary. In the first commit, I removed these plugins, but then thought better of it, as many users are likely still using them, so I added them back in the second commit.
+  URxvt.keyboard-select.clipboard: If true, copy to clipboard too
+
+and removes the now deprecated clipboard and url-select plugins. The
+reasons for deprecating these two plugins are described at:
 https://github.com/muennich/urxvt-perls/blob/master/deprecated/README.md
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80089
-base-commit: 92176bc7c3d3bb063fd2d4a8077e615c444f9398
+ .../misc/rxvt-unicode-plugins/urxvt-perls/default.nix    | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-perls/default.nix b/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-perls/default.nix
+index b976388ae2c4..4081fea76c96 100644
+--- a/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-perls/default.nix
++++ b/pkgs/applications/misc/rxvt-unicode-plugins/urxvt-perls/default.nix
+@@ -2,21 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "urxvt-perls";
+-  version = "2.2";
++  version = "2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "muennich";
+     repo = "urxvt-perls";
+     rev = version;
+-    sha256 = "1cb0jbjmwfy2dlq2ny8wpc04k79jp3pz9qhbmgagsxs3sp1jg2hz";
++    sha256 = "0xvwfw7965ghhd9g6rl6y6fgpd444l46rjqmlgg0rfjypbh6c0p1";
+   };
+ 
+   installPhase = ''
+     mkdir -p $out/lib/urxvt/perl
+-    cp clipboard \
+-       keyboard-select \
+-       url-select \
+-    $out/lib/urxvt/perl
++    cp keyboard-select $out/lib/urxvt/perl
+   '';
+ 
+   meta = with stdenv.lib; {
