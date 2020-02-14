@@ -1,29 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
-Date: Fri, 14 Feb 2020 23:21:25 +0000
-Message-ID: <79941.rc379686674@nixpkgs.nixlore.dev>
-In-Reply-To: <79941.rc379667599@nixpkgs.nixlore.dev>
-References: <79941@nixpkgs.nixlore.dev> <79941.rc379667599@nixpkgs.nixlore.dev>
+Subject: Re: glibc: error nixops deploy
+Date: Fri, 14 Feb 2020 23:39:22 +0000
+Message-ID: <79849.c586520602@nixpkgs.nixlore.dev>
+In-Reply-To: <79849@nixpkgs.nixlore.dev>
+References: <79849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#discussion_r379686674
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79849#issuecomment-586520602
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -128,22 +127,22 @@ let
-> [...]
->        sed -e "s|sed |${gnused}/bin/sed |"                  \
->            -i "$out/share/fish/functions/alias.fish"        \
-> -            "$out/share/fish/functions/prompt_pwd.fish"
-> +             "$out/share/fish/functions/prompt_pwd.fish"
->        sed -i "s|nroff |${groff}/bin/nroff |"               \
-> -            "$out/share/fish/functions/__fish_print_help.fish"
-> +             "$out/share/fish/functions/__fish_print_help.fish"
->        sed -i "s|/sbin /usr/sbin||" \
+I saw this exact error message `bash: symbol lookup error: /nix/store/[…]/lib/libpthread.so.0: undefined symbol: __libc_vfork, version GLIBC_PRIVATE` with an `LD_PRELOAD`ed libjemalloc.
 
-After some testing, I realized that `set -lx -a PATH` is a noop, so I'll just go with your suggestion for now.
+In my case, I just disabled that. Idk how or why this might be related to what you're experiencing, but considering the internet didn't seem to know anything about this error message, I guess they're related somehow, because that was also a few days ago with something from nixos-unstable-small.
 
-I also moved it to the end since everything else is operating on `functions` and this is operating on `completions`. Doesn't really matter but...
+Seeing your explanation [here](https://github.com/NixOS/nixpkgs/issues/6364#issuecomment-75121608) from 5 years ago, I think I might have an idea what went wrong in my case. Yeah, no. I still have no idea.
