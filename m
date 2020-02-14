@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mattermost: 5.9.0 -> 5.15.0
-Date: Thu, 13 Feb 2020 04:56:01 +0000
-Message-ID: <69125.merged.1581569761@nixpkgs.nixlore.dev>
-In-Reply-To: <69125@nixpkgs.nixlore.dev>
-References: <69125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
+Date: Fri, 14 Feb 2020 08:32:09 +0000
+Message-ID: <69310.r358778446@nixpkgs.nixlore.dev>
+In-Reply-To: <69310@nixpkgs.nixlore.dev>
+References: <69310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69125
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#pullrequestreview-358778446
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a358eade8765fcb58437c7abb238fd0e1aa2111.
+Changes requested.
+
+I would argue for removing the fallback Python altogether. This kind of backwards incompatibility is trivial to fix and it will simplify the packaging.
