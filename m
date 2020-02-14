@@ -1,12 +1,12 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] stevenblack-hosts:fix formatting
-Date: Fri, 14 Feb 2020 13:11:29 +0000
-Message-ID: <80113.patch.7d7290217b6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] dtevenblack-hosts:fix mantainers
+Date: Fri, 14 Feb 2020 13:11:30 +0000
+Message-ID: <80113.patch.3138e3676b2f@nixpkgs.nixlore.dev>
 In-Reply-To: <80113@nixpkgs.nixlore.dev>
 References: <80113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113/commits/7d7290217b6d35f50569cc4a94e986ed99934a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113/commits/3138e3676b2fcf55ff114d9c3eec8f8524bebd78
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,14 @@ Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/StevenBlack-hosts/default.nix b/pkgs/applications/networking/StevenBlack-hosts/default.nix
-index 896608fb59bc..810b2cf0602c 100644
+index 810b2cf0602c..b84c135c2590 100644
 --- a/pkgs/applications/networking/StevenBlack-hosts/default.nix
 +++ b/pkgs/applications/networking/StevenBlack-hosts/default.nix
-@@ -44,7 +44,7 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     odir=$out/share/StevenBlack-hosts
-     mkdir -p $odir
--    cp {.,$odir}/hosts
-+    cp ./hosts $odir/hosts
-   '';
- 
-   meta = with lib;{
+@@ -56,6 +56,6 @@ stdenvNoCC.mkDerivation rec {
+     # https://github.com/StevenBlack/hosts#sources-of-hosts-data-unified-in-this-variant
+     license = licenses.unfreeRedistributable;
+     platforms = platforms.all;
+-    mantainers = [ mantainers.pasqui23 ];
++    maintainers = [ mantainers.pasqui23 ];
+   };
+ }
