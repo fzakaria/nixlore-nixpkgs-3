@@ -1,36 +1,32 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] google-chrome*: Add the newly required dependencies
-Date: Fri, 14 Feb 2020 00:11:50 +0000
-Message-ID: <80074.patch.67f349d224dd@nixpkgs.nixlore.dev>
-In-Reply-To: <80074@nixpkgs.nixlore.dev>
-References: <80074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hover: init at 0.43.0
+Date: Fri, 14 Feb 2020 00:18:12 +0000
+Message-ID: <80075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80074/commits/67f349d224dd504a6ff8756952ed0388acae18ca
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See 3fadc45499f. Since the beta channel is now also on 81 and the stable
-channel will be on 81 soon, it makes sense to already add this
-unconditionally for all channels.
----
- .../applications/networking/browsers/google-chrome/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Add [hover](https://github.com/go-flutter-desktop/hover) command to be able to run flutter mobile apps on desktop.
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 89599158ea03..53255ec51835 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -58,9 +58,8 @@ let
-     liberation_ttf curl utillinux xdg_utils wget
-     flac harfbuzz icu libpng opusWithCustomModes snappy speechd
-     bzip2 libcap at-spi2-atk at-spi2-core
--    kerberos
-+    kerberos libdrm mesa
-   ] ++ optional pulseSupport libpulseaudio
--    ++ optionals (channel == "dev") [ libdrm mesa ]
-     ++ [ gtk ];
- 
-   suffix = if channel != "stable" then "-" + channel else "";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80075
+base-commit: 72b9660dc18ba347f7cd41a9504fc181a6d87dc3
