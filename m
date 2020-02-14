@@ -1,34 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glibc: use python3Minimal instead of python3
-Date: Fri, 14 Feb 2020 12:35:37 +0000
-Message-ID: <80112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glibc: use python3Minimal instead of python3
+Date: Fri, 14 Feb 2020 12:35:38 +0000
+Message-ID: <80112.patch.f6519103bf8c@nixpkgs.nixlore.dev>
+In-Reply-To: <80112@nixpkgs.nixlore.dev>
+References: <80112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80112/commits/f6519103bf8c8217c4007baaeb8bcaa1fcf95f1f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Improve the speed of bootstrapping process.
-
-I'm sorry I haven't noticed this attribute sooner.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (x86_64 and aarch64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Confirmed _zero_ impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This should improve the speed of bootstrapping process.
+Cost of evaluation also decreases a bit,
+but I don't expect that will be significant.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80112
-base-commit: 816e214c1838d7e7265cdf1ffa361bfac852b38d
+ pkgs/development/libraries/glibc/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 7ccba0072e28..d1ff681097dd 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -24,7 +24,7 @@
+ , gd ? null, libpng ? null
+ , libidn2
+ , bison
+-, python3
++, python3Minimal
+ }:
+ 
+ { name
+@@ -155,7 +155,7 @@ stdenv.mkDerivation ({
+   outputs = [ "out" "bin" "dev" "static" ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ bison python3 ];
++  nativeBuildInputs = [ bison python3Minimal ];
+   buildInputs = [ linuxHeaders ] ++ lib.optionals withGd [ gd libpng ];
+ 
+   # Needed to install share/zoneinfo/zone.tab.  Set to impure /bin/sh to
