@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Fri, 14 Feb 2020 03:14:54 +0000
-Message-ID: <80075.rc379232544@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2020 03:15:31 +0000
+Message-ID: <80075.rc379232629@nixpkgs.nixlore.dev>
 In-Reply-To: <80075.rc379228240@nixpkgs.nixlore.dev>
 References: <80075@nixpkgs.nixlore.dev> <80075.rc379228240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#discussion_r379232544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#discussion_r379232629
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoPackage rec {
 
-interesting, I'm not familiar enough with go to help :(
+@zimbatm @kalbasit
