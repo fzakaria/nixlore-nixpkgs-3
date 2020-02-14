@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] worker: 4.2.0 -> 4.3.0
-Date: Fri, 14 Feb 2020 09:46:00 +0000
-Message-ID: <80106.patch.40556c961757@nixpkgs.nixlore.dev>
-In-Reply-To: <80106@nixpkgs.nixlore.dev>
-References: <80106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pppd: fix build error
+Date: Fri, 14 Feb 2020 09:50:48 +0000
+Message-ID: <80090.merged.1581673848@nixpkgs.nixlore.dev>
+In-Reply-To: <80090@nixpkgs.nixlore.dev>
+References: <80090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80106/commits/40556c961757f09f5a70c12245e6ec7693126558
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80090
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/worker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/worker/default.nix b/pkgs/applications/misc/worker/default.nix
-index 6bc118897b0f..d8d9598e54a2 100644
---- a/pkgs/applications/misc/worker/default.nix
-+++ b/pkgs/applications/misc/worker/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "worker";
--  version = "4.2.0";
-+  version = "4.3.0";
- 
-   src = fetchurl {
-     url = "http://www.boomerangsworld.de/cms/worker/downloads/${pname}-${version}.tar.gz";
--    sha256 = "17b845x09q0cfk12hd3f7y08diqrflrr2aj2nwf4szy4f52jk5gz";
-+    sha256 = "0s7i1qjnh4mfjyrfvbbr1dklqi0n2nwksls21106q633wk9qdlqx";
-   };
- 
-   buildInputs = [ libX11 ];
+Merged into master as 3d3392a492fe3bba2debe35ed53c7534d555d940.
