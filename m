@@ -1,44 +1,23 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/postgresql: support 0750 for data directory
-Date: Fri, 14 Feb 2020 18:39:17 +0000
-Message-ID: <65245.c586416373@nixpkgs.nixlore.dev>
-In-Reply-To: <65245@nixpkgs.nixlore.dev>
-References: <65245@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2020 18:41:40 +0000
+Message-ID: <65245.rc379585392@nixpkgs.nixlore.dev>
+In-Reply-To: <65245.rc312792353@nixpkgs.nixlore.dev>
+References: <65245@nixpkgs.nixlore.dev> <65245.rc312792353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65245#issuecomment-586416373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65245#discussion_r379585392
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rethought my approach. Let's not support pre11 versions THAT much. It is enough to just ensure state dir has 0700 mode for old PG.
+> diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+> @@ -69,5 +69,47 @@ let
+>  in
+>    (mapAttrs' (name: package: { inherit name; value=make-postgresql-test name package false;}) postgresql-versions) // {
+>      postgresql_11-backup-all = make-postgresql-test "postgresql_11-backup-all" postgresql-versions.postgresql_11 true;
+> +
+> +    postgresql_dirmode_change =
 
-So now dir mode is enforced only when PG is older than 11. This fixes a nasty issue when you add tmpfiles rule to make PG group-accessible and suddenly on next reboot PG doesn't start (yes, I had this...).
-
-Now all 3 examples below start postgres, and last are possible ways to set group mode.
-```
-{
-  documentation.nixos.enable = false;
-
-  containers.test1.config = {config, pkgs, ...}: 
-        {
-          services.postgresql.enable = true;
-          services.postgresql.port = 10000;
-          services.postgresql.package = pkgs.postgresql_10;
-          systemd.tmpfiles.rules = [ ''d "${config.services.postgresql.dataDir}" 0750 - - -''  ];
-        };
-  containers.test2.config = {config, ...}: 
-        {
-          services.postgresql.enable = true;
-          services.postgresql.port = 10000;
-          systemd.tmpfiles.rules = [ ''d "${config.services.postgresql.dataDir}" 0750 - - -''  ];
-        };
-  containers.test3.config = {config, ...}: 
-        {
-          services.postgresql.enable = true;
-          services.postgresql.port = 10001;
-          services.postgresql.initdbArgs = [ "--allow-group-access" ];
-        };
-}
-```
+I had to remove it, as I don't want to support old pgs, and new ones work fine.
