@@ -1,27 +1,27 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] snipe-it: init at 4.8.0 + module
-Date: Fri, 14 Feb 2020 09:38:53 +0000
-Message-ID: <80037.rc379332593@nixpkgs.nixlore.dev>
-In-Reply-To: <80037.rc379052133@nixpkgs.nixlore.dev>
-References: <80037@nixpkgs.nixlore.dev> <80037.rc379052133@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2020 09:39:39 +0000
+Message-ID: <80037.rc379332976@nixpkgs.nixlore.dev>
+In-Reply-To: <80037.patch.8fae48d1d494@nixpkgs.nixlore.dev>
+References: <80037@nixpkgs.nixlore.dev> <80037.patch.8fae48d1d494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037#discussion_r379332593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037#discussion_r379332976
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/composer/fetchcomposer.nix b/pkgs/build-support/composer/fetchcomposer.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch b/pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch
+> @@ -0,0 +1,468 @@
 > [...]
-> +    # looking for isn't found.
-> +    composer install -o
-> +    mv vendor/ $out/
-> +  '';
-> +
-> +  outputHashAlgo = "sha256";
-> +  outputHashMode = "recursive";
-> +  outputHash = sha256;
+> + 
+> +         \App::singleton('consumables_upload_url', function(){
+> +@@ -132,7 +132,7 @@ class SettingsServiceProvider extends ServiceProvider
+> + 
+> +         // Components paths and URLs
+> +         \App::singleton('components_upload_path', function(){
+> +-            return public_path('/uploads/components/');
+> ++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/components/';
 
-In that case we should file an upstream bug to composer2nix, right?
+Wouldn't it be easier to just patch `public_path`?
