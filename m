@@ -1,84 +1,32 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] stevenblack-hosts: fix formatting
-Date: Fri, 14 Feb 2020 13:11:28 +0000
-Message-ID: <80113.patch.fb2a4171e333@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] stevenblack-hosts:fix formatting
+Date: Fri, 14 Feb 2020 13:11:29 +0000
+Message-ID: <80113.patch.7d7290217b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <80113@nixpkgs.nixlore.dev>
 References: <80113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113/commits/fb2a4171e3336f8bb7b8bba45bc98a1cb30f783e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113/commits/7d7290217b6d35f50569cc4a94e986ed99934a43
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../networking/StevenBlack-hosts/default.nix  | 45 ++++++++++++-------
- 1 file changed, 28 insertions(+), 17 deletions(-)
+ pkgs/applications/networking/StevenBlack-hosts/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/StevenBlack-hosts/default.nix b/pkgs/applications/networking/StevenBlack-hosts/default.nix
-index 44459f5a5734..896608fb59bc 100644
+index 896608fb59bc..810b2cf0602c 100644
 --- a/pkgs/applications/networking/StevenBlack-hosts/default.nix
 +++ b/pkgs/applications/networking/StevenBlack-hosts/default.nix
-@@ -1,5 +1,10 @@
--{ stdenvNoCC, fetchFromGitHub, python3, lib
--, flags ? {} ,allowList ? ""}:
-+{ stdenvNoCC
-+, fetchFromGitHub
-+, python3
-+, lib
-+, flags ? {}
-+, allowList ? ""
-+}:
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "StevenBlack-hosts";
-@@ -8,27 +13,33 @@ stdenvNoCC.mkDerivation rec {
-     owner = "StevenBlack";
-     repo = "hosts";
-     rev = version;
--    sha256 ="01 rijzfmvwfcirz94h74bx15maqdn9m01g7q197nvzxmr1fk60yd";
-+    sha256 = "01rijzfmvwfcirz94h74bx15maqdn9m01g7q197nvzxmr1fk60yd";
-   };
- 
-   inherit allowList;
--  passAsFile = ["allowList"];
-+  passAsFile = [ "allowList" ];
-   buildPhase =
-     let
--      py = python3.withPackages (ps: with ps;[
--        lxml beautifulsoup4
--      ]);
--    in ''
--      ln -s $allowListPath whitelist
--      ${py}/bin/python updateHostsFile.py \
--        ${lib.cli.toGNUCommandLineShell
--          {} (flags // {
--            auto = true;
--            noupdate = true;
--            out = ".";
--          })
-+      py = python3.withPackages (
-+        ps: with ps;[
-+          lxml
-+          beautifulsoup4
-+        ]
-+      );
-+    in
-+      ''
-+        ln -s $allowListPath whitelist
-+        ${py}/bin/python updateHostsFile.py \
-+          ${lib.cli.toGNUCommandLineShell
-+        {} (
-+        flags // {
-+          auto = true;
-+          noupdate = true;
-+          out = ".";
-         }
--    '';
-+      )
-+      }
-+      '';
- 
+@@ -44,7 +44,7 @@ stdenvNoCC.mkDerivation rec {
    installPhase = ''
      odir=$out/share/StevenBlack-hosts
+     mkdir -p $odir
+-    cp {.,$odir}/hosts
++    cp ./hosts $odir/hosts
+   '';
+ 
+   meta = with lib;{
