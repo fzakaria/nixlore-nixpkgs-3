@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm-gtk-greeter background stays in i3 session
-Date: Fri, 14 Feb 2020 12:24:21 +0000
-Message-ID: <80040.c586266621@nixpkgs.nixlore.dev>
-In-Reply-To: <80040@nixpkgs.nixlore.dev>
-References: <80040@nixpkgs.nixlore.dev>
+Subject: Re: Hydra: nixos/release-20.03 and unstable fails to evaluate
+Date: Fri, 14 Feb 2020 12:36:32 +0000
+Message-ID: <79907.c586270442@nixpkgs.nixlore.dev>
+In-Reply-To: <79907@nixpkgs.nixlore.dev>
+References: <79907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80040#issuecomment-586266621
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79907#issuecomment-586270442
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace 
-
-> see 78d8365
-
-Missed that. Thank you!
+OK, I submitted #80112, but I still can't see how it's relevant to this thread.
