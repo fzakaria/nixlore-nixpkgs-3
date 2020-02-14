@@ -1,37 +1,44 @@
 From: "btlvr" <btlvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fixed QT problem
-Date: Fri, 14 Feb 2020 22:58:34 +0000
-Message-ID: <80144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fixed QT problem
+Date: Fri, 14 Feb 2020 22:58:35 +0000
+Message-ID: <80144.patch.b6cd663af05c@nixpkgs.nixlore.dev>
+In-Reply-To: <80144@nixpkgs.nixlore.dev>
+References: <80144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80144/commits/b6cd663af05ce48a6caf0093b028263d49ab959c
 X-GitHub-Login: btlvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`inspectrum` wasn't working. It would throw the following error:
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-```
-###### Things done
-I tried to follow the instructions outlined in #65399
-This is my first time commiting to `nixpkgs`, so please let me know if I did anything wrong.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80144
-base-commit: 08ac06edbaaeccb4677adca396c30a8f88cb9c92
+ pkgs/applications/radio/inspectrum/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/inspectrum/default.nix b/pkgs/applications/radio/inspectrum/default.nix
+index ef4bd6129a84..d1bf7c70e591 100644
+--- a/pkgs/applications/radio/inspectrum/default.nix
++++ b/pkgs/applications/radio/inspectrum/default.nix
+@@ -7,9 +7,11 @@
+ , qt5
+ , gnuradio
+ , liquid-dsp
++, mkDerivation
++, wrapQtAppsHook
+ }:
+ 
+-stdenv.mkDerivation {
++mkDerivation {
+   name = "inspectrum-unstable-2017-05-31";
+ 
+   src = fetchFromGitHub {
+@@ -19,7 +21,7 @@ stdenv.mkDerivation {
+     sha256 = "1fvnr8gca25i6s9mg9b2hyqs0zzr4jicw13mimc9dhrgxklrr1yv";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig wrapQtAppsHook ];
+   buildInputs = [
+     cmake
+     qt5.qtbase
