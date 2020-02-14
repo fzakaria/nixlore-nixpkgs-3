@@ -1,34 +1,26 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssl: revert a workaround that's no longer needed
-Date: Fri, 14 Feb 2020 12:35:39 +0000
-Message-ID: <80112.patch.5a8000dc0517@nixpkgs.nixlore.dev>
-In-Reply-To: <80112@nixpkgs.nixlore.dev>
-References: <80112@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.3.7_=E2=86=92_1.3.8?=
+Date: Fri, 14 Feb 2020 12:39:00 +0000
+Message-ID: <80101.rc379409269@nixpkgs.nixlore.dev>
+In-Reply-To: <80101.rc379363958@nixpkgs.nixlore.dev>
+References: <80101@nixpkgs.nixlore.dev> <80101.rc379363958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80112/commits/5a8000dc0517f10bafe386a534d0583b9e514889
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80101#discussion_r379409269
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to python3Minimal.  This reverts part of c2038483f #79738.
----
- pkgs/development/libraries/openssl/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -162,6 +163,12 @@ stdenv.mkDerivation rec {
+>        # needs a different set of modules than po/make-images
+>        inherit installedTestsPython;
+>      })
+> +
+> +    # Find the correct lds and crt name when specifying -Defi_ldsdir
+> +    (fetchpatch {
+> +      url = "https://github.com/fwupd/fwupd/commit/52cda3db9ca9ab4faf99310edf29df926a713b5c.patch";
+> +      sha256 = "sha256-JtRsMJ5/Twsq5GcYrt6BYU1UGu88jvF9PtpX9Vs6UkM=";
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 9986c2217f7c..63657cfc5e6e 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -36,9 +36,7 @@ let
- 
-     outputs = [ "bin" "dev" "out" "man" ] ++ optional withDocs "doc";
-     setOutputFlags = false;
--    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false)
--      && stdenv.hostPlatform == stdenv.buildPlatform # unable to fix infinite recursion on stdenv.cc
--      && stdenv.cc.isGNU;
-+    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
- 
-     nativeBuildInputs = [ perl ];
-     buildInputs = stdenv.lib.optional withCryptodev cryptodev;
+Will be fixed by https://github.com/NixOS/nixpkgs/pull/79987
