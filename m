@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.systemd-confinement: Port to Python
-Date: Fri, 14 Feb 2020 19:43:36 +0000
-Message-ID: <80103.r359177502@nixpkgs.nixlore.dev>
-In-Reply-To: <80103@nixpkgs.nixlore.dev>
-References: <80103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.15.2 -> 2.16.0
+Date: Fri, 14 Feb 2020 19:45:22 +0000
+Message-ID: <80105.merged.1581709522@nixpkgs.nixlore.dev>
+In-Reply-To: <80105@nixpkgs.nixlore.dev>
+References: <80105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80103#pullrequestreview-359177502
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80105
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks nice :+1:
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Merged into master as c2dc35e6feea0ce7fcf09d10482566c9849ceb9d.
