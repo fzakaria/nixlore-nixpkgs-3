@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Major arm regressions on hydra
-Date: Thu, 13 Feb 2020 09:15:26 +0000
-Message-ID: <76064.c585627230@nixpkgs.nixlore.dev>
-In-Reply-To: <76064@nixpkgs.nixlore.dev>
-References: <76064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
+Date: Fri, 14 Feb 2020 00:21:15 +0000
+Message-ID: <76420.c586037060@nixpkgs.nixlore.dev>
+In-Reply-To: <76420@nixpkgs.nixlore.dev>
+References: <76420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76064#issuecomment-585627230
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-586037060
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stale
+For those who wants to run flutter on desktop without a emulator, there's a derivation for that!
+
+https://github.com/NixOS/nixpkgs/pull/80075
