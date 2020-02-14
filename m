@@ -1,33 +1,65 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.krb5: Port to python
-Date: Fri, 14 Feb 2020 18:08:25 +0000
-Message-ID: <80130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.krb5: Port to python
+Date: Fri, 14 Feb 2020 18:08:26 +0000
+Message-ID: <80130.patch.0c0a338d20ab@nixpkgs.nixlore.dev>
+In-Reply-To: <80130@nixpkgs.nixlore.dev>
+References: <80130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80130/commits/0c0a338d20ab628706fd645caa0257161e239c4e
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#72828
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80130
-base-commit: 62a7f80d50d4b65864d90f57ff09fb5f819b1937
+ nixos/tests/krb5/deprecated-config.nix | 6 ++++--
+ nixos/tests/krb5/example-config.nix    | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/krb5/deprecated-config.nix b/nixos/tests/krb5/deprecated-config.nix
+index 7d7926309c95..be6ebce9e051 100644
+--- a/nixos/tests/krb5/deprecated-config.nix
++++ b/nixos/tests/krb5/deprecated-config.nix
+@@ -1,7 +1,7 @@
+ # Verifies that the configuration suggested in deprecated example values
+ # will result in the expected output.
+ 
+-import ../make-test.nix ({ pkgs, ...} : {
++import ../make-test-python.nix ({ pkgs, ...} : {
+   name = "krb5-with-deprecated-config";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ eqyiel ];
+@@ -43,6 +43,8 @@ import ../make-test.nix ({ pkgs, ...} : {
+ 
+     '';
+   in ''
+-    $machine->succeed("diff /etc/krb5.conf ${snapshot}");
++    machine.succeed(
++        "diff /etc/krb5.conf ${snapshot}"
++    )
+   '';
+ })
+diff --git a/nixos/tests/krb5/example-config.nix b/nixos/tests/krb5/example-config.nix
+index f01cf6988eef..be195b513935 100644
+--- a/nixos/tests/krb5/example-config.nix
++++ b/nixos/tests/krb5/example-config.nix
+@@ -1,7 +1,7 @@
+ # Verifies that the configuration suggested in (non-deprecated) example values
+ # will result in the expected output.
+ 
+-import ../make-test.nix ({ pkgs, ...} : {
++import ../make-test-python.nix ({ pkgs, ...} : {
+   name = "krb5-with-example-config";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ eqyiel ];
+@@ -101,6 +101,8 @@ import ../make-test.nix ({ pkgs, ...} : {
+         default      = SYSLOG:NOTICE
+     '';
+   in ''
+-    $machine->succeed("diff /etc/krb5.conf ${snapshot}");
++    machine.succeed(
++        "diff /etc/krb5.conf ${snapshot}"
++    )
+   '';
+ })
