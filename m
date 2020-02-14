@@ -1,31 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F10.ocaml:_4.10.0+rc1_?= =?utf-8?q?=E2=86=92_4.10.0+rc2?=
-Date: Fri, 14 Feb 2020 06:29:47 +0000
-Message-ID: <80093.patch.cde93c79eca5@nixpkgs.nixlore.dev>
-In-Reply-To: <80093@nixpkgs.nixlore.dev>
-References: <80093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.Rtree: 0.9.3 -> 0.9.4
+Date: Fri, 14 Feb 2020 06:51:13 +0000
+Message-ID: <80071.r358740518@nixpkgs.nixlore.dev>
+In-Reply-To: <80071@nixpkgs.nixlore.dev>
+References: <80071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80093/commits/cde93c79eca51354cdc9db5ea8cfea3b02aa7413
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80071#pullrequestreview-358740518
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/ocaml/4.10.nix b/pkgs/development/compilers/ocaml/4.10.nix
-index 046ea84a0d8a..234b2c446318 100644
---- a/pkgs/development/compilers/ocaml/4.10.nix
-+++ b/pkgs/development/compilers/ocaml/4.10.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "10";
--  patch_version = "0+rc1";
--  sha256 = "1nzmn9wszixsyzz4bhpwqw8dx0m1iy83xmanp4g9f5dfywgcss2c";
-+  patch_version = "0+rc2";
-+  sha256 = "1iv8x9xr4k2s1x1p4rj4fqdh2iwzhgi56lyshvh6gg224i14rkbz";
- }
+```
+[10 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80071
+8 package built:
+python27Packages.Rtree python27Packages.geopandas python37Packages.Rtree python37Packages.geopandas python37Packages.osmnx python38Packages.Rtree python38Packages.geopandas python38Packages.osmnx
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
