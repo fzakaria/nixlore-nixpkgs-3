@@ -1,42 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.ydiff: add python3.pkgs.ydiff tool
-Date: Fri, 14 Feb 2020 23:00:52 +0000
-Message-ID: <80145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.ydiff: add python3.pkgs.ydiff tool
+Date: Fri, 14 Feb 2020 23:00:53 +0000
+Message-ID: <80145.patch.45fbda2d277b@nixpkgs.nixlore.dev>
+In-Reply-To: <80145@nixpkgs.nixlore.dev>
+References: <80145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80145/commits/45fbda2d277bb1185e9cb75d5c8a15404e9e1c4b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-thought it would be useful to export this as an application from #79843
-
-application allows for it to be used a standalone cli tool, without polluting user env with python dependencies, etc.
-
-cc @invokesus
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80145
-1 package built:
-gitAndTools.ydiff
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80145
-base-commit: 08ac06edbaaeccb4677adca396c30a8f88cb9c92
+ pkgs/applications/version-management/git-and-tools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index fc3af0a933bb..80e700f4c618 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -192,6 +192,8 @@ let
+ 
+   transcrypt = callPackage ./transcrypt { };
+ 
++  ydiff = pkgs.python3.pkgs.toPythonApplication pkgs.python3.pkgs.ydiff;
++
+ } // lib.optionalAttrs (config.allowAliases or true) (with self; {
+   # aliases
+   gitAnnex = git-annex;
