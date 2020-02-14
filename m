@@ -1,22 +1,21 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imgaug: 0.3.0 -> 0.4.0
-Date: Fri, 14 Feb 2020 06:27:45 +0000
-Message-ID: <79982.c586117797@nixpkgs.nixlore.dev>
-In-Reply-To: <79982@nixpkgs.nixlore.dev>
-References: <79982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: change fetchCargoTarball default to opt-out
+Date: Fri, 14 Feb 2020 06:41:28 +0000
+Message-ID: <79978.r358737576@nixpkgs.nixlore.dev>
+In-Reply-To: <79978@nixpkgs.nixlore.dev>
+References: <79978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79982#issuecomment-586117797
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79978#pullrequestreview-358737576
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jonringer 
-By ignoring only one augmenter file test_imgcorruptlike.py, all other tests are passing without requiring anything extra.
-`pytest ./test --ignore=test/augmenters/test_imgcorruptlike.py`
-**5031 passed, 4 skipped in 212.86s (0:03:32)**
-as compare to ignoring augmenter totally
-**1832 passed, 2 skipped in 35.22s**
-@CMCDragonkai 
-[imgaug_tests.txt](https://github.com/NixOS/nixpkgs/files/4203053/imgaug_tests.txt)
+Approved.
+
+changes seems to be in anticipation to changes in the rust ecosystem.
+
+LGTM
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
