@@ -1,33 +1,36 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alsaPluginWrapper: fix shebang
-Date: Fri, 14 Feb 2020 02:02:15 +0000
-Message-ID: <80080.patch.d036f17c9663@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.cmd2: fix shebang
+Date: Fri, 14 Feb 2020 02:02:16 +0000
+Message-ID: <80080.patch.9f7a5363e6b5@nixpkgs.nixlore.dev>
 In-Reply-To: <80080@nixpkgs.nixlore.dev>
 References: <80080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80080/commits/d036f17c9663f49ddb077761b8aa796d8ea45f6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80080/commits/9f7a5363e6b554eefe0c2d519a1e1b137fd53f97
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bang was missing!  But there's a neater way to do this anyway.
-What was there before would still have worked, but I think it would
-end up being executed by /bin/sh since it had no shebang line.
+The bang was missing!  What was there before would still have worked,
+but I think it would end up being executed by /bin/sh since it had no
+shebang line.
 ---
- pkgs/os-specific/linux/alsa-plugins/wrapper.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cmd2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/alsa-plugins/wrapper.nix b/pkgs/os-specific/linux/alsa-plugins/wrapper.nix
-index 769b6ecd9bf2..8271088a5016 100644
---- a/pkgs/os-specific/linux/alsa-plugins/wrapper.nix
-+++ b/pkgs/os-specific/linux/alsa-plugins/wrapper.nix
-@@ -1,5 +1,4 @@
--{ writeScriptBin, stdenv, alsaPlugins }:
--writeScriptBin "ap${if stdenv.hostPlatform.system == "i686-linux" then "32" else "64"}" ''
--  #${stdenv.shell}
-+{ writeShellScriptBin, stdenv, alsaPlugins }:
-+writeShellScriptBin "ap${if stdenv.hostPlatform.system == "i686-linux" then "32" else "64"}" ''
-   ALSA_PLUGIN_DIRS=${alsaPlugins}/lib/alsa-lib "$@"
- ''
+diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
+index ca1056928574..ac5ef42bdbed 100644
+--- a/pkgs/development/python-modules/cmd2/default.nix
++++ b/pkgs/development/python-modules/cmd2/default.nix
+@@ -18,8 +18,8 @@ buildPythonPackage rec {
+   postPatch = stdenv.lib.optional stdenv.isDarwin ''
+     # Fake the impure dependencies pbpaste and pbcopy
+     mkdir bin
+-    echo '#${stdenv.shell}' > bin/pbpaste
+-    echo '#${stdenv.shell}' > bin/pbcopy
++    echo '#!${stdenv.shell}' > bin/pbpaste
++    echo '#!${stdenv.shell}' > bin/pbcopy
+     chmod +x bin/{pbcopy,pbpaste}
+     export PATH=$(realpath bin):$PATH
+   '';
