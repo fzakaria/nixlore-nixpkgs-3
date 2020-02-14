@@ -1,27 +1,27 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperkit: init at 0.20190201
-Date: Thu, 13 Feb 2020 23:18:59 +0000
-Message-ID: <65357.rc379173295@nixpkgs.nixlore.dev>
-In-Reply-To: <65357.patch.a97f9fa034cb@nixpkgs.nixlore.dev>
-References: <65357@nixpkgs.nixlore.dev> <65357.patch.a97f9fa034cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grub: add support for passwords
+Date: Fri, 14 Feb 2020 15:05:49 +0000
+Message-ID: <65231.rc379479187@nixpkgs.nixlore.dev>
+In-Reply-To: <65231.patch.37ec7c488a35@nixpkgs.nixlore.dev>
+References: <65231@nixpkgs.nixlore.dev> <65231.patch.37ec7c488a35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65357#discussion_r379173295
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#discussion_r379479187
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/hyperkit/default.nix b/pkgs/applications/virtualization/hyperkit/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+> @@ -137,6 +138,67 @@ in
 > [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A toolkit for embedding hypervisor capabilities in your application";
-> +    homepage = https://github.com/moby/hyperkit;
-> +    maintainers = with maintainers; [ nicknovitski ];
-> +    platforms = platforms.darwin;
-> +    license = licenses.bsd3;
+> +              type = with types; uniq (nullOr str);
+> +              description = ''
+> +                Specifies the password hash for the account,
+> +                generated with grub-mkpasswd-pbkdf2.
+> +                This hash will be copied to the Nix store, and will be visible to all local users.
+> +              '';
+> +            };
+> +            password_plaintext_file = mkOption {
 
-as far as I can see, their current license (from the README.md) looks more like bsd2.
+I'm not a fan these option names. Since #24288 `passwordFile` has become quite a standard, also NixOS options are generally camel case.
