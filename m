@@ -1,17 +1,35 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastparquet: 0.3.2 -> 0.3.3
-Date: Fri, 14 Feb 2020 17:12:30 +0000
-Message-ID: <80123.c586381372@nixpkgs.nixlore.dev>
-In-Reply-To: <80123@nixpkgs.nixlore.dev>
-References: <80123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.nipype: mark broken
+Date: Fri, 14 Feb 2020 17:25:43 +0000
+Message-ID: <80126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80123#issuecomment-586381372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80126
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes a broken build,
+###### Motivation for this change
+Tests on python3.8 hang for several hours, blocking reviews
+of other packages.
 
-datashader will have to be fixed later
+blocking review of #79351
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80126
+base-commit: e24c04f278e7b13ec4edbcfcadec55e33b42c1de
