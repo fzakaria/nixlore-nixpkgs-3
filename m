@@ -1,15 +1,23 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "brano543" <brano543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.15.2 -> 2.16.0
-Date: Fri, 14 Feb 2020 19:45:22 +0000
-Message-ID: <80105.merged.1581709522@nixpkgs.nixlore.dev>
-In-Reply-To: <80105@nixpkgs.nixlore.dev>
-References: <80105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] corrected postgresql support for gdal 3.0+
+Date: Fri, 14 Feb 2020 19:48:39 +0000
+Message-ID: <80127.rc379614210@nixpkgs.nixlore.dev>
+In-Reply-To: <80127.rc379581263@nixpkgs.nixlore.dev>
+References: <80127@nixpkgs.nixlore.dev> <80127.rc379581263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80105
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80127#discussion_r379614210
+X-GitHub-Login: brano543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2dc35e6feea0ce7fcf09d10482566c9849ceb9d.
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -2,7 +2,7 @@
+>  , postgresql, libmysqlclient, libgeotiff, pythonPackages, proj, geos, openssl
+>  , libpng, sqlite, libspatialite, poppler, hdf4, qhull, giflib, expat
+>  , libiconv, libxml2, autoreconfHook
+> -, netcdfSupport ? true, netcdf, hdf5, curl
+> +, netcdfSupport ? true, netcdf, hdf5, curl, pkg-config
+
+I have corrected this mistake.
