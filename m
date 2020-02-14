@@ -1,37 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bayesian-optimization: init at 1.0.1
-Date: Fri, 14 Feb 2020 06:59:48 +0000
-Message-ID: <80017.rc379275759@nixpkgs.nixlore.dev>
-In-Reply-To: <80017.patch.c03b4b5e3ce2@nixpkgs.nixlore.dev>
-References: <80017@nixpkgs.nixlore.dev> <80017.patch.c03b4b5e3ce2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.docker-containers: Port to python
+Date: Fri, 14 Feb 2020 07:05:34 +0000
+Message-ID: <80049.rc379277247@nixpkgs.nixlore.dev>
+In-Reply-To: <80049.rc379167505@nixpkgs.nixlore.dev>
+References: <80049@nixpkgs.nixlore.dev> <80049.rc379167505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017#discussion_r379275759
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80049#discussion_r379277247
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/nixos/tests/docker-containers.nix b/nixos/tests/docker-containers.nix
+> @@ -1,30 +1,27 @@
 > [...]
-> +buildPythonPackage rec {
-> +  pname = "bayesian-optimization";
-> +  version = "1.0.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0j0cwicq6y4bbhpgwppay4cnv347zdmw2lk9k4gl7zn3pl6kkfmp";
-> +  };
+> -    startAll;
+> -    $docker->waitForUnit("docker-nginx.service");
+> -    $docker->waitForOpenPort(8181);
+> -    $docker->waitUntilSucceeds("curl http://localhost:8181|grep Hello");
+> +    start_all()
+> +    docker.wait_for_unit("docker-nginx.service")
+> +    docker.wait_for_open_port(8181)
+> +    docker.wait_until_succeeds("curl http://localhost:8181 | grep Hello")
 
-doesn't include tests, please check out from github:
-```
-============================ test session starts ==============================
-platform linux -- Python 3.7.6, pytest-5.3.5, py-1.8.1, pluggy-0.13.1
-rootdir: /build/bayesian-optimization-1.0.1
-collected 0 items
+what do you mean?
 
-============================ no tests ran in 0.01s =============================
-```
-
-important for ensuring the package is still validated when bumping dependencies. scikitlearn and scipy are notorious for breaking APIs
+If something is a one-shot command and we want to see if it has certain content, then we do `assert X in machine.succeed("foo")`, but when we do `wait_until_succeeds` we don't have this option.
