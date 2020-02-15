@@ -1,15 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envypn-font: split outputs in out and otb
-Date: Sat, 15 Feb 2020 18:00:23 +0000
-Message-ID: <79666.merged.1581789623@nixpkgs.nixlore.dev>
-In-Reply-To: <79666@nixpkgs.nixlore.dev>
-References: <79666@nixpkgs.nixlore.dev>
+Subject: Re: Hydra: nixos/release-20.03 and unstable fails to evaluate
+Date: Sat, 15 Feb 2020 18:35:12 +0000
+Message-ID: <79907.c586628875@nixpkgs.nixlore.dev>
+In-Reply-To: <79907@nixpkgs.nixlore.dev>
+References: <79907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79666
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79907#issuecomment-586628875
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dc08804b3aa09853db50e87b1d6687c8bf4e8c2.
+```
+Evaluation 1570647 of jobset nixos:nixos-test-expensive-eval
+Compare to...
+
+This evaluation was performed on 2020-02-15 00:59:23. Fetching the dependencies took 3s and evaluation took 1109s
+```
+oof, 20mins for an eval. That's rough
