@@ -1,15 +1,15 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative Docker containers are always wanted by multi-user.target
-Date: Fri, 14 Feb 2020 22:57:32 +0000
-Message-ID: <73111.closed.1581721052@nixpkgs.nixlore.dev>
-In-Reply-To: <73111@nixpkgs.nixlore.dev>
-References: <73111@nixpkgs.nixlore.dev>
+Subject: Re: Declarative containers run as one-shot always restart despite positive exit status
+Date: Sat, 15 Feb 2020 08:59:08 +0000
+Message-ID: <73114.c586569768@nixpkgs.nixlore.dev>
+In-Reply-To: <73114@nixpkgs.nixlore.dev>
+References: <73114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73114#issuecomment-586569768
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+resolved in https://github.com/NixOS/nixpkgs/pull/76444
