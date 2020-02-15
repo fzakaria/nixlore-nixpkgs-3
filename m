@@ -1,27 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xerox Phaser P3250 cups driver
-Date: Sat, 15 Feb 2020 20:48:37 +0000
-Message-ID: <80202.rc379855232@nixpkgs.nixlore.dev>
-In-Reply-To: <80202.patch.9dcbc6330373@nixpkgs.nixlore.dev>
-References: <80202@nixpkgs.nixlore.dev> <80202.patch.9dcbc6330373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripgrep-all: upgrade cargo fetcher implementation and cargoSha256
+Date: Sat, 15 Feb 2020 20:49:08 +0000
+Message-ID: <80203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80202#discussion_r379855232
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80203
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1061,6 +1061,16 @@
-> [...]
-> +  brcha = {
-> +    email = "brcha@yandex.com";
-> +    github = "brcha";
-> +    githubId = 37037;
-> +    name = "Filip Brcic";
-> +    keys = [{
-> +      longkeyid = "rsa2048/0x0123456789ABCDEF";
-> +      fingerprint = "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333";
+Infra upgrade as part of #79975; no functional change expected.
 
-I doubt this fingerprint is correct ;-)
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80203
+base-commit: fe613230502cecc0a3af12e64c1e77ea5e4f55eb
