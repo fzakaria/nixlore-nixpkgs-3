@@ -1,27 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] r128gain: 0.9.3 -> 1.0.1
-Date: Sat, 15 Feb 2020 05:17:34 +0000
-Message-ID: <79924.r359327469@nixpkgs.nixlore.dev>
-In-Reply-To: <79924@nixpkgs.nixlore.dev>
-References: <79924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bayesian-optimization: init at 1.0.1
+Date: Sat, 15 Feb 2020 05:22:55 +0000
+Message-ID: <80017.rc379740664@nixpkgs.nixlore.dev>
+In-Reply-To: <80017.patch.c03b4b5e3ce2@nixpkgs.nixlore.dev>
+References: <80017@nixpkgs.nixlore.dev> <80017.patch.c03b4b5e3ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79924#pullrequestreview-359327469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017#discussion_r379740664
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  checkPhase = ''
+> +    pytest \
+> +      tests/test_acceptance.py \
+> +      tests/test_observer.py \
+> +      tests/test_util.py \
+> +      tests/test_bayesian_optimization.py \
+> +      tests/test_queue.py \
+> +      tests/test_target_space.py
 
-LGTM
-commits LGTM
-
+since you're not filtering out any of the tests under the `tests` directory, you can just do:
 ```
-[2 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/79924
-31 package built:
-beets cozy dir2opus gtkpod libgpod mpdris2 nicotine-plus pantheon.elementary-music picard puddletag python27Packages.ffmpeg-python python27Packages.gmusicapi python27Packages.mutagen python27Packages.podcats python37Packages.ffmpeg-python python37Packages.gmusicapi python37Packages.mutagen python37Packages.podcats python38Packages.ffmpeg-python python38Packages.gmusicapi python38Packages.mutagen python38Packages.podcats quodlibet quodlibet-full quodlibet-without-gst-plugins quodlibet-xine quodlibet-xine-full r128gain rofi-mpd split2flac whipper
+checkPhase = ''
+    pytest tests
+'';
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
