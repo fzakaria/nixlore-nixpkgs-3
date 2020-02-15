@@ -1,17 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: improve our downstream patch situation
-Date: Sat, 15 Feb 2020 00:32:21 +0000
-Message-ID: <80038.c586531580@nixpkgs.nixlore.dev>
-In-Reply-To: <80038@nixpkgs.nixlore.dev>
-References: <80038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.bump2version: init at 1.0.0
+Date: Sat, 15 Feb 2020 00:34:34 +0000
+Message-ID: <80053.c586531906@nixpkgs.nixlore.dev>
+In-Reply-To: <80053@nixpkgs.nixlore.dev>
+References: <80053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-586531580
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80053#issuecomment-586531906
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I agree patches situation has to be improved
-
-Could you split patches into "potentially upstreamable" and "no go"? For example, this one https://github.com/NixOS/systemd/commit/ce79214307f59fdd567271a0cad7be67e05c46ab won't be accepted by systemd (I think).
+Thank @jonringer ! You allowed me to learn a few more things!
