@@ -1,63 +1,42 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] rbtools: 0.7.2 -> 1.0.2
-Date: Sat, 15 Feb 2020 16:16:07 +0000
-Message-ID: <80180.patch.08a304f6b5e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python37Packages.nest-asyncio: 1.2.2 -> 1.2.3
+Date: Sat, 15 Feb 2020 16:16:08 +0000
+Message-ID: <80180.patch.c7dab2af253b@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/08a304f6b5e7b4baed0d672e5b9f239b20a46332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/c7dab2af253bfabd311dae0719ab30e27158ff3f
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rbtools/default.nix        | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/nest-asyncio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rbtools/default.nix b/pkgs/development/python-modules/rbtools/default.nix
-index 99f1df09bbf4..71b40318a514 100644
---- a/pkgs/development/python-modules/rbtools/default.nix
-+++ b/pkgs/development/python-modules/rbtools/default.nix
-@@ -1,26 +1,29 @@
- { stdenv
- , buildPythonPackage
- , fetchurl
--, nose
--, six
--, setuptools
- , isPy3k
-+, setuptools
-+, colorama
-+, six
-+, texttable
-+, tqdm
+diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
+index 102c41d0117e..12412860f880 100644
+--- a/pkgs/development/python-modules/nest-asyncio/default.nix
++++ b/pkgs/development/python-modules/nest-asyncio/default.nix
+@@ -5,16 +5,16 @@
  }:
  
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "rbtools";
--  version = "0.7.2";
--  disabled = isPy3k;
-+  version = "1.0.2";
-+
-+  disabled = !isPy3k;
+ buildPythonPackage rec {
+-  version = "1.2.2";
++  version = "1.2.3";
+   pname = "nest_asyncio";
+   disabled = !(pythonAtLeast "3.5");
  
-   src = fetchurl {
--    url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
--    sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
-+    url = "https://downloads.reviewboard.org/releases/RBTools/${stdenv.lib.versions.majorMinor version}/RBTools-${version}.tar.gz";
-+    sha256 = "577c2f8bbf88f77bda84ee95af0310b59111c156f48a5aab56ca481e2f77eaf4";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "06hw495yqg60j738jp3qaxryhyrs36lpgmblf1sm2m2c3mgm92p5";
++    sha256 = "0fznrg32rk6fmvpfdxwwhadh526gdjivmdifg2hiciil2gr8n1s3";
    };
  
--  checkInputs = [ nose ];
--  propagatedBuildInputs = [ six setuptools ];
-+  propagatedBuildInputs = [ six texttable tqdm colorama setuptools ];
- 
--  checkPhase = "LC_ALL=C nosetests";
-+  # The kgb test dependency is not in nixpkgs
-+  doCheck = false;
- 
-   meta = with stdenv.lib; {
-     homepage = https://www.reviewboard.org/docs/rbtools/dev/;
+-  # tests not packaged with source dist as of 1.2.2/1.2.2, and
++  # tests not packaged with source dist as of 1.2.3/1.2.3, and
+   # can't check tests out of GitHub easily without specific commit IDs (no tagged releases)
+   doCheck = false;
+   pythonImportsCheck = [ "nest_asyncio" ];
