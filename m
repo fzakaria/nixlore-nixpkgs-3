@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Launching a program through keyboard shortcut on Plasma removes context
-Date: Sat, 15 Feb 2020 21:48:52 +0000
-Message-ID: <80183.c586644455@nixpkgs.nixlore.dev>
-In-Reply-To: <80183@nixpkgs.nixlore.dev>
-References: <80183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 3.0.5 -> 3.0.6
+Date: Sat, 15 Feb 2020 21:53:12 +0000
+Message-ID: <80108.c586644734@nixpkgs.nixlore.dev>
+In-Reply-To: <80108@nixpkgs.nixlore.dev>
+References: <80108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80183#issuecomment-586644455
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80108#issuecomment-586644734
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**New way to reproduce the issue** : when the feature to restore previous window after a logout/login is active, it restarts the application with the same issue.
+Result of `nixpkgs-review pr 80108` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+- ib-controller
+
+  2 package built:
+- run-scaled
+  - xpra
+
+`ib-controller` is broken but that's unrelated to this update.
+xpra launches and looks good but I didn't test it much. The release notes look harmless, though.
