@@ -1,33 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bash_5, readline80: 5p11 -> 5p16, 8p1 -> 8p4 (latest batch of patches)
-Date: Sat, 15 Feb 2020 11:18:40 +0000
-Message-ID: <80171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] readline80: p1 -> p4
+Date: Sat, 15 Feb 2020 11:18:41 +0000
+Message-ID: <80171.patch.28f0faf0b35f@nixpkgs.nixlore.dev>
+In-Reply-To: <80171@nixpkgs.nixlore.dev>
+References: <80171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80171/commits/28f0faf0b35f59dde4d2a25e526beba98eb9162d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Various upstream fixes, links to patches in commit messages FWIW :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://ftp.gnu.org/gnu/readline/readline-8.0-patches/readline80-002
+https://ftp.gnu.org/gnu/readline/readline-8.0-patches/readline80-003
+https://ftp.gnu.org/gnu/readline/readline-8.0-patches/readline80-004
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80171
-base-commit: 466c1df3e280c4c79d5b3c0c097267af9b089796
+ pkgs/development/libraries/readline/readline-8.0-patches.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/readline/readline-8.0-patches.nix b/pkgs/development/libraries/readline/readline-8.0-patches.nix
+index 433da83dab95..2fac6a413c71 100644
+--- a/pkgs/development/libraries/readline/readline-8.0-patches.nix
++++ b/pkgs/development/libraries/readline/readline-8.0-patches.nix
+@@ -2,4 +2,7 @@
+ 
+ patch: [
+ (patch "001" "0sfh7wn0pr743xspnb1zndxndlv9rc0hcg14cbw5cmyg6f4ykrfq")
++(patch "002" "1xy8mv8xm8hsfixwp3ci9kfx3dii3y92cq27wwd0jq75y6zzxc1n")
++(patch "003" "1vza7sxjcsr2z295ij12nzgncdil1vb6as3mqy4m7svi1chv5pcl")
++(patch "004" "0k1rfx9w32lglxg564yvp0mw6jg6883p8ac2f2lxxqpf80m3vami")
+ ]
