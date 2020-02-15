@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python27Packages.shodan: 1.21.2 -> 1.21.3
-Date: Sat, 15 Feb 2020 16:16:29 +0000
-Message-ID: <80180.patch.90ca2a49a0f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] mono: fix build w/glibc-2.30
+Date: Sat, 15 Feb 2020 16:16:30 +0000
+Message-ID: <80180.patch.c30b4a746f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/90ca2a49a0f1b8f32c4cc551a013ded95b057995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/c30b4a746f9cbe7b48c65deb0b205ef86c937ab8
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shodan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/mono/generic.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shodan/default.nix b/pkgs/development/python-modules/shodan/default.nix
-index 909c54788b2c..0c88dcd0fe20 100644
---- a/pkgs/development/python-modules/shodan/default.nix
-+++ b/pkgs/development/python-modules/shodan/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+index 25956bc06e1e..85d64de6c233 100644
+--- a/pkgs/development/compilers/mono/generic.nix
++++ b/pkgs/development/compilers/mono/generic.nix
+@@ -23,8 +23,6 @@ stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
-   pname = "shodan";
--  version = "1.21.2";
-+  version = "1.21.3";
+   propagatedBuildInputs = [glib];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1pbfmab3ixvaa845qp6ms2djcwp9c5vnlsr2bf9prmx5973khg7d";
-+    sha256 = "1mbqdk3jdga4r08dg66j7kawmb40rs0y3nnwb9vh3c1safgqjmiz";
-   };
- 
-   propagatedBuildInputs = [
+-  NIX_LDFLAGS = if stdenv.isDarwin then "" else "-lgcc_s" ;
+-
+   configureFlags = [
+     "--x-includes=${libX11.dev}/include"
+     "--x-libraries=${libX11.out}/lib"
