@@ -1,15 +1,23 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worker: 4.2.0 -> 4.3.0
-Date: Sat, 15 Feb 2020 22:16:44 +0000
-Message-ID: <80106.merged.1581805004@nixpkgs.nixlore.dev>
-In-Reply-To: <80106@nixpkgs.nixlore.dev>
-References: <80106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-containers: Move ExecStartPre/ExecStopPost to preStart/postStop
+Date: Sat, 15 Feb 2020 22:17:16 +0000
+Message-ID: <80204.rc379859727@nixpkgs.nixlore.dev>
+In-Reply-To: <80204.rc379858270@nixpkgs.nixlore.dev>
+References: <80204@nixpkgs.nixlore.dev> <80204.rc379858270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80106
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80204#discussion_r379859727
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7e1b26ec9a0236dc46dab1c3d312145d3e9576c.
+> diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
+> @@ -211,6 +211,10 @@ let
+>      after = [ "docker.service" "docker.socket" ] ++ mkAfter;
+>      requires = after;
+>  
+> +    preStart = concatStringsSep "\n" (["${pkgs.docker}/bin/docker rm -f ${name} || true"] ++
+> +                                      (optional (container.imageFile != null) "${pkgs.docker}/bin/docker load -i ${container.imageFile}"));
+
+That makes sense. I added and pushed it.
