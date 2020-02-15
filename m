@@ -1,38 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] procs: 0.9.6 -> 0.9.9
-Date: Sat, 15 Feb 2020 16:15:42 +0000
-Message-ID: <80180.patch.d799e3507940@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] burpsuite: 3.1.07 -> 2020.1
+Date: Sat, 15 Feb 2020 16:15:43 +0000
+Message-ID: <80180.patch.0d8210e0ed9d@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/d799e3507940d044b0d348bac8dc70fb909778a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/0d8210e0ed9d5833a76871f1f909afcaf69f1a00
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/procs/default.nix | 4 ++--
+ pkgs/tools/networking/burpsuite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
-index 280949cfdcec..3b1e471a61ab 100644
---- a/pkgs/tools/admin/procs/default.nix
-+++ b/pkgs/tools/admin/procs/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
+index cc7fa9ddfb0d..ebb46dfed7e1 100644
+--- a/pkgs/tools/networking/burpsuite/default.nix
++++ b/pkgs/tools/networking/burpsuite/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, jre, runtimeShell }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "procs";
--  version = "0.9.6";
-+  version = "0.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "06q18ynb4r9dcxc690291z9vvll9rfpc8j1gkkgfav2f1xdndzq3";
-+    sha256 = "1dvwn991widribk563jn3461f1913bpga0yyfr5mnf4p4p8s59j6";
+ let
+-  version = "2.1.07";
++  version = "2020.1";
+   jar = fetchurl {
+     name = "burpsuite.jar";
+     url = "https://portswigger.net/Burp/Releases/Download?productId=100&version=${version}&type=Jar";
+-    sha256 = "0811pkxmwl9d58lgqbvyfi2q79ni5w8hs61jycxkvkqxrinpgki3";
++    sha256 = "12awfy0f8fyqjc0kza1gkmdx1g8bniw1xqaps2dhjimi6s0lq5jx";
    };
- 
-   cargoSha256 = "11wv02nn6gp32zzcd6kmsh6ky0dzyk1qqhb5vxvmq2nxhxjlddwv";
+   launcher = ''
+     #!${runtimeShell}
