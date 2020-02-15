@@ -1,65 +1,30 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "btlvr" <btlvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Startx displayManager doesn't pass xserverArgs to X
-Date: Sat, 15 Feb 2020 20:04:06 +0000
-Message-ID: <80198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] crc-reveng: init at 2.1.0
+Date: Sat, 15 Feb 2020 20:04:42 +0000
+Message-ID: <80199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80198
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80199
+X-GitHub-Login: btlvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
+This is a useful utility for dealing with CRC. It did not exist as a package, so I added it.
 
-When you use the startx display manager and try to use xserver options like autoRepeatDelay, they do not get passed on to the X executable (displayManagers are expected to do that).
-
-**To Reproduce**
-Steps to reproduce the behavior:
-
-1. Set an xserver option like autoRepeatDelay
-2. Use the startx displayManager
-3. Notice there's no effect
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-It should apply the settings to the X server
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-If you had the same issue I did and want a quick fix, put your desired args in `~/.xserverrc`.
-
-Xinit has a way for specifying the flags system-wide via the xserverrc which is located in `/etc/X11/xinit/xserverrc` on a normal Freedesktop system.
-
-We are not on such a system though, by looking at the strace of `startx` I found out that it tries to read the config from `${pkgs.xorg.xinit}/etc/X11/xinit/xserverrc` which doesn't exist. 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.102, NixOS, 19.09.2070.b9cb3b2fb2f (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.2070.b9cb3b2fb2f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - services.xserver.dislpayManager.startx
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80198
+GitHub: https://github.com/NixOS/nixpkgs/pull/80199
+base-commit: 99ae76856cfbdede5fb549056fa9332df88572b1
