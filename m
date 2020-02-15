@@ -1,47 +1,48 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] openmw-tes3mp: 2019-07-01 -> 2019-11-19
-Date: Sat, 15 Feb 2020 07:52:17 +0000
-Message-ID: <80168.patch.2fcda00f13db@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] qtcurve: 1.9 -> 1.9.1
+Date: Sat, 15 Feb 2020 07:52:18 +0000
+Message-ID: <80168.patch.b6699c919632@nixpkgs.nixlore.dev>
 In-Reply-To: <80168@nixpkgs.nixlore.dev>
 References: <80168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80168/commits/2fcda00f13db4db782a1ff3b1c127e94f18f8334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80168/commits/b6699c919632221de18a996ed5527dc8d7151034
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openmw/tes3mp.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/data/themes/qtcurve/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
-index 9570acfdbaaf..3d14fb0487c7 100644
---- a/pkgs/games/openmw/tes3mp.nix
-+++ b/pkgs/games/openmw/tes3mp.nix
-@@ -25,19 +25,19 @@ let
-     owner = "TES3MP";
-     repo = "CoreScripts";
-     # usually latest in stable branch (e.g. 0.7.0)
--    rev = "506146f5b2297242b713a030a589966156df1e8e";
--    sha256 = "0p4a4bgigyxfmaczf3jnz6ik4hgvdaafzc4614hbmbm1qbn8wpf9";
-+    rev = "24aae91d9ddad38cdb3b0e0a13af59f142803e94";
-+    sha256 = "1rfmxxr9ircfagdpbdrzl26msdhx1i3g974cblbv69078cradfh3";
-   };
- in openmw.overrideAttrs (oldAttrs: rec {
--  version = "2019-07-01";
-+  version = "2019-11-19";
-   name = "openmw-tes3mp-${version}";
+diff --git a/pkgs/data/themes/qtcurve/default.nix b/pkgs/data/themes/qtcurve/default.nix
+index df8e86bf4c15..c949965cb879 100644
+--- a/pkgs/data/themes/qtcurve/default.nix
++++ b/pkgs/data/themes/qtcurve/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, extra-cmake-modules, pkgconfig, mkDerivation
++{ stdenv, fetchFromGitHub, cmake, extra-cmake-modules, pkgconfig, mkDerivation
+ , gtk2, qtbase, qtsvg, qtx11extras # Toolkit dependencies
+ , karchive, kconfig, kconfigwidgets, kio, frameworkintegration
+ , kguiaddons, ki18n, kwindowsystem, kdelibs4support, kiconthemes
+@@ -7,13 +7,15 @@
+ }:
  
-   src = fetchFromGitHub {
-     owner = "TES3MP";
-     repo = "openmw-tes3mp";
-     # usually latest in stable branch (e.g. 0.7.0)
--    rev = "94a9292cc676a037496f98877b62da80cde2ac47";
--    sha256 = "0kc45xs33rsxac1aba248slzvljx90ybdk4ag9jwjjmsjmy7w2w5";
-+    rev = "ad9ee80641a3e22d0780daca051df7f4e90f3615";
-+    sha256 = "03a1vldiv5lk7yq6lhicx3qz8hjfxhind2dj0w9lg5839ljyk6jv";
+ let
+-  version = "1.9";
++  version = "1.9.1";
+ in mkDerivation {
+   pname = "qtcurve";
+   inherit version;
+-  src = fetchurl {
+-    url = "https://download.kde.org/stable/qtcurve/qtcurve-${version}.tar.xz";
+-    sha256 = "169gdny1cdld0qnx3nqvx568zjzdba4pwp3gxapc1hdh2cymw7r8";
++  src = fetchFromGitHub {
++    owner = "KDE";
++    repo = "qtcurve";
++    rev = version;
++    sha256 = "0sm1fza68mwl9cvid4h2lsyxq5svia86l5v9wqk268lmx16mbzsw";
    };
  
-   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ makeWrapper ];
+   patches = [
