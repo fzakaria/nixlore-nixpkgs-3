@@ -1,12 +1,12 @@
 From: "brano543" <brano543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] corrected postgresql support for gdal 3.0+
-Date: Sat, 15 Feb 2020 12:22:44 +0000
-Message-ID: <80127.rc379828474@nixpkgs.nixlore.dev>
-In-Reply-To: <80127.rc379631124@nixpkgs.nixlore.dev>
-References: <80127@nixpkgs.nixlore.dev> <80127.rc379631124@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2020 12:23:50 +0000
+Message-ID: <80127.rc379828535@nixpkgs.nixlore.dev>
+In-Reply-To: <80127.rc379649735@nixpkgs.nixlore.dev>
+References: <80127@nixpkgs.nixlore.dev> <80127.rc379649735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80127#discussion_r379828474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80127#discussion_r379828535
 X-GitHub-Login: brano543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
 > @@ -20,22 +20,22 @@ stdenv.mkDerivation rec {
 > [...]
-> +  nativeBuildInputs = [ autoreconfHook pkg-config ];
->  
->    buildInputs = [ unzip libjpeg libtiff libpng proj openssl sqlite
->      libspatialite libgeotiff poppler hdf4 qhull giflib expat libxml2 ]
-> -  ++ (with pythonPackages; [ python numpy wrapPython ])
-> -  ++ stdenv.lib.optional stdenv.isDarwin libiconv
-> -  ++ stdenv.lib.optionals netcdfSupport [ netcdf hdf5 curl ];
-> +    ++ (with pythonPackages; [ python numpy wrapPython ])
+>      "--with-expat=${expat.dev}"
+>      "--with-jpeg=${libjpeg.dev}"
+>      "--with-libtiff=${libtiff.dev}" # optional (without largetiff support)
+>      "--with-png=${libpng.dev}"      # optional
+>      "--with-poppler=${poppler.dev}" # optional
+>      "--with-libz=${zlib.dev}"       # optional
+> -    "--with-pg=${postgresql}/bin/pg_config"
+> +    "--with-pg=yes"		    # since gdal 3.0 doesn't use ${postgresql}/bin/pg_config
 
-I have included this adjustment.
+Took me a lot of time. I had to actually undo all the commits and make it a new as the plugin I was using in VSCode was adding strange comments. Now it should be OK and all commits make sense.
