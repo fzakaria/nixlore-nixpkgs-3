@@ -1,35 +1,36 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "David Terry" <me@xwvvvvwx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200214 -> 0.0.20200215
-Date: Sat, 15 Feb 2020 07:06:45 +0000
-Message-ID: <80166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.wireguard: 0.0.20200214 -> 0.0.20200215
+Date: Sat, 15 Feb 2020 07:06:46 +0000
+Message-ID: <80166.patch.b76dab8fc873@nixpkgs.nixlore.dev>
+In-Reply-To: <80166@nixpkgs.nixlore.dev>
+References: <80166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80166/commits/b76dab8fc87345bfca35289f8318e02175c3efe9
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://lists.zx2c4.com/pipermail/wireguard/2020-February/005014.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc  @elseym  @ericsagnes  @Mic92  @globin  @Ma27
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80166
-base-commit: 6f24be13ee1e28fb48dbd8cdc59edbf51633cbec
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index 3a6dca0e8b17..b3f7a41d32bc 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -7,11 +7,11 @@ assert stdenv.lib.versionOlder kernel.version "5.6";
+ 
+ stdenv.mkDerivation rec {
+   pname = "wireguard";
+-  version = "0.0.20200214";
++  version = "0.0.20200215";
+ 
+   src = fetchzip {
+     url = "https://git.zx2c4.com/wireguard-linux-compat/snapshot/wireguard-linux-compat-${version}.tar.xz";
+-    sha256 = "1nc2w429r0vvfxhlca6va01164mgs2pqf2s5vjf32yy9irs553aa";
++    sha256 = "1hd9hm876ixr8jvzp5s1n9r6xal08sh2pxgj10pw4pk7mm15z2ib";
+   };
+ 
+   preConfigure = ''
