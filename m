@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
-Date: Sat, 15 Feb 2020 02:01:46 +0000
-Message-ID: <80098.c586542425@nixpkgs.nixlore.dev>
-In-Reply-To: <80098@nixpkgs.nixlore.dev>
-References: <80098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 80.0.3987.100 -> 80.0.3987.106
+Date: Sat, 15 Feb 2020 02:10:23 +0000
+Message-ID: <80074.c586543211@nixpkgs.nixlore.dev>
+In-Reply-To: <80074@nixpkgs.nixlore.dev>
+References: <80074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80098#issuecomment-586542425
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80074#issuecomment-586543211
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind rebasing?
+LGTM on aarch64. Tested: general browsing, youtube video playback.
