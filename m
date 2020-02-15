@@ -1,13 +1,13 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] blender: 2.81a -> 2.82
-Date: Sat, 15 Feb 2020 19:08:37 +0000
-Message-ID: <80155.rc379849919@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2020 19:15:37 +0000
+Message-ID: <80155.rc379850281@nixpkgs.nixlore.dev>
 In-Reply-To: <80155.rc379849686@nixpkgs.nixlore.dev>
 References: <80155@nixpkgs.nixlore.dev> <80155.rc379849686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80155#discussion_r379849919
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80155#discussion_r379850281
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    [
 > +      "-DWITH_ALEMBIC=OFF"
 
-It doesn't build on linux with alembic, since we don't have alembic in buildInputs.  IMHO we should just build with alembic on both linux and macos.
+yes, this is what I was actually checking. And as it is, alembic is disabled on linux also.
+
+I guess it could make sense to  add support to alembic, unless there is a reason not to (I’ll compare closure sizes, but does not seem to be a problem to add alembic as a dependency).
