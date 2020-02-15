@@ -1,32 +1,33 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: fix guile bindings
-Date: Sat, 15 Feb 2020 22:25:54 +0000
-Message-ID: <80206.rc379860116@nixpkgs.nixlore.dev>
-In-Reply-To: <80206.rc379858683@nixpkgs.nixlore.dev>
-References: <80206@nixpkgs.nixlore.dev> <80206.rc379858683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 9.0.4 -> 9.0.5
+Date: Sat, 15 Feb 2020 22:28:37 +0000
+Message-ID: <80210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80206#discussion_r379860116
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80210
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-> @@ -57,8 +57,12 @@ stdenv.mkDerivation {
-> [...]
->      "--enable-fast-install"
->      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-> -  ] ++ lib.optional guileBindings
-> -    [ "--enable-guile" "--with-guile-site-dir=\${out}/share/guile/site" ];
-> +  ] ++ lib.optional guileBindings [
-> +    "--enable-guile"
-> +    "--with-guile-site-dir=\${out}/share/guile/site"
-> +    "--with-guile-site-ccache-dir=\${out}/share/guile/site"
+###### Motivation for this change
+https://blog.torproject.org/new-release-tor-browser-905
+This should be backported to 19.09 and 20.03
 
-Hmm. Since we seem to put it in `/share/guile` everywhere, let's do that and not `lib/guile`.
+###### Things done
 
-If it works without the `site-ccache` suffix, that's fine.
-It's just a little bit more neat, if it's got its own subdirectory.
-That's what they do upstream, too: https://gitlab.com/gnutls/gnutls/commit/499a021b968033057944492ee3074f0898aa4dba#d5b4de16d947214ec306bd57bed1bd23a939b5f9_23_27
-And in Guix's "nixpkgs": http://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/tls.scm#n200
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (32 and 64bit)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80210
+base-commit: 6b08d7fd894a06ee5e933caec385d933cb3f988e
