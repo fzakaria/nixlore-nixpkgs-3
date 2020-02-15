@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-cli: 9.1.0 -> 9.1.1
-Date: Sat, 15 Feb 2020 00:49:06 +0000
-Message-ID: <80150.patch.2a4402d51afc@nixpkgs.nixlore.dev>
-In-Reply-To: <80150@nixpkgs.nixlore.dev>
-References: <80150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dstat: fix pluginpath
+Date: Sat, 15 Feb 2020 00:53:45 +0000
+Message-ID: <80151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80150/commits/2a4402d51afc8a6f4e094cc68376845e871b8ca4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80151
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/atlassian-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
+`dstat` has a lot of plugins which are currently not usable because they're looked after in `/usr/share/dstat/`.
 
-diff --git a/pkgs/applications/office/atlassian-cli/default.nix b/pkgs/applications/office/atlassian-cli/default.nix
-index 021eadb64768..88da2442ecf2 100644
---- a/pkgs/applications/office/atlassian-cli/default.nix
-+++ b/pkgs/applications/office/atlassian-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-cli";
--  version = "9.1.0";
-+  version = "9.1.1";
-   
-   src = fetchzip {
-     url  = "https://bobswift.atlassian.net/wiki/download/attachments/16285777/${pname}-${version}-distribution.zip";
--    sha256  = "06431nmz2k1d7vdpnyr88j777sfaa0vrfvxbr9zikn65176mkw7k";
-+    sha256  = "0mdf4ybp0a6c816210g76lx901qwxw727ipyiph5kbdzl4jlrpgm";
-     extraPostFetch = "chmod go-w $out";
-   };
-   
+###### Things done
+Patch `dstat` to make it find its plugins in the `share/dstat/` directory of the derivation.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80151
+base-commit: ebf01d561401494f4539306e8a7d5c3f21e9b4ba
