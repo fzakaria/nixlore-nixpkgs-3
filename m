@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam missing dependency: lsof
-Date: Sat, 15 Feb 2020 18:38:45 +0000
-Message-ID: <80184.c586629231@nixpkgs.nixlore.dev>
-In-Reply-To: <80184@nixpkgs.nixlore.dev>
-References: <80184@nixpkgs.nixlore.dev>
+Subject: Re: perl patch shebangs strange behavior
+Date: Sat, 15 Feb 2020 18:43:00 +0000
+Message-ID: <80152.c586629593@nixpkgs.nixlore.dev>
+In-Reply-To: <80152@nixpkgs.nixlore.dev>
+References: <80152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80184#issuecomment-586629231
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80152#issuecomment-586629593
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LouisTakePILLz thanks for opening a ticket :)
+`shortenPerlShebang` did the trick! Thanks @veprbl!
