@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200214 -> 0.0.20200215
-Date: Sat, 15 Feb 2020 11:36:54 +0000
-Message-ID: <80166.merged.1581766614@nixpkgs.nixlore.dev>
-In-Reply-To: <80166@nixpkgs.nixlore.dev>
-References: <80166@nixpkgs.nixlore.dev>
+Subject: soundfont download link no longer available for Fluid-3
+Date: Sat, 15 Feb 2020 11:40:51 +0000
+Message-ID: <80173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80166
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80173
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74e9b1753dd3188790abf6445cd51d9bced5eb25.
+The soundfont that is packaged in `pkgs/data/soundfonts/fluid/default.nix` is no longer available.
+
+The URL in that file is <https://musescore.org/en/download/fluid-soundfont.tar.gz>, but that page says: "Sorry, this is a wrong download link.".
+
+No packages depend on this package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80173
