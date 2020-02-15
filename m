@@ -1,16 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] corrected postgresql support for gdal 3.0+
-Date: Sat, 15 Feb 2020 13:34:24 +0000
-Message-ID: <80127.c586590843@nixpkgs.nixlore.dev>
-In-Reply-To: <80127@nixpkgs.nixlore.dev>
-References: <80127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bingrep: 0.8.1 -> 0.8.2
+Date: Sat, 15 Feb 2020 13:57:13 +0000
+Message-ID: <80170.c586592674@nixpkgs.nixlore.dev>
+In-Reply-To: <80170@nixpkgs.nixlore.dev>
+References: <80170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80127#issuecomment-586590843
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80170#issuecomment-586592674
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for your time!, so clear much :heart: 
-tested it builds and `postgis` test runs
+Still seems to work fine on NixOS unstable.
