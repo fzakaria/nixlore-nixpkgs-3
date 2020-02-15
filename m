@@ -1,63 +1,36 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssh_hpn: 7.8p1 -> 8.1p1
-Date: Sat, 15 Feb 2020 19:54:38 +0000
-Message-ID: <80196.patch.7a36038dfa49@nixpkgs.nixlore.dev>
-In-Reply-To: <80196@nixpkgs.nixlore.dev>
-References: <80196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: fix build by using newer cargo fetcher
+Date: Sat, 15 Feb 2020 19:56:17 +0000
+Message-ID: <80197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196/commits/7a36038dfa492ba343846e40e162e2be3ed5544a
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80197
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix build failure
----
- pkgs/tools/networking/openssh/default.nix | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+Resolves #80117 by using the newer fetcher; see #79975 for details.
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 2603200e0f3d..dd0151c89dac 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -22,12 +22,12 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "openssh";
--  version = if hpnSupport then "7.8p1" else "8.2p1";
-+  version = if hpnSupport then "8.1p1" else "8.2p1";
- 
-   src = if hpnSupport then
-       fetchurl {
--        url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-7_8_P1.tar.gz";
--        sha256 = "05q5hxx7fzcgd8a5i0zk4fwvmnz4xqk04j489irnwm7cka7xdqxw";
-+        url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-8_1_P1.tar.gz";
-+        sha256 = "1xiv28df9c15h44fv1i93fq8rvkyapjj9vj985ndnw3xk1nvqjyd";
-       }
-     else
-       fetchurl {
-@@ -43,15 +43,7 @@ stdenv.mkDerivation rec {
-       ./dont_create_privsep_path.patch
- 
-       ./ssh-keysign.patch
--    ] ++ optional hpnSupport
--      # CVE-2018-20685, can probably be dropped with next version bump
--      # See https://sintonen.fi/advisories/scp-client-multiple-vulnerabilities.txt
--      # for details
--      (fetchpatch {
--        name = "CVE-2018-20685.patch";
--        url = https://github.com/openssh/openssh-portable/commit/6010c0303a422a9c5fa8860c061bf7105eb7f8b2.patch;
--        sha256 = "0q27i9ymr97yb628y44qi4m11hk5qikb1ji1vhvax8hp18lwskds";
--      })
-+    ]
-     ++ optional withGssapiPatches (assert withKerberos; gssapiPatch);
- 
-   postPatch =
-@@ -112,6 +104,5 @@ stdenv.mkDerivation rec {
-     license = stdenv.lib.licenses.bsd2;
-     platforms = platforms.unix ++ platforms.windows;
-     maintainers = with maintainers; [ eelco aneeshusa ];
--    broken = hpnSupport;
-   };
- }
+Would also be fixed by #80153 eventually, but we want to upgrade Rust packages
+either way, so might as well start with the broken ones!
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80197
+base-commit: 99ae76856cfbdede5fb549056fa9332df88572b1
