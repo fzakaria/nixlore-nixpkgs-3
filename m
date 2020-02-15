@@ -1,36 +1,31 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] grisbi: 1.2.1 -> 1.2.2
-Date: Sat, 15 Feb 2020 16:15:33 +0000
-Message-ID: <80180.patch.18859c884169@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] rxvt-unicode: fix typo in aliases.nix
+Date: Sat, 15 Feb 2020 16:15:34 +0000
+Message-ID: <80180.patch.72bdf27771cd@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/18859c884169595af7c03c355b1f7fc27fd945f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/72bdf27771cde873090af3f303f5c1d7a485b0db
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/grisbi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/grisbi/default.nix b/pkgs/applications/office/grisbi/default.nix
-index cb8cf76b9988..85b688b0c4d3 100644
---- a/pkgs/applications/office/grisbi/default.nix
-+++ b/pkgs/applications/office/grisbi/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grisbi";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/grisbi/${pname}-${version}.tar.bz2";
--    sha1 = "1159c5491967fa7afd251783013579ffb45b891b";
-+    sha1 = "crv3bga72v6fw07wad0nkrgdg4war66j";
-   };
- 
-   nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4b4991cf9791..5baec5689f1a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -384,7 +384,7 @@ mapAliases ({
+   ruby_2_5_0 = throw "deprecated 2018-0213: use a newer version of ruby";
+   rubyPackages_2_4 = throw "deprecated 2019-12: use a newer version of rubyPackages instead";
+   rubygems = throw "deprecated 2016-03-02: rubygems is now bundled with ruby";
+-  rxvt_unicode_with-plugins = rxvt-unicode; # added 2020-02-02
++  rxvt_unicode-with-plugins = rxvt-unicode; # added 2020-02-02
+   rxvt_unicode = rxvt-unicode-unwrapped; # added 2020-02-02
+   urxvt_autocomplete_all_the_things = rxvt-unicode-plugins.autocomplete-all-the-things; # added 2020-02-02
+   urxvt_perl = rxvt-unicode-plugins.perl; # added 2020-02-02
