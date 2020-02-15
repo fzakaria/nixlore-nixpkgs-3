@@ -1,15 +1,16 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build lean 3.4.2
-Date: Sat, 15 Feb 2020 08:58:37 +0000
-Message-ID: <80034.closed.1581757117@nixpkgs.nixlore.dev>
-In-Reply-To: <80034@nixpkgs.nixlore.dev>
-References: <80034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.docker-tools: Port to Python
+Date: Sat, 15 Feb 2020 09:16:28 +0000
+Message-ID: <80048.c586571101@nixpkgs.nixlore.dev>
+In-Reply-To: <80048@nixpkgs.nixlore.dev>
+References: <80048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80034
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80048#issuecomment-586571101
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@tfc I've rebased your commit onto master in https://github.com/nlewo/nixpkgs/commit/09112bc9764e736b2684106ed510f3715d361373. So, you could just pick this commit and push force your branch to update this PR ;)
+And thanks for this PR!
