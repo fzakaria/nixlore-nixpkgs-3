@@ -1,65 +1,36 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] nixosTests.docker-containers: Port to python
-Date: Sat, 15 Feb 2020 16:15:49 +0000
-Message-ID: <80180.patch.967daec1eee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python27Packages.nameparser: 1.0.5 -> 1.0.6
+Date: Sat, 15 Feb 2020 16:15:50 +0000
+Message-ID: <80180.patch.8417e9c15fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/967daec1eee3d1dc44e1b004657cc37de0944b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/8417e9c15fa290da49e77e398600109f0623948f
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/docker-containers.nix | 27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/nameparser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/docker-containers.nix b/nixos/tests/docker-containers.nix
-index 9be9bfa80ce0..0e318a52d9f1 100644
---- a/nixos/tests/docker-containers.nix
-+++ b/nixos/tests/docker-containers.nix
-@@ -1,30 +1,27 @@
- # Test Docker containers as systemd units
+diff --git a/pkgs/development/python-modules/nameparser/default.nix b/pkgs/development/python-modules/nameparser/default.nix
+index 984304e9ccbf..de4803c60e49 100644
+--- a/pkgs/development/python-modules/nameparser/default.nix
++++ b/pkgs/development/python-modules/nameparser/default.nix
+@@ -6,11 +6,11 @@
  
--import ./make-test.nix ({ pkgs, lib, ... }:
--
--{
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   name = "docker-containers";
-   meta = {
-     maintainers = with lib.maintainers; [ benley mkaito ];
+ buildPythonPackage rec {
+   pname = "nameparser";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "79b5f81b9315b03ac3744d12448032490f5028b5117b721775ba97118ecd5e45";
++    sha256 = "0av5kraczczp0hvwpkdaw7kl2hk9k4dyll08rg180n52a2dm0pra";
    };
  
-   nodes = {
--    docker = { pkgs, ... }:
--      {
--        virtualisation.docker.enable = true;
-+    docker = { pkgs, ... }: {
-+      virtualisation.docker.enable = true;
- 
--        docker-containers.nginx = {
--          image = "nginx-container";
--          imageFile = pkgs.dockerTools.examples.nginx;
--          ports = ["8181:80"];
--        };
-+      docker-containers.nginx = {
-+        image = "nginx-container";
-+        imageFile = pkgs.dockerTools.examples.nginx;
-+        ports = ["8181:80"];
-       };
-+    };
-   };
- 
-   testScript = ''
--    startAll;
--    $docker->waitForUnit("docker-nginx.service");
--    $docker->waitForOpenPort(8181);
--    $docker->waitUntilSucceeds("curl http://localhost:8181|grep Hello");
-+    start_all()
-+    docker.wait_for_unit("docker-nginx.service")
-+    docker.wait_for_open_port(8181)
-+    docker.wait_until_succeeds("curl http://localhost:8181 | grep Hello")
-   '';
- })
+   LC_ALL="en_US.UTF-8";
