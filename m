@@ -1,41 +1,22 @@
-From: "skykanin" <3789764+skykanin@users.noreply.github.com>
+From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add skykanin
-Date: Sat, 15 Feb 2020 17:28:34 +0000
-Message-ID: <80188.patch.9f1010069757@nixpkgs.nixlore.dev>
-In-Reply-To: <80188@nixpkgs.nixlore.dev>
-References: <80188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redwax-modules: 0.2.1 -> 0.2.2/0.2.3
+Date: Sat, 15 Feb 2020 17:30:33 +0000
+Message-ID: <80182.rc379844479@nixpkgs.nixlore.dev>
+In-Reply-To: <80182.rc379842576@nixpkgs.nixlore.dev>
+References: <80182@nixpkgs.nixlore.dev> <80182.rc379842576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80188/commits/9f10100697570c04c48a9c39e6e0259a6cd6b0ba
-X-GitHub-Login: skykanin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80182#discussion_r379844479
+X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
+> @@ -1,16 +1,16 @@
+> -{ stdenv, fetchurl, pkgconfig, apacheHttpd, openssl, openldap }:
+> +{ stdenv, fetchurl, apacheHttpd, pkgs, pkgconfig }:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d1f6ee211dc4..574df9de2139 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6620,6 +6620,12 @@
-     email = "jot.skrzyp@gmail.com";
-     name = "Jakub Skrzypnik";
-   };
-+  skykanin = {
-+    email = "skykanin@users.noreply.github.com";
-+    github = "skykanin";
-+    githubId = 3789764;
-+    name = "skykanin";
-+  };
-   sleexyz = {
-     email = "freshdried@gmail.com";
-     github = "sleexyz";
-@@ -8075,3 +8081,5 @@
-     name = "Asad Saeeduddin";
-   };
- }
-+
-+  
+Ah sorry - so I went the wrong direction ? I noticed other recent packages doing exactly this; and thought this was the new norm to simplify things. 
+
+Will revert back & make it explicit. Apologies.
