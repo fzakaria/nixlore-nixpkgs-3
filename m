@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] r128gain: 0.9.3 -> 1.0.1
-Date: Sat, 15 Feb 2020 05:14:26 +0000
-Message-ID: <79924.c586555254@nixpkgs.nixlore.dev>
-In-Reply-To: <79924@nixpkgs.nixlore.dev>
-References: <79924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Brave 1.1.23 to 1.3.113
+Date: Sat, 15 Feb 2020 05:15:32 +0000
+Message-ID: <79974.c586555313@nixpkgs.nixlore.dev>
+In-Reply-To: <79974@nixpkgs.nixlore.dev>
+References: <79974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79924#issuecomment-586555254
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79974#issuecomment-586555313
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also don't have a DE, so that may be contributing
+@worldofpeace, thank you for your review! Wow! They update quite often these days!
