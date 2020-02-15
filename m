@@ -1,19 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-han-{sans,serif,mono}: {update,refactor,init}
-Date: Sat, 15 Feb 2020 03:34:51 +0000
-Message-ID: <79776.r359300893@nixpkgs.nixlore.dev>
-In-Reply-To: <79776@nixpkgs.nixlore.dev>
-References: <79776@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.libffi fails in test suite
+Date: Sat, 15 Feb 2020 04:03:35 +0000
+Message-ID: <79863.c586551200@nixpkgs.nixlore.dev>
+In-Reply-To: <79863@nixpkgs.nixlore.dev>
+References: <79863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79776#pullrequestreview-359300893
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79863#issuecomment-586551200
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @nh2 seen this before by any chance?
 
-LGTM
-
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+Indeed, my CI noticed this failure, the first failing build is https://buildkite.com/nh2/static-haskell-nix/builds/287#52588b27-84ce-4cd7-97ee-4496fcaa2e37
