@@ -1,56 +1,47 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] openjk: 2019-10-25 -> 2019-11-29
-Date: Sat, 15 Feb 2020 07:52:16 +0000
-Message-ID: <80168.patch.5c489217b762@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] openmw-tes3mp: 2019-07-01 -> 2019-11-19
+Date: Sat, 15 Feb 2020 07:52:17 +0000
+Message-ID: <80168.patch.2fcda00f13db@nixpkgs.nixlore.dev>
 In-Reply-To: <80168@nixpkgs.nixlore.dev>
 References: <80168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80168/commits/5c489217b76204bee960048fe9c23b07c21cac1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80168/commits/2fcda00f13db4db782a1ff3b1c127e94f18f8334
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openjk/default.nix   | 6 +++---
- pkgs/top-level/all-packages.nix | 5 ++++-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ pkgs/games/openmw/tes3mp.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/openjk/default.nix b/pkgs/games/openjk/default.nix
-index fd12c9015833..07dd2a00c230 100644
---- a/pkgs/games/openjk/default.nix
-+++ b/pkgs/games/openjk/default.nix
-@@ -21,13 +21,13 @@ let
+diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
+index 9570acfdbaaf..3d14fb0487c7 100644
+--- a/pkgs/games/openmw/tes3mp.nix
++++ b/pkgs/games/openmw/tes3mp.nix
+@@ -25,19 +25,19 @@ let
+     owner = "TES3MP";
+     repo = "CoreScripts";
+     # usually latest in stable branch (e.g. 0.7.0)
+-    rev = "506146f5b2297242b713a030a589966156df1e8e";
+-    sha256 = "0p4a4bgigyxfmaczf3jnz6ik4hgvdaafzc4614hbmbm1qbn8wpf9";
++    rev = "24aae91d9ddad38cdb3b0e0a13af59f142803e94";
++    sha256 = "1rfmxxr9ircfagdpbdrzl26msdhx1i3g974cblbv69078cradfh3";
    };
- in stdenv.mkDerivation {
-   pname = "OpenJK";
--  version = "2019-10-25";
-+  version = "2019-11-29";
+ in openmw.overrideAttrs (oldAttrs: rec {
+-  version = "2019-07-01";
++  version = "2019-11-19";
+   name = "openmw-tes3mp-${version}";
  
    src = fetchFromGitHub {
-     owner = "JACoders";
-     repo = "OpenJK";
--    rev = "e9116155052ef6a22135a1806a10e959aa9a1e00";
--    sha256 = "1f1bz1g2ksw4m3rnbh6fdsawcrpbfjdmq1gs2xj0q450yb840l3z";
-+    rev = "eed60925ad1b0d513d3747264f3bf98615fa4b2a";
-+    sha256 = "0b33cr540vz7w7dlagqf3yldmyx9y2pri20j44pd8fxapq4krrmb";
+     owner = "TES3MP";
+     repo = "openmw-tes3mp";
+     # usually latest in stable branch (e.g. 0.7.0)
+-    rev = "94a9292cc676a037496f98877b62da80cde2ac47";
+-    sha256 = "0kc45xs33rsxac1aba248slzvljx90ybdk4ag9jwjjmsjmy7w2w5";
++    rev = "ad9ee80641a3e22d0780daca051df7f4e90f3615";
++    sha256 = "03a1vldiv5lk7yq6lhicx3qz8hjfxhind2dj0w9lg5839ljyk6jv";
    };
  
-   dontAddPrefix = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f768541ad806..c9004c6a886e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23207,7 +23207,10 @@ in
- 
-   openclonk = callPackage ../games/openclonk { };
- 
--  openjk = callPackage ../games/openjk { };
-+  openjk = callPackage ../games/openjk {
-+    # segfaults when built with gcc9
-+    stdenv = gcc8Stdenv;
-+  };
- 
-   openmw = libsForQt5.callPackage ../games/openmw { };
- 
+   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ makeWrapper ];
