@@ -1,27 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Sat, 15 Feb 2020 17:48:50 +0000
-Message-ID: <79370.rc379845503@nixpkgs.nixlore.dev>
-In-Reply-To: <79370.patch.6c9df40a4bc8@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev> <79370.patch.6c9df40a4bc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pioneer: 20191117 -> 20200203
+Date: Sat, 15 Feb 2020 19:26:59 +0000
+Message-ID: <79340.c586633310@nixpkgs.nixlore.dev>
+In-Reply-To: <79340@nixpkgs.nixlore.dev>
+References: <79340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r379845503
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79340#issuecomment-586633310
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
-> @@ -4,7 +4,106 @@ with lib;
-> [...]
-> +
-> +        installPhase = ''
-> +          make dtbs_install INSTALL_DTBS_PATH=$out/dtbs
-> +        '';
-> +      };
-> +
-> +  filterDTBs = src: if isNull cfg.filter
-> +    then "${src}/dtbs"
-
-Previously only `then src`, missing `/dtbs`
+I have no idea how to play the game but it launches, I can start a new game "on Mars" and it looks like it's working.
