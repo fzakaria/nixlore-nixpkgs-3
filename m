@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.26.3 -> 2.26.4 (security!)
-Date: Sat, 15 Feb 2020 21:20:14 +0000
-Message-ID: <80120.merged.1581801614@nixpkgs.nixlore.dev>
-In-Reply-To: <80120@nixpkgs.nixlore.dev>
-References: <80120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Sat, 15 Feb 2020 21:25:10 +0000
+Message-ID: <80075.rc379857083@nixpkgs.nixlore.dev>
+In-Reply-To: <80075.rc379855957@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev> <80075.rc379855957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80120
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#discussion_r379857083
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03d5f9cf1f97e208024da3da5d55dc2193b6169e.
+> diff --git a/pkgs/development/tools/hover/default.nix b/pkgs/development/tools/hover/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  postPatch = ''
+> +    sed -i 's|@assetsFolder@|'"''${bin}/share/assets"'|g' internal/fileutils/assets.go
+> +  '';
+> +
+> +  preBuild = ''
+> +     unzip $libFlutter
+> +     lib=$(mktemp -d)
+> +     mv libflutter_engine.so $lib/
+
+use `stdenv.targetPlatform.extensions.sharedLibrary` to dynamically get extension
