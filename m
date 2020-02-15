@@ -1,15 +1,20 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-crev: 0.15.0 -> 0.16.0
-Date: Sat, 15 Feb 2020 17:42:27 +0000
-Message-ID: <80118.merged.1581788547@nixpkgs.nixlore.dev>
-In-Reply-To: <80118@nixpkgs.nixlore.dev>
-References: <80118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redwax-modules: 0.2.1 -> 0.2.2/0.2.3
+Date: Sat, 15 Feb 2020 17:42:35 +0000
+Message-ID: <80182.rc379845179@nixpkgs.nixlore.dev>
+In-Reply-To: <80182.rc379842576@nixpkgs.nixlore.dev>
+References: <80182@nixpkgs.nixlore.dev> <80182.rc379842576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80118
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80182#discussion_r379845179
+X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d84954f27c292d7216f6e7b10c8d650149b0d8f.
+> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
+> @@ -1,16 +1,16 @@
+> -{ stdenv, fetchurl, pkgconfig, apacheHttpd, openssl, openldap }:
+> +{ stdenv, fetchurl, apacheHttpd, pkgs, pkgconfig }:
+
+Should be fixed.
