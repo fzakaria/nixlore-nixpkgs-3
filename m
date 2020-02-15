@@ -1,23 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: add option to disable initrd
-Date: Sat, 15 Feb 2020 11:28:16 +0000
-Message-ID: <80114.rc379826018@nixpkgs.nixlore.dev>
-In-Reply-To: <80114.rc379515340@nixpkgs.nixlore.dev>
-References: <80114@nixpkgs.nixlore.dev> <80114.rc379515340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 0.0.20200214 -> 0.0.20200215
+Date: Sat, 15 Feb 2020 11:36:43 +0000
+Message-ID: <80166.r359341193@nixpkgs.nixlore.dev>
+In-Reply-To: <80166@nixpkgs.nixlore.dev>
+References: <80166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80114#discussion_r379826018
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80166#pullrequestreview-359341193
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -187,7 +187,7 @@ in
->  
->    ###### implementation
->  
-> -  config = mkIf (!config.boot.isContainer) {
-> +  config = mkIf config.boot.initrd.enable {
+Approved.
 
-I've split the the configuration in two sections and used `mkMerge`. I'm not so sure if this is 100% correct.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
