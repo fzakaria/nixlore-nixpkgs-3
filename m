@@ -1,8 +1,8 @@
 From: "brano543" <brano543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] corrected postgresql support for gdal 3.0+
-Date: Sat, 15 Feb 2020 12:04:12 +0000
-Message-ID: <80127.closed.1581768252@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2020 12:11:46 +0000
+Message-ID: <80127.reopened.1581768706@nixpkgs.nixlore.dev>
 In-Reply-To: <80127@nixpkgs.nixlore.dev>
 References: <80127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
