@@ -1,27 +1,27 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: fix guile bindings
-Date: Sat, 15 Feb 2020 22:10:17 +0000
-Message-ID: <80206.rc379859358@nixpkgs.nixlore.dev>
-In-Reply-To: <80206.rc379858683@nixpkgs.nixlore.dev>
-References: <80206@nixpkgs.nixlore.dev> <80206.rc379858683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Sat, 15 Feb 2020 22:10:35 +0000
+Message-ID: <80075.rc379859366@nixpkgs.nixlore.dev>
+In-Reply-To: <80075.rc379855957@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev> <80075.rc379855957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80206#discussion_r379859358
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#discussion_r379859366
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-> @@ -57,8 +57,12 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/development/tools/hover/default.nix b/pkgs/development/tools/hover/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
->      "--enable-fast-install"
->      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-> -  ] ++ lib.optional guileBindings
-> -    [ "--enable-guile" "--with-guile-site-dir=\${out}/share/guile/site" ];
-> +  ] ++ lib.optional guileBindings [
-> +    "--enable-guile"
-> +    "--with-guile-site-dir=\${out}/share/guile/site"
-> +    "--with-guile-site-ccache-dir=\${out}/share/guile/site"
+> +  postPatch = ''
+> +    sed -i 's|@assetsFolder@|'"''${bin}/share/assets"'|g' internal/fileutils/assets.go
+> +  '';
+> +
+> +  preBuild = ''
+> +     unzip $libFlutter
+> +     lib=$(mktemp -d)
+> +     mv libflutter_engine.so $lib/
 
-Does the fact your suggested `site-ccache` is a subdirectory of the `site` directory (which *is* added to the guile load paths), mean that it will work?
+Done, Thank you both!
