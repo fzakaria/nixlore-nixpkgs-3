@@ -1,37 +1,36 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 1.13.3 -> 1.13.4
-Date: Sat, 15 Feb 2020 21:35:16 +0000
-Message-ID: <80208.patch.36ab5e27e7e2@nixpkgs.nixlore.dev>
-In-Reply-To: <80208@nixpkgs.nixlore.dev>
-References: <80208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequoia: fix build by migrating off legacy fetchCargo implementation
+Date: Sat, 15 Feb 2020 21:36:01 +0000
+Message-ID: <80209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80208/commits/36ab5e27e7e2f6292085bf4df549ad44e400a21b
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80209
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently broken; see #79975 for details. Would also be fixed by #80153
+eventually, but since we want to upgrade either way we might as well do so now.
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index b7bf5eb329ca..143153d4d9ff 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,11 +27,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "1.13.3";
-+  version = "1.13.4";
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "0y3ks10mc7m8c7pd4c4j8pj7n5rqcvzrjs8mzldv7z7jnlb30hkq";
-+    sha256 = "016dzx2c0kr9xgnw4nfzpkn4nvpk56rdlcqhrwa820fq8083yzdm";
-   };
- 
-   patches = optional smimeSupport (fetchpatch {
+https://hydra.nixos.org/job/nixpkgs/trunk/sequoia.x86_64-linux
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80209
+base-commit: 9b751c527fdaf76fd09608b29e5a01083b3b1e9d
