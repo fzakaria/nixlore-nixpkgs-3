@@ -1,45 +1,40 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] qlandkartegt: fix broken download links
-Date: Sat, 15 Feb 2020 16:16:13 +0000
-Message-ID: <80180.patch.1ac4319bcc06@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] profanity: 0.7.1 -> 0.8.1
+Date: Sat, 15 Feb 2020 16:16:14 +0000
+Message-ID: <80180.patch.c87ec93392e5@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/1ac4319bcc06cb4d20f996c96655ebdc18ea9ec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/c87ec93392e5bc178c384e98bf6fde3336ece60a
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog available at:
+https://github.com/profanity-im/profanity/releases/tag/0.8.1
 ---
- pkgs/applications/misc/qlandkartegt/default.nix   | 2 +-
- pkgs/applications/misc/qlandkartegt/garmindev.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/profanity/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/qlandkartegt/default.nix b/pkgs/applications/misc/qlandkartegt/default.nix
-index aae38f7d0f17..b9645980c64a 100644
---- a/pkgs/applications/misc/qlandkartegt/default.nix
-+++ b/pkgs/applications/misc/qlandkartegt/default.nix
-@@ -7,7 +7,7 @@ mkDerivation rec {
-   version = "1.8.1";
+diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+index 8281e3b606a7..f6c1aa14e0ff 100644
+--- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
++++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+@@ -22,13 +22,13 @@ with stdenv.lib;
  
-   src = fetchurl {
--    url = "https://bitbucket.org/maproom/qlandkarte-gt/downloads/${pname}-${version}.tar.gz";
-+    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
-     sha256 = "1rwv5ar5jv15g1cc6pp0lk69q3ip10pjazsh3ds2ggaciymha1ly";
+ stdenv.mkDerivation rec {
+   pname = "profanity";
+-  version = "0.7.1";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "profanity-im";
+     repo = "profanity";
+     rev = version;
+-    sha256 = "1mcgr86wqyzqx7mqxfkk2jwx6cgnvrky3zi4v1ww0lh6j05wj9gf";
++    sha256 = "0fg5xcdlvhsi7a40w4jcxyj7m7wl42jy1cvsa8fi2gb6g9y568k8";
    };
  
-diff --git a/pkgs/applications/misc/qlandkartegt/garmindev.nix b/pkgs/applications/misc/qlandkartegt/garmindev.nix
-index a679a4f1112f..382e7dbe1218 100644
---- a/pkgs/applications/misc/qlandkartegt/garmindev.nix
-+++ b/pkgs/applications/misc/qlandkartegt/garmindev.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "0.3.4";
- 
-   src = fetchurl {
--    url = "https://bitbucket.org/maproom/qlandkarte-gt/downloads/${pname}-${version}.tar.gz";
-+    url = "mirror://sourceforge/qlandkartegt/${pname}-${version}.tar.gz";
-     sha256 = "1mc7rxdn9790pgbvz02xzipxp2dp9h4hfq87xgawa18sp9jqzhw6";
-   };
- 
+   patches = [ ./patches/packages-osx.patch ./patches/undefined-macros.patch ];
