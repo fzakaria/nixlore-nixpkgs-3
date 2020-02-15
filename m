@@ -1,20 +1,15 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redwax-modules: 0.2.1 -> 0.2.2/0.2.3
-Date: Sat, 15 Feb 2020 17:42:35 +0000
-Message-ID: <80182.rc379845179@nixpkgs.nixlore.dev>
-In-Reply-To: <80182.rc379842576@nixpkgs.nixlore.dev>
-References: <80182@nixpkgs.nixlore.dev> <80182.rc379842576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Sat, 15 Feb 2020 17:43:08 +0000
+Message-ID: <80075.c586624044@nixpkgs.nixlore.dev>
+In-Reply-To: <80075@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80182#discussion_r379845179
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586624044
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
-> @@ -1,16 +1,16 @@
-> -{ stdenv, fetchurl, pkgconfig, apacheHttpd, openssl, openldap }:
-> +{ stdenv, fetchurl, apacheHttpd, pkgs, pkgconfig }:
-
-Should be fixed.
+@GrahamcOfBorg build hover
