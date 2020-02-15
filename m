@@ -1,29 +1,29 @@
 From: "Dirk-Willem van Gulik" <dirkx@webweaving.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Add testcase for CRLs (now that it works on mac&linux)
-Date: Sat, 15 Feb 2020 17:27:56 +0000
-Message-ID: <80187.patch.c1348bfc9cc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Also add an OCSP demo/test for RedWax.
+Date: Sat, 15 Feb 2020 17:27:57 +0000
+Message-ID: <80187.patch.2d29e8418944@nixpkgs.nixlore.dev>
 In-Reply-To: <80187@nixpkgs.nixlore.dev>
 References: <80187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80187/commits/c1348bfc9cc2b794d567679d1695b7ad2f84e6c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80187/commits/2d29e8418944bfdd52dbae9e46d57d36c1e84146
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/redwax-revoke-crl.nix | 303 ++++++++++++++++++++++++++++++
- 1 file changed, 303 insertions(+)
- create mode 100644 nixos/tests/redwax-revoke-crl.nix
+ nixos/tests/redwax-revoke-ocsp.nix | 373 +++++++++++++++++++++++++++++
+ 1 file changed, 373 insertions(+)
+ create mode 100644 nixos/tests/redwax-revoke-ocsp.nix
 
-diff --git a/nixos/tests/redwax-revoke-crl.nix b/nixos/tests/redwax-revoke-crl.nix
+diff --git a/nixos/tests/redwax-revoke-ocsp.nix b/nixos/tests/redwax-revoke-ocsp.nix
 new file mode 100644
-index 000000000000..19762f47b0d8
+index 000000000000..de9387223364
 --- /dev/null
-+++ b/nixos/tests/redwax-revoke-crl.nix
-@@ -0,0 +1,303 @@
-+# RedWax test/demo of the CRL responder modules.
++++ b/nixos/tests/redwax-revoke-ocsp.nix
+@@ -0,0 +1,373 @@
++# RedWax test/demo of the OCSP and CRL responder modules.
 +#
 +# This demo/test sets up:
 +#
@@ -33,9 +33,10 @@ index 000000000000..19762f47b0d8
 +#       - issues a bunch of client certs to 'people'
 +#       - revoke a few of these.
 +#
-+# 2.    Sets up a apache httpd server without SSL to publish CRLs (plaintext, as is customary)
++# 2.    Sets up a apache httpd server with SSL to host an OCSP endpoint
 +#
 +# 3.  	Check that this works.
++#
 +
 +# RedWax   Redwax aims to decentralise trust management so that the 
 +#          values security, confidentiality and privacy can be upheld 
@@ -60,7 +61,7 @@ index 000000000000..19762f47b0d8
 +    { networking.firewall.enable = true;
 +      networking.firewall.rejectPackets = true;
 +      networking.firewall.allowPing = true;
-+      networking.firewall.allowedTCPPorts = [ 80 ];
++      networking.firewall.allowedTCPPorts = [ 443 ];
 +      networking.extraHosts = ''
 +        ${config.networking.primaryIPAddress} site.local
 +      '';
@@ -69,18 +70,44 @@ index 000000000000..19762f47b0d8
 +        adminAddr = "admin@site.local";
 +        extraModules = [
 +          { name = "ca";        path = "${pkgs.apacheHttpdPackages.mod_ca}/modules/mod_ca.so"; }
++          { name = "ca_simple";    path = "${pkgs.apacheHttpdPackages.mod_ca}/modules/mod_ca_simple.so"; }
 +          { name = "ca_crl";    path = "${pkgs.apacheHttpdPackages.mod_ca}/modules/mod_ca_crl.so"; }
-+          { name = "crl";       path = "${pkgs.apacheHttpdPackages.mod_crl}/modules/mod_crl.so"; }
++          { name = "ocsp";      path = "${pkgs.apacheHttpdPackages.mod_ocsp}/modules/mod_ocsp.so"; }
 +        ];
 +        virtualHosts = {
 +          "site.local" = {
 +            documentRoot = "${revokeRoot}/docroot";
++            # We need port 80; as openssl does not know how to 
++            # fetch CRLs over https.
++            #
++            forceSSL = true;
++            sslServerCert = "${revokeRoot}/keys/server.pem";
++            sslServerKey =  "${revokeRoot}/keys/server.key";
++
++            # Obsolete from apache-httpd-2.4.8; the chain should now be
++            # in the server.pem file and ordered; as per below commented
++            # out example.
++            #
++            # sslServerChain = "${revokeRoot}/keys/chain-web.pem";
++            # sslServerCert = "${revokeRoot}/keys/server-and-chain.pem";
 +
 +            extraConfig = ''
++
++              # Source of our revoked certs list:
 +              CACRLCertificateRevocationList "${revokeRoot}/keys/ca-users-crl.pem"
 +
-+              <Location /crl>
-+                  SetHandler crl
++              # The CA this OCSP endpoint is for:
++              CASimpleCertificate "${revokeRoot}/keys/ca-users.pem"
++
++              <Location /ocsp>
++                  SetHandler ocsp
++
++                  # In this (simple) case; we'll use the same cert to sign the OCSP response
++                  # as we do for the user certs (As opposed to having a separate, lesser, ocsp
++                  # publishing cert that can only do OCSP signing).
++                  #
++                  OcspSigningCertificate "${revokeRoot}/keys/ca-users.pem"
++                  OcspSigningKey "${revokeRoot}/keys/ca-users.key"
 +              </Location>
 +            '';
 +          };
@@ -122,21 +149,92 @@ index 000000000000..19762f47b0d8
 +subjectKeyIdentifier = hash
 +authorityKeyIdentifier = keyid,issuer
 +EOM
++        for subca in web users
++        do
++           ${pkgs.openssl}/bin/openssl req \
++               -new -nodes -newkey rsa:1024  \
++               -keyout $dir/ca-$subca.key \
++               -subj "$basedn/CN=Sub CA for $subca" |\
++           ${pkgs.openssl}/bin/openssl x509 -req -days 14 -set_serial $RANDOM \
++               -CA $dir/ca.pem -CAkey $dir/ca.key \
++               -extfile $dir/extfile.cnf \
++               -out $dir/ca-$subca.pem
++        done
++
++	# Create an OCSP signer - we hang it under the CA; typically these
++	# would be in a more operational part of the sub-tree; as to avoid
++	# having to take the CA key out of cold store too often.
++	#
++        cat >  $dir/extfile.cnf <<EOM
++basicConstraints=CA:FALSE
++subjectKeyIdentifier = hash
++authorityKeyIdentifier = keyid,issuer
++keyUsage = critical, digitalSignature
++extendedKeyUsage = critical, OCSPSigning
++EOM
 +        ${pkgs.openssl}/bin/openssl req \
 +               -new -nodes -newkey rsa:1024  \
-+               -keyout $dir/ca-users.key \
-+               -subj "$basedn/CN=Sub CA for users" |\
++               -keyout $dir/ocsp.key \
++               -subj "$basedn/CN=OCSP Department" |\
 +        ${pkgs.openssl}/bin/openssl x509 -req -days 14 -set_serial $RANDOM \
 +               -CA $dir/ca.pem -CAkey $dir/ca.key \
 +               -extfile $dir/extfile.cnf \
-+               -out $dir/ca-users.pem
++               -out $dir/ocsp.pem
 +
++        # We know longer need the root CA key - as we've
++        # signed our two worker sub CA's. And they'll
++        # do the rest.
++        #
 +        rm $dir/extfile.cnf $dir/ca.key
 +
-+        cat $dir/ca.pem $dir/ca-users.pem > $dir/chain.pem
++        # Make a full chain - somewhat superfluous, but polite nevertheless. See the comment
++        # above near sslServerChain.
++        #
++        cat $dir/ca-web.pem $dir/ca.pem > $dir/chain-web.pem
++        cat $dir/ca-users.pem $dir/ca.pem > $dir/chain-user.pem
++        cat $dir/ocsp.pem $dir/ca.pem > $dir/chain-ocsp.pem
++        cat $dir/ca.pem $dir/ca-*.pem $dir/ocsp.pem  > $dir/chain.pem
++
++        # Somewhat anoyingly - the CRL fetch of openssl ignores the CA settings;
++        # and only looks at the hashed-path-dir. So we make one of the few we need.
++        #
++        mkdir $dir/hashed
++        for cf in $dir/ca.pem $dir/ca-users.pem $dir/ca-web.pem $dir/ocsp.pem
++        do 
++            ln $cf $dir/hashed/`${pkgs.openssl}/bin/openssl x509 -noout -hash -in $cf`.0
++        done
++        ls $dir/hashed
++
++        # Use the CA Web sub ca to sign a localhost cert. We keep this very simple; a
++        # more realistic example would set all sort of x509v3 extensions; such as an 
++        # key IDs and SubjectAltNames.
++        #
++        ${pkgs.openssl}/bin/openssl req -new -nodes -newkey rsa:1024  -keyout $dir/server.key \
++            -subj "$basedn/CN=site.local" \
++            -out $dir/server.csr
++
++        ${pkgs.openssl}/bin/openssl x509 -req -days 14 -set_serial $RANDOM \
++              -CA $dir/ca-web.pem -CAkey $dir/ca-web.key \
++              -in $dir/server.csr \
++              -out $dir/server.pem 
++        rm $dir/server.csr 
++
++        # SSLCertificateChainFile was obsoleted in apache 2.4.8 - its role taken over by
++        # having them concatenated into SSLCertificateFile. So we create that here; sorted
++        # from leaf to root.
++        cat $dir/server.pem $dir/ca-users.pem $dir/ca.pem > $dir/server-and-chain.pem
++
++        # We know longer need the Web CA key; but we do keep the ca-users key; as that
++        # is what the service needs to sign certificate requests.
++        #
++        rm $dir/ca-web.key
 +
 +        # Set up a minimal CA config that can create & revoke certicates. And include
-+        # in the generated certs the vaiorus CRL endpoints for this demo.
++        # in the generated certs the vaiorus OCSP and CRL endpoints for this demo.
++        #
++        # Note: This is a bit more complex than it should be; but we need to do this because
++        # mod_ca_simple/ca_crl is too simple; it only takes normal CRL files at this time.
++        # And the other option (LDAP) is even more complex to set up.
 +        #
 +        mkdir $dir/certs $dir/crl $dir/newcerts
 +        touch $dir/index.txt
@@ -188,7 +286,8 @@ index 000000000000..19762f47b0d8
 +
 +[ usr_cert ]
 +basicConstraints=CA:FALSE
-+crlDistributionPoints = URI:http://site.local/crl
++authorityInfoAccess = caIssuers;URI:https://site.local/ocsp.crt
++authorityInfoAccess = OCSP;URI:https://site.local/ocsp
 +subjectKeyIdentifier = hash
 +authorityKeyIdentifier = keyid,issuer
 +keyUsage = critical, nonRepudiation, digitalSignature, keyEncipherment
@@ -196,10 +295,17 @@ index 000000000000..19762f47b0d8
 +
 +[ crl_ext ]
 +authorityKeyIdentifier=keyid:always
++
++[ ocsp ]
++basicConstraints = CA:FALSE
++subjectKeyIdentifier = hash
++authorityKeyIdentifier = keyid,issuer
++keyUsage = critical, digitalSignature
++extendedKeyUsage = critical, OCSPSigning
 +EOM
 +        # Now issue certicates to our usually menagerie of users
 +        #
-+        for person in alice charlie malory
++        for person in alice bob charlie malory
 +        do
 +           ${pkgs.openssl}/bin/openssl req \
 +               -config $dir/openssl.cnf \
@@ -214,24 +320,28 @@ index 000000000000..19762f47b0d8
 +		-extensions usr_cert  -batch \
 +		-in  $dir/person-$person.crt \
 +		-out $dir/person-$person.pem  
++
++           rm $dir/person-$person.crt 
++           # cp $dir/newcerts/$s.pem $dir/person-$person.pem
 +        done
 +
 +        cat $dir/index.txt
 +
 +        # Revoke Malory - she is up to no good. Again. 
-+        # Then regenerate and resign the CRL.
 +        #
 +  	${pkgs.openssl}/bin/openssl ca -config $dir/openssl.cnf \
 +		-batch \
 +		-revoke $dir/person-malory.pem
 +
-+        # And charlie changed jobs
++        # Revoke Charlie - he is now working somewhere else.
 +        #
 +  	${pkgs.openssl}/bin/openssl ca -config $dir/openssl.cnf \
 +		-batch \
 +                -crl_reason affiliationChanged \
 +		-revoke $dir/person-charlie.pem
 +
++        # Then regenerate and resign the CRL.
++        #
 +  	${pkgs.openssl}/bin/openssl ca -config $dir/openssl.cnf \
 +		-batch \
 +		-gencrl \
@@ -241,88 +351,48 @@ index 000000000000..19762f47b0d8
 +	# 
 +        mkdir ${revokeRoot}/docroot
 +        echo Nothing to see, now move along > ${revokeRoot}/docroot/index.html
++        cp $dir/ocsp.pem ${revokeRoot}/docroot/ocsp.crt
++
 +      '';
 +    };
 +
 +  testScript = ''
++    # First we validate that w've set up the certs/revocs correctly.
++    
 +    # Validate alice and malory their certs against the CA; both should be ok (as this
-+    # does not check the CRL).
++    # does not check the OCSP responder / crl file.
 +    #
 +    machine.succeed(
 +        "openssl verify -trusted ${revokeRoot}/keys/ca.pem -untrusted ${revokeRoot}/keys/ca-users.pem ${revokeRoot}/keys/person-alice.pem"
 +    )
 +    machine.succeed(
-+        "openssl verify -CAfile ${revokeRoot}/keys/chain.pem ${revokeRoot}/keys/person-alice.pem"
-+    )
-+    machine.succeed(
-+        "openssl verify -CAfile ${revokeRoot}/keys/chain.pem ${revokeRoot}/keys/person-charlie.pem"
++        "openssl verify -CAfile ${revokeRoot}/keys/chain-user.pem ${revokeRoot}/keys/person-alice.pem"
 +    )
 +    machine.succeed(
 +        "openssl verify -CAfile ${revokeRoot}/keys/chain.pem ${revokeRoot}/keys/person-malory.pem"
 +    )
 +
-+    # Now check again - against the CRL file (which we fetch from disk - not through the CRL http
-+    # endpoint. Now only Malory should fail.
++    # Now check again - against the CRL file (which we fetch from disk). Now only Malory should fail.
 +    #
 +    machine.succeed(
-+        "openssl verify -CRLfile ${revokeRoot}/keys/ca-users-crl.pem  -CAfile ${revokeRoot}/keys/chain.pem ${revokeRoot}/keys/person-alice.pem"
-+    )
-+    machine.succeed(
-+        "openssl verify -CRLfile ${revokeRoot}/keys/ca-users-crl.pem  -CAfile ${revokeRoot}/keys/chain.pem ${revokeRoot}/keys/person-charlie.pem"
++        "openssl verify -CRLfile ${revokeRoot}/keys/ca-users-crl.pem  -CAfile ${revokeRoot}/keys/chain-user.pem ${revokeRoot}/keys/person-alice.pem"
 +    )
 +    machine.succeed(
 +        "openssl verify -CRLfile ${revokeRoot}/keys/ca-users-crl.pem  -CAfile ${revokeRoot}/keys/chain.pem ${revokeRoot}/keys/person-malory.pem"
 +    )
++    # Check that we have the right URI
++    #
++    machine.succeed(
++        "openssl x509 -noout -ocsp_uri -in ${revokeRoot}/keys/person-alice.pem | grep 'https://site.local/ocsp' > /dev/stderr"
++    )
++    # And this completes the setup test. next up is the actual
++    # OCSP endpoint test.
 +
-+    # Now check again - with the CRL check - and while the CRL server is still DOWN. So both
-+    # checks should fail.
-+    #
-+    # Commented out - as the time out on the failing network check is rather long.
-+    #
-+    # machine.fail(
-+    #    "openssl verify -verbose -CAfile ${revokeRoot}/keys/chain.pem -crl_check -crl_download ${revokeRoot}/keys/person-alice.pem"
-+    # )
-+    # machine.fail(
-+    #    "openssl verify -verbose -CAfile ${revokeRoot}/keys/chain.pem -crl_check -crl_download ${revokeRoot}/keys/person-malory.pem"
-+    # )
-+
-+    # Start everything - and wait for the CRL responder to be up - and try it again. Now just Malory
-+    # should fail.
-+    #
 +    start_all()
-+ 
 +    machine.wait_for_unit("httpd.service")
 +
-+    # First - fetch the raw thing. And display it in a human readable format.
-+    # (this also valdiates the certiciates - ca-user issues).
-+    #
 +    machine.succeed(
-+        "curl --cacert ${revokeRoot}/keys/ca.pem http://site.local/crl > crl.der"
-+    )
-+    machine.succeed(
-+        "openssl crl -CAfile ${revokeRoot}/keys/chain.pem -in crl.der -inform DER -text -noout > /dev/stderr"
-+    )
-+
-+    # And now interact with it using the endpoint `live' from a verify - first show the URI (there is no
-+    # CRL equivalent for -ocsp_uri; hence the grep)
-+    #
-+    machine.succeed(
-+        "openssl x509 -text -noout -in ${revokeRoot}/keys/person-alice.pem | grep URI > /dev/stderr"
-+    )
-+
-+    # And then check the validity of Alice her certificate.
-+    #
-+    machine.succeed(
-+        "openssl verify -verbose -CAfile ${revokeRoot}/keys/chain.pem -crl_check -show_chain -crl_download ${revokeRoot}/keys/person-alice.pem > /dev/stderr"
-+    )
-+
-+    # Charlie and Malory are both revoked - so these two test should both fail.
-+    #
-+    machine.fail(
-+        "openssl verify -verbose -CAfile ${revokeRoot}/keys/chain.pem -crl_check -show_chain -crl_download ${revokeRoot}/keys/person-malory.pem > /dev/stderr"
-+    )
-+    machine.fail(
-+        "openssl verify -verbose -CAfile ${revokeRoot}/keys/chain.pem -crl_check -show_chain -crl_download ${revokeRoot}/keys/person-charlie.pem > /dev/stderr"
++        "openssl ocsp -issuer ${revokeRoot}/keys/ca-users.pem -cert ${revokeRoot}/keys/person-alice.pem -cert ${revokeRoot}/keys/person-charlie.pem -cert ${revokeRoot}/keys/person-malory.pem -resp_text -url https://site.local/ocsp > /dev/stderr"
 +    )
 +  '';
 +})
