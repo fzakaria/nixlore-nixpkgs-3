@@ -1,32 +1,74 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "Alex Whitt" <alex.joseph.whitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] bino3d: use mkDerivation from qt
-Date: Sat, 15 Feb 2020 16:16:24 +0000
-Message-ID: <80180.patch.c9ca90af519b@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] Octoprint-PrintTimeGenius: 2.0.2 -> 2.2.1
+Date: Sat, 15 Feb 2020 16:16:25 +0000
+Message-ID: <80180.patch.dba13a032ceb@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/c9ca90af519b06161e89974ed4024714b7b776cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/dba13a032ceb3b9f2c95775784ff001f578054b1
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adopted solution from commit 7e0dd3833d51294224ac5f5d8fd375e7935f2d0e
 ---
- pkgs/applications/video/bino3d/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/octoprint/plugins.nix    |  8 ++++++--
+ .../octoprint/printtimegenius-logging.patch     | 17 +++++++++++++++++
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/misc/octoprint/printtimegenius-logging.patch
 
-diff --git a/pkgs/applications/video/bino3d/default.nix b/pkgs/applications/video/bino3d/default.nix
-index 64b9613363c3..c3f5d7d796d4 100644
---- a/pkgs/applications/video/bino3d/default.nix
-+++ b/pkgs/applications/video/bino3d/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, lib, fetchurl, pkgconfig, ffmpeg, glew, libass, openal, qtbase }:
-+{ mkDerivation, lib, fetchurl, pkgconfig, ffmpeg, glew, libass, openal, qtbase }:
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index ce800e8f18be..cd1dfbe1396a 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -168,13 +168,13 @@ let
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "bino";
-   version = "1.6.7";
+     printtimegenius = buildPlugin rec {
+       pname = "PrintTimeGenius";
+-      version = "2.0.2";
++      version = "2.2.1";
  
+       src = fetchFromGitHub {
+         owner = "eyal0";
+         repo = "OctoPrint-${pname}";
+         rev = version;
+-        sha256 = "1w4jm42434x87sbih45brkb9krik851vxkz153w3w5c8p74kgg6f";
++        sha256 = "1dr93vbpxgxw3b1q4rwam8f4dmiwr5vnfr9796g6jx8xkpfzzy1h";
+       };
+ 
+       preConfigure = ''
+@@ -183,6 +183,10 @@ let
+         sed 's@"{}.{}".format(binary_base_name, machine)@"${marlin-calc}/bin/marlin-calc"@' -i */analyzers/analyze_progress.py
+       '';
+ 
++      patches = [
++        ./printtimegenius-logging.patch
++      ];
++
+       meta = with stdenv.lib; {
+         description = "Better print time estimation for OctoPrint";
+         homepage = "https://github.com/eyal0/OctoPrint-PrintTimeGenius";
+diff --git a/pkgs/applications/misc/octoprint/printtimegenius-logging.patch b/pkgs/applications/misc/octoprint/printtimegenius-logging.patch
+new file mode 100644
+index 000000000000..66c2e83d62ca
+--- /dev/null
++++ b/pkgs/applications/misc/octoprint/printtimegenius-logging.patch
+@@ -0,0 +1,17 @@
++diff --git a/setup.py b/setup.py
++index 6a6610e..cc45902 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -35,9 +35,9 @@ plugin_license = "AGPLv3"
++ # Any additional requirements besides OctoPrint should be listed here
++ # For now, require the working release, which is only 1.3.9rc1.
++ plugin_requires = ["OctoPrint>=1.3.9rc1", "psutil", "sarge"]
++-from sys import version_info
++-if version_info[0] < 3:
++-    plugin_requires.append("logging")
+++#from sys import version_info
+++#if version_info[0] < 3:
+++#    plugin_requires.append("logging")
++ 
++ ### --------------------------------------------------------------------------------------------------------------------
++ ### More advanced options that you usually shouldn't have to touch follow after this point
