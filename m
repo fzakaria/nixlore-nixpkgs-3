@@ -1,34 +1,37 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutls: fix guile bindings
-Date: Sat, 15 Feb 2020 21:18:27 +0000
-Message-ID: <80206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutls: fix guile bindings
+Date: Sat, 15 Feb 2020 21:18:28 +0000
+Message-ID: <80206.patch.a7dc5f524ccb@nixpkgs.nixlore.dev>
+In-Reply-To: <80206@nixpkgs.nixlore.dev>
+References: <80206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80206/commits/a7dc5f524ccbb84c9053405977360f4b6adeeabc
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The gnutls derivation fails to build if the `guileBindings` argument is set to true: It attempts to install some of the guile bits in what it presumes to be the system-wide guile path, i.e. inside the guile output path.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I confirmed that it builds, and that the gnutls module is then available in the guile repl.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80206
-base-commit: 4c5ea02dc5b85398f674e1459e27ece5cbd7f66f
+ pkgs/development/libraries/gnutls/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index cde8587acc37..76ba99b11f82 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -57,8 +57,12 @@ stdenv.mkDerivation {
+     "--disable-dependency-tracking"
+     "--enable-fast-install"
+     "--with-unbound-root-key-file=${dns-root-data}/root.key"
+-  ] ++ lib.optional guileBindings
+-    [ "--enable-guile" "--with-guile-site-dir=\${out}/share/guile/site" ];
++  ] ++ lib.optional guileBindings [
++    "--enable-guile"
++    "--with-guile-site-dir=\${out}/share/guile/site"
++    "--with-guile-site-ccache-dir=\${out}/share/guile/site"
++    "--with-guile-extension-dir=\${out}/share/guile/site"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
