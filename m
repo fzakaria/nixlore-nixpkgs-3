@@ -1,140 +1,146 @@
 From: "Marcus Engvall" <marcus.engvall@engvall.company>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nanod: init at 20.0
-Date: Sat, 15 Feb 2020 03:42:41 +0000
-Message-ID: <80161.patch.0e3e6f5507c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nanod: init at 20.0
+Date: Sat, 15 Feb 2020 03:42:42 +0000
+Message-ID: <80161.patch.b34ba2f33abd@nixpkgs.nixlore.dev>
 In-Reply-To: <80161@nixpkgs.nixlore.dev>
 References: <80161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80161/commits/0e3e6f5507c584621529a849a6e1b587564c2707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80161/commits/b34ba2f33abd65ed9ed4f4260b92203455bd33bf
 X-GitHub-Login: qasaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the node software that is used to participate in the Nano
-cryptocurrency network.
+This change extends the nanod package with a NixOS module to run the
+daemon as a systemd service.
 ---
- maintainers/maintainer-list.nix               | 10 ++++
- .../blockchains/nanod/CMakeLists.txt.patch    | 13 +++++
- .../blockchains/nanod/default.nix             | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 4 files changed, 81 insertions(+)
- create mode 100644 pkgs/applications/blockchains/nanod/CMakeLists.txt.patch
- create mode 100644 pkgs/applications/blockchains/nanod/default.nix
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/networking/nanod.nix | 106 ++++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+ create mode 100644 nixos/modules/services/networking/nanod.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8d5447654eef..6291f925f70a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5797,6 +5797,16 @@
-     githubId = 4579165;
-     name = "Danny Bautista";
-   };
-+  qasaur = {
-+    email = "marcus.engvall@engvall.company";
-+    github = "qasaur";
-+    githubId = 1158421;
-+    name = "Marcus Engvall";
-+    keys = [{
-+      longkeyid = "rsa4096/0x745ECB0AF17BF30C";
-+      fingerprint = "9116F648B20388E300CC110C745ECB0AF17BF30C";
-+    }];
-+  };
-   q3k = {
-     email = "q3k@q3k.org";
-     github = "q3k";
-diff --git a/pkgs/applications/blockchains/nanod/CMakeLists.txt.patch b/pkgs/applications/blockchains/nanod/CMakeLists.txt.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 402f222f4e92..b350dd468dc9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -650,6 +650,7 @@
+   ./services/networking/mtprotoproxy.nix
+   ./services/networking/murmur.nix
+   ./services/networking/mxisd.nix
++  ./services/networking/nanod.nix
+   ./services/networking/namecoind.nix
+   ./services/networking/nat.nix
+   ./services/networking/ndppd.nix
+diff --git a/nixos/modules/services/networking/nanod.nix b/nixos/modules/services/networking/nanod.nix
 new file mode 100644
-index 000000000000..5bbec1d39bea
+index 000000000000..4229b7b5be64
 --- /dev/null
-+++ b/pkgs/applications/blockchains/nanod/CMakeLists.txt.patch
-@@ -0,0 +1,13 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index b43f02f6..4470abbf 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -119,7 +119,7 @@ endif (RAIBLOCKS_SECURE_RPC)
-+ 
-+ include_directories (${CMAKE_SOURCE_DIR})
-+ 
-+-set(Boost_USE_STATIC_LIBS        ON)
-++add_definitions(-DBOOST_LOG_DYN_LINK)
-+ set(Boost_USE_MULTITHREADED      ON)
-+ 
-+ if (BOOST_CUSTOM)
-diff --git a/pkgs/applications/blockchains/nanod/default.nix b/pkgs/applications/blockchains/nanod/default.nix
-new file mode 100644
-index 000000000000..5498a20c23c6
---- /dev/null
-+++ b/pkgs/applications/blockchains/nanod/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, pkgconfig, boost, darwin, ocl-icd, opencl-headers, Foundation, OpenCL}:
++++ b/nixos/modules/services/networking/nanod.nix
+@@ -0,0 +1,106 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
++with lib;
 +
-+  pname = "nanod";
-+  version = "20.0";
++let cfg = config.services.nanod;
 +
-+  src = fetchFromGitHub {
-+    owner = "nanocurrency";
-+    repo = "nano-node";
-+    rev = "V${version}";
-+    sha256 = "12nrjjd89yjzx20d85ccmp395pl0djpx0x0qb8dgka8xfy11k7xn";
-+    fetchSubmodules = true;
-+  };
++in {
 +
-+  # Use a patch to force dynamic linking
-+  patches = [
-+    ./CMakeLists.txt.patch
-+  ];
++  options.services.nanod = {
 +
-+  cmakeFlags = let
-+    options = {
-+      BOOST_ROOT = boost;
-+      Boost_USE_STATIC_LIBS = "OFF";
++    enable = mkEnableOption "nanod";
++
++    dataDir = mkOption {
++      type = types.path;
++      default = "/var/lib/nano";
++      description =
++        "The data directory where nanod will store its state, including the block-lattice";
 +    };
-+    optionToFlag = name: value: "-D${name}=${value}";
-+  in lib.mapAttrsToList optionToFlag options;
 +
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+  buildInputs = [ boost ]
-+                ++ stdenv.lib.optionals (!stdenv.isDarwin) [ ocl-icd opencl-headers ]
-+                ++ stdenv.lib.optionals stdenv.isDarwin [ Foundation OpenCL ];
++    nodeConfig = mkOption {
++      type = types.path;
++      description =
++        "The path to the config-node.toml file. Setting this option will overwrite any other configuration setting";
++      default = pkgs.runCommand "config-node.toml" {
++        json = builtins.toJSON cfg.nodeConfigOptions;
++        passAsFile = [ "json" ];
++      } ''
++        ${pkgs.remarshal}/bin/json2toml < $jsonPath > $out
++      '';
++      defaultText =
++        "Generates a TOML configuration from services.nanod.nodeConfigOptions";
++    };
 +
-+  buildPhase = ''
-+    make nano_node
-+  '';
++    nodeConfigOptions = mkOption {
++      type = types.attrs;
++      description =
++        "Configuration options for the nano node daemon. See: https://docs.nano.org/running-a-node/configuration/";
++      example = {
++        node = { enable-voting = true; };
++        websocket = {
++          address = "::1";
++          enable = true;
++          port = 7078;
++        };
++      };
++    };
 +
-+  # Move executables under bin directory
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    mv nano_node $out/bin/nanod
-+  '';
++    rpcConfig = mkOption {
++      type = types.path;
++      description =
++        "The path to the config-rpc.toml file. Setting this option will overwrite any other configuration setting";
++      default = pkgs.runCommand "config-rpc.toml" {
++        json = builtins.toJSON cfg.rpcConfigOptions;
++        passAsFile = [ "json" ];
++      } ''
++        ${pkgs.remarshal}/bin/json2toml < $jsonPath > $out
++      '';
++      defaultText =
++        "Generates a TOML configuration from services.nanod.rpcConfigOptions";
++    };
 +
-+  meta = {
-+    inherit version;
-+    description = "Nano is a digital payment protocol designed to be accessible and lightweight";
-+    longDescription = "This package includes the Nano node software (nanod) that enables a machine to participate as a node on the live Nano network.";
-+    homepage = https://nano.org;
-+    license = lib.licenses.bsd2;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ qasaur ];
++    rpcConfigOptions = mkOption {
++      type = types.attrs;
++      description =
++        "Configuration options for the nano node RPC interface. See: https://docs.nano.org/running-a-node/configuration/";
++      example = {
++        enable-control = true;
++        address = "::1";
++      };
++    };
 +  };
 +
++  config = mkIf cfg.enable {
++    users.users.nanod = {
++      name = "nanod";
++      group = "nanod";
++      uid = config.ids.uids.nanod;
++      description = "nanod daemon user";
++    };
++    users.groups.nanod.gid = config.ids.gids.nanod;
++
++    systemd.services.nanod = {
++      description = "NANO node daemon";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      preStart = ''
++        cp ${nodeConfig} ${cfg.dataDir}/config-node.toml
++        cp ${rpcConfig} ${cfg.dataDir}/config-rpc.toml
++      '';
++
++      serviceConfig = {
++        User = "nanod";
++        Group = "nanod";
++        ExecStart = "${pkgs.nanod}/bin/nanod --data_path ${cfg.dataDir}";
++        ExecReload = "${pkgs.coreutils}/bin/kill -SIGHUP $MAINPID";
++        Restart = "on-failure";
++
++        PrivateDevices = true;
++        PrivateTmp = true;
++        ProtectSystem = "full";
++        NoNewPrivileges = true;
++      };
++    };
++  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d68bdccef67f..936e1b51edec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22693,6 +22693,10 @@ in
- 
-   nano-wallet = libsForQt5.callPackage ../applications/blockchains/nano-wallet { };
- 
-+  nanod = callPackage ../applications/blockchains/nanod {
-+    inherit (darwin.apple_sdk.frameworks) Foundation OpenCL;
-+  };
-+
-   namecoin  = callPackage ../applications/blockchains/namecoin.nix  { withGui = true; };
-   namecoind = callPackage ../applications/blockchains/namecoin.nix { withGui = false; };
- 
