@@ -1,15 +1,27 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_Merge_branch_'redwax-test-cases-0.2.X'_of_github.co?= =?utf-8?q?m:dirkx/nixpkgs_in=E2=80=A6?=
-Date: Sat, 15 Feb 2020 17:28:00 +0000
-Message-ID: <80187.patch.39628e611ca1@nixpkgs.nixlore.dev>
-In-Reply-To: <80187@nixpkgs.nixlore.dev>
-References: <80187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Sat, 15 Feb 2020 17:28:26 +0000
+Message-ID: <80075.rc379844387@nixpkgs.nixlore.dev>
+In-Reply-To: <80075.rc379843794@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev> <80075.rc379843794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80187/commits/39628e611ca1d87394a176364b65ea268b446421
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#discussion_r379844387
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 39628e611ca1d87394a176364b65ea268b446421 is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/tools/hover/default.nix b/pkgs/development/tools/hover/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    sha256 = "0pwdzd34zcbyspl7qiwfcrppr6zxp2zliqg9n8s6s3l6k7mffl9j";
+> +  };
+> +
+> +  libFlutter = fetchurl {
+> +    name = "libflutter_engine.zip";
+> +    url = if stdenv.isDarwin then "https://storage.googleapis.com/flutter_infra/flutter/051762798888ebea4666c5f9c9f4c0e4d3b3b481/darwin-x64/FlutterEmbedder.framework.zip"
+> +          else "https://storage.googleapis.com/flutter_infra/flutter/051762798888ebea4666c5f9c9f4c0e4d3b3b481/linux-x64/linux-x64-embedder";
+> +    sha256 = "15p6cdvi6rajjs6vv79y7vsrwwpg2kk9qlg14891wrmdn9nvpqb4";
+
+Good question :thinking:, I'll update the sha256 anyway
