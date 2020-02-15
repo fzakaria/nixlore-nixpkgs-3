@@ -1,33 +1,71 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nix@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shorewall: fix warnings due to types.loaOf being deprecated
-Date: Sat, 15 Feb 2020 01:01:29 +0000
-Message-ID: <80154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shorewall: fix warnings due to types.loaOf being deprecated
+Date: Sat, 15 Feb 2020 01:01:30 +0000
+Message-ID: <80154.patch.0c9a682e4420@nixpkgs.nixlore.dev>
+In-Reply-To: <80154@nixpkgs.nixlore.dev>
+References: <80154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80154/commits/0c9a682e44200cda859b76b402b1e0b3b20884df
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Both IPv4 and IPv6 `shorewall` services use `environment.etc` as a `types.loaOf`, which is now deprecated.
-
-###### Things done
-Use `environment.etc` as a `types.attrsOf`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80154
-base-commit: ebf01d561401494f4539306e8a7d5c3f21e9b4ba
+ nixos/modules/services/networking/shorewall.nix  | 8 +-------
+ nixos/modules/services/networking/shorewall6.nix | 8 +-------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/services/networking/shorewall.nix b/nixos/modules/services/networking/shorewall.nix
+index 0f94d414fcf7..c59a53669158 100644
+--- a/nixos/modules/services/networking/shorewall.nix
++++ b/nixos/modules/services/networking/shorewall.nix
+@@ -33,7 +33,6 @@ in {
+           The attribute name defines the name of the config,
+           and the attribute value defines the content of the config.
+         '';
+-        apply = lib.mapAttrs (name: text: pkgs.writeText "${name}" text);
+       };
+     };
+   };
+@@ -63,12 +62,7 @@ in {
+       '';
+     };
+     environment = {
+-      etc = lib.mapAttrsToList
+-              (name: file:
+-                { source = file;
+-                  target = "shorewall/${name}";
+-                })
+-              cfg.configs;
++      etc = lib.mapAttrs' (name: conf: lib.nameValuePair "shorewall/${name}" {text=conf;}) cfg.configs;
+       systemPackages = [ cfg.package ];
+     };
+   };
+diff --git a/nixos/modules/services/networking/shorewall6.nix b/nixos/modules/services/networking/shorewall6.nix
+index 9c22a037c0b4..374e407cc7a1 100644
+--- a/nixos/modules/services/networking/shorewall6.nix
++++ b/nixos/modules/services/networking/shorewall6.nix
+@@ -33,7 +33,6 @@ in {
+           The attribute name defines the name of the config,
+           and the attribute value defines the content of the config.
+         '';
+-        apply = lib.mapAttrs (name: text: pkgs.writeText "${name}" text);
+       };
+     };
+   };
+@@ -63,12 +62,7 @@ in {
+       '';
+     };
+     environment = {
+-      etc = lib.mapAttrsToList
+-              (name: file:
+-                { source = file;
+-                  target = "shorewall6/${name}";
+-                })
+-              cfg.configs;
++      etc = lib.mapAttrs' (name: conf: lib.nameValuePair "shorewall6/${name}" {text=conf;}) cfg.configs;
+       systemPackages = [ cfg.package ];
+     };
+   };
