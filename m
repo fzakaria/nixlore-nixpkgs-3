@@ -1,137 +1,36 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] woeusb: 3.3.0 -> 3.3.1
-Date: Sat, 15 Feb 2020 07:52:19 +0000
-Message-ID: <80168.patch.1e6f4d1ba27a@nixpkgs.nixlore.dev>
-In-Reply-To: <80168@nixpkgs.nixlore.dev>
-References: <80168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos-containers: fix atomic restart
+Date: Sat, 15 Feb 2020 08:51:25 +0000
+Message-ID: <80169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80168/commits/1e6f4d1ba27aec22e66771e20e8aaec8f548fd2e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80169
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/woeusb/default.nix            |  4 +-
- .../tools/misc/woeusb/remove-workaround.patch | 87 +++----------------
- 2 files changed, 12 insertions(+), 79 deletions(-)
+nixos containers: remove --keep-unit (revert 810680bcae1f8ca23744544e87fbf03b705e9493)
+    
+Fixes https://github.com/NixOS/nixpkgs/issues/43652
+Fixes https://github.com/NixOS/nixpkgs/issues/16753
+Alternative fix for https://github.com/NixOS/nixpkgs/pull/39717
+The fix in https://github.com/NixOS/nixpkgs/pull/76719 was not enough
+    
+    `--keep-unit` ties systemd-nspawn container to systemd unit. When
+    unit is restarted (ie atomic operation "restart", not two separate
+    "stop" and "start") systemd assumes that unit didn't disappear.
+    Hence machine didn't disappear. Though it may as well be systemd bug
+    that machine is left in `closing` state forever.
+    
+    If unit is stopped (or stopped due to failure), associated machine is also stopped,
+    so service can start fresh.
+    
+    When --keep-unit is removed, resource slice isn't changed though - it is machine.slice by default for
+    nspawn containers.
 
-diff --git a/pkgs/tools/misc/woeusb/default.nix b/pkgs/tools/misc/woeusb/default.nix
-index cc53b26e2388..a61434d21020 100644
---- a/pkgs/tools/misc/woeusb/default.nix
-+++ b/pkgs/tools/misc/woeusb/default.nix
-@@ -3,14 +3,14 @@
- , wxGTK30 }:
- 
- stdenv.mkDerivation rec {
--  version = "3.3.0";
-+  version = "3.3.1";
-   pname = "woeusb";
- 
-   src = fetchFromGitHub {
-     owner = "slacka";
-     repo = "WoeUSB";
-     rev = "v${version}";
--    sha256 = "1w3m3qbjn0igydsbpf22w29lzf1pkxv7dlny5mbyrb6j0q6wlx0b";
-+    sha256 = "1hbr88sr943s4yqdvbny543jvgvnsa622wq4cmwd23hjsfcrvyiv";
-   };
- 
-   patches = [ ./remove-workaround.patch ];
-diff --git a/pkgs/tools/misc/woeusb/remove-workaround.patch b/pkgs/tools/misc/woeusb/remove-workaround.patch
-index 094da2cb2bc1..3550002dfedd 100644
---- a/pkgs/tools/misc/woeusb/remove-workaround.patch
-+++ b/pkgs/tools/misc/woeusb/remove-workaround.patch
-@@ -1,82 +1,15 @@
--From 3cf93fd595bd3fca98c98a0bdc8fc86b36ee1403 Mon Sep 17 00:00:00 2001
--From: Michael Hoang <enzime@users.noreply.github.com>
--Date: Wed, 9 Oct 2019 12:42:53 +1100
--Subject: [PATCH] Remove writeback buffering workaround
--
-----
-- src/woeusb | 45 ---------------------------------------------
-- 1 file changed, 45 deletions(-)
-+https://github.com/slacka/WoeUSB/issues/267
- 
- diff --git a/src/woeusb b/src/woeusb
--index 3284259..0d3ea20 100755
-+index 8cb292c..c017dbf 100755
- --- a/src/woeusb
- +++ b/src/woeusb
--@@ -308,9 +308,6 @@ init(){
-- 
-- 	current_state=copying-filesystem
-- 
---	workaround_linux_make_writeback_buffering_not_suck \
---		apply
---
-- 	copy_filesystem_files \
-- 		"${source_fs_mountpoint}" \
-- 		"${target_fs_mountpoint}" \
--@@ -1650,41 +1647,6 @@ workaround_support_windows_7_uefi_boot(){
-- 		> "${efi_boot_directory}/bootx64.efi"
-- }; declare -fr workaround_support_windows_7_uefi_boot
-+@@ -1661,6 +1661,8 @@ workaround_support_windows_7_uefi_boot(){
-+ ## - System lagging while copying data · Issue #113 · slacka/WoeUSB <https://github.com/slacka/WoeUSB/issues/113>
-+ ## - The pernicious USB-stick stall problem [LWN.net] <https://lwn.net/Articles/572911/>
-+ workaround_linux_make_writeback_buffering_not_suck(){
-++	return 0
-++
-+ 	util_check_function_parameters_quantity 1 "${#}"
-+ 	local -r mode="${1}"
-  
---## Currently WoeUSB indirectly causes severely unresponsive system on 64-bit architecture with large primary memory during file copy process due to a flaw of the writeback buffer size handling in Linux kernel, workaround it before it is fixed
---## Refer: 
---## - System lagging while copying data · Issue #113 · slacka/WoeUSB <https://github.com/slacka/WoeUSB/issues/113>
---## - The pernicious USB-stick stall problem [LWN.net] <https://lwn.net/Articles/572911/>
---workaround_linux_make_writeback_buffering_not_suck(){
---	util_check_function_parameters_quantity 1 "${#}"
---	local -r mode="${1}"
---
---	local -ir VM_DIRTY_BACKGROUND_BYTES=$((16*1024*1024)) # 16MiB
---	local -ir VM_DIRTY_BYTES=$((48*1024*1024)) # 48MiB
---
---	case "${mode}" in
---		apply)
---			echo_with_color \
---				yellow \
---				'Applying workaround to prevent 64-bit systems with big primary memory from being unresponsive during copying files.'
---			echo "${VM_DIRTY_BACKGROUND_BYTES}" > /proc/sys/vm/dirty_background_bytes
---			echo "${VM_DIRTY_BYTES}" > /proc/sys/vm/dirty_bytes
---		;;
---		reset)
---			echo_with_color \
---				yellow \
---				'Resetting workaround to prevent 64-bit systems with big primary memory from being unresponsive during copying files.'
---			echo 0 > /proc/sys/vm/dirty_background_bytes
---			echo 0 > /proc/sys/vm/dirty_bytes
---		;;
---		*)
---			printf_with_color \
---				red \
---				'Fatal: %s: Unexpected *mode* encountered, please report bug.\n' \
---				"${FUNCNAME[0]}"
---		;;
---	esac
---}; declare -fr workaround_linux_make_writeback_buffering_not_suck
---
-- install_legacy_pc_bootloader_grub(){
-- 	util_check_function_parameters_quantity 3 "${#}"
-- 	local -r target_fs_mountpoint="${1}"; shift 1
--@@ -1836,13 +1798,6 @@ trap_exit(){
-- 		off \
-- 		"${global_only_for_gui}"
-- 
---	case "${current_state}" in
---		copying-filesystem|finished)
---			workaround_linux_make_writeback_buffering_not_suck \
---				reset
---		;;
---	esac
---
-- 	if util_is_parameter_set_and_not_empty \
-- 		source_fs_mountpoint; then
-- 		if ! cleanup_mountpoint  \
---- 
--2.23.0
--
+cc @erikarvstedt @peterhoeg @flokli @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80169
+base-commit: 6f24be13ee1e28fb48dbd8cdc59edbf51633cbec
