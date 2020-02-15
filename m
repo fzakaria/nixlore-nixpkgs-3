@@ -1,32 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "brcha" <brcha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dumpasn1: init at unstable-2014-06-26
-Date: Sat, 15 Feb 2020 20:54:28 +0000
-Message-ID: <80201.rc379855498@nixpkgs.nixlore.dev>
-In-Reply-To: <80201.patch.4270ee336430@nixpkgs.nixlore.dev>
-References: <80201@nixpkgs.nixlore.dev> <80201.patch.4270ee336430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xerox Phaser P3250 cups driver
+Date: Sat, 15 Feb 2020 20:56:21 +0000
+Message-ID: <80202.rc379855591@nixpkgs.nixlore.dev>
+In-Reply-To: <80202.rc379855232@nixpkgs.nixlore.dev>
+References: <80202@nixpkgs.nixlore.dev> <80202.rc379855232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80201#discussion_r379855498
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80202#discussion_r379855591
+X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/dumpasn1/default.nix b/pkgs/tools/security/dumpasn1/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1061,6 +1061,16 @@
 > [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ./a.out $out/bin/dumpasn1
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description =
-> +      "object dump program that will dump data encoded using any of the ASN.1 encoding rules in a variety of user-specified formats";
+> +  brcha = {
+> +    email = "brcha@yandex.com";
+> +    github = "brcha";
+> +    githubId = 37037;
+> +    name = "Filip Brcic";
+> +    keys = [{
+> +      longkeyid = "rsa2048/0x0123456789ABCDEF";
+> +      fingerprint = "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333";
 
-generally description is a concise one-liner. Use longDescription if you want to expand.
-
-Also
-```suggestion
-      "Object dump program that will dump data encoded using any of the ASN.1 encoding rules in a variety of user-specified formats";
-```
+wow, thanks, I must have copy-pasted and didn't even notice that… sorry. i'll fix it right away.
