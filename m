@@ -1,15 +1,15 @@
 From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Merge pull request #79984 from dtzWill/feature/bdf2sfd
-Date: Sat, 15 Feb 2020 16:16:49 +0000
-Message-ID: <80180.patch.5c86fd62fdc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Merge pull request #75163 from rnhmjoj/gohu
+Date: Sat, 15 Feb 2020 16:16:50 +0000
+Message-ID: <80180.patch.f8c3e1577173@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/5c86fd62fdc4eea4c034239e02203f007deb2248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/f8c3e1577173b96e7a6962419b83086da7becda3
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5c86fd62fdc4eea4c034239e02203f007deb2248 is a merge and has no patch of its own.]
+[nixlore: commit f8c3e1577173b96e7a6962419b83086da7becda3 is a merge and has no patch of its own.]
