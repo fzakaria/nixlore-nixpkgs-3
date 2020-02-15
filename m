@@ -1,35 +1,85 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] neovim-remote: add now needed setuptools as input
-Date: Sat, 15 Feb 2020 16:16:33 +0000
-Message-ID: <80180.patch.d4169851a53c@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] nixosTests.solr: Port to python
+Date: Sat, 15 Feb 2020 16:16:34 +0000
+Message-ID: <80180.patch.36b808de5fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/d4169851a53c230d88392f3fdc15eefd3612b074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/36b808de5fb0fe43d2906e89b3b0d605cba547c0
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/neovim/neovim-remote.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ nixos/tests/solr.nix | 50 +++++++++++++++++++++++++-------------------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/neovim-remote.nix b/pkgs/applications/editors/neovim/neovim-remote.nix
-index aae37b5a2621..c77cfd9c2b6e 100644
---- a/pkgs/applications/editors/neovim/neovim-remote.nix
-+++ b/pkgs/applications/editors/neovim/neovim-remote.nix
-@@ -14,7 +14,11 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "0jlw0qksak4bdzddpsj74pm2f2bgpj3cwrlspdjjy0j9qzg0mpl9";
-   };
+diff --git a/nixos/tests/solr.nix b/nixos/tests/solr.nix
+index 23e1a960fb37..dc5770e16bc7 100644
+--- a/nixos/tests/solr.nix
++++ b/nixos/tests/solr.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ... }:
++import ./make-test-python.nix ({ pkgs, ... }:
  
--  propagatedBuildInputs = with pythonPackages; [ pynvim psutil ];
-+  propagatedBuildInputs = with pythonPackages; [
-+    pynvim
-+    psutil
-+    setuptools
-+  ];
+ {
+   name = "solr";
+@@ -21,28 +21,36 @@ import ./make-test.nix ({ pkgs, ... }:
+     };
  
-   meta = {
-     description = "A tool that helps controlling nvim processes from a terminal";
+   testScript = ''
+-    startAll;
++    start_all()
+ 
+-    $machine->waitForUnit('solr.service');
+-    $machine->waitForOpenPort('8983');
+-    $machine->succeed('curl --fail http://localhost:8983/solr/');
++    machine.wait_for_unit("solr.service")
++    machine.wait_for_open_port(8983)
++    machine.succeed("curl --fail http://localhost:8983/solr/")
+ 
+     # adapted from pkgs.solr/examples/films/README.txt
+-    $machine->succeed('sudo -u solr solr create -c films');
+-    $machine->succeed(q(curl http://localhost:8983/solr/films/schema -X POST -H 'Content-type:application/json' --data-binary '{
+-      "add-field" : {
+-        "name":"name",
+-        "type":"text_general",
+-        "multiValued":false,
+-        "stored":true
+-      },
+-      "add-field" : {
+-        "name":"initial_release_date",
+-        "type":"pdate",
+-        "stored":true
+-      }
+-    }')) =~ /"status":0/ or die;
+-    $machine->succeed('sudo -u solr post -c films ${pkgs.solr}/example/films/films.json');
+-    $machine->succeed('curl http://localhost:8983/solr/films/query?q=name:batman') =~ /"name":"Batman Begins"/ or die;
++    machine.succeed("sudo -u solr solr create -c films")
++    assert '"status":0' in machine.succeed(
++        """
++      curl http://localhost:8983/solr/films/schema -X POST -H 'Content-type:application/json' --data-binary '{
++        "add-field" : {
++          "name":"name",
++          "type":"text_general",
++          "multiValued":false,
++          "stored":true
++        },
++        "add-field" : {
++          "name":"initial_release_date",
++          "type":"pdate",
++          "stored":true
++        }
++      }'
++    """
++    )
++    machine.succeed(
++        "sudo -u solr post -c films ${pkgs.solr}/example/films/films.json"
++    )
++    assert '"name":"Batman Begins"' in machine.succeed(
++        "curl http://localhost:8983/solr/films/query?q=name:batman"
++    )
+   '';
+ })
