@@ -1,22 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-containers unit options could use lists
-Date: Sat, 15 Feb 2020 14:25:31 +0000
-Message-ID: <76620.c586595272@nixpkgs.nixlore.dev>
-In-Reply-To: <76620@nixpkgs.nixlore.dev>
-References: <76620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] petsc: 3.8.4 -> 3.12.4, getdp: 3.0.4 -> 3.3.0
+Date: Sat, 15 Feb 2020 17:22:44 +0000
+Message-ID: <76910.c586622177@nixpkgs.nixlore.dev>
+In-Reply-To: <76910@nixpkgs.nixlore.dev>
+References: <76910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76620#issuecomment-586595272
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76910#issuecomment-586622177
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-    systemd.services.docker-foo = {
-      postStop = lib.mkAfter ''
-        echo foo
-      '';
-    };
-```
-Unfortunately, it is not universal advice, as it won't work if there is already `ExecStopPost` defined.
+@GrahamcOfBorg build petsc getdp
