@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 0.102.1 -> 0.102.2
-Date: Sat, 15 Feb 2020 16:52:25 +0000
-Message-ID: <79499.merged.1581785545@nixpkgs.nixlore.dev>
-In-Reply-To: <79499@nixpkgs.nixlore.dev>
-References: <79499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajit: Expose build options, enable JIT debug module
+Date: Sat, 15 Feb 2020 17:40:03 +0000
+Message-ID: <79194.merged.1581788403@nixpkgs.nixlore.dev>
+In-Reply-To: <79194@nixpkgs.nixlore.dev>
+References: <79194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79499
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79194
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97303641caa66b3b7bc0a4b70057505d6c2f4a60.
+Merged into master as e34db5a5680d96ea2effeea29114b390af74ce46.
