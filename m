@@ -1,41 +1,37 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] google-chrome-dev: Add the newly required dependencies
-Date: Sat, 15 Feb 2020 16:16:47 +0000
-Message-ID: <80180.patch.3fadc45499fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] tdesktop: 1.9.12 -> 1.9.13
+Date: Sat, 15 Feb 2020 16:16:48 +0000
+Message-ID: <80180.patch.a59a557cf69c@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/3fadc45499fc4cbf91349b0173061d04691b01bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/a59a557cf69c582036c585a5eaa0d4ac0ef07ed6
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-google-chrome-unstable won't launch without the following shared object
-files: libdrm.so.2 and libgbm.so.1.
 ---
- .../applications/networking/browsers/google-chrome/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 9f49925b2672..89599158ea03 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -5,7 +5,7 @@
- , libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
- , alsaLib, libXdamage, libXtst, libXrandr, expat, cups
- , dbus, gtk2, gtk3, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
--, kerberos
-+, kerberos, libdrm, mesa
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 05dbfbdaf968..ec7e4e68312d 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -19,12 +19,12 @@ with lib;
  
- # command line arguments which are always set e.g "--disable-gpu"
- , commandLineArgs ? ""
-@@ -60,6 +60,7 @@ let
-     bzip2 libcap at-spi2-atk at-spi2-core
-     kerberos
-   ] ++ optional pulseSupport libpulseaudio
-+    ++ optionals (channel == "dev") [ libdrm mesa ]
-     ++ [ gtk ];
+ mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "1.9.12";
++  version = "1.9.13";
  
-   suffix = if channel != "stable" then "-" + channel else "";
+   # Telegram-Desktop with submodules
+   src = fetchurl {
+     url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/tdesktop-${version}-full.tar.gz";
+-    sha256 = "1xjf2fh6qry4q6frq2ixmn1k0rsc72h4j0zmahfsggyl3j5mgkx1";
++    sha256 = "1cd1vy5f0hin01jp7agdr56axwd8539rkngb7c16x17bhj5r7rm7";
+   };
+ 
+   postPatch = ''
