@@ -1,23 +1,21 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-containers: Move ExecStartPre/ExecStopPost to preStart/postStop
-Date: Sat, 15 Feb 2020 22:17:16 +0000
-Message-ID: <80204.rc379859727@nixpkgs.nixlore.dev>
-In-Reply-To: <80204.rc379858270@nixpkgs.nixlore.dev>
-References: <80204@nixpkgs.nixlore.dev> <80204.rc379858270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 1.13.3 -> 1.13.4
+Date: Sat, 15 Feb 2020 22:18:33 +0000
+Message-ID: <80208.r359369343@nixpkgs.nixlore.dev>
+In-Reply-To: <80208@nixpkgs.nixlore.dev>
+References: <80208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80204#discussion_r379859727
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80208#pullrequestreview-359369343
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
-> @@ -211,6 +211,10 @@ let
->      after = [ "docker.service" "docker.socket" ] ++ mkAfter;
->      requires = after;
->  
-> +    preStart = concatStringsSep "\n" (["${pkgs.docker}/bin/docker rm -f ${name} || true"] ++
-> +                                      (optional (container.imageFile != null) "${pkgs.docker}/bin/docker load -i ${container.imageFile}"));
+Approved.
 
-That makes sense. I added and pushed it.
+Built and tested.
+
+Thanks !
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
