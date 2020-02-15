@@ -1,43 +1,38 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.snowflake-connector-python: 2.1.2 -> 2.2.0
-Date: Sat, 15 Feb 2020 16:15:31 +0000
-Message-ID: <80180.patch.3b7f5c6762bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] gpxsee: 7.20 -> 7.22
+Date: Sat, 15 Feb 2020 16:15:32 +0000
+Message-ID: <80180.patch.e34a0fa66815@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/3b7f5c6762bb174bd9951a697b636e1db531e98a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/e34a0fa6681571237338e2a91d9532a76e7609e2
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/snowflake-connector-python/default.nix   | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/gpxsee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-index eb8be17797f3..84e92fa9f7c7 100644
---- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
-+++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-@@ -1,4 +1,5 @@
- { buildPythonPackage
-+, isPy27
- , asn1crypto
- , azure-storage-blob
- , boto3
-@@ -24,11 +25,12 @@
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index d3d732f410fe..2f314508b749 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "snowflake-connector-python";
--  version = "2.1.2";
-+  version = "2.2.0";
-+  disabled = isPy27;
+ mkDerivation rec {
+   pname = "gpxsee";
+-  version = "7.20";
++  version = "7.22";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "06061d59lapqrlg3gzdk4bi3v9c3q5zxfs0if5v2chg1f2l80ncr";
-+    sha256 = "1d3qxjqc79fi2l4sns5svbc6kfaihivsrpycflmh50h7x0k9sv7f";
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = version;
+-    sha256 = "08scvhhdadzz9iydhpkn2k618bgw26z09y6nydi3hi8fc3xfnb8d";
++    sha256 = "0gxkx255d8cn5076ync731cdygwvi95rxv463pd4rdw5srbr0gm5";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ qmake ];
