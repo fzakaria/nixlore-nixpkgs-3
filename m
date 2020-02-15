@@ -1,21 +1,22 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grandorgue: init at 0.3.1-r2333
-Date: Sat, 15 Feb 2020 12:34:18 +0000
-Message-ID: <76824.r359343360@nixpkgs.nixlore.dev>
-In-Reply-To: <76824@nixpkgs.nixlore.dev>
-References: <76824@nixpkgs.nixlore.dev>
+Subject: Re: docker-containers unit options could use lists
+Date: Sat, 15 Feb 2020 14:25:31 +0000
+Message-ID: <76620.c586595272@nixpkgs.nixlore.dev>
+In-Reply-To: <76620@nixpkgs.nixlore.dev>
+References: <76620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76824#pullrequestreview-359343360
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76620#issuecomment-586595272
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-works for me.
-
-not sure we can do anything about the `audio` group thing at package level. there is [general advice](https://nixos.wiki/wiki/PulseAudio) to that effect already, with reasonable discoverability.
-
-Reviewed-by: Valodim <Valodim@users.noreply.github.com>
+```
+    systemd.services.docker-foo = {
+      postStop = lib.mkAfter ''
+        echo foo
+      '';
+    };
+```
+Unfortunately, it is not universal advice, as it won't work if there is already `ExecStopPost` defined.
