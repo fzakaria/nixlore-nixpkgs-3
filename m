@@ -1,42 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python37Packages.nest-asyncio: 1.2.2 -> 1.2.3
-Date: Sat, 15 Feb 2020 16:16:08 +0000
-Message-ID: <80180.patch.c7dab2af253b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python27Packages.av: 6.2.0 -> 7.0.1
+Date: Sat, 15 Feb 2020 16:16:09 +0000
+Message-ID: <80180.patch.17c2ae932cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <80180@nixpkgs.nixlore.dev>
 References: <80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/c7dab2af253bfabd311dae0719ab30e27158ff3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80180/commits/17c2ae932cfa2206d5f0b301946f6f508112dbcc
 X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nest-asyncio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/av/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
-index 102c41d0117e..12412860f880 100644
---- a/pkgs/development/python-modules/nest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/nest-asyncio/default.nix
-@@ -5,16 +5,16 @@
- }:
+diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
+index 8998abd6986a..38f658cf9826 100644
+--- a/pkgs/development/python-modules/av/default.nix
++++ b/pkgs/development/python-modules/av/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
--  version = "1.2.2";
-+  version = "1.2.3";
-   pname = "nest_asyncio";
-   disabled = !(pythonAtLeast "3.5");
+   pname = "av";
+-  version = "6.2.0";
++  version = "7.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "06hw495yqg60j738jp3qaxryhyrs36lpgmblf1sm2m2c3mgm92p5";
-+    sha256 = "0fznrg32rk6fmvpfdxwwhadh526gdjivmdifg2hiciil2gr8n1s3";
+-    sha256 = "1wm33qajxcpl9rn7zfb2pwwqn87idb7ic7h5zwy2hgbpjnh3vc2g";
++    sha256 = "10qav9dryly9h6n8vypx5m334v2lh88fsvgfg0zjy4bxjslay4zv";
    };
  
--  # tests not packaged with source dist as of 1.2.2/1.2.2, and
-+  # tests not packaged with source dist as of 1.2.3/1.2.3, and
-   # can't check tests out of GitHub easily without specific commit IDs (no tagged releases)
-   doCheck = false;
-   pythonImportsCheck = [ "nest_asyncio" ];
+   checkInputs = [ numpy ];
