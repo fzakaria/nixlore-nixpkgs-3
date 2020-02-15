@@ -1,31 +1,45 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bingrep: 0.8.1 -> 0.8.2
-Date: Sat, 15 Feb 2020 11:15:41 +0000
-Message-ID: <80170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bingrep: 0.8.1 -> 0.8.2
+Date: Sat, 15 Feb 2020 11:15:42 +0000
+Message-ID: <80170.patch.07e1adff4662@nixpkgs.nixlore.dev>
+In-Reply-To: <80170@nixpkgs.nixlore.dev>
+References: <80170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80170/commits/07e1adff4662e585466dfebac84da2f4d297db75
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80170
-base-commit: 466c1df3e280c4c79d5b3c0c097267af9b089796
+ pkgs/development/tools/analysis/bingrep/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/bingrep/default.nix b/pkgs/development/tools/analysis/bingrep/default.nix
+index b2d3a46e621a..236669dc54f7 100644
+--- a/pkgs/development/tools/analysis/bingrep/default.nix
++++ b/pkgs/development/tools/analysis/bingrep/default.nix
+@@ -2,19 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bingrep";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "m4b";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1xig3lrw0jdaxibzirqnm50l8nj4si9pa9w0jypmyhf1lr6yzd0g";
++    sha256 = "1qv41g7mblnq07145m03s2fhbrjfsc0924zb9z4cp159ygkggxcy";
+   };
+ 
+-  # Delete this on next update; see #79975 for details
+-  legacyCargoFetcher = true;
+-
+-  cargoSha256 = "1fsp1ycfswrzldwnjw5cdwi809fd37pwshvrpf7sp0wmzx2bqhgm";
++  cargoSha256 = "1z53408mcmy698xb2sxj1s1p9xc9srlkj0v8wswhdp7nq27vwkdj";
+ 
+   meta = with stdenv.lib; {
+     description = "Greps through binaries from various OSs and architectures, and colors them";
