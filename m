@@ -1,15 +1,17 @@
 From: "johnae" <johnae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wireguard: unable to route all traffic through interface
-Date: Thu, 13 Feb 2020 09:17:23 +0000
-Message-ID: <51258.c585628098@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2020 09:45:43 +0000
+Message-ID: <51258.c586573137@nixpkgs.nixlore.dev>
 In-Reply-To: <51258@nixpkgs.nixlore.dev>
 References: <51258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51258#issuecomment-585628098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51258#issuecomment-586573137
 X-GitHub-Login: johnae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem. Doesn't matter whether I use wg-quick or the nixos options approach. Wireguard otherwise works fine when having only specific IP:s allowed, but now I wanted to route all traffic.
+So I solved my specific problem a bit differently. I now move the wireguard interface(s) into a different Linux network namespace and then start my compositor (sway) within that network namespace. This works really well for me with the added benefit of effectively forcing all processes run within sway such as firefox, mail client etc. to use only the wireguard interface(s) (because there aren't any other interfaces). It also prompted me to write this simple utility to do what I need: https://github.com/johnae/netns-exec
+
+While not exactly what the wireguard dev suggests (I found it a bit too messy/difficult to launch dhcpd, wpa_supplicant or iwd + wireguard within a different namespace), it's close enough for me.
