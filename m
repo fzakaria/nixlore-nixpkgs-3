@@ -1,27 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "btlvr" <btlvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaru-theme: 19.10.5 -> 20.04.1
-Date: Sat, 15 Feb 2020 20:35:05 +0000
-Message-ID: <80111.r359365166@nixpkgs.nixlore.dev>
-In-Reply-To: <80111@nixpkgs.nixlore.dev>
-References: <80111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dumpasn1: init at unstable-2014-06-26
+Date: Sat, 15 Feb 2020 20:39:47 +0000
+Message-ID: <80201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80111#pullrequestreview-359365166
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80201
+X-GitHub-Login: btlvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+This tool is in the official repositories for Debian and Fedora.
 
-LGTM
+###### Things done
+Created package for `dumpasn1`
 
-structure is very similar to the previous.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-https://github.com/NixOS/nixpkgs/pull/80111
-1 package built:
-yaru-theme
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80201
+base-commit: 25eaaf8e8ad1d2091003c1573dc004ff0fd2a2c6
