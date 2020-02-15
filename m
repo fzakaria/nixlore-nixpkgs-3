@@ -1,37 +1,107 @@
-From: "Will Dietz" <w@wdtz.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bash_5: 5p11 -> 5p16
+Subject: [PATCH 1/3] knot: put runtime paths outside the nix store
 Date: Sat, 15 Feb 2020 11:18:42 +0000
-Message-ID: <80171.patch.d79df3671eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <80171@nixpkgs.nixlore.dev>
-References: <80171@nixpkgs.nixlore.dev>
+Message-ID: <80172.patch.e989a193e65b@nixpkgs.nixlore.dev>
+In-Reply-To: <80172@nixpkgs.nixlore.dev>
+References: <80172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80171/commits/d79df3671eb21a0b2f742366d41e24e3f0cdf88e
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80172/commits/e989a193e65b1fa98ffbcffe76cd976eb304c138
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnu.org/gnu/bash/bash-5.0-patches/bash50-012
-https://ftp.gnu.org/gnu/bash/bash-5.0-patches/bash50-013
-https://ftp.gnu.org/gnu/bash/bash-5.0-patches/bash50-014
-https://ftp.gnu.org/gnu/bash/bash-5.0-patches/bash50-015
-https://ftp.gnu.org/gnu/bash/bash-5.0-patches/bash50-016
----
- pkgs/shells/bash/bash-5.0-patches.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Otherwise knot tries to write to non-writable directories.
+This for example breaks dnssec signing.
+While it's possible to overwrite these path in the configuration,
+having a sane defaults is nicer.
 
-diff --git a/pkgs/shells/bash/bash-5.0-patches.nix b/pkgs/shells/bash/bash-5.0-patches.nix
-index 1f24a6dec12f..e6481aa4da10 100644
---- a/pkgs/shells/bash/bash-5.0-patches.nix
-+++ b/pkgs/shells/bash/bash-5.0-patches.nix
-@@ -12,4 +12,9 @@ patch: [
- (patch "009" "00yrjjqd95s81b21qq3ba1y7h879q8jaajlkjggc6grhcwbs4g7d")
- (patch "010" "04ca5bjv456v538mkspzvn4xb2zdphh31r4fpvfm9p5my0jw7yyn")
- (patch "011" "1sklyixvsv8993kxzs0jigacpdchjrq7jv5xpdx7kbqyp4rf6k9c")
-+(patch "012" "0cz21qg2gbr40lfgza7g02bqi2qknwqgxnq459pjj640d0cywhr9")
-+(patch "013" "16h9nwz3yzwj7fnxvlidjymdc4yr30h818433gh9j1x3in6igmzm")
-+(patch "014" "12gm5bvv2pd3m72z2ilj26pa08c61az253dsgfl24vpf2ijywvjx")
-+(patch "015" "0pm0px758w4i23s55wajcv6lqfiym7zgxvq0pxf6vclkv8nxy5x5")
-+(patch "016" "0vdha332km2iwx8g2ld15jy7d24cbplzgr1531dpzylr9ajxglgz")
- ]
+(cherry picked from commit 6adc09ed308e088481728c7f25ecabf609764254)
+---
+ pkgs/servers/dns/knot-dns/default.nix         | 19 +++++++++--
+ .../knot-dns/dont-create-run-time-dirs.patch  | 32 +++++++++++++++++++
+ 2 files changed, 49 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/servers/dns/knot-dns/dont-create-run-time-dirs.patch
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index c3d63a54ac0d..234a39574506 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, gnutls, liburcu, lmdb, libcap_ng, libidn2, libunistring
+ , systemd, nettle, libedit, zlib, libiconv, libintl
++, autoreconfHook
+ }:
+ 
+ let inherit (stdenv.lib) optional optionals; in
+@@ -16,7 +17,19 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "out" "dev" ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  configureFlags = [
++    "--with-configdir=/etc/knot"
++    "--with-rundir=/run/knot"
++    "--with-storage=/var/lib/knot"
++  ];
++
++  patches = [
++    # Don't try to create directories like /var/lib/knot at build time.
++    # They are later created from NixOS itself.
++    ./dont-create-run-time-dirs.patch
++  ];
++
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [
+     gnutls liburcu libidn2 libunistring
+     nettle libedit
+@@ -33,7 +46,9 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   doInstallCheck = false; # needs pykeymgr?
+ 
+-  postInstall = ''rm -r "$out"/var "$out"/lib/*.la'';
++  postInstall = ''
++    rm -r "$out"/lib/*.la
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Authoritative-only DNS server from .cz domain registry";
+diff --git a/pkgs/servers/dns/knot-dns/dont-create-run-time-dirs.patch b/pkgs/servers/dns/knot-dns/dont-create-run-time-dirs.patch
+new file mode 100644
+index 000000000000..9fe165e7681d
+--- /dev/null
++++ b/pkgs/servers/dns/knot-dns/dont-create-run-time-dirs.patch
+@@ -0,0 +1,32 @@
++diff --git a/samples/Makefile.am b/samples/Makefile.am
++index c253c91..107401d 100644
++--- a/samples/Makefile.am
+++++ b/samples/Makefile.am
++@@ -19,11 +19,6 @@ EXTRA_DIST = knot.sample.conf.in example.com.zone
++ 
++ if HAVE_DAEMON
++ 
++-install-data-local: knot.sample.conf
++-	if [ \! -f $(DESTDIR)/$(config_dir)/knot.sample.conf ]; then \
++-	  $(INSTALL) -d $(DESTDIR)/$(config_dir); \
++-	  $(INSTALL_DATA) knot.sample.conf $(srcdir)/example.com.zone $(DESTDIR)/$(config_dir); \
++-	fi
++ uninstall-local:
++ 	-rm -rf $(DESTDIR)/$(config_dir)/knot.sample.conf \
++ 	        $(DESTDIR)/$(config_dir)/example.com.zone
++diff --git a/src/utils/Makefile.inc b/src/utils/Makefile.inc
++index e6765d9..d859d23 100644
++--- a/src/utils/Makefile.inc
+++++ b/src/utils/Makefile.inc
++@@ -79,11 +79,6 @@ endif HAVE_DNSTAP
++ endif HAVE_UTILS
++ 
++ if HAVE_DAEMON
++-# Create storage and run-time directories
++-install-data-hook:
++-	$(INSTALL) -d $(DESTDIR)/@config_dir@
++-	$(INSTALL) -d $(DESTDIR)/@run_dir@
++-	$(INSTALL) -d $(DESTDIR)/@storage_dir@
++ 
++ sbin_PROGRAMS = knotc knotd
++ 
