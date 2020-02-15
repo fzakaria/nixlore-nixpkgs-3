@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bayesian-optimization: init at 1.0.1
-Date: Sat, 15 Feb 2020 05:23:10 +0000
-Message-ID: <80017.rc379740758@nixpkgs.nixlore.dev>
-In-Reply-To: <80017.rc379740664@nixpkgs.nixlore.dev>
-References: <80017@nixpkgs.nixlore.dev> <80017.rc379740664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts{,-extra,-cjk}: update
+Date: Sat, 15 Feb 2020 06:06:48 +0000
+Message-ID: <79762.c586558398@nixpkgs.nixlore.dev>
+In-Reply-To: <79762@nixpkgs.nixlore.dev>
+References: <79762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017#discussion_r379740758
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79762#issuecomment-586558398
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  checkPhase = ''
-> +    pytest \
-> +      tests/test_acceptance.py \
-> +      tests/test_observer.py \
-> +      tests/test_util.py \
-> +      tests/test_bayesian_optimization.py \
-> +      tests/test_queue.py \
-> +      tests/test_target_space.py
-
-otherwise LGTM
+Fedora made Noto CJK the default: https://fedoraproject.org/wiki/Changes/CJKDefaultFontsToNoto, changing it from Source Han. But of course having all the fonts packaged would be best; I think [Source Han Mono](https://github.com/adobe-fonts/source-han-mono/) is distinct from Noto Sans Mono CJK.
