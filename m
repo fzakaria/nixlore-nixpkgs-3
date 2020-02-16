@@ -1,15 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/37] Merge staging-next into staging
-Date: Sun, 16 Feb 2020 08:06:26 +0000
-Message-ID: <80252.patch.efac8279c21a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/37] gitAndTools.gitRemoteGcrypt: 1.2 -> 1.3
+Date: Sun, 16 Feb 2020 08:06:27 +0000
+Message-ID: <80252.patch.de6b81a89b66@nixpkgs.nixlore.dev>
 In-Reply-To: <80252@nixpkgs.nixlore.dev>
 References: <80252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80252/commits/efac8279c21a5df236826ceed3bf18d867226c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80252/commits/de6b81a89b666095a1ddea3a2f343c332da5d60f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit efac8279c21a5df236826ceed3bf18d867226c1e is a merge and has no patch of its own.]
+---
+ .../git-and-tools/git-remote-gcrypt/default.nix               | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
+index ff0f702269c2..4e6e450657d2 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
+@@ -5,14 +5,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "git-remote-gcrypt";
+-  version = "1.2";
++  version = "1.3";
+   rev = version;
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "spwhitton";
+     repo = "git-remote-gcrypt";
+-    sha256 = "0isfg0vlmcphxzj4jm32dycprhym26ina1b28jgc4j57kiqqrdcy";
++    sha256 = "0n8fzvr6y0pxrbvkywlky2bd8jvi0ayp4n9hwi84l1ldmv4a40dh";
+   };
+ 
+   outputs = [ "out" "man" ];
