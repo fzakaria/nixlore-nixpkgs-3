@@ -1,15 +1,48 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Merge pull request #75163 from rnhmjoj/gohu
-Date: Sun, 16 Feb 2020 07:13:09 +0000
-Message-ID: <80249.patch.f8c3e1577173@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] gitAndTools.gh: 0.5.4 -> 0.5.5
+Date: Sun, 16 Feb 2020 07:13:10 +0000
+Message-ID: <80249.patch.66f50128dc06@nixpkgs.nixlore.dev>
 In-Reply-To: <80249@nixpkgs.nixlore.dev>
 References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/f8c3e1577173b96e7a6962419b83086da7becda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/66f50128dc065713ee6896dca3ea8ccdfbae7bb5
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f8c3e1577173b96e7a6962419b83086da7becda3 is a merge and has no patch of its own.]
+https://github.com/cli/cli/releases/tag/v0.5.5
+---
+ .../version-management/git-and-tools/gh/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 4e461c490984..19f97e8994cf 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "gh";
+-  version = "0.5.4";
++  version = "0.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "1i8zxz1vwr86654bxrb8ryh9mk3hsgyrkaxx17dnvasdvym49vrs";
++    sha256 = "0jmkcx95kngzylqhllg33s094rggpsrgky704z8v6j4969xgrfnc";
+   };
+ 
+   modSha256 = "0ina3m2ixkkz2fws6ifwy34pmp6kn5s3j7w40alz6vmybn2smy1h";
+@@ -29,7 +29,7 @@ buildGoModule rec {
+ 
+   meta = with lib; {
+     description = "GitHub CLI tool";
+-    homepage = "https://github.com/cli/cli";
++    homepage = "https://cli.github.com/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ zowoq ];
+   };
