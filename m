@@ -1,27 +1,27 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
-Date: Sun, 16 Feb 2020 10:10:55 +0000
-Message-ID: <80262.rc379891285@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2020 10:11:45 +0000
+Message-ID: <80262.rc379891342@nixpkgs.nixlore.dev>
 In-Reply-To: <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
 References: <80262@nixpkgs.nixlore.dev> <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#discussion_r379891285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#discussion_r379891342
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/rink/default.nix b/pkgs/applications/science/misc/rink/default.nix
-> @@ -10,12 +10,11 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/applications/virtualization/railcar/default.nix b/pkgs/applications/virtualization/railcar/default.nix
+> @@ -11,15 +11,11 @@ rustPlatform.buildRustPackage rec {
 > [...]
->      sha256 = "0vl996y58a9b62d8sqrpfn2h8qkya7qbg5zqsmy7nxhph1vhbspj";
->    };
-> -  cargoPatches = [ ./cargo-lock.patch ];
->  
-> -  # Delete this on next update; see #79975 for details
-> -  legacyCargoFetcher = true;
-> +  # Upstreamed in https://github.com/tiffany352/rink-rs/pull/53
-> +  cargoPatches = [ ./cargo-lock.patch ];
+> -
+> -  cargoSha256 = "1k4y37x783fsd8li17k56vlx5ziwmrz167a0w5mcb9sgyd2kc19a";
+> -
+> -  buildInputs = [ libseccomp ];
+> -
+>    # Submitted upstream https://github.com/oracle/railcar/pull/44
+>    cargoPatches = [ ./cargo-lock.patch ];
+> +  cargoSha256 = "10qxkxpdprl2rcgy52s3q5gyg3i75qmx68rpl7cx1bgjzppfn9c3";
 
-This one has been merged in https://github.com/tiffany352/rink-rs/pull/53, so we'll be able to drop this patch once the next release comes out.
+This one was upstreamed months ago, but it looks like Oracle has killed the Railcar project, so I suppose we'll carry this patch around for as long as we keep it packaged.
