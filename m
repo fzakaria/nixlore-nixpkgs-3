@@ -1,35 +1,36 @@
-From: "Lenz Weber" <lenz.weber@mayflower.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] androidenv build-tools: fix old versions under linux
-Date: Sun, 16 Feb 2020 07:13:56 +0000
-Message-ID: <80249.patch.5ef31532b14e@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] xpra: 3.0.5 -> 3.0.6
+Date: Sun, 16 Feb 2020 07:13:57 +0000
+Message-ID: <80249.patch.c17c99800008@nixpkgs.nixlore.dev>
 In-Reply-To: <80249@nixpkgs.nixlore.dev>
 References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/5ef31532b14ebf9eca3e156839c54345b69b8a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/c17c99800008c5f530fa49a0eebac7bd6c087853
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/androidenv/build-tools.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/xpra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/mobile/androidenv/build-tools.nix b/pkgs/development/mobile/androidenv/build-tools.nix
-index 9e273468cd3f..e648c83fa17d 100644
---- a/pkgs/development/mobile/androidenv/build-tools.nix
-+++ b/pkgs/development/mobile/androidenv/build-tools.nix
-@@ -7,8 +7,10 @@ deployAndroidPackage {
-   patchInstructions = ''
-     ${lib.optionalString (os == "linux") ''
-       addAutoPatchelfSearchPath $packageBaseDir/lib
--      addAutoPatchelfSearchPath $packageBaseDir/lib64
--      autoPatchelf --no-recurse $packageBaseDir/lib64
-+      if [[ -d $packageBaseDir/lib64 ]]; then
-+        addAutoPatchelfSearchPath $packageBaseDir/lib64
-+        autoPatchelf --no-recurse $packageBaseDir/lib64
-+      fi
-       autoPatchelf --no-recurse $packageBaseDir
-     ''}
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index e6d1d7c64245..ea4e84889f9f 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -14,11 +14,11 @@ let
+   xf86videodummy = callPackage ./xf86videodummy { };
+ in buildPythonApplication rec {
+   pname = "xpra";
+-  version = "3.0.5";
++  version = "3.0.6";
  
+   src = fetchurl {
+     url = "https://xpra.org/src/${pname}-${version}.tar.xz";
+-    sha256 = "1zy4q8sq0j00ybxw3v8ylaj2aj10x2gb0a05aqbcnrwp3hf983vz";
++    sha256 = "0msm53iphb6zr1phb2knkrn94hjcg3a9n1vvbis5sipdvlx50m08";
+   };
+ 
+   patches = [
