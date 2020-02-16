@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkFarmFromDrvs: Add a trivial builder to create a linkFarm from a list of derivations
-Date: Sun, 16 Feb 2020 01:55:37 +0000
-Message-ID: <70154.c586660060@nixpkgs.nixlore.dev>
-In-Reply-To: <70154@nixpkgs.nixlore.dev>
-References: <70154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] essentia: init at 2.1_beta5
+Date: Sun, 16 Feb 2020 12:46:04 +0000
+Message-ID: <70389.c586702435@nixpkgs.nixlore.dev>
+In-Reply-To: <70389@nixpkgs.nixlore.dev>
+References: <70389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70154#issuecomment-586660060
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70389#issuecomment-586702435
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/117
+Closing. There's a mess with the commits here + there are too much build errors upstream fixed but haven't made a release yet. I'll open a new PR when there's a new release upstream.
