@@ -1,27 +1,18 @@
-From: "sondr3" <sondr3@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: 0.9.1 -> 0.9.5
-Date: Sun, 16 Feb 2020 20:48:26 +0000
-Message-ID: <80294.rc379932156@nixpkgs.nixlore.dev>
-In-Reply-To: <80294.rc379930780@nixpkgs.nixlore.dev>
-References: <80294@nixpkgs.nixlore.dev> <80294.rc379930780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/top-level: attrs -> attrsOf for system.build
+Date: Sun, 16 Feb 2020 20:56:06 +0000
+Message-ID: <80162.c586751754@nixpkgs.nixlore.dev>
+In-Reply-To: <80162@nixpkgs.nixlore.dev>
+References: <80162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80294#discussion_r379932156
-X-GitHub-Login: sondr3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80162#issuecomment-586751754
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
-> @@ -2,20 +2,19 @@
-> [...]
->      owner = "kbknapp";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "02gsarwm4gjkr9m4sfbjwp37xmqhch8qpyy027bxqkg8iyipxm69";
-> +    # This is the git commit that produced 0.9.5, according to crates.io, but
-> +    # the tag is missing in git. See here for details:
-> +    # https://github.com/kbknapp/cargo-outdated/issues/206
-> +    rev = "7685da3265749bb7ae2b436a132f51d19b409bff";
-
-I guess the maintainer simply forgot to push the tag? In any case, this looks good to me.
+@Infinisil just change to `attrsOf unspecified` and run
+```
+nix-instantiate nixos/release-combined.nix -A tested
+```
