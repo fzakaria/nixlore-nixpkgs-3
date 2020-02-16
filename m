@@ -1,23 +1,59 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-fmt: upgrade cargo fetcher and cargoSha256
-Date: Sun, 16 Feb 2020 21:27:43 +0000
-Message-ID: <80299.c586756108@nixpkgs.nixlore.dev>
-In-Reply-To: <80299@nixpkgs.nixlore.dev>
-References: <80299@nixpkgs.nixlore.dev>
+Subject: `who` command not updating (possible libutempter problem)
+Date: Sun, 16 Feb 2020 21:31:09 +0000
+Message-ID: <80302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80299#issuecomment-586756108
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80302
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Under the directory produced by `nix-review pr 80299 --eval ofborg`:
-`time "fd --extension nix --exec nixpkgs-fmt"`
+**Expected behavior**
+
+When I open a new terminal window, in some terminal emulator, the `who` command will have a new entry showing my logged in on that pseudo-tty (pts/5 or whatever)
+
+**Additional context**
+
+Looking online, I found this answer: https://unix.stackexchange.com/questions/441717/w-command-doesnt-show-all-pseudo-terminal-sessions, which suggests that terminal emulators won't, in general, update the file that `who` reads from, but they can be made to, and specifically that they do so using `libutempter`.
+
+Next I tried several things. 
+1. I tried using guake, which is already bundled with utempter. That didn't help. 
+1. Next I tried adding libutempter to konsole (the TE I use), using `overrideDerivation`, this didn't help. 
+1. I tried running utempter manually, installing it through security.wrappers, as I saw in the `mosh` package, so that it would set the setgid bit. I could then run `utempter` from the command line, but it just always exited with an error, and didn't output anything. There was no usage text or help text or anything. I looked up online the right arguments to pass it and this didn't help. It sitll just returned error.
+
+this is how I installed it:
 ```
-real	0m6.313s
-user	0m32.337s
-sys	0m16.287s
+  security.wrappers = {
+    utempter = {
+      source = "${pkgs.libutempter}/lib/utempter/utempter";
+      owner = "nobody";
+      group = "utmp";
+      setuid = false;
+      setgid = true;
+    };
+  };
 ```
-:astonished: 
-Seems to work fine, thanks!
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.91, NixOS, 20.03pre206632.b0bbacb5213 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre206632.b0bbacb5213"`
+ - channels(qolen): `"nixos-20.03pre202088.e89b21504f3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: libutempter, konsole, guake
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80302
