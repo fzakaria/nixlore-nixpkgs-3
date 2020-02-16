@@ -1,19 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
-Date: Sun, 16 Feb 2020 00:50:42 +0000
-Message-ID: <80098.c586656485@nixpkgs.nixlore.dev>
-In-Reply-To: <80098@nixpkgs.nixlore.dev>
-References: <80098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exifprobe: init at 2.1.0
+Date: Sun, 16 Feb 2020 00:50:59 +0000
+Message-ID: <80205.rc379866520@nixpkgs.nixlore.dev>
+In-Reply-To: <80205.patch.2ccbfa4b22ad@nixpkgs.nixlore.dev>
+References: <80205@nixpkgs.nixlore.dev> <80205.patch.2ccbfa4b22ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80098#issuecomment-586656485
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80205#discussion_r379866520
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, just a heads up here the commit message didn't match the contribution guidelines, but the pr title did. e94a84a144b83eebfcfb33ac3315c01d0d4b3a0a
+> diff --git a/pkgs/tools/graphics/exifprobe/default.nix b/pkgs/tools/graphics/exifprobe/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "exifprobe";
+> +  version = "2.1.0";
 
-```
-pythonPackages.imgaug: fix broken augmenters tests
-```
+how was this version determined?
