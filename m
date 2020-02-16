@@ -1,27 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moolticute: 0.30.8 -> 0.42.32-testing
-Date: Sun, 16 Feb 2020 16:37:31 +0000
-Message-ID: <80222.rc379916049@nixpkgs.nixlore.dev>
-In-Reply-To: <80222.rc379885029@nixpkgs.nixlore.dev>
-References: <80222@nixpkgs.nixlore.dev> <80222.rc379885029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsclock: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 16:38:29 +0000
+Message-ID: <80254.r359414899@nixpkgs.nixlore.dev>
+In-Reply-To: <80254@nixpkgs.nixlore.dev>
+References: <80254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80222#discussion_r379916049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80254#pullrequestreview-359414899
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/moolticute/default.nix b/pkgs/applications/misc/moolticute/default.nix
-> @@ -1,36 +1,44 @@
-> [...]
-> +, qmake
-> +, qtbase
-> +, qttools
-> +, qtwebsockets
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +mkDerivation rec {
+Approved.
 
-as do i, it causes a lot of confusion. Or `buildQtApplication`
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80254
+1 package built:
+rsclock
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
