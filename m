@@ -1,32 +1,34 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.spyder broken
-Date: Sun, 16 Feb 2020 23:38:49 +0000
-Message-ID: <80083.c586768900@nixpkgs.nixlore.dev>
-In-Reply-To: <80083@nixpkgs.nixlore.dev>
-References: <80083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
+Date: Sun, 16 Feb 2020 23:38:53 +0000
+Message-ID: <80262.rc379944118@nixpkgs.nixlore.dev>
+In-Reply-To: <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
+References: <80262@nixpkgs.nixlore.dev> <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80083#issuecomment-586768900
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#discussion_r379944118
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for having a look @FRidh.
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -114,24 +114,39 @@ stdenv.mkDerivation (filteredArgs // {
+> [...]
+> +  # patchPhase may create the Cargo.lock if upstream has not shipped one.
+> +  postPatch = (args.postPatch or "") + stdenv.lib.optionalString validateCargoDeps ''
+> +    (
+> +      cd ..
+> +
+> +      # Use a glob to avoid a dependency on the name of the unpacked source dir.
+> +      cargoDepsLockfile=$cargoDepsCopy/Cargo.lock
+> +      srcLockfile=$(ls */Cargo.lock | grep -v $cargoDepsLockfile)
 
-> did you run into any issues with code completions with 3.3.x?
+LMK if there's a better way to do this, but this removes the implicit dependency on having come out of `fetchFromGitHub` and having a `src` directory that is exactly named "source".  E.g., it allows us to delete things like this:
 
-I don't use Spyder standalone, it's a component of cq-editor which I maintain. But even in cq-editor, I still don't use code completion. So I can't shed any light on what the Spyder devs mean when they write:
+```nix
+  # N.B. The cargo vendor consistency checker searches in "source" for lockfile
+  cargoDepsHook = ''
+    ln -s wishbone-tool source
+  '';
 ```
-    # This is here until Jedi 0.15+ fixes completions for
-    # Numpy and Pandas
-    'jedi==0.14.1',
-```
-
-I couldn't find and issues discussing the Jedi problems in either Spyder or Jedi, and python-language-server uses Jedi and was passing tests specifically with numpy and pandas, so I patched the version requirement for nixpkgs in my PR. 
-
-But I've chased my tail in a complete circle anyway. Turns out cq-editor doesn't work with Spyder 4.x, so I would have to leave Spyder 3.x in nixpkgs. So reverting to 3.3.x is a good solution to me. 
-
-Do you want to revert it or should I do it in my PR?
-
-Note that spyder-kernels would need to be reverted as well. https://github.com/spyder-ide/spyder/blob/47e0d1dc1486755602a5800a90aa964b23bd3e0a/setup.py#L241
