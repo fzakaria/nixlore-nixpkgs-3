@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: fix build by migrating off legacy fetchCargo
-Date: Sun, 16 Feb 2020 17:36:13 +0000
-Message-ID: <80216.c586732155@nixpkgs.nixlore.dev>
-In-Reply-To: <80216@nixpkgs.nixlore.dev>
-References: <80216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/ociTools: exec is a shell builtin, not an external command
+Date: Sun, 16 Feb 2020 17:41:46 +0000
+Message-ID: <80279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80216#issuecomment-586732155
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80279
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-didn't change version, functionality should be the same
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80279
+base-commit: 201d464f1207961f535f3b70fb305dd016dcd882
