@@ -1,35 +1,37 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlab: upgrade cargo fetcher and cargoSha256
-Date: Sun, 16 Feb 2020 04:11:47 +0000
-Message-ID: <80238.patch.72d38299d992@nixpkgs.nixlore.dev>
-In-Reply-To: <80238@nixpkgs.nixlore.dev>
-References: <80238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wishbone-utils: 0.2.8 -> 0.6.9
+Date: Sun, 16 Feb 2020 04:28:50 +0000
+Message-ID: <80239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80238/commits/72d38299d992f4371efc809038af8c39c65e192f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80239
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Infra upgrade as part of #79975; no functional change expected.
----
- pkgs/development/tools/misc/texlab/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+The upstream repository has moved its URL here:
+https://github.com/xobs/wishbone-utils
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index d98a4018867f..be3a6d47a159 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -15,10 +15,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "12zfcvbihirh38xxzc8fbx293m4vsrhq6kh0qnhnhlrx75m09l9i";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "11labj3zf7ahbly1ylwliqhxzydbxz9w8z991575daj7a2nbw1q0";
-+  cargoSha256 = "08fi0c4s0d1p2rqxvj1y82zg6xl3n0ikgyhgrjwh6xay8f0121f0";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
+This also contains some cleanup to make the cargo tarball checker find the cargo
+lockfile in the source directory; see #79975 for details.
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80239
+base-commit: 6d881472ef7c6a592eda36c2783130dc03c678b9
