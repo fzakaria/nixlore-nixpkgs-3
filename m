@@ -1,19 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: patch configure after the autoreconf phase, not before it
-Date: Sun, 16 Feb 2020 21:36:35 +0000
-Message-ID: <80006.r359430847@nixpkgs.nixlore.dev>
-In-Reply-To: <80006@nixpkgs.nixlore.dev>
-References: <80006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve callPackage error message!
+Date: Sun, 16 Feb 2020 21:46:41 +0000
+Message-ID: <79877.c586757854@nixpkgs.nixlore.dev>
+In-Reply-To: <79877@nixpkgs.nixlore.dev>
+References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80006#pullrequestreview-359430847
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-586757854
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This fixes static-haskell-nix's CI.
-
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+@edolstra I guess you're referring to the levenshtein distance being implemented in nix code? That's the only thing that's "general-purpose" here. Yeah I guess a `builtins.levenshtein[AtMost]` might be a good idea in Nix itself, but there is no harm having this implemented in Nix code.
