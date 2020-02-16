@@ -1,36 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] verilator: 4.026 -> 4.028
-Date: Sun, 16 Feb 2020 07:14:25 +0000
-Message-ID: <80249.patch.d54a58a2cdc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] build-fhs-userenv: runCommand -> runCommandLocal (#77253)
+Date: Sun, 16 Feb 2020 07:14:26 +0000
+Message-ID: <80249.patch.d394c82cde39@nixpkgs.nixlore.dev>
 In-Reply-To: <80249@nixpkgs.nixlore.dev>
 References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/d54a58a2cdc9828a4dc646fb830fbddad2e6bb6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/d394c82cde39f3acd4be0a0d22fe379e6c656e85
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's a trivial derivation, no need to build remotely (it's slower that
+way).
 ---
- pkgs/applications/science/electronics/verilator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/build-fhs-userenv/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-index c47d055a32ba..7163c201dbfc 100644
---- a/pkgs/applications/science/electronics/verilator/default.nix
-+++ b/pkgs/applications/science/electronics/verilator/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/build-support/build-fhs-userenv/default.nix b/pkgs/build-support/build-fhs-userenv/default.nix
+index 707b256cd4b4..e7db6a75297d 100644
+--- a/pkgs/build-support/build-fhs-userenv/default.nix
++++ b/pkgs/build-support/build-fhs-userenv/default.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, runCommand, writeScript, stdenv, coreutils }:
++{ callPackage, runCommandLocal, writeScript, stdenv, coreutils }:
  
- stdenv.mkDerivation rec {
-   pname = "verilator";
--  version = "4.026";
-+  version = "4.028";
+ let buildFHSEnv = callPackage ./env.nix { }; in
  
-   src = fetchurl {
-     url    = "https://www.veripool.org/ftp/${pname}-${version}.tgz";
--    sha256 = "1b4zxwgd780yxql11r2333qhl7ki5jxh9jxlyhv9xqml9aq8myva";
-+    sha256 = "1rl92jnayhc1j47gjxdz2zf1by9vzlawbyw9mf1d7d2y22dqak1l";
-   };
+@@ -23,10 +23,11 @@ let
+     exec ${run} "$@"
+   '';
  
-   enableParallelBuilding = true;
+-in runCommand name {
++in runCommandLocal name {
+   inherit meta;
++
+   passthru = passthru // {
+-    env = runCommand "${name}-shell-env" {
++    env = runCommandLocal "${name}-shell-env" {
+       shellHook = ''
+         exec ${chrootenv}/bin/chrootenv ${init runScript} "$(pwd)"
+       '';
