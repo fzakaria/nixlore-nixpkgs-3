@@ -1,25 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic-builder: fix Darwin regression for lmdb
-Date: Sun, 16 Feb 2020 11:59:41 +0000
-Message-ID: <80191.rc379897677@nixpkgs.nixlore.dev>
-In-Reply-To: <80191.rc379882074@nixpkgs.nixlore.dev>
-References: <80191@nixpkgs.nixlore.dev> <80191.rc379882074@nixpkgs.nixlore.dev>
+Subject: Re: NIX_SSHOPTS not passed properly to nix-build in nixos-rebuild.sh
+Date: Sun, 16 Feb 2020 12:12:25 +0000
+Message-ID: <80142.c586699245@nixpkgs.nixlore.dev>
+In-Reply-To: <80142@nixpkgs.nixlore.dev>
+References: <80142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80191#discussion_r379897677
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80142#issuecomment-586699245
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -384,7 +384,7 @@ stdenv.mkDerivation ({
->      done
->  
->      for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
-> -      for lib in "$d/"*.dylib; do
-> +      for lib in "$d/"*.{dylib,so}; do
+> reading through [NixOS/nix#1994](https://github.com/NixOS/nix/issues/1994) it seems NIX_SSHOPTS isn't supported for `ssh://` paths.
+> The best thing you could do would to create custom ssh_config and pass as a parameter, described in [NixOS/nix#1994 (comment)](https://github.com/NixOS/nix/issues/1994#issuecomment-392195357)
 
-The install_name needs to point to the full path to the final library location. Perhaps, the library got moved as a result of 8d4509e34d85501dca2eed1a2dfbd5c0611b0f5b so the line
-https://github.com/NixOS/nixpkgs/blob/82945f364faa580a7c701c83d9c6c5cc9b7ef2fe/pkgs/development/libraries/lmdb/default.nix#L26
-needs to be updated to reflect the move.
+No, `NIX_SSHOPTS` works fine when `nix-build`/ `nix build` is invoked directly. https://github.com/NixOS/nix/issues/1994 is about passing the port number in the `ssh://`-URL instead of `NIX_SSHOPTS`. This is issue is about `NIX_SSHOPTS` somehow not getting properly passed to `nix-build`/ `nix build` when called through `nixos-rebuild`. I tried some debbuging with local nixpkgs (because `nixos-rebuild` re-launches itself after updating) and tracing (ob bash and strace level) on and so forth, but couldn't pinpoint, less fix the issue on my own.
