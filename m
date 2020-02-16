@@ -1,21 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyprog: fix pkg_resources crash
-Date: Sun, 16 Feb 2020 18:22:44 +0000
-Message-ID: <80281.r359420354@nixpkgs.nixlore.dev>
-In-Reply-To: <80281@nixpkgs.nixlore.dev>
-References: <80281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restic: switch to default go compiler
+Date: Sun, 16 Feb 2020 18:29:44 +0000
+Message-ID: <80283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80281#pullrequestreview-359420354
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80283
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-whoops, sorry for not testing this when updating :(
+There is no more need to use non-default go compiler for restic.
 
-Works for me!
+###### Things done
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80283)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80283
+base-commit: 3990b914c34e9e4503ebdea71e241f91e3bc788c
