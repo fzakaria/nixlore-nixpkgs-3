@@ -1,15 +1,31 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] master -> staging-next
-Date: Sun, 16 Feb 2020 08:04:51 +0000
-Message-ID: <80249.c586679614@nixpkgs.nixlore.dev>
-In-Reply-To: <80249@nixpkgs.nixlore.dev>
-References: <80249@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/37] Staging next
+Date: Sun, 16 Feb 2020 08:06:14 +0000
+Message-ID: <80252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249#issuecomment-586679614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80252
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates from master are typically merged via staging-next into staging, however, that is not necessary per se, e.g., if there aren't any updates in staging-next (as was the case now) there is no point.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80252
+base-commit: c2b6b6d97e1b871e1186fe7a2f0661fd369b8f34
