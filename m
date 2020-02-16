@@ -1,31 +1,34 @@
-From: "edef" <edef@edef.eu>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/ociTools: exec is a shell builtin, not an external command
-Date: Sun, 16 Feb 2020 17:41:47 +0000
-Message-ID: <80279.patch.2aa4fba8d135@nixpkgs.nixlore.dev>
-In-Reply-To: <80279@nixpkgs.nixlore.dev>
-References: <80279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacsPackages.org-roam: init at 0.1.2
+Date: Sun, 16 Feb 2020 17:48:03 +0000
+Message-ID: <80280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80279/commits/2aa4fba8d13532c249a2e814017633e2737ded0a
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80280
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/builders/images/ocitools.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+org-roam seems to be a nice package, but it's not packaged into melpa/elpa
 
-diff --git a/doc/builders/images/ocitools.xml b/doc/builders/images/ocitools.xml
-index f61075b242f8..e8cd3472f54d 100644
---- a/doc/builders/images/ocitools.xml
-+++ b/doc/builders/images/ocitools.xml
-@@ -25,7 +25,7 @@
- buildContainer {
-   args = [ (with pkgs; writeScript "run.sh" ''
-     #!${bash}/bin/bash
--    ${coreutils}/bin/exec ${bash}/bin/bash
-+    exec ${bash}/bin/bash
-   '').outPath ]; <co xml:id='ex-ociTools-buildContainer-1' />
- 
-   mounts = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I'm running it now and it works fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80280
+base-commit: 201d464f1207961f535f3b70fb305dd016dcd882
