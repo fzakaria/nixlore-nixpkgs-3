@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Sun, 16 Feb 2020 21:23:36 +0000
-Message-ID: <79877.c586755607@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
+Date: Sun, 16 Feb 2020 21:33:25 +0000
+Message-ID: <79707.c586756674@nixpkgs.nixlore.dev>
+In-Reply-To: <79707@nixpkgs.nixlore.dev>
+References: <79707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-586755607
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707#issuecomment-586756674
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil The evaluation time of your benchmark may be dominated by time spent in the module system. Benchmarking Nixpkgs by itself should help to make the results more significant, considering that standard error estimate is currently rather high.
+Okay thanks, I have commented this as a workaround in my `configuration.nix`. Hopefully we can solve the underlying issue.
