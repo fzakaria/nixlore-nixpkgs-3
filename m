@@ -1,23 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gdm: Fix pulseaudio tmpfiles structure
-Date: Sun, 16 Feb 2020 20:20:05 +0000
-Message-ID: <80274.rc379930302@nixpkgs.nixlore.dev>
-In-Reply-To: <80274.patch.eeb0e46e4e2f@nixpkgs.nixlore.dev>
-References: <80274@nixpkgs.nixlore.dev> <80274.patch.eeb0e46e4e2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Startx: Implement xserverArgs, improve logfile location
+Date: Sun, 16 Feb 2020 20:22:16 +0000
+Message-ID: <80272.rc379930472@nixpkgs.nixlore.dev>
+In-Reply-To: <80272.patch.c05f8c1a278e@nixpkgs.nixlore.dev>
+References: <80272@nixpkgs.nixlore.dev> <80272.patch.c05f8c1a278e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80274#discussion_r379930302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80272#discussion_r379930472
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-> @@ -168,7 +168,8 @@ in
->      systemd.tmpfiles.rules = [
->        "d /run/gdm/.config 0711 gdm gdm -"
->      ] ++ optionals config.hardware.pulseaudio.enable [
-> -      "L+ /run/gdm/.config/pulse - - - - ${pulseConfig}"
-> +      "d /run/gdm/.config/pulse 0711 gdm gdm"
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -748,8 +748,9 @@ self: super:
+>      ];
+>      propagatedBuildInputs = [ self.xauth ]
+>                           ++ lib.optionals isDarwin [ self.libX11 self.xorgproto ];
+> -    prePatch = ''
+> -      sed -i 's|^defaultserverargs="|&-logfile \"$HOME/.xorg.log\"|p' startx.cpp
+> +    # Link to system's xserverrc
+> +    fixupPhase = ''
+> +      ln -sf /etc/X11/xinit/xserverrc $out/etc/X11/xinit/xserverrc
 
-this is different than `"d /run/gdm/.config 0711 gdm gdm -"`
+we should never override fixupPhase, there's important things that happen in it.
+Please use `postFixup`.
