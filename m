@@ -1,17 +1,15 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] master -> staging-next
-Date: Sun, 16 Feb 2020 07:13:02 +0000
-Message-ID: <80249@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge pull request #79976 from bhipple/feature/fetchcargo-readme
+Date: Sun, 16 Feb 2020 07:13:03 +0000
+Message-ID: <80249.patch.6abb59c6ba75@nixpkgs.nixlore.dev>
+In-Reply-To: <80249@nixpkgs.nixlore.dev>
+References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/6abb59c6ba75e46ce61b9ff416a1e78ff7a94f82
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposing to merge master -> staging to fix ~10 Rust packages via https://github.com/NixOS/nixpkgs/pull/80153, and also avoid merge conflicts with the treewide no-op https://github.com/NixOS/nixpkgs/pull/79978
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/80249
-base-commit: 424697d51222211c33d37b5925d56731362f8e86
+[nixlore: commit 6abb59c6ba75e46ce61b9ff416a1e78ff7a94f82 is a merge and has no patch of its own.]
