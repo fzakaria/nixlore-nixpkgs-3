@@ -1,28 +1,27 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic-builder: fix Darwin regression for lmdb
-Date: Sun, 16 Feb 2020 10:15:46 +0000
-Message-ID: <80191.rc379891578@nixpkgs.nixlore.dev>
-In-Reply-To: <80191.rc379882074@nixpkgs.nixlore.dev>
-References: <80191@nixpkgs.nixlore.dev> <80191.rc379882074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
+Date: Sun, 16 Feb 2020 10:16:07 +0000
+Message-ID: <80262.rc379891602@nixpkgs.nixlore.dev>
+In-Reply-To: <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
+References: <80262@nixpkgs.nixlore.dev> <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80191#discussion_r379891578
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#discussion_r379891602
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -384,7 +384,7 @@ stdenv.mkDerivation ({
->      done
->  
->      for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
-> -      for lib in "$d/"*.dylib; do
-> +      for lib in "$d/"*.{dylib,so}; do
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -53,10 +53,12 @@ all crate sources of this package. Currently it is obtained by inserting a
+> [...]
+> -added in `cargoPatches` will also be prepended to the patches in `patches` at
+> -build-time.
+> +Per the instructions in the [Cargo Book](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html)
+> +best practices guide, Rust applications should always commit the `Cargo.lock`
+> +file in git to ensure a reproducible build. However, a few packages do not, and
+> +Nix depends on this file, so if it missing you can use `cargoPatches` to apply
+> +it in the `patchPhase`. Consider sending a PR upstream with a note to the
+> +maintainer describing why it's important to include in the application.
 
-BTW the Darwin nix-store in front of me (no cross-compilation) has 44421 `.dylib`s and 778 `.so`s. Of those `.so`s, there are two distinct ones that `otool -hv` reports as `DYLIB` rather than `BUNDLE`:
-
- - the `libstdbuf.so` from coreutils
- - the `liblmdb.so` from lmdb at issue here
-
-I have no idea whether the real root cause for this issue is something to do with them, but as it stands, there definitely are dylibs with suffix `.so` on Darwin.
+Aside from helping us out by letting us delete custom patches, it's also in the best interests of users/maintainers to provide a reproducible binary build and explicitly called out in the Rust/Cargo guides, so I'd imagine most maintainers would be receptive to a PR on this one.  Always worth a shot at least, particularly since `cargoPatches` already requires us to express it in patch form!
