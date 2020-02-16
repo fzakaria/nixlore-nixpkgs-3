@@ -1,17 +1,15 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] loc: upgrade cargo fetcher and cargoSha256
-Date: Sun, 16 Feb 2020 08:54:39 +0000
-Message-ID: <80257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loc: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 08:54:40 +0000
+Message-ID: <80257.c586682892@nixpkgs.nixlore.dev>
+In-Reply-To: <80257@nixpkgs.nixlore.dev>
+References: <80257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80257#issuecomment-586682892
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Infra upgrade as part of #79975; no functional change expected.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/80257
-base-commit: ebc94344f7780209df4e402105390e72253ff5c3
+@grahamcofborg build loc
