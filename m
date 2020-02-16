@@ -1,15 +1,17 @@
-From: "jul1u5" <jul1u5@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot Install Mono
-Date: Sun, 16 Feb 2020 01:45:55 +0000
-Message-ID: <80217.c586659591@nixpkgs.nixlore.dev>
-In-Reply-To: <80217@nixpkgs.nixlore.dev>
-References: <80217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra-cli: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 03:36:36 +0000
+Message-ID: <80229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80217#issuecomment-586659591
-X-GitHub-Login: jul1u5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80229
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I am not sure why it's taking so long.
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80229
+base-commit: 6d881472ef7c6a592eda36c2783130dc03c678b9
