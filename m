@@ -1,15 +1,22 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dar: 2.6.7 -> 2.6.8
-Date: Sat, 15 Feb 2020 21:58:24 +0000
-Message-ID: <79894.merged.1581803904@nixpkgs.nixlore.dev>
-In-Reply-To: <79894@nixpkgs.nixlore.dev>
-References: <79894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] arrow-cpp: 0.15.1 -> 0.16.0
+Date: Sun, 16 Feb 2020 00:25:08 +0000
+Message-ID: <79817.rc379865490@nixpkgs.nixlore.dev>
+In-Reply-To: <79817.patch.56c2b7cb9a97@nixpkgs.nixlore.dev>
+References: <79817@nixpkgs.nixlore.dev> <79817.patch.56c2b7cb9a97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79894
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79817#discussion_r379865490
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1170fc9a2cbf30e8746b2e2c7acd9a7a18819c09.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -35,6 +35,7 @@ in stdenv.mkDerivation rec {
+>    patches = [
+>      # patch to fix python-test
+>      ./darwin.patch
+> +    ./use-upstream-target-names.patch
+
+This has to do with the enabling of CMAKE_FIND_PACKAGE_PREFER_CONFIG? We need CMAKE_FIND_PACKAGE_PREFER_CONFIG for the static build? Can we upstream this patch?
