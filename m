@@ -1,44 +1,24 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 1.2.0 -> 1.3.1
-Date: Sun, 16 Feb 2020 20:35:09 +0000
-Message-ID: <80295.patch.6888cae7d672@nixpkgs.nixlore.dev>
-In-Reply-To: <80295@nixpkgs.nixlore.dev>
-References: <80295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gdm: Fix pulseaudio tmpfiles structure
+Date: Sun, 16 Feb 2020 20:35:23 +0000
+Message-ID: <80274.rc379931347@nixpkgs.nixlore.dev>
+In-Reply-To: <80274.rc379930302@nixpkgs.nixlore.dev>
+References: <80274@nixpkgs.nixlore.dev> <80274.rc379930302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80295/commits/6888cae7d672465f9eab60ff53df22622ed8c571
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80274#discussion_r379931347
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+> @@ -168,7 +168,8 @@ in
+>      systemd.tmpfiles.rules = [
+>        "d /run/gdm/.config 0711 gdm gdm -"
+>      ] ++ optionals config.hardware.pulseaudio.enable [
+> -      "L+ /run/gdm/.config/pulse - - - - ${pulseConfig}"
+> +      "d /run/gdm/.config/pulse 0711 gdm gdm"
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index d485ac199969..325338c376a2 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,9 +2,9 @@
- 
- buildGoPackage rec {
-   pname = "skaffold";
--  version = "1.2.0";
--  # rev is the 1.2.0 commit, mainly for skaffold version command output
--  rev = "80f82f42fe271aea1058f4a37776d52ab5a7c441";
-+  version = "1.3.1";
-+  # rev is the 1.3.1 commit, mainly for skaffold version command output
-+  rev = "6ba887a42438d1da578a005cf550e618fee6dfb8";
- 
-   goPackagePath = "github.com/GoogleContainerTools/skaffold";
-   subPackages = ["cmd/skaffold"];
-@@ -20,7 +20,7 @@ buildGoPackage rec {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "17gdxifv3n2kcmz1pvs2ni2llq30zw6dwxgy5crs97h7hjdk29fw";
-+    sha256 = "1ph7qyk5khdinxbhgqhhja8fz8b6q8yz5rj5xh0nwaff4bmlfd99";
-   };
- 
-   meta = {
+Omitting the age filed has the same effect as `-` according to the [man page](https://www.freedesktop.org/software/systemd/man/tmpfiles.d.html).
+Or are you referring to something else?
