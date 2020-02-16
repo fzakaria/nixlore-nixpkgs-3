@@ -1,22 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Sun, 16 Feb 2020 21:01:50 +0000
-Message-ID: <80075.c586752238@nixpkgs.nixlore.dev>
-In-Reply-To: <80075@nixpkgs.nixlore.dev>
-References: <80075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-audit: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 21:02:33 +0000
+Message-ID: <80296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586752238
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80296
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jonringer @kalbasit, I realized that using `buildGoModule` with subpackage we don't need `flutterEngine` lib anymore, because hover uses docker to **cross-build** when running the binary :D
-> This makes things a lot easier and compatible with `darwin`!
-> 
-> ![image](https://user-images.githubusercontent.com/7820865/74612104-0c277e80-50e1-11ea-98f6-8641fc3c93fc.png)
-> 
-> Sorry for realizing that after so many changes :/
+Infra upgrade as part of #79975; no functional change expected.
 
-Is that how it's supposed to be installed on Mac? It actually requires Docker to be installed first? Docker does not come pre-intalled on Mac, so I wonder if we need to wrap the binary with a check for Docker.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80296
+base-commit: 56c4800e7f9d57b102bb53326f24c10847cec8a1
