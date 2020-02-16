@@ -1,38 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siji: split output into out, bdf, otb
-Date: Sun, 16 Feb 2020 00:57:51 +0000
-Message-ID: <80220.r359374106@nixpkgs.nixlore.dev>
-In-Reply-To: <80220@nixpkgs.nixlore.dev>
-References: <80220@nixpkgs.nixlore.dev>
+Subject: Re: Cannot Install Mono
+Date: Sun, 16 Feb 2020 00:59:26 +0000
+Message-ID: <80217.c586656913@nixpkgs.nixlore.dev>
+In-Reply-To: <80217@nixpkgs.nixlore.dev>
+References: <80217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80220#pullrequestreview-359374106
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80217#issuecomment-586656913
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the .out outputs look very different:
-```
-[16:56:11] jon@jon-desktop /home/jon/projects/nixpkgs (bump-vector)
-$ tree ./result
-./result
-└── share
-    └── fonts
-        ├── bdf
-        │   └── siji.bdf
-        └── pcf
-            └── siji.pcf
-```
-PR:
-```
-[nix-shell:/home/jon/.cache/nixpkgs-review/pr-80220]$ tree ./results/siji
-./results/siji
-└── share
-    └── fonts
-        └── misc
-            ├── fonts.dir
-            └── siji.pcf.gz
-
-3 directories, 2 files
-```
+Duplicate of #79841
