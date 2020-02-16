@@ -1,29 +1,40 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mps-youtube: 0.2.8 -> unstable-2020-01-28
-Date: Sun, 16 Feb 2020 17:55:24 +0000
-Message-ID: <80269.c586734037@nixpkgs.nixlore.dev>
-In-Reply-To: <80269@nixpkgs.nixlore.dev>
-References: <80269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinyprog: fix pkg_resources crash
+Date: Sun, 16 Feb 2020 18:00:16 +0000
+Message-ID: <80281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80269#issuecomment-586734037
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80281
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works on my side (it feels weird to say this when using NixOS):
-```bash
-$ grep completer /nix/store/d3yrji9kp1kn2jvnb056wlkz60k8503d-python3.7-mps-youtube-unstable-2020-01-28                                                                                Sun 16 Feb 2020 06:52:34 PM CET
-/nix/store/d3yrji9kp1kn2jvnb056wlkz60k8503d-python3.7-mps-youtube-unstable-2020-01-28/lib/python3.7/site-packages/mps_youtube/main.py
-34:completer = None
-39:    completer = util.CommandCompleter()
-41:    readline.set_completer(completer.complete_command)
-42:    readline.set_completer_delims('')
-
-/nix/store/d3yrji9kp1kn2jvnb056wlkz60k8503d-python3.7-mps-youtube-unstable-2020-01-28/lib/python3.7/site-packages/mps_youtube/commands/__init__.py
-5:from ..main import completer
-28:        completer.add_cmd(command)
+###### Motivation for this change
+Before this change, running tinyprog would always result in the error
 ```
+Traceback (most recent call last):
+  File "/nix/store/zn8djv3qzz0pxpf19agjnsi5319xz13w-tinyprog-1.0.24.dev114+g97f6353/bin/.tinyprog-wrapped", line 6, in <module>
+    from tinyprog.__main__ import main
+  File "/nix/store/zn8djv3qzz0pxpf19agjnsi5319xz13w-tinyprog-1.0.24.dev114+g97f6353/lib/python3.7/site-packages/tinyprog/__init__.py", line 8, in <module>
+    from pkg_resources import get_distribution, DistributionNotFound
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+###### Things done
+Add `setuptools` to `propagatedBuildInputs`, fixing this error.
 
-`completer` is well defined inside `main` module.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80281
+base-commit: 3990b914c34e9e4503ebdea71e241f91e3bc788c
