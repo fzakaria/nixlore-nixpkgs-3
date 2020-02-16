@@ -1,45 +1,37 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] cargo-crev: 0.15.0 -> 0.16.0
-Date: Sun, 16 Feb 2020 07:14:07 +0000
-Message-ID: <80249.patch.70e22cb61e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] linuxPackages.wireguard: 0.0.20200205 -> 0.0.20200214
+Date: Sun, 16 Feb 2020 07:14:08 +0000
+Message-ID: <80249.patch.7666bf47c79c@nixpkgs.nixlore.dev>
 In-Reply-To: <80249@nixpkgs.nixlore.dev>
 References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/70e22cb61e68d1ebe9656f81ee77594691d57de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/7666bf47c79c3af0bf61ec86f248d125eee7bec1
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://lists.zx2c4.com/pipermail/wireguard/2020-February/005013.html
 ---
- pkgs/development/tools/rust/cargo-crev/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
-index 03e052043314..b1d326ebdb76 100644
---- a/pkgs/development/tools/rust/cargo-crev/default.nix
-+++ b/pkgs/development/tools/rust/cargo-crev/default.nix
-@@ -2,19 +2,16 @@
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index f0c3de0229a7..3a6dca0e8b17 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -7,11 +7,11 @@ assert stdenv.lib.versionOlder kernel.version "5.6";
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-crev";
--  version = "0.15.0";
-+  version = "0.16.0";
+ stdenv.mkDerivation rec {
+   pname = "wireguard";
+-  version = "0.0.20200205";
++  version = "0.0.20200214";
  
-   src = fetchFromGitHub {
-     owner = "crev-dev";
-     repo = "cargo-crev";
-     rev = "v${version}";
--    sha256 = "1v7m2yy54jm5mkg9n3wnba1j5ldw6mvk2sgbngx1q240wnc9vbnk";
-+    sha256 = "1vf78hrc84xgr73r72vmilh24s4qy80a1z6gyk97nd8ipn93m2k5";
+   src = fetchzip {
+     url = "https://git.zx2c4.com/wireguard-linux-compat/snapshot/wireguard-linux-compat-${version}.tar.xz";
+-    sha256 = "084bvjhfqxvbh5wv7a2cj8k1i1lfix2l9972xwr36hw9kvqpynnm";
++    sha256 = "1nc2w429r0vvfxhlca6va01164mgs2pqf2s5vjf32yy9irs553aa";
    };
  
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "09kcvrhklbzjjyqikj9c53w24qy3f6v5hb16ib4fq1s2ia77rgl2";
-+  cargoSha256 = "0h7izq4sq6nf0gip7ylyglq1mvpfipm4qmjsifb3x559lqwfbxli";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+   preConfigure = ''
