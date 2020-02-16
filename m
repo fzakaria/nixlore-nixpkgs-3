@@ -1,85 +1,27 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jftui: init at 0.2.2
-Date: Sun, 16 Feb 2020 15:55:42 +0000
-Message-ID: <80276.patch.643a5b481c03@nixpkgs.nixlore.dev>
-In-Reply-To: <80276@nixpkgs.nixlore.dev>
-References: <80276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorz: init at 1.0.3
+Date: Sun, 16 Feb 2020 15:57:05 +0000
+Message-ID: <80188.rc379913399@nixpkgs.nixlore.dev>
+In-Reply-To: <80188.rc379867980@nixpkgs.nixlore.dev>
+References: <80188@nixpkgs.nixlore.dev> <80188.rc379867980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80276/commits/643a5b481c038f49c8b2ec182ad3d19a6aab33af
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80188#discussion_r379913399
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/jftui/default.nix | 46 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/video/jftui/default.nix
+> diff --git a/pkgs/tools/misc/colorz/default.nix b/pkgs/tools/misc/colorz/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    sha256 = "0ghd90lgplf051fs5n5bb42zffd3fqpgzkbv6bhjw7r8jqwgcky0";
+> +  };
+> +
+> +  propagatedBuildInputs = with python3Packages; [ pillow scipy ];
+> +
+> +  meta = with lib; {
+> +    description = "Color scheme generator";
+> +    homepage = https://github.com/metakirby5/colorz;
 
-diff --git a/pkgs/applications/video/jftui/default.nix b/pkgs/applications/video/jftui/default.nix
-new file mode 100644
-index 000000000000..82774ada09eb
---- /dev/null
-+++ b/pkgs/applications/video/jftui/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchFromGitHub, fetchpatch, clang,
-+  pkg-config, curl, mpv, yajl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "jftui";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "Aanok";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0g93w8ahyh2v0cv2fyj5a7v6qyznavwk0dcxx1qw4kczdgmlxnkx";
-+  };
-+
-+  patches = [
-+    # Remove this patch with next version
-+    (fetchpatch {
-+      name = "curl-capability-check-fix";
-+      url = "https://github.com/Aanok/jftui/commit/d63996b8bc0d2ac4b04c5de4169bc7f8ec9b2a30.patch";
-+      sha256 = "1d595mkzgx3carq2cykxpvmf5klgdlyaq94fk9wj8812yswqlsr7";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    clang
-+    curl
-+    mpv
-+    yajl
-+  ];
-+
-+  installPhase = ''
-+    install -Dm555 build/jftui $out/bin/jftui
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Jellyfin Terminal User Interface ";
-+    homepage = "https://github.com/Aanok/jftui";
-+    license = licenses.unlicense;
-+    maintainers = [ maintainers.nyanloutre ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6bfeaf0acf20..d0f62afec8e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20063,6 +20063,8 @@ in
-     inherit (darwin) libobjc;
-   };
- 
-+  jftui = callPackage ../applications/video/jftui { };
-+
-   lilyterm = callPackage ../applications/misc/lilyterm {
-     inherit (gnome2) vte;
-     gtk = gtk2;
+oh, ok. I didn't use strings for the homepage url since this isn't done in examples from the nixpkgs manual either https://nixos.org/nixpkgs/manual/#chap-meta
