@@ -1,22 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arrow-cpp: 0.15.1 -> 0.16.0
-Date: Sun, 16 Feb 2020 00:25:08 +0000
-Message-ID: <79817.rc379865490@nixpkgs.nixlore.dev>
-In-Reply-To: <79817.patch.56c2b7cb9a97@nixpkgs.nixlore.dev>
-References: <79817@nixpkgs.nixlore.dev> <79817.patch.56c2b7cb9a97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Brave 1.1.23 to 1.3.113
+Date: Sun, 16 Feb 2020 00:46:02 +0000
+Message-ID: <79974.r359373781@nixpkgs.nixlore.dev>
+In-Reply-To: <79974@nixpkgs.nixlore.dev>
+References: <79974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79817#discussion_r379865490
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79974#pullrequestreview-359373781
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -35,6 +35,7 @@ in stdenv.mkDerivation rec {
->    patches = [
->      # patch to fix python-test
->      ./darwin.patch
-> +    ./use-upstream-target-names.patch
+Approved.
 
-This has to do with the enabling of CMAKE_FIND_PACKAGE_PREFER_CONFIG? We need CMAKE_FIND_PACKAGE_PREFER_CONFIG for the static build? Can we upstream this patch?
+LGTM, also rewrote your git history for you.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
