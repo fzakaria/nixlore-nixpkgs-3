@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Sun, 16 Feb 2020 23:44:26 +0000
-Message-ID: <80075.c586769496@nixpkgs.nixlore.dev>
-In-Reply-To: <80075@nixpkgs.nixlore.dev>
-References: <80075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixdoc: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 23:51:55 +0000
+Message-ID: <80297.r359440328@nixpkgs.nixlore.dev>
+In-Reply-To: <80297@nixpkgs.nixlore.dev>
+References: <80297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586769496
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80297#pullrequestreview-359440328
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I almost find that concerning..... that's a lot of implicit assumptions to make about a users system
+Approved.
+
+Looks good to me. Nixdoc builds correctly, as does the nixpkgs manual when using the newly built version.
+
+Reviewed-by: tazjin <tazjin@users.noreply.github.com>
