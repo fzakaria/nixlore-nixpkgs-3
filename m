@@ -1,15 +1,32 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go_1_13: 1.13.7 -> 1.13.8, go_1_12: 1.12.16 -> 1.12.17
-Date: Sun, 16 Feb 2020 18:42:46 +0000
-Message-ID: <80165.c586738760@nixpkgs.nixlore.dev>
-In-Reply-To: <80165@nixpkgs.nixlore.dev>
-References: <80165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.18.4.2171 -> 1.18.6.2368
+Date: Sun, 16 Feb 2020 18:46:47 +0000
+Message-ID: <80284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80165#issuecomment-586738760
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80284
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I don't see a reason to merge it to staging first. Go packages are generally quick and as resource-intensive as other languages. I've been merging Go prs to master directly.
+###### Motivation for this change
+ update plex media server to latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80284
+base-commit: 3990b914c34e9e4503ebdea71e241f91e3bc788c
