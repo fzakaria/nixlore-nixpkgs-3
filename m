@@ -1,36 +1,48 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] spotifyd: use new cargo fetcher, fix build
-Date: Sun, 16 Feb 2020 07:14:36 +0000
-Message-ID: <80249.patch.ce84052ef78c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] spotify-tui: 0.13.0 -> 0.14.0, fix build
+Date: Sun, 16 Feb 2020 07:14:37 +0000
+Message-ID: <80249.patch.7f50a5c0de72@nixpkgs.nixlore.dev>
 In-Reply-To: <80249@nixpkgs.nixlore.dev>
 References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/ce84052ef78c2e6b94f76e974d294109bab78948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/7f50a5c0de729eb950be6f102628794735a519d7
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/112753750
+https://github.com/Rigellute/spotify-tui/releases/tag/v0.14.0
+https://hydra.nixos.org/build/112751711
 ---
- pkgs/applications/audio/spotifyd/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/spotify-tui/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
-index bc410a39319b..e61a2879d474 100644
---- a/pkgs/applications/audio/spotifyd/default.nix
-+++ b/pkgs/applications/audio/spotifyd/default.nix
-@@ -15,10 +15,9 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "08i0zm7kgprixqjpgaxk7xid1njgj6lmi896jf9fsjqzdzlblqk8";
+diff --git a/pkgs/applications/audio/spotify-tui/default.nix b/pkgs/applications/audio/spotify-tui/default.nix
+index e4d6c6c42ffe..a6af8c5208e5 100644
+--- a/pkgs/applications/audio/spotify-tui/default.nix
++++ b/pkgs/applications/audio/spotify-tui/default.nix
+@@ -2,19 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spotify-tui";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Rigellute";
+     repo = "spotify-tui";
+     rev = "v${version}";
+-    sha256 = "0gp7xb63icraqg7f0j91q474acph3ligzak2k8qqr9cqbgg509f4";
++    sha256 = "06xqj83m4hz00p8796m0df7lv9875p8zc1v6l9yqbiak1h95lq7h";
    };
  
 -  # Delete this on next update; see #79975 for details
 -  legacyCargoFetcher = true;
 +  legacyCargoFetcher = false;
  
--  cargoSha256 = "0kl8xl2qhzf8wb25ajw59frgym62lkg7p72d8z0xmkqjjcg2nyib";
-+  cargoSha256 = "0200apqbx769ggjnjr0m72g61ikhml2xak5n1il2pvfx1yf5nw0n";
+-  cargoSha256 = "1364z9jz3mnba3pii5h7imqlwlvbp146pcd5q8w61lsmdr2iyha2";
++  cargoSha256 = "1pc4n6lm1w0660ivm0kxzicpckvb351y62dpv0cxa7ckd3raa5pr";
  
-   cargoBuildFlags = [
-     "--no-default-features"
+   nativeBuildInputs = [ pkgconfig ] ++ stdenv.lib.optionals stdenv.isLinux [ python3 ];
+   buildInputs = [ openssl ]
