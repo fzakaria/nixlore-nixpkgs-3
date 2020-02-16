@@ -1,17 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Nixpkgs support for Dhall
-Date: Sun, 16 Feb 2020 22:10:53 +0000
-Message-ID: <79900.r359432109@nixpkgs.nixlore.dev>
-In-Reply-To: <79900@nixpkgs.nixlore.dev>
-References: <79900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve callPackage error message!
+Date: Sun, 16 Feb 2020 22:38:31 +0000
+Message-ID: <79877.c586762851@nixpkgs.nixlore.dev>
+In-Reply-To: <79877@nixpkgs.nixlore.dev>
+References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79900#pullrequestreview-359432109
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-586762851
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Infinisil Yes, exactly. Nix isn't really suited for implementing anything that has the word "algorithm" in it :-) E.g. Nix doesn't have a type system, the evaluator is not very fast, etc. 
 
-I haven’t done a full review, but it looks to me like this was mostly inspired by the `haskellPackages` code, which is a horribly clunky thing in my opinion. I’d advise to keep it more simplistic.
+I don't think the solution is to have ` builtins.levenshtein`. Rather, the evaluator could give better  "undefined variable" messages by using Levenshtein internally.
