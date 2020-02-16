@@ -1,31 +1,43 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cantata: 2.3.3 -> 2.4.0
-Date: Sun, 16 Feb 2020 19:11:13 +0000
-Message-ID: <80291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cantata: 2.3.3 -> 2.4.0
+Date: Sun, 16 Feb 2020 19:11:14 +0000
+Message-ID: <80291.patch.ddc15631c8e6@nixpkgs.nixlore.dev>
+In-Reply-To: <80291@nixpkgs.nixlore.dev>
+References: <80291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80291/commits/ddc15631c8e6108ab66c088546d9f9e104eaa4fe
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[CHANGELOG](https://github.com/CDrummond/cantata/releases/tag/v2.4.0)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80291
-base-commit: 3990b914c34e9e4503ebdea71e241f91e3bc788c
+ pkgs/applications/audio/cantata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
+index 876889416daa..8d75c7d468bb 100644
+--- a/pkgs/applications/audio/cantata/default.nix
++++ b/pkgs/applications/audio/cantata/default.nix
+@@ -28,7 +28,7 @@ assert withOnlineServices -> withTaglib;
+ assert withReplaygain -> withTaglib;
+ 
+ let
+-  version = "2.3.3";
++  version = "2.4.0";
+   pname = "cantata";
+   fstat = x: fn: "-DENABLE_" + fn + "=" + (if x then "ON" else "OFF");
+   fstats = x: map (fstat x);
+@@ -40,9 +40,9 @@ in mkDerivation {
+ 
+   src = fetchFromGitHub {
+     owner  = "CDrummond";
+-    repo   = "cantata";
++    repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "1m651fmdbnb50glym75kzma0bllvqbmrb2afp1g9g5cxm1898c0f";
++    sha256 = "1jswqynihfzlgj327s07arqz0zkgam2qxs6flh7sm6vfza263mag";
+   };
+ 
+   buildInputs = [ vlc qtbase qtmultimedia qtsvg ]
