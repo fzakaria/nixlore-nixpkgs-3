@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: upgrade cargo fetcher and cargoSha256
-Date: Sun, 16 Feb 2020 17:33:48 +0000
-Message-ID: <80245.r359417809@nixpkgs.nixlore.dev>
-In-Reply-To: <80245@nixpkgs.nixlore.dev>
-References: <80245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntr: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 17:35:24 +0000
+Message-ID: <80251.r359417887@nixpkgs.nixlore.dev>
+In-Reply-To: <80251@nixpkgs.nixlore.dev>
+References: <80251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80245#pullrequestreview-359417809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80251#pullrequestreview-359417887
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,9 @@ Approved.
 
 ```
 [3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80245
+https://github.com/NixOS/nixpkgs/pull/80251
 1 package built:
-fractal
+cntr
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
