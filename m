@@ -1,17 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom: switch to Meson build and update deps
-Date: Sun, 16 Feb 2020 20:01:11 +0000
-Message-ID: <80293.c586746358@nixpkgs.nixlore.dev>
-In-Reply-To: <80293@nixpkgs.nixlore.dev>
-References: <80293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 20:06:56 +0000
+Message-ID: <80286.r359425785@nixpkgs.nixlore.dev>
+In-Reply-To: <80286@nixpkgs.nixlore.dev>
+References: <80286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80293#issuecomment-586746358
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80286#pullrequestreview-359425785
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it build on aarch64 now? See https://github.com/NixOS/nixpkgs/pull/79906#issuecomment-585281029
+Approved.
 
-Also the commit message should be fixed now that @r-ryantmʼs update was merged.
+I am able to init and generate license summaries like normal using ofborg's evaluation via `nix-review pr 80286 --eval ofborg`.
+
+Thank you!
+
+Reviewed-by: evanjs <evanjs@users.noreply.github.com>
