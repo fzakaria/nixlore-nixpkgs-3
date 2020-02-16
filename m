@@ -1,15 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: zsh: add more helpful documentation into generated files
-Date: Sun, 09 Feb 2020 12:37:47 +0000
-Message-ID: <67376.c583840380@nixpkgs.nixlore.dev>
-In-Reply-To: <67376@nixpkgs.nixlore.dev>
-References: <67376@nixpkgs.nixlore.dev>
+Subject: Re: Cleanup GNOME3 default applications
+Date: Sun, 16 Feb 2020 15:50:47 +0000
+Message-ID: <67310.c586721527@nixpkgs.nixlore.dev>
+In-Reply-To: <67310@nixpkgs.nixlore.dev>
+References: <67310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67376#issuecomment-583840380
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67310#issuecomment-586721527
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-i-switched-to-manjaro-linux/5903/8
