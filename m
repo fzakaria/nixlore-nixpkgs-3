@@ -1,48 +1,34 @@
-From: "David Wood" <david@davidtw.co>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdcat: 0.15.0 -> 0.15.1
-Date: Sun, 16 Feb 2020 14:20:54 +0000
-Message-ID: <80271.patch.5824bcf0527c@nixpkgs.nixlore.dev>
-In-Reply-To: <80271@nixpkgs.nixlore.dev>
-References: <80271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Startx: Implement xserverArgs, improve logfile location
+Date: Sun, 16 Feb 2020 14:23:11 +0000
+Message-ID: <80272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80271/commits/5824bcf0527c8156cad358be12d03656d60179b2
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80272
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdcat/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index 7a97a110381b..9bb3d7469ef7 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -2,22 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "lunaryorn";
-     repo = pname;
-     rev = "mdcat-${version}";
--    sha256 = "1x9c3cj3y8wvwr74kbz6nrdh61rinr98gcp3hnjpi6c3vg3xx4wh";
-+    sha256 = "0qvlnjw0h2hnap1crnprdrynqvg7pywq32qin5fdkk4fv496wjhs";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin Security;
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "1kc434pa72n9xll2r4ddmd9xdwv3ls36cwsmdry392j41zmics51";
-+  cargoSha256 = "12s0dakv37vvvd43xzkydr7w3cpp7sizk8s1kalg4b0xz6ydghcp";
- 
-   checkInputs = [ ansi2html ];
-   checkPhase = ''
+Closes: #80198
+The Xorg log was hard-coded to ~/.xorg.log, not ideal.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80272
+base-commit: 05a7b69509f78b4ae9d04fcdf8f57ceb435572fc
