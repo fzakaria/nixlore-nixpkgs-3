@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m64py: init at 0.2.4
-Date: Sun, 16 Feb 2020 01:53:50 +0000
-Message-ID: <76778.closed.1581818030@nixpkgs.nixlore.dev>
-In-Reply-To: <76778@nixpkgs.nixlore.dev>
-References: <76778@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia GTX 980 "(EE) No devices detected"
+Date: Sun, 16 Feb 2020 09:04:53 +0000
+Message-ID: <76569.c586683641@nixpkgs.nixlore.dev>
+In-Reply-To: <76569@nixpkgs.nixlore.dev>
+References: <76569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76778
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76569#issuecomment-586683641
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Gave up.
