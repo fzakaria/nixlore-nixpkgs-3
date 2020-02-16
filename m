@@ -1,28 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: upgrade cargo fetcher and cargoSha256
-Date: Sun, 16 Feb 2020 19:02:44 +0000
-Message-ID: <80243.r359422383@nixpkgs.nixlore.dev>
-In-Reply-To: <80243@nixpkgs.nixlore.dev>
-References: <80243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cantata: 2.3.3 -> 2.4.0
+Date: Sun, 16 Feb 2020 19:11:13 +0000
+Message-ID: <80291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80243#pullrequestreview-359422383
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80291
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+[CHANGELOG](https://github.com/CDrummond/cantata/releases/tag/v2.4.0)
 
-this seems to cause some regressions
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-[1 built (2 failed)]
-error: build of '/nix/store/7ib1j5s2sp9z4jcyd818n7vxm1sjzk1q-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/80243
-5 package failed to build:
-adoptopenjdk-icedtea-web firefox-esr-68-unwrapped xulrunner mozplugger slimerjs
-
-2 package built:
-rust-cbindgen thunderbird
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80291
+base-commit: 3990b914c34e9e4503ebdea71e241f91e3bc788c
