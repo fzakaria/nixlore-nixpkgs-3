@@ -1,44 +1,84 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] build-fhs-userenv: runCommand -> runCommandLocal (#77253)
-Date: Sun, 16 Feb 2020 07:14:26 +0000
-Message-ID: <80249.patch.d394c82cde39@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] uw-ttyp0: split outputs in out and otb
+Date: Sun, 16 Feb 2020 07:14:27 +0000
+Message-ID: <80249.patch.c412f11cc825@nixpkgs.nixlore.dev>
 In-Reply-To: <80249@nixpkgs.nixlore.dev>
 References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/d394c82cde39f3acd4be0a0d22fe379e6c656e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/c412f11cc8253fde661d450ed3c3e47ee4f90567
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a trivial derivation, no need to build remotely (it's slower that
-way).
 ---
- pkgs/build-support/build-fhs-userenv/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/uw-ttyp0/default.nix | 32 ++++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhs-userenv/default.nix b/pkgs/build-support/build-fhs-userenv/default.nix
-index 707b256cd4b4..e7db6a75297d 100644
---- a/pkgs/build-support/build-fhs-userenv/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv/default.nix
-@@ -1,4 +1,4 @@
--{ callPackage, runCommand, writeScript, stdenv, coreutils }:
-+{ callPackage, runCommandLocal, writeScript, stdenv, coreutils }:
+diff --git a/pkgs/data/fonts/uw-ttyp0/default.nix b/pkgs/data/fonts/uw-ttyp0/default.nix
+index eae820fb0d11..1d63b3fa54c8 100644
+--- a/pkgs/data/fonts/uw-ttyp0/default.nix
++++ b/pkgs/data/fonts/uw-ttyp0/default.nix
+@@ -19,10 +19,6 @@ stdenv.mkDerivation rec {
  
- let buildFHSEnv = callPackage ./env.nix { }; in
+   nativeBuildInputs = [ perl bdftopcf bdf2psf fonttosfnt mkfontdir ];
  
-@@ -23,10 +23,11 @@ let
-     exec ${run} "$@"
+-  outputHashAlgo = "sha256";
+-  outputHashMode = "recursive";
+-  outputHash     = "0hzhaakbbcnz5ksi5p8mavw9578rsqlqadkrirrkhfnyqqlrii4j";
+-
+   # configure sizes, encodings and variants
+   preConfigure =
+     (if targetsDat == null
+@@ -45,7 +41,7 @@ stdenv.mkDerivation rec {
+       else ''cp "${variantsDat}" VARIANTS.dat'');
+ 
+   postBuild = ''
+-    # convert bdf to psf and otb fonts
++    # convert bdf fonts to psf
+     build=$(pwd)
+     mkdir {psf,otb}
+     cd ${bdf2psf}/share/bdf2psf
+@@ -55,19 +51,37 @@ stdenv.mkDerivation rec {
+         --fb "$i" standard.equivalents \
+         ascii.set+useful.set+linux.set 512 \
+         "$build/psf/$name.psf"
++    done
++    cd -
++
++    # convert unicode bdf fonts to otb
++    for i in $build/genbdf/*-uni.bdf; do
++      name="$(basename $i .bdf)"
+       fonttosfnt -v -o "$build/otb/$name.otb" "$i"
+     done
+-    cd $build
    '';
  
--in runCommand name {
-+in runCommandLocal name {
-   inherit meta;
+   postInstall = ''
+     # install psf fonts
+     fontDir="$out/share/consolefonts"
+-    mkdir -p "$fontDir"
+-    mv -t "$fontDir" psf/*.psf
+-    mv -t "$out/share/fonts/X11/misc" otb/*.otb
++    install -m 644 -D psf/*.psf -t "$fontDir"
 +
-   passthru = passthru // {
--    env = runCommand "${name}-shell-env" {
-+    env = runCommandLocal "${name}-shell-env" {
-       shellHook = ''
-         exec ${chrootenv}/bin/chrootenv ${init runScript} "$(pwd)"
-       '';
++    # install otb fonts
++    fontDir="$otb/share/fonts/X11/misc"
++    install -m 644 -D otb/*.otb -t "$fontDir"
++    mkfontdir "$fontDir"
++  '';
++
++  # Nix with multiple outputs adds several flags
++  # that the ./configure script doesn't understand.
++  configurePhase = ''
++    runHook preConfigure
++    ./configure --prefix="$out"
++    runHook postConfigure
+   '';
+ 
++  outputs = [ "out" "otb" ];
++
+   meta = with stdenv.lib; {
+     description = "Monospace bitmap screen fonts for X11";
+     homepage = https://people.mpi-inf.mpg.de/~uwe/misc/uw-ttyp0/;
