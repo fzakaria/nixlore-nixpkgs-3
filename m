@@ -1,15 +1,27 @@
-From: "jul1u5" <jul1u5@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot Install Mono
-Date: Sun, 16 Feb 2020 01:33:40 +0000
-Message-ID: <80217.c586658936@nixpkgs.nixlore.dev>
-In-Reply-To: <80217@nixpkgs.nixlore.dev>
-References: <80217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: fix build by migrating off legacy fetchCargo
+Date: Sun, 16 Feb 2020 01:34:18 +0000
+Message-ID: <80216.r359375171@nixpkgs.nixlore.dev>
+In-Reply-To: <80216@nixpkgs.nixlore.dev>
+References: <80216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80217#issuecomment-586658936
-X-GitHub-Login: jul1u5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80216#pullrequestreview-359375171
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [howoldis site](https://howoldis.herokuapp.com/) says, that nixos-unstable has only been updated 6 days ago. I think the fix hasn't landed yet on the unstable channel.
+Approved.
+
+LGTM
+
+going to wait for maintainer to verify
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80216
+1 package built:
+pijul
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
