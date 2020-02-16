@@ -1,26 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: upgrade cargo fetcher and cargoSha256
-Date: Sun, 16 Feb 2020 01:25:26 +0000
-Message-ID: <80213.r359374925@nixpkgs.nixlore.dev>
-In-Reply-To: <80213@nixpkgs.nixlore.dev>
-References: <80213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 8.1p1 -> 8.2p1
+Date: Sun, 16 Feb 2020 01:27:22 +0000
+Message-ID: <80196.r359374970@nixpkgs.nixlore.dev>
+In-Reply-To: <80196@nixpkgs.nixlore.dev>
+References: <80196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80213#pullrequestreview-359374925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196#pullrequestreview-359374970
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80213
-1 package built:
-bat
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+please fix eval issues
