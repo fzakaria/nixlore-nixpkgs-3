@@ -1,20 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: 8.1p1 -> 8.2p1
-Date: Sun, 16 Feb 2020 21:41:34 +0000
-Message-ID: <80196.rc379935684@nixpkgs.nixlore.dev>
-In-Reply-To: <80196.patch.7a36038dfa49@nixpkgs.nixlore.dev>
-References: <80196@nixpkgs.nixlore.dev> <80196.patch.7a36038dfa49@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mq-cli: upgrade cargo fetcher and cargoSha256
+Date: Sun, 16 Feb 2020 21:43:01 +0000
+Message-ID: <80305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196#discussion_r379935684
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80305
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-> @@ -2,8 +2,10 @@
->  , etcDir ? null
->  , hpnSupport ? false
+Infra upgrade as part of #79975; ran `nixpkgs-review wip` successfully.
 
-This flag can be removed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80305
+base-commit: 56c4800e7f9d57b102bb53326f24c10847cec8a1
