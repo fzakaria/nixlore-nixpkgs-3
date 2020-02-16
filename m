@@ -1,27 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AshtonKem" <AshtonKem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: fix build by migrating off legacy fetchCargo
-Date: Sun, 16 Feb 2020 01:34:18 +0000
-Message-ID: <80216.r359375171@nixpkgs.nixlore.dev>
-In-Reply-To: <80216@nixpkgs.nixlore.dev>
-References: <80216@nixpkgs.nixlore.dev>
+Subject: Re: Cannot Install Mono
+Date: Sun, 16 Feb 2020 01:36:06 +0000
+Message-ID: <80217.c586659083@nixpkgs.nixlore.dev>
+In-Reply-To: <80217@nixpkgs.nixlore.dev>
+References: <80217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80216#pullrequestreview-359375171
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80217#issuecomment-586659083
+X-GitHub-Login: AshtonKem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-going to wait for maintainer to verify
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80216
-1 package built:
-pijul
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Ah, that explains it. I assumed that unstable would update more often than that.
+On Feb 15, 2020, 5:33 PM -0800, Julius Marozas <notifications@github.com>, wrote:
+> The howoldis site says, that nixos-unstable has only been updated 6 days ago. I think the fix hasn't landed yet on the unstable channel.
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
