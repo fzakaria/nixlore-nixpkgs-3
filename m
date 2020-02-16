@@ -1,39 +1,36 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] liburing: 0.2 -> 0.4pre514_2454d630
-Date: Sun, 16 Feb 2020 07:13:12 +0000
-Message-ID: <80249.patch.c7c57b9f84bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python27Packages.sphinx-jinja: 1.1.0 -> 1.1.1
+Date: Sun, 16 Feb 2020 07:13:13 +0000
+Message-ID: <80249.patch.5a40f6c32923@nixpkgs.nixlore.dev>
 In-Reply-To: <80249@nixpkgs.nixlore.dev>
 References: <80249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/c7c57b9f84bdb943a642f47c9ea6de956208a4e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80249/commits/5a40f6c32923288b3c2f5e5995c8b111d6678b98
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/libraries/liburing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sphinx-jinja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
-index 386354b48e4d..de7d092373b3 100644
---- a/pkgs/development/libraries/liburing/default.nix
-+++ b/pkgs/development/libraries/liburing/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/development/python-modules/sphinx-jinja/default.nix b/pkgs/development/python-modules/sphinx-jinja/default.nix
+index 375f59ec3f91..d8f52e33a588 100644
+--- a/pkgs/development/python-modules/sphinx-jinja/default.nix
++++ b/pkgs/development/python-modules/sphinx-jinja/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "liburing";
--  version = "0.2";
-+  version = "0.4pre514_${builtins.substring 0 8 src.rev}";
+ buildPythonPackage rec {
+   pname = "sphinx-jinja";
+-  version = "1.1.0";
++  version = "1.1.1";
  
-   src = fetchgit {
-     url    = "http://git.kernel.dk/${pname}";
--    rev    = "refs/tags/${pname}-${version}";
--    sha256 = "0dxq7qjrwndgavrrc6y2wg54ia3y5wkmcyhpdk4l5pvh7hw6kpdz";
-+    rev    = "2454d6301d83a714d0775662b512fd46dbf82a0d";
-+    sha256 = "0qdycr0w0rymnizc4p5rh2qcnzr05afris4ggaawdg4zr07jms7k";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "02pgp9pbn0zrs0lggrc74mv6cvlnlq8wib84ga6yjvq30gda9v8q";
++    sha256 = "0hz13vc65zi4zmay40nz8wzxickv1q9zzl6x03qc7rvvapz0c91p";
    };
  
-   separateDebugInfo = true;
+   buildInputs = [ pbr ];
