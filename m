@@ -1,15 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Sun, 16 Feb 2020 21:31:25 +0000
-Message-ID: <80075.c586756499@nixpkgs.nixlore.dev>
-In-Reply-To: <80075@nixpkgs.nixlore.dev>
-References: <80075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] brightnessctl: Add systemd support (backport)
+Date: Sun, 16 Feb 2020 21:37:59 +0000
+Message-ID: <80215.c586757060@nixpkgs.nixlore.dev>
+In-Reply-To: <80215@nixpkgs.nixlore.dev>
+References: <80215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586756499
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80215#issuecomment-586757060
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hover
+I think that's fine, but let's ping @NixOS/backports for the final decision ;-)
