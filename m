@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontforge: 20190413 -> 20190801
-Date: Sun, 16 Feb 2020 07:47:35 +0000
-Message-ID: <77676.merged.1581839255@nixpkgs.nixlore.dev>
-In-Reply-To: <77676@nixpkgs.nixlore.dev>
-References: <77676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS/auto-upgrade: offer the possibility to define a reboot window during which the system may be automatically rebooted
+Date: Sun, 16 Feb 2020 12:24:36 +0000
+Message-ID: <77622.rc379899233@nixpkgs.nixlore.dev>
+In-Reply-To: <77622.rc379833057@nixpkgs.nixlore.dev>
+References: <77622@nixpkgs.nixlore.dev> <77622.rc379833057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77676
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77622#discussion_r379899233
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4496f8f4b82d51fd3157836d64fa5266ea767e85.
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -91,24 +112,36 @@ let cfg = config.system.autoUpgrade; in
+> [...]
+>  
+>        script = let
+> -          nixos-rebuild = "${config.system.build.nixos-rebuild}/bin/nixos-rebuild";
+> -        in
+> +        nixos-rebuild = "${config.system.build.nixos-rebuild}/bin/nixos-rebuild";
+> +        date = "/run/current-system/sw/bin/date";
+> +        readlink = "/run/current-system/sw/bin/readlink";
+> +        shutdown = "/run/current-system/sw/bin/shutdown";
+
+@Atemu: done.
