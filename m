@@ -1,36 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] gnome3.evolution: 3.34.3 -> 3.34.4
-Date: Mon, 17 Feb 2020 07:45:22 +0000
-Message-ID: <80334.patch.2fd97821a667@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] gnome3.gnome-music: 3.34.3 -> 3.34.4
+Date: Mon, 17 Feb 2020 07:45:23 +0000
+Message-ID: <80334.patch.539493f2cd43@nixpkgs.nixlore.dev>
 In-Reply-To: <80334@nixpkgs.nixlore.dev>
 References: <80334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80334/commits/2fd97821a66781edcb5062fe0d7d436e454ad1bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80334/commits/539493f2cd43a359505502c942043f74384dd34a
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/evolution/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/gnome-music/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
-index a82bd0d18433..60c7fc3872bf 100644
---- a/pkgs/desktops/gnome-3/apps/evolution/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/evolution/default.nix
-@@ -43,11 +43,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+index 9926672aa4be..26c46b1f7b9f 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+@@ -29,13 +29,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "evolution";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-music";
 -  version = "3.34.3";
 +  version = "3.34.4";
  
+   format = "other";
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1s4y29iszvd3zppgxx2qc2jr1lg7ipl3072jnn8g2l3bghcvq7xq";
-+    sha256 = "136vpaq94ymyn8pf3a3z1w45xlk1xbvwjdnzasq0d7iwbac0jwks";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0kp7r6l8hb8aq9j2fdiw49p7hyls4gllz258qy6fp3bbfzmbn4g7";
++    sha256 = "1l2jaf5jfdkqqpjxwahsjslb3sa2vlhjgpi1ib51is04ln729xb6";
    };
  
    nativeBuildInputs = [
