@@ -1,15 +1,35 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixUnstable: error - disabled experimental feature
-Date: Mon, 17 Feb 2020 12:40:15 +0000
-Message-ID: <80332.c586975508@nixpkgs.nixlore.dev>
-In-Reply-To: <80332@nixpkgs.nixlore.dev>
-References: <80332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Mon, 17 Feb 2020 12:41:35 +0000
+Message-ID: <80075.c586975931@nixpkgs.nixlore.dev>
+In-Reply-To: <80075@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80332#issuecomment-586975508
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-586975931
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra in branch fc592a52cacfbf5f22e6479a22263983f5346ea6 bad work. In d5bf8b2359242f5d7dc1d4c346cc0393ca2a4a25 correct work.
+Sorry @jonringer, I tried to build without docker, but I always stuck in the same... when run hover, It tries to compile `go-flutter`, which needs `libGL` and other libs, I already tried to wrap, but it looks like doesn't work :/
+
+Trying to wrap `pkgconfig` with libs:
+```nix
+  postInstall = ''
+    mkdir -p $out/share
+    cp -r assets $out/share/assets
+    chmod -R a+rx $out/share/assets
+
+    wrapProgram "$out/bin/hover" \
+      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ glfw libX11 libXcursor libXinerama libXrandr libXxf86vm libXi libGL]} \
+      --prefix PATH : ${pkgconfig}/bin \
+      --prefix PKG_CONFIG_PATH : ${glfw}/lib \
+      --prefix PKG_CONFIG_PATH : ${libGL}/lib
+  '';
+
+Error when `hover run`:
+```
+![image](https://user-images.githubusercontent.com/7820865/74654453-12613d80-5169-11ea-96b1-472b89040361.png)
+
+That's why I tried with docker and worked, but if you have any idea, please help me :sweat_smile:
