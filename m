@@ -1,78 +1,32 @@
-From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.pytest-mysql: init at 2.0.1
-Date: Mon, 17 Feb 2020 09:07:35 +0000
-Message-ID: <80344.patch.197beed52b33@nixpkgs.nixlore.dev>
-In-Reply-To: <80344@nixpkgs.nixlore.dev>
-References: <80344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pydruid: init at 0.5.8
+Date: Mon, 17 Feb 2020 09:09:35 +0000
+Message-ID: <80345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80344/commits/197beed52b3339a01a700dd9fc8ca9f3f73a9ab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80345
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-mysql/default.nix   | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-mysql/default.nix
+###### Motivation for this change
+Packaging Python module 'pydruid' 0.5.8 in Nix, and a fix for unstable test in libuv (which is also submitted as a separate PR: https://github.com/NixOS/nixpkgs/pull/80341)
 
-diff --git a/pkgs/development/python-modules/pytest-mysql/default.nix b/pkgs/development/python-modules/pytest-mysql/default.nix
-new file mode 100644
-index 000000000000..086de4c3f91e
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-mysql/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, isPy3k
-+, mock
-+, mirakuru
-+, mysqlclient
-+, port-for
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pytest-mysql";
-+  version = "2.0.1";
-+  disabled = !isPy3k;
-+
-+  src = fetchFromGitHub {
-+    owner = "ClearcodeHQ";
-+    repo = pname;
-+    rev = "v" + version;
-+    sha256 = "18z7br80hj46cnmj9jflbyzlgxxn5qmwqz7iqwsl4ynzipfx81hd";
-+  };
-+  
-+  propagatedBuildInputs = [ mirakuru mysqlclient port-for pytest ];
-+ 
-+  checkInputs = [ mock pytest ];
-+ 
-+  checkPhase = ''
-+    # deselect test_mysql.py because that requires a running mysqld 
-+    pytest tests -k 'not test_mysql.py'
-+  '';
-+ 
-+  meta = with lib; {
-+    description = "MySQL process and client fixtures for pytest";
-+    homepage = "https://github.com/ClearcodeHQ/pytest-mysql";
-+    license = licenses.lgpl3Plus;
-+    maintainers = [ maintainers.arnoldfarkas ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be280dbad8c6..a77341903d59 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1226,6 +1226,8 @@ in {
- 
-   pytest-mypy = callPackage ../development/python-modules/pytest-mypy { };
- 
-+  pytest-mysql = callPackage ../development/python-modules/pytest-mysql { };
-+
-   pytest-ordering = callPackage ../development/python-modules/pytest-ordering { };
- 
-   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80345
+base-commit: cfc21ad059c2bd850deee0d75350144c2cd4d4b8
