@@ -1,34 +1,17 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: don't show build progress
-Date: Mon, 17 Feb 2020 07:52:33 +0000
-Message-ID: <80335.patch.e718c3a68558@nixpkgs.nixlore.dev>
-In-Reply-To: <80335@nixpkgs.nixlore.dev>
-References: <80335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avocode: 4.2.2 -> 4.3.0
+Date: Mon, 17 Feb 2020 08:00:57 +0000
+Message-ID: <80158.r359542865@nixpkgs.nixlore.dev>
+In-Reply-To: <80158@nixpkgs.nixlore.dev>
+References: <80158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80335/commits/e718c3a68558ff3b209df41fc5c3c79ef4788ad4
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80158#pullrequestreview-359542865
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The node progress "bar" looks like crap when using `nix-build`. Redirect
-the infinite scrolling screen to `/dev/null` to calm the output down.
-Errors will still print because stderr isn't redirected.
----
- pkgs/data/fonts/iosevka/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index e21110658261..e6e3aeba9dea 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
- 
-   buildPhase = ''
-     runHook preBuild
--    npm run build -- ttf::$pname
-+    npm run build -- ttf::$pname >/dev/null
-     runHook postBuild
-   '';
- 
+Tested the binary and it works correctly.
