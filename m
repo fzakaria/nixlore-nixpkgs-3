@@ -1,17 +1,20 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
-Date: Mon, 17 Feb 2020 05:05:26 +0000
-Message-ID: <80098.c586819165@nixpkgs.nixlore.dev>
-In-Reply-To: <80098@nixpkgs.nixlore.dev>
-References: <80098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update QOwnNotes to 20.2.5
+Date: Mon, 17 Feb 2020 05:25:53 +0000
+Message-ID: <80331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80098#issuecomment-586819165
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80331
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, just a heads up here the commit message didn't match the contribution guidelines
+###### Motivation for this change
 
-@worldofpeace @jonringer , Sorry. I will keep this in mind. Thanks again.
+Package update
+Disclaimer: no testing done, but I don't remember any dependency changes since the last version
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80331
+base-commit: 79969356682e7ea642a0ee934080cc769a689790
