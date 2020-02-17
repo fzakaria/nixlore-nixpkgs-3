@@ -1,27 +1,19 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emplace: upgrade cargo fetcher and cargoSha256
-Date: Mon, 17 Feb 2020 10:36:04 +0000
-Message-ID: <80288.r359636624@nixpkgs.nixlore.dev>
-In-Reply-To: <80288@nixpkgs.nixlore.dev>
-References: <80288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2020.1 -> 2020.2
+Date: Mon, 17 Feb 2020 10:39:52 +0000
+Message-ID: <80159.c586928334@nixpkgs.nixlore.dev>
+In-Reply-To: <80159@nixpkgs.nixlore.dev>
+References: <80159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80288#pullrequestreview-359636624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80159#issuecomment-586928334
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-`nixpkgs-review` passed
-executable shows usage
+@emacsomancer Consider renaming this PR to
 ```
-[3 built, 1 copied (0.2 MiB), 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80288
-1 package built:
-emplace
+mullvad-vpn: 2019.10 -> 2020.2
 ```
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+before merging, and closing #79797. Thanks!
