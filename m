@@ -1,27 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
-Date: Mon, 17 Feb 2020 21:19:14 +0000
-Message-ID: <80262.rc380369207@nixpkgs.nixlore.dev>
-In-Reply-To: <80262.rc379944118@nixpkgs.nixlore.dev>
-References: <80262@nixpkgs.nixlore.dev> <80262.rc379944118@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2020 21:21:21 +0000
+Message-ID: <80262.r359969996@nixpkgs.nixlore.dev>
+In-Reply-To: <80262@nixpkgs.nixlore.dev>
+References: <80262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#discussion_r380369207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#pullrequestreview-359969996
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -114,24 +114,39 @@ stdenv.mkDerivation (filteredArgs // {
-> [...]
-> +  # patchPhase may create the Cargo.lock if upstream has not shipped one.
-> +  postPatch = (args.postPatch or "") + stdenv.lib.optionalString validateCargoDeps ''
-> +    (
-> +      cd ..
-> +
-> +      # Use a glob to avoid a dependency on the name of the unpacked source dir.
-> +      cargoDepsLockfile=$cargoDepsCopy/Cargo.lock
-> +      srcLockfile=$(ls */Cargo.lock | grep -v $cargoDepsLockfile)
-
-the Cargo.lock should be located at `$sourceRoot/Cargo.lock`. sourceRoot gets set by the unpackPhase if I remember correctly.
+LGTM minus comment
