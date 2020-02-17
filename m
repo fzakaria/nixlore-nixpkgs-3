@@ -1,33 +1,42 @@
-From: "clayrat" <clayrat@users.noreply.github.com>
+From: "Alex Gryzlov" <skyrodent@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idrisPackages.tparsec: 2019-09-19 -> 2020-02-11
-Date: Mon, 17 Feb 2020 19:10:32 +0000
-Message-ID: <80372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idrisPackages.tparsec: 2019-09-19 -> 2020-02-11
+Date: Mon, 17 Feb 2020 19:10:33 +0000
+Message-ID: <80372.patch.11a9dfeb96dd@nixpkgs.nixlore.dev>
+In-Reply-To: <80372@nixpkgs.nixlore.dev>
+References: <80372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80372/commits/11a9dfeb96dd84a7fbd44498b1950890d51faa5b
 X-GitHub-Login: clayrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update idrisPackages.tparsec to latest rev
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80372
-base-commit: 69efb5cd343a947502bf2372c0385e0afc84c570
+ pkgs/development/idris-modules/tparsec.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/idris-modules/tparsec.nix b/pkgs/development/idris-modules/tparsec.nix
+index 599ca72c615e..67020898ff3f 100644
+--- a/pkgs/development/idris-modules/tparsec.nix
++++ b/pkgs/development/idris-modules/tparsec.nix
+@@ -5,7 +5,7 @@
+ }:
+ build-idris-package  {
+   name = "tparsec";
+-  version = "2019-09-19";
++  version = "2020-02-11";
+ 
+   ipkgName = "TParsec";
+   
+@@ -14,8 +14,8 @@ build-idris-package  {
+   src = fetchFromGitHub {
+     owner = "gallais";
+     repo = "idris-tparsec";
+-    rev = "cbaea6ec7e5b62536666329940f3ffb5b8b59036";
+-    sha256 = "0bzdv90a83irn7ca268acl19mjg9vxjmc4saa4naj4hdmg7srb2v";
++    rev = "943c64dfcb4e1582696f68312fad88145dc3a8e4";
++    sha256 = "0pyhkafhx2pwim91ada6qrgacvahl9bpv5m486y8fph4qzf4z6mx";
+   };
+ 
+   meta = {
