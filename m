@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Mon, 17 Feb 2020 22:40:21 +0000
-Message-ID: <80379.c587180687@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: pyplot not working in ipython
+Date: Mon, 17 Feb 2020 22:40:23 +0000
+Message-ID: <80147.c587180696@nixpkgs.nixlore.dev>
+In-Reply-To: <80147@nixpkgs.nixlore.dev>
+References: <80147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-587180687
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-587180696
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Strangely enough, I'm getting the exact same problem in standard CPython interpreter, so it's probably not an issue in ipython.
 
-https://discourse.nixos.org/t/nixos-20-03-beta/5935/1
+> How did you bring python and ipython in your environment?
+
+```
+let
+    python' = python3.override {
+      packageOverrides = self: super: {
+        matplotlib = super.matplotlib.override { enableQt = true; };
+      };
+    };
+in python'.withPackages (p: [ p.matplotlib ]);
+```
+
+Here I'm on nixos 20.03 (ceb90b08ef8430ab472e97746642961d3aad30be).
