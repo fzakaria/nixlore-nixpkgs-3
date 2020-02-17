@@ -1,67 +1,66 @@
 From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.mirakuru: init at 2.1.2
-Date: Mon, 17 Feb 2020 09:07:33 +0000
-Message-ID: <80344.patch.702869d5dd92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.port-for: init at 0.4
+Date: Mon, 17 Feb 2020 09:07:34 +0000
+Message-ID: <80344.patch.3ef61d57c8ae@nixpkgs.nixlore.dev>
 In-Reply-To: <80344@nixpkgs.nixlore.dev>
 References: <80344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80344/commits/702869d5dd92c3634d39166f76dde6654c985a5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80344/commits/3ef61d57c8aea030de3c56217138a76d3606d39f
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mirakuru/default.nix       | 28 +++++++++++++++++++
+ .../python-modules/port-for/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/mirakuru/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100755 pkgs/development/python-modules/port-for/default.nix
 
-diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
-new file mode 100644
-index 000000000000..e9ba41bf5591
+diff --git a/pkgs/development/python-modules/port-for/default.nix b/pkgs/development/python-modules/port-for/default.nix
+new file mode 100755
+index 000000000000..d81cc2f5953b
 --- /dev/null
-+++ b/pkgs/development/python-modules/mirakuru/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, netcat, ps, psutil, pytest, pytestcov, python-daemon }:
++++ b/pkgs/development/python-modules/port-for/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchPypi, mock, pytest, urllib3 }:
 +
 +buildPythonPackage rec {
-+  pname = "mirakuru";
-+  version = "2.1.2";
++  pname = "port-for";
++  version = "0.4";
 +  
-+  src = fetchFromGitHub {
-+    owner = "ClearcodeHQ";
-+    repo = pname;
-+    rev = "v" + version;
-+    sha256 = "0nhf3i1yav3nwddcv4pdrj8f7mm5hzfi2ps1d7vrimxr9knkny2c";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "47b5cb48f8e036497cd73b96de305cecb4070e9ecbc908724afcbd2224edccde";
 +  };
 +  
-+  propagatedBuildInputs = [ psutil ];
++  propagatedBuildInputs = [ urllib3 ];
 +  
-+  checkInputs = [ netcat ps pytest pytestcov python-daemon ];
-+  
-+  checkPhase = ''
-+    pytest tests
++  # old dependency is used
++  patchPhase = ''
++    substituteInPlace port_for/_download_ranges.py --replace "urllib2" "urllib3" 
 +  '';
 +  
++  checkInputs = [ mock pytest ];
++  
 +  meta = with lib; {
-+    description = "Process orchestration tool designed for functional and integration tests";
-+    homepage = "https://github.com/ClearcodeHQ/mirakuru";
-+    license = licenses.lgpl3;
++    description = "Utility that helps with local TCP ports managment";
++    homepage = "https://github.com/kmike/port-for";
++    license = licenses.mit;
 +    maintainers = [ maintainers.arnoldfarkas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 148990650dd2..2f61a32f4f2a 100644
+index 2f61a32f4f2a..be280dbad8c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -847,6 +847,8 @@ in {
+@@ -4730,6 +4730,8 @@ in {
  
-   mininet-python = (toPythonModule (pkgs.mininet.override{ inherit python; })).py;
+   portend = callPackage ../development/python-modules/portend { };
  
-+  mirakuru = callPackage ../development/python-modules/mirakuru { };
++  port-for = callPackage ../development/python-modules/port-for { };
 +
-   mkl-service = callPackage ../development/python-modules/mkl-service { };
+   powerline = callPackage ../development/python-modules/powerline { };
  
-   mnist = callPackage ../development/python-modules/mnist { };
+   pox = callPackage ../development/python-modules/pox { };
