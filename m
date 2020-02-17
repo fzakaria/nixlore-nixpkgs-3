@@ -1,43 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rambox: don't build from sources
-Date: Mon, 17 Feb 2020 21:27:14 +0000
-Message-ID: <80370.c587164439@nixpkgs.nixlore.dev>
-In-Reply-To: <80370@nixpkgs.nixlore.dev>
-References: <80370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 0.12.1 -> 0.12.2.1
+Date: Mon, 17 Feb 2020 21:33:54 +0000
+Message-ID: <80376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80370#issuecomment-587164439
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80376
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The non-pro version does not start for me (also it is called ramboxpro atm):
+https://github.com/containers/crun/blob/0.12.2.1/NEWS
 
-$ ramboxpro
-App threw an error during load
-Error: EEXIST: file already exists, mkdir '/home/joerg/.config/Rambox'
-    at Object.mkdirSync (fs.js:731:3)
-    at make (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/make-dir/index.js:61:12)
-    at Function.module.exports.sync (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/make-dir/index.js:84:9)
-    at ElectronStore.get store [as store] (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/conf/index.js:141:13)
-    at new Conf (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/conf/index.js:46:26)
-    at new ElectronStore (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/electron-store/index.js:20:3)
-    at Object.<anonymous> (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/electron/main.js:21:16)
-    at Object.<anonymous> (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/electron/main.js:509:3)
-    at Module._compile (internal/modules/cjs/loader.js:693:30)
-    at Object.Module._extensions..js (internal/modules/cjs/loader.js:704:10)
-A JavaScript error occurred in the main process
-Uncaught Exception:
-Error: EEXIST: file already exists, mkdir '/home/joerg/.config/Rambox'
-    at Object.mkdirSync (fs.js:731:3)
-    at make (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/make-dir/index.js:61:12)
-    at Function.module.exports.sync (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/make-dir/index.js:84:9)
-    at ElectronStore.get store [as store] (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/conf/index.js:141:13)
-    at new Conf (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/conf/index.js:46:26)
-    at new ElectronStore (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/node_modules/electron-store/index.js:20:3)
-    at Object.<anonymous> (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/electron/main.js:21:16)
-    at Object.<anonymous> (/nix/store/dc6rvad9ln7nnm8nmi10qxnq5d8aybgk-rambox-0.7.3/opt/RamboxPro/resources/app.asar.unpacked/electron/main.js:509:3)
-    at Module._compile (internal/modules/cjs/loader.js:693:30)
-    at Object.Module._extensions..js (internal/modules/cjs/loader.js:704:10)
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80376
+base-commit: e2c3b16f9914f0308d870efa70c3a391f51d1c91
