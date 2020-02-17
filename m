@@ -1,17 +1,19 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "sondr3" <sondr3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinkJoin: fix "bash: Argument list too long" error
-Date: Mon, 17 Feb 2020 10:52:45 +0000
-Message-ID: <80348.c586934173@nixpkgs.nixlore.dev>
-In-Reply-To: <80348@nixpkgs.nixlore.dev>
-References: <80348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-outdated: 0.9.1 -> 0.9.5
+Date: Mon, 17 Feb 2020 11:12:30 +0000
+Message-ID: <80294.r359659033@nixpkgs.nixlore.dev>
+In-Reply-To: <80294@nixpkgs.nixlore.dev>
+References: <80294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80348#issuecomment-586934173
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80294#pullrequestreview-359659033
+X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS `boot` test is [using](https://github.com/NixOS/nixpkgs/blob/fc592a52cacfbf5f22e6479a22263983f5346ea6/nixos/tests/boot.nix#L55) `symlinkJoin` so let's test it:
+Approved.
 
-@GrahamcOfBorg test boot
+Built fine locally, LGTM.
+
+Reviewed-by: sondr3 <sondr3@users.noreply.github.com>
