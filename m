@@ -1,35 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Mon, 17 Feb 2020 07:18:44 +0000
-Message-ID: <79877.c586850108@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2020 07:43:35 +0000
+Message-ID: <79877.c586857345@nixpkgs.nixlore.dev>
 In-Reply-To: <79877@nixpkgs.nixlore.dev>
 References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-586850108
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-586857345
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't `callPackage` a thing we can get rid of?
-This works fine:
-```
-> import ./foo.nix pkgs      
-error: anonymous function at /home/user/h/nixpkgs/foo.nix:1:1 called without required argument 'qux', at (string):1:1
-```
+@roberth For one, `callPackage` also calls `makeOverridable` which adds `.override` and `.overrideAttrs`, so a bit more would still be needed.
 
-Is there any reason to use reflection and `intersectAttrs`, other than
- - having a bunch of function definitions without `{ , ... }`
- - possibly improved performance when `callPackage x { someOverride = y; }` is used
-
-Both of these seem solvable.
-Most `callPackage` invocations don't seem to have overrides, so shallow copying `pkgs` only a few times shouldn't be a problem and it does save many `intersectAttrs` calls + allocations.
-
-What we get in returns is better error messages as implemented in Nix. We want to have it there for the general case of attrset invocations anyway. Furthermore, we simplify Nixpkgs by getting rid of needless use of reflection and we get the same behavior as with the module system, which also requires `...`.
-
-Also we can replace this entire nix pill https://nixos.org/nixos/nix-pills/callpackage-design-pattern.html by a footnote about how laziness is working really well. No need to waste people's time on legacy.
-
-Please correct me if I'm wrong :)
-
-EDIT (Nov 13): I'll abuse this comment to keep notes. First of all thanks for clarifying the relevance of `makeOverridable` in `callPackage`, so we probably only want to get rid of `intersectAttrs`-related aspects of `callPackage`. Apparently nobody here cross-compiles, because cross compilation changes `callPackage` to do its splicing magic. I haven't really looked into that yet (trying to avoid rabbit holes when I'm in one) but I do not think it relies on the `intersectAttrs` bits.
+I like the idea of redesigning how packages are declared in nixpkgs, the current way seems clumsy in many ways (multiple dependency listings, what's up with optional dependencies, what's up with configuration, why `callPackage` with overrides, why not auto-call all these package files). However anything like that should have some serious thought put into it before it is applied, because it involves tree-wide changes and requires people to know about the new ways. As you suggest, we might get this feature for free once that is done and Nix implements such suggestions, but this will be a long ways away.
