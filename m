@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update QOwnNotes to 20.2.5
-Date: Mon, 17 Feb 2020 13:27:02 +0000
-Message-ID: <80331.r359732291@nixpkgs.nixlore.dev>
-In-Reply-To: <80331@nixpkgs.nixlore.dev>
-References: <80331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests: fix more loaOf deprecation warnings
+Date: Mon, 17 Feb 2020 13:27:21 +0000
+Message-ID: <80346.c586993181@nixpkgs.nixlore.dev>
+In-Reply-To: <80346@nixpkgs.nixlore.dev>
+References: <80346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80331#pullrequestreview-359732291
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80346#issuecomment-586993181
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+@GrahamcOfBorg test nfs3 nsf4 glusterfs orangefs
