@@ -1,33 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.batteries:_2.11.0_=E2=86=92_3.0.0?=
-Date: Mon, 17 Feb 2020 17:01:23 +0000
-Message-ID: <80367@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.batteries:_2.11.0_=E2=86=92_3.0.0?=
+Date: Mon, 17 Feb 2020 17:01:24 +0000
+Message-ID: <80367.patch.c7e88608d1cb@nixpkgs.nixlore.dev>
+In-Reply-To: <80367@nixpkgs.nixlore.dev>
+References: <80367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80367/commits/c7e88608d1cb4cf86b0070a7c8f1a0cdbc714758
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Major release: https://github.com/ocaml-batteries-team/batteries-included/releases/tag/v3.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80367
-base-commit: eb401313106aec6bb29eff5e80e919fb3486e133
+ pkgs/development/ocaml-modules/batteries/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
+index 1b3bb9a79812..263da89d1dfe 100644
+--- a/pkgs/development/ocaml-modules/batteries/default.nix
++++ b/pkgs/development/ocaml-modules/batteries/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, ocaml, findlib, ocamlbuild, qtest, num }:
+ 
+-let version = "2.11.0"; in
++let version = "3.0.0"; in
+ 
+ stdenv.mkDerivation {
+   name = "ocaml${ocaml.version}-batteries-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-batteries-team/batteries-included/releases/download/v${version}/batteries-${version}.tar.gz";
+-    sha256 = "0swdnm9c3sd3yzzyg7yh1lkqhfikmga4fzx2416ja1q62nv26j53";
++    sha256 = "0d833amm4p0pczgl7wriv99f3r5r6345p5gi9d97sm0hqx27vzwi";
+   };
+ 
+   buildInputs = [ ocaml findlib ocamlbuild qtest ];
