@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "truls" <truls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: add config overrides for privacy
-Date: Mon, 17 Feb 2020 17:44:50 +0000
-Message-ID: <80364.merged.1581961490@nixpkgs.nixlore.dev>
-In-Reply-To: <80364@nixpkgs.nixlore.dev>
-References: <80364@nixpkgs.nixlore.dev>
+Subject: Re: findutils tests fails
+Date: Mon, 17 Feb 2020 17:48:00 +0000
+Message-ID: <80352.c587101119@nixpkgs.nixlore.dev>
+In-Reply-To: <80352@nixpkgs.nixlore.dev>
+References: <80352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80364
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80352#issuecomment-587101119
+X-GitHub-Login: truls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7429153cacec508ff4f74cba8d79ac46ca61fba9.
+@veprbl  https://savannah.gnu.org/bugs/index.php?57839
