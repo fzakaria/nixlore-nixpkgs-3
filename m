@@ -1,38 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
-Date: Mon, 17 Feb 2020 18:16:57 +0000
-Message-ID: <79941.c587109774@nixpkgs.nixlore.dev>
-In-Reply-To: <79941@nixpkgs.nixlore.dev>
-References: <79941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: 6.1-20190112 -> 6.2
+Date: Mon, 17 Feb 2020 18:20:13 +0000
+Message-ID: <80016.rc380319939@nixpkgs.nixlore.dev>
+In-Reply-To: <80016.rc380316726@nixpkgs.nixlore.dev>
+References: <80016@nixpkgs.nixlore.dev> <80016.rc380316726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#issuecomment-587109774
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80016#discussion_r380319939
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we're just waiting on @ocharles to re-review, since he's the maintainer.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -14,17 +14,17 @@
+> [...]
+>    # We cannot use fetchFromGitHub (which calls fetchzip)
+>    # because we need to be able to use fetchurlBoot.
+>    src = let
+>      # Note the version needs to be adjusted.
+> -    rev = "acb4184f8f69fddd052a3daa8c8675f4bf8ce369";
+> +    rev = "v${version}";
+>    in fetchurl {
+>      url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
 
-If you can't wait for that, an overlay works just fine (and is what I'm using):
-
-```nix
-# ~/.config/nixpkgs/overlays/fish.nix
-self: super:
-
-{
-  fish = super.fish.overrideAttrs (old: rec {
-    version = "3.1.0";
-
-    patches = [ ];
-
-    src = super.fetchurl {
-      url =
-        "https://github.com/fish-shell/fish-shell/releases/download/${version}/${old.pname}-${version}.tar.gz";
-      sha256 = "0s2356mlx7fp9kgqgw91lm5ds2i9iq9hq071fbqmcp3875l1xnz5";
-    };
-
-    postInstall = "";
-  });
-}
-```
+At least development versions got removed often, see 43e867a226a8dc5c9c968aeae1c526697c71cd32.
