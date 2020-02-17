@@ -1,15 +1,28 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: disable test ipc_closed_handle
-Date: Mon, 17 Feb 2020 10:04:17 +0000
-Message-ID: <80341.c586912605@nixpkgs.nixlore.dev>
-In-Reply-To: <80341@nixpkgs.nixlore.dev>
-References: <80341@nixpkgs.nixlore.dev>
+Subject: Re: nixUnstable: error - disabled experimental feature
+Date: Mon, 17 Feb 2020 10:08:52 +0000
+Message-ID: <80332.c586914705@nixpkgs.nixlore.dev>
+In-Reply-To: <80332@nixpkgs.nixlore.dev>
+References: <80332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80341#issuecomment-586912605
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80332#issuecomment-586914705
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't fail on Hydra and it's a mass-rebuild, so, please, target staging branch instead of master.
+@edolstra thanks, worked with
+```
+  nix = {
+    extraOptions = ''
+      experimental-features = nix-command
+    '';
+  };
+```
+
+How to fix this sha256 checksumm
+```
+  wanted: sha256-QYGPLWhOBgFDtNgpPaRMfwnMZ21xlZQF+E5tyK/7xJI=
+  got:    sha256-U4GPLWhOBgFDtNgpPaRMfwnMZ21xlZQF+E5tyK/7xJI=
+```
