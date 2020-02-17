@@ -1,30 +1,89 @@
 From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libuv: disable test ipc_closed_handle
-Date: Mon, 17 Feb 2020 09:09:36 +0000
-Message-ID: <80345.patch.615a77e3d615@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pydruid: init at 0.5.8
+Date: Mon, 17 Feb 2020 09:09:37 +0000
+Message-ID: <80345.patch.1e175f1592dc@nixpkgs.nixlore.dev>
 In-Reply-To: <80345@nixpkgs.nixlore.dev>
 References: <80345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80345/commits/615a77e3d615ff653cf29679386b12cf7530f49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80345/commits/1e175f1592dcd9b39ad83e74e3a36e613849f5cd
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libuv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/pydruid/default.nix        | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100755 pkgs/development/python-modules/pydruid/default.nix
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index a41a6ec32d06..45d9c2e70b01 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-       "threadpool_multiple_event_loops" # times out on slow machines
-       "get_passwd" # passed on NixOS but failed on other Linuxes
-       "tcp_writealot" # times out sometimes
-+      "ipc_closed_handle" # times out
-     ] ++ stdenv.lib.optionals stdenv.isDarwin [
-         # Sometimes: timeout (no output), failed uv_listen. Someone
-         # should report these failures to libuv team. There tests should
+diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
+new file mode 100755
+index 000000000000..49721f7b4067
+--- /dev/null
++++ b/pkgs/development/python-modules/pydruid/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pandas
++, prompt_toolkit
++, pycurl
++, pygments
++, pytest
++, pytestrunner
++, requests
++, six
++, sqlalchemy
++, tabulate
++, tornado
++}:
++
++buildPythonPackage rec {
++  pname = "pydruid";
++  version = "0.5.8";
++
++  src = fetchFromGitHub {
++    owner = "druid-io";
++    repo = pname;
++    rev = version;
++    sha256 = "0zb6zmklib26fzv5dvqzy0h0p1ljjgkklnjm66imc35mx5irpzcv";
++  };
++
++  patchPhase = ''
++    # timestamp is added to the end of the list, and dict keeps keys in insertion order
++    substituteInPlace tests/test_query.py --replace  \
++      "def expected_results_csv_reader():" "
++    EXPECTED_RESULTS_PANDAS = list(map(lambda x: dict(list(x.items())[1:] + [list(x.items())[0]]), EXPECTED_RESULTS_PANDAS))
++    def expected_results_csv_reader():"
++  '';
++ 
++  propagatedBuildInputs = [ pandas prompt_toolkit pycurl pygments requests six sqlalchemy tabulate tornado ];
++
++  checkInputs = [ pytest pytestrunner ];
++  
++  checkPhase = ''
++    pytest tests
++  '';
++
++  meta = with lib; {
++    description = "A Python connector for Druid";
++    homepage = "https://github.com/druid-io/pydruid";
++    license = licenses.asl20;
++    maintainers = [ maintainers.arnoldfarkas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 148990650dd2..8ac4006b8324 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1066,6 +1066,8 @@ in {
+ 
+   pydrive = callPackage ../development/python-modules/pydrive { };
+ 
++  pydruid = callPackage ../development/python-modules/pydruid { };
++
+   pydy = callPackage ../development/python-modules/pydy { };
+ 
+   pyexiv2 = disabledIf isPy3k (toPythonModule (callPackage ../development/python-modules/pyexiv2 {}));
