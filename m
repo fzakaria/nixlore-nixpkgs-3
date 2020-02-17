@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doomseeker: fix build by using qt wrapper hook
-Date: Mon, 17 Feb 2020 05:18:00 +0000
-Message-ID: <79794.r359493117@nixpkgs.nixlore.dev>
-In-Reply-To: <79794@nixpkgs.nixlore.dev>
-References: <79794@nixpkgs.nixlore.dev>
+Subject: Re: glibc: error nixops deploy
+Date: Mon, 17 Feb 2020 06:41:10 +0000
+Message-ID: <79849.closed.1581921670@nixpkgs.nixlore.dev>
+In-Reply-To: <79849@nixpkgs.nixlore.dev>
+References: <79849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79794#pullrequestreview-359493117
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79849
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested to run on NixOS, tested to build with the `clangStdenv` on NixOS.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Closed.
