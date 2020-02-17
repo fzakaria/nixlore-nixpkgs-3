@@ -1,120 +1,116 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-tour: init at 0.0.1
-Date: Mon, 17 Feb 2020 00:34:11 +0000
-Message-ID: <80323.patch.50ad33cd0208@nixpkgs.nixlore.dev>
-In-Reply-To: <80323@nixpkgs.nixlore.dev>
-References: <80323@nixpkgs.nixlore.dev>
+Subject: mnemosyne: 2.7 - missing dependency googletrans - fails to start
+Date: Mon, 17 Feb 2020 00:37:01 +0000
+Message-ID: <80324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80323/commits/50ad33cd0208510397c2a8a5423bf4b90b35c5bb
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80324
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome-3/core/gnome-tour/default.nix       | 81 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/core/gnome-tour/default.nix
+**Describe the bug**
+Launching `mnemosyne` shows the following error on the terminal.
+```
+$ mnemosyne 
+Warning: Could not import OpenGL. Might cause a black screen on some Linux distributions. Try installing python3-opengl in that case.
+Log body:
+ An unexpected error has occurred.
+Please forward the following info to the developers:
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-new file mode 100644
-index 000000000000..108ff9afca70
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-@@ -0,0 +1,81 @@
-+{ stdenv
-+, rustPlatform
-+, gettext
-+, meson
-+, ninja
-+, fetchFromGitLab
-+, pkg-config
-+, gtk3
-+, glib
-+, gdk-pixbuf
-+, desktop-file-utils
-+, appstream-glib
-+, wrapGAppsHook
-+, python3
-+, gnome3
-+, config
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gnome-tour";
-+  version = "0.0.1";
-+
-+  # We don't use the uploaded tar.xz because it comes pre-vendored
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "gnome-tour";
-+    rev = version;
-+    sha256 = "0lbkspnlziq3z177071w3jpghmdwflzra1krdwchzmkfmrhy50ch";
-+  };
-+
-+  cargoSha256 = "0k1wp9wswr57fv2d9bysxn97fchd4vz29n5r8gfyp0gcm8rclmij";
-+
-+  mesonFlags = [
-+    "-Ddistro_name=NixOS"
-+    "-Ddistro_icon_name=nix-snowflake"
-+    "-Ddistro_version=20.09"
-+  ];
-+
-+  nativeBuildInputs = [
-+    appstream-glib
-+    desktop-file-utils
-+    gettext
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+  ];
-+
-+  # Don't use buildRustPackage phases, only use it for rust deps setup
-+  configurePhase = null;
-+  buildPhase = null;
-+  checkPhase = null;
-+  installPhase = null;
-+
-+  postPatch = ''
-+    chmod +x build-aux/meson_post_install.py
-+    patchShebangs build-aux/meson_post_install.py
-+  '';
-+
-+  # passthru = {
-+  #   updateScript = gnome3.updateScript {
-+  #     packageName = pname;
-+  #   };
-+  # };
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-tour";
-+    description = "GNOME Greeter & Tour";
-+    maintainers = gnome3.maintainers;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df7f66009769..0522462dc2d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23695,6 +23695,8 @@ in
-     mediaplayer = throw "gnomeExtensions.mediaplayer deprecated since 2019-09-23: retired upstream https://github.com/JasonLG1979/gnome-shell-extensions-mediaplayer/blob/master/README.md";
-   };
- 
-+  gnome-tour = callPackages ../desktops/gnome-3/core/gnome-tour { };
-+
-   hsetroot = callPackage ../tools/X11/hsetroot { };
- 
-   imwheel = callPackage ../tools/X11/imwheel { };
+Traceback (innermost last):
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/bin/.mnemosyne-wrapped", line 271, in <module>
+    debug_file=options.debug_file)
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 397, in initialise
+    self.register_components()
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 462, in register_components
+    importlib.import_module(module_name), class_name)
+  File "/nix/store/g20g00saxyssz0ka1xcmcm31bfq6iq31-python3-3.7.6/lib/python3.7/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1006, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 983, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 967, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 677, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 728, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/translators/google_translator.py", line 5, in <module>
+    from googletrans import Translator as gTranslator
+ ModuleNotFoundError: No module named 'googletrans'
+
+An unexpected error has occurred.
+Please forward the following info to the developers:
+
+Traceback (innermost last):
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/bin/.mnemosyne-wrapped", line 271, in <module>
+    debug_file=options.debug_file)
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 397, in initialise
+    self.register_components()
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 462, in register_components
+    importlib.import_module(module_name), class_name)
+  File "/nix/store/g20g00saxyssz0ka1xcmcm31bfq6iq31-python3-3.7.6/lib/python3.7/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1006, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 983, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 967, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 677, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 728, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/translators/google_translator.py", line 5, in <module>
+    from googletrans import Translator as gTranslator
+ ModuleNotFoundError: No module named 'googletrans'
+An unexpected error has occurred.
+Please forward the following info to the developers:
+
+Traceback (innermost last):
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/bin/.mnemosyne-wrapped", line 271, in <module>
+    debug_file=options.debug_file)
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 397, in initialise
+    self.register_components()
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/__init__.py", line 462, in register_components
+    importlib.import_module(module_name), class_name)
+  File "/nix/store/g20g00saxyssz0ka1xcmcm31bfq6iq31-python3-3.7.6/lib/python3.7/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1006, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 983, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 967, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 677, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 728, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/nix/store/vqsr4rk419dc3y634kzgakvm7ab36m16-mnemosyne-2.7/lib/python3.7/site-packages/mnemosyne/libmnemosyne/translators/google_translator.py", line 5, in <module>
+    from googletrans import Translator as gTranslator
+ ModuleNotFoundError: No module named 'googletrans'
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `git checkout 21bfc57dd9eb5c7c58b6ab0bfa707cbc7cf04e98`
+2. Add location to NIX_PATH as `nixpkgsdev`
+3. `nix run nixpkgsdev.mnemosyne`
+4. `mnemosyne`
+
+**Expected behavior**
+Expected `mnemosyne` to launch.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+`googletrans` is https://pypi.org/project/googletrans/
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.18, NixOS, 19.09.git.ba4e835 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(unode): `"nixos-unstable-18.03pre117690.ab2cc75f78"`
+ - nixpkgs: `/var/nixpkgs-channels/nixos`
+
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: mnemosyne
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80324
