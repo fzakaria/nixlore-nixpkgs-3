@@ -1,33 +1,30 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: disable test ipc_closed_handle
-Date: Mon, 17 Feb 2020 08:56:59 +0000
-Message-ID: <80341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: disable test ipc_closed_handle
+Date: Mon, 17 Feb 2020 08:57:00 +0000
+Message-ID: <80341.patch.615a77e3d615@nixpkgs.nixlore.dev>
+In-Reply-To: <80341@nixpkgs.nixlore.dev>
+References: <80341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80341/commits/615a77e3d615ff653cf29679386b12cf7530f49e
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Disabling unstable test case in libuv: it often times out, depending on infrastructure.
-See https://github.com/libuv/libuv/issues/2307 for further information
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80341
-base-commit: cfc21ad059c2bd850deee0d75350144c2cd4d4b8
+ pkgs/development/libraries/libuv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index a41a6ec32d06..45d9c2e70b01 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+       "threadpool_multiple_event_loops" # times out on slow machines
+       "get_passwd" # passed on NixOS but failed on other Linuxes
+       "tcp_writealot" # times out sometimes
++      "ipc_closed_handle" # times out
+     ] ++ stdenv.lib.optionals stdenv.isDarwin [
+         # Sometimes: timeout (no output), failed uv_listen. Someone
+         # should report these failures to libuv team. There tests should
