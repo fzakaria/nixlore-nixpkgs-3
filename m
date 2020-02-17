@@ -1,29 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drawing: init at 0.4.10
-Date: Mon, 17 Feb 2020 00:20:56 +0000
-Message-ID: <79876.rc379947431@nixpkgs.nixlore.dev>
-In-Reply-To: <79876.patch.e3c109223233@nixpkgs.nixlore.dev>
-References: <79876@nixpkgs.nixlore.dev> <79876.patch.e3c109223233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Nixpkgs support for Dhall
+Date: Mon, 17 Feb 2020 00:21:05 +0000
+Message-ID: <79900.rc379947444@nixpkgs.nixlore.dev>
+In-Reply-To: <79900.rc379937574@nixpkgs.nixlore.dev>
+References: <79900@nixpkgs.nixlore.dev> <79900.rc379937574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79876#discussion_r379947431
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79900#discussion_r379947444
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/drawing/default.nix b/pkgs/applications/graphics/drawing/default.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/top-level/dhall-packages.nix b/pkgs/top-level/dhall-packages.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    desktop-file-utils
-> +    gtk3
-> +    python3
-> +    glib
-> +    gobject-introspection
-> +  ];
+> +    in
+> +      { inherit buildDhallPackage;
 > +
-> +  propagatedBuildInputs = with python3.pkgs; [
+> +        dhall-kubernetes =
+> +          callPackage ../development/dhall-modules/dhall-kubernetes.nix { };
+> +
+> +        dhall-packages =
+> +          callPackage ../development/dhall-modules/dhall-packages.nix { };
 
-you're missing pycairo
-
-https://github.com/maoschanz/drawing/search?q=cairo&unscoped_q=cairo
+`dhall-packages` does not just re-export other Dhall packages.  `dhall-packages` provides new functionality of its own (like Argo CD bindings, for example)
