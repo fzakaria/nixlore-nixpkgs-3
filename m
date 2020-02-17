@@ -1,10 +1,12 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
-Date: Mon, 17 Feb 2020 14:17:33 +0000
-Message-ID: <80355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc822Binary: propagate llvm dependency
+Date: Mon, 17 Feb 2020 14:17:34 +0000
+Message-ID: <80355.patch.31f557c88feb@nixpkgs.nixlore.dev>
+In-Reply-To: <80355@nixpkgs.nixlore.dev>
+References: <80355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355/commits/31f557c88feb8e6547805727e193881e35f4c495
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Fixes the following error when attempting to build packages using this
 compiler:
-```
+
   <no location info>: error:
       Warning: Couldn't figure out LLVM version!
                Make sure you have installed LLVM 3.9
 
   <no location info>: error: ghc: could not execute: opt
-```
-I don't know why this worked before, but it seems an appropriate fix.
-
-###### Motivation for this change
-
-Motivation is to make ghc build on aarch64. Fixes #80176
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (aarch64 only)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80355
-base-commit: e7d2655efbe7fb3cec35fbc5f2ef3f3fda2ab3a2
+ pkgs/development/compilers/ghc/8.2.2-binary.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.2.2-binary.nix b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+index 1f24b9a1ff24..9f546bcb541c 100644
+--- a/pkgs/development/compilers/ghc/8.2.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+@@ -1,12 +1,15 @@
+ { stdenv, substituteAll
+ , fetchurl, perl, gcc, llvm
+ , ncurses5, gmp, glibc, libiconv
++, llvmPackages
+ }:
+ 
+ # Prebuilt only does native
+ assert stdenv.targetPlatform == stdenv.hostPlatform;
+ 
+ let
++  useLLVM = !stdenv.targetPlatform.isx86;
++
+   libPath = stdenv.lib.makeLibraryPath ([
+     ncurses5 gmp
+   ] ++ stdenv.lib.optional (stdenv.hostPlatform.isDarwin) libiconv);
+@@ -53,7 +56,7 @@ stdenv.mkDerivation rec {
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
+   nativeBuildInputs = [ perl ];
+-  buildInputs = stdenv.lib.optionals (stdenv.targetPlatform.isAarch32 || stdenv.targetPlatform.isAarch64) [ llvm ];
++  propagatedBuildInputs = stdenv.lib.optionals useLLVM [ llvmPackages.llvm ];
+ 
+   # Cannot patchelf beforehand due to relative RPATHs that anticipate
+   # the final install location/
