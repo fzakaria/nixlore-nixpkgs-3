@@ -1,15 +1,34 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.ghc not available on aarch64
-Date: Mon, 17 Feb 2020 07:12:51 +0000
-Message-ID: <80176.c586848582@nixpkgs.nixlore.dev>
-In-Reply-To: <80176@nixpkgs.nixlore.dev>
-References: <80176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish-foreign-env: update stderr redirection in patch
+Date: Mon, 17 Feb 2020 07:32:41 +0000
+Message-ID: <80333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80176#issuecomment-586848582
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80333
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thefloweringash Can you send a PR fixing this?
+###### Motivation for this change
+
+Caret stderr redirection has been deprecated and will be removed in a
+future version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80333
+base-commit: ed944d4ceeb60a09f607da983e1cd9df73e1c2c6
