@@ -1,39 +1,40 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: 1.6.1 -> 1.6.2
-Date: Mon, 17 Feb 2020 23:43:41 +0000
-Message-ID: <80386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: 1.6.1 -> 1.6.2
+Date: Mon, 17 Feb 2020 23:43:42 +0000
+Message-ID: <80386.patch.d744b4f9281d@nixpkgs.nixlore.dev>
+In-Reply-To: <80386@nixpkgs.nixlore.dev>
+References: <80386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80386/commits/d744b4f9281d2d954ee06025e76e65da513f4cae
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/flatpak/flatpak/releases/tag/1.6.2
-
-> Due to a combination of some behaviour in flatpak and recent versions of ostree we at some
-point lost the use of deltas for the initial install case, instead always falling back
-to a full ostree operation which is a lot less efficient for pulls with many small files
-like a runtime. This caused some very slow installs from e.g. flathub, so I recommend
-everyone update to this version to get better install performance.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80386
-base-commit: 0564815e467f62ab5bf24d87639dda299a752139
+ pkgs/development/libraries/flatpak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+index 2c44b045a2f7..a73efffc7ed0 100644
+--- a/pkgs/development/libraries/flatpak/default.nix
++++ b/pkgs/development/libraries/flatpak/default.nix
+@@ -55,14 +55,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "flatpak";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   # TODO: split out lib once we figure out what to do with triggerdir
+   outputs = [ "out" "man" "doc" "installedTests" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1x3zh2xashsq1nh4s85qq45hcnwfbnwzln2wlk10g7149nia6f7w";
++    sha256 = "02k9p5n60gz2k85n805n9niic4miw0mfh0i7yk1vrc8vaa5h69wd";
+   };
+ 
+   patches = [
