@@ -1,33 +1,37 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "Michael Lingelbach" <m.j.lbach@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luv: 1.30.0-0 -> 1.34.1-1
-Date: Mon, 17 Feb 2020 17:36:57 +0000
-Message-ID: <80369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luv: 1.30.0-0 -> 1.34.1-1
+Date: Mon, 17 Feb 2020 17:36:58 +0000
+Message-ID: <80369.patch.d0ba09c30582@nixpkgs.nixlore.dev>
+In-Reply-To: <80369@nixpkgs.nixlore.dev>
+References: <80369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80369/commits/d0ba09c305820b049bb6b4d715864fa5ea1d5a1a
 X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Neovim master fails to build on latest nixpkgs (see: https://github.com/NixOS/nixpkgs/issues/79870) 
-
-###### Things done
-Bump luv version
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80369
-base-commit: 7429153cacec508ff4f74cba8d79ac46ca61fba9
+ pkgs/development/lua-modules/generated-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 58af59c1971e..2a4146577ff0 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1326,11 +1326,11 @@ luuid = buildLuarocksPackage {
+ };
+ luv = buildLuarocksPackage {
+   pname = "luv";
+-  version = "1.30.0-0";
++  version = "1.34.1-1";
+ 
+   src = fetchurl {
+-    url    = https://luarocks.org/luv-1.30.0-0.src.rock;
+-    sha256 = "1z5sdq9ld4sm5pws9qxpk9cadv9i7ycwad1zwsa57pj67gly11vi";
++    url    = https://luarocks.org/luv-1.34.1-1.src.rock;
++    sha256 = "044cyp25xn35nj5qp1hx04lfkzrpa6adhqjshq2g7wvbga77p1q0";
+   };
+   disabled = (luaOlder "5.1");
+   propagatedBuildInputs = [ lua ];
