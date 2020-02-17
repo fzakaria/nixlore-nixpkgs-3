@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinkJoin: fix "bash: Argument list too long" error
-Date: Mon, 17 Feb 2020 18:43:43 +0000
-Message-ID: <80348.merged.1581965023@nixpkgs.nixlore.dev>
-In-Reply-To: <80348@nixpkgs.nixlore.dev>
-References: <80348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tamsyn: generate otb and split output
+Date: Mon, 17 Feb 2020 18:49:10 +0000
+Message-ID: <80228.merged.1581965350@nixpkgs.nixlore.dev>
+In-Reply-To: <80228@nixpkgs.nixlore.dev>
+References: <80228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80348
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80228
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf2a8ac2ccf6f7aa46904b142e17ee53cda1b621.
+Merged into master as 02371d9410276e3049c2d9b4e03d9db6884f11ba.
