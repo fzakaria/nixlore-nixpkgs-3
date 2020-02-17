@@ -1,15 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: findutils tests fails
-Date: Mon, 17 Feb 2020 16:05:43 +0000
-Message-ID: <80352.c587062386@nixpkgs.nixlore.dev>
-In-Reply-To: <80352@nixpkgs.nixlore.dev>
-References: <80352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ucs-fonts: generate pcf, otb and split output
+Date: Mon, 17 Feb 2020 16:08:28 +0000
+Message-ID: <80366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80352#issuecomment-587062386
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80366
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In principle we could re-revert the patch. The tests are not so useful in the first place. But just in case, I'm going to ask: have you considered overriding `findutils` with `doCheck = false` in an overlay? Or you need to use the binary cache?
+###### Motivation for this change
+Issue #75160 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested PCF fonts in xfontsel
+- [x] Tested OTB fonts with pango-view
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80366
+base-commit: b2492bc444dfab0bf809018a7af3fb6d277f6c98
