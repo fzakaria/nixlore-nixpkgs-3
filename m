@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tamsyn: generate otb and split output
-Date: Mon, 17 Feb 2020 18:49:10 +0000
-Message-ID: <80228.merged.1581965350@nixpkgs.nixlore.dev>
-In-Reply-To: <80228@nixpkgs.nixlore.dev>
-References: <80228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsv: upgrade cargo fetcher and cargoSha256
+Date: Mon, 17 Feb 2020 18:55:52 +0000
+Message-ID: <80314.merged.1581965752@nixpkgs.nixlore.dev>
+In-Reply-To: <80314@nixpkgs.nixlore.dev>
+References: <80314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80228
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80314
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02371d9410276e3049c2d9b4e03d9db6884f11ba.
+Merged into master as b92d2ce3a12ad0df2358aa2198f29e90faaaf0bc.
