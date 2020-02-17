@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for the desktop protocol is missing in KIO after upgrading to plasma desktop 5.17.5
-Date: Mon, 17 Feb 2020 15:11:04 +0000
-Message-ID: <79707.closed.1581952264@nixpkgs.nixlore.dev>
-In-Reply-To: <79707@nixpkgs.nixlore.dev>
-References: <79707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mscgen: change platforms to 'all' after successful compile on macOS
+Date: Mon, 17 Feb 2020 15:19:15 +0000
+Message-ID: <79996.c587041835@nixpkgs.nixlore.dev>
+In-Reply-To: <79996@nixpkgs.nixlore.dev>
+References: <79996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79707
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79996#issuecomment-587041835
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build mscgen
