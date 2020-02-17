@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] postgresql_11: 11.6 -> 11.7
-Date: Mon, 17 Feb 2020 01:46:15 +0000
-Message-ID: <80328.patch.36681748369c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] postgresql_12: 12.1 -> 12.2
+Date: Mon, 17 Feb 2020 01:46:16 +0000
+Message-ID: <80328.patch.bfdb8f99ce84@nixpkgs.nixlore.dev>
 In-Reply-To: <80328@nixpkgs.nixlore.dev>
 References: <80328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80328/commits/36681748369c5ac9c2c9926464e889c44eca42e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80328/commits/bfdb8f99ce848b331cb3297a149630c2b9c3f68b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.postgresql.org/docs/11/release-11-7.html
+Release notes: https://www.postgresql.org/docs/current/release-12-2.html
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index a71542d42ce9..50e4d3e5c9a1 100644
+index 50e4d3e5c9a1..b9cd50aa5fe0 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -207,9 +207,9 @@ in self: {
+@@ -215,9 +215,9 @@ in self: {
    };
  
-   postgresql_11 = self.callPackage generic {
--    version = "11.6";
-+    version = "11.7";
-     psqlSchema = "11.1"; # should be 11, but changing it is invasive
--    sha256 = "0w1iq488kpzfgfnlw4k32lz5by695mpnkq461jrgsr99z5zlz4j9";
-+    sha256 = "04x343i4v0w4jf1v5ial8rwsizs1qhdjfbanbnibdys6i0xfjjij";
-     this = self.postgresql_11;
+   postgresql_12 = self.callPackage generic {
+-    version = "12.1";
++    version = "12.2";
+     psqlSchema = "12";
+-    sha256 = "1vc3hjcbgkdfczc1ipkk02rahabn7fabpb7qs203jxpnpamz76x0";
++    sha256 = "1pmmd59pvfs50gsi728bw9f1jl59xghsjdanfimph0659x6cq7dd";
+     this = self.postgresql_12;
      inherit self;
    };
