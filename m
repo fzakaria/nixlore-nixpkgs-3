@@ -1,28 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: trufont
-Date: Mon, 17 Feb 2020 04:04:30 +0000
-Message-ID: <80330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imgaug: 0.4.0 - Fixed disabled/broken augmenters tests
+Date: Mon, 17 Feb 2020 05:05:26 +0000
+Message-ID: <80098.c586819165@nixpkgs.nixlore.dev>
+In-Reply-To: <80098@nixpkgs.nixlore.dev>
+References: <80098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80330
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80098#issuecomment-586819165
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-"TruFont is a streamlined and hackable font editor."
+> Hey, just a heads up here the commit message didn't match the contribution guidelines
 
-**Metadata**
-
-* homepage URL: http://trufont.github.io/
-* source URL: https://github.com/trufont/trufont
-* license: gpl3
-* platforms: all
-
-Never used it, but that's why I'm curious about seeing it packaged! :)
-
-Looks like shouldn't be too rough to package, might need some python deps not yet packaged but nothing too outlandish at a glance (but dunno).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/80330
+@worldofpeace @jonringer , Sorry. I will keep this in mind. Thanks again.
