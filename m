@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic-builder: fix Darwin regression for lmdb
-Date: Mon, 17 Feb 2020 03:23:07 +0000
-Message-ID: <80191.r359471291@nixpkgs.nixlore.dev>
-In-Reply-To: <80191@nixpkgs.nixlore.dev>
-References: <80191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-tour: init at 0.0.1
+Date: Mon, 17 Feb 2020 03:24:58 +0000
+Message-ID: <80323.c586801725@nixpkgs.nixlore.dev>
+In-Reply-To: <80323@nixpkgs.nixlore.dev>
+References: <80323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80191#pullrequestreview-359471291
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80323#issuecomment-586801725
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does it even work without gtk 4?
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Yes, on master they switched to gtk3 just for the purpose so it can be distributed in distro's easily.
