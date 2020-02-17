@@ -1,19 +1,28 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic-builder: fix Darwin regression for lmdb
-Date: Mon, 17 Feb 2020 03:50:43 +0000
-Message-ID: <80191.c586806133@nixpkgs.nixlore.dev>
-In-Reply-To: <80191@nixpkgs.nixlore.dev>
-References: <80191@nixpkgs.nixlore.dev>
+Subject: trufont
+Date: Mon, 17 Feb 2020 04:04:30 +0000
+Message-ID: <80330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80191#issuecomment-586806133
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80330
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil What do you want to do with this PR?
+**Project description**
+"TruFont is a streamlined and hackable font editor."
 
->  I think the "correct" way to fix this is to determine what files to link with a is_valid_dynamic_library-like function
+**Metadata**
 
-Do you want to merge in this PR?  Or fix it as described above in a future PR?
+* homepage URL: http://trufont.github.io/
+* source URL: https://github.com/trufont/trufont
+* license: gpl3
+* platforms: all
+
+Never used it, but that's why I'm curious about seeing it packaged! :)
+
+Looks like shouldn't be too rough to package, might need some python deps not yet packaged but nothing too outlandish at a glance (but dunno).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80330
