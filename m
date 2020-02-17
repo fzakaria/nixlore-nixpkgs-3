@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-tour: init at 0.0.1
-Date: Mon, 17 Feb 2020 03:24:58 +0000
-Message-ID: <80323.c586801725@nixpkgs.nixlore.dev>
-In-Reply-To: <80323@nixpkgs.nixlore.dev>
-References: <80323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber: upgrade cargo fetcher and cargoSha256
+Date: Mon, 17 Feb 2020 03:47:40 +0000
+Message-ID: <80308.r359475663@nixpkgs.nixlore.dev>
+In-Reply-To: <80308@nixpkgs.nixlore.dev>
+References: <80308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80323#issuecomment-586801725
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80308#pullrequestreview-359475663
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it even work without gtk 4?
+Approved.
 
-Yes, on master they switched to gtk3 just for the purpose so it can be distributed in distro's easily.
+LGTM, thanks!
+
+Reviewed-by: bdesham <bdesham@users.noreply.github.com>
