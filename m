@@ -1,38 +1,78 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synergy: Build application bundle on Darwin + other fixes
-Date: Mon, 17 Feb 2020 14:11:37 +0000
-Message-ID: <80354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synergy: Build application bundle on Darwin + other fixes
+Date: Mon, 17 Feb 2020 14:11:38 +0000
+Message-ID: <80354.patch.9b29f1bd0908@nixpkgs.nixlore.dev>
+In-Reply-To: <80354@nixpkgs.nixlore.dev>
+References: <80354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80354/commits/9b29f1bd090882fda6ce4dc4da3f7327998a167b
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Includes the following fixes for Darwin:
 - Build an application bundle
 - Don't install the .desktop file and icons
 - Get rid of unused cmake variables
 - Don't list avahi as a dependency, since it's not used
-
-I've noticed that MacOS Catalina prompts the user to grant accessibility permissions for `bash` rather than the ´synergy´ binary that the wrapper script execs. I'm guessing this is a bug in MacOS - but I only found one other report of this (https://github.com/debauchee/barrier/issues/475#issuecomment-551268057)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80354
-base-commit: 3285f0f2ff36aea7d5e87520a3e9ef66c44f87b8
+ pkgs/applications/misc/synergy/default.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
+index 69c2e37e3520..645ed7433b32 100644
+--- a/pkgs/applications/misc/synergy/default.nix
++++ b/pkgs/applications/misc/synergy/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, avahi-compat
++{ stdenv, lib, fetchFromGitHub, cmake, openssl
+ , ApplicationServices, Carbon, Cocoa, CoreServices, ScreenSaver
+-, xlibsWrapper, libX11, libXi, libXtst, libXrandr, xinput, openssl
++, xlibsWrapper, libX11, libXi, libXtst, libXrandr, xinput, avahi-compat
+ , withGUI ? true, wrapQtAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+@@ -35,20 +35,19 @@ stdenv.mkDerivation rec {
+     chmod -R +w ext/
+   '';
+ 
+-  cmakeFlags = lib.optionals stdenv.isDarwin [
+-    "-DOSX_TARGET_MAJOR=10"
+-    "-DOSX_TARGET_MINOR=7"
+-  ] ++ lib.optional (!withGUI) "-DSYNERGY_BUILD_LEGACY_GUI=OFF";
++  cmakeFlags = lib.optional (!withGUI) "-DSYNERGY_BUILD_LEGACY_GUI=OFF";
+ 
+   nativeBuildInputs = [ cmake ] ++ lib.optional withGUI wrapQtAppsHook;
+ 
+   dontWrapQtApps = true;
+ 
+   buildInputs = [
+-    openssl avahi-compat
++    openssl
+   ] ++ lib.optionals stdenv.isDarwin [
+     ApplicationServices Carbon Cocoa CoreServices ScreenSaver
+-  ] ++ lib.optionals stdenv.isLinux [ xlibsWrapper libX11 libXi libXtst libXrandr xinput ];
++  ] ++ lib.optionals stdenv.isLinux [
++    xlibsWrapper libX11 libXi libXtst libXrandr xinput avahi-compat
++  ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+@@ -56,10 +55,15 @@ stdenv.mkDerivation rec {
+   '' + lib.optionalString withGUI ''
+     cp bin/synergy $out/bin/
+     wrapQtApp $out/bin/synergy --prefix PATH : ${lib.makeBinPath [ openssl ]}
++  '' + lib.optionalString stdenv.isLinux ''
+     mkdir -p $out/share/icons/hicolor/scalable/apps
+     cp ../res/synergy.svg $out/share/icons/hicolor/scalable/apps/
+     mkdir -p $out/share/applications
+     substitute ../res/synergy.desktop $out/share/applications/synergy.desktop --replace /usr/bin $out/bin
++  '' + lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/Applications/
++    mv bundle/Synergy.app $out/Applications/
++    ln -s $out/bin $out/Applications/Synergy.app/Contents/MacOS
+   '';
+ 
+   doCheck = true;
