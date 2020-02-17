@@ -1,73 +1,75 @@
 From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.ecos-python: init at 2.0.7.post1
-Date: Mon, 17 Feb 2020 09:00:54 +0000
-Message-ID: <80342.patch.661953c8b111@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.osqp-python: init at 0.6.1
+Date: Mon, 17 Feb 2020 09:00:55 +0000
+Message-ID: <80342.patch.e9fd83c02c49@nixpkgs.nixlore.dev>
 In-Reply-To: <80342@nixpkgs.nixlore.dev>
 References: <80342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80342/commits/661953c8b11135b79b56bd01915966f551d37d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80342/commits/e9fd83c02c4950d3cc0d51b0b03524143072ee76
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ecos-python/default.nix    | 34 +++++++++++++++++++
+ .../python-modules/osqp-python/default.nix    | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100755 pkgs/development/python-modules/ecos-python/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100755 pkgs/development/python-modules/osqp-python/default.nix
 
-diff --git a/pkgs/development/python-modules/ecos-python/default.nix b/pkgs/development/python-modules/ecos-python/default.nix
+diff --git a/pkgs/development/python-modules/osqp-python/default.nix b/pkgs/development/python-modules/osqp-python/default.nix
 new file mode 100755
-index 000000000000..69f91172fdfd
+index 000000000000..5801c487061a
 --- /dev/null
-+++ b/pkgs/development/python-modules/ecos-python/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, fetchPypi, nose, numpy, scipy }:
++++ b/pkgs/development/python-modules/osqp-python/default.nix
+@@ -0,0 +1,36 @@
++{ lib, buildPythonPackage, fetchPypi, cmake, future, numpy, python, pytest, scipy }:
 +
 +buildPythonPackage rec {
-+  pname = "ecos";
-+  version = "2.0.7.post1";
++  pname = "osqp";
++  version = "0.6.1";
 +  
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "83e90f42b3f32e2a93f255c3cfad2da78dbd859119e93844c45d2fca20bdc758";
++    sha256 = "47b17996526d6ecdf35cfaead6e3e05d34bc2ad48bcb743153cefe555ecc0e8c";
 +  };
 +  
-+  # submodule is only part of PyPI tarball, which does not include the test files
-+  testSrc = fetchFromGitHub {
-+    owner = "embotech";
-+    repo = "ecos-python";
-+    rev = "2.0.7";
-+    sha256 = "0y7rgn3329sx7i82wf567x3cq0jxs27cnif299mj8y4zdglmvfqn";
-+  };
++  nativeBuildInputs = [ cmake ];
++  propagatedBuildInputs = [ future numpy scipy ];
++  dontUseCmakeConfigure = true;
 +  
++  # deselect mkl_pardiso_tests: raises WorkspaceAllocationError in setup
 +  patchPhase = ''
-+    cp ${testSrc}/src/test_interface.py ${testSrc}/src/test_interface_bb.py src
++    substituteInPlace module/tests/mkl_pardiso_test.py --replace \
++      "class mkl_pardiso_tests(unittest.TestCase):" \
++      "@unittest.skip('raises WorkspaceAllocationError')
++    class mkl_pardiso_tests(unittest.TestCase):"
 +  '';
-+
-+  propagatedBuildInputs = [ numpy scipy ];
 +  
-+  checkInputs = [ nose ];
++  checkInputs = [ pytest ];
++  
++  checkPhase = ''
++    pytest module/tests -k 'not mkl_paradiso_tests'
++  '';
 +  
 +  meta = with lib; {
-+    description = "Lightweight conic solver for second-order cone programming";
-+    homepage = "https://github.com/embotech/ecos";
-+    license = licenses.gpl3;
++    description = "Python wrapper for OSQP, the Operator Splitting QP Solver";
++    homepage = "https://github.com/oxfordcontrol/osqp-python";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.arnoldfarkas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 148990650dd2..f49babfa8c89 100644
+index f49babfa8c89..f4b2efb3ae9b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2553,6 +2553,8 @@ in {
-     pythonPackages = self;
-   });
+@@ -926,6 +926,8 @@ in {
  
-+  ecos-python = callPackage ../development/python-modules/ecos-python { };
+   osmnx = callPackage ../development/python-modules/osmnx { };
+ 
++  osqp-python = callPackage ../development/python-modules/osqp-python { };
 +
-   edward = callPackage ../development/python-modules/edward { };
+   outcome = callPackage ../development/python-modules/outcome {};
  
-   elasticsearch = callPackage ../development/python-modules/elasticsearch { };
+   ovito = toPythonModule (pkgs.libsForQt5.callPackage ../development/python-modules/ovito {
