@@ -1,40 +1,18 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 6.3.4 -> 6.3.5
-Date: Mon, 17 Feb 2020 11:58:41 +0000
-Message-ID: <80349.patch.dfd86fc88219@nixpkgs.nixlore.dev>
-In-Reply-To: <80349@nixpkgs.nixlore.dev>
-References: <80349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 8.1p1 -> 8.2p1
+Date: Mon, 17 Feb 2020 11:59:26 +0000
+Message-ID: <80196.c586961906@nixpkgs.nixlore.dev>
+In-Reply-To: <80196@nixpkgs.nixlore.dev>
+References: <80196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80349/commits/dfd86fc8821915e75d9c3e15bded4203df1e7fe5
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196#issuecomment-586961906
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I added another change in 464890f which keeps version 8.1p1 for openssh_gssapi. I kept openssh_hpn for now, because it was fixed by version update in 025217a.
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 98aebc32dba1..e5590bfe8556 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbeaver-ce";
--  version = "6.3.4";
-+  version = "6.3.5";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "1b4ac7vsfz3c9vk7yv33pcfflcxl5fcnbzfdva1yfq63v28g38gk";
-+    sha256 = "1ssxgnd23cy6br7sbfszvx283c5vz9hgfhx0vqyvm13wyr67hk45";
-   };
- 
-   installPhase = ''
+If there is a reason to drop the `hpnSupport` completely because no one uses it, I can amend my
+changes, but it seems it's not really required as it builds for now and the upstream seems active too.
