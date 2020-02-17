@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mate: use upstream session
-Date: Mon, 17 Feb 2020 22:05:53 +0000
-Message-ID: <80066.rc380380142@nixpkgs.nixlore.dev>
-In-Reply-To: <80066.rc380173798@nixpkgs.nixlore.dev>
-References: <80066@nixpkgs.nixlore.dev> <80066.rc380173798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
+Date: Mon, 17 Feb 2020 22:10:41 +0000
+Message-ID: <80262.c587174419@nixpkgs.nixlore.dev>
+In-Reply-To: <80262@nixpkgs.nixlore.dev>
+References: <80262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80066#discussion_r380380142
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#issuecomment-587174419
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-> @@ -44,35 +44,32 @@ in
-> [...]
-> -        # Add mate-control-center paths to some XDG variables because its schemas are needed by mate-settings-daemon, and mate-settings-daemon is a dependency for mate-control-center (that is, they are mutually recursive)
-> -        ${addToXDGDirs pkgs.mate.mate-control-center}
-> +          # Add mate-control-center paths to some XDG variables because its schemas are needed by mate-settings-daemon, and mate-settings-daemon is a dependency for mate-control-center (that is, they are mutually recursive)
-> +          ${addToXDGDirs pkgs.mate.mate-control-center}
-> +      fi
-> +    '';
->  
-> -        ${pkgs.mate.mate-session-manager}/bin/mate-session ${optionalString cfg.debug "--debug"} &
-
-Ahh, no. I believe there's probably an environment variable you can set. Like gnome has `GNOME_SESSION_DEBUG`.
+@GrahamcOfBorg build railcar rink cargo-make
