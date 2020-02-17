@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jftui: init at 0.2.2
-Date: Mon, 17 Feb 2020 00:09:23 +0000
-Message-ID: <80276.c586772144@nixpkgs.nixlore.dev>
-In-Reply-To: <80276@nixpkgs.nixlore.dev>
-References: <80276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk8: 8u222b10 -> 8u242b08
+Date: Mon, 17 Feb 2020 00:09:30 +0000
+Message-ID: <80321.c586772162@nixpkgs.nixlore.dev>
+In-Reply-To: <80321@nixpkgs.nixlore.dev>
+References: <80321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80276#issuecomment-586772144
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80321#issuecomment-586772162
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonafato done :)
+Fixes PR #79973
