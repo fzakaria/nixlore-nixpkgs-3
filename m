@@ -1,22 +1,38 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: riot-web and riot-desktop are phoning home
-Date: Mon, 17 Feb 2020 14:37:21 +0000
-Message-ID: <80358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssb-patchbay: init at 8.1.0
+Date: Mon, 17 Feb 2020 14:47:22 +0000
+Message-ID: <80359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80358
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80359
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `riot-web` and `riot-desktop` packages are reaching matrix.org's homeserver (and integration server?) when starting for the first time, creating a temporary guest account on that server.
+Packaged using ssb-patchwork as a template.
+---
+###### Motivation for this change
 
-This is bad for privacy and even seems to make the app unable to start when this particular server is unavailable (https://github.com/NixOS/nixpkgs/issues/76976).
+There was a request for a patchbay package. I haven't added myself as a maintainer as I probably won't be using this.
 
-We should probably ship a custom configuration that prevents this by default.
+###### Things done
 
-CC package maintainers: @bachp @worldofpeace
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Mentions to the Patchwork maintainers and a few others: @astro @flokli @ninjatrappeur @thedavidmeister @wakest
+#53156
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80358
+GitHub: https://github.com/NixOS/nixpkgs/pull/80359
+base-commit: f9a34082e64594b6ad62a77b08be0eef8d034813
