@@ -1,23 +1,36 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pysam build fails: cython uses wrong python version
-Date: Mon, 17 Feb 2020 18:33:08 +0000
-Message-ID: <79548.c587114420@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2020 18:39:45 +0000
+Message-ID: <79548.c587116337@nixpkgs.nixlore.dev>
 In-Reply-To: <79548@nixpkgs.nixlore.dev>
 References: <79548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79548#issuecomment-587114420
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79548#issuecomment-587116337
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am sorry, but I am still not able to build it locally using your pull request. I am really puzzled that this actually worked in the `ci`. Is the `ci` using samtools 1.9 or 1.10? hm.. by `pinning` the htslib and samtools versions, is this something I should do before I try to build it locally? Or should this be taken care of in the derivation?
+So it turns out this issue is not in `pysam` but `samtools` instead, but possibly related with the test files included in [`pysam_data`](https://github.com/pysam-developers/pysam/tree/master/tests/pysam_data).
 
-Building pysam 0.15.4 using version 1.9 of samtools and htslib works fine for me locally. I also think upgrading to pysam 0.15.4 probably would work for for `truvari` and `deeptools`. I'll try to have a go tomorrrow :-)
+Running the failing commands on the test under `gdb` results in:
+```
+(gdb) run
+Starting program: /nix/store/8y3m8rd75si8hz2m4cx3g82l9h10qkja-samtools-1.10/bin/samtools import ex1.fa.fai ex1.sam.gz ex1.bam
+/nix/store/vrnxw026hiy8jvdpaaix47x528bkzksk-bash-4.4-p23/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/nix/store/8g1v3sf0xvf044sz1b4kcrg1i86z9bh7-glibc-2.30/lib/libthread_db.so.1".
 
-I think I'll create a PR for making htslib and samtools generic. I have a lot of tools depending on different versions of these libraries, and I think it will be impossible to make all of these libraries staying up to date (unfortunately). Although, it's amazing that `nixpkgs` actually makes this possible!
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7ca13c1 in __strlen_avx2 () from /nix/store/8g1v3sf0xvf044sz1b4kcrg1i86z9bh7-glibc-2.30/lib/libc.so.6
+(gdb) bt
+#0  0x00007ffff7ca13c1 in __strlen_avx2 () from /nix/store/8g1v3sf0xvf044sz1b4kcrg1i86z9bh7-glibc-2.30/lib/libc.so.6
+#1  0x00007ffff7f531a1 in stringify_argv () from /nix/store/36s9s0b5vfky4w9jvxi527bjilf257zf-htslib-1.10.2/lib/libhts.so.3
+#2  0x00000000004110b4 in main_samview ()
+#3  0x0000000000411dab in main_import ()
+#4  0x00007ffff7b6ed8b in __libc_start_main () from /nix/store/8g1v3sf0xvf044sz1b4kcrg1i86z9bh7-glibc-2.30/lib/libc.so.6
+#5  0x0000000000407b0a in _start ()
+```
 
-I agree that we should try to make `pysam` handle the cython downgrade problem!
-
-Thanks a lot so far @unode !!  :-)
+Tagging @mimame for help on this one.
