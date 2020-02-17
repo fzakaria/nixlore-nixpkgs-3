@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.responses: 0.10.6 -> 0.10.7
-Date: Mon, 10 Feb 2020 19:54:03 +0000
-Message-ID: <74799.closed.1581364443@nixpkgs.nixlore.dev>
-In-Reply-To: <74799@nixpkgs.nixlore.dev>
-References: <74799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/gnome3: port to python
+Date: Mon, 17 Feb 2020 23:01:37 +0000
+Message-ID: <74943.closed.1581980497@nixpkgs.nixlore.dev>
+In-Reply-To: <74943@nixpkgs.nixlore.dev>
+References: <74943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74799
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74943
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
