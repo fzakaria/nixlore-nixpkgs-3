@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: support Conda package manager
-Date: Fri, 31 Jan 2020 20:49:03 +0000
-Message-ID: <26245.c580905594@nixpkgs.nixlore.dev>
-In-Reply-To: <26245@nixpkgs.nixlore.dev>
-References: <26245@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice doesn't come with the en-us dictionary
+Date: Mon, 17 Feb 2020 14:02:56 +0000
+Message-ID: <26234.c587008198@nixpkgs.nixlore.dev>
+In-Reply-To: <26234@nixpkgs.nixlore.dev>
+References: <26234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26245#issuecomment-580905594
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26234#issuecomment-587008198
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/buildfhsuserenv-for-python-tutorial/5704/1
+#80353 aims to make spellcheck in LibreOffice work with hunspell dictionaries installed with Nix. Testing appreciated.
