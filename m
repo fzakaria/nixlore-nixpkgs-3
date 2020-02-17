@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra: nixos/release-20.03 and unstable fails to evaluate
-Date: Mon, 17 Feb 2020 15:37:01 +0000
-Message-ID: <79907.c587049425@nixpkgs.nixlore.dev>
-In-Reply-To: <79907@nixpkgs.nixlore.dev>
-References: <79907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: add requirePassFile option
+Date: Mon, 17 Feb 2020 15:43:57 +0000
+Message-ID: <80032.rc380253566@nixpkgs.nixlore.dev>
+In-Reply-To: <80032.rc379883743@nixpkgs.nixlore.dev>
+References: <80032@nixpkgs.nixlore.dev> <80032.rc379883743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79907#issuecomment-587049425
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80032#discussion_r380253566
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, let me ask explicitly about that miracle: how are channels going to work when we have no [tested job](https://hydra.nixos.org/job/nixos/trunk-combined/tested) anymore?  Perhaps I just don't understand the intentions.
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -208,21 +222,26 @@ in
+> [...]
+> -          Type = "notify";
+> -          User = "redis";
+> -        };
+> -      };
+> +      preStart = ''
+> +        install -m 600 ${redisConfig} /run/redis/redis.conf
+> +      '' + optionalString (cfg.requirePassFile != null) ''
+> +        password=$(cat ${escapeShellArg cfg.requirePassFile})
+
+Didn't think of that. Never mind then!
