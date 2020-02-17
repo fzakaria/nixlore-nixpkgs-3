@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lhindir" <lhindir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord has been updated, does not work anymore
-Date: Tue, 11 Feb 2020 02:41:10 +0000
-Message-ID: <54003.c584456706@nixpkgs.nixlore.dev>
-In-Reply-To: <54003@nixpkgs.nixlore.dev>
-References: <54003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
+Date: Mon, 17 Feb 2020 02:15:55 +0000
+Message-ID: <53901.c586789709@nixpkgs.nixlore.dev>
+In-Reply-To: <53901@nixpkgs.nixlore.dev>
+References: <53901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54003#issuecomment-584456706
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#issuecomment-586789709
+X-GitHub-Login: lhindir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used discord last night, I don't think this is relevant anymore. Please open a new ticket if this persists
+@grahamc Any results from your look? Thanks!
