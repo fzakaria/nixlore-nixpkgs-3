@@ -1,66 +1,78 @@
 From: "Farkas, Arnold" <arnold.farkas@worldquant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.port-for: init at 0.4
-Date: Mon, 17 Feb 2020 09:07:34 +0000
-Message-ID: <80344.patch.3ef61d57c8ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.pytest-mysql: init at 2.0.1
+Date: Mon, 17 Feb 2020 09:07:35 +0000
+Message-ID: <80344.patch.197beed52b33@nixpkgs.nixlore.dev>
 In-Reply-To: <80344@nixpkgs.nixlore.dev>
 References: <80344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80344/commits/3ef61d57c8aea030de3c56217138a76d3606d39f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80344/commits/197beed52b3339a01a700dd9fc8ca9f3f73a9ab7
 X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/port-for/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100755 pkgs/development/python-modules/port-for/default.nix
+ .../python-modules/pytest-mysql/default.nix   | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-mysql/default.nix
 
-diff --git a/pkgs/development/python-modules/port-for/default.nix b/pkgs/development/python-modules/port-for/default.nix
-new file mode 100755
-index 000000000000..d81cc2f5953b
+diff --git a/pkgs/development/python-modules/pytest-mysql/default.nix b/pkgs/development/python-modules/pytest-mysql/default.nix
+new file mode 100644
+index 000000000000..086de4c3f91e
 --- /dev/null
-+++ b/pkgs/development/python-modules/port-for/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchPypi, mock, pytest, urllib3 }:
++++ b/pkgs/development/python-modules/pytest-mysql/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, isPy3k
++, mock
++, mirakuru
++, mysqlclient
++, port-for
++, pytest
++}:
 +
 +buildPythonPackage rec {
-+  pname = "port-for";
-+  version = "0.4";
-+  
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "47b5cb48f8e036497cd73b96de305cecb4070e9ecbc908724afcbd2224edccde";
++  pname = "pytest-mysql";
++  version = "2.0.1";
++  disabled = !isPy3k;
++
++  src = fetchFromGitHub {
++    owner = "ClearcodeHQ";
++    repo = pname;
++    rev = "v" + version;
++    sha256 = "18z7br80hj46cnmj9jflbyzlgxxn5qmwqz7iqwsl4ynzipfx81hd";
 +  };
 +  
-+  propagatedBuildInputs = [ urllib3 ];
-+  
-+  # old dependency is used
-+  patchPhase = ''
-+    substituteInPlace port_for/_download_ranges.py --replace "urllib2" "urllib3" 
-+  '';
-+  
++  propagatedBuildInputs = [ mirakuru mysqlclient port-for pytest ];
++ 
 +  checkInputs = [ mock pytest ];
-+  
++ 
++  checkPhase = ''
++    # deselect test_mysql.py because that requires a running mysqld 
++    pytest tests -k 'not test_mysql.py'
++  '';
++ 
 +  meta = with lib; {
-+    description = "Utility that helps with local TCP ports managment";
-+    homepage = "https://github.com/kmike/port-for";
-+    license = licenses.mit;
++    description = "MySQL process and client fixtures for pytest";
++    homepage = "https://github.com/ClearcodeHQ/pytest-mysql";
++    license = licenses.lgpl3Plus;
 +    maintainers = [ maintainers.arnoldfarkas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f61a32f4f2a..be280dbad8c6 100644
+index be280dbad8c6..a77341903d59 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4730,6 +4730,8 @@ in {
+@@ -1226,6 +1226,8 @@ in {
  
-   portend = callPackage ../development/python-modules/portend { };
+   pytest-mypy = callPackage ../development/python-modules/pytest-mypy { };
  
-+  port-for = callPackage ../development/python-modules/port-for { };
++  pytest-mysql = callPackage ../development/python-modules/pytest-mysql { };
 +
-   powerline = callPackage ../development/python-modules/powerline { };
+   pytest-ordering = callPackage ../development/python-modules/pytest-ordering { };
  
-   pox = callPackage ../development/python-modules/pox { };
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
