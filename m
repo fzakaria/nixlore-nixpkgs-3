@@ -1,31 +1,27 @@
-From: =?utf-8?q?Jakub_Fi=C5=A1er?= <jakub@ufiseru.cz>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix 80468: remove extra `consul` from command
-Date: Tue, 18 Feb 2020 20:50:15 +0000
-Message-ID: <80469.patch.b20e7e0db458@nixpkgs.nixlore.dev>
-In-Reply-To: <80469@nixpkgs.nixlore.dev>
-References: <80469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.scan-build: init at 2.0.18
+Date: Tue, 18 Feb 2020 20:50:33 +0000
+Message-ID: <80374.rc380926876@nixpkgs.nixlore.dev>
+In-Reply-To: <80374.rc380403194@nixpkgs.nixlore.dev>
+References: <80374@nixpkgs.nixlore.dev> <80374.rc380403194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80469/commits/b20e7e0db458d47c489283301f6a882100e4fd93
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80374#discussion_r380926876
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/consul.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/scan-build/default.nix b/pkgs/development/python-modules/scan-build/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  };
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/rizsotto/scan-build";
+> +    license = licenses.ncsa;
+> +    description = "static code analyzer wrapper for Clang.";
 
-diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
-index 689cbc8a986d..4635e244b840 100644
---- a/nixos/modules/services/networking/consul.nix
-+++ b/nixos/modules/services/networking/consul.nix
-@@ -179,7 +179,7 @@ in
-             (filterAttrs (n: _: hasPrefix "consul.d/" n) config.environment.etc);
- 
-         serviceConfig = {
--          ExecStart = "@${cfg.package.bin}/bin/consul consul agent -config-dir /etc/consul.d"
-+          ExecStart = "@${cfg.package.bin}/bin/consul agent -config-dir /etc/consul.d"
-             + concatMapStrings (n: " -config-file ${n}") configFiles;
-           ExecReload = "${cfg.package.bin}/bin/consul reload";
-           PermissionsStartOnly = true;
+Done.
