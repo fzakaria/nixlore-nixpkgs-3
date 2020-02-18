@@ -1,16 +1,48 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
-Date: Tue, 18 Feb 2020 05:37:57 +0000
-Message-ID: <80402.c587287513@nixpkgs.nixlore.dev>
-In-Reply-To: <80402@nixpkgs.nixlore.dev>
-References: <80402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 5.0.45 -> 5.0.74
+Date: Tue, 18 Feb 2020 05:53:17 +0000
+Message-ID: <80404.r360084396@nixpkgs.nixlore.dev>
+In-Reply-To: <80404@nixpkgs.nixlore.dev>
+References: <80404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#issuecomment-587287513
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80404#pullrequestreview-360084396
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bit at https://github.com/hlissner/dotfiles/blob/91fdcf590845632f2846a3fd39ad497738e829a8/packages/ripcord.nix#L23, is wholly unneeded if you read the documention on gtk3 apps and wrapGAppsHook https://nixos.org/nixpkgs/manual/#sec-language-gnome.
-It's needed even in an FHS environment because we isolate gsettings schemas out of their FHS directory.
+Approved.
+
+LGTM
+executables appear to work
+
+```
+[101 built, 93 copied (74.8 MiB), 14.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80404
+1 package built:
+metasploit
+```
+
+still get some noise though, but this is probably a ruby/metasploit behavoir:
+```
+[nix-shell:/home/jon/.cache/nixpkgs-review/pr-80404]$ ./results/metasploit/bin/msfconsole --help
+Following files may not be writable, so sudo is needed:
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/bin
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/bin
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info/nokogiri-1.10.8.info
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info/pg-0.21.0.info
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info/sqlite3-1.4.2.info
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/bundler
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/cache
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/doc
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/extensions
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/gems
+  /nix/store/c6ak37kddbivr8y3d321c5jmmcvayl8s-metasploit-bundler-env/lib/ruby/gems/2.6.0/specifications
+Usage: msfconsole [options]
+...
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
