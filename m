@@ -1,10 +1,12 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.{CryptCurve25519,MathGMP}: fixed build failures
-Date: Tue, 18 Feb 2020 22:12:38 +0000
-Message-ID: <80476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.{CryptCurve25519,MathGMP}: fixed build failures
+Date: Tue, 18 Feb 2020 22:12:39 +0000
+Message-ID: <80476.patch.a43d20b8b4b5@nixpkgs.nixlore.dev>
+In-Reply-To: <80476@nixpkgs.nixlore.dev>
+References: <80476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80476/commits/a43d20b8b4b5f7e2a1ea29bfb8539c58214cd1be
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,21 +27,38 @@ https://gitweb.gentoo.org/repo/gentoo.git/commit/dev-perl/Crypt-Curve25519?id=e0
 perlPackages.MathGMP: 2.19 -> 2.20
 Updated to latest upstream, which passes tests. This is a dependency of
 perlPackages.NetSSH
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80476
-base-commit: e2b4abe3c8f2e09adfc6a52007841d1b96c89371
+ pkgs/top-level/perl-packages.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 562e96246bf0..da505b1a81c6 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -3437,6 +3437,12 @@ let
+       url = mirror://cpan/authors/id/A/AJ/AJGB/Crypt-Curve25519-0.06.tar.gz;
+       sha256 = "1ir0gfxm8i7r9zyfs2zvil5jgwirl7j6cb9cm1p2kjpfnhyp0j4z";
+     };
++    patches = [
++      (fetchpatch {
++        url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-perl/Crypt-Curve25519/files/Crypt-Curve25519-0.60.0-fmul-fixedvar.patch?id=cec727ad614986ca1e6b9468eea7f1a5a9183382";
++        sha256 = "0l005jzxp6q6vyl3p43ji47if0v9inscnjl0vxaqzf6c17akgbhf";
++      })
++    ];
+     meta = {
+       description = "Generate shared secret using elliptic-curve Diffie-Hellman function";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+@@ -11113,10 +11119,10 @@ let
+ 
+   MathGMP = buildPerlPackage {
+     pname = "Math-GMP";
+-    version = "2.19";
++    version = "2.20";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Math-GMP-2.19.tar.gz;
+-      sha256 = "1c07521m4d38hy2yx21hkwz22n2672bvrc4i21ldc68h85qy1q8i";
++      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Math-GMP-2.20.tar.gz;
++      sha256 = "0psmpj3j8cw02b5bzb7qnkd4rcpxm82891rwpdi2hx2jxy0mznhn";
+     };
+     buildInputs = [ pkgs.gmp AlienGMP ];
+     NIX_CFLAGS_COMPILE = "-I${pkgs.gmp.dev}/include";
