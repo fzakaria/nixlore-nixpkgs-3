@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.5879 -> 0.1.6072
-Date: Tue, 18 Feb 2020 08:19:28 +0000
-Message-ID: <80408.r360139276@nixpkgs.nixlore.dev>
-In-Reply-To: <80408@nixpkgs.nixlore.dev>
-References: <80408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.4.2 -> 3.4.4
+Date: Tue, 18 Feb 2020 08:20:57 +0000
+Message-ID: <80407.r360140047@nixpkgs.nixlore.dev>
+In-Reply-To: <80407@nixpkgs.nixlore.dev>
+References: <80407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80408#pullrequestreview-360139276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80407#pullrequestreview-360140047
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+diff LGTM
+shows usage
 
-not sure if this is intended though:
 ```
-$ ./results/circleci-cli/bin/circleci-cli version
-0.1.6072+dirty-local-tree
+[4 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80407
+1 package built:
+amass
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
