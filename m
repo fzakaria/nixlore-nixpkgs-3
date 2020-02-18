@@ -1,35 +1,53 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] procs: 0.9.9 -> 0.9.11
-Date: Tue, 18 Feb 2020 01:27:29 +0000
-Message-ID: <80398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] procs: 0.9.9 -> 0.9.11
+Date: Tue, 18 Feb 2020 01:27:30 +0000
+Message-ID: <80398.patch.1e1ad96cf6cf@nixpkgs.nixlore.dev>
+In-Reply-To: <80398@nixpkgs.nixlore.dev>
+References: <80398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80398/commits/1e1ad96cf6cfeabd7eee2dafba56aeff8e3e4848
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/dalance/procs/releases/tag/v0.9.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80398)
+ pkgs/tools/admin/procs/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/80398
-base-commit: 0edf1c502f94d3e406defd82fe68d4ebaa0bfb0b
+diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
+index 51ff06817cb8..9fdb8ac21979 100644
+--- a/pkgs/tools/admin/procs/default.nix
++++ b/pkgs/tools/admin/procs/default.nix
+@@ -2,26 +2,23 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "procs";
+-  version = "0.9.9";
++  version = "0.9.11";
+ 
+   src = fetchFromGitHub {
+     owner = "dalance";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1dvwn991widribk563jn3461f1913bpga0yyfr5mnf4p4p8s59j6";
++    sha256 = "0nz06q1rdrqgprclgr30la2vp4bx0qgibh22vdlqpd4rzi3x0h2r";
+   };
+ 
+-  # Delete this on next update; see #79975 for details
+-  legacyCargoFetcher = true;
+-
+-  cargoSha256 = "11wv02nn6gp32zzcd6kmsh6ky0dzyk1qqhb5vxvmq2nxhxjlddwv";
++  cargoSha256 = "0hmz19ndfcg7bsrjk89ck9x99ibsvghqwmvgcd89vxmjr5h13rsg";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
+   meta = with stdenv.lib; {
+     description = "A modern replacement for ps written in Rust";
+     homepage = "https://github.com/dalance/procs";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = [ maintainers.dalance ];
+     platforms = with platforms; linux ++ darwin;
+   };
