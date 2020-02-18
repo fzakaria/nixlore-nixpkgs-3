@@ -1,19 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: upgrade cargo fetcher and cargoSha256
-Date: Tue, 18 Feb 2020 01:31:25 +0000
-Message-ID: <80395.c587232000@nixpkgs.nixlore.dev>
-In-Reply-To: <80395@nixpkgs.nixlore.dev>
-References: <80395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_extensions: 2.2.5 -> 2.2.8
+Date: Tue, 18 Feb 2020 01:32:37 +0000
+Message-ID: <80396.c587232233@nixpkgs.nixlore.dev>
+In-Reply-To: <80396@nixpkgs.nixlore.dev>
+References: <80396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80395#issuecomment-587232000
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80396#issuecomment-587232233
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I actually did have this script posting that comment automatically in the previous iteration, but per comment from @grahamc himself it's not necessary!
-
-I think posting it kicks the builder to start building instantly, while otherwise it should eventually come through and do it on its own.  Let's wait and see on https://github.com/NixOS/nixpkgs/pull/80399, which has currently been open for 10 minutes with no OfBorg signs of life . . . 
-
-EDIT: It did eventually wake up!  It took about 25 minutes; I'm guessing the comment is the difference between push-based triggering and poll-based triggering, with the latter only happening when OfBorg is actually ready to start processing.
+@GrahamcOfBorg build python27Packages.bayesian-optimization python37Packages.bayesian-optimization python38Packages.bayesian-optimization
