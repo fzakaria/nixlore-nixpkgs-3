@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal_0_32: Fix hydra build on 20.03
-Date: Tue, 18 Feb 2020 00:29:36 +0000
-Message-ID: <80389.c587214142@nixpkgs.nixlore.dev>
-In-Reply-To: <80389@nixpkgs.nixlore.dev>
-References: <80389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalapack: 2.1 -> 2.1.0
+Date: Tue, 18 Feb 2020 00:31:47 +0000
+Message-ID: <80385.c587214497@nixpkgs.nixlore.dev>
+In-Reply-To: <80385@nixpkgs.nixlore.dev>
+References: <80385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80389#issuecomment-587214142
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80385#issuecomment-587214497
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil Sure, I can get behind this. I'll try to remember *not* to backport this one to the release branch.
+Back ported to 20.03 in 81e68592184e25f241afe3b7bafd29ad23b1688c
