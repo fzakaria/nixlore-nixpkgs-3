@@ -1,31 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] Backport riot updates
-Date: Tue, 18 Feb 2020 01:04:17 +0000
-Message-ID: <80394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] riot-web: 1.5.8 -> 1.5.9
+Date: Tue, 18 Feb 2020 01:04:18 +0000
+Message-ID: <80394.patch.70e97c8052f1@nixpkgs.nixlore.dev>
+In-Reply-To: <80394@nixpkgs.nixlore.dev>
+References: <80394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80394/commits/70e97c8052f11f970f01fe9da12752f74090a9f3
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 85e09daf435677c3d5fe96f36223bb3549cd20d9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80394
-base-commit: 5c4224e754007916dcd78341852c0552dc3bea50
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 2156214db6b0..48e1beed2e7e 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "riot-web";
+-  version = "1.5.8";
++  version = "1.5.9";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "112zjlmxy2s8qcd227laf1lfvbbwwcipn51xb779hy2dci48kpkx";
++    sha256 = "1qibbgjzhiwn1lnfm3pbfn6jahphgyf6625mp4v0ah2is75x16ys";
+   };
+ 
+   installPhase = let
