@@ -1,30 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python/aiohttp: disable test on 32bit platforms
-Date: Tue, 18 Feb 2020 00:43:13 +0000
-Message-ID: <80388.c587217565@nixpkgs.nixlore.dev>
-In-Reply-To: <80388@nixpkgs.nixlore.dev>
-References: <80388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mint: Pin to crystal 0.30 to fix build
+Date: Tue, 18 Feb 2020 00:44:27 +0000
+Message-ID: <80392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80388#issuecomment-587217565
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80392
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[234 built (11 failed), 441 copied (1885.1 MiB), 307.5 MiB DL]
-error: build of '/nix/store/liwvgldjkz9571mqpfjx2v748sbgf8zd-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/80388
-3 package marked as broken and skipped:
-bareos bonfire python37Packages.mailman-web
+###### Motivation for this change
+Fixes the mint build on 20.03 that was broken due to newer crystal versions
 
-1 package blacklisted:
-tests.nixos-functions.nixosTest-test
+Relevant for ZHF #80379 
 
-14 package failed to build:
-ape ceph ceph-client datasette electrum fluidasserts libceph mailman-web python37Packages.hyperkitty python37Packages.pyatv python37Packages.sunpy sambaFull stig topydo
+Master is fixed by updating mint in #80391 
 
-180 package built:
-appdaemon aws-sam-cli azure-cli buku cookiecutter doh-proxy errbot fava flexget gdbgui git-revise glasgow gns3-server home-assistant home-assistant-cli lexicon mautrix-telegram mnemosyne pantalaimon poezio prometheus-xmpp-alerts python37Packages.Nikola python37Packages.aiohttp python37Packages.aiohttp-cors python37Packages.aiohttp-jinja2 python37Packages.aiohttp-remotes python37Packages.aiohttp-socks python37Packages.aiohttp-swagger python37Packages.aiohue python37Packages.aioresponses python37Packages.aiounifi python37Packages.aresponses python37Packages.arrow python37Packages.azure-applicationinsights python37Packages.azure-batch python37Packages.azure-core python37Packages.azure-eventgrid python37Packages.azure-functions-devops-build python37Packages.azure-graphrbac python37Packages.azure-identity python37Packages.azure-keyvault python37Packages.azure-keyvault-keys python37Packages.azure-keyvault-secrets python37Packages.azure-loganalytics python37Packages.azure-mgmt-advisor python37Packages.azure-mgmt-apimanagement python37Packages.azure-mgmt-appconfiguration python37Packages.azure-mgmt-applicationinsights python37Packages.azure-mgmt-authorization python37Packages.azure-mgmt-batch python37Packages.azure-mgmt-batchai python37Packages.azure-mgmt-billing python37Packages.azure-mgmt-botservice python37Packages.azure-mgmt-cdn python37Packages.azure-mgmt-cognitiveservices python37Packages.azure-mgmt-commerce python37Packages.azure-mgmt-common python37Packages.azure-mgmt-compute python37Packages.azure-mgmt-consumption python37Packages.azure-mgmt-containerinstance python37Packages.azure-mgmt-containerregistry python37Packages.azure-mgmt-containerservice python37Packages.azure-mgmt-cosmosdb python37Packages.azure-mgmt-datafactory python37Packages.azure-mgmt-datalake-analytics python37Packages.azure-mgmt-datalake-store python37Packages.azure-mgmt-datamigration python37Packages.azure-mgmt-deploymentmanager python37Packages.azure-mgmt-devspaces python37Packages.azure-mgmt-devtestlabs python37Packages.azure-mgmt-dns python37Packages.azure-mgmt-eventgrid python37Packages.azure-mgmt-eventhub python37Packages.azure-mgmt-hanaonazure python37Packages.azure-mgmt-hdinsight python37Packages.azure-mgmt-imagebuilder python37Packages.azure-mgmt-iotcentral python37Packages.azure-mgmt-iothub python37Packages.azure-mgmt-iothubprovisioningservices python37Packages.azure-mgmt-keyvault python37Packages.azure-mgmt-kusto python37Packages.azure-mgmt-loganalytics python37Packages.azure-mgmt-logic python37Packages.azure-mgmt-machinelearningcompute python37Packages.azure-mgmt-managedservices python37Packages.azure-mgmt-managementgroups python37Packages.azure-mgmt-managementpartner python37Packages.azure-mgmt-maps python37Packages.azure-mgmt-marketplaceordering python37Packages.azure-mgmt-media python37Packages.azure-mgmt-monitor python37Packages.azure-mgmt-msi python37Packages.azure-mgmt-netapp python37Packages.azure-mgmt-network python37Packages.azure-mgmt-notificationhubs python37Packages.azure-mgmt-policyinsights python37Packages.azure-mgmt-powerbiembedded python37Packages.azure-mgmt-privatedns python37Packages.azure-mgmt-rdbms python37Packages.azure-mgmt-recoveryservices python37Packages.azure-mgmt-recoveryservicesbackup python37Packages.azure-mgmt-redis python37Packages.azure-mgmt-relay python37Packages.azure-mgmt-reservations python37Packages.azure-mgmt-resource python37Packages.azure-mgmt-scheduler python37Packages.azure-mgmt-search python37Packages.azure-mgmt-security python37Packages.azure-mgmt-servicebus python37Packages.azure-mgmt-servicefabric python37Packages.azure-mgmt-signalr python37Packages.azure-mgmt-sql python37Packages.azure-mgmt-sqlvirtualmachine python37Packages.azure-mgmt-storage python37Packages.azure-mgmt-subscription python37Packages.azure-mgmt-trafficmanager python37Packages.azure-mgmt-web python37Packages.azure-multiapi-storage python37Packages.azure-servicebus python37Packages.azure-servicefabric python37Packages.azure-storage-file-share python37Packages.backports_functools_lru_cache python37Packages.black python37Packages.cheroot python37Packages.cherrypy python37Packages.connexion python37Packages.discordpy python37Packages.django-q python37Packages.entrance python37Packages.entrance-with-router-features python37Packages.flask-socketio python37Packages.hass-nabucasa python37Packages.ics python37Packages.irc python37Packages.jaraco_collections python37Packages.jaraco_functools python37Packages.jaraco_logging python37Packages.jaraco_text python37Packages.jinja2_time python37Packages.jsonrpc-async python37Packages.jsonrpc-websocket python37Packages.luftdaten python37Packages.matrix-nio python37Packages.mautrix python37Packages.mesa python37Packages.msrest python37Packages.msrestazure python37Packages.parfive python37Packages.plexauth python37Packages.plexwebsocket python37Packages.portend python37Packages.pyalgotrade python37Packages.pyhaversion python37Packages.pyls-black python37Packages.pytest-aiohttp python37Packages.pytest-black python37Packages.pytest-sanic python37Packages.python-engineio python37Packages.python-socketio python37Packages.rainbowstream python37Packages.sanic python37Packages.sanic-auth python37Packages.sentry-sdk python37Packages.slixmpp python37Packages.snitun python37Packages.stravalib python37Packages.stumpy python37Packages.tempora python37Packages.uarray python37Packages.vsts python37Packages.vsts-cd-manager python37Packages.ws4py python37Packages.zeep python37Packages.zerobin python37Packages.zha-quirks python37Packages.zigpy python37Packages.zigpy-deconz rapid-photo-downloader tribler watson
-```
+###### Things done
+
+- [x] Built mint successfully
+- [x] Verified that it works with a new project
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80392
+base-commit: e6febf8f7e22e8ac3f875099e08779abfd50d60f
