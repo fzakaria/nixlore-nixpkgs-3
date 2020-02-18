@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flatpak: p11-kit path patchery should use `dev` output, that's where /bin/p11-kit is
+Subject: Re: [PATCH 0/1] flatpak: use correct p11-kit output
 Date: Tue, 18 Feb 2020 23:14:29 +0000
-Message-ID: <80452.closed.1582067669@nixpkgs.nixlore.dev>
-In-Reply-To: <80452@nixpkgs.nixlore.dev>
-References: <80452@nixpkgs.nixlore.dev>
+Message-ID: <80453.merged.1582067669@nixpkgs.nixlore.dev>
+In-Reply-To: <80453@nixpkgs.nixlore.dev>
+References: <80453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80453
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a3eef895bb68f8df5a8cdbc9e6deb6e49de110d9.
