@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python/aiohttp: disable test on 32bit platforms
-Date: Tue, 18 Feb 2020 00:26:39 +0000
-Message-ID: <80388.c587213684@nixpkgs.nixlore.dev>
-In-Reply-To: <80388@nixpkgs.nixlore.dev>
-References: <80388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flatpak: propagate glib and ostree
+Date: Tue, 18 Feb 2020 00:28:25 +0000
+Message-ID: <80384.r360013391@nixpkgs.nixlore.dev>
+In-Reply-To: <80384@nixpkgs.nixlore.dev>
+References: <80384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80388#issuecomment-587213684
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80384#pullrequestreview-360013391
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merged based on diff, disabling a test is pretty harmless.
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
