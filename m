@@ -1,15 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal_0_32: Fix hydra build on 20.03
-Date: Tue, 18 Feb 2020 00:20:03 +0000
-Message-ID: <80389.c587212361@nixpkgs.nixlore.dev>
-In-Reply-To: <80389@nixpkgs.nixlore.dev>
-References: <80389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python/aiohttp: disable test on 32bit platforms
+Date: Tue, 18 Feb 2020 00:20:49 +0000
+Message-ID: <80388.c587212475@nixpkgs.nixlore.dev>
+In-Reply-To: <80388@nixpkgs.nixlore.dev>
+References: <80388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80389#issuecomment-587212361
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80388#issuecomment-587212475
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As https://github.com/NixOS/nixpkgs/pull/80390 is being worked on (by me), and the described failures no longer occur, I propose this PR be closed after 0.33.0 is merged.
+@jonringer This couldn't even been CI'd by ofborg because it's on i686-linux.
+I'm currently building this with
+```
+nix-build -A python3Packages.aiohttp --option system i686-linux
+```
