@@ -1,19 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-modules/decorator doesn't build
-Date: Tue, 18 Feb 2020 01:23:49 +0000
-Message-ID: <75554.c587230248@nixpkgs.nixlore.dev>
-In-Reply-To: <75554@nixpkgs.nixlore.dev>
-References: <75554@nixpkgs.nixlore.dev>
+Subject: Re: fonts: provide opentype files for X11 bitmap fonts
+Date: Tue, 18 Feb 2020 03:17:37 +0000
+Message-ID: <75160.c587259246@nixpkgs.nixlore.dev>
+In-Reply-To: <75160@nixpkgs.nixlore.dev>
+References: <75160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75554#issuecomment-587230248
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-587259246
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in upstream with https://github.com/micheles/decorator/pull/79
+What's the expect usage for these multiple-output fonts, by the way?
 
-Relevant for #80379 
+Is there a good way for NixOS (for example) to facilitate this, maybe options that pull in one format or another based on module options (which perhaps would be configured by NixOS modules, like if gnome is being used/etc)?
 
-Once above PR is in a new release (which I hope should be soon) we can update the package in master and 20.03 to fix this
+Hopefully it'll be fixed re:issues when multiple formats are available, so such configuration is safe...
