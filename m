@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bayesian-optimization: init at 1.0.1
-Date: Tue, 18 Feb 2020 03:57:23 +0000
-Message-ID: <80017.c587266719@nixpkgs.nixlore.dev>
-In-Reply-To: <80017@nixpkgs.nixlore.dev>
-References: <80017@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to build on master (due to lua / luarocks)
+Date: Tue, 18 Feb 2020 07:12:33 +0000
+Message-ID: <79870.c587314674@nixpkgs.nixlore.dev>
+In-Reply-To: <79870@nixpkgs.nixlore.dev>
+References: <79870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017#issuecomment-587266719
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79870#issuecomment-587314674
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin failure unrelated to PR
+@jokogr That one fails, but I'm not on Darwin so that's not a dependency of Neovim for me.
+
+https://github.com/NixOS/nixpkgs/blob/9992702e4beac0230600a014073c91e315227d2d/pkgs/applications/editors/neovim/default.nix#L82-L84
+
+Messy and strange indeed.
+
+EDIT: I'm not entirely sure why a Darwin build would be trying to install .so files anyway…
