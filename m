@@ -1,17 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapproxy: Added additional dependency boto3, needed for s3 cache support
-Date: Tue, 18 Feb 2020 06:40:11 +0000
-Message-ID: <80410.c587303321@nixpkgs.nixlore.dev>
-In-Reply-To: <80410@nixpkgs.nixlore.dev>
-References: <80410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
+Date: Tue, 18 Feb 2020 06:42:10 +0000
+Message-ID: <80402.rc380481207@nixpkgs.nixlore.dev>
+In-Reply-To: <80402.patch.a4191571d666@nixpkgs.nixlore.dev>
+References: <80402@nixpkgs.nixlore.dev> <80402.patch.a4191571d666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80410#issuecomment-587303321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#discussion_r380481207
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't agree with this. the mapproxy package doesn't require this https://github.com/mapproxy/mapproxy/blob/master/setup.py
+> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    export APPIMAGE_SILENT_INSTALL=1
+> +    cd $APPDIR
+> +    exec ./AppRun "$@"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Desktop chat client for Slack and Discord";
+> +    homepage = https://cancel.fm/ripcord/;
 
-I would just add it to this to your development environment
+```suggestion
+    homepage = "https://cancel.fm/ripcord/";
+```
