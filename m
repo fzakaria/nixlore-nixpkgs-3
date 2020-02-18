@@ -1,31 +1,35 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ripcord: init at 0.4.23
-Date: Tue, 18 Feb 2020 02:53:27 +0000
-Message-ID: <80402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bqv
+Date: Tue, 18 Feb 2020 02:53:28 +0000
+Message-ID: <80402.patch.9710844a3214@nixpkgs.nixlore.dev>
+In-Reply-To: <80402@nixpkgs.nixlore.dev>
+References: <80402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402/commits/9710844a3214d14500e1be04d0239efac79f282b
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80402
-base-commit: 74c0ce53763218b591fa4aac5899b9dfdb95f90f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 598616c3ba91..b3133011cce8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1037,6 +1037,12 @@
+     githubId = 3465841;
+     name = "Boris Sukholitko";
+   };
++  bqv = {
++    email = "bqv@fron.io";
++    github = "bqv";
++    githubId = 822863;
++    name = "Tony O";
++  };
+   bradediger = {
+     email = "brad@bradediger.com";
+     github = "bradediger";
