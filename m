@@ -1,37 +1,26 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: 1.10.0 -> 1.10.1
-Date: Tue, 18 Feb 2020 12:45:36 +0000
-Message-ID: <80433.patch.1619ec97685e@nixpkgs.nixlore.dev>
-In-Reply-To: <80433@nixpkgs.nixlore.dev>
-References: <80433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] firefox: 73.0 -> 73.0.1
+Date: Tue, 18 Feb 2020 12:46:39 +0000
+Message-ID: <80434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80433/commits/1619ec97685ea462cbb6cebb4cf096206093b24a
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80434
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
+Backport of #80431
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 4824e6aabdda..12cf9b30fa61 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -21,12 +21,12 @@ let
- 
- in mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
--  version = "1.10.0";
-+  version = "1.10.1";
- 
-   # the release tarballs are different from the git checkout!
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "1prvd3cysmcjfybn0dmr3ih0bl6lm5ml9i7wd09fn8hb7047mkby";
-+    sha256 = "06bcnsfb4kz92bh8xjxwaghhy9x2mmcb76wk3fv868jb1ga75vd8";
-   };
- 
-   # Needs tox
+Just a bugfix release for the latest version.
+
+Changes: https://github.com/mozilla/release-notes/blob/master/releases/firefox-73.0.1-release.json
+
+###### Things done
+
+Compiled successfully and worked for browsing around the web for a few minutes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80434
+base-commit: 01d84d1ecfd50d809796176670448e0ec1cc4f5d
