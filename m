@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.20 -> 9.5.21, 9.6.16 -> 9.6.17, 10.11 -> 10.12, 11.6 -> 11.7, 12.1 -> 12.2
-Date: Tue, 18 Feb 2020 10:39:02 +0000
-Message-ID: <80328.c587394863@nixpkgs.nixlore.dev>
-In-Reply-To: <80328@nixpkgs.nixlore.dev>
-References: <80328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update maintainer infos for myself
+Date: Tue, 18 Feb 2020 10:40:46 +0000
+Message-ID: <80425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80328#issuecomment-587394863
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80425
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC @grahamc has shown some graphs, but I can't find any URL now (except for [OfBorg](https://monitoring.nix.ci/d/000000002/ofborg?orgId=1)).  There's certainly no hard limit what's large &ndash; for me it's mainly intuitive estimate; the counts of rebuilds also aren't perfect in the sense that they don't easily translate into e.g. those "hours" of Hydra work.  It also depends on urgency of the change and its likelihood to break things &ndash; mass rebuilds sometimes get slowed down not just due to rebuilds but also due to mass breakages.
+###### Motivation for this change
+Update E-Mail and add GitHub Id and Keys to my maintainer infos.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80425
+base-commit: 329102c47bd1c68f0acdf4feec64232202948c7a
