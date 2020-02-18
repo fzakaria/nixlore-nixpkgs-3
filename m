@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python/aiohttp: disable test on 32bit platforms
-Date: Tue, 18 Feb 2020 01:11:33 +0000
-Message-ID: <80388.c587227979@nixpkgs.nixlore.dev>
-In-Reply-To: <80388@nixpkgs.nixlore.dev>
-References: <80388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] tor-browser-bundle-bin: 9.0.4 -> 9.0.5 (backport)
+Date: Tue, 18 Feb 2020 01:11:49 +0000
+Message-ID: <80383.c587228031@nixpkgs.nixlore.dev>
+In-Reply-To: <80383@nixpkgs.nixlore.dev>
+References: <80383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80388#issuecomment-587227979
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80383#issuecomment-587228031
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-build ./nixpkgs/ -A pkgsi686Linux.nixosTests.login && echo passed
-...
-(8.01 seconds)
-(8.01 seconds)
-(110.29 seconds)
-6 out of 6 tests succeeded
-test script finished in 110.29s
-cleaning up
-(0.00 seconds)
-/nix/store/pgkk6awfw7iki4ff5bcdd53h8lhcd3xc-vm-test-run-login
-passed
-```
+@hax404 You need to cherry-pick with `-x`. https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes
