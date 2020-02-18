@@ -1,22 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flatpak: p11-kit path patchery should use `dev` output, that's where /bin/p11-kit is
-Date: Tue, 18 Feb 2020 16:40:39 +0000
-Message-ID: <80452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pantheon: add docs
+Date: Tue, 18 Feb 2020 16:41:14 +0000
+Message-ID: <80451.rc380794863@nixpkgs.nixlore.dev>
+In-Reply-To: <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
+References: <80451@nixpkgs.nixlore.dev> <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80452
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380794863
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For "reasons" I can't easily make a PR fixing this, but it should be easy if anyone takes a look :).
+> diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
+> @@ -0,0 +1,158 @@
+> [...]
+> + </section>
+> +
+> + <section xml:id="sec-pantheon-wingpanel-switchboard">
+> +
+> +  <title>Wingpanel and Switchboard plugins</title>
+> +
+> +  <para>
+> +   Wingpanel and Switchboard work differently than they do in other distributions, as far as using plugins.
 
-The path to a `p11-kit` binary is patched in, but the path used is invalid because it's not the right output.
-
-I'll fix eventually but may not have a chance soon, hence filing this issue :innocent:.
-
-Thanks!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/80452
+missing verb?
