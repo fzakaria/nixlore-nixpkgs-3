@@ -1,32 +1,33 @@
 From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Consul systemd.service typo
-Date: Tue, 18 Feb 2020 20:45:30 +0000
-Message-ID: <80468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix 80468: remove extra `consul` from command
+Date: Tue, 18 Feb 2020 20:50:14 +0000
+Message-ID: <80469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80469
 X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/consul.nix it says:
-```
-181         serviceConfig = {                                             
-182           ExecStart = "@${cfg.package.bin}/bin/consul consul agent -config-di    r /etc/consul.d"
-```
+###### Motivation for this change
 
-note the extra `consul` in the command
+fix https://github.com/NixOS/nixpkgs/issues/80468
 
-This is in both master and release-19.09.
+###### Things done
 
-I will post a PR for master in a minute, don't know you guys do backports to release(s).
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module: consul
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80468
+GitHub: https://github.com/NixOS/nixpkgs/pull/80469
+base-commit: 1b96f9b68c728985bb94bb19c095330538827138
