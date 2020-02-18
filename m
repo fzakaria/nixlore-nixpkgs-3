@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pantheon: add docs
-Date: Tue, 18 Feb 2020 16:50:18 +0000
-Message-ID: <80451.rc380800623@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2020 16:50:31 +0000
+Message-ID: <80451.rc380800747@nixpkgs.nixlore.dev>
 In-Reply-To: <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
 References: <80451@nixpkgs.nixlore.dev> <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380800623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380800747
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
 > @@ -0,0 +1,158 @@
 > [...]
-> +};
-> +
 > +switchboard-with-plugs.override {
 > +  useDefaultPlugs = false;
 > +  plugs = specialListOfPlugs;
 > +};
 > +</programlisting>
 > +   this could be most useful with testing a particular plugin isolated.
+> +
+> +   [^1]: See the package overriding sections in the NixOS manuals.
 
 ```suggestion
-   this could be most useful for testing a particular plug-in in isolation.
 ```
-?
