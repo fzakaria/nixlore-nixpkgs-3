@@ -1,40 +1,46 @@
-From: "GRBurst" <GRBurst@protonmail.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update maintainer infos for myself
-Date: Tue, 18 Feb 2020 10:40:47 +0000
-Message-ID: <80425.patch.db688a8a42ce@nixpkgs.nixlore.dev>
-In-Reply-To: <80425@nixpkgs.nixlore.dev>
-References: <80425@nixpkgs.nixlore.dev>
+Subject: uid-map gets corrupted by Unicode usernames
+Date: Tue, 18 Feb 2020 10:41:32 +0000
+Message-ID: <80426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80425/commits/db688a8a42ceb7ca8dd89584126b3382eeb1a0a3
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80426
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+`/var/lib/nixos/uid-map` seems to get corrupted by usernames containing Unicode characters. With every boot and `nixos-rebuild switch`, the size of the file increases. On my live system, this file grew to 2.1GB.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a8762be1143e..a9573c0a8a9a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2796,9 +2796,14 @@
-     name = "Graham Christensen";
-   };
-   grburst = {
--    email = "grburst@openmailbox.org";
--    github = "grburst";
--    name = "Julius Elias";
-+    email = "GRBurst@protonmail.com";
-+    github = "GRBurst";
-+    githubId = 4647221;
-+    name = "GRBurst";
-+    keys = [{
-+      longkeyid = "rsa4096/0x797F623868CD00C2";
-+      fingerprint = "7FC7 98AB 390E 1646 ED4D  8F1F 797F 6238 68CD 00C2";
-+    }];
-   };
-   greydot = {
-     email = "lanablack@amok.cc";
+While running `nixos-rebuild switch`, `update-users-groups.pl` will rapidly increase in memory usage (using up all ~62GB of RAM available) until triggering the OOM killer, thus terminating the build process.
+![image](https://user-images.githubusercontent.com/920910/74725858-7852d100-520c-11ea-8a5b-e1aca7e51788.png)
+
+In my case, I had created a user with the name of [`😛` (U+1F61B)](http://graphemica.com/%F0%9F%98%9B), but quickly removed it with the next build. Several rebuilds and reboots later, my system became increasingly slow to boot (1+ min). After trying to fix the issue (several rebuilds later), booting/rebuilding would take 5+ minutes.
+
+When trying to boot, the system would hang on "running activation script..." at the beginning of stage 2.
+
+**Artifacts**:
+`/var/lib/nixos/uid-map` after running `nixos-rebuild build-vm` then launching the VM a couple times (4-5):
+- `hexdump -C /var/lib/nixos/uid-map`: [uid-map-corrupted.hexdump.bin](https://gist.githubusercontent.com/LouisTakePILLz/3b167d4214cc6c441e641ca85d635168/raw/97c71bc8df8425f3859fa705a66dc5672e7183dd/uid-map-corrupted.hexdump.bin)
+- raw file: [uid-map-corrupted.raw.bin](https://gist.githubusercontent.com/LouisTakePILLz/3b167d4214cc6c441e641ca85d635168/raw/97c71bc8df8425f3859fa705a66dc5672e7183dd/uid-map-corrupted.raw.bin)
+
+**Steps to reproduce**:
+1. Add user `😛` to users.users:
+```nix
+{ lib, config, pkgs, ... }:
+
+{
+  # ...
+  users.users.myuser = { uid = 1000; extraGroups = [ "wheel" "docker" "libvirtd" ]; };
+  users.users."😛" = { uid = 1001; };
+}
+```
+2. `nixos-rebuild build-vm`
+3. Execute the generated run-vm script
+4. In the VM, observe the file size with `du -b /var/lib/nixos/uid-map`
+5. Repeat from step 2 until system/build becomes unresponsive
+
+Thanks to @cleverca22 for helping me figure this out.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80426
