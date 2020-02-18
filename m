@@ -1,33 +1,46 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
-Date: Tue, 18 Feb 2020 15:42:39 +0000
-Message-ID: <80447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.signedjson: 1.0.0 -> 1.1.0
+Date: Tue, 18 Feb 2020 15:42:40 +0000
+Message-ID: <80447.patch.500375e33809@nixpkgs.nixlore.dev>
+In-Reply-To: <80447@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447/commits/500375e338098e26f23f962f41ad10f4b317a50f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This updates `matrix-synapse` to [1.11.1](https://github.com/matrix-org/synapse/releases/tag/v1.11.1).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80447
-base-commit: 641e1029748a8ccd5fc052f0029e2fee89ebd0ef
+ pkgs/development/python-modules/signedjson/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/signedjson/default.nix b/pkgs/development/python-modules/signedjson/default.nix
+index 33a615fefd46..1214730dad87 100644
+--- a/pkgs/development/python-modules/signedjson/default.nix
++++ b/pkgs/development/python-modules/signedjson/default.nix
+@@ -4,19 +4,20 @@
+ , canonicaljson
+ , unpaddedbase64
+ , pynacl
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "signedjson";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchgit {
+     url = "https://github.com/matrix-org/python-signedjson.git";
+     rev = "refs/tags/v${version}";
+-    sha256 = "0b8xxhc3npd4567kqapfp4gs7m0h057xam3an7424az262ind82n";
++    sha256 = "18s388hm3babnvakbbgfqk0jzq25nnznvhygywd3azp9b4yzmd5c";
+   };
+ 
+-  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl ];
++  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl typing-extensions ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://pypi.org/project/signedjson/;
