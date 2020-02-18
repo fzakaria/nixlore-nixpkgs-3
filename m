@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pantheon: add docs
-Date: Tue, 18 Feb 2020 16:48:08 +0000
-Message-ID: <80451.rc380799225@nixpkgs.nixlore.dev>
-In-Reply-To: <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
-References: <80451@nixpkgs.nixlore.dev> <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatpak: use correct p11-kit output
+Date: Tue, 18 Feb 2020 16:49:13 +0000
+Message-ID: <80453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380799225
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80453
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-> @@ -0,0 +1,158 @@
-> [...]
-> +    </listitem>
-> +   </itemizedlist>
-> +   to configure the programs with plugs or indicators.
-> +
-> +   The difference in NixOS is both these programs are patched to load plugins from a directory that is the value of an environment variable.
-> +   All of which is controlled in Nix.
-> +
-> +   If you need to configure the particular packages manually you can override[^1] the packages like:
+Fixes #80452
 
-I would just link the section directly.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80453
+base-commit: 60a3d9dd6b3216902626fabf6b7b8d5dbcd358db
