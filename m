@@ -1,15 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rxvt-unicode on kernel 5.x garbles the screen after short time working
-Date: Tue, 18 Feb 2020 14:15:00 +0000
-Message-ID: <80439.c587480079@nixpkgs.nixlore.dev>
-In-Reply-To: <80439@nixpkgs.nixlore.dev>
-References: <80439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wal-g: 0.2.0 -> 0.2.14
+Date: Tue, 18 Feb 2020 14:15:40 +0000
+Message-ID: <80442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80439#issuecomment-587480079
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80442
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never seen something like this. I have two machines running 5.5.2 and 5.3.11 but I had no issue with rxvt-unicode. Can you try `pkgs.linuxPackages_latest`? It should be at 5.5.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80442
+base-commit: 0bcd9a5262d8ef224f3895dd9e76737b95628ad3
