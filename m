@@ -1,26 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve callPackage error message!
-Date: Tue, 18 Feb 2020 14:58:54 +0000
-Message-ID: <79877.c587501595@nixpkgs.nixlore.dev>
-In-Reply-To: <79877@nixpkgs.nixlore.dev>
-References: <79877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snipe-it: init at 4.8.0 + module
+Date: Tue, 18 Feb 2020 15:01:45 +0000
+Message-ID: <80037.rc380727096@nixpkgs.nixlore.dev>
+In-Reply-To: <80037.rc379359796@nixpkgs.nixlore.dev>
+References: <80037@nixpkgs.nixlore.dev> <80037.rc379359796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-587501595
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037#discussion_r380727096
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re `include`: I'm not sure if I want to get used to the idea of such specific scoping rules. Regardless, as a feature it doesn't seem to interact with improving lookup error messages in Nix.
+> diff --git a/pkgs/servers/web-apps/snipe-it/02-display-framework-errors.patch b/pkgs/servers/web-apps/snipe-it/02-display-framework-errors.patch
+> @@ -0,0 +1,19 @@
+> [...]
+> +index 04f0e4a..2a99071 100644
+> +--- a/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php
+> ++++ b/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php
+> +@@ -115,10 +115,14 @@ class Kernel implements KernelContract
+> +
+> +             $response = $this->sendRequestThroughRouter($request);
+> +         } catch (Exception $e) {
+> ++            die("{$e->getMessage()} {$e->getTraceAsString()}");
 
-To take advantage of the (native) improved error messages, some refactoring is needed. This refactoring can be gradual and does not need to remove overriding. Radical changes like `include` and removing overriding can be discussed separately. Let's focus this discussion on the steps we can take to make the error message improvement happen.
+I disable this patch by default because I agree, we would not want to leak call traces like this. 
 
-From what I gather, the following needs to be done:
- - add a Levenshtein lookup function to Nix
- - use it in the error messages for attrset and potentially scope lookups
- - start avoiding `intersectAttrs` before attrset application
+However, if Laravel fails to bootstrap itself (due to a syntax error in the configuration file, or missing PHP extension, or incorrect database credentials) then that manifests itself as an exception that only says `class "Log" not found`, which is really painful to debug.
 
-This doesn't necessarily mean I'm opposed to the more radical proposals. I'd just like us to make progress rather than tangle things up.
+This patch implements the solution [from this blog post](https://sebastiandedeyne.com/debugging-the-dreaded-class-log-does-not-exist-error-in-laravel/). 
 
-@Infinisil would you like to contribute this feature to `nix`?
+There are lots of bug reports like laravel/framework#11724 where users are struggling to work out why their application is failing - this is more problematic when writing a Nix package for a Laravel app because we're necessarily patching and doing strange things that will cause these sorts of failures until the package is correct.
