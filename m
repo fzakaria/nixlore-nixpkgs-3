@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sycl-info: init at unstable-2019-11-19
-Date: Tue, 18 Feb 2020 17:33:08 +0000
-Message-ID: <73723.rc380825958@nixpkgs.nixlore.dev>
-In-Reply-To: <73723.patch.8a79688e8efb@nixpkgs.nixlore.dev>
-References: <73723@nixpkgs.nixlore.dev> <73723.patch.8a79688e8efb@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2020 17:34:22 +0000
+Message-ID: <73723.rc380826613@nixpkgs.nixlore.dev>
+In-Reply-To: <73723.rc380825958@nixpkgs.nixlore.dev>
+References: <73723@nixpkgs.nixlore.dev> <73723.rc380825958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723#discussion_r380825958
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723#discussion_r380826613
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +in
 
-remove please
+:man_facepalming: oops, fixed.
