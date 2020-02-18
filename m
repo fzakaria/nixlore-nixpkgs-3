@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] package etesync-dav
-Date: Tue, 18 Feb 2020 22:00:31 +0000
-Message-ID: <76886.c587924434@nixpkgs.nixlore.dev>
-In-Reply-To: <76886@nixpkgs.nixlore.dev>
-References: <76886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rakudo: 2017.01 -> 2020.01
+Date: Tue, 18 Feb 2020 23:33:21 +0000
+Message-ID: <76656.c587957631@nixpkgs.nixlore.dev>
+In-Reply-To: <76656@nixpkgs.nixlore.dev>
+References: <76656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886#issuecomment-587924434
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76656#issuecomment-587957631
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also,o please resolve conflicts
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/35
