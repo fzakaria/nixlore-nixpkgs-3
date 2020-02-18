@@ -1,15 +1,43 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.20 -> 9.5.21, 9.6.16 -> 9.6.17, 10.11 -> 10.12, 11.6 -> 11.7, 12.1 -> 12.2
-Date: Tue, 18 Feb 2020 07:06:57 +0000
-Message-ID: <80328.merged.1582009617@nixpkgs.nixlore.dev>
-In-Reply-To: <80328@nixpkgs.nixlore.dev>
-References: <80328@nixpkgs.nixlore.dev>
+Subject: Stale nixpkgs branches
+Date: Tue, 18 Feb 2020 07:12:56 +0000
+Message-ID: <80413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80328
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80413
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 036c524a2e7c5f89307eda623af0e9e6390a98d2.
+noticed we have a multitude of stale branches (18 of which have been closed/merged). Not trying to get rid of everything, but just trying to poke people to do some house cleaning on branches they know are no longer needed.
+
+https://github.com/NixOS/nixpkgs/branches/stale
+
+(these are just some people that are listed as the last committer of a stale branch)
+
+* [ ] @adisbladis
+* [ ] @aszlig
+* [ ] @copumpkin
+* [x] @domenkozar
+* [ ] @edolstra
+* [x] @fridh
+* [x] @joachifm
+* [x] @mmahut 
+* [ ] @nbp
+* [x] @nh2
+* [ ] @offlinehacker
+* [x] @orivej
+* [ ] @pSub
+* [x] @timokau
+* [ ] @xeji
+* [x] @zimbatm
+
+apologize for the spam :/
+
+related issues #36755 #12288
+
+Interesting side-note: Going by the first issue as the beginning of nix on github, half of all PRs/issues have been created in the past 2 years, even though nix has been on github for ~8 years.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80413
