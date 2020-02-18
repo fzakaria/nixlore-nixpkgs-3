@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-sdk: fix gsutil startup crash
-Date: Tue, 18 Feb 2020 14:44:39 +0000
-Message-ID: <80010.c587494365@nixpkgs.nixlore.dev>
-In-Reply-To: <80010@nixpkgs.nixlore.dev>
-References: <80010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snipe-it: init at 4.8.0 + module
+Date: Tue, 18 Feb 2020 14:56:39 +0000
+Message-ID: <80037.rc380723635@nixpkgs.nixlore.dev>
+In-Reply-To: <80037.rc379332976@nixpkgs.nixlore.dev>
+References: <80037@nixpkgs.nixlore.dev> <80037.rc379332976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80010#issuecomment-587494365
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037#discussion_r380723635
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.03 in 45217d0bd4981e315d3e7192194edadcd421e49f and 370505a6e6a3c3256de57c80f44d104883a50d27.
+> diff --git a/pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch b/pkgs/servers/web-apps/snipe-it/01-snipeit-public-upload-env.patch
+> @@ -0,0 +1,468 @@
+> [...]
+> + 
+> +         \App::singleton('consumables_upload_url', function(){
+> +@@ -132,7 +132,7 @@ class SettingsServiceProvider extends ServiceProvider
+> + 
+> +         // Components paths and URLs
+> +         \App::singleton('components_upload_path', function(){
+> +-            return public_path('/uploads/components/');
+> ++            return getenv('SNIPEIT_PUBLIC_UPLOADS_DIR') . '/components/';
+
+I can't patch `public_path` because it's only the `uploads` subdirectory of the public path that needs to be changed.
