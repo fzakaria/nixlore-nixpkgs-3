@@ -1,24 +1,28 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RFP: ausweisapp2
-Date: Tue, 18 Feb 2020 08:31:40 +0000
-Message-ID: <80415@nixpkgs.nixlore.dev>
+Subject: Discussion: jailbreak Python packages by default, when doCheck = true;
+Date: Tue, 18 Feb 2020 08:45:13 +0000
+Message-ID: <80416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80415
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80416
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Client for authenticating to services using a German ID
+Inspired by patch list for https://github.com/nixos/nixpkgs/blob/master/pkgs/development/python-modules/apache-airflow/default.nix#L138-L164
 
-**Metadata**
+Introduce `doJailbreak :: Boolean` for python derivation. When it is true (default when `doCheck = true`), jailbreak all deps by using `sed` on known locations. When false, jails can be specified imperatively with `pythonJailbreak` command:
+```
+jailbreaks = [ "flask-caching" "jinja2" "pandas" ];
+postPatch = ''
+  pythonJailbreak --jailbreaks "$jailbreaks" setup.py
+  pythonJailbreak --jailbreaks "$jailbreaks" requirements.txt
+''
+```
+Not sure if it's worth making `doJailbreak` a function like haskell infra has. IMO jailbreak list (and jailbreak status) should live as close to `src` as possible.
 
-* homepage URL: https://www.ausweisapp.bund.de/
-* source URL: https://github.com/Governikus/AusweisApp2
-* license: EUPL
-* platforms: unix, linux, darwin, win32
+cc @FRidh
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80415
+GitHub: https://github.com/NixOS/nixpkgs/issues/80416
