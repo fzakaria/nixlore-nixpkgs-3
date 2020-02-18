@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: Init mayavi at 4.6.1
-Date: Sun, 09 Feb 2020 09:33:49 +0000
-Message-ID: <55016.c583824333@nixpkgs.nixlore.dev>
-In-Reply-To: <55016@nixpkgs.nixlore.dev>
-References: <55016@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mypaint:_1.2.1_=E2=86=92_2.0.0-beta.0?=
+Date: Tue, 18 Feb 2020 21:07:45 +0000
+Message-ID: <54677.c587850201@nixpkgs.nixlore.dev>
+In-Reply-To: <54677@nixpkgs.nixlore.dev>
+References: <54677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55016#issuecomment-583824333
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54677#issuecomment-587850201
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. Thx @FRidh. I forgot about that one already. I'll try to check if applying some wrapqtappshook will solve the issue.
+[MyPaint v2.0.0 (2020-02-15)](https://github.com/mypaint/mypaint/releases/tag/v2.0.0) is out.
