@@ -1,15 +1,29 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Tue, 18 Feb 2020 16:54:44 +0000
-Message-ID: <80379.c587562515@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pantheon: add docs
+Date: Tue, 18 Feb 2020 16:55:56 +0000
+Message-ID: <80451.rc380804268@nixpkgs.nixlore.dev>
+In-Reply-To: <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
+References: <80451@nixpkgs.nixlore.dev> <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-587562515
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380804268
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/113063456#tabs-summary - needs cherry pick of `e24c04f278e7b13ec4edbcfcadec55e33b42c1de` into release-20.03.
+> diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
+> @@ -0,0 +1,158 @@
+> [...]
+> +
+> +  <variablelist>
+> +
+> +   <varlistentry xml:id="sec-pantheon-faq-messed-up-theme">
+> +    <term>I've switched from a different desktop and Pantheon's theming looks messed up?</term>
+> +    <listitem>
+> +     <para>
+> +      Open Switchboard and go to: Administration -&gt; About -&gt; Restore Default Settings -&gt; Restore Settings.
+
+```suggestion
+      Open Switchboard and go to: <guilabel>Administration</guilabel> → <guilabel>About</guilabel> → <guilabel>Restore Default Settings</guilabel> → <guibutton>Restore Settings</guibutton>.
+```
