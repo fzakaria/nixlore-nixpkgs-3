@@ -1,27 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Twitch-Chat-Downloader: init with dependencies
-Date: Tue, 18 Feb 2020 01:28:18 +0000
-Message-ID: <71166.rc380416267@nixpkgs.nixlore.dev>
-In-Reply-To: <71166.rc380416248@nixpkgs.nixlore.dev>
-References: <71166@nixpkgs.nixlore.dev> <71166.rc380416248@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2020 01:28:48 +0000
+Message-ID: <71166.c587231484@nixpkgs.nixlore.dev>
+In-Reply-To: <71166@nixpkgs.nixlore.dev>
+References: <71166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#discussion_r380416267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#issuecomment-587231484
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/twitch-python/default.nix b/pkgs/development/python-modules/twitch-python/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, requests
-> +, responses
-> +, rx
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "twitch-python";
-> +  version = "0.0.17";
-
-and the other file as well please
+Made an issue upstream https://github.com/PetterKraabol/Twitch-Python/issues/13
