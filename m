@@ -1,15 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytop: 0.4.0 -> 0.5.1
-Date: Tue, 18 Feb 2020 08:24:28 +0000
-Message-ID: <80406.c587337715@nixpkgs.nixlore.dev>
-In-Reply-To: <80406@nixpkgs.nixlore.dev>
-References: <80406@nixpkgs.nixlore.dev>
+Subject: RFP: ausweisapp2
+Date: Tue, 18 Feb 2020 08:31:40 +0000
+Message-ID: <80415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80406#issuecomment-587337715
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80415
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ytop
+**Project description**
+Client for authenticating to services using a German ID
+
+**Metadata**
+
+* homepage URL: https://www.ausweisapp.bund.de/
+* source URL: https://github.com/Governikus/AusweisApp2
+* license: EUPL
+* platforms: unix, linux, darwin, win32
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80415
