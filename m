@@ -1,26 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZHF: #80379 xonsh: fix broken tests
-Date: Tue, 18 Feb 2020 17:16:20 +0000
-Message-ID: <80438.r360523254@nixpkgs.nixlore.dev>
-In-Reply-To: <80438@nixpkgs.nixlore.dev>
-References: <80438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pantheon: add docs
+Date: Tue, 18 Feb 2020 17:18:18 +0000
+Message-ID: <80451.rc380817601@nixpkgs.nixlore.dev>
+In-Reply-To: <80451.rc380801353@nixpkgs.nixlore.dev>
+References: <80451@nixpkgs.nixlore.dev> <80451.rc380801353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80438#pullrequestreview-360523254
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380817601
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
+> @@ -0,0 +1,158 @@
+> +<chapter xmlns="http://docbook.org/ns/docbook"
+> +         xmlns:xlink="http://www.w3.org/1999/xlink"
+> +         xml:id="sec-pantheon">
 
-diff LGTM
-
-```
-[3 built, 8 copied (225.4 MiB), 15.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80438
-1 package built:
-xonsh
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I should only substitute this id?
+(I hope it's apparent, my knowledge of docbook is purely imitation :rofl: )
