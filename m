@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: use correct p11-kit output
-Date: Tue, 18 Feb 2020 23:16:04 +0000
-Message-ID: <80453.c587952496@nixpkgs.nixlore.dev>
-In-Reply-To: <80453@nixpkgs.nixlore.dev>
-References: <80453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ogdf: init at 2020.02
+Date: Tue, 18 Feb 2020 23:22:05 +0000
+Message-ID: <80143.c587954412@nixpkgs.nixlore.dev>
+In-Reply-To: <80143@nixpkgs.nixlore.dev>
+References: <80143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80453#issuecomment-587952496
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80143#issuecomment-587954412
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.03 in ebf4836e04b44131b0802e7abbad51fdd71e5940
+@GrahamcOfBorg build ogdf
