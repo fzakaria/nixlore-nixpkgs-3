@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] octave: Use qt5 and other improvements
-Date: Tue, 18 Feb 2020 17:43:37 +0000
-Message-ID: <79864.c587586060@nixpkgs.nixlore.dev>
-In-Reply-To: <79864@nixpkgs.nixlore.dev>
-References: <79864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 7.35.1 -> 7.38.1
+Date: Tue, 18 Feb 2020 18:04:58 +0000
+Message-ID: <80019.c587595835@nixpkgs.nixlore.dev>
+In-Reply-To: <80019@nixpkgs.nixlore.dev>
+References: <80019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79864#issuecomment-587586060
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80019#issuecomment-587595835
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar it's not me insisting being extremely picky here, but linking old packages to upstream issues ensures we're not stuck with that old version forever, and know where to check for compatibility.
-
-https://savannah.gnu.org/bugs/?func=detailitem&item_id=52475 suggests we should be able to build with sundials 3.1.0 at least with `d94876e7a0aa` - which would allow us to switch over to the (still existing) `sundials_3` derivation.
-
-I don't see a bug report for latest sundials version, and if it doesn't work with that, would encourage to open one.
+Tested using a `nix-shell --pure` (for deploying a docker container). Looks good to me.
