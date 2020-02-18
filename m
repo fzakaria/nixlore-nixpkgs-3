@@ -1,29 +1,38 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus-broker: 21 -> 22
-Date: Tue, 18 Feb 2020 11:15:06 +0000
-Message-ID: <80428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus-broker: 21 -> 22
+Date: Tue, 18 Feb 2020 11:15:07 +0000
+Message-ID: <80428.patch.1f439a882661@nixpkgs.nixlore.dev>
+In-Reply-To: <80428@nixpkgs.nixlore.dev>
+References: <80428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80428/commits/1f439a882661b0c47b305340db7471d72a9276fe
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80428
-base-commit: 329102c47bd1c68f0acdf4feec64232202948c7a
+ pkgs/os-specific/linux/dbus-broker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dbus-broker/default.nix b/pkgs/os-specific/linux/dbus-broker/default.nix
+index 5f5005d8b97d..b61d99cead10 100644
+--- a/pkgs/os-specific/linux/dbus-broker/default.nix
++++ b/pkgs/os-specific/linux/dbus-broker/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbus-broker";
+-  version = "21";
++  version = "22";
+ 
+   src = fetchFromGitHub {
+     owner  = "bus1";
+     repo   = "dbus-broker";
+     rev    = "v${version}";
+-    sha256 = "14lgjv0gxvfa1h5hsarh9nwpxns6jb2861nd7mcanpkm2jlxh5vm";
++    sha256 = "0vxr73afix5wjxy8g4cckwhl242rrlazm52673iwmdyfz5nskj2x";
+     fetchSubmodules = true;
+   };
+ 
