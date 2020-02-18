@@ -1,23 +1,32 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.webpack-dev-server: init at 3.10.3
-Date: Tue, 18 Feb 2020 11:56:02 +0000
-Message-ID: <80373.rc380626949@nixpkgs.nixlore.dev>
-In-Reply-To: <80373.rc380611829@nixpkgs.nixlore.dev>
-References: <80373@nixpkgs.nixlore.dev> <80373.rc380611829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.googletrans: init at 2.4.0
+Date: Tue, 18 Feb 2020 11:56:23 +0000
+Message-ID: <80430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80373#discussion_r380626949
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80430
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-> @@ -363,7 +363,7 @@ let
->  
->          npm ${forceOfflineFlag} --nodedir=${nodeSources} ${npmFlags} ${stdenv.lib.optionalString production "--production"} rebuild
->  
-> -        if [ "''${dontNpmInstall-}" != "1" ]
-> +        if [ "$dontNpmInstall" != "1" ]
+###### Motivation for this change
+Needed for `mnemosyne` - see: https://github.com/NixOS/nixpkgs/issues/80324
 
-Also done, thanks! Any plans to cache parts of the nix so that adding node packages doesn't reload the whole npm cache? Would you accept contributions on that?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80430
+base-commit: 1ddb140d95c6a1ab914f1d9f3d5169b12074c333
