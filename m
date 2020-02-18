@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dirn" <dirn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP]: PostgreSQL declarative databases
-Date: Sat, 15 Feb 2020 18:48:09 +0000
-Message-ID: <72365.c586630039@nixpkgs.nixlore.dev>
-In-Reply-To: <72365@nixpkgs.nixlore.dev>
-References: <72365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darling: 11b51fw -> 0.2019.8
+Date: Tue, 18 Feb 2020 21:51:14 +0000
+Message-ID: <72484.c587913475@nixpkgs.nixlore.dev>
+In-Reply-To: <72484@nixpkgs.nixlore.dev>
+References: <72484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72365#issuecomment-586630039
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72484#issuecomment-587913475
+X-GitHub-Login: dirn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/postgresql-user-permission-setup-for-database-tables-access/5897/2
+I'm closing this to get it out of my GitHub dashboards. I'm happy to reopen it later if anyone decides they're interested in it.
