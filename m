@@ -1,38 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python/aiohttp: disable test on 32bit platforms
-Date: Mon, 17 Feb 2020 23:58:06 +0000
-Message-ID: <80388.patch.063eddfe3470@nixpkgs.nixlore.dev>
-In-Reply-To: <80388@nixpkgs.nixlore.dev>
-References: <80388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal_0_32: Fix hydra build on 20.03
+Date: Tue, 18 Feb 2020 00:00:31 +0000
+Message-ID: <80389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80388/commits/063eddfe34707e6dffbed7e72573607fcfe1ccd3
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80389
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test `test_cookiejar` is failing because a time_t
-constant can't be represented on 32bit platforms.
----
- pkgs/development/python-modules/aiohttp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 0cecdb0291e9..737d1eec3c21 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-@@ -54,6 +55,7 @@ buildPythonPackage rec {
-                and not handle_keepalive_on_closed_connection \
-                and not proxy_https_bad_response \
-                and not partially_applied_handler \
-+               ${lib.optionalString stdenv.is32bit "and not test_cookiejar"} \
-                and not middleware" \
-       --ignore=test_connector.py
-   '';
+It seems that there might be hydra machines that run an older version of Nix
+where https://github.com/NixOS/nix/pull/2878 is not yet included
+(unconfirmed)
+
+In addition crystal 0.32.1 has a bug that only occurs when there is no
+tty: https://github.com/crystal-lang/crystal/issues/8609
+
+Combining this lead to a crystal build failing: https://hydra.nixos.org/build/113074265
+
+This fixes that probably rather uncommon occurence by applying the
+upstream fix for the bug: https://github.com/crystal-lang/crystal/issues/8609
+
+Ping @peterhoeg @manveru @david50407 
+
+Relevant for ZHF https://github.com/NixOS/nixpkgs/issues/80379
+
+###### Things done
+
+- [x] Checked that it still builds
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80389
+base-commit: 6c6ac9a5c8fe976c44777686b64d68839922cff7
