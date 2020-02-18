@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python/aiohttp: disable test on 32bit platforms
-Date: Tue, 18 Feb 2020 00:00:59 +0000
-Message-ID: <80388.c587208784@nixpkgs.nixlore.dev>
-In-Reply-To: <80388@nixpkgs.nixlore.dev>
-References: <80388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Gnome 3.34.4
+Date: Tue, 18 Feb 2020 00:05:22 +0000
+Message-ID: <80334.c587209513@nixpkgs.nixlore.dev>
+In-Reply-To: <80334@nixpkgs.nixlore.dev>
+References: <80334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80388#issuecomment-587208784
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80334#issuecomment-587209513
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test login
+I built the gnome vm with this PR.
