@@ -1,33 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pantheon: add docs
-Date: Tue, 18 Feb 2020 16:40:03 +0000
-Message-ID: <80451.rc380794047@nixpkgs.nixlore.dev>
-In-Reply-To: <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
-References: <80451@nixpkgs.nixlore.dev> <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
+Subject: flatpak: p11-kit path patchery should use `dev` output, that's where /bin/p11-kit is
+Date: Tue, 18 Feb 2020 16:40:39 +0000
+Message-ID: <80452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380794047
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80452
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-> @@ -0,0 +1,158 @@
-> [...]
-> +<xref linkend="opt-services.xserver.displayManager.lightdm.enable"/> = false;
-> +</programlisting>
-> +   but please be aware using Pantheon without LightDM as a display manager will break screenlocking from the UI.
-> +   The NixOS module for Pantheon installs all of Pantheon's default applications. If you'd like to not install Pantheon's apps, set
-> +<programlisting>
-> +<xref linkend="opt-services.pantheon.apps.enable"/> = false;
-> +</programlisting>
-> +   You can also use <xref linkend="opt-environment.pantheon.excludePackages"/> to remove any other app (like geary).
+For "reasons" I can't easily make a PR fixing this, but it should be easy if anyone takes a look :).
 
-```suggestion
-   You can also use <xref linkend="opt-environment.pantheon.excludePackages"/> to remove any other app (like Geary).
-```
-or
-```suggestion
-   You can also use <xref linkend="opt-environment.pantheon.excludePackages"/> to remove any other app (like <package>geary</package>).
-```
+The path to a `p11-kit` binary is patched in, but the path used is invalid because it's not the right output.
+
+I'll fix eventually but may not have a chance soon, hence filing this issue :innocent:.
+
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80452
