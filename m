@@ -1,35 +1,34 @@
-From: "veninga" <veninga@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rxvt-unicode on kernel 5.x garbles the screen after short time working
-Date: Tue, 18 Feb 2020 14:41:10 +0000
-Message-ID: <80439.c587492701@nixpkgs.nixlore.dev>
-In-Reply-To: <80439@nixpkgs.nixlore.dev>
-References: <80439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OSMPythonTools: init at 0.2.6
+Date: Tue, 18 Feb 2020 14:49:09 +0000
+Message-ID: <80444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80439#issuecomment-587492701
-X-GitHub-Login: veninga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80444
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You want my binary?
-.Xresources
-urxvt*scrollBar: false
-urxvt*background: Black
-urxvt*foreground: White
-urxvt*cursorColor: Orchid
-urxvt*saveLines: 5000
-urxvt*font: xft:Larabiefont Free:antialias=true:pixelsize=15
-URxvt.perl-ext-common: default,matcher
-URxvt.url-launcher: /run/current-system/sw/bin/xdg-open
-URxvt.matcher.button: 1
-URxvt.matcher.rend.0: Uline Bold fg5
+###### Motivation for this change
 
-But I tried with no resources and still the same problem. 
-xrdb -remove
-urxvt
-some seconds work ->same problem
+I'd like to use [this library](https://wiki.openstreetmap.org/wiki/OSMPythonTools) in Python scripts.
 
-It just tried login from urxvt via ssh to other server. Then I have no problem with the terminal, strange. When I log out I again have te problem on the local machine.
+###### Things done
 
-Some info on my machine. It is running on a macbook pro in a vmware-fusion vm.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+   - (there are none)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80444
+base-commit: 24714485eb7fc363be296b26ad8884f4885c51bb
