@@ -1,35 +1,35 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-geiger: fix build with rust 1.41
-Date: Tue, 18 Feb 2020 10:50:10 +0000
-Message-ID: <80427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-geiger: fix build with rust 1.41
+Date: Tue, 18 Feb 2020 10:50:11 +0000
+Message-ID: <80427.patch.6637f1cac641@nixpkgs.nixlore.dev>
+In-Reply-To: <80427@nixpkgs.nixlore.dev>
+References: <80427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80427/commits/6637f1cac641bb21076afeb511172c9597c4d9f5
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #80379
-
-###### Things done
-
-Also, ran cargo-geiger on actual Rust project (I picked https://gitlab.com/pastebinrun/pastebinrun, one of my Rust projects, because why not)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80427
-base-commit: 329102c47bd1c68f0acdf4feec64232202948c7a
+ pkgs/development/tools/rust/cargo-geiger/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/tools/rust/cargo-geiger/default.nix b/pkgs/development/tools/rust/cargo-geiger/default.nix
+index 59e4402627cf..b6f3bb7af000 100644
+--- a/pkgs/development/tools/rust/cargo-geiger/default.nix
++++ b/pkgs/development/tools/rust/cargo-geiger/default.nix
+@@ -26,6 +26,12 @@ rustPlatform.buildRustPackage rec {
+   # we might be able to run these with something like
+   # `cargo insta review` in the `preCheck` phase.
+   checkPhase = ''
++    cd cargo-geiger/tests/snapshots
++    for file in *
++    do
++      mv $file r#$file
++    done
++    cd -
+     cargo test -- \
+     --skip test_package::case_2 \
+     --skip test_package::case_3 \
