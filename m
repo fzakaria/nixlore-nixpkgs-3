@@ -1,15 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mps-youtube: 0.2.8 -> unstable-2020-01-28
-Date: Tue, 18 Feb 2020 20:01:05 +0000
-Message-ID: <80269.c587754047@nixpkgs.nixlore.dev>
-In-Reply-To: <80269@nixpkgs.nixlore.dev>
-References: <80269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimalloc: 1.1.0 -> 1.6.1
+Date: Tue, 18 Feb 2020 20:01:26 +0000
+Message-ID: <80403.c587754556@nixpkgs.nixlore.dev>
+In-Reply-To: <80403@nixpkgs.nixlore.dev>
+References: <80403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80269#issuecomment-587754047
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80403#issuecomment-587754556
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with all your comments taken into account.
+I'm not sure this ever worked. It definitely doesn't work [right now](https://hydra.nixos.org/build/112973074/nixlog/2).
