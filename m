@@ -1,29 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pantheon: add docs
-Date: Tue, 18 Feb 2020 17:00:06 +0000
-Message-ID: <80451.rc380806829@nixpkgs.nixlore.dev>
-In-Reply-To: <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
-References: <80451@nixpkgs.nixlore.dev> <80451.patch.3be04570e06e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.09] nixos/release-combined; migrate constituents list to strings
+Date: Tue, 18 Feb 2020 17:00:13 +0000
+Message-ID: <80454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80451#discussion_r380806829
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80454
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-> @@ -0,0 +1,158 @@
-> [...]
-> +   </varlistentry>
-> +
-> +   <varlistentry xml:id="sec-pantheon-faq-appcenter">
-> +    <term>Does Appcenter work, or is it available?</term>
-> +    <listitem>
-> +     <para>
-> +      Appcenter has been available since 20.03, but it is of little use. This is because there's no functioning Packagekit
-> +      backend for Nix 2.0. In the near future you will be able to install Flatpak applications from Appcenter on NixOS.
+###### Motivation for this change
 
-```suggestion
-      backend for Nix 2.0. In the near future you will be able to install Flatpak applications from AppCenter on NixOS.
-```
+As of a few days ago hydra has a different GC configuration that leads
+to eval failures when the tested job has a direct dependency on all
+the tests. This is an attempt at migrating the old list of jobs to the
+new format while keeping the logic and the tests the same.
+
+Currently channel bumps of nixos-19.09 are being blocked. This should unblock it.
+
+###### Things done
+Testing eval for the new format doesn't seem to be straight forward from my point of view and my laptop lacks enough memory to do it..
+
+Hopefully someone with the right flavor and version of nix installed can use the new `nix hydra-eval-jobs` command to test this.
+
+----
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80454
+base-commit: ad952ac771964093dd060af3e11282e018ffbf82
