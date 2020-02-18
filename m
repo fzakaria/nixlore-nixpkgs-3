@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mps-youtube: 0.2.8 -> unstable-2020-01-28
-Date: Tue, 18 Feb 2020 16:36:45 +0000
-Message-ID: <80269.rc380791945@nixpkgs.nixlore.dev>
-In-Reply-To: <80269.rc380708624@nixpkgs.nixlore.dev>
-References: <80269@nixpkgs.nixlore.dev> <80269.rc380708624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
+Date: Tue, 18 Feb 2020 16:36:49 +0000
+Message-ID: <80447.r360492287@nixpkgs.nixlore.dev>
+In-Reply-To: <80447@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80269#discussion_r380791945
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#pullrequestreview-360492287
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6383,7 +6383,7 @@ in {
->  
->    maildir-deduplicate = callPackage ../development/python-modules/maildir-deduplicate { };
->  
-> -  mps-youtube = callPackage ../development/python-modules/mps-youtube { };
-> +  mps-youtube = throw "mps-youtube has moved to all-packages, and is no longer available as a python module.";
+Approved.
 
-you would need to do something like ` mps-youtube = pkgs.mps-youtube.override { inherit python;};` otherwisei you'll get different interpreter versions.
+Reviewed-by: fadenb <fadenb@users.noreply.github.com>
