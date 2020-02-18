@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ifconfig-parser and jc: init
-Date: Tue, 18 Feb 2020 01:30:45 +0000
-Message-ID: <79452.c587231853@nixpkgs.nixlore.dev>
-In-Reply-To: <79452@nixpkgs.nixlore.dev>
-References: <79452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] julia: 1.1 -> 1.3
+Date: Tue, 18 Feb 2020 08:03:25 +0000
+Message-ID: <79174.merged.1582013005@nixpkgs.nixlore.dev>
+In-Reply-To: <79174@nixpkgs.nixlore.dev>
+References: <79174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79452#issuecomment-587231853
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79174
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please fix conflicts
+Merged into master as 2a52e5edd20154630be45062d6371bdd152e37ed.
