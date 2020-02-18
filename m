@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to build on master (due to lua / luarocks)
-Date: Tue, 18 Feb 2020 11:15:52 +0000
-Message-ID: <79870.c587411398@nixpkgs.nixlore.dev>
-In-Reply-To: <79870@nixpkgs.nixlore.dev>
-References: <79870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve callPackage error message!
+Date: Tue, 18 Feb 2020 11:17:33 +0000
+Message-ID: <79877.c587412021@nixpkgs.nixlore.dev>
+In-Reply-To: <79877@nixpkgs.nixlore.dev>
+References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79870#issuecomment-587411398
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-587412021
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What _I_ don't get is what's the difference between `libluv` and `luv` - both packages seem to come from the same rockspec but it's unclear what's the difference between the two and why does `nix-build -A luajit.pkgs.luv` doesn't fail while `nix-build -A luajit.pkgs.luv.libluv` does.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/fetchfromgithub-in-configuration-nix/5927/10
