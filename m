@@ -1,15 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
-Date: Tue, 18 Feb 2020 01:31:10 +0000
-Message-ID: <80355.c587231945@nixpkgs.nixlore.dev>
-In-Reply-To: <80355@nixpkgs.nixlore.dev>
-References: <80355@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.03
+Date: Tue, 18 Feb 2020 01:31:19 +0000
+Message-ID: <80379.c587231983@nixpkgs.nixlore.dev>
+In-Reply-To: <80379@nixpkgs.nixlore.dev>
+References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-587231945
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-587231983
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Ericson2314 and @matthewbauer.  I think you guys use GHC on alternative architectures, so hopefully you'll know whether this is a reasonable fix.
+@tbenst Here's a simple expression you can put in your nixpkgs checkout (say `mypkgs.nix`), which you can then `nix-build mypkgs.nix` to build all top-level packages with you as a maintainer (adjust the maintainer there to yourself):
+```nix
+{ pkgs ? import ./. {}
+, maintainer ? "infinisil"
+}: with pkgs.lib;
+filterAttrs (name: value:
+ (builtins.tryEval value).success &&
+ elem maintainers.${maintainer} (value.meta.maintainers or [])
+) pkgs
+```
+Or `nix-build mypkgs.nix -A <TAB>` to see and build individual ones
