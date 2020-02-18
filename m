@@ -1,27 +1,33 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-storage-azcopy: v10.3.2 -> v10.3.4
-Date: Tue, 18 Feb 2020 05:56:39 +0000
-Message-ID: <80409.rc380467005@nixpkgs.nixlore.dev>
-In-Reply-To: <80409.patch.272b96ce99c4@nixpkgs.nixlore.dev>
-References: <80409@nixpkgs.nixlore.dev> <80409.patch.272b96ce99c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mapproxy: Added additional dependency boto3, needed for s3 cache support
+Date: Tue, 18 Feb 2020 05:58:01 +0000
+Message-ID: <80410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80409#discussion_r380467005
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80410
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/azcopy/default.nix b/pkgs/development/tools/azcopy/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  version = "10.3.4";
->  
->    src = fetchFromGitHub {
->      owner = "Azure";
->      repo = "azure-storage-azcopy";
-> -    rev = "v${version}";
-> -    sha256 = "0n4yns81kwwx725smsgqg8hc693ygqlzrgkqdrhrfszkpm205479";
-> +    rev = version;
+###### Motivation for this change
+Added additional dependency boto3, needed for s3 cache support
 
-https://github.com/Azure/azure-storage-azcopy/issues/868
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+@CMCDragonkai
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80410
+base-commit: 4b212b91afca7ba6354a499be765bee339d3a171
