@@ -1,46 +1,35 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: uid-map gets corrupted by Unicode usernames
-Date: Tue, 18 Feb 2020 10:41:32 +0000
-Message-ID: <80426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-geiger: fix build with rust 1.41
+Date: Tue, 18 Feb 2020 10:50:10 +0000
+Message-ID: <80427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80426
-X-GitHub-Login: notpeelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80427
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/var/lib/nixos/uid-map` seems to get corrupted by usernames containing Unicode characters. With every boot and `nixos-rebuild switch`, the size of the file increases. On my live system, this file grew to 2.1GB.
+###### Motivation for this change
 
-While running `nixos-rebuild switch`, `update-users-groups.pl` will rapidly increase in memory usage (using up all ~62GB of RAM available) until triggering the OOM killer, thus terminating the build process.
-![image](https://user-images.githubusercontent.com/920910/74725858-7852d100-520c-11ea-8a5b-e1aca7e51788.png)
+ZHF: #80379
 
-In my case, I had created a user with the name of [`😛` (U+1F61B)](http://graphemica.com/%F0%9F%98%9B), but quickly removed it with the next build. Several rebuilds and reboots later, my system became increasingly slow to boot (1+ min). After trying to fix the issue (several rebuilds later), booting/rebuilding would take 5+ minutes.
+###### Things done
 
-When trying to boot, the system would hang on "running activation script..." at the beginning of stage 2.
+Also, ran cargo-geiger on actual Rust project (I picked https://gitlab.com/pastebinrun/pastebinrun, one of my Rust projects, because why not)
 
-**Artifacts**:
-`/var/lib/nixos/uid-map` after running `nixos-rebuild build-vm` then launching the VM a couple times (4-5):
-- `hexdump -C /var/lib/nixos/uid-map`: [uid-map-corrupted.hexdump.bin](https://gist.githubusercontent.com/LouisTakePILLz/3b167d4214cc6c441e641ca85d635168/raw/97c71bc8df8425f3859fa705a66dc5672e7183dd/uid-map-corrupted.hexdump.bin)
-- raw file: [uid-map-corrupted.raw.bin](https://gist.githubusercontent.com/LouisTakePILLz/3b167d4214cc6c441e641ca85d635168/raw/97c71bc8df8425f3859fa705a66dc5672e7183dd/uid-map-corrupted.raw.bin)
-
-**Steps to reproduce**:
-1. Add user `😛` to users.users:
-```nix
-{ lib, config, pkgs, ... }:
-
-{
-  # ...
-  users.users.myuser = { uid = 1000; extraGroups = [ "wheel" "docker" "libvirtd" ]; };
-  users.users."😛" = { uid = 1001; };
-}
-```
-2. `nixos-rebuild build-vm`
-3. Execute the generated run-vm script
-4. In the VM, observe the file size with `du -b /var/lib/nixos/uid-map`
-5. Repeat from step 2 until system/build becomes unresponsive
-
-Thanks to @cleverca22 for helping me figure this out.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80426
+GitHub: https://github.com/NixOS/nixpkgs/pull/80427
+base-commit: 329102c47bd1c68f0acdf4feec64232202948c7a
