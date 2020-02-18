@@ -1,27 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinkJoin: fix "bash: Argument list too long" error (release-19.09)
-Date: Tue, 18 Feb 2020 20:20:11 +0000
-Message-ID: <80420.rc380913017@nixpkgs.nixlore.dev>
-In-Reply-To: <80420.rc380912269@nixpkgs.nixlore.dev>
-References: <80420@nixpkgs.nixlore.dev> <80420.rc380912269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: fix 0x4A6F
+Date: Tue, 18 Feb 2020 20:42:19 +0000
+Message-ID: <80460.r360657586@nixpkgs.nixlore.dev>
+In-Reply-To: <80460@nixpkgs.nixlore.dev>
+References: <80460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80420#discussion_r380913017
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80460#pullrequestreview-360657586
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -234,11 +234,14 @@ rec {
-> [...]
-> +          inherit preferLocalBuild allowSubstitutes;
-> +          passAsFile = [ "paths" ];
-> +        }; # pass the defaults
->      in runCommand name args
->        ''
->          mkdir -p $out
-> -        for i in $paths; do
-> +        for i in $(cat $pathsPath); do
+Approved.
 
-Oh I now see that this is already in master. I guess it makes sense for now.
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
