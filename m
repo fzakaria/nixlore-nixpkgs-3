@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimalloc: 1.1.0 -> 1.6.1
-Date: Tue, 18 Feb 2020 20:01:26 +0000
-Message-ID: <80403.c587754556@nixpkgs.nixlore.dev>
-In-Reply-To: <80403@nixpkgs.nixlore.dev>
-References: <80403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Merge pull request #80461 from danieldk/ftfy-5.7
+Date: Tue, 18 Feb 2020 20:02:11 +0000
+Message-ID: <80461.merged.1582056131@nixpkgs.nixlore.dev>
+In-Reply-To: <80461@nixpkgs.nixlore.dev>
+References: <80461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80403#issuecomment-587754556
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80461
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this ever worked. It definitely doesn't work [right now](https://hydra.nixos.org/build/112973074/nixlog/2).
+Merged into master as fa7dcc7b13637837d471c52f12cf76ccf73d3d22.
