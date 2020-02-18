@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "hdf5-fortran: Mark broken on Darwin"
-Date: Tue, 18 Feb 2020 19:52:41 +0000
-Message-ID: <80419.c587741643@nixpkgs.nixlore.dev>
-In-Reply-To: <80419@nixpkgs.nixlore.dev>
-References: <80419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssb-patchwork: 3.17.2 -> 3.17.4
+Date: Tue, 18 Feb 2020 19:58:57 +0000
+Message-ID: <80446.c587750967@nixpkgs.nixlore.dev>
+In-Reply-To: <80446@nixpkgs.nixlore.dev>
+References: <80446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80419#issuecomment-587741643
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80446#issuecomment-587750967
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tviti Thank you!
+@NinjaTrappeur @flokli done!
