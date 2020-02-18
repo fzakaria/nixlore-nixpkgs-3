@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] mate: update to version 1.24.0
-Date: Tue, 18 Feb 2020 14:15:10 +0000
-Message-ID: <79939.merged.1582035310@nixpkgs.nixlore.dev>
-In-Reply-To: <79939@nixpkgs.nixlore.dev>
-References: <79939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: remove superfluous dependency overrides
+Date: Tue, 18 Feb 2020 14:18:45 +0000
+Message-ID: <79816.merged.1582035525@nixpkgs.nixlore.dev>
+In-Reply-To: <79816@nixpkgs.nixlore.dev>
+References: <79816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79939
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79816
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bcd9a5262d8ef224f3895dd9e76737b95628ad3.
+Merged into master as 453589696b99fe23605ff4d00215b7da2c52dfee.
