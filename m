@@ -1,16 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.0.2 -> 3.1.0
-Date: Tue, 18 Feb 2020 10:41:11 +0000
-Message-ID: <79941.c587395738@nixpkgs.nixlore.dev>
-In-Reply-To: <79941@nixpkgs.nixlore.dev>
-References: <79941@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to build on master (due to lua / luarocks)
+Date: Tue, 18 Feb 2020 11:15:52 +0000
+Message-ID: <79870.c587411398@nixpkgs.nixlore.dev>
+In-Reply-To: <79870@nixpkgs.nixlore.dev>
+References: <79870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79941#issuecomment-587395738
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79870#issuecomment-587411398
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems this broke the nixos module `programs.fish` (which applies a patch to the fish src):
-https://github.com/NixOS/nixpkgs/issues/80423
+What _I_ don't get is what's the difference between `libluv` and `luv` - both packages seem to come from the same rockspec but it's unclear what's the difference between the two and why does `nix-build -A luajit.pkgs.luv` doesn't fail while `nix-build -A luajit.pkgs.luv.libluv` does.
