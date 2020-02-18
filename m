@@ -1,15 +1,27 @@
-From: "dirkx" <dirkx@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redwax-modules: 0.2.1 -> 0.2.2/0.2.3
-Date: Tue, 18 Feb 2020 20:16:55 +0000
-Message-ID: <80182.c587776759@nixpkgs.nixlore.dev>
-In-Reply-To: <80182@nixpkgs.nixlore.dev>
-References: <80182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: fix "bash: Argument list too long" error (release-19.09)
+Date: Tue, 18 Feb 2020 20:18:33 +0000
+Message-ID: <80420.rc380912269@nixpkgs.nixlore.dev>
+In-Reply-To: <80420.patch.ca471a0f9571@nixpkgs.nixlore.dev>
+References: <80420@nixpkgs.nixlore.dev> <80420.patch.ca471a0f9571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80182#issuecomment-587776759
-X-GitHub-Login: dirkx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80420#discussion_r380912269
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok - done that.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -234,11 +234,14 @@ rec {
+> [...]
+> +          inherit preferLocalBuild allowSubstitutes;
+> +          passAsFile = [ "paths" ];
+> +        }; # pass the defaults
+>      in runCommand name args
+>        ''
+>          mkdir -p $out
+> -        for i in $paths; do
+> +        for i in $(cat $pathsPath); do
+
+I think this could overflow as well if you have tons of paths.
