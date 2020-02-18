@@ -1,15 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.314 -> 32.0.0.330 [Critical security fixes][19.09]
-Date: Tue, 18 Feb 2020 01:05:23 +0000
-Message-ID: <79916.merged.1581987923@nixpkgs.nixlore.dev>
-In-Reply-To: <79916@nixpkgs.nixlore.dev>
-References: <79916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bayesian-optimization: init at 1.0.1
+Date: Tue, 18 Feb 2020 01:34:16 +0000
+Message-ID: <80017.r360026438@nixpkgs.nixlore.dev>
+In-Reply-To: <80017@nixpkgs.nixlore.dev>
+References: <80017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79916
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80017#pullrequestreview-360026438
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 81bddc68d750bcbc0d9091e2d0ff1cd47f34b74e.
+Approved.
+
+diff LGTM
+commit LGTM
+has tests :+1: 
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80017
+3 package built:
+python27Packages.bayesian-optimization python37Packages.bayesian-optimization python38Packages.bayesian-optimization
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
