@@ -1,22 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Revert "postgresql: build < 9.5 with openssl 1.0.2"
-Date: Tue, 18 Feb 2020 22:55:23 +0000
-Message-ID: <80479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: 243.4 -> 243.7
+Date: Tue, 18 Feb 2020 22:57:56 +0000
+Message-ID: <80480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80479
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80480
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 2d6f0cb1764e24f186ff52002aedf230b6496af5.
-
-postgresql versions < 9.5 have been removed from nixpkgs.
-
-https://github.com/NixOS/nixpkgs/issues/77503
-
 ###### Motivation for this change
+This includes backports from upstreams https://github.com/systemd/systemd-stable, possibly security-related.
+
+It doesn't bump to another major version.
 
 ###### Things done
 
@@ -30,8 +27,8 @@ https://github.com/NixOS/nixpkgs/issues/77503
 - [ ] Tested execution of all binary files (usually in `./result/bin/`)
 - [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
 - [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80479
-base-commit: 17331278ee2a83f6d2f22c6698b6974e968dc9ff
+GitHub: https://github.com/NixOS/nixpkgs/pull/80480
+base-commit: 2cb48bb1c6facec6020703a98766147011eabc50
