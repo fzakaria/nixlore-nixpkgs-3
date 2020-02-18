@@ -1,35 +1,40 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: upgrade cargo fetcher and cargoSha256
-Date: Tue, 18 Feb 2020 01:13:17 +0000
-Message-ID: <80395.patch.0c3bd07a191b@nixpkgs.nixlore.dev>
-In-Reply-To: <80395@nixpkgs.nixlore.dev>
-References: <80395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django_extensions: 2.2.5 -> 2.2.8
+Date: Tue, 18 Feb 2020 01:17:03 +0000
+Message-ID: <80396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80395/commits/0c3bd07a191bf817cfa861bd76c19cf1ed360a13
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80396
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Infra upgrade as part of #79975; ran `nixpkgs-review wip` successfully.
----
- pkgs/tools/text/mdbook/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
+noticed it was broken reviewing another package
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 6f9f8577501e..2aad1755cff0 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -11,10 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "0gcrv54iswphzxxkmak1c7pmmpakiri6jk50j4bxrsplwjr76f7n";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "00grlxjz61vxinr18f28ga6610yjxcq48lr75wmyc5wq317j12fn";
-+  cargoSha256 = "12i9w9dgji36yvvdks0vkjjkh32nbnhz76sgrl2827pj49h9vnn0";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+cleaned up the expression while bumping/fixing
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+[10 built, 22 copied (38.4 MiB), 7.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80396
+5 package built:
+mailman-web paperless python37Packages.django_extensions python37Packages.hyperkitty python38Packages.django_extensions
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80396
+base-commit: 565b64b1d04175c222ae9ff7dba5acd18ea96763
