@@ -1,16 +1,22 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.20 -> 9.5.21, 9.6.16 -> 9.6.17, 10.11 -> 10.12, 11.6 -> 11.7, 12.1 -> 12.2
-Date: Tue, 18 Feb 2020 07:23:43 +0000
-Message-ID: <80328.c587317954@nixpkgs.nixlore.dev>
-In-Reply-To: <80328@nixpkgs.nixlore.dev>
-References: <80328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapproxy: Added additional dependency boto3, needed for s3 cache support
+Date: Tue, 18 Feb 2020 07:26:07 +0000
+Message-ID: <80410.rc380496018@nixpkgs.nixlore.dev>
+In-Reply-To: <80410.rc380493846@nixpkgs.nixlore.dev>
+References: <80410@nixpkgs.nixlore.dev> <80410.rc380493846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80328#issuecomment-587317954
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80410#discussion_r380496018
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pushed release-19.09 34becef1e201de7d8d0efce97c566b5450c698bd..847bf0b8f1702bcdf4f8197e0d18ea75b8d70409
-pushed release-20.03 21971625263dd1e4a1d38604984159a683296099..ed7f18b5d242eb90d581c9834680d59e831cf6a3
+> diff --git a/pkgs/applications/misc/mapproxy/default.nix b/pkgs/applications/misc/mapproxy/default.nix
+> @@ -38,6 +38,7 @@ buildPythonApplication rec {
+>      substituteInPlace mapproxy/util/ext/serving.py --replace "args = [sys.executable] + sys.argv" "args = sys.argv"
+>    '';
+>    propagatedBuildInputs = [
+> +    boto3
+
+Done.
