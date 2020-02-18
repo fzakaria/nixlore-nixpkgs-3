@@ -1,31 +1,27 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! ssb-patchwork: 3.17.2 -> 3.17.4
-Date: Tue, 18 Feb 2020 15:25:30 +0000
-Message-ID: <80446.patch.14dd10497daa@nixpkgs.nixlore.dev>
-In-Reply-To: <80446@nixpkgs.nixlore.dev>
-References: <80446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.15.7 -> 0.16.4
+Date: Tue, 18 Feb 2020 15:31:01 +0000
+Message-ID: <80163.rc380747099@nixpkgs.nixlore.dev>
+In-Reply-To: <80163.rc379747477@nixpkgs.nixlore.dev>
+References: <80163@nixpkgs.nixlore.dev> <80163.rc379747477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80446/commits/14dd10497daaec86cca9e298ef981465d991b0f2
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80163#discussion_r380747099
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ssb/patchwork/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -58,32 +38,34 @@ let
+> [...]
+>  
+> +  # Compile web assembly with emscripten. The --debug flag prevents us from
+> +  # minifying the JavaScript; passing it allows us to side-step more Node
+> +  # JS dependencies for installation.
+> +  preBuild = ''
+> +    HOME=/tmp
+> +    bash ./script/build-wasm --debug
+> +  '';
 
-diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
-index a332ac665c01..3d3f60c7f62f 100644
---- a/pkgs/applications/networking/ssb/patchwork/default.nix
-+++ b/pkgs/applications/networking/ssb/patchwork/default.nix
-@@ -23,7 +23,7 @@ let
-     name = "ssb-patchwork";
-     exec = "${binary}/bin/ssb-patchwork";
-     icon = "ssb-patchwork.png";
--    comment = "Decentralized messaging and sharing app";
-+    comment = "Client for the decentralized social network Secure Scuttlebutt";
-     desktopName = "Patchwork";
-     genericName = "Patchwork";
-     categories = "Network;";
+Let’s add an option to make the web-ui optional.
