@@ -1,38 +1,15 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.16.5 -> 1.17.3
-Date: Tue, 18 Feb 2020 14:37:01 +0000
-Message-ID: <80443.patch.66556afb5ab4@nixpkgs.nixlore.dev>
-In-Reply-To: <80443@nixpkgs.nixlore.dev>
-References: <80443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wal-g: 0.2.0 -> 0.2.14
+Date: Tue, 18 Feb 2020 14:37:52 +0000
+Message-ID: <80442.c587491092@nixpkgs.nixlore.dev>
+In-Reply-To: <80442@nixpkgs.nixlore.dev>
+References: <80442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80443/commits/66556afb5ab4ff4b30eb9b3f9d7eec2f1e5de32a
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80442#issuecomment-587491092
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index a5e2b3743260..5178b7a2bd41 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -15,13 +15,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "kubernetes";
--  version = "1.16.5";
-+  version = "1.17.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "12ks79sjgbd0c97pipid4j3l5fwiimaxa25rvmf2vccdrw4ngx4m";
-+    sha256 = "0caqczz8hrwqb8j94158hz6919i7c9v1v0zknh9m2zbbng4b1awi";
-   };
- 
-   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
+@GrahamcOfBorg build wal-g
