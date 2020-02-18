@@ -1,32 +1,37 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] CODEOWNERS: add lassulus and Profpatsch to build-support/writers
-Date: Tue, 18 Feb 2020 19:01:50 +0000
-Message-ID: <80462.patch.7f3091f26a78@nixpkgs.nixlore.dev>
-In-Reply-To: <80462@nixpkgs.nixlore.dev>
-References: <80462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sundials: 5.0.0 -> 5.1.0
+Date: Tue, 18 Feb 2020 19:05:38 +0000
+Message-ID: <80463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80462/commits/7f3091f26a78508c84896c57c218a3042d4cfcea
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80463
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 3392fa5dab95..27f4da36f2d2 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -31,6 +31,9 @@
- /pkgs/build-support/bintools-wrapper  @Ericson2314 @orivej
- /pkgs/build-support/setup-hooks       @Ericson2314
- 
-+# Nixpkgs build-support
-+/pkgs/build-support/writers @lassulus @Profpatsch
-+
- # NixOS Internals
- /nixos/default.nix          @nbp @infinisil
- /nixos/lib/from-env.nix     @nbp @infinisil
+Update to 5.1.0.
+
+###### Things done
+
+Removed patch https://github.com/LLNL/sundials/pull/20 that was merged upstream.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @flokli @idontgetoutmuch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80463
+base-commit: 2c7ba2060d11445974a8fbcbe4043b66bcb7310e
