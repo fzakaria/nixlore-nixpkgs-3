@@ -1,17 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.20 -> 9.5.21, 9.6.16 -> 9.6.17, 10.11 -> 10.12, 11.6 -> 11.7, 12.1 -> 12.2
-Date: Tue, 18 Feb 2020 10:28:21 +0000
-Message-ID: <80328.c587390067@nixpkgs.nixlore.dev>
-In-Reply-To: <80328@nixpkgs.nixlore.dev>
-References: <80328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "hdf5-fortran: Mark broken on Darwin"
+Date: Tue, 18 Feb 2020 10:29:07 +0000
+Message-ID: <80419.c587390465@nixpkgs.nixlore.dev>
+In-Reply-To: <80419@nixpkgs.nixlore.dev>
+References: <80419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80328#issuecomment-587390067
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80419#issuecomment-587390465
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat how many hours is "large"? Do we have ETA on channel advancement?
-
-Also, are there historical graphs of "hydra much loaded"?
+@GrahamcOfBorg build hdf5-fortran
