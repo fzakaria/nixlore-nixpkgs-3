@@ -1,60 +1,78 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] riot-desktop: 1.5.6 -> 1.5.9
-Date: Tue, 18 Feb 2020 01:04:19 +0000
-Message-ID: <80394.patch.72fcbcfc4061@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] riot-web: add config overrides for privacy
+Date: Tue, 18 Feb 2020 01:04:20 +0000
+Message-ID: <80394.patch.97935971beb8@nixpkgs.nixlore.dev>
 In-Reply-To: <80394@nixpkgs.nixlore.dev>
 References: <80394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80394/commits/72fcbcfc40610f804f4293c64d56511e19467141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80394/commits/97935971beb82ed55d30cc39917ee13cf6fa2f84
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5bd923057c59221c2f3dd02864f9aebcd91b137f)
----
- .../instant-messengers/riot/riot-desktop-package.json        | 2 +-
- .../networking/instant-messengers/riot/riot-desktop.nix      | 5 ++---
- 2 files changed, 3 insertions(+), 4 deletions(-)
+Preventing the app from phoning home by default.
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-index c49934b96f77..11e2cf5c7e45 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "riot-web",
-   "productName": "Riot",
-   "main": "src/electron-main.js",
--  "version": "1.5.6",
-+  "version": "1.5.9",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "New Vector Ltd.",
-   "dependencies": {
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-index 9b6f591bd42d..bf0feda42780 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-@@ -6,12 +6,12 @@
+GitHub: closes https://github.com/NixOS/nixpkgs/issues/80358
+(cherry picked from commit c9e5cca071223b8869ac12111131e27eb17ff95d)
+---
+ .../instant-messengers/riot/riot-web.nix      | 19 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 48e1beed2e7e..ea8626d6b06e 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -1,9 +1,16 @@
+-{ lib, stdenv, fetchurl, writeText, conf ? null }:
++{ lib, stdenv, fetchurl, writeText, jq, conf ? {} }:
  
- let
-   executableName = "riot-desktop";
--  version = "1.5.6";
-+  version = "1.5.9";
-   riot-web-src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-web";
-     rev = "v${version}";
--    sha256 = "148rg6wc84xy53bj16v5riw78s999ridid59x6v9jas827l0bdpk";
-+    sha256 = "13bskp8nj1h44y7x4dibnfa8sdnzl744x4xckcw5lxnlkccfr69m";
+ # Note for maintainers:
+ # Versions of `riot-web` and `riot-desktop` should be kept in sync.
+ 
+-stdenv.mkDerivation rec {
++let
++  noPhoningHome = {
++    disable_guests = true; # disable automatic guest account registration at matrix.org
++    piwik = false; # disable analytics
++  };
++  configOverrides = writeText "riot-config-overrides.json" (builtins.toJSON (noPhoningHome // conf));
++
++in stdenv.mkDerivation rec {
+   pname = "riot-web";
+   version = "1.5.9";
+ 
+@@ -12,16 +19,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1qibbgjzhiwn1lnfm3pbfn6jahphgyf6625mp4v0ah2is75x16ys";
    };
  
- in mkYarnPackage rec {
-@@ -29,7 +29,6 @@ in mkYarnPackage rec {
-     # resources
-     mkdir -p "$out/share/riot"
-     ln -s '${riot-web}' "$out/share/riot/webapp"
--    cp -r '${riot-web-src}/origin_migrator' "$out/share/riot/origin_migrator"
-     cp -r './deps/riot-web' "$out/share/riot/electron"
-     cp -r './deps/riot-web/img' "$out/share/riot"
-     rm "$out/share/riot/electron/node_modules"
+-  installPhase = let
+-    configFile = if (conf != null)
+-      then writeText "riot-config.json" conf
+-      else "$out/config.sample.json";
+-  in ''
++  installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/
+     cp -R . $out/
+-    ln -s ${configFile} $out/config.json
++    ${jq}/bin/jq -s '.[0] * .[1]' "config.sample.json" "${configOverrides}" > "$out/config.json"
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 447e5fee395d..1a075293a0a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2113,7 +2113,7 @@ in
+   riot-desktop = callPackage ../applications/networking/instant-messengers/riot/riot-desktop.nix { };
+ 
+   riot-web = callPackage ../applications/networking/instant-messengers/riot/riot-web.nix {
+-    conf = config.riot-web.conf or null;
++    conf = config.riot-web.conf or {};
+   };
+ 
+   ripasso-cursive = callPackage ../tools/security/ripasso/cursive.nix {
