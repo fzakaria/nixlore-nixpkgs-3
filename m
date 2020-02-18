@@ -1,15 +1,29 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sycl-info: init at unstable-2019-11-19
-Date: Tue, 18 Feb 2020 16:45:49 +0000
-Message-ID: <73723.c587558033@nixpkgs.nixlore.dev>
-In-Reply-To: <73723@nixpkgs.nixlore.dev>
-References: <73723@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2020 16:51:58 +0000
+Message-ID: <73723.rc380801629@nixpkgs.nixlore.dev>
+In-Reply-To: <73723.patch.c80475264f5e@nixpkgs.nixlore.dev>
+References: <73723@nixpkgs.nixlore.dev> <73723.patch.c80475264f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723#issuecomment-587558033
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723#discussion_r380801629
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer thanks, I've resolved the conflicts.
+> diff --git a/pkgs/development/libraries/doctest/default.nix b/pkgs/development/libraries/doctest/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "onqtam";
+> +    repo = "doctest";
+> +    rev = version;
+> +    sha256 = "0rddlzhnv0f5036q0m0p019pismka7sx6x8cnzk65sk77b1dsbhg";
+> +  };
+> +
+> +  buildInputs = [ installShellFiles cmake ];
+
+```suggestion
+  nativeBuildInputs = [ installShellFiles cmake ];
+```
