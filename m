@@ -1,36 +1,59 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: enable encryption test for stable zfs
-Date: Wed, 19 Feb 2020 19:41:40 +0000
-Message-ID: <80559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: enable encryption test for stable zfs
+Date: Wed, 19 Feb 2020 19:41:41 +0000
+Message-ID: <80559.patch.c2b6c44cfb99@nixpkgs.nixlore.dev>
+In-Reply-To: <80559@nixpkgs.nixlore.dev>
+References: <80559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80559/commits/c2b6c44cfb992c8969ccf852bae8a408c057c0a9
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stable ZFS is already 0.8.x, so, we should run encryption test for it as well. Keeping `extraTests` for the next time there will be an unstable version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80559)
+ nixos/tests/zfs.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/80559
-base-commit: af1fffab5b89d363ef506e0f9d73a2d604111675
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 7ba60ee9806c..87e6c900c98e 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -46,6 +46,17 @@ let
+             "zpool destroy rpool",
+             "udevadm settle",
+         )
++
++        machine.succeed(
++            'echo password | zpool create -o altroot="/tmp/mnt" '
++            + "-O encryption=aes-256-gcm -O keyformat=passphrase rpool /dev/vdb1",
++            "zfs create -o mountpoint=legacy rpool/root",
++            "mount -t zfs rpool/root /tmp/mnt",
++            "udevadm settle",
++            "umount /tmp/mnt",
++            "zpool destroy rpool",
++            "udevadm settle",
++        )
+       '' + extraTest;
+ 
+     };
+@@ -57,18 +68,6 @@ in {
+ 
+   unstable = makeZfsTest "unstable" {
+     enableUnstable = true;
+-    extraTest = ''
+-      machine.succeed(
+-          'echo password | zpool create -o altroot="/tmp/mnt" '
+-          + "-O encryption=aes-256-gcm -O keyformat=passphrase rpool /dev/vdb1",
+-          "zfs create -o mountpoint=legacy rpool/root",
+-          "mount -t zfs rpool/root /tmp/mnt",
+-          "udevadm settle",
+-          "umount /tmp/mnt",
+-          "zpool destroy rpool",
+-          "udevadm settle",
+-      )
+-    '';
+   };
+ 
+   installer = (import ./installer.nix { }).zfsroot;
