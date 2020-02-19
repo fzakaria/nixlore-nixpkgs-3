@@ -1,15 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CPAN: apply patch to fix changed YAML module default
-Date: Wed, 19 Feb 2020 00:20:01 +0000
-Message-ID: <80471.c587970950@nixpkgs.nixlore.dev>
-In-Reply-To: <80471@nixpkgs.nixlore.dev>
-References: <80471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vale: 1.7.1 -> 2.0.0
+Date: Wed, 19 Feb 2020 00:25:47 +0000
+Message-ID: <80482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80471#issuecomment-587970950
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80482
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg perl528Packages.CPAN perl530Packages.CPAN
+###### Motivation for this change
+Changelog: https://github.com/errata-ai/vale/releases/tag/v2.0.0
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80482
+base-commit: a3eef895bb68f8df5a8cdbc9e6deb6e49de110d9
