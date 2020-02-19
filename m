@@ -1,34 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] common-updater-scripts: Handle errors in src hashing
-Date: Wed, 19 Feb 2020 20:16:14 +0000
-Message-ID: <80562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/scripts/update.nix: allow updating overlays
+Date: Wed, 19 Feb 2020 20:16:15 +0000
+Message-ID: <80562.patch.bacb0969f215@nixpkgs.nixlore.dev>
+In-Reply-To: <80562@nixpkgs.nixlore.dev>
+References: <80562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80562/commits/bacb0969f215faf1ef51ee68bad35b273bc0b418
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Previously, when downloading src failed for other reason than hash mismatch, the error ended up in newHash. This made evaluation fail since the error message is not valid hash. Now the failure will make newHash empty.
-
-It is also much cleaner than previously since \K is very cool thing and we no longer grep for legacy messages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80562
-base-commit: 14d6777962337b609c6eb4337e6baa9b31ee9fe3
+ maintainers/scripts/update.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+index bbc3004b1c4e..7c45e148e822 100755
+--- a/maintainers/scripts/update.nix
++++ b/maintainers/scripts/update.nix
+@@ -2,6 +2,7 @@
+ , maintainer ? null
+ , path ? null
+ , max-workers ? null
++, include-overlays ? false
+ , keep-going ? null
+ }:
+ 
+@@ -20,9 +21,7 @@ let
+       in
+         [x] ++ nubOn f xs;
+ 
+-  pkgs = import ./../../default.nix {
+-    overlays = [];
+-  };
++  pkgs = import ./../../default.nix (if include-overlays then { } else { overlays = []; });
+ 
+   packagesWith = cond: return: set:
+     nubOn (pkg: pkg.updateScript)
