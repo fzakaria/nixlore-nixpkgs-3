@@ -1,32 +1,43 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.pdo_oci: init
-Date: Wed, 19 Feb 2020 20:17:36 +0000
-Message-ID: <80563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.pdo_oci: init
+Date: Wed, 19 Feb 2020 20:17:37 +0000
+Message-ID: <80563.patch.d0e817f63fea@nixpkgs.nixlore.dev>
+In-Reply-To: <80563@nixpkgs.nixlore.dev>
+References: <80563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80563/commits/d0e817f63fea1a609ae58bff958f4972c5b477be
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Required this package. Developer has tested and is working as expected :+1:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80563
-base-commit: af1fffab5b89d363ef506e0f9d73a2d604111675
+ pkgs/top-level/php-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index e439ebe71881..eb0ddf2dc29f 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -287,6 +287,20 @@ let
+     meta.broken = isPhp74; # Build error
+   };
+ 
++  pdo_oci = buildPecl rec {
++    inherit (php) src version;
++
++    pname = "pdo_oci";
++    sourceRoot = "php-${version}/ext/pdo_oci";
++
++    buildInputs = [ pkgs.oracle-instantclient ];
++    configureFlags = [ "--with-pdo-oci=instantclient,${pkgs.oracle-instantclient.lib}/lib" ];
++
++    postPatch = ''
++      sed -i -e 's|OCISDKMANINC=`.*$|OCISDKMANINC="${pkgs.oracle-instantclient.dev}/include"|' config.m4
++    '';
++  };
++
+   pdo_sqlsrv = buildPecl {
+     version = "5.8.0";
+     pname = "pdo_sqlsrv";
