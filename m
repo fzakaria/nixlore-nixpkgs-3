@@ -1,69 +1,35 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kitty: better fix for build error
-Date: Wed, 19 Feb 2020 16:46:16 +0000
-Message-ID: <80546.patch.2a15e3ba751d@nixpkgs.nixlore.dev>
-In-Reply-To: <80546@nixpkgs.nixlore.dev>
-References: <80546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.pgocaml_ppx: init at 4.0
+Date: Wed, 19 Feb 2020 16:49:01 +0000
+Message-ID: <80547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80546/commits/2a15e3ba751d1f1a9337335262f3b3e26753c7b3
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80547
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the `no-werror.patch`, the compilation would fail with the following warning:
-```
-clang-7: error: argument unused during compilation: '-fno-strict-overflow' [-Werror,-Wunused-command-line-argument]
-```
-To fix this, the compiler command line options `-pedantic-errors` and `-Werror` were patched out of the build script so that the warning would not become an error and stop the build. This is not ideal as this piece of code is changed fairly frequently, which requires fixing the patch. In the next kitty version the patch would need to be fixed again.
-A better alternative is to just not pass `-fno-strict-overflow` to the compiler. This is done by disabling the `strictoverflow` hardening feature.
----
- pkgs/applications/misc/kitty/default.nix     |  6 ++++--
- pkgs/applications/misc/kitty/no-werror.patch | 11 -----------
- 2 files changed, 4 insertions(+), 13 deletions(-)
- delete mode 100644 pkgs/applications/misc/kitty/no-werror.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index 188e902614fa..cdba8c3f686b 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -74,10 +74,12 @@ buildPythonApplication rec {
-     })
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
-     ./no-lto.patch
--    ./no-werror.patch
-     ./png2icns.patch
-   ];
- 
-+  # Causes build failure due to warning
-+  hardeningDisable = stdenv.lib.optional stdenv.isDarwin "strictoverflow";
-+
-   buildPhase = if stdenv.isDarwin then ''
-     ${python.interpreter} setup.py kitty.app --update-check-interval=0
-   '' else ''
-@@ -123,6 +125,6 @@ buildPythonApplication rec {
-     description = "A modern, hackable, featureful, OpenGL based terminal emulator";
-     license = licenses.gpl3;
-     platforms = platforms.darwin ++ platforms.linux;
--    maintainers = with maintainers; [ tex rvolosatovs ma27 ];
-+    maintainers = with maintainers; [ tex rvolosatovs ma27 Luflosi ];
-   };
- }
-diff --git a/pkgs/applications/misc/kitty/no-werror.patch b/pkgs/applications/misc/kitty/no-werror.patch
-deleted file mode 100644
-index bc1b369d98d9..000000000000
---- a/pkgs/applications/misc/kitty/no-werror.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/setup.py
--+++ b/setup.py
--@@ -217,7 +217,7 @@ def init_env(
--     cflags = os.environ.get(
--         'OVERRIDE_CFLAGS', (
--             '-Wextra {} -Wno-missing-field-initializers -Wall -Wstrict-prototypes -std=c11'
---            ' -pedantic-errors -Werror {} {} -fwrapv {} {} -pipe {} -fvisibility=hidden'
--+            ' {} {} -fwrapv {} {} -pipe {} -fvisibility=hidden'
--         ).format(
--             float_conversion,
--             optimize,
+Required to update `ocsigen-start`.
+
+cc #75766 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80547
+base-commit: 890c3191d79edd652758dac1515f6d12c83f6aa8
