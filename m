@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "evhan" <evhan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: sphinxcontrib-wavedrom: init at 2.0.0, wavedrom: init at 0.1
-Date: Sun, 09 Feb 2020 09:05:17 +0000
-Message-ID: <54234.closed.1581239117@nixpkgs.nixlore.dev>
-In-Reply-To: <54234@nixpkgs.nixlore.dev>
-References: <54234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicken: fix egg installation by preserving compiled libdir
+Date: Wed, 19 Feb 2020 21:02:49 +0000
+Message-ID: <54109.c588467877@nixpkgs.nixlore.dev>
+In-Reply-To: <54109@nixpkgs.nixlore.dev>
+References: <54109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54234
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54109#issuecomment-588467877
+X-GitHub-Login: evhan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It seems this has been fixed by some other commit in the intervening year.
+
+Closing.
