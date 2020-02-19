@@ -1,35 +1,47 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.ansible-runner: skip failing test on Catalina
-Date: Wed, 19 Feb 2020 00:51:11 +0000
-Message-ID: <80484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.ansible-runner: skip failing test on Catalina
+Date: Wed, 19 Feb 2020 00:51:12 +0000
+Message-ID: <80484.patch.ecf6da97e6d3@nixpkgs.nixlore.dev>
+In-Reply-To: <80484@nixpkgs.nixlore.dev>
+References: <80484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80484/commits/ecf6da97e6d3614533c4bcead5984e5200947fcd
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Catalina replaced the director /home with a symbolic link to `/System/Volumes/Data/home` and this test is looking for /home explicitly.
+Catalina replaced the director /home with a symbolic link to
+/System/Volumes/Data/home and this test is looking for /home
+explicitly.
 
 I filed https://github.com/ansible/ansible-runner/issues/413 to get this fix upstream.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80484
-base-commit: bc6c7f648b9e713cefd4104f4307f51c48aa4ab7
+ pkgs/development/python-modules/ansible-runner/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+index 62f95c3cefce..9794315854e7 100644
+--- a/pkgs/development/python-modules/ansible-runner/default.nix
++++ b/pkgs/development/python-modules/ansible-runner/default.nix
+@@ -6,6 +6,7 @@
+ , python-daemon
+ , pyyaml
+ , six
++, stdenv
+ , ansible
+ , pytest
+ , mock
+@@ -30,8 +31,10 @@ buildPythonPackage rec {
+     six
+   ];
+ 
++  # test_process_isolation_settings is currently broken on Darwin Catalina
++  # https://github.com/ansible/ansible-runner/issues/413
+   checkPhase = ''
+-    HOME=$(mktemp -d) pytest --ignore test/unit/test_runner.py -k "not test_prepare"
++    HOME=$(mktemp -d) pytest --ignore test/unit/test_runner.py -k "not test_prepare${lib.optionalString stdenv.isDarwin " and not test_process_isolation_settings"}"
+   '';
+ 
+   meta = with lib; {
