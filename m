@@ -1,31 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poetry2nix: fix typo fetchPyPi -> fetchPypi
-Date: Wed, 19 Feb 2020 14:43:11 +0000
-Message-ID: <80541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poetry2nix: fix typo fetchPyPi -> fetchPypi
+Date: Wed, 19 Feb 2020 14:43:12 +0000
+Message-ID: <80541.patch.a00f226244ae@nixpkgs.nixlore.dev>
+In-Reply-To: <80541@nixpkgs.nixlore.dev>
+References: <80541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80541/commits/a00f226244ae70129129c6fc4eb74e0c883e7ab3
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 nixpkgs' fetchPypi is called fetchPypi, not fetchPyPi.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80541
-base-commit: 8df76db7390cef3db68b278fc18ad7bf8c75a1c6
+ pkgs/development/tools/poetry2nix/poetry2nix/lib.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
+index 68d854f26488..d49e6ce36db3 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
+@@ -65,7 +65,7 @@ let
+       else { pkg = []; str = null; };
+ 
+   # Fetch the artifacts from the PyPI index. Since we get all
+-  # info we need from the lock file we don't use nixpkgs' fetchPyPi
++  # info we need from the lock file we don't use nixpkgs' fetchPypi
+   # as it modifies casing while not providing anything we don't already
+   # have.
+   #
