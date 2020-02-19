@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.rsyslogd: Port to python
-Date: Wed, 19 Feb 2020 14:50:17 +0000
-Message-ID: <80096.c588271761@nixpkgs.nixlore.dev>
-In-Reply-To: <80096@nixpkgs.nixlore.dev>
-References: <80096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talloc: 2.1.14 -> 2.1.16, build with python3
+Date: Wed, 19 Feb 2020 14:55:58 +0000
+Message-ID: <80537.c588274784@nixpkgs.nixlore.dev>
+In-Reply-To: <80537@nixpkgs.nixlore.dev>
+References: <80537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80096#issuecomment-588271761
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80537#issuecomment-588274784
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @aanderse - it seems it's not properly added to all-tests.nix.
+> @matthewbauer added the buildPackages version in [9c8fd41](https://github.com/NixOS/nixpkgs/commit/9c8fd412248ad907eee7547b19bf3f7583d2c411)
 
-@flokli reviewing my own PR history on this it seems I had added this test to the list of all tests. I'd have to dig to find out when it was removed, and by who.
+Addressed
