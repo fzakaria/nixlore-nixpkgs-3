@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "zsh: don't clobber the environment of non-login shells"
-Date: Wed, 19 Feb 2020 09:01:20 +0000
-Message-ID: <80448.c588109659@nixpkgs.nixlore.dev>
-In-Reply-To: <80448@nixpkgs.nixlore.dev>
-References: <80448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update maintainer infos for myself
+Date: Wed, 19 Feb 2020 09:03:24 +0000
+Message-ID: <80425.c588110575@nixpkgs.nixlore.dev>
+In-Reply-To: <80425@nixpkgs.nixlore.dev>
+References: <80425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80448#issuecomment-588109659
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80425#issuecomment-588110575
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20.03:
-
-[detached HEAD 676101456e9] Revert "zsh: don't clobber the environment of non-login shells"
- Date: Tue Feb 18 13:30:02 2020 +0000
- 1 file changed, 1 insertion(+), 2 deletions(-)
+@rnhmjoj Are there further steps necessary besides adding it to my github account? Do I have to upload it to a specific keyserver that nixpkgs uses for verification? Thanks for your help in advance :-)
