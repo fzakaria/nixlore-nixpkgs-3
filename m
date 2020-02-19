@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] tor-browser-bundle-bin: 9.0.4 -> 9.0.5 (backport)
-Date: Wed, 19 Feb 2020 21:20:37 +0000
-Message-ID: <80383.merged.1582147237@nixpkgs.nixlore.dev>
-In-Reply-To: <80383@nixpkgs.nixlore.dev>
-References: <80383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
+Date: Wed, 19 Feb 2020 21:24:16 +0000
+Message-ID: <80447.r361447690@nixpkgs.nixlore.dev>
+In-Reply-To: <80447@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80383
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#pullrequestreview-361447690
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as c4ab0927336518a02646a466c3806c7bfecd8b84.
+Approved.
+
+I think the short lifetime of 19.09 is actually an argument in favor of not backporting there, as the risk of breakage with a revert looks higher than the risk of breakage without a revert IMO
+
+Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
