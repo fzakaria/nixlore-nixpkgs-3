@@ -1,51 +1,31 @@
-From: "DavidTruby" <DavidTruby@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Powershell installs x86_64 binary on AArch64
-Date: Wed, 19 Feb 2020 10:30:10 +0000
-Message-ID: <80523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotify-server: 2.0.13 -> 2.0.14
+Date: Wed, 19 Feb 2020 10:39:13 +0000
+Message-ID: <80524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80523
-X-GitHub-Login: DavidTruby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80524
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The powershell package installs an x86_64 pwsh binary on AArch64 platforms.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-[nix-shell:~/f18]$ pwsh
-/nix/store/69qycihdml6ijybqc42bpa3crvb26jfy-powershell-6.2.3/bin/pwsh: line 6: /nix/store/69qycihdml6ijybqc42bpa3crvb26jfy-powershell-6.2.3/share/powershell/pwsh: cannot execute binary file: Exec format error
-/nix/store/69qycihdml6ijybqc42bpa3crvb26jfy-powershell-6.2.3/bin/pwsh: line 6: /nix/store/69qycihdml6ijybqc42bpa3crvb26jfy-powershell-6.2.3/share/powershell/pwsh: Success
+###### Things done
 
-[nix-shell:~/f18]$ file /nix/store/69qycihdml6ijybqc42bpa3crvb26jfy-powershell-6.2.3/share/powershell/pwsh
-/nix/store/69qycihdml6ijybqc42bpa3crvb26jfy-powershell-6.2.3/share/powershell/pwsh: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/sto, for GNU/Linux 2.6.32, BuildID[sha1]=4bb02c3fc317dca406ee2c0f7d2d63fa87fc6967, stripped
-
-[nix-shell:~/f18]$ uname -m
-aarch64
-
-**Expected behavior**
-Powershell should install a binary for the correct architecture
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"aarch64-linux"`
- - host os: `Linux 4.15.0-45-generic, Ubuntu, 18.04.3 LTS (Bionic Beaver)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3`
- - channels(davtru01): `"home-manager, nixpkgs-20.09pre213040.f77e057cda6"`
- - channels(root): `"nixpkgs-20.03pre207249.7e8454fb856, home-manager"`
- - nixpkgs: `/home/davtru01/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80523
+GitHub: https://github.com/NixOS/nixpkgs/pull/80524
+base-commit: 0d47e820c32d64a43f86fb29dc7352b3d0547d06
