@@ -1,45 +1,31 @@
-From: "Matthijs Steen" <emailmatthijs@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden_rs-vault: 2.12.0b -> 2.12.0c
-Date: Wed, 19 Feb 2020 12:33:52 +0000
-Message-ID: <80533.patch.425db300c1a0@nixpkgs.nixlore.dev>
-In-Reply-To: <80533@nixpkgs.nixlore.dev>
-References: <80533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.gtk2hs packages: fix Darwin build
+Date: Wed, 19 Feb 2020 12:41:27 +0000
+Message-ID: <80422.rc381265616@nixpkgs.nixlore.dev>
+In-Reply-To: <80422.rc381104982@nixpkgs.nixlore.dev>
+References: <80422@nixpkgs.nixlore.dev> <80422.rc381104982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80533/commits/425db300c1a090368d1ec4d3342736d82848ca01
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80422#discussion_r381265616
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden_rs/vault.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1416,4 +1416,16 @@ self: super: {
+> [...]
+> +  glib = appendPatch super.glib ./patches/glib.patch;
+> +  gio = appendPatch super.gio ./patches/gio.patch;
+> +  pango = appendPatch super.pango ./patches/pango.patch;
+> +  # In addition to the issue above, gtk in particular needs to be told on Darwin
+> +  # that that the supplied gtk lib uses quartz not X11 (as recommended in
+> +  # https://github.com/gtk2hs/gtk2hs/issues/249). This appendConfigureFlags part
+> +  # should remain even after we can remove the v0.13.8.0-specific appendPatch.
+> +  gtk = appendConfigureFlags (appendPatch super.gtk ./patches/gtk.patch)
 
-diff --git a/pkgs/tools/security/bitwarden_rs/vault.nix b/pkgs/tools/security/bitwarden_rs/vault.nix
-index 9cbf067d40b4..6c6ef6ccaa9f 100644
---- a/pkgs/tools/security/bitwarden_rs/vault.nix
-+++ b/pkgs/tools/security/bitwarden_rs/vault.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwarden_rs-vault";
--  version = "2.12.0b";
-+  version = "2.12.0c";
- 
-   src = fetchurl {
-     url = "https://github.com/dani-garcia/bw_web_builds/releases/download/v${version}/bw_web_v${version}.tar.gz";
--    sha256 = "01jwyhcam9kh8lpxfgzzw7r3nn9sn6jbgmd78a7h8r50z5hy04g5";
-+    sha256 = "040bqbx6hpwq4qvv4s7d77gwp5n2ay9rr7kdb135582d80wjq5sp";
-   };
- 
-   buildCommand = ''
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Integrates the web vault into bitwarden_rs";
--    homepage = https://github.com/dani-garcia/bw_web_builds;
-+    homepage = "https://github.com/dani-garcia/bw_web_builds";
-     platforms = platforms.all;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ msteen ];
+> a canonical patch source yet
+
+The canonical patch source would be your PR.  Look for examples of `fetchPatch` in nixpkgs to see how this is done.
+
+Otherwise, you might be able to use the [`optP`](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/phases.html#ghc-flag--optP%20%E2%9F%A8option%E2%9F%A9) GHC flag.
