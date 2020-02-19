@@ -1,41 +1,46 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers/scripts/update.nix: allow updating overlays
-Date: Wed, 19 Feb 2020 20:16:15 +0000
-Message-ID: <80562.patch.bacb0969f215@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] common-updater-scripts: Handle errors in src hashing
+Date: Wed, 19 Feb 2020 20:16:16 +0000
+Message-ID: <80562.patch.2e9eb449eb2a@nixpkgs.nixlore.dev>
 In-Reply-To: <80562@nixpkgs.nixlore.dev>
 References: <80562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80562/commits/bacb0969f215faf1ef51ee68bad35b273bc0b418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80562/commits/2e9eb449eb2ae8b8f699d05817f1a9697953c78e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/update.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Previously, when downloading src failed for other reason than hash mismatch,
+the error ended up in newHash. This made evaluation fail since the error message
+is not valid hash. Now the failure will make newHash empty.
 
-diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
-index bbc3004b1c4e..7c45e148e822 100755
---- a/maintainers/scripts/update.nix
-+++ b/maintainers/scripts/update.nix
-@@ -2,6 +2,7 @@
- , maintainer ? null
- , path ? null
- , max-workers ? null
-+, include-overlays ? false
- , keep-going ? null
- }:
+It is also much cleaner than previously since \K is very cool thing
+and we no longer grep for legacy messages.
+---
+ pkgs/common-updater/scripts/update-source-version | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
+index 7fb5e413a26a..a756d5047e8d 100755
+--- a/pkgs/common-updater/scripts/update-source-version
++++ b/pkgs/common-updater/scripts/update-source-version
+@@ -168,12 +168,12 @@ fi
+ if [[ -z "$newHash" ]]; then
+     nix-build $systemArg --no-out-link -A "$attr.src" 2>"$attr.fetchlog" >/dev/null || true
+     # FIXME: use nix-build --hash here once https://github.com/NixOS/nix/issues/1172 is fixed
+-    newHash=$(grep --extended-regexp --invert-match "killing process|dependencies couldn't be built|wanted: " "$attr.fetchlog" | tail -n2 | sed "s~output path .* has .* hash ‘\(.*\)’ when .* was expected\|fixed-output derivation produced path '.*' with .* hash '\(.*\)' instead of the expected hash '.*'\|  got:    .*:\(.*\)~\1\2\3~" | head -n1)
+-fi
++    newHash=$(sed '1,/hash mismatch in fixed-output derivation/d' "$attr.fetchlog" | grep --perl-regexp --only-matching 'got: +.+[:-]\K.+')
  
-@@ -20,9 +21,7 @@ let
-       in
-         [x] ++ nubOn f xs;
+-if [[ -n "$sri" ]]; then
+-    # nix-build preserves the hashing scheme so we can just convert the result to SRI using the old type
+-    newHash="$(nix to-sri --type "$oldHashAlgo" "$newHash")"
++    if [[ -n "$sri" ]]; then
++        # nix-build preserves the hashing scheme so we can just convert the result to SRI using the old type
++        newHash="$(nix to-sri --type "$oldHashAlgo" "$newHash")"
++    fi
+ fi
  
--  pkgs = import ./../../default.nix {
--    overlays = [];
--  };
-+  pkgs = import ./../../default.nix (if include-overlays then { } else { overlays = []; });
- 
-   packagesWith = cond: return: set:
-     nubOn (pkg: pkg.updateScript)
+ if [[ -z "$newHash" ]]; then
