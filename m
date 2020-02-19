@@ -1,39 +1,37 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] go_1_13: 1.13.7 -> 1.13.8, go_1_12: 1.12.16 -> 1.12.17 (backport)
-Date: Wed, 19 Feb 2020 06:17:51 +0000
-Message-ID: <80506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go_1_12: 1.12.16 -> 1.12.17
+Date: Wed, 19 Feb 2020 06:17:52 +0000
+Message-ID: <80506.patch.206e805a7e6c@nixpkgs.nixlore.dev>
+In-Reply-To: <80506@nixpkgs.nixlore.dev>
+References: <80506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80506/commits/206e805a7e6c32b5915180627fdbfbc5c0d61bba
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/golang/go/releases/tag/go1.12.17
-https://github.com/golang/go/releases/tag/go1.13.8
-
-Backport of #80165
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit bca1fa2bf227d2e306e9c8045f219b5882733f84)
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80506)
+ pkgs/development/compilers/go/1.12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/80506
-base-commit: 4df09b00cd3a58c951c6ea639c4867308e0b557d
+diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
+index 8f02de2cddbb..a48c73363109 100644
+--- a/pkgs/development/compilers/go/1.12.nix
++++ b/pkgs/development/compilers/go/1.12.nix
+@@ -30,11 +30,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.12.16";
++  version = "1.12.17";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "1y0x10fsvgpc1x24b9q9y6kv9b0kwf7879am3p0gym2abgc5wvnf";
++    sha256 = "09cbl90maxry713wd18jdqrms3ivbvcm472csnxc78rsqhc851yy";
+   };
+ 
+   # perl is used for testing go vet
