@@ -1,30 +1,17 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tinydns: use local dns server to fix test
-Date: Wed, 19 Feb 2020 20:30:33 +0000
-Message-ID: <80565.patch.c8a873560fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <80565@nixpkgs.nixlore.dev>
-References: <80565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.pdo_oci: init
+Date: Wed, 19 Feb 2020 20:37:18 +0000
+Message-ID: <80563.r361418221@nixpkgs.nixlore.dev>
+In-Reply-To: <80563@nixpkgs.nixlore.dev>
+References: <80563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80565/commits/c8a873560fa002b713d90259c31ac3d05eddb416
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80563#pullrequestreview-361418221
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/tinydns.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/tests/tinydns.nix b/nixos/tests/tinydns.nix
-index c7740d5ade35..b80e3451700a 100644
---- a/nixos/tests/tinydns.nix
-+++ b/nixos/tests/tinydns.nix
-@@ -21,6 +21,6 @@ import ./make-test-python.nix ({ lib, ...} : {
-   testScript = ''
-     nameserver.start()
-     nameserver.wait_for_unit("tinydns.service")
--    nameserver.succeed("host bla.foo.bar | grep '1\.2\.3\.4'")
-+    nameserver.succeed("host bla.foo.bar 192.168.1.1 | grep '1\.2\.3\.4'")
-   '';
- })
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
