@@ -1,30 +1,31 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] luarocks-packages.csv: bring back luv
-Date: Wed, 19 Feb 2020 12:01:57 +0000
-Message-ID: <80528.patch.d4ff83a5c649@nixpkgs.nixlore.dev>
-In-Reply-To: <80528@nixpkgs.nixlore.dev>
-References: <80528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodejs: 12.16.0 -> 12.16.1, 13.8.0 -> 13.9.0
+Date: Wed, 19 Feb 2020 12:07:31 +0000
+Message-ID: <80529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528/commits/d4ff83a5c649a78672167f5181e854c6710d9d99
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80529
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/luarocks-packages.csv | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index a4657c76014b..cb934ae37525 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -64,6 +64,7 @@ luautf8,,,,,pstn
- luazip,,,,,
- lua-yajl,,,,,pstn
- luuid,,,,,
-+luv,,,,,
- markdown,,,,,
- mediator_lua,,,,,
- mpack,,,,,
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80529
+base-commit: d4c0e72071d9f792e1f4c463a2b3e223894ada31
