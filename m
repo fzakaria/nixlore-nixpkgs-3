@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Post-RFC0035 cleanup
-Date: Fri, 24 Jan 2020 12:13:44 +0000
-Message-ID: <49843.closed.1579868024@nixpkgs.nixlore.dev>
-In-Reply-To: <49843@nixpkgs.nixlore.dev>
-References: <49843@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build pandoc/pandoc-crossref on stable nixos
+Date: Wed, 19 Feb 2020 16:45:23 +0000
+Message-ID: <49875.c588319398@nixpkgs.nixlore.dev>
+In-Reply-To: <49875@nixpkgs.nixlore.dev>
+References: <49875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49843
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49875#issuecomment-588319398
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This hasn't been an issue for some time. Unfortunately pandoc-crossref is again broken on 20.03 but for different reasons.
