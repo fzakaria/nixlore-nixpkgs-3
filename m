@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: 0.9.0 -> 0.9.1, fix build
-Date: Wed, 19 Feb 2020 21:01:56 +0000
-Message-ID: <80417.c588466590@nixpkgs.nixlore.dev>
-In-Reply-To: <80417@nixpkgs.nixlore.dev>
-References: <80417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] tor-browser-bundle-bin: 9.0.4 -> 9.0.5 (backport)
+Date: Wed, 19 Feb 2020 21:20:32 +0000
+Message-ID: <80382.merged.1582147232@nixpkgs.nixlore.dev>
+In-Reply-To: <80382@nixpkgs.nixlore.dev>
+References: <80382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80417#issuecomment-588466590
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80382
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eonpatapon Also the commit you mentioned is already present in 0.9.1.
+Merged into release-20.03 as 82d2b297ae22f49c01a094d1f0f05749785ecfe4.
