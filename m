@@ -1,43 +1,36 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.pdo_oci: init
-Date: Wed, 19 Feb 2020 20:17:37 +0000
-Message-ID: <80563.patch.d0e817f63fea@nixpkgs.nixlore.dev>
-In-Reply-To: <80563@nixpkgs.nixlore.dev>
-References: <80563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.debian: 4.0.0r1 -> 4.0.2
+Date: Wed, 19 Feb 2020 20:26:01 +0000
+Message-ID: <80564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80563/commits/d0e817f63fea1a609ae58bff958f4972c5b477be
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80564
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e439ebe71881..eb0ddf2dc29f 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -287,6 +287,20 @@ let
-     meta.broken = isPhp74; # Build error
-   };
- 
-+  pdo_oci = buildPecl rec {
-+    inherit (php) src version;
-+
-+    pname = "pdo_oci";
-+    sourceRoot = "php-${version}/ext/pdo_oci";
-+
-+    buildInputs = [ pkgs.oracle-instantclient ];
-+    configureFlags = [ "--with-pdo-oci=instantclient,${pkgs.oracle-instantclient.lib}/lib" ];
-+
-+    postPatch = ''
-+      sed -i -e 's|OCISDKMANINC=`.*$|OCISDKMANINC="${pkgs.oracle-instantclient.dev}/include"|' config.m4
-+    '';
-+  };
-+
-   pdo_sqlsrv = buildPecl {
-     version = "5.8.0";
-     pname = "pdo_sqlsrv";
+This package currently fails to build.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80564)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80564
+base-commit: 24bc04b9d27c2e743b6d3afe6dac80c4a49af3f2
