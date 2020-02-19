@@ -1,35 +1,112 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "kjuvi" <quentin.vaucher@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khronos: init at 1.0.5
-Date: Wed, 19 Feb 2020 18:49:35 +0000
-Message-ID: <80555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khronos: init at 1.0.5
+Date: Wed, 19 Feb 2020 18:49:36 +0000
+Message-ID: <80555.patch.38903decbf2b@nixpkgs.nixlore.dev>
+In-Reply-To: <80555@nixpkgs.nixlore.dev>
+References: <80555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80555/commits/38903decbf2b6dd5c564ea0af19d12e60484665d
 X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add more curated app from Elementary App Center to NixOS.
-
-I started this derivation a while back and I just saw that a Nix file (https://github.com/lainsce/khronos/commit/5a7b28814e39a4f29621f0f6c09e3fc4d1e3735d) has been added to the app repository, which reminded me that mine still wasn't a PR :smile:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80555
-base-commit: 8c1cb557c6dbd77281a2b16804310385faf27ca7
+ pkgs/applications/office/khronos/default.nix | 64 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 +-
+ 2 files changed, 67 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/office/khronos/default.nix
+
+diff --git a/pkgs/applications/office/khronos/default.nix b/pkgs/applications/office/khronos/default.nix
+new file mode 100644
+index 000000000000..d7726c13e647
+--- /dev/null
++++ b/pkgs/applications/office/khronos/default.nix
+@@ -0,0 +1,64 @@
++{ stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, vala
++, pkg-config
++, desktop-file-utils
++, pantheon
++, python3
++, glib
++, gtk3
++, json-glib
++, libgee
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "khronos";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "lainsce";
++    repo = pname;
++    rev = version;
++    sha256 = "0dk1b2d82gli3z35dn5p002lfkgq326janql0vn1z5hs8jvjakqh";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    meson
++    ninja
++    vala
++    pkg-config
++    python3
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    json-glib
++    libgee
++    pantheon.granite
++  ];
++
++  postPatch = ''
++    chmod +x meson/post_install.py
++    patchShebangs meson/post_install.py
++  '';
++
++  passthru = {
++    updateScript = pantheon.updateScript {
++      attrPath = pname;
++    };
++  };
++
++  meta = with stdenv.lib; {
++    description = "Track each task's time in a simple inobtrusive way";
++    homepage = "https://github.com/lainsce/khronos";
++    maintainers = with maintainers; [ kjuvi ] ++ pantheon.maintainers;
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9eaa8525fc6b..38082e64bc4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15384,7 +15384,7 @@ in
+   miniHttpd = callPackage ../servers/http/mini-httpd {};
+ 
+   mlflow-server = callPackage ../servers/mlflow-server { };
+-  
++
+   mlmmj = callPackage ../servers/mail/mlmmj { };
+ 
+   moodle = callPackage ../servers/web-apps/moodle { };
+@@ -19903,6 +19903,8 @@ in
+ 
+   kexi = libsForQt5.callPackage ../applications/office/kexi { };
+ 
++  khronos = callPackage ../applications/office/khronos { };
++
+   keyfinder = libsForQt5.callPackage ../applications/audio/keyfinder { };
+ 
+   keyfinder-cli = libsForQt5.callPackage ../applications/audio/keyfinder-cli { };
