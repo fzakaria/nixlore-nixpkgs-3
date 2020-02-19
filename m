@@ -1,15 +1,28 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: apply patch to allow import of key updates without user ids
-Date: Wed, 19 Feb 2020 10:39:40 +0000
-Message-ID: <80266.c588154556@nixpkgs.nixlore.dev>
-In-Reply-To: <80266@nixpkgs.nixlore.dev>
-References: <80266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pydruid: init at 0.5.8
+Date: Wed, 19 Feb 2020 10:46:32 +0000
+Message-ID: <80345.rc381214107@nixpkgs.nixlore.dev>
+In-Reply-To: <80345.rc380408361@nixpkgs.nixlore.dev>
+References: <80345@nixpkgs.nixlore.dev> <80345.rc380408361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80266#issuecomment-588154556
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80345#discussion_r381214107
+X-GitHub-Login: arnoldfarkas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto staging. Builds and works fine for me.
+> diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "druid-io";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0zb6zmklib26fzv5dvqzy0h0p1ljjgkklnjm66imc35mx5irpzcv";
+> +  };
+> +
+> +  patchPhase = ''
+
+I see, I should change other commits, since I used patchPhase instead of postPatch. 
+Will do it.
