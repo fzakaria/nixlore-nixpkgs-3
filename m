@@ -1,37 +1,40 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtbase: backport cmake macro fix (unbreaks FreeCAD build)
-Date: Wed, 19 Feb 2020 23:57:53 +0000
-Message-ID: <80579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtbase: backport cmake macro fix
+Date: Wed, 19 Feb 2020 23:57:54 +0000
+Message-ID: <80579.patch.80650ae4f0cd@nixpkgs.nixlore.dev>
+In-Reply-To: <80579@nixpkgs.nixlore.dev>
+References: <80579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80579/commits/80650ae4f0cd38f7305fe0c1bed018350421474c
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport [fix](https://bugreports.qt.io/browse/QTBUG-81715) of `QT5_MAKE_OUTPUT_FILE` CMake macro which causes FreeCAD build failure when building with qt-5.12.7: https://hydra.nixos.org/build/113081790
+Backport fix of QT5_MAKE_OUTPUT_FILE CMake macro which causes FreeCAD
+build failure when building with qt-5.12.7.
 
-It's possible use local copy of the macro in the FreeCAD package instead but I figured this might unbreak some other builds. Not sure if the high number of rebuilds is worth it - let me know what you think.
-
-###### Motivation for this change
-
-* ZHF: #80379 (will backport to 20.03 after this one is merged)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://bugreports.qt.io/browse/QTBUG-81715
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80579
-base-commit: 64e356ac7a3dd5ac3c44858ec5598e3d0cbdfc76
+ pkgs/development/libraries/qt-5/5.12/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index 8d27f3a0d4ba..c0bba5e5c010 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -67,6 +67,13 @@ let
+         ./qtbase.patch.d/0010-qtbase-qtpluginpath.patch
+         ./qtbase.patch.d/0011-qtbase-assert.patch
+         ./qtbase.patch.d/0012-fix-header_module.patch
++        # https://bugreports.qt.io/browse/QTBUG-81715
++        # remove after updating to qt > 5.12.7
++        (fetchpatch {
++          name = "fix-qt5_make_output_file-cmake-macro.patch";
++          url = "https://code.qt.io/cgit/qt/qtbase.git/patch/?id=8a3fde00bf53d99e9e4853e8ab97b0e1bcf74915";
++          sha256 = "1gpcbdpyazdxnmldvhsf3pfwr2gjvi08x3j6rxf543rq01bp6cpx";
++        })
+       ];
+     qtdeclarative = [ ./qtdeclarative.patch ];
+     qtscript = [ ./qtscript.patch ];
