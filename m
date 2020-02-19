@@ -1,23 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: really use ld.gold
-Date: Wed, 19 Feb 2020 07:06:43 +0000
-Message-ID: <80466.c588068103@nixpkgs.nixlore.dev>
-In-Reply-To: <80466@nixpkgs.nixlore.dev>
-References: <80466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ephemeral: 6.2.0 -> 6.2.1
+Date: Wed, 19 Feb 2020 07:08:28 +0000
+Message-ID: <80502.r360880998@nixpkgs.nixlore.dev>
+In-Reply-To: <80502@nixpkgs.nixlore.dev>
+References: <80502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80466#issuecomment-588068103
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80502#pullrequestreview-360880998
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamse Thanks for taking the time to send a PR for this.
+Approved.
 
-Could explain a little more what this does?
+LGTM since I have the same commit on my repo, just haven't had the time to PR (https://github.com/kjuvi/nixpkgs/commit/c44e7823820f45ebe106d3aa831ff52d50c9a683)
 
-From what I can tell, the original code had attempted to get GHC to use `ld.gold` on linux when using GCC (well, non-llvm), but it didn't correctly pass things like `CFLAGS=-fuse-ld=gold`.  So I'm guessing the result was that GHC wasn't actually using `ld.gold`?
-
-If this is correct, then it seems like it will be a pretty big change if we switch the linker we use for all our haskell packages?  Did you try recompiling a bunch of the Haskell package set with this change?  Did anything break?
-
-Also, if I wanted to test this, what's the best way for me to test that GHC is actually using `ld.gold`?  That is to say, how do I know that this PR is doing what is says it is supposed to be doing?
+Reviewed-by: xiorcale <xiorcale@users.noreply.github.com>
