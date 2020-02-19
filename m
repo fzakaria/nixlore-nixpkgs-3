@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tasn" <tasn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rakudo: 2017.01 -> 2020.01
-Date: Tue, 18 Feb 2020 23:33:21 +0000
-Message-ID: <76656.c587957631@nixpkgs.nixlore.dev>
-In-Reply-To: <76656@nixpkgs.nixlore.dev>
-References: <76656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] package etesync-dav
+Date: Wed, 19 Feb 2020 07:25:47 +0000
+Message-ID: <76886.c588073934@nixpkgs.nixlore.dev>
+In-Reply-To: <76886@nixpkgs.nixlore.dev>
+References: <76886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76656#issuecomment-587957631
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886#issuecomment-588073934
+X-GitHub-Login: tasn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hey, maintainer of etesync here.
+I just noticed you are packaging "pyscrypt". That's fine, but just fyi, the package scrypt is faster (uses opensssl), so it's better to use that if possible. I'll take a look at changing the pypi package to depend on that by default and have pyscript as an alternative to avoid such confusing in the future.
 
-https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/35
+Looking forward to seeing etesync-dav packaged.
