@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zola: 0.9.0 -> 0.10.0
-Date: Wed, 19 Feb 2020 02:45:42 +0000
-Message-ID: <80411.r360810562@nixpkgs.nixlore.dev>
-In-Reply-To: <80411@nixpkgs.nixlore.dev>
-References: <80411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.{CryptCurve25519,MathGMP}: fixed build failures
+Date: Wed, 19 Feb 2020 02:48:09 +0000
+Message-ID: <80476.rc381050705@nixpkgs.nixlore.dev>
+In-Reply-To: <80476.rc381047032@nixpkgs.nixlore.dev>
+References: <80476@nixpkgs.nixlore.dev> <80476.rc381047032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80411#pullrequestreview-360810562
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80476#discussion_r381050705
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -3437,6 +3437,12 @@ let
+>        url = mirror://cpan/authors/id/A/AJ/AJGB/Crypt-Curve25519-0.06.tar.gz;
+>        sha256 = "1ir0gfxm8i7r9zyfs2zvil5jgwirl7j6cb9cm1p2kjpfnhyp0j4z";
+>      };
+> +    patches = [
+> +      (fetchpatch {
+> +        url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-perl/Crypt-Curve25519/files/Crypt-Curve25519-0.60.0-fmul-fixedvar.patch";
+
+Fixed. Thx.
