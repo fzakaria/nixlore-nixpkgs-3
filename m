@@ -1,31 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs: 12.16.0 -> 12.16.1, 13.8.0 -> 13.9.0
-Date: Wed, 19 Feb 2020 12:07:31 +0000
-Message-ID: <80529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs-12_x: 12.16.0 -> 12.16.1
+Date: Wed, 19 Feb 2020 12:07:32 +0000
+Message-ID: <80529.patch.20e399e57921@nixpkgs.nixlore.dev>
+In-Reply-To: <80529@nixpkgs.nixlore.dev>
+References: <80529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80529/commits/20e399e579216065935308142ac415a1e83401f1
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog: https://github.com/nodejs/node/releases/tag/v12.16.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80529
-base-commit: d4c0e72071d9f792e1f4c463a2b3e223894ada31
+ pkgs/development/web/nodejs/v12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
+index e8a4634773d6..3fa5216ccf82 100644
+--- a/pkgs/development/web/nodejs/v12.nix
++++ b/pkgs/development/web/nodejs/v12.nix
+@@ -5,6 +5,6 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "12.16.0";
+-    sha256 = "09grij355z210mkzkzarb6gwz8b02lnaxzdll1249kiz8wvhdjdq";
++    version = "12.16.1";
++    sha256 = "0ba1dla31z6i31z3723l74nky1v04irwbl3iaqmi0iicl1dq958a";
+   }
