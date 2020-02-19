@@ -1,15 +1,18 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Fix git-gui to work on Catalina
-Date: Wed, 19 Feb 2020 19:25:42 +0000
-Message-ID: <79769.merged.1582140342@nixpkgs.nixlore.dev>
-In-Reply-To: <79769@nixpkgs.nixlore.dev>
-References: <79769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeorion: 0.4.8 -> 0.4.9
+Date: Wed, 19 Feb 2020 20:24:00 +0000
+Message-ID: <79805.c588431378@nixpkgs.nixlore.dev>
+In-Reply-To: <79805@nixpkgs.nixlore.dev>
+References: <79805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79769
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79805#issuecomment-588431378
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af1fffab5b89d363ef506e0f9d73a2d604111675.
+It's failing on compile time error, missing Boost.Signal:
+
+CMake Error at /nix/store/19nk1h014kjcvr99vz9lqx99cak8gpvz-cmake-3.16.3/share/cmake-3.16/Modules/FindPackageHandleStandardArgs.cmake:146 (message):
+  Could NOT find Boost (missing: signals) (found suitable version "1.69.0",
