@@ -1,15 +1,23 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freenect: 0.5.7 -> 0.6.0
-Date: Wed, 19 Feb 2020 07:51:30 +0000
-Message-ID: <80503.merged.1582098690@nixpkgs.nixlore.dev>
-In-Reply-To: <80503@nixpkgs.nixlore.dev>
-References: <80503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.amqp-utils: fix amqp-0.19 dependency
+Date: Wed, 19 Feb 2020 07:59:51 +0000
+Message-ID: <80509.c588085051@nixpkgs.nixlore.dev>
+In-Reply-To: <80509@nixpkgs.nixlore.dev>
+References: <80509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80503
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80509#issuecomment-588085051
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b9d9fe076a0a231043cf9dcc4b1308aad55ea1a.
+@woffs Thanks for sending this fix.
+
+`amqp` actually looks like it will get bumped to 0.19 for the upcoming LTS-15, which should mean that you don't have to override `amqp`:
+
+https://github.com/NixOS/nixpkgs/pull/79819
+
+Can you rebase this on `haskell-updates` and remove the override?
+
+Also, for future reference, the `hackage-packages.nix` file is generated automatically, so please don't edit it.
