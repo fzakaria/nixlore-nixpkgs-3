@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.osqp: init at 0.6.1
-Date: Tue, 18 Feb 2020 23:51:30 +0000
-Message-ID: <78883.c587962852@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2020 03:01:27 +0000
+Message-ID: <78883.c588010912@nixpkgs.nixlore.dev>
 In-Reply-To: <78883@nixpkgs.nixlore.dev>
 References: <78883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78883#issuecomment-587962852
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78883#issuecomment-588010912
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bot build fails b/c requires non-free mkl for tests. Thoughts?
+fine, passes on my machine
