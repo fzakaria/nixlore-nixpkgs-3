@@ -1,33 +1,31 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "Benjamin Herr" <ben@0x539.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] silence warning from #63103 in encrypted-devices.nix
-Date: Wed, 19 Feb 2020 05:19:43 +0000
-Message-ID: <80504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] silence warning from #63103 in encrypted-devices.nix
+Date: Wed, 19 Feb 2020 05:19:44 +0000
+Message-ID: <80504.patch.0f5acc5ebe23@nixpkgs.nixlore.dev>
+In-Reply-To: <80504@nixpkgs.nixlore.dev>
+References: <80504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80504/commits/0f5acc5ebe23e3c3d315900cf840d2ce0595d0d7
 X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-there's red text when i update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80504
-base-commit: dcce49409584508870cf1365a005cf0025fe1ed8
+ nixos/modules/tasks/encrypted-devices.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
+index 2c9231f55236..bc0933f16fec 100644
+--- a/nixos/modules/tasks/encrypted-devices.nix
++++ b/nixos/modules/tasks/encrypted-devices.nix
+@@ -65,7 +65,7 @@ in
+     boot.initrd = {
+       luks = {
+         devices =
+-          map (dev: { name = dev.encrypted.label; device = dev.encrypted.blkDev; } ) keylessEncDevs;
++          builtins.listToAttrs (map (dev: { name = dev.encrypted.label; value = { device = dev.encrypted.blkDev; }; }) keylessEncDevs);
+         forceLuksSupportInInitrd = true;
+       };
+       postMountCommands =
