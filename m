@@ -1,40 +1,31 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/buildkite-agents: fix hooksDir assertion
-Date: Wed, 19 Feb 2020 11:25:06 +0000
-Message-ID: <80526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/buildkite-agents: fix hooksDir assertion
+Date: Wed, 19 Feb 2020 11:25:07 +0000
+Message-ID: <80526.patch.1b351f81f4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <80526@nixpkgs.nixlore.dev>
+References: <80526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80526/commits/1b351f81f4e0e350b26154509023035f852d0c00
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Got broken in #38373, fixes https://github.com/NixOS/nixpkgs/pull/78373#issuecomment-587948762
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### cc:
-@flokli @grahamc
-should backport to 20.03.
-
-@GrahamcOfBorg test buildkite-agents
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80526
-base-commit: d4c0e72071d9f792e1f4c463a2b3e223894ada31
+ .../services/continuous-integration/buildkite-agents.nix        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+index fbda2731bbf3..c17d89c387a1 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+@@ -258,7 +258,7 @@ in
+   });
+ 
+   config.assertions = mapAgents (name: cfg: [
+-      { assertion = cfg.hooksPath == hooksDir || all (v: v == null) (attrValues cfg.hooks);
++      { assertion = cfg.hooksPath == (hooksDir cfg) || all (v: v == null) (attrValues cfg.hooks);
+         message = ''
+           Options `services.buildkite-agents.${name}.hooksPath' and
+           `services.buildkite-agents.${name}.hooks.<name>' are mutually exclusive.
