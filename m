@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "scoates" <scoates@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.20 -> 9.5.21, 9.6.16 -> 9.6.17, 10.11 -> 10.12, 11.6 -> 11.7, 12.1 -> 12.2
-Date: Wed, 19 Feb 2020 20:33:55 +0000
-Message-ID: <80328.c588435905@nixpkgs.nixlore.dev>
-In-Reply-To: <80328@nixpkgs.nixlore.dev>
-References: <80328@nixpkgs.nixlore.dev>
+Subject: Re: pipenv won't install on current nixpkgs-unstable
+Date: Wed, 19 Feb 2020 20:36:07 +0000
+Message-ID: <80087.c588436849@nixpkgs.nixlore.dev>
+In-Reply-To: <80087@nixpkgs.nixlore.dev>
+References: <80087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80328#issuecomment-588435905
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80087#issuecomment-588436849
+X-GitHub-Login: scoates
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the Hydra graphs: https://status.nixos.org/grafana/?orgId=1
+Going to close this one since `nix-shell -p pipenv -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/477ea066ca1.tar.gz` (which is a build from today) fixes it. `nixpkgs-unstable` isn't being updated right now for unknown reason, but that's unrelated to this.
