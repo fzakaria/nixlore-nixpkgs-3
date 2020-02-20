@@ -1,39 +1,40 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] gnome3.gnome-music: 3.34.3 -> 3.34.4
+Subject: [PATCH 1/1] grilo: 0.3.11 -> 0.3.12
 Date: Thu, 20 Feb 2020 02:01:53 +0000
-Message-ID: <80589.patch.f1dffeebd6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <80589@nixpkgs.nixlore.dev>
-References: <80589@nixpkgs.nixlore.dev>
+Message-ID: <80590.patch.c39a8df435ff@nixpkgs.nixlore.dev>
+In-Reply-To: <80590@nixpkgs.nixlore.dev>
+References: <80590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/f1dffeebd6b5b5a311a9326554920949d5457029
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80590/commits/c39a8df435ff6cfd0c145006481a3b1940bde471
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 539493f2cd43a359505502c942043f74384dd34a)
 ---
- pkgs/desktops/gnome-3/apps/gnome-music/default.nix | 4 ++--
+ pkgs/development/libraries/grilo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-index 9926672aa4be..26c46b1f7b9f 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-@@ -29,13 +29,13 @@
+diff --git a/pkgs/development/libraries/grilo/default.nix b/pkgs/development/libraries/grilo/default.nix
+index 734a103e0b78..b52ddbb0408e 100644
+--- a/pkgs/development/libraries/grilo/default.nix
++++ b/pkgs/development/libraries/grilo/default.nix
+@@ -4,7 +4,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gnome-music";
--  version = "3.34.3";
-+  version = "3.34.4";
+ let
+   pname = "grilo";
+-  version = "0.3.11"; # if you change minor, also change ./setup-hook.sh
++  version = "0.3.12"; # if you change minor, also change ./setup-hook.sh
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
-   format = "other";
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0kp7r6l8hb8aq9j2fdiw49p7hyls4gllz258qy6fp3bbfzmbn4g7";
-+    sha256 = "1l2jaf5jfdkqqpjxwahsjslb3sa2vlhjgpi1ib51is04ln729xb6";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0s7b50nbyvi75x2l507q9pnpp4ynrx9qa0hm2bkw7wd2nl61r48g";
++    sha256 = "0w8sq5g6g1rg85h53vbll8va70fcp6082mlpmy98aa03444ddyyv";
    };
  
-   nativeBuildInputs = [
+   setupHook = ./setup-hook.sh;
