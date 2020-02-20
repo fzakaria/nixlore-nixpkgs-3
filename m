@@ -1,15 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.googletrans: init at 2.4.0
-Date: Thu, 20 Feb 2020 17:31:41 +0000
-Message-ID: <80430.r362095318@nixpkgs.nixlore.dev>
-In-Reply-To: <80430@nixpkgs.nixlore.dev>
-References: <80430@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.03
+Date: Thu, 20 Feb 2020 17:34:29 +0000
+Message-ID: <80379.c589216019@nixpkgs.nixlore.dev>
+In-Reply-To: <80379@nixpkgs.nixlore.dev>
+References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80430#pullrequestreview-362095318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589216019
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-running the tests isn't really meaningful as they try to ping endpoint just apply the following
+it's all good, one team.
+
+just remember to follow the directions from @worldofpeace , cherry-picks should include the `-x` switch which will reference the commit it was taken from.
