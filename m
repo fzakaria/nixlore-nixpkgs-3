@@ -1,24 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.pydruid: init at 0.5.8
-Date: Thu, 20 Feb 2020 05:47:58 +0000
-Message-ID: <80345.rc381778767@nixpkgs.nixlore.dev>
-In-Reply-To: <80345.patch.615a77e3d615@nixpkgs.nixlore.dev>
-References: <80345@nixpkgs.nixlore.dev> <80345.patch.615a77e3d615@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2020 05:48:52 +0000
+Message-ID: <80345.rc381779189@nixpkgs.nixlore.dev>
+In-Reply-To: <80345.rc380419176@nixpkgs.nixlore.dev>
+References: <80345@nixpkgs.nixlore.dev> <80345.rc380419176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80345#discussion_r381778767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80345#discussion_r381779189
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
->        "threadpool_multiple_event_loops" # times out on slow machines
->        "get_passwd" # passed on NixOS but failed on other Linuxes
->        "tcp_writealot" # times out sometimes
-> +      "ipc_closed_handle" # times out
+> diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    # timestamp is added to the end of the list, and dict keeps keys in insertion order
+> +    substituteInPlace tests/test_query.py --replace  \
+> +      "def expected_results_csv_reader():" "
+> +    EXPECTED_RESULTS_PANDAS = list(map(lambda x: dict(list(x.items())[1:] + [list(x.items())[0]]), EXPECTED_RESULTS_PANDAS))
+> +    def expected_results_csv_reader():"
+> +  '';
+> + 
+> +  propagatedBuildInputs = [ pandas prompt_toolkit pycurl pygments requests six sqlalchemy tabulate tornado ];
 
-```suggestion
-```
-avoid mass rebuild
+not really, but generally I do a max of ~3. Just helps with quickly digesting the expression
