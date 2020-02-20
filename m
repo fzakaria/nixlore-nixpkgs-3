@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
-Date: Thu, 20 Feb 2020 04:50:19 +0000
-Message-ID: <80262.r361630242@nixpkgs.nixlore.dev>
-In-Reply-To: <80262@nixpkgs.nixlore.dev>
-References: <80262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] pythonPackages.nevergrad: init at 0.3.2
+Date: Thu, 20 Feb 2020 05:06:35 +0000
+Message-ID: <80424.rc381758344@nixpkgs.nixlore.dev>
+In-Reply-To: <80424.patch.0455d160a3f5@nixpkgs.nixlore.dev>
+References: <80424@nixpkgs.nixlore.dev> <80424.patch.0455d160a3f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#pullrequestreview-361630242
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80424#discussion_r381758344
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/nevergrad/default.nix b/pkgs/development/python-modules/nevergrad/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    opencv4
+> +    pandas
+> +    pytorch
+> +    typing-extensions
+> +  ];
+> +
+> +  buildInputs = [ pytest ];
+> +  checkPhase = "python -m pytest nevergrad";
+
+```suggestion
+  checkPhase = "pytest nevergrad";
+```
