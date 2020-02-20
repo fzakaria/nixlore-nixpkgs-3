@@ -1,39 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gh: 0.5.6 -> 0.5.7
-Date: Thu, 20 Feb 2020 22:21:13 +0000
-Message-ID: <80674.patch.3338225cd2b5@nixpkgs.nixlore.dev>
-In-Reply-To: <80674@nixpkgs.nixlore.dev>
-References: <80674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.notational-fzf-vim: patch plugin to fix missing runtime dependency
+Date: Thu, 20 Feb 2020 22:21:59 +0000
+Message-ID: <80657.rc382291267@nixpkgs.nixlore.dev>
+In-Reply-To: <80657.patch.976aa974354a@nixpkgs.nixlore.dev>
+References: <80657@nixpkgs.nixlore.dev> <80657.patch.976aa974354a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80674/commits/3338225cd2b57a6233c682b5ffbe2dc58ddd8c38
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80657#discussion_r382291267
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v0.5.7
----
- .../version-management/git-and-tools/gh/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -249,6 +252,10 @@ self: super: {
+>    ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs(old: {
+>      dependencies = with super; [ ultisnips ];
+>    });
+> +  
+> +  notational-fzf-vim = super.notational-fzf-vim.overrideAttrs(old: {
+> +    dependencies = with super; [ ripgrep fzf fzf-vim ];
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index fe3bca6c1899..594d2a3abae0 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "0bn7l1q1d85zg7za8bfz12wwz6ff17vwdsriazvhwia3a93g9ad0";
-+    sha256 = "14j8210c1dndnhb8l2ifxcljzhajjhil86lvk9y7ndjkq09805q1";
-   };
- 
-   modSha256 = "1qwcl74sg5az9vaivnvn7f40p72ilmkms5rp52sp5imfrql81lxf";
+I would say `with self` instead as we want to use the last defined packages.
