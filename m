@@ -1,15 +1,15 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: fix completions patch
-Date: Thu, 20 Feb 2020 16:33:44 +0000
-Message-ID: <80456.c589170230@nixpkgs.nixlore.dev>
-In-Reply-To: <80456@nixpkgs.nixlore.dev>
-References: <80456@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.03
+Date: Thu, 20 Feb 2020 16:41:59 +0000
+Message-ID: <80379.c589175372@nixpkgs.nixlore.dev>
+In-Reply-To: <80379@nixpkgs.nixlore.dev>
+References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80456#issuecomment-589170230
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589175372
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using the latest unstable (commit e2b4abe3c8f) and I'm getting the same error.
+@xflx for flakey python tests, just disable them `pytest -k 'not some_test_which_is_flakey'` unittests are still a good sanity check to ensure the package has compatible dependencies and is working as expected.
