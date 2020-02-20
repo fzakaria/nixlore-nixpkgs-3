@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] common-updater-scripts: Handle errors in src hashing
-Date: Thu, 20 Feb 2020 06:24:17 +0000
-Message-ID: <80562.c588631006@nixpkgs.nixlore.dev>
-In-Reply-To: <80562@nixpkgs.nixlore.dev>
-References: <80562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rls: add llvm to buildInputs
+Date: Thu, 20 Feb 2020 06:49:11 +0000
+Message-ID: <80602.c588637807@nixpkgs.nixlore.dev>
+In-Reply-To: <80602@nixpkgs.nixlore.dev>
+References: <80602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80562#issuecomment-588631006
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80602#issuecomment-588637807
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accidentally made it include SRI-like prefix even when the SRI hash was not previously used. That should be fixed now.
+probably just my personal taste, but I would say something that expresses my "intent". so `rls: add missing llvm dependency` or `rls: fix build`. `add llvm to buildInputs` is very clear as to what you did, but not why you did that.
 
-I also fixed the issue when SRI hashes containing `+` were not being replaced by the temporary nil hash due to regex considering it a special character.
+that being said, diff LGTM
