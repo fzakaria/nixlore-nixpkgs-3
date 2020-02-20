@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.17.1 -> 4.18
-Date: Thu, 20 Feb 2020 11:53:17 +0000
-Message-ID: <80587.merged.1582199597@nixpkgs.nixlore.dev>
-In-Reply-To: <80587@nixpkgs.nixlore.dev>
-References: <80587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.pandoc-crossref: downgrade to latest working
+Date: Thu, 20 Feb 2020 12:03:27 +0000
+Message-ID: <80556.c588986979@nixpkgs.nixlore.dev>
+In-Reply-To: <80556@nixpkgs.nixlore.dev>
+References: <80556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80587
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80556#issuecomment-588986979
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c733f23107b7a5492d269910d9a7b0cb80c540.
+> Apparently it will be 2.9. Will this update backported to 20.03?
+
+I don't believe it will, although maybe @peti could clarify this?
+
+If it is not backported, then on the release-20.03 branch, you can directly edit the `hackage-packages.nix` file, since it is no longer automatically updated.
+
+However, we tend not to get many fixes for Haskell stuff to release branches, so I'm not sure exactly how this stuff should be handled.
