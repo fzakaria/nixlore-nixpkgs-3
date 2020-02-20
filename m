@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graylog: 3.2.0 -> 3.2.1
-Date: Thu, 20 Feb 2020 01:08:23 +0000
-Message-ID: <80585.patch.9c6b5041c5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <80585@nixpkgs.nixlore.dev>
-References: <80585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: add override/merging capabilities from the module system to the `nixpkgs.config` option
+Date: Thu, 20 Feb 2020 01:09:08 +0000
+Message-ID: <80582.rc381636887@nixpkgs.nixlore.dev>
+In-Reply-To: <80582.patch.82e538430bd8@nixpkgs.nixlore.dev>
+References: <80582@nixpkgs.nixlore.dev> <80582.patch.82e538430bd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80585/commits/9c6b5041c5ee6e55d56c5a03551a4589d2b1c743
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80582#discussion_r381636887
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -14,32 +14,57 @@ let
+> [...]
+> +              in all ++ (if value == null then [] else [{
+> +                inherit (next) file;
+> +                inherit value;
+> +              }]);
+> +
+> +            # Gather all declarations of a value in the `nixpkgs.config` attr-set.
+> +            allDeclarations = foldl
+> +              (all: next: appendVal all (optCall (attrByPath path null next) finalPkgs) next)
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index e331e43956e4..48b471e3b40b 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graylog";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "128hlk2m7dy1ajvxkkazbi2npx738jfrkkznvmhyxm0hllcw4r9z";
-+    sha256 = "1pilksik3bbd4sgmnpns9gg9sddybzxzxkn9sknn40dav08k1x6h";
-   };
- 
-   dontBuild = true;
+The `optCall` in the recursive `mapAttrs` replaces the merging behavior for `{perlP,p}ackageOverrides`. Please note that I'm now using `finalPkgs` rather than `pkgs` as this seems more appropriate to me (since `finalPkgs` also takes overlays into account). If this is a wrong decision, please let me know, we probably might want to use `pkgs` rather than `finalPkgs` here.
