@@ -1,37 +1,37 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] gnome3.geary: 3.34.1 -> 3.34.2
-Date: Thu, 20 Feb 2020 02:01:57 +0000
-Message-ID: <80589.patch.61ab527d08d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] gnome3.file-roller: 3.32.3 -> 3.32.4
+Date: Thu, 20 Feb 2020 02:01:58 +0000
+Message-ID: <80589.patch.59d1ee24fd4b@nixpkgs.nixlore.dev>
 In-Reply-To: <80589@nixpkgs.nixlore.dev>
 References: <80589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/61ab527d08d21000733ef3c16b2e649b064567a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/59d1ee24fd4b5d345ca64d65268ecc8218e7af75
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f330f46c15b3ecf977ecb855fac2e230318ad47b)
+(cherry picked from commit dfdfa745c56cd016e7d6c242a4b3bee70d588a27)
 ---
- pkgs/desktops/gnome-3/misc/geary/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/file-roller/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
-index 07319337a9a0..7e2a8050b410 100644
---- a/pkgs/desktops/gnome-3/misc/geary/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+index 387f0ebdc446..57c7a93a5337 100644
+--- a/pkgs/desktops/gnome-3/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+@@ -3,11 +3,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "geary";
--  version = "3.34.1";
-+  version = "3.34.2";
+   pname = "file-roller";
+-  version = "3.32.3";
++  version = "3.32.4";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1bx57g8199pcqh1p90dlnca2g1kpyrifr6g8m1rdjmpm2a1r993v";
-+    sha256 = "1a6j70pzr57ga7m4nypqdkqwlzk2dablpz93yaympgrlqpf5zkvm";
+     url = "mirror://gnome/sources/file-roller/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0ap2hxvjljh4p6wsd9ikh2my3vsxp9r2nvjxxj3v87nwfyw1y4dy";
++    sha256 = "05s046br4fcli1d3wngh4jmwi0aikpfkl1px1cahskj4rfzjqfqv";
    };
  
-   nativeBuildInputs = [
+   LANG = "en_US.UTF-8"; # postinstall.py
