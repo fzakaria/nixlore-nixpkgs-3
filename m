@@ -1,26 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gh: fix authentication
-Date: Thu, 20 Feb 2020 06:53:59 +0000
-Message-ID: <80604.rc381812488@nixpkgs.nixlore.dev>
-In-Reply-To: <80604.patch.ea6df470e77a@nixpkgs.nixlore.dev>
-References: <80604@nixpkgs.nixlore.dev> <80604.patch.ea6df470e77a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jruby: 9.2.9.0 -> 9.2.10.0
+Date: Thu, 20 Feb 2020 06:55:42 +0000
+Message-ID: <80600.r361667512@nixpkgs.nixlore.dev>
+In-Reply-To: <80600@nixpkgs.nixlore.dev>
+References: <80600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80604#discussion_r381812488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80600#pullrequestreview-361667512
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-> @@ -27,6 +27,16 @@ buildGoModule rec {
->      done
->    '';
->  
-> +  # should be in the next release
-> +  # https://github.com/cli/cli/issues/401#issuecomment-586918622
-> +  # https://github.com/cli/cli/issues/401#issuecomment-588261787
+Approved.
 
-copy pasta error
-```suggestion
+LGTM
+executables show usage
+
 ```
+[3 built, 2 copied (104.0 MiB), 27.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80600
+1 package built:
+jruby
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
