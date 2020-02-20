@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dum: cleaning
-Date: Thu, 20 Feb 2020 08:14:06 +0000
-Message-ID: <80606.c588737428@nixpkgs.nixlore.dev>
-In-Reply-To: <80606@nixpkgs.nixlore.dev>
-References: <80606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.12 -> 1.13
+Date: Thu, 20 Feb 2020 08:19:32 +0000
+Message-ID: <80569.r361703539@nixpkgs.nixlore.dev>
+In-Reply-To: <80569@nixpkgs.nixlore.dev>
+References: <80569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80606#issuecomment-588737428
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80569#pullrequestreview-361703539
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Should be fixed now.
+Approved.
+
+Diff looks good.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
