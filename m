@@ -1,15 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ephemeral: 6.2.0 -> 6.2.1
-Date: Thu, 20 Feb 2020 21:52:32 +0000
-Message-ID: <80502.c589340257@nixpkgs.nixlore.dev>
-In-Reply-To: <80502@nixpkgs.nixlore.dev>
-References: <80502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
+Date: Thu, 20 Feb 2020 21:54:17 +0000
+Message-ID: <80552.c589343352@nixpkgs.nixlore.dev>
+In-Reply-To: <80552@nixpkgs.nixlore.dev>
+References: <80552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80502#issuecomment-589340257
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#issuecomment-589343352
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 2ae55e765bb90b0083f4c667278e2693297b4d02
+> is the hypothesis bump really necessary? It essentially rebuilds all of python packges (it's a dependency of pytest, which is used heavily)
+
+Depends if this is true: https://github.com/astropy/pytest-astropy/blob/master/setup.cfg#L41
+I didn't try to patch it to accept an older version.
