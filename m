@@ -1,23 +1,21 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Twitch-Chat-Downloader: init with dependencies
-Date: Thu, 20 Feb 2020 05:08:30 +0000
-Message-ID: <71166.rc381759359@nixpkgs.nixlore.dev>
-In-Reply-To: <71166.rc380416126@nixpkgs.nixlore.dev>
-References: <71166@nixpkgs.nixlore.dev> <71166.rc380416126@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2020 05:10:25 +0000
+Message-ID: <71166.c588612745@nixpkgs.nixlore.dev>
+In-Reply-To: <71166@nixpkgs.nixlore.dev>
+References: <71166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#discussion_r381759359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#issuecomment-588612745
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1213,7 +1213,7 @@ in {
->  
->    rq = callPackage ../development/python-modules/rq { };
->  
-> -  rx = callPackage ../development/python-modules/rx { };
-> +  rx = disabledIf (! pythonAtLeast "3.6") (callPackage ../development/python-modules/rx { });
+> > not sure if it shows on your UI, but on main there's a arrow to the right which I can expand and dismiss.
+> 
+> I think I see the "v" arrow you're talking about. When I click it, a panel opens with the text "FRidh requested changes" and a "..." button. Clicking the "..." button shows a menu with one option: "See review". From there, I don't see any button labelled "dismiss".
 
-the disabledIf works anywhere, but the disabled attr is special to python packages. It's common to have interpreter specific disables, so it's more likely to be commonly used in python
+![Selection_009](https://user-images.githubusercontent.com/7673602/74902865-346ee180-535c-11ea-80de-859d641cf9b7.png)
+
+this is what mine looks like
