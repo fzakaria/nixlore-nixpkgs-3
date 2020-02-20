@@ -1,35 +1,69 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ft2-clone: init at 1.09
-Date: Thu, 20 Feb 2020 08:40:22 +0000
-Message-ID: <80612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ft2-clone: init at 1.09
+Date: Thu, 20 Feb 2020 08:40:23 +0000
+Message-ID: <80612.patch.b4b6ac44f491@nixpkgs.nixlore.dev>
+In-Reply-To: <80612@nixpkgs.nixlore.dev>
+References: <80612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80612/commits/b4b6ac44f491d872c97b8566beade603b8434fe7
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/ft2-clone/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/audio/ft2-clone/default.nix
 
-If you review/merge this pr, please take a look at #80611 too (it's mostly the same)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/80612
-base-commit: 8cf6d496bc5d17d175a69b71df34debd0d68d935
+diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
+new file mode 100644
+index 000000000000..5bebf1c667c3
+--- /dev/null
++++ b/pkgs/applications/audio/ft2-clone/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, alsaLib
++, SDL2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ft2-clone";
++  version = "1.09";
++
++  src = fetchFromGitHub {
++    owner = "8bitbubsy";
++    repo = "ft2-clone";
++    rev = "v${version}";
++    sha256 = "18my7fywaf66rq8phsly8lglxzpglran8rj27fvwgpni8098ic7d";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ SDL2 ] ++ stdenv.lib.optional stdenv.isLinux alsaLib;
++
++  meta = with stdenv.lib; {
++    description = "A highly accurate clone of the classic Fasttracker II software for MS-DOS";
++    homepage = "https://16-bits.org/ft2.php";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a045db5e411b..c201d7d0678b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19031,6 +19031,8 @@ in
+ 
+   fsv = callPackage ../applications/misc/fsv { };
+ 
++  ft2-clone = callPackage ../applications/audio/ft2-clone { };
++
+   fvwm = callPackage ../applications/window-managers/fvwm { };
+ 
+   ganttproject-bin = callPackage ../applications/misc/ganttproject-bin { };
