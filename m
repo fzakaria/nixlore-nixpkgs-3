@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra: nixos/release-20.03 and unstable fails to evaluate
-Date: Thu, 20 Feb 2020 21:44:22 +0000
-Message-ID: <79907.c589333832@nixpkgs.nixlore.dev>
-In-Reply-To: <79907@nixpkgs.nixlore.dev>
-References: <79907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 0.84.0 -> 0.85.0
+Date: Thu, 20 Feb 2020 23:29:56 +0000
+Message-ID: <79997.merged.1582241396@nixpkgs.nixlore.dev>
+In-Reply-To: <79997@nixpkgs.nixlore.dev>
+References: <79997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79907#issuecomment-589333832
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79997
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-20-03-beta/5935/7
+Merged into staging as f43ec582d4fd7fe192fa008134481f4ffa2eaf11.
