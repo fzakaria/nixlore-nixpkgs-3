@@ -1,51 +1,35 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plan9port: wrap ALL linker flags
-Date: Thu, 20 Feb 2020 04:15:53 +0000
-Message-ID: <80603.patch.7724ef793adc@nixpkgs.nixlore.dev>
-In-Reply-To: <80603@nixpkgs.nixlore.dev>
-References: <80603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.gh: fix authentication
+Date: Thu, 20 Feb 2020 04:50:15 +0000
+Message-ID: <80604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80603/commits/7724ef793adcfbbd9cd46f8836a3618687ee110d
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80604
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/plan9port/builder.sh | 20 +++-----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/plan9port/builder.sh b/pkgs/tools/system/plan9port/builder.sh
-index 57716614a13e..7750de700617 100644
---- a/pkgs/tools/system/plan9port/builder.sh
-+++ b/pkgs/tools/system/plan9port/builder.sh
-@@ -5,25 +5,11 @@ export PLAN9_TARGET=$PLAN9
- 
- plan9portLinkFlags()
- {
--    local -a linkFlags=()
-     eval set -- "$NIX_LDFLAGS"
--    while (( $# > 0 )); do
--        case "$1" in
--        -rpath|-macosx_version_min|-sdk_version)
--            linkFlags+=( "-Wl,$1,$2" )
--            shift 2
--            ;;
--        -no_uuid)
--            linkFlags+=( "-Wl,$1" )
--            shift
--            ;;
--        *)
--            linkFlags+=( "$1" )
--            shift
--            ;;
--        esac
-+    local flag
-+    for flag in "$@"; do
-+        printf ' -Wl,%s' "$flag"
-     done
--    echo "${linkFlags[*]}"
- }
- 
- configurePhase()
+Fixes an authentication issue with this package vs the official pre-compiled binary that had a different token applied during the build (and is now embedded in the source on master.)
+
+I didn't notice this when submitting the package as I initially tried the pre-complied package and re-used the correctly generated token.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80604
+base-commit: 4431542b8267143a5876f687ed429f5589cba5e5
