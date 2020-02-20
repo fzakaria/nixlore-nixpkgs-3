@@ -1,24 +1,40 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.notational-fzf-vim: patch plugin to fix missing runtime dependency
-Date: Thu, 20 Feb 2020 22:21:59 +0000
-Message-ID: <80657.rc382291267@nixpkgs.nixlore.dev>
-In-Reply-To: <80657.patch.976aa974354a@nixpkgs.nixlore.dev>
-References: <80657@nixpkgs.nixlore.dev> <80657.patch.976aa974354a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.09] weechat: 2.6 -> 2.7.1
+Date: Thu, 20 Feb 2020 22:23:25 +0000
+Message-ID: <80675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80657#discussion_r382291267
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80675
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -249,6 +252,10 @@ self: super: {
->    ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs(old: {
->      dependencies = with super; [ ultisnips ];
->    });
-> +  
-> +  notational-fzf-vim = super.notational-fzf-vim.overrideAttrs(old: {
-> +    dependencies = with super; [ ripgrep fzf fzf-vim ];
+Release notes:
 
-I would say `with self` instead as we want to use the last defined packages.
+irc: fix crash when receiving a malformed message 352 (who)
+irc: fix crash when a new message 005 is received with longer nick prefixes
+irc: fix crash when receiving a malformed message 324 (channel mode) (CVE-2020-8955)
+(cherry picked from commit 2d77fc3053400059d70feaa97b1980dd0daa6886)
+
+backport of #80672
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80675
+base-commit: 271528b9345c3e6ecbe3b456a92d1c1f768684a4
