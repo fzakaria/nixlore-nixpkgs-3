@@ -1,18 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update pykms to 20190611, adapt pykms service
-Date: Thu, 20 Feb 2020 13:14:13 +0000
-Message-ID: <80363.c589016311@nixpkgs.nixlore.dev>
-In-Reply-To: <80363@nixpkgs.nixlore.dev>
-References: <80363@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.03
+Date: Thu, 20 Feb 2020 13:14:51 +0000
+Message-ID: <80379.c589016606@nixpkgs.nixlore.dev>
+In-Reply-To: <80379@nixpkgs.nixlore.dev>
+References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80363#issuecomment-589016311
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589016606
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couple of things:
-
-1. You need to do `git cherry-pick -x [commit]` to get the reference
-2. We also need the nixos changes as the binary name has changed: 08f68313a47 and 81cd220c671
+`pytest-timeout` is a real Python module, we shouldn't modify it to behave differently. However, I don't think Nixpkgs tests should depend on it (putting timeouts on tests is pretty much asking for flakiness). Our packages however can depend on `pytest-timeout` mock. I don't think there are that many packages that depend on `pytest-timeout` however, so patching out its usages would work better.
