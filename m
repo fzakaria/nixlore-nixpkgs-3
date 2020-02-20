@@ -1,35 +1,38 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Lammps
-Date: Thu, 20 Feb 2020 08:53:25 +0000
-Message-ID: <80614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] LAMMPS: enable parallel building
+Date: Thu, 20 Feb 2020 08:53:26 +0000
+Message-ID: <80614.patch.6b77bc08fa82@nixpkgs.nixlore.dev>
+In-Reply-To: <80614@nixpkgs.nixlore.dev>
+References: <80614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80614/commits/6b77bc08fa8275b496d0d84ca6993b63df7e081e
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest stable release and make it compile with `cmake` instead of `gnumake`, as preferred by upstream.
-
-Split from https://github.com/NixOS/nixpkgs/pull/79771
-
-###### Things done
-Update, change build system and enable more modules. Didn't test the modules' functionality, just startup.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80614
-base-commit: 5f711b6b7e32f1109ffe50159bf55c47c848cce2
+ .../science/molecular-dynamics/lammps/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+index 234bbdab3158..8ce4c4e3b5cf 100644
+--- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+@@ -35,11 +35,13 @@ stdenv.mkDerivation rec {
+     for pack in ${stdenv.lib.concatStringsSep " " packages}; do make "yes-$pack" SHELL=$SHELL; done
+   '';
+ 
++  enableParallelBuilding = true;
++
+   # Must do manual build due to LAMMPS requiring a seperate build for
+   # the libraries and executable. Also non-typical make script
+   buildPhase = ''
+-    make mode=exe ${if withMPI then "mpi" else "serial"} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
+-    make mode=shlib ${if withMPI then "mpi" else "serial"} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
++    make mode=exe ${if withMPI then "mpi" else "serial"} ${if enableParallelBuilding then "-j" else ""} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
++    make mode=shlib ${if withMPI then "mpi" else "serial"} ${if enableParallelBuilding then "-j" else ""} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
+   '';
+ 
+   installPhase = ''
