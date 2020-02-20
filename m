@@ -1,29 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
-Date: Thu, 20 Feb 2020 04:46:41 +0000
-Message-ID: <80262.rc381748390@nixpkgs.nixlore.dev>
-In-Reply-To: <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
-References: <80262@nixpkgs.nixlore.dev> <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2020 04:50:19 +0000
+Message-ID: <80262.r361630242@nixpkgs.nixlore.dev>
+In-Reply-To: <80262@nixpkgs.nixlore.dev>
+References: <80262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#discussion_r381748390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#pullrequestreview-361630242
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -114,24 +114,48 @@ stdenv.mkDerivation (filteredArgs // {
-> [...]
-> +  '' + (args.postUnpack or "");
-> +
-> +  # After unpacking and applying patches, check that the Cargo.lock matches our
-> +  # src package. Note that we do this after the patchPhase, because the
-> +  # patchPhase may create the Cargo.lock if upstream has not shipped one.
-> +  postPatch = (args.postPatch or "") + stdenv.lib.optionalString validateCargoDeps ''
-> +    (
-> +      cd ..
-
-You can’t assume you only need to go up one level (see crosvm for a counter-example).
-
-But since this is now in post-patch, you’ll already be in $sourceRoot, so couldn’t you just always use Cargo.lock?
+Changes requested.
