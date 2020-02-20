@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.braintree: 3.58.0 -> 3.59.0
-Date: Thu, 20 Feb 2020 19:01:21 +0000
-Message-ID: <80660.patch.436a6784b0f9@nixpkgs.nixlore.dev>
-In-Reply-To: <80660@nixpkgs.nixlore.dev>
-References: <80660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r20.03] kdepim-runtime: Remove obsolete patch to fix compilation
+Date: Thu, 20 Feb 2020 19:11:33 +0000
+Message-ID: <80661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80660/commits/436a6784b0f9e7260077a7579b92bbc6ad2d99e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80661
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/braintree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The facebook plugin is currently disabled by upstream.
 
-diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-index b96e0b7874a6..db5ed5410e3e 100644
---- a/pkgs/development/python-modules/braintree/default.nix
-+++ b/pkgs/development/python-modules/braintree/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "braintree";
--  version = "3.58.0";
-+  version = "3.59.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0n8k9m3kifj34rzi2a3jgjsik91w8z32xaaxcmvqs7x8m5m3kjj4";
-+    sha256 = "08g8qlnsp9wd2zbf6x3npp1425g7ih4lyljzvybd3vazsbqlw4yq";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+(cherry picked from commit f2c564b1242a6ba7c4d0c2f37b03de5b4d63c853)
+
+###### Motivation for this change
+
+ZHF: #80379, original PR: #79908
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80661
+base-commit: 3303392c08784893afdf63d345fb315928eeff23
