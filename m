@@ -1,39 +1,37 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] gnome3.mutter: 3.34.3 -> 3.34.4
-Date: Thu, 20 Feb 2020 02:01:48 +0000
-Message-ID: <80589.patch.dbe2a7825c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] epiphany: 3.34.3.1 -> 3.34.4
+Date: Thu, 20 Feb 2020 02:01:49 +0000
+Message-ID: <80589.patch.51419ea15921@nixpkgs.nixlore.dev>
 In-Reply-To: <80589@nixpkgs.nixlore.dev>
 References: <80589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/dbe2a7825c5340e27219b499014468b5cfb9f362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/51419ea15921325c734c342e15cbda51153b5fb0
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25f5825b0aa5fd59f54d7ee7e80831a2eb815e99)
+(cherry picked from commit 86cd4d110f9f92cc5bc906116e04ef26082aff7e)
 ---
- pkgs/desktops/gnome-3/core/mutter/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/epiphany/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 642a825d5396..8ed00edf6c54 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -42,13 +42,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+index 46f0f4191dff..be917b64452c 100644
+--- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+@@ -34,11 +34,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "3.34.3";
+   pname = "epiphany";
+-  version = "3.34.3.1";
 +  version = "3.34.4";
  
-   outputs = [ "out" "dev" "man" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "12aaxmclg3aw7qkk3pzpw8f5vrk0cxwprdrjnx9bjpf31gfpvxfd";
-+    sha256 = "18hbw98p4h3d4qz57415smwmfg72s9a0nk8mb04ds1gn2lsm2d01";
+     url = "mirror://gnome/sources/epiphany/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0vga9bqcv792ivnlw6pbfz17zn0nh6wq01rp60c4px08l7xpkr00";
++    sha256 = "13ar3s40cds1rplwbzx0fzigf120w0rydiv05r3k6zpc0zy91qb0";
    };
  
-   mesonFlags = [
+   # Tests need an X display
