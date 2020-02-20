@@ -1,29 +1,27 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: fix completions patch
-Date: Thu, 20 Feb 2020 15:19:22 +0000
-Message-ID: <80456.c589110891@nixpkgs.nixlore.dev>
-In-Reply-To: <80456@nixpkgs.nixlore.dev>
-References: <80456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
+Date: Thu, 20 Feb 2020 15:24:06 +0000
+Message-ID: <80552.rc382070077@nixpkgs.nixlore.dev>
+In-Reply-To: <80552.patch.83ed0773e640@nixpkgs.nixlore.dev>
+References: <80552@nixpkgs.nixlore.dev> <80552.patch.83ed0773e640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80456#issuecomment-589110891
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#discussion_r382070077
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure, but it seems fish installing does not work more.
+> diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
+> @@ -6,25 +6,27 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ astropy requests keyring beautifulsoup4 html5lib ];
+> +  propagatedBuildInputs = [ astropy requests keyring beautifulsoup4 html5lib numpy ];
+>  
+>    nativeBuildInputs = [ astropy-helpers ];
+>  
+> -  checkInputs = [ pytest pytest-astropy ];
+> +  checkInputs = [ pytest pytest-astropy pytest-astropy-header ];
 
-```
-unpacking sources
-unpacking source archive /nix/store/z08mbgrf14gvv13i1hcw8wwjicdgn3k2-fish-3.1.0/share/fish/tools/create_manpage_completions.py
-unpacking source archive /nix/store/z08mbgrf14gvv13i1hcw8wwjicdgn3k2-fish-3.1.0/share/fish/tools/deroff.py
-source root is .
-patching sources
-applying patch /nix/store/r2bsz0sgmxjsm7jvcpmc0z113wfvfnkj-fish_completion-generator.patch
-patching file create_manpage_completions.py
-Hunk #1 FAILED at 776.
-1 out of 1 hunk FAILED -- saving rejects to file create_manpage_completions.py.rej
-```
-
-That's the same edited file in this PR :thinking:
+`pytest-astropy` is a meta-package that installs all the dependencies used by astropy affiliated packages for testing. The latest version of `pytest-astropy` depends on `pytest-astropy-header`, but the version we have in `nixpkgs` is outdated. Instead of listing `pytest-astropy-header` here, it would be better to upgrade `pytest-astropy` in `nixpkgs`.
