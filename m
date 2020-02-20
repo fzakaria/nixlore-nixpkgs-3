@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] Backport `rls: add llvm to buildInputs`
-Date: Thu, 20 Feb 2020 17:07:33 +0000
-Message-ID: <80651.r362078599@nixpkgs.nixlore.dev>
-In-Reply-To: <80651@nixpkgs.nixlore.dev>
-References: <80651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 80.0.3987.106 -> 80.0.3987.116
+Date: Thu, 20 Feb 2020 17:08:50 +0000
+Message-ID: <80615.c589196706@nixpkgs.nixlore.dev>
+In-Reply-To: <80615@nixpkgs.nixlore.dev>
+References: <80615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80651#pullrequestreview-362078599
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80615#issuecomment-589196706
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-[2 built, 8 copied (3.4 MiB), 0.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80651
-1 package built:
-rls
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+`nixos/tests/chromium.nix` passed successfully (x86_64).
