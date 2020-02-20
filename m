@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 2.7 -> 2.7.1
-Date: Thu, 20 Feb 2020 22:27:29 +0000
-Message-ID: <80672.c589383099@nixpkgs.nixlore.dev>
-In-Reply-To: <80672@nixpkgs.nixlore.dev>
-References: <80672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: init at 1.7.0
+Date: Thu, 20 Feb 2020 22:28:00 +0000
+Message-ID: <80641.merged.1582237680@nixpkgs.nixlore.dev>
+In-Reply-To: <80641@nixpkgs.nixlore.dev>
+References: <80641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80672#issuecomment-589383099
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80641
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #80673 and #80675.
+Merged into master as 39fce027b8722487adcdef8d263671325dc38afc.
