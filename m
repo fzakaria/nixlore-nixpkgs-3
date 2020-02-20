@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: 0.9.0 -> 0.9.1, fix build
-Date: Thu, 20 Feb 2020 00:58:15 +0000
-Message-ID: <80417.c588555156@nixpkgs.nixlore.dev>
-In-Reply-To: <80417@nixpkgs.nixlore.dev>
-References: <80417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parity: 2.5.11 -> 2.7.2
+Date: Thu, 20 Feb 2020 01:01:40 +0000
+Message-ID: <80160.r361553593@nixpkgs.nixlore.dev>
+In-Reply-To: <80160@nixpkgs.nixlore.dev>
+References: <80160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80417#issuecomment-588555156
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80160#pullrequestreview-361553593
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 2fadc21e707dc65df2fd75c71a6d1e8d8aa091a5, 590c89b9fd115b6e6aab4a2d08c01286d198bbae.
+Approved.
+
+LGTM, thank you for your work!
+
+Reviewed-by: akru <akru@users.noreply.github.com>
