@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: 1.58.4 -> 1.58.5
-Date: Thu, 20 Feb 2020 05:38:53 +0000
-Message-ID: <80573.closed.1582177133@nixpkgs.nixlore.dev>
-In-Reply-To: <80573@nixpkgs.nixlore.dev>
-References: <80573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeorion: fix build fail
+Date: Thu, 20 Feb 2020 06:16:32 +0000
+Message-ID: <80566.c588629017@nixpkgs.nixlore.dev>
+In-Reply-To: <80566@nixpkgs.nixlore.dev>
+References: <80566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80573
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80566#issuecomment-588629017
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Must be something in your environment. I played the game for an hour (lost against AI :) ), saw no crash, no issues. Game quit without any errors when I wanted.
+
+I run it in nix-shell -p freeorion
