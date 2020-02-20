@@ -1,19 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Thu, 20 Feb 2020 21:42:58 +0000
-Message-ID: <80379.c589333217@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
+Date: Thu, 20 Feb 2020 21:43:16 +0000
+Message-ID: <80552.rc382274047@nixpkgs.nixlore.dev>
+In-Reply-To: <80552.rc382073910@nixpkgs.nixlore.dev>
+References: <80552@nixpkgs.nixlore.dev> <80552.rc382073910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589333217
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#discussion_r382274047
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look!
+> diff --git a/pkgs/development/python-modules/pytest-astropy-header/default.nix b/pkgs/development/python-modules/pytest-astropy-header/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    owner = "astropy";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "08ly4cqxyj409cf2a8asdby1c4vdkqv4r38l0hlx4qxjkg7wfm5q";
+> +  };
+> +
+> +  checkPhase = "pytest";
+> +  checkInputs = [ pytest numpy pytestcov codecov coverage astropy ];
 
- * [Eval 1571405 report](https://gist.github.com/samueldr/0982868a2b59bf9d0c21eff0627afdd7)
-
-(That eval doesn't include the aarch64 channel.)
+Done. Thanks.
