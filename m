@@ -1,12 +1,12 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ocamlPackages.ocaml_plugin: remove at 0.11.0
-Date: Thu, 20 Feb 2020 17:42:37 +0000
-Message-ID: <80654.patch.b893208c7374@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ocamlPackages.core_profiler: remove at 0.11.0
+Date: Thu, 20 Feb 2020 17:42:38 +0000
+Message-ID: <80654.patch.9a527441571b@nixpkgs.nixlore.dev>
 In-Reply-To: <80654@nixpkgs.nixlore.dev>
 References: <80654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80654/commits/b893208c737476bb41ecc04124c45915d1cc8cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80654/commits/9a527441571bda50fcc13c6f55cd367b2f2b5853
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 This package is broken with glibc ≥ 2.28
 ---
- pkgs/development/ocaml-modules/janestreet/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/ocaml-modules/janestreet/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
 diff --git a/pkgs/development/ocaml-modules/janestreet/default.nix b/pkgs/development/ocaml-modules/janestreet/default.nix
-index a8fff893d5c9..d3aaed012431 100644
+index d3aaed012431..ff93d65357a8 100644
 --- a/pkgs/development/ocaml-modules/janestreet/default.nix
 +++ b/pkgs/development/ocaml-modules/janestreet/default.nix
-@@ -565,14 +565,6 @@ rec {
-     meta.description = "Helpers for incremental operations on map like data structures";
+@@ -515,13 +515,6 @@ rec {
+     meta.description = "Micro-benchmarking library for OCaml";
    };
  
--  ocaml_plugin = janePackage {
--    pname = "ocaml_plugin";
--    hash = "0fal5j59qkbksg6ak1ngn92pcgg3f9gwfaglpxb7l6bck20kaigp";
--    buildInputs = [ ocamlbuild ];
--    propagatedBuildInputs = [ async ];
--    meta.description = "Automatically build and dynlink ocaml source files";
+-  core_profiler = janePackage {
+-    pname = "core_profiler";
+-    hash = "1kaaw3jp3qarbd9rgpjfb9md0dqblf2bxiqb245sqmx4c1346v1c";
+-    propagatedBuildInputs = [ core_extended ];
+-    meta.description = "Profiling library";
 -  };
 -
-   parsexp_io = janePackage {
-     pname = "parsexp_io";
-     hash = "0rhdl40jiirvv6fhgjk50n8wzs3jly5d8dyyyfgpjgl39mwkjjnb";
+   csvfields = janePackage {
+     pname = "csvfields";
+     hash = "10zw4fjlniivfdzzz79lnbvcjnhk5y16m1p8mn4xbs23n6mbix0f";
