@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitAndTools.gh: fix authentication
-Date: Thu, 20 Feb 2020 05:23:18 +0000
-Message-ID: <80604.rc381766710@nixpkgs.nixlore.dev>
-In-Reply-To: <80604.patch.ea6df470e77a@nixpkgs.nixlore.dev>
-References: <80604@nixpkgs.nixlore.dev> <80604.patch.ea6df470e77a@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2020 05:28:38 +0000
+Message-ID: <80604.rc381769319@nixpkgs.nixlore.dev>
+In-Reply-To: <80604.rc381766710@nixpkgs.nixlore.dev>
+References: <80604@nixpkgs.nixlore.dev> <80604.rc381766710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80604#discussion_r381766710
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80604#discussion_r381769319
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    )
 > +  ];
 
-are you using nixpkgs-fmt? This format is actually a bug
-```
-patches = [
-  (fetchpatch {
-    url = ...
-    sha256 = ...
-  })
-];
+Fixed.
