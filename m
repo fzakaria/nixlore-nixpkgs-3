@@ -1,15 +1,31 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Thu, 20 Feb 2020 17:30:19 +0000
-Message-ID: <80379.c589214199@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.googletrans: init at 2.4.0
+Date: Thu, 20 Feb 2020 17:31:01 +0000
+Message-ID: <80430.rc382149329@nixpkgs.nixlore.dev>
+In-Reply-To: <80430.patch.495300fe0b60@nixpkgs.nixlore.dev>
+References: <80430@nixpkgs.nixlore.dev> <80430.patch.495300fe0b60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589214199
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80430#discussion_r382149329
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer ok thanks, I got confused from all the cherry-picks from NeQuissimus https://github.com/NixOS/nixpkgs/commits/release-20.03 that it had to go trough them. Sorry for the noise, I guess hundreds of people will get notification :1st_place_medal:
+> diff --git a/pkgs/development/python-modules/googletrans/default.nix b/pkgs/development/python-modules/googletrans/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    requests
+> +  ];
+> +
+> +  checkInputs = [ pytest coveralls ];
+> +
+> +  checkPhase = ''
+
+```suggestion
+  # majority of tests just try to ping endpoint
+  doCheck = false;
+  checkPhase = ''
+```
