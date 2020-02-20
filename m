@@ -1,23 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x265: 3.2 -> 3.3
-Date: Thu, 20 Feb 2020 07:36:43 +0000
-Message-ID: <80405.rc381826180@nixpkgs.nixlore.dev>
-In-Reply-To: <80405.rc381144793@nixpkgs.nixlore.dev>
-References: <80405@nixpkgs.nixlore.dev> <80405.rc381144793@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2020 07:37:10 +0000
+Message-ID: <80405.c588685503@nixpkgs.nixlore.dev>
+In-Reply-To: <80405@nixpkgs.nixlore.dev>
+References: <80405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80405#discussion_r381826180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80405#issuecomment-588685503
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
-> @@ -1,7 +1,7 @@
->  { stdenv, fetchurl, fetchpatch, cmake, nasm, numactl
->  , numaSupport ? stdenv.hostPlatform.isLinux && (stdenv.hostPlatform.isx86 || stdenv.hostPlatform.isAarch64)  # Enabled by default on NUMA platforms
->  , debugSupport ? false # Run-time sanity checks (debugging)
-> -, highbitdepthSupport ? false # false=8bits per channel, true=10/12bits per channel
-> +, highbitdepthSupport ? true # false=8bits per channel, true=10/12bits per channel
-
-Sure, but do it in a separate commit. It's not needed for the update.
+cc @codyopel
