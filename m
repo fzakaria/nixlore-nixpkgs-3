@@ -1,35 +1,31 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.aiohttp: remove pytest-timeout check dependency
-Date: Thu, 20 Feb 2020 13:24:41 +0000
-Message-ID: <80632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.aiohttp: remove pytest-timeout check dependency
+Date: Thu, 20 Feb 2020 13:24:42 +0000
+Message-ID: <80632.patch.3eba456784ab@nixpkgs.nixlore.dev>
+In-Reply-To: <80632@nixpkgs.nixlore.dev>
+References: <80632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80632/commits/3eba456784ab48149be09bbb309735f2f7e6844a
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pytest-timeout` is kinda flaky, and as it turns out, `aiohttp` doesn't use it.
-
-This was initially done for ZHF, but, it kinda doesn't matter for that purpose? The build is currently passing on Hydra, because the flaky test is currently passing, and it would rather make sense to fix `pytest-timeout` for stable branches to minimize the changes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80632
-base-commit: 4af086aa94c192adaba1bbb75a85c387d3416856
+ pkgs/development/python-modules/aiohttp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 737d1eec3c21..304a2a362e97 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [
+-    pytestrunner pytest gunicorn pytest-timeout async_generator pytest_xdist
++    pytestrunner pytest gunicorn async_generator pytest_xdist
+     pytest-mock pytestcov trustme brotlipy freezegun
+   ];
+ 
