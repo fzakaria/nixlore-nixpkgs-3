@@ -1,17 +1,15 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
-Date: Thu, 20 Feb 2020 08:21:56 +0000
-Message-ID: <80552.c588748224@nixpkgs.nixlore.dev>
-In-Reply-To: <80552@nixpkgs.nixlore.dev>
-References: <80552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.pgocaml_ppx: init at 4.0
+Date: Thu, 20 Feb 2020 08:38:30 +0000
+Message-ID: <80547.c588770998@nixpkgs.nixlore.dev>
+In-Reply-To: <80547@nixpkgs.nixlore.dev>
+References: <80547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#issuecomment-588748224
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80547#issuecomment-588770998
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please checkout from github to get unit tests https://github.com/astropy/pytest-astropy-header/tree/master/tests, the sdist on pypi doesn't contain any:
-
-@jonringer: Done. Thanks.
+@GrahamcOfBorg build ocamlPackages.pgocaml_ppx
