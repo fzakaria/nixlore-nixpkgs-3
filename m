@@ -1,26 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r20.03] cargo-update: 1.5.2 -> 2.5.0
-Date: Thu, 20 Feb 2020 16:56:45 +0000
-Message-ID: <80637.r362070492@nixpkgs.nixlore.dev>
-In-Reply-To: <80637@nixpkgs.nixlore.dev>
-References: <80637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gh: fix authentication
+Date: Thu, 20 Feb 2020 17:06:20 +0000
+Message-ID: <80604.rc382135814@nixpkgs.nixlore.dev>
+In-Reply-To: <80604.rc381812488@nixpkgs.nixlore.dev>
+References: <80604@nixpkgs.nixlore.dev> <80604.rc381812488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80637#pullrequestreview-362070492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80604#discussion_r382135814
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+> @@ -27,6 +27,16 @@ buildGoModule rec {
+>      done
+>    '';
+>  
+> +  # should be in the next release
+> +  # https://github.com/cli/cli/issues/401#issuecomment-586918622
+> +  # https://github.com/cli/cli/issues/401#issuecomment-588261787
 
-LGTM
-
-```
-[4 built, 12 copied (889.8 MiB), 258.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80637
-1 package built:
-cargo-update
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+oh, the comments are different, didn't notice
