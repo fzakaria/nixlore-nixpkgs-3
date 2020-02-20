@@ -1,33 +1,43 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.gh: 0.5.5 -> 0.5.6
-Date: Thu, 20 Feb 2020 13:23:30 +0000
-Message-ID: <80631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gh: 0.5.5 -> 0.5.6
+Date: Thu, 20 Feb 2020 13:23:31 +0000
+Message-ID: <80631.patch.07067cdb5281@nixpkgs.nixlore.dev>
+In-Reply-To: <80631@nixpkgs.nixlore.dev>
+References: <80631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80631/commits/07067cdb528164859c9a5bee13ee93420841ac18
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/cli/cli/releases/tag/v0.5.6
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80631
-base-commit: 803d4e1a71de60d7936208bfb92267b259cbcf63
+ .../version-management/git-and-tools/gh/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 19f97e8994cf..fe3bca6c1899 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "gh";
+-  version = "0.5.5";
++  version = "0.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "0jmkcx95kngzylqhllg33s094rggpsrgky704z8v6j4969xgrfnc";
++    sha256 = "0bn7l1q1d85zg7za8bfz12wwz6ff17vwdsriazvhwia3a93g9ad0";
+   };
+ 
+-  modSha256 = "0ina3m2ixkkz2fws6ifwy34pmp6kn5s3j7w40alz6vmybn2smy1h";
++  modSha256 = "1qwcl74sg5az9vaivnvn7f40p72ilmkms5rp52sp5imfrql81lxf";
+ 
+   buildFlagsArray = [
+     "-ldflags=-X github.com/cli/cli/command.Version=${version}"
