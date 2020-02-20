@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 20.03 highlights
-Date: Thu, 20 Feb 2020 14:01:30 +0000
-Message-ID: <79180.c589050617@nixpkgs.nixlore.dev>
-In-Reply-To: <79180@nixpkgs.nixlore.dev>
-References: <79180@nixpkgs.nixlore.dev>
+Subject: Re: pysam build fails: cython uses wrong python version
+Date: Thu, 20 Feb 2020 15:26:10 +0000
+Message-ID: <79548.c589120703@nixpkgs.nixlore.dev>
+In-Reply-To: <79548@nixpkgs.nixlore.dev>
+References: <79548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79180#issuecomment-589050617
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79548#issuecomment-589120703
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some networkmanager bump during this cycle enabled WPA3-PSK (SAE) support.
+Seems like just patching for `import` isn't sufficient. Some of the SAM files used in `pysam` tests include invalid tags and other issues that appeared due to the header parsing strictness introduced in `samtools` `1.10.0`.
+
+Since these are all test failures due to incorrect test data, I'm instead disabling tests until these issues are fixed in a future release of `pysam`. There's more on this at: https://github.com/pysam-developers/pysam/pull/890
