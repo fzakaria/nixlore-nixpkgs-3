@@ -1,34 +1,52 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 80.0.3987.106 -> 80.0.3987.116
-Date: Thu, 20 Feb 2020 08:55:02 +0000
-Message-ID: <80615.patch.3e9d2f80a438@nixpkgs.nixlore.dev>
-In-Reply-To: <80615@nixpkgs.nixlore.dev>
-References: <80615@nixpkgs.nixlore.dev>
+Subject: Xcode installation instructions don't work
+Date: Thu, 20 Feb 2020 09:02:17 +0000
+Message-ID: <80616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80615/commits/3e9d2f80a43858713584847ffbe0e7ee438036d1
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80616
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+When building on darwin and encountering a Xcode dependency, nixpkgs will suggest to install Xcode 8.2. Following the instructions does not seem to yield the expected hash though.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index bfc4fd028404..9e5c2e4f7995 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -11,8 +11,8 @@
-     version = "81.0.4044.17";
-   };
-   stable = {
--    sha256 = "10myihiyrgnm0ly41k4h8ayl3vv3cpshs3pshpqaba0l8i5r5b9f";
--    sha256bin64 = "0pd4ygmyinaq22lmaqjqi1gs3svnb863mkhcf85dzm1354iz1g9k";
--    version = "80.0.3987.106";
-+    sha256 = "00c9czjyk1h3i40lvmh2rshp1mq7pcxwsfh1qrq22w8ba6ydkib5";
-+    sha256bin64 = "0sydv69hnssbvkrl1zc3qpb1czmfxv9kq6qs9gdiy2i3zskfvhkx";
-+    version = "80.0.3987.116";
-   };
- }
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Build something on darwin that requires Xcode
+2. follow the provided instructions
+```
+***
+Unfortunately, we cannot download Xcode.app automatically.
+Please go to https://developer.apple.com/services-account/download?path=/Developer_Tools/Xcode_8.2/Xcode_8.2.xip
+to download it yourself, and add it to the Nix store by running the following commands.
+Note: download (~ 5GB), extraction and storing of Xcode will take a while
+
+open -W Xcode_8.2.xip
+rm -rf Xcode_8.2.xip
+
+nix-store --add-fixed --recursive sha256 Xcode.app
+rm -rf Xcode.app
+
+***
+```
+3. build again
+4. be promted with the same instructions.
+
+**Expected behavior**
+to have the build continue.
+
+Additional info:
+```
+$ open -W Xcode_8.2.xip 
+$ nix-store --add-fixed --recursive sha256 Xcode.app                                                      
+warning: dumping very large path (> 256 MiB); this may run out of memory
+/nix/store/pdsw56avjwjqdj0q9dz6lfvzikc69j18-Xcode.app
+$ nix-hash --type sha256 --type sha256 --base32 Xcode.app         
+1lp3c2fna09f7qmp0y6pcc8vfh8p0mk1pwii1l043qxb92wpi7zc
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80616
