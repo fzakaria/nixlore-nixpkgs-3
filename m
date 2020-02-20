@@ -1,37 +1,61 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r20.03] Backport tigervnc fix
-Date: Thu, 20 Feb 2020 13:36:58 +0000
-Message-ID: <80633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tigervnc: fix compatibility with xorgserver 1.20.7
+Date: Thu, 20 Feb 2020 13:36:59 +0000
+Message-ID: <80633.patch.6aa631a0e52b@nixpkgs.nixlore.dev>
+In-Reply-To: <80633@nixpkgs.nixlore.dev>
+References: <80633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80633/commits/6aa631a0e52bc54beecc5e180c2bf8acd50d634e
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit f216b03d5b01490aadc54e5e9d5e3cb607816262)
-
-###### Motivation for this change
-
-ZHF: #80379
-
-Original pull request I think is #78996, but it's not accessible for me (?). I can mouse over the pull request number however and learn the patch came from https://build.opensuse.org/package/view_file/X11:XOrg/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80633
-base-commit: f81b7f493464acdb1764374280ff1481938d1a9f
+ pkgs/tools/admin/tigervnc/default.nix         |  2 ++
+ ...org-server-1.20.7-ddxInputThreadInit.patch | 21 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
+
+diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
+index 1c2243d04f11..9f105a7d5d55 100644
+--- a/pkgs/tools/admin/tigervnc/default.nix
++++ b/pkgs/tools/admin/tigervnc/default.nix
+@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
+ 
+   inherit fontDirectories;
+ 
++  patches = [ ./u_xorg-server-1.20.7-ddxInputThreadInit.patch ];
++
+   postPatch = ''
+     sed -i -e '/^\$cmd \.= " -pn";/a$cmd .= " -xkbdir ${xkeyboard_config}/etc/X11/xkb";' unix/vncserver
+     fontPath=
+diff --git a/pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch b/pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
+new file mode 100644
+index 000000000000..c18f4bf213f2
+--- /dev/null
++++ b/pkgs/tools/admin/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
+@@ -0,0 +1,21 @@
++Origin: https://build.opensuse.org/package/view_file/X11:XOrg/tigervnc/u_xorg-server-1.20.7-ddxInputThreadInit.patch
++diff -u -p -r tigervnc-1.10.0.old/unix/xserver/hw/vnc/xvnc.c tigervnc-1.10.0/unix/xserver/hw/vnc/xvnc.c
++--- tigervnc-1.10.0.old/unix/xserver/hw/vnc/xvnc.c	2020-01-15 11:19:19.486731848 +0000
+++++ tigervnc-1.10.0/unix/xserver/hw/vnc/xvnc.c	2020-01-15 11:37:33.275445409 +0000
++@@ -295,6 +295,15 @@ void ddxBeforeReset(void)
++ }
++ #endif
++ 
+++#if INPUTTHREAD
+++/** This function is called in Xserver/os/inputthread.c when starting
+++    the input thread. */
+++void
+++ddxInputThreadInit(void)
+++{
+++}
+++#endif
+++
++ void ddxUseMsg(void)
++ {
++     vncPrintBanner();
++
