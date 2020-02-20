@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fatpat" <fatpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: 3.2 -> 3.3
-Date: Thu, 20 Feb 2020 07:37:10 +0000
-Message-ID: <80405.c588685503@nixpkgs.nixlore.dev>
-In-Reply-To: <80405@nixpkgs.nixlore.dev>
-References: <80405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 8.1p1 -> 8.2p1
+Date: Thu, 20 Feb 2020 07:41:38 +0000
+Message-ID: <80196.c588691859@nixpkgs.nixlore.dev>
+In-Reply-To: <80196@nixpkgs.nixlore.dev>
+References: <80196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80405#issuecomment-588685503
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196#issuecomment-588691859
+X-GitHub-Login: fatpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @codyopel
+tested with fido2 and a titan security key, works like a charm :+1:
