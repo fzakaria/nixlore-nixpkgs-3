@@ -1,34 +1,15 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: Correct xdg-open behavior
-Date: Thu, 20 Feb 2020 13:14:56 +0000
-Message-ID: <80630.patch.236a83ad1da5@nixpkgs.nixlore.dev>
-In-Reply-To: <80630@nixpkgs.nixlore.dev>
-References: <80630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptfdisk: 1.0.4 -> 1.0.5
+Date: Thu, 20 Feb 2020 13:16:02 +0000
+Message-ID: <80597.merged.1582204562@nixpkgs.nixlore.dev>
+In-Reply-To: <80597@nixpkgs.nixlore.dev>
+References: <80597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80630/commits/236a83ad1da5a21bb172542a79ce895ea7e4830e
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80597
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a905deb826ecece24a738f8ad30cfb0ec71ca7bc)
----
- pkgs/applications/misc/alacritty/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 7d4f0614d8bc..fc18a353afa4 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -78,6 +78,10 @@ in buildRustPackage rec {
-     ++ lib.optionals stdenv.isDarwin [ AppKit CoreGraphics CoreServices CoreText Foundation OpenGL ];
- 
-   outputs = [ "out" "terminfo" ];
-+  postPatch = ''
-+    substituteInPlace alacritty/src/config/mouse.rs \
-+      --replace xdg-open ${xdg_utils}/bin/xdg-open
-+  '';
- 
-   postBuild = lib.optionalString stdenv.isDarwin "make app";
- 
+Merged into staging as df4d12626e78875e4df369132f2ebcdfeeae97da.
