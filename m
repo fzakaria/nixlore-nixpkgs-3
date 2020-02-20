@@ -1,24 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gh: fix authentication
-Date: Thu, 20 Feb 2020 17:06:20 +0000
-Message-ID: <80604.rc382135814@nixpkgs.nixlore.dev>
-In-Reply-To: <80604.rc381812488@nixpkgs.nixlore.dev>
-References: <80604@nixpkgs.nixlore.dev> <80604.rc381812488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] Backport `rls: add llvm to buildInputs`
+Date: Thu, 20 Feb 2020 17:07:33 +0000
+Message-ID: <80651.r362078599@nixpkgs.nixlore.dev>
+In-Reply-To: <80651@nixpkgs.nixlore.dev>
+References: <80651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80604#discussion_r382135814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80651#pullrequestreview-362078599
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-> @@ -27,6 +27,16 @@ buildGoModule rec {
->      done
->    '';
->  
-> +  # should be in the next release
-> +  # https://github.com/cli/cli/issues/401#issuecomment-586918622
-> +  # https://github.com/cli/cli/issues/401#issuecomment-588261787
+Approved.
 
-oh, the comments are different, didn't notice
+LGTM
+
+```
+[2 built, 8 copied (3.4 MiB), 0.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80651
+1 package built:
+rls
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
