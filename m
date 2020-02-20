@@ -1,37 +1,57 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.ckcc-protocol: 0.8.0 -> 1.0.0
-Date: Thu, 20 Feb 2020 21:56:40 +0000
-Message-ID: <80670.patch.261d796ae269@nixpkgs.nixlore.dev>
-In-Reply-To: <80670@nixpkgs.nixlore.dev>
-References: <80670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: Fix ETag patch to ignore realpath(3) error
+Date: Thu, 20 Feb 2020 22:12:38 +0000
+Message-ID: <80671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80670/commits/261d796ae269cc9d6a67c1f1cfaf6c2b4ca250d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80671
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ckcc-protocol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+While our ETag patch works pretty fine if it comes to serving data off store paths, it unfortunately broke something that might be a bit more common, namely when using regexes to extract path components of location directives for example.
 
-diff --git a/pkgs/development/python-modules/ckcc-protocol/default.nix b/pkgs/development/python-modules/ckcc-protocol/default.nix
-index 599f91f2d070..f1136851f8a8 100644
---- a/pkgs/development/python-modules/ckcc-protocol/default.nix
-+++ b/pkgs/development/python-modules/ckcc-protocol/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "ckcc-protocol";
--  version = "0.8.0";
-+  version = "1.0.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1mbs9l8qycy50j5lq6az7l5d8i40nb0vmlyhcyax298qp6c1r1gh";
-+    sha256 = "1glws7z7kk9qyl1j4446hb6vv3l4s5xca40zb4fzhsh6chm76h11";
-   };
- 
-   checkInputs = [
+Recently, @devhell has reported a bug with a nginx location directive like this:
+
+```nginx
+location ~^/\~([a-z0-9_]+)(/.*)?$" {
+  alias /home/$1/public_html$2;
+}
+```
+
+While this might look harmless at first glance, it does however cause issues with our ETag patch. The alias directive gets broken up by nginx like this:
+
+```
+*2 http script copy: "/home/"
+*2 http script capture: "foo"
+*2 http script copy: "/public_html/"
+*2 http script capture: "bar.txt"
+```
+
+In our patch however, we use `realpath(3)` to get the canonicalised path from `ngx_http_core_loc_conf_s.root`, which returns the *configured* value from the root or alias directive. So in the example above, `realpath(3)` boils down to the following syscalls:
+
+```strace
+lstat("/home", {st_mode=S_IFDIR|0755, st_size=4096, ...}) = 0
+lstat("/home/$1", 0x7ffd08da6f60) = -1 ENOENT (No such file or directory)
+```
+
+During my [review](https://github.com/NixOS/nixpkgs/pull/48337) of the initial patch, I didn't actually notice that what we're doing here is returning `NGX_ERROR` if the `realpath(3)` call fails, which in turn causes an HTTP 500 error.
+
+Since our patch actually made the canonicalisation (and thus additional syscalls) necessary, we really shouldn't introduce an additional error, so let's - at least for now - silently skip return value if `realpath(3)` has failed.
+
+However since we're using the unaltered root from the config we have another issue, consider a root like `/nix/store/...-abcde/$1`:
+
+Calling realpath(3) on this path will fail (except if there's a file called `$1` of course), so even this fix is not enough because it results in the `ETag` not being set to the store path hash.
+
+While this is very ugly and we should fix this very soon, it's not as serious as getting HTTP 500 errors for serving static files.
+
+I added a small NixOS VM test, which uses the example above as a regression test.
+
+It seems that my memory is failing me these days, since apparently I **knew** about this issue, since when digging for existing issues in nixpkgs I found [this](https://github.com/NixOS/nixpkgs/pull/66532) similar pull request which I even reviewed :man_facepalming:
+
+However, since the comments weren't addressed and the author hasn't responded to the pull request, I decided to open a follow-up pull request.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80671
+base-commit: 143a1305eb37efe92a0283171b18baa3a5b62df0
