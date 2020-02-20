@@ -1,15 +1,27 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "mothsART" <mothsART@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeorion: 0.4.8 -> 0.4.9
-Date: Wed, 19 Feb 2020 20:33:21 +0000
-Message-ID: <79805.c588435634@nixpkgs.nixlore.dev>
-In-Reply-To: <79805@nixpkgs.nixlore.dev>
-References: <79805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawing: init at 0.4.10
+Date: Thu, 20 Feb 2020 00:09:55 +0000
+Message-ID: <79876.rc381619912@nixpkgs.nixlore.dev>
+In-Reply-To: <79876.rc379946949@nixpkgs.nixlore.dev>
+References: <79876@nixpkgs.nixlore.dev> <79876.rc379946949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79805#issuecomment-588435634
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79876#discussion_r381619912
+X-GitHub-Login: mothsART
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It needs boost168.
+> diff --git a/pkgs/applications/graphics/drawing/default.nix b/pkgs/applications/graphics/drawing/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "drawing";
+> +  version = "0.4.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "maoschanz";
+> +    repo = "${pname}";
+
+indeed, much cleaner : done
