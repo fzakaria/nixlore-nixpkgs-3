@@ -1,59 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.dum: cleaning
-Date: Thu, 20 Feb 2020 05:16:48 +0000
-Message-ID: <80606.patch.09429773c117@nixpkgs.nixlore.dev>
-In-Reply-To: <80606@nixpkgs.nixlore.dev>
-References: <80606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gh: fix authentication
+Date: Thu, 20 Feb 2020 05:23:18 +0000
+Message-ID: <80604.rc381766710@nixpkgs.nixlore.dev>
+In-Reply-To: <80604.patch.ea6df470e77a@nixpkgs.nixlore.dev>
+References: <80604@nixpkgs.nixlore.dev> <80604.patch.ea6df470e77a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80606/commits/09429773c1178dd42fc2c0879954df134da27a98
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80604#discussion_r381766710
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Propagate the `easy-format` dependency.
+> diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+> @@ -27,6 +27,18 @@ buildGoModule rec {
+> [...]
+> +  patches = [
+> +    (
+> +      fetchpatch {
+> +        url = "https://github.com/cli/cli/commit/213f4a5333c21020da030012979bd326a34fb28c.patch";
+> +        sha256 = "0sp52khbbq8cfxgqs77qzxrmi7zwb12dnqps5z8sk063y30i97zp";
+> +      }
+> +    )
+> +  ];
 
-Fix build with OCaml ≥ 4.09.
----
- pkgs/development/ocaml-modules/dum/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/dum/default.nix b/pkgs/development/ocaml-modules/dum/default.nix
-index 37c00f6b31e9..5e5199c26905 100644
---- a/pkgs/development/ocaml-modules/dum/default.nix
-+++ b/pkgs/development/ocaml-modules/dum/default.nix
-@@ -1,25 +1,24 @@
--{ lib, fetchFromGitHub, buildOcaml, ocaml
-+{ stdenv, fetchFromGitHub, ocaml, findlib
- , easy-format
- }:
- 
--buildOcaml rec {
--  name = "dum";
-+stdenv.mkDerivation rec {
-+  name = "ocaml${ocaml.version}-dum-${version}";
-   version = "1.0.1";
- 
--  minimumOCamlVersion = "4.06";
--
-   src = fetchFromGitHub {
-     owner = "mjambon";
--    repo = name;
-+    repo = "dum";
-     rev = "v${version}";
-     sha256 = "0yrxl97szjc0s2ghngs346x3y0xszx2chidgzxk93frjjpsr1mlr";
-   };
- 
--  buildInputs = [ easy-format ];
-+  buildInputs = [ ocaml findlib ];
-+  propagatedBuildInputs = [ easy-format ];
- 
--  doCheck = true;
-+  createFindlibDestdir = true;
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     homepage = https://github.com/mjambon/dum;
-     description = "Inspect the runtime representation of arbitrary OCaml values";
-     license = licenses.lgpl21Plus;
+are you using nixpkgs-fmt? This format is actually a bug
+```
+patches = [
+  (fetchpatch {
+    url = ...
+    sha256 = ...
+  })
+];
