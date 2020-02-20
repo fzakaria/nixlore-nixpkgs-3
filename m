@@ -1,105 +1,161 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasma-workspace: plasmashell crashing at display layout change or resume
-Date: Thu, 20 Feb 2020 00:17:16 +0000
-Message-ID: <80581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nixpkgs: add override/merging capabilities from the module system to the `nixpkgs.config` option
+Date: Thu, 20 Feb 2020 00:25:56 +0000
+Message-ID: <80582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80581
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80582
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-This is (at least one of) the reason(s) behind #80550.
-Attaching a new screen to my laptop, triggering the expansion of the workspace to a second display, makes plasmashell crash. The same or something similar happens at resuming from standby.
+The `nixpkgs.config`[1] option is just a plain attribute-set that is directly
+passed to `<nixpkgs/pkgs/top-level/default.nix>`. This has the following
+drawbacks:
 
-This is the log output of plasmashell:
-```
-trying to show an empty dialog
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-Both point size and pixel size set. Using pixel size.
-trying to show an empty dialog
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-file:///nix/store/2jn24abf614jnrqh2744jhmsc5kh64vl-plasma-desktop-5.16.5/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/FolderItemDelegate.qml:302:17: QML QQuickText: Binding loop detected for property "width"
-QQuickItem::stackAfter: Cannot stack StatusNotifierItem_QMLTYPE_333(0x75ab070, parent=0x3f0ce40, geometry=0,0 0x0) after StatusNotifierItem_QMLTYPE_333(0x69c46b0), which must be a sibling
-KCrash: Attempting to start /nix/store/mxhd4fsbp2z52fajsvp0k21bsm98qwqq-plasma-workspace-5.16.5/bin/.plasmashell-wrapped from kdeinit
-sock_file=/run/user/1000/kdeinit5__0
-KCrash: Application '.plasmashell-wrapped' crashing...
+* Missing override/merging capabilities: you can't use module-system features
+  like `mkOverride`/`mkOrder`/`mkIf`/etc.
 
-[1]  + 13491 segmentation fault (core dumped)  plasmashell
-```
-That's the backtrace from the coredump:
-```backtrace
-Core was generated by `/run/current-system/sw/bin/plasmashell'.
-Program terminated with signal SIGSEGV, Segmentation fault.
-#0  0x00007fc9a5a93be0 in raise () from /nix/store/wx1vk75bpdr65g6xwxbj4rw0pk04v5j3-glibc-2.27/lib/libc.so.6
-[Current thread is 1 (Thread 0x7fc9a2557440 (LWP 13491))]
-(gdb) bt 
-#0  0x00007fc9a5a93be0 in raise () from /nix/store/wx1vk75bpdr65g6xwxbj4rw0pk04v5j3-glibc-2.27/lib/libc.so.6
-#1  0x00007fc9a7aa4cbc in KCrash::defaultCrashHandler(int) () from /nix/store/93kmr5s1kjbna916xiws5yv3hmqxd6pg-kcrash-5.61.0/lib/libKF5Crash.so.5
-#2  <signal handler called>
-#3  0x0000000000000000 in ?? ()
-#4  0x00007fc9a7fc63ec in ?? () from /nix/store/hqwgzd0iyqgndglngrgf128jyl0yfmw5-qtdeclarative-5.12.3/lib/libQt5Qml.so.5
-#5  0x00007fc9a80ca33a in QV4::Runtime::method_callPropertyLookup(QV4::ExecutionEngine*, QV4::Value*, unsigned int, QV4::Value*, int) ()
-   from /nix/store/hqwgzd0iyqgndglngrgf128jyl0yfmw5-qtdeclarative-5.12.3/lib/libQt5Qml.so.5
-#6  0x00007fc968ab4af9 in ?? ()
-#7  0x0000000000000000 in ?? ()
-```
-Is this bug better off at upstream?
+* Conflicting definitions don't cause an evaluation error. The merging
+  is basically a `fold recursiveUpdate {} defs` which means that the
+  last declaration of a value inside `nixpkgs.config` "wins".
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Connect an external monitor to a laptop, extend the workspace to it.
-2. Detach the monitor cable
-3. Re-attach the monitor cable
+  For example,
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+  ``` nix
+  { pkgs, lib, ... }: {
+    nixpkgs = lib.mkMerge [
+      { config.allowUnfree = false; }
+      { config.allowUnfree = true; }
+    ];
+    environment.systemPackages = [
+      pkgs.spotify /* an unfree package */
+    ];
+  }
+  ```
+  would evaluate.
 
-**Additional context**
+Another attempt to use the module-system for nixpkgs-config stalled
+after a long discussion[2].
 
-My device is a Lenovo Thinkpad T440S with an embedded Intel HD 4400 graphics chip.
+This change aims to be minimally-invasive by applying the filters from
+`<nixpkgs/lib/modules.nix>` onto the attribute-set without constraining
+the attributes with a predefined option structure (or in other words:
+you don't need to change anything in the module-system to add a new
+nixpkgs-config value).
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-- system: `"x86_64-linux"`
- - host os: `Linux 5.4.20, NixOS, 19.09.git.b3ca241 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"home-manager-19.09, nixos-19.09.2079.8731aaaf8b3, nixos-unstable-20.03pre212208.8130f3c1c2b"`
- - channels(user): `"home-manager-19.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+This is done by replacing the old `configType` with a new option-type
+that emulates the merging behavior of the module-system:
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+* All values are merged together into a single attr-set to ensure that
+  all values that are defined in any included module are taken into
+  account.
+
+* Each sub-attribute that is an attr-set and has a `_type`-field (which
+  defines which `mk*`-filter was used for the declaration) will be
+  passed through priority/discharge/ordering filters to resolve all
+  `mk*` statements in `nixpkgs.config`.
+
+* The result will be merged together to ensure that no conflicting
+  definitions exist while sequential values will be merged together.
+
+Due to the validation mechanisms from the module-system, the following
+case will break with an evaluation error now:
+
+* When declaring values of different types to a single nixpkgs-config
+  option, the eval will fail now (rather than silently replacing the
+  values in `lib.recursiveUpdate`):
+
+  For example,
+
+  ``` nix
+  { lib, ... }: {
+    nixpkgs = lib.mkMerge [
+      { config.chromium.enableWidevine = true; }
+      { config.chromium = 23; }
+    ];
+  }
+  ```
+  will break with the following error:
+
+  ```
+  Cannot merge definitions of `nixpkgs.config.chromium' given in `<unknown-file>' and `<unknown-file>'.
+  ```
+  (Please note that there might be some more edge-cases I'm just missing
+  while writing the commit-message).
+
+Additionally the following issues aren't fixed yet:
+
+* There's no support for anything like `types.separatedString`. As
+  string-concatenation during merge-phase may be harmful[3] (and there's no
+  way to differentiate a separatedString from a "normal" str without
+  using `<nixpkgs/lib/types.nix>`), evaluations like this will always
+  fail for now:
+
+  ``` nix
+  { lib, ... }: {
+    nixpkgs = lib.mkMerge [
+      { config.random = ''
+          foo
+        '';
+      }
+      { config.random = ''
+          bar
+        '';
+      }
+    ];
+  }
+  ```
+  ```
+  The unique option `nixpkgs.config.random' is defined multiple times, in:
+   - <unknown-file>
+   - <unknown-file>.
+  ```
+  Please note that the only reason why this yields `<unknown-file>` is
+  because the values were defined in a `mkMerge`. Since `loc` is passed
+  properly to the error-handler, the actual file where a value is
+  declared would be shown if the options were defined in different
+  files.
+
+* Expressions inside a `mkMerge` aren't evaluated yet. For instance, in
+  the following expression not all `mk*` would be resolved properly:
+
+  ``` nix
+  { lib, ... }: {
+    nixpkgs.config = {
+      chromium = lib.mkMerge [
+        { randomValue = mkIf true "something"; }
+      ];
+    };
+  }
+  ```
+  ```
+  { chromium = { randomValue = { _type = "if"; condition = true; content = "something"; }; }; }
+  ```
+  Please note that this only applies to ordering & conditionals, overrides
+  inside a `mkMerge` are resolved without any problems.
+
+[1] https://nixos.org/nixpkgs/manual/#idm140737322665904
+[2] https://github.com/NixOS/nixpkgs/pull/56227
+[3] https://github.com/NixOS/nixpkgs/commit/03391cd336b128a1639c648baf0f6c1a1271e0d2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80581
+GitHub: https://github.com/NixOS/nixpkgs/pull/80582
+base-commit: 8cf9a89a34f799542bab19e0993109523e3b41ed
