@@ -1,15 +1,33 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r20.03] cargo-update: 1.5.2 -> 2.5.0
-Date: Thu, 20 Feb 2020 14:17:19 +0000
-Message-ID: <80637.c589071529@nixpkgs.nixlore.dev>
-In-Reply-To: <80637@nixpkgs.nixlore.dev>
-References: <80637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mojave-gtk-theme: 2019-12-12 -> 2020-02-20
+Date: Thu, 20 Feb 2020 14:20:51 +0000
+Message-ID: <80638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80637#issuecomment-589071529
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80638
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cargo-update
+###### Motivation for this change
+
+Update to version [2020-02-20](https://github.com/vinceliuice/Mojave-gtk-theme/releases/tag/2020-02-20)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80638
+base-commit: e657a87f801ba44c361e98b983dddb372172cf47
