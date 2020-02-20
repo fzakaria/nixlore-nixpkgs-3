@@ -1,72 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.conduit_p4: remove at 0.10.0
-Date: Thu, 20 Feb 2020 17:42:36 +0000
-Message-ID: <80654.patch.8156e42a4d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.ocaml_plugin: remove at 0.11.0
+Date: Thu, 20 Feb 2020 17:42:37 +0000
+Message-ID: <80654.patch.b893208c7374@nixpkgs.nixlore.dev>
 In-Reply-To: <80654@nixpkgs.nixlore.dev>
 References: <80654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80654/commits/8156e42a4d076ad26a5188c37ebc6ab3d4acbc44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80654/commits/b893208c737476bb41ecc04124c45915d1cc8cae
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package is broken with glibc ≥ 2.28
 ---
- .../ocaml-modules/conduit/0.10.0.nix          | 26 -------------------
- pkgs/top-level/ocaml-packages.nix             |  9 +------
- 2 files changed, 1 insertion(+), 34 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/conduit/0.10.0.nix
+ pkgs/development/ocaml-modules/janestreet/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/conduit/0.10.0.nix b/pkgs/development/ocaml-modules/conduit/0.10.0.nix
-deleted file mode 100644
-index 4d1c43e0ae18..000000000000
---- a/pkgs/development/ocaml-modules/conduit/0.10.0.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, buildOcaml, fetchurl, ocaml, sexplib_p4, stringext, uri_p4, cstruct, ipaddr_p4
--, asyncSupport ? stdenv.lib.versionAtLeast ocaml.version "4.02"
--, async_p4 ? null, async_ssl_p4 ? null, lwt ? null
--}:
--
--buildOcaml rec {
--  name = "conduit";
--  version = "0.10.0";
--
--  src = fetchurl {
--    url = "https://github.com/mirage/ocaml-conduit/archive/v${version}.tar.gz";
--    sha256 = "1jz2skzsyg0axlkk9s6ahfblfrjx599wisyfs0cvn5dik9jqjadh";
+diff --git a/pkgs/development/ocaml-modules/janestreet/default.nix b/pkgs/development/ocaml-modules/janestreet/default.nix
+index a8fff893d5c9..d3aaed012431 100644
+--- a/pkgs/development/ocaml-modules/janestreet/default.nix
++++ b/pkgs/development/ocaml-modules/janestreet/default.nix
+@@ -565,14 +565,6 @@ rec {
+     meta.description = "Helpers for incremental operations on map like data structures";
+   };
+ 
+-  ocaml_plugin = janePackage {
+-    pname = "ocaml_plugin";
+-    hash = "0fal5j59qkbksg6ak1ngn92pcgg3f9gwfaglpxb7l6bck20kaigp";
+-    buildInputs = [ ocamlbuild ];
+-    propagatedBuildInputs = [ async ];
+-    meta.description = "Automatically build and dynlink ocaml source files";
 -  };
 -
--  propagatedBuildInputs = [ sexplib_p4 stringext uri_p4 cstruct ipaddr_p4 ];
--  buildInputs = stdenv.lib.optional (lwt != null) lwt
--             ++ stdenv.lib.optional (asyncSupport && async_p4 != null) async_p4
--             ++ stdenv.lib.optional (asyncSupport && async_ssl_p4 != null) async_ssl_p4;
--
--  meta = with stdenv.lib; {
--    homepage = https://github.com/mirage/ocaml-conduit;
--    description = "Resolve URIs into communication channels for Async or Lwt ";
--    license = licenses.mit;
--    maintainers = [ maintainers.ericbmerritt ];
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 72d41621c235..471810235399 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -160,14 +160,7 @@ let
- 
-     cohttp-lwt-unix = callPackage ../development/ocaml-modules/cohttp/lwt-unix.nix { };
- 
--    conduit_p4 = callPackage ../development/ocaml-modules/conduit/0.10.0.nix {
--       lwt = lwt2;
--    };
--
--    conduit =
--      if lib.versionOlder "4.03" ocaml.version
--      then callPackage ../development/ocaml-modules/conduit { }
--      else conduit_p4;
-+    conduit = callPackage ../development/ocaml-modules/conduit { };
- 
-     conduit-lwt = callPackage ../development/ocaml-modules/conduit/lwt.nix { };
- 
+   parsexp_io = janePackage {
+     pname = "parsexp_io";
+     hash = "0rhdl40jiirvv6fhgjk50n8wzs3jly5d8dyyyfgpjgl39mwkjjnb";
