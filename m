@@ -1,44 +1,40 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rls: add llvm to buildInputs
-Date: Thu, 20 Feb 2020 04:11:43 +0000
-Message-ID: <80602.patch.2edec098de24@nixpkgs.nixlore.dev>
-In-Reply-To: <80602@nixpkgs.nixlore.dev>
-References: <80602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plan9port: fix linker flags for macosx
+Date: Thu, 20 Feb 2020 04:15:51 +0000
+Message-ID: <80603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80602/commits/2edec098de2479304d91c9b69dc3067c4dc14a3c
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80603
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Hydra build [1] was failing because it was unable to link `LLVM-9`.
-Additionally, quote the homepage URL for compliance with RFC 45.
+###### Motivation for this change
 
-[1] https://hydra.nixos.org/build/112823631/nixlog/2
+PR #77632 made Mac builds more reproducible by adding some linker
+flags to `$NIX_LDFLAGS`; however, plan9port uses the C compiler
+front end as a linker, requiring these new options to be wrapped
+with `-Wl`.
+
+This fixes the Mac build of plan9port.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @LnL7 @AndersonTorres @bbarker @ftrvxmtrx @kovirobi
+
 ---
- pkgs/development/compilers/rust/rls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
-index 942e23c6170d..4cf507fbf5c7 100644
---- a/pkgs/development/compilers/rust/rls/default.nix
-+++ b/pkgs/development/compilers/rust/rls/default.nix
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage {
-   CARGO_BUILD_RUSTFLAGS = if stdenv.isDarwin then "-C rpath" else null;
- 
-   nativeBuildInputs = [ pkgconfig cmake ];
--  buildInputs = [ openssh openssl curl zlib libiconv ]
-+  buildInputs = [ openssh openssl curl zlib libiconv rustPlatform.rust.rustc.llvm ]
-     ++ (stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation Security ]);
- 
-   doCheck = true;
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage {
- 
-   meta = with stdenv.lib; {
-     description = "Rust Language Server - provides information about Rust programs to IDEs and other tools";
--    homepage = https://github.com/rust-lang/rls/;
-+    homepage = "https://github.com/rust-lang/rls/";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ symphorien ];
-     platforms = platforms.all;
+GitHub: https://github.com/NixOS/nixpkgs/pull/80603
+base-commit: ae56e261619371c6af7412e09488bd61c9c2a499
