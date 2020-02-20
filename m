@@ -1,18 +1,17 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
-Date: Thu, 20 Feb 2020 21:54:17 +0000
-Message-ID: <80552.c589343352@nixpkgs.nixlore.dev>
-In-Reply-To: <80552@nixpkgs.nixlore.dev>
-References: <80552@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.03
+Date: Thu, 20 Feb 2020 21:57:53 +0000
+Message-ID: <80379.c589349932@nixpkgs.nixlore.dev>
+In-Reply-To: <80379@nixpkgs.nixlore.dev>
+References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#issuecomment-589343352
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589349932
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is the hypothesis bump really necessary? It essentially rebuilds all of python packges (it's a dependency of pytest, which is used heavily)
-
-Depends if this is true: https://github.com/astropy/pytest-astropy/blob/master/setup.cfg#L41
-I didn't try to patch it to accept an older version.
+No, it would be impossible for either of us to perform that many backports.
+I think the release managers should be notified about them, and review them.
+If a change is for ZHF it has to be backported, and the author should PR that too (why the how to help doesn't stop at step 4) Committers are trusted to integrate backports correctly.
