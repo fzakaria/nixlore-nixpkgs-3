@@ -1,79 +1,36 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libpeas: 1.24.0 -> 1.24.1
-Date: Thu, 20 Feb 2020 02:20:07 +0000
-Message-ID: <80594.patch.8bf3b33cf232@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] libsecret: 0.20.0 -> 0.20.1
+Date: Thu, 20 Feb 2020 02:20:08 +0000
+Message-ID: <80594.patch.c6a1e23eb733@nixpkgs.nixlore.dev>
 In-Reply-To: <80594@nixpkgs.nixlore.dev>
 References: <80594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80594/commits/8bf3b33cf232e3babe07d4f7b5d4ee6bcdcd2512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80594/commits/c6a1e23eb7337ced431644d218e4f684ddde3842
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libpeas/default.nix |  8 ++-----
- .../libpeas/fix-libpeas-gtk-pc.patch          | 22 -------------------
- 2 files changed, 2 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch
+ pkgs/development/libraries/libsecret/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpeas/default.nix b/pkgs/development/libraries/libpeas/default.nix
-index a4632924a93a..e73f98cd21dc 100644
---- a/pkgs/development/libraries/libpeas/default.nix
-+++ b/pkgs/development/libraries/libpeas/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index d62fc1508c01..9292760c6e66 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libpeas";
--  version = "1.24.0";
-+  version = "1.24.1";
- 
-   outputs = [ "out" "dev" ];
+   pname = "libsecret";
+-  version = "0.20.0";
++  version = "0.20.1";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1yg6r0srz3knhgvplprl3pikrq5c02dmdxgfwcynd6hjih9h16hb";
-+    sha256 = "1162dr7smmfb02czmhshr0f93hqj7w0nw29bys5lzfvwarxcyflw";
+-    sha256 = "0hxfpm8f4rlx685igd4bv89wb80v2952h373g3w6l42kniq7667i";
++    sha256 = "0ir4ynpf8b64xss1azvsi5x6697lik7hkf3z0xxa2qv2xja3xxsp";
    };
  
-   nativeBuildInputs = [ pkgconfig meson ninja gettext gobject-introspection ];
-@@ -20,10 +20,6 @@ stdenv.mkDerivation rec {
-     gobject-introspection
-   ];
- 
--  patches = [
--    ./fix-libpeas-gtk-pc.patch
--  ];
--
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
-diff --git a/pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch b/pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch
-deleted file mode 100644
-index 8016939716d9..000000000000
---- a/pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/libpeas-gtk/meson.build b/libpeas-gtk/meson.build
--index bf590de..00def42 100644
----- a/libpeas-gtk/meson.build
--+++ b/libpeas-gtk/meson.build
--@@ -111,10 +111,17 @@ libpeas_gtk_test_dep = declare_dependency(
--   sources: libpeas_gtk_dep_sources,
-- )
-- 
--+libpeas_gtk_pc_reqs = [
--+  glib_dep,
--+  gtk_dep,
--+  package_string + ' >= @0@'.format(version)
--+]
--+
-- libpeas_gtk_pc = pkg.generate(
--   libpeas_gtk_sha,
--   name: package_gtk_string,
--   description: 'GObject plugins library widgetery',
--+  requires: libpeas_gtk_pc_reqs,
--   subdirs: package_string,
--   install_dir: pkgconfigdir,
-- )
+   patches = [
