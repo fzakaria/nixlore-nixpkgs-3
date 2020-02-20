@@ -1,38 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niv: reduce the closure size when using the executable
-Date: Thu, 20 Feb 2020 15:18:16 +0000
-Message-ID: <80644.c589109334@nixpkgs.nixlore.dev>
-In-Reply-To: <80644@nixpkgs.nixlore.dev>
-References: <80644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.64.1 -> 0.65.1
+Date: Thu, 20 Feb 2020 15:31:03 +0000
+Message-ID: <80646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80644#issuecomment-589109334
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80646
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any improvement when following this PR. The size is the same.
+###### Motivation for this change
 
-```
-(this-branch) $ nix path-info -rSh $(nix-build -A niv.bin --no-out-link) | sort -hk2
-/nix/store/mxaxvp33wg9sim8qh2kkw041v492bvxj-libunistring-0.9.10    1.6M
-/nix/store/hjng28vbd73qq9iz9j8r397x19aa8fp9-libidn2-2.3.0          1.8M
-/nix/store/1ncwrl8bplq3xhmj8pxfkx4y0i90vmnx-glibc-2.30            31.4M
-/nix/store/9fg34dq7x05ydjslihy1hdjx2h6dv0am-zlib-1.2.11           31.5M
-/nix/store/phwyg24nm8z4r91iyrhmdfljxpw1ihd5-libffi-3.3            31.5M
-/nix/store/ikp2dbb5cwvr41yvx5anq8cf8ddifz12-gcc-9.2.0-lib         37.4M
-/nix/store/r05vk4zq34sps98izq4v4n9h7m1a6wgx-gmp-6.2.0             38.1M
-/nix/store/50ydwsflrs3kpi4482c5nhkmc59vzc7i-niv-0.2.13-bin        43.7M
-```
+https://github.com/gohugoio/hugo/releases/tag/v0.65.0
 
-```
-(master) $  nix path-info -rSh $(nix-build -A niv.bin --no-out-link) | sort -hk2
-/nix/store/mxaxvp33wg9sim8qh2kkw041v492bvxj-libunistring-0.9.10    1.6M
-/nix/store/hjng28vbd73qq9iz9j8r397x19aa8fp9-libidn2-2.3.0          1.8M
-/nix/store/1ncwrl8bplq3xhmj8pxfkx4y0i90vmnx-glibc-2.30            31.4M
-/nix/store/9fg34dq7x05ydjslihy1hdjx2h6dv0am-zlib-1.2.11           31.5M
-/nix/store/phwyg24nm8z4r91iyrhmdfljxpw1ihd5-libffi-3.3            31.5M
-/nix/store/ikp2dbb5cwvr41yvx5anq8cf8ddifz12-gcc-9.2.0-lib         37.4M
-/nix/store/r05vk4zq34sps98izq4v4n9h7m1a6wgx-gmp-6.2.0             38.1M
-/nix/store/8c7y6v1s5b0x0i7irnfi6q7xgsylzfpx-niv-0.2.13-bin        43.7M
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/80646)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80646
+base-commit: e657a87f801ba44c361e98b983dddb372172cf47
