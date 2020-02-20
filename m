@@ -1,33 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OSMPythonTools: init at 0.2.6
-Date: Thu, 20 Feb 2020 02:22:42 +0000
-Message-ID: <80444.rc381677258@nixpkgs.nixlore.dev>
-In-Reply-To: <80444.patch.5ccb2e150d85@nixpkgs.nixlore.dev>
-References: <80444@nixpkgs.nixlore.dev> <80444.patch.5ccb2e150d85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
+Date: Thu, 20 Feb 2020 02:26:03 +0000
+Message-ID: <80447.rc381679063@nixpkgs.nixlore.dev>
+In-Reply-To: <80447.rc381637434@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev> <80447.rc381637434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80444#discussion_r381677258
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#discussion_r381679063
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/osmpythontools/default.nix b/pkgs/development/python-modules/osmpythontools/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -109,7 +109,34 @@ in
 > [...]
-> +    matplotlib
-> +    numpy
-> +    pandas
-> +    ujson
-> +    xarray
-> +  ];
-> +
-> +  patches = [ ./remove-unused-dependency.patch ];
+> +          options = {
+> +            name = mkOption {
+> +              type = types.str;
+> +              description = ''
+> +                Name of the database to create.
+> +              '';
+> +            };
+> +            lc_collate = mkOption {
 
-```suggestion
-  patches = [ ./remove-unused-dependency.patch ];
-  
-  # no tests included
-  doCheck = false;
-```
-this will also fix the "no setup.py could be found" issue
+I know `ensurexxx` has been here longer than this PR, and I don't like it any better :P. ensureUsers in particular is Very scary for me. If initialScript could work, I think that would be okay-ish. initialScript is less bad, since it has in its name the fact that it is almost guaranteed to be lies and doesn't attempt to pretend that it is declarative.
