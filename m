@@ -1,15 +1,15 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ZERO Hydra Failures 20.03
-Date: Thu, 20 Feb 2020 17:23:05 +0000
-Message-ID: <80379.c589210660@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2020 17:26:31 +0000
+Message-ID: <80379.c589212368@nixpkgs.nixlore.dev>
 In-Reply-To: <80379@nixpkgs.nixlore.dev>
 References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589210660
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-589212368
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because https://hydra.nixos.org/build/112812334 is failing can https://github.com/NixOS/nixpkgs/pull/59414 be cherry-picked into the release?
+@hlolli if you want to see change happen, you're fully enabled to create a PR targeting the release-20.03 branch, and fix the packages you're invested in
