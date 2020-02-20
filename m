@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jruby: 9.2.9.0 -> 9.2.10.0
-Date: Thu, 20 Feb 2020 03:48:45 +0000
-Message-ID: <80600.patch.b720b1f5260e@nixpkgs.nixlore.dev>
-In-Reply-To: <80600@nixpkgs.nixlore.dev>
-References: <80600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/printers: allow supplying raw ppd file
+Date: Thu, 20 Feb 2020 03:58:38 +0000
+Message-ID: <80601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80600/commits/b720b1f5260e779a5c8392e4b4786863b711316e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80601
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/jruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-index 4e3f92d7cdc2..82624d2272b2 100644
---- a/pkgs/development/interpreters/jruby/default.nix
-+++ b/pkgs/development/interpreters/jruby/default.nix
-@@ -6,11 +6,11 @@ rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "3" "3" "";
- jruby = stdenv.mkDerivation rec {
-   pname = "jruby";
- 
--  version = "9.2.9.0";
-+  version = "9.2.10.0";
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/jruby.org/downloads/${version}/jruby-bin-${version}.tar.gz";
--    sha256 = "04grdf57c1dgragm17yyjk69ak8mwiwfc1vjzskzcaag3fwgplyf";
-+    sha256 = "0lwmqyg06rv3iyhmfnqcg4xzaxcfrgjivjrc4ljwb0y629vp16ci";
-   };
- 
-   buildInputs = [ makeWrapper ];
+I have a printer whose driver is not in gutenprint, but for which I have a driver and a PPD file.  Before using declarative printer configuration, I supplied the PPD file in the CUPS console when adding the printer.  This change allows the same approach to be used with the declarative printer configuration module.
+
+I'm not very happy with the way `ppd` and `model` interact here, but I'm not sure exactly what would be a better way.  I'd appreciate suggestions on a better interface we could provide!
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [N/A] macOS
+   - [N/A] other Linux distributions
+- [N/A] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [N/A] Tested execution of all binary files (usually in `./result/bin/`)
+- [N/A] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80601
+base-commit: ae56e261619371c6af7412e09488bd61c9c2a499
