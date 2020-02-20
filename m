@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocrmypdf: 9.5.0 -> 9.6.0
-Date: Thu, 20 Feb 2020 15:04:28 +0000
-Message-ID: <80643.patch.2ce41a54ac8b@nixpkgs.nixlore.dev>
-In-Reply-To: <80643@nixpkgs.nixlore.dev>
-References: <80643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] niv: reduce the closure size when using the executable
+Date: Thu, 20 Feb 2020 15:08:51 +0000
+Message-ID: <80644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80643/commits/2ce41a54ac8bfc98448d17a67047fa48573577dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80644
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ocrmypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
-index cdc6878bb5a7..6f7b4d487ef1 100644
---- a/pkgs/tools/text/ocrmypdf/default.nix
-+++ b/pkgs/tools/text/ocrmypdf/default.nix
-@@ -29,14 +29,14 @@ let
- 
- in buildPythonApplication rec {
-   pname = "ocrmypdf";
--  version = "9.5.0";
-+  version = "9.6.0";
-   disabled = ! python3Packages.isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "jbarlow83";
-     repo = "OCRmyPDF";
-     rev = "v${version}";
--    sha256 = "0rvwxykyscpcvfgm8zzyvjgzl9x9ddi9cxmqyxrc031mxpc0lzyy";
-+    sha256 = "1cpj8fj1mzp6mbd1z9dj38fmlcg5q2gbya4vbag1ddd4vp7rvn2m";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+As the most intended use for the tool is in the CLI, we should only get
+the executable with a small closure size.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80644
+base-commit: e657a87f801ba44c361e98b983dddb372172cf47
