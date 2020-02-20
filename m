@@ -1,17 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deluge 2.0.3 and libtorrentRasterbar 1.2.5
-Date: Thu, 20 Feb 2020 15:14:06 +0000
-Message-ID: <77762.c589103296@nixpkgs.nixlore.dev>
-In-Reply-To: <77762@nixpkgs.nixlore.dev>
-References: <77762@nixpkgs.nixlore.dev>
+Subject: Re: Node2nix doesn't support the `nodejs-13_x` packageset
+Date: Thu, 20 Feb 2020 15:22:07 +0000
+Message-ID: <78044.c589114753@nixpkgs.nixlore.dev>
+In-Reply-To: <78044@nixpkgs.nixlore.dev>
+References: <78044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77762#issuecomment-589103296
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78044#issuecomment-589114753
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's why I'm asking, there is still significant work to be done to support both versions in parallel, which would be unnecessary if noone is using it.
+Yes, I think it would make sense. 
 
-If I were you, I definitely wouldn't try supporting both in tandem considering how much has changed - it would be a ton of work for very little gain.
+I also think we mostly need somebody taking ownership of the nixpkgs nodejs packageset. I'm not really familiar with this environment nor up to this task.
+
+If nobody shows up, maybe dropping the whole packageset from nixpkgs and rather use a per-software derivation fetching its own deps might make sense.
