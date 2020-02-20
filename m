@@ -1,21 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Twitch-Chat-Downloader: init with dependencies
-Date: Thu, 20 Feb 2020 05:10:25 +0000
-Message-ID: <71166.c588612745@nixpkgs.nixlore.dev>
-In-Reply-To: <71166@nixpkgs.nixlore.dev>
-References: <71166@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2020 05:11:19 +0000
+Message-ID: <71166.rc381760810@nixpkgs.nixlore.dev>
+In-Reply-To: <71166.patch.97e110915eed@nixpkgs.nixlore.dev>
+References: <71166@nixpkgs.nixlore.dev> <71166.patch.97e110915eed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#issuecomment-588612745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#discussion_r381760810
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > not sure if it shows on your UI, but on main there's a arrow to the right which I can expand and dismiss.
-> 
-> I think I see the "v" arrow you're talking about. When I click it, a panel opens with the text "FRidh requested changes" and a "..." button. Clicking the "..." button shows a menu with one option: "See review". From there, I don't see any button labelled "dismiss".
+> diff --git a/pkgs/tools/networking/twitch-chat-downloader/default.nix b/pkgs/tools/networking/twitch-chat-downloader/default.nix
+> @@ -0,0 +1,37 @@
+> +{ fetchFromGitHub
+> +, lib
+> +, python3Packages
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  name = "Twitch-Chat-Downloader-${version}";
 
-![Selection_009](https://user-images.githubusercontent.com/7673602/74902865-346ee180-535c-11ea-80de-859d641cf9b7.png)
-
-this is what mine looks like
+```suggestion
+  pname = "Twitch-Chat-Downloader";
+```
