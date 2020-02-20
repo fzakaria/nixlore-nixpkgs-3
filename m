@@ -1,33 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mojave-gtk-theme: 2019-12-12 -> 2020-02-20
-Date: Thu, 20 Feb 2020 14:20:51 +0000
-Message-ID: <80638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mojave-gtk-theme: 2019-12-12 -> 2020-02-20
+Date: Thu, 20 Feb 2020 14:20:52 +0000
+Message-ID: <80638.patch.8700c4b7def6@nixpkgs.nixlore.dev>
+In-Reply-To: <80638@nixpkgs.nixlore.dev>
+References: <80638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80638/commits/8700c4b7def65c817f7e8f4486afc13d328511d6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2020-02-20](https://github.com/vinceliuice/Mojave-gtk-theme/releases/tag/2020-02-20)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80638
-base-commit: e657a87f801ba44c361e98b983dddb372172cf47
+ pkgs/data/themes/mojave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/mojave/default.nix b/pkgs/data/themes/mojave/default.nix
+index 6c38e3aaba41..d560e3fe5838 100644
+--- a/pkgs/data/themes/mojave/default.nix
++++ b/pkgs/data/themes/mojave/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mojave-gtk-theme";
+-  version = "2019-12-12";
++  version = "2020-02-20";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       owner = "vinceliuice";
+       repo = pname;
+       rev = version;
+-      sha256 = "0d5m9gh97db01ygqlp2sv9v1m183d9fgid9n9wms9r5rrrw6bs8m";
++      sha256 = "0fbpjfdx53g4qicr97jl1dssykjwwca9xzrfyh53dmd81vr6znpy";
+     })
+     (fetchurl {
+       url = "https://github.com/vinceliuice/Mojave-gtk-theme/raw/11741a99d96953daf9c27e44c94ae50a7247c0ed/macOS_Mojave_Wallpapers.tar.xz";
