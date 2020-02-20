@@ -1,39 +1,37 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] gnome3.gnome-klotski: 3.34.3 -> 3.34.4
-Date: Thu, 20 Feb 2020 02:02:00 +0000
-Message-ID: <80589.patch.361b3109fe51@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] gnome3.gnome-taquin: 3.34.3 -> 3.34.4
+Date: Thu, 20 Feb 2020 02:02:01 +0000
+Message-ID: <80589.patch.b3b38b76a932@nixpkgs.nixlore.dev>
 In-Reply-To: <80589@nixpkgs.nixlore.dev>
 References: <80589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/361b3109fe51081f97c2a4b1ac21c59911a83a55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/b3b38b76a932730269a0c5db8f6af35945b6d6cb
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34aba8056fa8324df5995ee12497befa94d6dea8)
+(cherry picked from commit 0bd27fd551e96c6dfb2b4328970c5c8a9f73d0b7)
 ---
- pkgs/desktops/gnome-3/games/gnome-klotski/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/games/gnome-taquin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix b/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix
-index 5b2b797e3623..f7a7a75533db 100644
---- a/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix b/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
+index 00f138ee7626..623572f980b7 100644
+--- a/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
++++ b/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
+@@ -5,11 +5,11 @@
  
- let
-   pname = "gnome-klotski";
+ stdenv.mkDerivation rec {
+   pname = "gnome-taquin";
 -  version = "3.34.3";
 +  version = "3.34.4";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0swbyjlgrkd1hgcmp23h7p8fpjm2rpmnn87n6is0jx1x4cl8ab18";
-+    sha256 = "1bg7hl64lmjryzvp51qfak5jqs7vbqfmj0s7h1g3c7snscca7rx6";
+     url = "mirror://gnome/sources/gnome-taquin/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0njlcqb316qbi0dm2j39s42ca8gc2fqmk5aqill5gpb57znb4d81";
++    sha256 = "0s8gsgaj1mxldg5yaq6k9anfha9bc4n16wms66kbbpqi8k5hcm40";
    };
  
-   nativeBuildInputs = [
+   passthru = {
