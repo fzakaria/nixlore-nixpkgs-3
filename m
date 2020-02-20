@@ -1,40 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grilo: 0.3.11 -> 0.3.12
-Date: Thu, 20 Feb 2020 02:01:53 +0000
-Message-ID: <80590.patch.c39a8df435ff@nixpkgs.nixlore.dev>
-In-Reply-To: <80590@nixpkgs.nixlore.dev>
-References: <80590@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] gnome3.dconf-editor: 3.34.3 -> 3.34.4
+Date: Thu, 20 Feb 2020 02:01:54 +0000
+Message-ID: <80589.patch.8ceac6519880@nixpkgs.nixlore.dev>
+In-Reply-To: <80589@nixpkgs.nixlore.dev>
+References: <80589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80590/commits/c39a8df435ff6cfd0c145006481a3b1940bde471
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80589/commits/8ceac6519880f371a205b590b37ead58f0a6e37d
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit c5590c6efabf085b86f99e82ef318d07c8b6c27a)
 ---
- pkgs/development/libraries/grilo/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/dconf-editor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grilo/default.nix b/pkgs/development/libraries/grilo/default.nix
-index 734a103e0b78..b52ddbb0408e 100644
---- a/pkgs/development/libraries/grilo/default.nix
-+++ b/pkgs/development/libraries/grilo/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
+index 93d22a99e15c..19d2255ab5f9 100644
+--- a/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf-editor/default.nix
+@@ -3,13 +3,13 @@
  
  let
-   pname = "grilo";
--  version = "0.3.11"; # if you change minor, also change ./setup-hook.sh
-+  version = "0.3.12"; # if you change minor, also change ./setup-hook.sh
+   pname = "dconf-editor";
+-  version = "3.34.3";
++  version = "3.34.4";
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
- 
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0s7b50nbyvi75x2l507q9pnpp4ynrx9qa0hm2bkw7wd2nl61r48g";
-+    sha256 = "0w8sq5g6g1rg85h53vbll8va70fcp6082mlpmy98aa03444ddyyv";
+-    sha256 = "12q2cjds5fbarc5zajmhbx9vrbfn28hrklrk1fbgdv1ykxm1ljcv";
++    sha256 = "129a2klywvnrj49rz6p5camwsamajldqpsfkl1rgpm6nw0q2lnyy";
    };
  
-   setupHook = ./setup-hook.sh;
+   nativeBuildInputs = [
