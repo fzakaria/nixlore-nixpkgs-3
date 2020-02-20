@@ -1,17 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Thu, 20 Feb 2020 01:42:30 +0000
-Message-ID: <80075.c588566426@nixpkgs.nixlore.dev>
-In-Reply-To: <80075@nixpkgs.nixlore.dev>
-References: <80075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mask-rcnn: init at 2.1
+Date: Thu, 20 Feb 2020 01:46:19 +0000
+Message-ID: <80520.rc381656887@nixpkgs.nixlore.dev>
+In-Reply-To: <80520.patch.09febd31bf48@nixpkgs.nixlore.dev>
+References: <80520@nixpkgs.nixlore.dev> <80520.patch.09febd31bf48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-588566426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80520#discussion_r381656887
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-personally, I'm against using docker at runtime as it kind of conflicts with the ethos of nix. 
+> diff --git a/pkgs/development/python-modules/mask-rcnn/default.nix b/pkgs/development/python-modules/mask-rcnn/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  };
+> +      
+> +  propagatedBuildInputs = [
+> +    imgaug
+> +    numpy
+> +    scipy
+> +    pillow
+> +    cython
 
-And I'm not familiar enough with flutter/hover to know the right way to move forward here.
+cython should be in `nativeBuildInputs`
