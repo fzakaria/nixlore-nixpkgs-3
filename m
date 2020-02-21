@@ -1,25 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcde: use python3 eyeD3
-Date: Fri, 21 Feb 2020 22:45:08 +0000
-Message-ID: <80752.rc382841744@nixpkgs.nixlore.dev>
-In-Reply-To: <80752.rc382838321@nixpkgs.nixlore.dev>
-References: <80752@nixpkgs.nixlore.dev> <80752.rc382838321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python.pkgs.slackclient: 1.2.1 -> 2.5.0
+Date: Fri, 21 Feb 2020 22:46:06 +0000
+Message-ID: <80755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80752#discussion_r382841744
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80755
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18119,7 +18119,7 @@ in
->    aacgain = callPackage ../applications/audio/aacgain { };
->  
->    abcde = callPackage ../applications/audio/abcde {
-> -    inherit (pythonPackages) eyeD3;
-> +    inherit (python3Packages) eyeD3;
+This bumps `slackclient` to the latest PyPi release, and uses
+pytestCheckHook to run pytest tests.
 
-Technically, it seems like a python module as well: https://eyed3.readthedocs.io/en/latest/modules.html
+###### Things done
 
-I think people may want to use it that way and expect to find it in `pythonPackages`.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80755
+base-commit: c6c200f1185630be562a3d8bb9449a2d8f08589c
