@@ -1,33 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] treewide: add a debug-output to a few packages
-Date: Fri, 21 Feb 2020 21:49:55 +0000
-Message-ID: <80751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] jq: add debug symbols in separate output
+Date: Fri, 21 Feb 2020 21:49:56 +0000
+Message-ID: <80751.patch.170fe9e8e5f6@nixpkgs.nixlore.dev>
+In-Reply-To: <80751@nixpkgs.nixlore.dev>
+References: <80751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751/commits/170fe9e8e5f68b3041e1b82089748af2093e2353
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After learning about the optional [debug](https://nixos.wiki/wiki/Debug_Symbols)-output I realized that only a few packages provide debug symbols. This PR adds the `debug`-output to an arbitrary list of packages to spread the usage of this feature.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80751
-base-commit: f4dbf4402b689a7748ed2f0acfdb301a55a4cc30
+ pkgs/development/tools/jq/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+index 8605ef398a1c..7d55765c3d14 100644
+--- a/pkgs/development/tools/jq/default.nix
++++ b/pkgs/development/tools/jq/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
+ 
++  separateDebugInfo = true;
++
+   buildInputs = [ oniguruma ];
+ 
+   configureFlags =
