@@ -1,31 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] htop: add debug symbols in separate output
-Date: Fri, 21 Feb 2020 21:50:03 +0000
-Message-ID: <80751.patch.c73b44da3084@nixpkgs.nixlore.dev>
-In-Reply-To: <80751@nixpkgs.nixlore.dev>
-References: <80751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdis: init at 0.1.9
+Date: Fri, 21 Feb 2020 21:51:07 +0000
+Message-ID: <80669.rc382822529@nixpkgs.nixlore.dev>
+In-Reply-To: <80669.patch.a08a4165c8b7@nixpkgs.nixlore.dev>
+References: <80669@nixpkgs.nixlore.dev> <80669.patch.a08a4165c8b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751/commits/c73b44da3084be17b90b788eac6d2942a1a871d1
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80669#discussion_r382822529
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/htop/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/tools/database/webdis/default.nix b/pkgs/development/tools/database/webdis/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1hwdmasdr09zlm2pw91wygc87xq2gyg8mi0lb8yqm5nimw5vnzpq";
+> +  };
+> +
+> +  buildInputs = [ hiredis http-parser jansson libevent ];
+> +
+> +  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
 
-diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-index 1b68273a5700..9badbfefa9c1 100644
---- a/pkgs/tools/system/htop/default.nix
-+++ b/pkgs/tools/system/htop/default.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0mrwpb3cpn3ai7ar33m31yklj64c3pp576vh1naqff6f21pq5mnr";
-   };
- 
-+  separateDebugInfo = true;
-+
-   nativeBuildInputs = [ python3 ];
-   buildInputs =
-     [ ncurses ] ++
+```suggestion
+  # Otherwise, the build fails with:
+     # mkdir -p //usr/local
+     # mkdir: cannot create directory '//usr': Permission denied
+     # make: *** [Makefile:45: //usr/local] Error 1
+  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+```
