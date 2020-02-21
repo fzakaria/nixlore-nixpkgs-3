@@ -1,38 +1,51 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix R
-Date: Fri, 21 Feb 2020 23:50:11 +0000
-Message-ID: <80759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] R: Enable java support on all platforms
+Date: Fri, 21 Feb 2020 23:50:12 +0000
+Message-ID: <80759.patch.4e5aeca90bba@nixpkgs.nixlore.dev>
+In-Reply-To: <80759@nixpkgs.nixlore.dev>
+References: <80759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80759/commits/4e5aeca90bba12fb23e87e63dfedbd0890bc6139
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-R was broken on aarch64 because
-* It now seems to expect java to exist
-* A recently added regression test fails on aarch64.
-
-ZHF: #80379
-
-###### Things done
-*  Removed the conditional exclusion of jdk as a dependency on aarch64 (and aarch32), as aarch64 now has openjdk.
-* Patched the sources to remove a test which fails on aarch64 (Reported upstream. Believe test to be incorrect).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80759
-base-commit: d222dc257502709bd42f1eebe686fc61e321539e
+ pkgs/applications/science/math/R/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 517fc9d7b320..914f6a49b179 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -7,7 +7,6 @@
+ # R as of writing does not support outputting both .so and .a files; it outputs:
+ #     --enable-R-static-lib conflicts with --enable-R-shlib and will be ignored
+ , static ? false
+-, javaSupport ? (!stdenv.hostPlatform.isAarch32 && !stdenv.hostPlatform.isAarch64)
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -23,9 +22,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     bzip2 gfortran libX11 libXmu libXt libXt libjpeg libpng libtiff ncurses
+     pango pcre perl readline texLive xz zlib less texinfo graphviz icu
+-    pkgconfig bison imake which openblas curl tcl tk
+-  ] ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ]
+-    ++ stdenv.lib.optional javaSupport jdk;
++    pkgconfig bison imake which openblas curl tcl tk jdk
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ];
+ 
+   patches = [
+     ./no-usr-local-search-paths.patch
+@@ -57,7 +55,7 @@ stdenv.mkDerivation rec {
+       CC=$(type -p cc)
+       CXX=$(type -p c++)
+       FC="${gfortran}/bin/gfortran" F77="${gfortran}/bin/gfortran"
+-      ${stdenv.lib.optionalString javaSupport "JAVA_HOME=\"${jdk}\""}
++      JAVA_HOME="${jdk}"
+       RANLIB=$(type -p ranlib)
+       R_SHELL="${stdenv.shell}"
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
