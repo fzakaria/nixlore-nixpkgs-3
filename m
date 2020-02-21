@@ -1,30 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sycl-info: init at unstable-2019-11-19
-Date: Fri, 21 Feb 2020 04:56:32 +0000
-Message-ID: <73723.rc382397493@nixpkgs.nixlore.dev>
-In-Reply-To: <73723.patch.db83d81b08d8@nixpkgs.nixlore.dev>
-References: <73723@nixpkgs.nixlore.dev> <73723.patch.db83d81b08d8@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2020 04:57:23 +0000
+Message-ID: <73723.rc382397631@nixpkgs.nixlore.dev>
+In-Reply-To: <73723.patch.c80475264f5e@nixpkgs.nixlore.dev>
+References: <73723@nixpkgs.nixlore.dev> <73723.patch.c80475264f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723#discussion_r382397493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723#discussion_r382397631
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lyra/default.nix b/pkgs/development/libraries/lyra/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/libraries/doctest/default.nix b/pkgs/development/libraries/doctest/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +    sha256 = "1wcwsmg41bmjir6pjrjxrwccqj25d9068ifi9m6xz6q3fhaq6s81";
-> +  };
 > +
-> +  nativeBuildInputs = [ meson ninja ];
+> +  nativeBuildInputs = [ cmake ];
 > +
 > +  enableParallelBuilding = true;
 > +
-> +  patchPhase = "sed -i s#/usr#$out#g meson.build";
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/onqtam/doctest";
+> +    description = "The fastest feature-rich C++11/14/17/20 single-header testing framework for \
 
-patchPhase does a lot of work, better to use the pre/post hooks
+description should be a concise one-liner
 ```suggestion
-  postPatch = "sed -i s#/usr#$out#g meson.build";
+    description = "C++11/14/17/20 single-header testing framework";
 ```
