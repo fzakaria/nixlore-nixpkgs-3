@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 0.84.0 -> 0.85.0
-Date: Thu, 20 Feb 2020 23:29:56 +0000
-Message-ID: <79997.merged.1582241396@nixpkgs.nixlore.dev>
-In-Reply-To: <79997@nixpkgs.nixlore.dev>
-References: <79997@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to build on master (due to lua / luarocks)
+Date: Fri, 21 Feb 2020 01:41:50 +0000
+Message-ID: <79870.c589458178@nixpkgs.nixlore.dev>
+In-Reply-To: <79870@nixpkgs.nixlore.dev>
+References: <79870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79997
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79870#issuecomment-589458178
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f43ec582d4fd7fe192fa008134481f4ffa2eaf11.
+neovim on x86_64-linux on master works again since staging-merge 9d88ee08f6bf8a51f99872aedefd4139635f24ea.
