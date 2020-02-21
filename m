@@ -1,31 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualbox-image: add params
-Date: Fri, 21 Feb 2020 15:47:59 +0000
-Message-ID: <80736.rc382655719@nixpkgs.nixlore.dev>
-In-Reply-To: <80736.patch.be255392dd85@nixpkgs.nixlore.dev>
-References: <80736@nixpkgs.nixlore.dev> <80736.patch.be255392dd85@nixpkgs.nixlore.dev>
+Subject: Re: [20.03] KSystemLog crashes when launched from menu
+Date: Fri, 21 Feb 2020 15:51:18 +0000
+Message-ID: <80711.c589712190@nixpkgs.nixlore.dev>
+In-Reply-To: <80711@nixpkgs.nixlore.dev>
+References: <80711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80736#discussion_r382655719
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80711#issuecomment-589712190
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
-> @@ -45,10 +45,41 @@ in {
-> [...]
->    };
-> 
->    config = {
-> +
-> +    virtualbox.params = mkMerge [
-> +      (mapAttrs (name: mkDefault) {
-> +        acpi = "on";
-> +        vram = "32";
-
-Maybe:
-
-```suggestion
-        vram = 32;
-```
+The line you see in `journalctl` is harmless, but I haven't had a chance to investigate the crash yet.
