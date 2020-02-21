@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qogir-theme: 2019-10-25 -> 2020-02-20
-Date: Fri, 21 Feb 2020 11:48:47 +0000
-Message-ID: <80717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qogir-theme: 2019-10-25 -> 2020-02-20
+Date: Fri, 21 Feb 2020 11:48:48 +0000
+Message-ID: <80717.patch.104dad8cb962@nixpkgs.nixlore.dev>
+In-Reply-To: <80717@nixpkgs.nixlore.dev>
+References: <80717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80717/commits/104dad8cb962fe228ed139acda2283a1cd175259
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2020-02-20](https://github.com/vinceliuice/Qogir-theme/releases/tag/2020-02-20)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80717
-base-commit: 41944946de3a9ddb9dbe7c091bf6bc1d92f9c34b
+ pkgs/data/themes/qogir/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
+index 44993c7e2eca..286b2922953e 100644
+--- a/pkgs/data/themes/qogir/default.nix
++++ b/pkgs/data/themes/qogir/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qogir-theme";
+-  version = "2019-10-25";
++  version = "2020-02-20";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "027c9pbfv5flqrjcvmbyjrfi37nzq33z19bai4zjjxjvryfqpmlm";
++    sha256 = "0f0fa13ql59j9zv24vnsai76i0qwawh3jxzj1p78yfvcfmg45jcn";
+   };
+ 
+   buildInputs = [ gdk-pixbuf librsvg ];
