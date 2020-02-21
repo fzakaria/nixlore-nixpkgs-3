@@ -1,19 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll-contrib-hyphenation: jailbreak
-Date: Fri, 21 Feb 2020 17:11:02 +0000
-Message-ID: <80397.c589746339@nixpkgs.nixlore.dev>
-In-Reply-To: <80397@nixpkgs.nixlore.dev>
-References: <80397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 0.32.1 -> 0.33.0
+Date: Fri, 21 Feb 2020 17:11:44 +0000
+Message-ID: <80390.rc382702084@nixpkgs.nixlore.dev>
+In-Reply-To: <80390.patch.a0dae99f90d8@nixpkgs.nixlore.dev>
+References: <80390@nixpkgs.nixlore.dev> <80390.patch.a0dae99f90d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80397#issuecomment-589746339
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80390#discussion_r382702084
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout 
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -271,7 +278,13 @@ in rec {
+>      binary = binaryCrystal_0_31;
+>    };
+>  
+> -  crystal = crystal_0_32;
+> +  crystal_0_33 = generic {
+> +    version = "0.33.0";
+> +    sha256  = "1zg0qixcws81s083wrh54hp83ng2pa8iyyafaha55mzrh8293jbi";
 
-> Can you update this PR to resolve the merge conflict, and also add a comment explaining why this doJailbreak is needed, and why this hasn't been fixed upstream (no release in 5 years)?
-
-Sure! It's done.
+```suggestion
+    sha256 = "1zg0qixcws81s083wrh54hp83ng2pa8iyyafaha55mzrh8293jbi";
+```
