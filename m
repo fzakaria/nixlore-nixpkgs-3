@@ -1,22 +1,20 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imag: init at 0.10.0
-Date: Fri, 21 Feb 2020 13:17:11 +0000
-Message-ID: <77362.rc382575593@nixpkgs.nixlore.dev>
-In-Reply-To: <77362.patch.15b784f52462@nixpkgs.nixlore.dev>
-References: <77362@nixpkgs.nixlore.dev> <77362.patch.15b784f52462@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2020 13:24:59 +0000
+Message-ID: <77362.rc382578880@nixpkgs.nixlore.dev>
+In-Reply-To: <77362.r362620808@nixpkgs.nixlore.dev>
+References: <77362@nixpkgs.nixlore.dev> <77362.r362620808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#discussion_r382575593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#discussion_r382578880
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19560,6 +19560,10 @@ in
->  
->    iksemel = callPackage ../development/libraries/iksemel { };
->  
-> +  imag = callPackage ../applications/office/imag {
+> diff --git a/pkgs/applications/office/imag/default.nix b/pkgs/applications/office/imag/default.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv
+> +, lib
 
-Nitpick: most CLI todo and contact list managers I know of are in `applications/misc`. Maybe this does belong to `applications/office` better, I'm not sure.
+Nitpick: `stdenv.lib` is also available :)
