@@ -1,35 +1,31 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfido2: evaluate systemd only on Linux
-Date: Fri, 21 Feb 2020 12:56:02 +0000
-Message-ID: <80722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfido2: evaluate systemd only on Linux
+Date: Fri, 21 Feb 2020 12:56:03 +0000
+Message-ID: <80722.patch.1ea0a243d2b5@nixpkgs.nixlore.dev>
+In-Reply-To: <80722@nixpkgs.nixlore.dev>
+References: <80722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80722/commits/1ea0a243d2b5558dc4dc441d6775d12671d32b00
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation for this change
-
-After https://github.com/NixOS/nixpkgs/pull/80710, another take to on https://github.com/NixOS/nixpkgs/pull/80196.
-
-I did not realize that the evaluation is done before the platform check.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80722
-base-commit: 448c671a6286f02e4aa5f10448ff841bc4ef9f7e
+ pkgs/development/libraries/libfido2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
+index 9736f0b15332..32d19283974c 100644
+--- a/pkgs/development/libraries/libfido2/default.nix
++++ b/pkgs/development/libraries/libfido2/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ libcbor libressl udev ];
++  buildInputs = [ libcbor libressl ] ++ stdenv.lib.optionals stdenv.isLinux [ udev ];
+ 
+   cmakeFlags = [ "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d" ];
+ 
