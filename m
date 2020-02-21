@@ -1,46 +1,40 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neovim fails to build in latest nixos-unstable
-Date: Fri, 21 Feb 2020 21:40:09 +0000
-Message-ID: <80750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdis: init at 0.1.9
+Date: Fri, 21 Feb 2020 21:43:27 +0000
+Message-ID: <80669.rc382819683@nixpkgs.nixlore.dev>
+In-Reply-To: <80669.rc382806296@nixpkgs.nixlore.dev>
+References: <80669@nixpkgs.nixlore.dev> <80669.rc382806296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80750
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80669#discussion_r382819683
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`neovim` is failing to build in latest nixos-unstable due to a lua-rocks dependency
+> diff --git a/pkgs/development/tools/database/webdis/default.nix b/pkgs/development/tools/database/webdis/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1hwdmasdr09zlm2pw91wygc87xq2gyg8mi0lb8yqm5nimw5vnzpq";
+> +  };
+> +
+> +  buildInputs = [ hiredis http-parser jansson libevent ];
+> +
+> +  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1.Install neovim in the nixos-unstable channel
+No, it's not the default. This is the output that comes when line 16 is commented out:
 
-**Expected behavior**
-Builds properly
-
-**Additional context**
-Build log is here https://gist.github.com/mdedetrich/83badb15f5ca142e16ccdb560d34e602
-
-**Metadata**
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.0, NixOS, 20.03pre211190.a21c2fa3ea2 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.09pre213994.e2b4abe3c8f, nixpkgs-unstable-20.09pre214209.f098b0dd2cd"`
- - channels(mdedetrich): `"nixpkgs-20.09pre214168.686274ea62c"`
- - nixpkgs: `/home/mdedetrich/.nix-defexpr/channels/nixpkgs`
-```
+gcc -o webdis webdis.o cmd.o worker.o slog.o server.o acl.o md5/md5.o sha1/sha1.o http.o client.o websocket.o pool.o conf.o formats/json.o formats/raw.o formats/common.o formats/custom-type.o hiredis/hiredis.o hiredis/sds.o hiredis/net.o hiredis/async.o hiredis/read.o hiredis/dict.o jansson/src/dump.o jansson/src/error.o jansson/src/hashtable.o jansson/src/load.o jansson/src/strbuffer.o jansson/src/utf.o jansson/src/value.o jansson/src/variadic.o http-parser/http_parser.o b64/cencode.o -levent -pthread
+installing
+install flags: SHELL=/nix/store/1iaxkm0941nj1m4m5g4fxgg4cq5jckf0-bash-4.4-p23/bin/bash install
+mkdir -p //usr/local
+mkdir: cannot create directory '//usr': Permission denied
+make: *** [Makefile:45: //usr/local] Error 1
+builder for '/nix/store/d1sqj80cxlb5vcqssda2clkyr3pwycbr-webdis-0.1.7.drv' failed with exit code 2
+error: build of '/nix/store/d1sqj80cxlb5vcqssda2clkyr3pwycbr-webdis-0.1.7.drv' failed
+````
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: neovim
-# a list of nixos modules affected by the problem
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/80750
+I'm not sure what said comment should look like?
