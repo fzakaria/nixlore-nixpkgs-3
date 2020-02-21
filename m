@@ -1,15 +1,15 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
-Date: Fri, 21 Feb 2020 18:36:59 +0000
-Message-ID: <80552.c589779912@nixpkgs.nixlore.dev>
-In-Reply-To: <80552@nixpkgs.nixlore.dev>
-References: <80552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: add Darwin target
+Date: Fri, 21 Feb 2020 18:42:23 +0000
+Message-ID: <80377.c589781886@nixpkgs.nixlore.dev>
+In-Reply-To: <80377@nixpkgs.nixlore.dev>
+References: <80377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#issuecomment-589779912
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80377#issuecomment-589781886
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the PR using `hypothesis_5`.
+@earksiinni if the delay between the two is acceptable we could keep one version. Otherwise they could diverge as well.
