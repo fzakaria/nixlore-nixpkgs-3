@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.chrootenv: add file command
-Date: Thu, 20 Feb 2020 23:20:39 +0000
-Message-ID: <80320.c589404894@nixpkgs.nixlore.dev>
-In-Reply-To: <80320@nixpkgs.nixlore.dev>
-References: <80320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.gtk2hs packages: fix Darwin build
+Date: Fri, 21 Feb 2020 00:43:41 +0000
+Message-ID: <80422.c589443310@nixpkgs.nixlore.dev>
+In-Reply-To: <80422@nixpkgs.nixlore.dev>
+References: <80422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80320#issuecomment-589404894
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80422#issuecomment-589443310
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested this at home, should be a slight QoL improvement for some.
+Great, thanks for fixing this up! LGTM.
