@@ -1,31 +1,38 @@
-From: "Lengyel Balazs" <ikervagyok@gmail.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix wireguard service as well after it got upstreamed.
-Date: Fri, 21 Feb 2020 23:46:38 +0000
-Message-ID: <80758.patch.50fb52d4e1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <80758@nixpkgs.nixlore.dev>
-References: <80758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix R
+Date: Fri, 21 Feb 2020 23:50:11 +0000
+Message-ID: <80759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80758/commits/50fb52d4e1fcf854c43f59ea052ed13916d2983c
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80759
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wireguard.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+R was broken on aarch64 because
+* It now seems to expect java to exist
+* A recently added regression test fails on aarch64.
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 7785861a730f..ff8e54a1ce20 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -435,7 +435,7 @@ in
-           message = "networking.wireguard.interfaces.${interfaceName} peer «${peer.publicKey}» has both presharedKey and presharedKeyFile set, but only one can be used.";
-         }) all_peers;
- 
--    boot.extraModulePackages = [ kernel.wireguard ];
-+    boot.extraModulePackages = optional (versionOlder kernel.kernel.version "5.6") kernel.wireguard;
-     environment.systemPackages = [ pkgs.wireguard-tools ];
- 
-     systemd.services =
+ZHF: #80379
+
+###### Things done
+*  Removed the conditional exclusion of jdk as a dependency on aarch64 (and aarch32), as aarch64 now has openjdk.
+* Patched the sources to remove a test which fails on aarch64 (Reported upstream. Believe test to be incorrect).
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80759
+base-commit: d222dc257502709bd42f1eebe686fc61e321539e
