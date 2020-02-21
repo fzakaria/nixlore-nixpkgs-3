@@ -1,30 +1,19 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb-connector-c: add mysqlclient.pc pkgconfig symlink
-Date: Fri, 21 Feb 2020 23:22:05 +0000
-Message-ID: <80756.patch.349a991bfbdf@nixpkgs.nixlore.dev>
-In-Reply-To: <80756@nixpkgs.nixlore.dev>
-References: <80756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_0_2: mark as insecure; fixes #77503 (kinda)
+Date: Fri, 21 Feb 2020 23:25:09 +0000
+Message-ID: <80746.c589879029@nixpkgs.nixlore.dev>
+In-Reply-To: <80746@nixpkgs.nixlore.dev>
+References: <80746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80756/commits/349a991bfbdf85a7baa65a4e5bdfcc7320d78e43
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80746#issuecomment-589879029
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/connector-c/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I'd be fine merging this into master, but disagree with backporting it to 20.03 - that should have been done before the branchoff IMHO.
 
-diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
-index af344d637217..fb41890d4328 100644
---- a/pkgs/servers/sql/mariadb/connector-c/default.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
-@@ -41,6 +41,7 @@ stdenv.mkDerivation {
-     ln -sv mariadb $out/lib/mysql
-     ln -sv mariadb $out/include/mysql
-     ln -sv mariadb_version.h $out/include/mariadb/mysql_version.h
-+    ln -sv libmariadb.pc $out/lib/pkgconfig/mysqlclient.pc
-   '';
- 
-   meta = {
+I'd propose keeping `openssl_1_0_2` in 20.03 as-is (and mark it as insecure if/when there's an advisory without a fix)
+
+We probably could be backporting commits moving packages to a more recent openssl (to prepare for the fallout if it gets insecure), but with all the ZHF effort ongoing for 20.03, I don't really feel like we should fail another 161 packages on `x86_64-linux`.
