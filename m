@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "haskelious" <haskelious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throttled: 0.6 -> 0.7
-Date: Fri, 21 Feb 2020 07:25:40 +0000
-Message-ID: <80689.merged.1582269940@nixpkgs.nixlore.dev>
-In-Reply-To: <80689@nixpkgs.nixlore.dev>
-References: <80689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainloop: 1.13.0 -> 1.14.0
+Date: Fri, 21 Feb 2020 07:31:02 +0000
+Message-ID: <80668.closed.1582270262@nixpkgs.nixlore.dev>
+In-Reply-To: <80668@nixpkgs.nixlore.dev>
+References: <80668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80689
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80668
+X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0cf1c71c4a85512f76293c747af1d2aad2e9177.
+Closed without merging.
