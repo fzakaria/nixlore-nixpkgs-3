@@ -1,33 +1,39 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/CODEOWNERS: remove myself from the Haskell code owners
-Date: Fri, 21 Feb 2020 09:04:29 +0000
-Message-ID: <80705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/CODEOWNERS: remove myself from the Haskell code owners
+Date: Fri, 21 Feb 2020 09:04:30 +0000
+Message-ID: <80705.patch.de8bc79c425c@nixpkgs.nixlore.dev>
+In-Reply-To: <80705@nixpkgs.nixlore.dev>
+References: <80705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80705/commits/de8bc79c425c0bca95cee95a8de9b94a0157b347
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm removing myself from the Haskell code owners since I didn't have much time to maintain Haskell in the past and I don't have time to maintain it in the future.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80705
-base-commit: 1ddb140d95c6a1ab914f1d9f3d5169b12074c333
+ .github/CODEOWNERS | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 27f4da36f2d2..d84c6a595383 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -66,11 +66,11 @@
+ /doc/languages-frameworks/python.section.md     @FRidh
+ 
+ # Haskell
+-/pkgs/development/compilers/ghc                       @basvandijk @cdepillabout
+-/pkgs/development/haskell-modules                     @basvandijk @cdepillabout @infinisil
+-/pkgs/development/haskell-modules/default.nix         @basvandijk @cdepillabout
+-/pkgs/development/haskell-modules/generic-builder.nix @basvandijk @cdepillabout
+-/pkgs/development/haskell-modules/hoogle.nix          @basvandijk @cdepillabout
++/pkgs/development/compilers/ghc                       @cdepillabout
++/pkgs/development/haskell-modules		      @cdepillabout @infinisil
++/pkgs/development/haskell-modules/default.nix	      @cdepillabout
++/pkgs/development/haskell-modules/generic-builder.nix @cdepillabout
++/pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout
+ 
+ # Perl
+ /pkgs/development/interpreters/perl @volth
