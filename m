@@ -1,39 +1,22 @@
-From: "Vincent Breitmoser" <look@my.amazin.horse>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sphinxsearch: add workaround for darwin build failures
-Date: Fri, 21 Feb 2020 13:14:09 +0000
-Message-ID: <80727.patch.6a6bf70e4868@nixpkgs.nixlore.dev>
-In-Reply-To: <80727@nixpkgs.nixlore.dev>
-References: <80727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-wide: Fix with nixUnstable
+Date: Fri, 21 Feb 2020 13:15:40 +0000
+Message-ID: <80724.rc382574849@nixpkgs.nixlore.dev>
+In-Reply-To: <80724.patch.e744c47db5fe@nixpkgs.nixlore.dev>
+References: <80724@nixpkgs.nixlore.dev> <80724.patch.e744c47db5fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80727/commits/6a6bf70e48680d23786e338806f940838e742394
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80724#discussion_r382574849
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream bug: see http://sphinxsearch.com/bugs/view.php?id=2578
-fix ported from Homebrew: https://github.com/Homebrew/homebrew-core/pull/8619
----
- pkgs/servers/search/sphinxsearch/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+> @@ -27,6 +27,7 @@ profile=/nix/var/nix/profiles/system
+>  buildHost=
+>  targetHost=
+>  maybeSudo=()
+> +NIX="nix --option experimental-features nix-command"
 
-diff --git a/pkgs/servers/search/sphinxsearch/default.nix b/pkgs/servers/search/sphinxsearch/default.nix
-index f32bcf1a6ba3..5c29d8b47808 100644
---- a/pkgs/servers/search/sphinxsearch/default.nix
-+++ b/pkgs/servers/search/sphinxsearch/default.nix
-@@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
-     expat
-   ];
- 
-+  CXXFLAGS = with stdenv.lib; concatStringsSep " " (optionals stdenv.isDarwin [
-+    # see upstream bug: http://sphinxsearch.com/bugs/view.php?id=2578
-+    # workaround for "error: invalid suffix on literal
-+    "-Wno-reserved-user-defined-literal"
-+    # workaround for "error: non-constant-expression cannot be narrowed from type 'long' to 'int'"
-+    "-Wno-c++11-narrowing"
-+  ]);
-+
-   meta = {
-     description = "An open source full text search server";
-     homepage    = http://sphinxsearch.com;
+We can't do this, because passing `--experimental-features` overrides the setting in nix.conf. So it might *disable* other features.
