@@ -1,19 +1,34 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfido2: build only Linux
-Date: Fri, 21 Feb 2020 11:55:44 +0000
-Message-ID: <80710.c589623230@nixpkgs.nixlore.dev>
-In-Reply-To: <80710@nixpkgs.nixlore.dev>
-References: <80710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pytest-timeout: disable flaky test
+Date: Fri, 21 Feb 2020 11:57:17 +0000
+Message-ID: <80718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80710#issuecomment-589623230
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80718
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No go anyway, libfido2 doesn't play well with darwin's libtool.
+###### Motivation for this change
+ZHF: #80379 
 
-Filled a bug in https://github.com/Yubico/libfido2/issues/127
+I could finally reproduce the failure on hydra by running the test in a i686-linux VM with `stress -c 5`. Only this test seems to fail reliably, so let's disable it!
 
-Disabling darwin support for now.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox))
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80718
+base-commit: e01412b5c9ef859492dd555c6da422633c1b1395
