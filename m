@@ -1,38 +1,32 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Alacritty won't start - found no glX extensions
-Date: Fri, 21 Feb 2020 08:30:21 +0000
-Message-ID: <80702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blender: 2.81a -> 2.82
+Date: Fri, 21 Feb 2020 08:34:25 +0000
+Message-ID: <80703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80702
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80703
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Since last update on `nixos-unstable`, I can't launch Alacritty. I get this error:
+###### Things done
+Updated version + hash. Backport to stable would be nice as well!
 
-```
-Alacritty encountered an unrecoverable error:
-         Error creating GL context; Received multiple errors. Errors: `[OsError("Could not create EGL display object"), OsError("`glXQueryExtensionsString` found no glX extensions")]`
-```
-cc @filalex77  @Mic92 
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. run `alacritty`
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.4, NixOS, 20.09.git.e2b4abe3c8f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(karol): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [xx] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80702
+GitHub: https://github.com/NixOS/nixpkgs/pull/80703
+base-commit: 1ddb140d95c6a1ab914f1d9f3d5169b12074c333
