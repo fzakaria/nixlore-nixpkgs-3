@@ -1,34 +1,45 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imag: init at 0.10.0
-Date: Fri, 21 Feb 2020 13:52:09 +0000
-Message-ID: <77362.rc382591147@nixpkgs.nixlore.dev>
-In-Reply-To: <77362.r362620808@nixpkgs.nixlore.dev>
-References: <77362@nixpkgs.nixlore.dev> <77362.r362620808@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2020 13:54:29 +0000
+Message-ID: <77362.r362620808@nixpkgs.nixlore.dev>
+In-Reply-To: <77362@nixpkgs.nixlore.dev>
+References: <77362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#discussion_r382591147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77362#pullrequestreview-362620808
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/imag/default.nix b/pkgs/applications/office/imag/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ openssl pkg-config ]
-> +      ++ lib.optional stdenv.isDarwin Security;
-> +
-> +  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
-> +
-> +  cargoPatches = [ ./cargo-lock.patch ];
+As you know, tests are currently failing, and as a result, derivation doesn't build:
 
-@matthiasbeyer I understand the noise concern, and yet, consider:
+```
+running 6 tests
+test tests::test_link_modificates ... ok
+test tests::test_linking_links ... ok
+test tests::test_linking_links_unlinking_removes_links ... FAILED
+test tests::test_multilinking ... ok
+test tests::test_linking_more_than_two ... ok
+test tests::test_linking_and_unlinking_more_than_two ... FAILED
 
-- https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html
-- https://doc.rust-lang.org/cargo/faq.html#why-do-binaries-have-cargolock-in-version-control-but-not-libraries
+failures:
 
-> If you’re building an end product, which are executable like command-line tool or an application, or a system library with crate-type of `staticlib` or `cdylib`, check Cargo.lock into `git`.
+---- tests::test_linking_links_unlinking_removes_links stdout ----
+thread 'tests::test_linking_links_unlinking_removes_links' panicked at 'assertion failed: `(left == right)`
+  left: `Array([String("test2")])`,
+ right: `Array([])`', bin/core/imag-link/src/lib.rs:520:9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
 
-Currently, because lock file is not checked in, it's impossible to replicate the exact set of dependencies that you're developing `imag` with.
+---- tests::test_linking_and_unlinking_more_than_two stdout ----
+thread 'tests::test_linking_and_unlinking_more_than_two' panicked at 'assertion failed: `(left == right)`
+  left: `Array([String("test2"), String("test3")])`,
+ right: `Array([])`', bin/core/imag-link/src/lib.rs:560:9
+
+
+failures:
+    tests::test_linking_and_unlinking_more_than_two
+    tests::test_linking_links_unlinking_removes_links
+```
+
+If those tests are supposed to fail, consider [skipping them](https://github.com/NixOS/nixpkgs/commit/e74db0330f640a9b80b73885af8dfc266f50a2d3#diff-131c1a80e3a7bb7c25b5dc7087502727R19-R24).
