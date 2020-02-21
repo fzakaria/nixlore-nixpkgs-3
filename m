@@ -1,31 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] wdisplays: add debug symbols in separate output
-Date: Fri, 21 Feb 2020 21:50:00 +0000
-Message-ID: <80751.patch.5646f2d2230c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] sway: add debug symbols in separate output
+Date: Fri, 21 Feb 2020 21:50:01 +0000
+Message-ID: <80751.patch.989b916155c3@nixpkgs.nixlore.dev>
 In-Reply-To: <80751@nixpkgs.nixlore.dev>
 References: <80751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751/commits/5646f2d2230cc038fd10c0f2002c8697c328555f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751/commits/989b916155c3379a269c4453f814dc1f4e933b6c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/wdisplays/default.nix | 2 ++
+ pkgs/applications/window-managers/sway/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/graphics/wdisplays/default.nix b/pkgs/tools/graphics/wdisplays/default.nix
-index baa05be821bc..cf9060f9b041 100644
---- a/pkgs/tools/graphics/wdisplays/default.nix
-+++ b/pkgs/tools/graphics/wdisplays/default.nix
-@@ -7,6 +7,8 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ gtk3 epoxy wayland ];
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index a020c10a3485..d11bbb0b3385 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+     ./load-configuration-from-etc.patch
+   ];
  
 +  separateDebugInfo = true;
 +
-   src = fetchFromGitHub {
-     owner = "cyclopsian";
-     repo = "wdisplays";
+   nativeBuildInputs = [
+     pkgconfig meson ninja scdoc
+   ];
