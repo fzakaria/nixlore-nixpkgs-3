@@ -1,31 +1,15 @@
-From: "despresc" <despresc@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: duplicity fails when using the b2 backend due to unmet dependency
-Date: Fri, 21 Feb 2020 02:39:35 +0000
-Message-ID: <80684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.64.1 -> 0.65.1
+Date: Fri, 21 Feb 2020 03:07:53 +0000
+Message-ID: <80646.merged.1582254473@nixpkgs.nixlore.dev>
+In-Reply-To: <80646@nixpkgs.nixlore.dev>
+References: <80646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80684
-X-GitHub-Login: despresc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80646
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
- Attempting to use the `b2` backend of `duplicity` now results in the error:
-```
-BackendException: B2 backend requires B2 Python SDK (pip install b2sdk)
-```
-
-I assume this is related to the recent merge of  #76988. This seems to require #78116?
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.20, NixOS, 20.09pre213994.e2b4abe3c8f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre213994.e2b4abe3c8f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/80684
+Merged into master as c850e9ef7f0ee0de15de1401c1a9463c57b03783.
