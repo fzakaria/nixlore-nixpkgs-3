@@ -1,19 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2020.2 -> 2020.3
-Date: Fri, 21 Feb 2020 13:54:31 +0000
-Message-ID: <80721.r362643043@nixpkgs.nixlore.dev>
-In-Reply-To: <80721@nixpkgs.nixlore.dev>
-References: <80721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_2: 2.3.0 -> 2.3.1
+Date: Fri, 21 Feb 2020 14:04:03 +0000
+Message-ID: <80725.merged.1582293843@nixpkgs.nixlore.dev>
+In-Reply-To: <80725@nixpkgs.nixlore.dev>
+References: <80725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80721#pullrequestreview-362643043
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80725
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This seems really serious. Note to whoever merges this: please also backport this to 19.09 and 20.03.
-
-Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
+Merged into master as 09c1342c70c6b31c6065b2b46e0b1c50f0ef990e.
