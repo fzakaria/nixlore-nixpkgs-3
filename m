@@ -1,82 +1,33 @@
-From: "mucaho" <mucaho@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clingcon: init at 3.3.0
-Date: Fri, 21 Feb 2020 11:59:37 +0000
-Message-ID: <80719.patch.202c2a8effa5@nixpkgs.nixlore.dev>
-In-Reply-To: <80719@nixpkgs.nixlore.dev>
-References: <80719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qogir-icon-theme: 2020-01-29 -> 2020-02-21
+Date: Fri, 21 Feb 2020 12:04:29 +0000
+Message-ID: <80720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719/commits/202c2a8effa549eab4ca3240d2d5bab36ab00fbc
-X-GitHub-Login: mucaho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80720
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/potassco/clingcon.nix       | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/science/logic/potassco/clingcon.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
-new file mode 100644
-index 000000000000..1203822d86e9
---- /dev/null
-+++ b/pkgs/applications/science/logic/potassco/clingcon.nix
-@@ -0,0 +1,43 @@
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, bison
-+, re2c
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "clingcon";
-+  version = "3.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "potassco";
-+    repo = "${pname}";
-+    rev = "v${version}";
-+    fetchSubmodules = true;
-+    sha256 = "1q7517h10jfvjdk2czq8d6y57r8kr1j1jj2k2ip2qxkpyfigk4rs";
-+   };
-+
-+  # deal with clingcon through git submodules recursively importing
-+  # an outdated version of libpotassco which uses deprecated <xlocale.h> header in .cpp files
-+  postPatch = ''
-+    find ./ -type f -exec sed -i 's/<xlocale.h>/<locale.h>/g' {} \;
-+  '';
-+
-+  nativeBuildInputs = [ cmake bison re2c ];
-+
-+  cmakeFlags = [
-+    "-DCLINGCON_MANAGE_RPATH=ON"
-+    "-DCLINGO_BUILD_WITH_PYTHON=OFF"
-+    "-DCLINGO_BUILD_WITH_LUA=OFF"
-+  ];
-+
-+  meta = {
-+    inherit version;
-+    description = "Extension of clingo to handle constraints over integers";
-+    license = stdenv.lib.licenses.gpl3; # for now GPL3, next version MIT!
-+    platforms = stdenv.lib.platforms.unix;
-+    homepage = "https://potassco.org/";
-+    downloadPage = "https://github.com/potassco/clingcon/releases/";
-+    changelog = "https://github.com/potassco/clingcon/releases/tag/v${version}";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c8282ef729d..aad00a719d8e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1451,6 +1451,8 @@ in
- 
-   clingo = callPackage ../applications/science/logic/potassco/clingo.nix { };
- 
-+  clingcon = callPackage ../applications/science/logic/potassco/clingcon.nix { };
-+
-   clprover = callPackage ../applications/science/logic/clprover/clprover.nix { };
- 
-   coloredlogs = with python3Packages; toPythonApplication coloredlogs;
+Update to version [2020-02-21](https://github.com/vinceliuice/Qogir-icon-theme/releases/tag/2020-02-21)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80720
+base-commit: 41944946de3a9ddb9dbe7c091bf6bc1d92f9c34b
