@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pyodbc: 4.0.28 -> 4.0.30
-Date: Fri, 21 Feb 2020 07:11:42 +0000
-Message-ID: <80695.patch.b148205235ad@nixpkgs.nixlore.dev>
-In-Reply-To: <80695@nixpkgs.nixlore.dev>
-References: <80695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] patroni: init at 1.6.4
+Date: Fri, 21 Feb 2020 07:19:47 +0000
+Message-ID: <80696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80695/commits/b148205235ad1090fdca423ce7003e6da13da945
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80696
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyodbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyodbc/default.nix b/pkgs/development/python-modules/pyodbc/default.nix
-index bef4969d7d2e..7451b1102ed2 100644
---- a/pkgs/development/python-modules/pyodbc/default.nix
-+++ b/pkgs/development/python-modules/pyodbc/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyodbc";
--  version = "4.0.28";
-+  version = "4.0.30";
-   disabled = isPyPy;  # use pypypdbc instead
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "510643354c4c687ed96bf7e7cec4d02d6c626ecf3e18696f5a0228dd6d11b769";
-+    sha256 = "0skjpraar6hcwsy82612bpj8nw016ncyvvq88j5syrikxgp5saw5";
-   };
- 
-   buildInputs = [ unixODBC ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80696
+base-commit: 4f7484f03895a75d375dbe9da1e2f370e3a9a9ac
