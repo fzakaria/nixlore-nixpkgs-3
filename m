@@ -1,15 +1,15 @@
-From: "haskelious" <haskelious@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainloop: 1.13.0 -> 1.14.0
-Date: Fri, 21 Feb 2020 20:15:08 +0000
-Message-ID: <80668.c589817666@nixpkgs.nixlore.dev>
-In-Reply-To: <80668@nixpkgs.nixlore.dev>
-References: <80668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectmorph: 0.5.0 -> 0.5.1
+Date: Fri, 21 Feb 2020 20:25:19 +0000
+Message-ID: <80737.merged.1582316719@nixpkgs.nixlore.dev>
+In-Reply-To: <80737@nixpkgs.nixlore.dev>
+References: <80737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80668#issuecomment-589817666
-X-GitHub-Login: haskelious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80737
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not ready to merge. There seem to be issues with the change. I need to check & confirm. I will resubmit once ready.
+Merged into master as db520be3ce6bf739e18fd94458f40a0a8b80ba59.
