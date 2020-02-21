@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] Update Haskell package set to LTS 15.1 (plus other fixes)
-Date: Fri, 21 Feb 2020 02:20:15 +0000
-Message-ID: <79819.c589466673@nixpkgs.nixlore.dev>
-In-Reply-To: <79819@nixpkgs.nixlore.dev>
-References: <79819@nixpkgs.nixlore.dev>
+Subject: Re: neovim fails to build on master (due to lua / luarocks)
+Date: Fri, 21 Feb 2020 07:05:20 +0000
+Message-ID: <79870.c589526709@nixpkgs.nixlore.dev>
+In-Reply-To: <79870@nixpkgs.nixlore.dev>
+References: <79870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819#issuecomment-589466673
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79870#issuecomment-589526709
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti seems like the title says LTS-15.0, but this branch is still using LTS-14.x
+And it builds on release-20.03 (tested 3b9b66d265d589946a20f04ea27490d7917d20db) too. Thanks!
