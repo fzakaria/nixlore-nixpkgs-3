@@ -1,17 +1,19 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niv: reduce the closure size when using the executable
-Date: Fri, 21 Feb 2020 12:10:45 +0000
-Message-ID: <80644.c589627782@nixpkgs.nixlore.dev>
-In-Reply-To: <80644@nixpkgs.nixlore.dev>
-References: <80644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfido2: build only Linux
+Date: Fri, 21 Feb 2020 12:15:26 +0000
+Message-ID: <80710.r362589563@nixpkgs.nixlore.dev>
+In-Reply-To: <80710@nixpkgs.nixlore.dev>
+References: <80710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80644#issuecomment-589627782
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80710#pullrequestreview-362589563
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knl could it be that you were downloading all _build_ dependencies, so that the executable could be built by nix on your machine? It doesn't appear to be present in cache.nixos.org. 
+Approved.
 
-Note: I've updated the [installation instructions](https://github.com/nmattia/niv#install) for using niv's cache.
+Currently `nix-build -A libfido2` on `x86_64-darwin` fails with `Package ‘systemd-242’ in pkgs/os-specific/linux/systemd/default.nix:220 is not supported on ‘x86_64-darwin’, refusing to evaluate`, setting `meta.platforms` here makes its unsupported status transparent.
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
