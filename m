@@ -1,67 +1,32 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/nixos-rebuild: declare nix-command usage
-Date: Fri, 21 Feb 2020 12:59:00 +0000
-Message-ID: <80724.patch.e744c47db5fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/nix-daemon: declare nix-command usage
+Date: Fri, 21 Feb 2020 12:59:01 +0000
+Message-ID: <80724.patch.94a585027936@nixpkgs.nixlore.dev>
 In-Reply-To: <80724@nixpkgs.nixlore.dev>
 References: <80724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80724/commits/e744c47db5feaa21cfb9b1a879810eaeb2603fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80724/commits/94a5850279366dfcde1707aeeb8186f2978fa9df
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise it fails with nix = nixUnstable overlay. It will also make it easier to find it when we decide to change the experimental command's syntax.
+Otherwise the nix activation script fails with nix = nixUnstable overlay. It will also make it easier to find it when we decide to change the experimental command's syntax.
 ---
- nixos/modules/installer/tools/nixos-rebuild.sh | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ nixos/modules/services/misc/nix-daemon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
-index 354274478a38..e6da586579af 100644
---- a/nixos/modules/installer/tools/nixos-rebuild.sh
-+++ b/nixos/modules/installer/tools/nixos-rebuild.sh
-@@ -27,6 +27,7 @@ profile=/nix/var/nix/profiles/system
- buildHost=
- targetHost=
- maybeSudo=()
-+NIX="nix --option experimental-features nix-command"
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 17c3582db0f6..574873107299 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -452,7 +452,7 @@ in
+     system.activationScripts.nix = stringAfter [ "etc" "users" ]
+       ''
+         # Create directories in /nix.
+-        ${nix}/bin/nix ping-store --no-net
++        ${nix}/bin/nix --option experimental-features nix-command ping-store --no-net
  
- while [ "$#" -gt 0 ]; do
-     i="$1"; shift 1
-@@ -281,7 +282,7 @@ fi
- 
- # Resolve the flake.
- if [[ -n $flake ]]; then
--    flake=$(nix flake info --json "${extraBuildFlags[@]}" "${lockFlags[@]}" -- "$flake" | jq -r .url)
-+    flake=$($NIX flake info --json "${extraBuildFlags[@]}" "${lockFlags[@]}" -- "$flake" | jq -r .url)
- fi
- 
- # Find configuration.nix and open editor instead of building.
-@@ -290,7 +291,7 @@ if [ "$action" = edit ]; then
-         NIXOS_CONFIG=${NIXOS_CONFIG:-$(nix-instantiate --find-file nixos-config)}
-         exec "${EDITOR:-nano}" "$NIXOS_CONFIG"
-     else
--        exec nix edit "${lockFlags[@]}" -- "$flake#$flakeAttr"
-+        exec $NIX edit "${lockFlags[@]}" -- "$flake#$flakeAttr"
-     fi
-     exit 1
- fi
-@@ -416,7 +417,7 @@ if [ -z "$rollback" ]; then
-             pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
-         else
-             outLink=$tmpDir/result
--            nix build "$flake#$flakeAttr.config.system.build.toplevel" \
-+            $NIX build "$flake#$flakeAttr.config.system.build.toplevel" \
-               "${extraBuildFlags[@]}" "${lockFlags[@]}" --out-link $outLink
-             pathToConfig="$(readlink -f $outLink)"
-         fi
-@@ -426,7 +427,7 @@ if [ -z "$rollback" ]; then
-         if [[ -z $flake ]]; then
-             pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A system -k "${extraBuildFlags[@]}")"
-         else
--            nix build "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}"
-+            $NIX build "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}"
-             pathToConfig="$(readlink -f ./result)"
-         fi
-     elif [ "$action" = build-vm ]; then
+         # Subscribe the root user to the NixOS channel by default.
+         if [ ! -e "/root/.nix-channels" ]; then
