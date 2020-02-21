@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.apio: init at 0.4.0
-Date: Sun, 09 Feb 2020 09:03:20 +0000
-Message-ID: <52884.closed.1581239000@nixpkgs.nixlore.dev>
-In-Reply-To: <52884@nixpkgs.nixlore.dev>
-References: <52884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvswitch: better integration with systemd
+Date: Fri, 21 Feb 2020 06:59:45 +0000
+Message-ID: <53033.c589525323@nixpkgs.nixlore.dev>
+In-Reply-To: <53033@nixpkgs.nixlore.dev>
+References: <53033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52884
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53033#issuecomment-589525323
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any hope of getting this merged ?
