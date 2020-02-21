@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim (luajitPackages.luv) does not install correctly
-Date: Fri, 21 Feb 2020 10:55:38 +0000
-Message-ID: <80704.c589604283@nixpkgs.nixlore.dev>
-In-Reply-To: <80704@nixpkgs.nixlore.dev>
-References: <80704@nixpkgs.nixlore.dev>
+Subject: Re: Alacritty won't start - found no glX extensions
+Date: Fri, 21 Feb 2020 10:55:59 +0000
+Message-ID: <80702.c589604410@nixpkgs.nixlore.dev>
+In-Reply-To: <80702@nixpkgs.nixlore.dev>
+References: <80702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80704#issuecomment-589604283
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80702#issuecomment-589604410
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I agree with that conclusion.  For me, on e2b4abe3c8f the build is broken with the error above and on current master it isn't.  EDIT: note that the channels lag behind, usually less than a couple days, but sometimes we get a week or two due to some harder regression.
+Do you have this set? https://github.com/Mic92/dotfiles/blob/master/nixos/modules/intel-graphics.nix#L5 We also have https://github.com/NixOS/nixos-hardware/ which might help getting opengl to work for some devices.
