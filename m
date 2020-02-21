@@ -1,35 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pyroute2: 0.5.7 -> 0.5.9
-Date: Fri, 21 Feb 2020 06:06:55 +0000
-Message-ID: <80691.r362415744@nixpkgs.nixlore.dev>
-In-Reply-To: <80691@nixpkgs.nixlore.dev>
-References: <80691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseaudio-dlna: add missing setuptools dep
+Date: Fri, 21 Feb 2020 06:13:05 +0000
+Message-ID: <80693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80691#pullrequestreview-362415744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80693
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-```
-[6 built, 17 copied (12.1 MiB), 2.6 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80691
-4 package built:
-pulseaudio-dlna python27Packages.pyroute2 python37Packages.pyroute2 python38Packages.pyroute2
-```
-reported missing dependency in setup.py https://github.com/svinota/pyroute2/pull/679
-```
-$ ./results/python37Packages.pyroute2/bin/ss2
-Traceback (most recent call last):
-  File "/nix/store/7wsicyf6lf5z0fj8flxi5kkjg2pv1prf-python3.7-pyroute2-0.5.9/bin/.ss2-wrapped", line 28, in <module>
-    import psutil
-ModuleNotFoundError: No module named 'psutil'
-```
-I'll do a separate PR to address:
+###### Motivation for this change
+to fix:
 ```
 $ ./results/pulseaudio-dlna/bin/pulseaudio-dlna --help
 Traceback (most recent call last):
@@ -39,5 +21,27 @@ Traceback (most recent call last):
     import pkg_resources
 ImportError: No module named pkg_resources
 ```
+related PR: https://github.com/NixOS/nixpkgs/pull/80691
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+[2 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80693
+1 package built:
+pulseaudio-dlna
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80693
+base-commit: a9ef3e3f48591ff6931946e4dec4382d52aed31d
