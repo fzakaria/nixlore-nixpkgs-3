@@ -1,15 +1,26 @@
-From: "brettlyons" <brettlyons@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.notational-fzf-vim: patch plugin to fix missing runtime dependency
-Date: Fri, 21 Feb 2020 22:30:49 +0000
-Message-ID: <80657.c589864503@nixpkgs.nixlore.dev>
-In-Reply-To: <80657@nixpkgs.nixlore.dev>
-References: <80657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clingcon: init at 3.3.0
+Date: Fri, 21 Feb 2020 22:31:18 +0000
+Message-ID: <80719.rc382837451@nixpkgs.nixlore.dev>
+In-Reply-To: <80719.patch.202c2a8effa5@nixpkgs.nixlore.dev>
+References: <80719@nixpkgs.nixlore.dev> <80719.patch.202c2a8effa5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80657#issuecomment-589864503
-X-GitHub-Login: brettlyons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#discussion_r382837451
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I'm not sure if this adds rg to the path, I do know that the plugin runs execute!("rg") rather than having it coded in, so adding ripgrep to PATH made the most sense to me.  Idk if buildinputs does that, or if something else is necessary?
+> diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchFromGitHub, cmake, bison, re2c }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "clingcon";
+> +  version = "3.3.0";
+> +  name = "${pname}-${version}";
+
+This attribute is created automatically if `pname` and `version` are used, no need for it :).
+```suggestion
+```
