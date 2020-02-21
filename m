@@ -1,34 +1,33 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maven: make jdk overridable
-Date: Fri, 21 Feb 2020 13:28:14 +0000
-Message-ID: <80728.patch.0141cfefbc49@nixpkgs.nixlore.dev>
-In-Reply-To: <80728@nixpkgs.nixlore.dev>
-References: <80728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordic: 1.6.5 -> 1.8.1
+Date: Fri, 21 Feb 2020 13:35:46 +0000
+Message-ID: <80729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80728/commits/0141cfefbc49b475cdff57b1e8d9390f24acd309
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80729
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to use maven with different (newer) jdks.
+###### Motivation for this change
 
-Fixes #75630
+Update to version [1.8.1](https://github.com/EliverLara/Nordic/releases/tag/V1.8.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/build-managers/apache-maven/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/build-managers/apache-maven/builder.sh b/pkgs/development/tools/build-managers/apache-maven/builder.sh
-index 8d06352b1356..2760bb95fcf5 100644
---- a/pkgs/development/tools/build-managers/apache-maven/builder.sh
-+++ b/pkgs/development/tools/build-managers/apache-maven/builder.sh
-@@ -5,7 +5,7 @@ unpackPhase
- mkdir -p $out/maven
- cp -r $name/* $out/maven
- 
--makeWrapper $out/maven/bin/mvn $out/bin/mvn --set JAVA_HOME "$jdk"
-+makeWrapper $out/maven/bin/mvn $out/bin/mvn --set-default JAVA_HOME "$jdk"
- 
- # Add the maven-axis and JIRA plugin by default when using maven 1.x
- if [ -e $out/maven/bin/maven ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/80729
+base-commit: eca68bd5655a4dc062d716fe41c060b9bce71f37
