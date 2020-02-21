@@ -1,19 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: 8.1p1 -> 8.2p1
-Date: Fri, 21 Feb 2020 23:26:23 +0000
-Message-ID: <80196.c589879298@nixpkgs.nixlore.dev>
-In-Reply-To: <80196@nixpkgs.nixlore.dev>
-References: <80196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python.pkgs.scikits-odes: 2.4.0-9-g93075ae -> 2.6.1
+Date: Fri, 21 Feb 2020 23:29:35 +0000
+Message-ID: <80540.rc382852899@nixpkgs.nixlore.dev>
+In-Reply-To: <80540.rc381394359@nixpkgs.nixlore.dev>
+References: <80540@nixpkgs.nixlore.dev> <80540.rc381394359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196#issuecomment-589879298
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80540#discussion_r382852899
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval problems solved by disabling libfido2 feature for Darwin. This was caused because the libfido2 package does not build for Darwin at the moment (simply adding IOKit to libfido2 darwin package did not do the trick). That's why I limited libfido2 feature only to Linux.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14398,8 +14398,6 @@ in
+>  
+>    sundials = callPackage ../development/libraries/sundials { };
 
-Debian team meanwhile updated the gssapi patch for 8.2p1 so I also bumped openssh_gssapi to this version.
-
-All is set for review. Also, we definitively want this in 20.03 as well.
+It's unrelated to the package bump - I'd rather see that in a separate commit in #79864.
