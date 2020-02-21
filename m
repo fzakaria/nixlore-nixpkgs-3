@@ -1,34 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytest-timeout: disable flaky test
-Date: Fri, 21 Feb 2020 11:57:17 +0000
-Message-ID: <80718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytest-timeout: disable flaky test
+Date: Fri, 21 Feb 2020 11:57:18 +0000
+Message-ID: <80718.patch.c4865b8933b5@nixpkgs.nixlore.dev>
+In-Reply-To: <80718@nixpkgs.nixlore.dev>
+References: <80718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80718/commits/c4865b8933b53ea7eb48637aff33f43a09e0eab8
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #80379 
-
-I could finally reproduce the failure on hydra by running the test in a i686-linux VM with `stress -c 5`. Only this test seems to fail reliably, so let's disable it!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox))
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80718
-base-commit: e01412b5c9ef859492dd555c6da422633c1b1395
+ pkgs/development/python-modules/pytest-timeout/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
+index 3997e716817f..3849fffd47c0 100644
+--- a/pkgs/development/python-modules/pytest-timeout/default.nix
++++ b/pkgs/development/python-modules/pytest-timeout/default.nix
+@@ -21,7 +21,10 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [ pytest pexpect ];
+-  checkPhase = ''pytest -ra'';
++  checkPhase = ''
++    # test_suppresses_timeout_when_pdb_is_entered fails under heavy load
++    pytest -ra -k 'not test_suppresses_timeout_when_pdb_is_entered'
++  '';
+ 
+   meta = with lib;{
+     description = "py.test plugin to abort hanging tests";
