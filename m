@@ -1,22 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-wide: Fix with nixUnstable
-Date: Fri, 21 Feb 2020 13:26:56 +0000
-Message-ID: <80724.rc382579736@nixpkgs.nixlore.dev>
-In-Reply-To: <80724.rc382576771@nixpkgs.nixlore.dev>
-References: <80724@nixpkgs.nixlore.dev> <80724.rc382576771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_2: 2.3.0 -> 2.3.1
+Date: Fri, 21 Feb 2020 13:27:03 +0000
+Message-ID: <80725.c589652327@nixpkgs.nixlore.dev>
+In-Reply-To: <80725@nixpkgs.nixlore.dev>
+References: <80725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80724#discussion_r382579736
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80725#issuecomment-589652327
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -102,6 +102,7 @@ if [[ -z $system ]]; then
->      outLink="$tmpdir/system"
->      nix build --out-link "$outLink" --store "$mountPoint" "${extraBuildFlags[@]}" \
->          --extra-substituters "$sub" \
-> +        --option experimental-features nix-command \
-
-Dogfooding == using it yourself, not making other users use it :-)
+@GrahamcOfBorg build ocamlPackages.dune-configurator
