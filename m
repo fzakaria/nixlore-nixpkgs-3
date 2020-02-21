@@ -1,13 +1,13 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add nix-store-gcs-proxy service
-Date: Fri, 21 Feb 2020 11:00:40 +0000
-Message-ID: <79925.rc382521859@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2020 12:37:14 +0000
+Message-ID: <79925.rc382558994@nixpkgs.nixlore.dev>
 In-Reply-To: <79925.rc382028483@nixpkgs.nixlore.dev>
 References: <79925@nixpkgs.nixlore.dev> <79925.rc382028483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79925#discussion_r382521859
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79925#discussion_r382558994
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    options = {
 > +      enable = mkOption {
 
-AFAIU `mkEnableOption` sets `false` as the default, whereas here we want it to be `true`.
+fair
