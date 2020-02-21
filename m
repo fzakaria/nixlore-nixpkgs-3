@@ -1,55 +1,56 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_mypaint-brushes1:_1.3.0_=E2=86=92_1.3.1?=
-Date: Fri, 21 Feb 2020 11:31:15 +0000
-Message-ID: <80715.patch.0328d77cb813@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_gegl=5F0=5F4:_0.4.20_=E2=86=92_0.4.22?=
+Date: Fri, 21 Feb 2020 11:31:16 +0000
+Message-ID: <80715.patch.abacc6813867@nixpkgs.nixlore.dev>
 In-Reply-To: <80715@nixpkgs.nixlore.dev>
 References: <80715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80715/commits/0328d77cb8134d7dc79c0e4c4fd967f6647ac1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80715/commits/abacc68138675956c01eccfb120de5ce525bd86c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mypaint/mypaint-brushes/releases/tag/v1.3.1
+https://gitlab.gnome.org/GNOME/gegl/blob/GEGL_0_4_22/docs/NEWS.txt#L1-9
 ---
- pkgs/development/libraries/mypaint-brushes/1.0.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/gegl/4.0.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mypaint-brushes/1.0.nix b/pkgs/development/libraries/mypaint-brushes/1.0.nix
-index 115d818d9365..c66329fa633a 100644
---- a/pkgs/development/libraries/mypaint-brushes/1.0.nix
-+++ b/pkgs/development/libraries/mypaint-brushes/1.0.nix
-@@ -1,5 +1,4 @@
- { stdenv
--, fetchpatch
- , autoconf
- , automake
- , fetchFromGitHub
-@@ -8,23 +7,15 @@
+diff --git a/pkgs/development/libraries/gegl/4.0.nix b/pkgs/development/libraries/gegl/4.0.nix
+index 639ad8d0e51a..803cf853be14 100644
+--- a/pkgs/development/libraries/gegl/4.0.nix
++++ b/pkgs/development/libraries/gegl/4.0.nix
+@@ -18,6 +18,7 @@
+ , netsurf
+ , pango
+ , poly2tri-c
++, poppler
+ , bzip2
+ , json-glib
+ , gettext
+@@ -34,14 +35,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "mypaint-brushes";
--  version = "1.3.0";
-+  version = "1.3.1";
+   pname = "gegl";
+-  version = "0.4.20";
++  version = "0.4.22";
  
-   src = fetchFromGitHub {
-     owner = "mypaint";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1iz89z6v2mp8j1lrf942k561s8311i3s34ap36wh4rybb2lq15m0";
-+    sha256 = "1c95l1vfz7sbrdlzrbz7h1p6s1k113kyjfd9wfnxlm0p6562cz3j";
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
+   src = fetchurl {
+     url = "https://download.gimp.org/pub/gegl/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1zrxnxlhn0jmshg4n2m2xlgi886w059ynkiiihm7rpi05fs8pg93";
++    sha256 = "0q9cckf90fb82qc5d496fjz459f1xw4j4p3rff1f57yivx0yr20q";
    };
  
--  patches = [
--    # build with automake 1.16
--    (fetchpatch {
--      url = https://github.com/Jehan/mypaint-brushes/commit/1e9109dde3bffd416ed351c3f30ecd6ffd0ca2cd.patch;
--      sha256 = "0mi8rwbirl0ib22f2hz7kdlgi4hw8s3ab29b003dsshdyzn5iha9";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoconf
-     automake
+   patches = [
+@@ -71,6 +72,7 @@ stdenv.mkDerivation rec {
+     netsurf.libnsgif
+     pango
+     poly2tri-c
++    poppler
+     bzip2
+     libraw
+     libwebp
