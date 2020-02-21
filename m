@@ -1,25 +1,27 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssb-patchwork: 3.17.2 -> 3.17.4
-Date: Fri, 21 Feb 2020 13:03:10 +0000
-Message-ID: <80446.rc382569608@nixpkgs.nixlore.dev>
-In-Reply-To: <80446.patch.14dd10497daa@nixpkgs.nixlore.dev>
-References: <80446@nixpkgs.nixlore.dev> <80446.patch.14dd10497daa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] luaPackages.luv: cleanup build
+Date: Fri, 21 Feb 2020 13:04:59 +0000
+Message-ID: <80528.rc382570392@nixpkgs.nixlore.dev>
+In-Reply-To: <80528.rc382523919@nixpkgs.nixlore.dev>
+References: <80528@nixpkgs.nixlore.dev> <80528.rc382523919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80446#discussion_r382569608
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528#discussion_r382570392
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
-> @@ -23,7 +23,7 @@ let
->      name = "ssb-patchwork";
->      exec = "${binary}/bin/ssb-patchwork";
->      icon = "ssb-patchwork.png";
-> -    comment = "Decentralized messaging and sharing app";
-> +    comment = "Client for the decentralized social network Secure Scuttlebutt";
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -264,36 +264,51 @@ with super;
+> [...]
+> -    # is not possible with luarocks and the current luv rockspec
+> -    # While at it, remove bundled libuv source entirely to be sure.
+> -    # We may wish to drop bundled lua submodules too...
+> -    preBuild = ''
+> -     sed -i 's,\(option(WITH_SHARED_LIBUV.*\)OFF,\1ON,' CMakeLists.txt
+> -     rm -rf deps/libuv
+> -    '';
+> +  luv = pkgs.stdenv.mkDerivation rec {
 
-Changed this so that Patchwork can be found more easily via e.g. rofi by typing "scuttlebutt" (requires customizing rofi).
-
-I'm also open to changing `makeDesktopItem` to accept a `keywords` argument instead.
+I sort of agree but my opinion is not too strong either.. @teto what do you think?
