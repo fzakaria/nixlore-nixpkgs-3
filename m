@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
-Date: Fri, 21 Feb 2020 21:04:06 +0000
-Message-ID: <80552.c589834215@nixpkgs.nixlore.dev>
-In-Reply-To: <80552@nixpkgs.nixlore.dev>
-References: <80552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rambox: don't build from sources
+Date: Fri, 21 Feb 2020 21:21:32 +0000
+Message-ID: <80370.c589840172@nixpkgs.nixlore.dev>
+In-Reply-To: <80370@nixpkgs.nixlore.dev>
+References: <80370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#issuecomment-589834215
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80370#issuecomment-589840172
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should avoid it. One or a couple of packages is not worth it IMO
+@gnidorah I might did that too.
