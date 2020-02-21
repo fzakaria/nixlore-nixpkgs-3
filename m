@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.org-roam: init at 0.1.2
-Date: Fri, 21 Feb 2020 14:57:57 +0000
-Message-ID: <80280.c589688785@nixpkgs.nixlore.dev>
-In-Reply-To: <80280@nixpkgs.nixlore.dev>
-References: <80280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: disable test ipc_closed_handle
+Date: Fri, 21 Feb 2020 15:03:17 +0000
+Message-ID: <80341.c589691001@nixpkgs.nixlore.dev>
+In-Reply-To: <80341@nixpkgs.nixlore.dev>
+References: <80341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80280#issuecomment-589688785
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80341#issuecomment-589691001
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try to get upstream to upload the package to elpa/melpa?
+:thinking:  this actually seems interesting: https://github.com/libuv/libuv/pull/2679  &ndash; perhaps it would allow us to enable many of the tests in nixpkgs again, though that doesn't seem an important aim to me...
