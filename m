@@ -1,40 +1,33 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webdis: init at 0.1.9
-Date: Fri, 21 Feb 2020 21:43:27 +0000
-Message-ID: <80669.rc382819683@nixpkgs.nixlore.dev>
-In-Reply-To: <80669.rc382806296@nixpkgs.nixlore.dev>
-References: <80669@nixpkgs.nixlore.dev> <80669.rc382806296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] treewide: add a debug-output to a few packages
+Date: Fri, 21 Feb 2020 21:49:55 +0000
+Message-ID: <80751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80669#discussion_r382819683
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/webdis/default.nix b/pkgs/development/tools/database/webdis/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1hwdmasdr09zlm2pw91wygc87xq2gyg8mi0lb8yqm5nimw5vnzpq";
-> +  };
-> +
-> +  buildInputs = [ hiredis http-parser jansson libevent ];
-> +
-> +  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+###### Motivation for this change
 
-No, it's not the default. This is the output that comes when line 16 is commented out:
+After learning about the optional [debug](https://nixos.wiki/wiki/Debug_Symbols)-output I realized that only a few packages provide debug symbols. This PR adds the `debug`-output to an arbitrary list of packages to spread the usage of this feature.
 
-```
-gcc -o webdis webdis.o cmd.o worker.o slog.o server.o acl.o md5/md5.o sha1/sha1.o http.o client.o websocket.o pool.o conf.o formats/json.o formats/raw.o formats/common.o formats/custom-type.o hiredis/hiredis.o hiredis/sds.o hiredis/net.o hiredis/async.o hiredis/read.o hiredis/dict.o jansson/src/dump.o jansson/src/error.o jansson/src/hashtable.o jansson/src/load.o jansson/src/strbuffer.o jansson/src/utf.o jansson/src/value.o jansson/src/variadic.o http-parser/http_parser.o b64/cencode.o -levent -pthread
-installing
-install flags: SHELL=/nix/store/1iaxkm0941nj1m4m5g4fxgg4cq5jckf0-bash-4.4-p23/bin/bash install
-mkdir -p //usr/local
-mkdir: cannot create directory '//usr': Permission denied
-make: *** [Makefile:45: //usr/local] Error 1
-builder for '/nix/store/d1sqj80cxlb5vcqssda2clkyr3pwycbr-webdis-0.1.7.drv' failed with exit code 2
-error: build of '/nix/store/d1sqj80cxlb5vcqssda2clkyr3pwycbr-webdis-0.1.7.drv' failed
-````
+###### Things done
 
-I'm not sure what said comment should look like?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80751
+base-commit: f4dbf4402b689a7748ed2f0acfdb301a55a4cc30
