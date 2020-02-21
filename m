@@ -1,37 +1,26 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bear: Use python3 by default
-Date: Fri, 21 Feb 2020 22:16:04 +0000
-Message-ID: <80753.patch.b7995e78ff48@nixpkgs.nixlore.dev>
-In-Reply-To: <80753@nixpkgs.nixlore.dev>
-References: <80753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clingcon: init at 3.3.0
+Date: Fri, 21 Feb 2020 22:28:25 +0000
+Message-ID: <80719.c589863837@nixpkgs.nixlore.dev>
+In-Reply-To: <80719@nixpkgs.nixlore.dev>
+References: <80719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80753/commits/b7995e78ff48b314f7d772279a77f8c6d6f7066b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#issuecomment-589863837
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Which documentation is meant here?
 
-diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
-index ec1577c51079..9e2fb13b0e7a 100644
---- a/pkgs/development/tools/build-managers/bear/default.nix
-+++ b/pkgs/development/tools/build-managers/bear/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, python }:
-+{ stdenv, fetchFromGitHub, cmake, python3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "bear";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ python ]; # just for shebang of bin/bear
-+  buildInputs = [ python3 ]; # just for shebang of bin/bear
- 
-   doCheck = false; # all fail
- 
+If someone makes a PR that _changes_ something substantial in NixOS, he might need to make changes to documentation. In the very frequent case of a new package there's no need to update documentation.
+
+> - No package depends on this newly introduced package, nor does this change introduce any modifications to existing packages
+> - Running this command throws an error for me
+
+Yea this [ ] is kind of confusing. In general, as a contributor, you don't really need to tick all of those boxes, just tick what ever you feel is necessary and reviewers will generally cooperate. For new pacakges (or updates) what's most important is:
+
+[ ] Tested execution of all binary files
+
+And if you use Linux / NixOS, please build the package in a sandbox, (as it is by default with `nix-daemon`).
