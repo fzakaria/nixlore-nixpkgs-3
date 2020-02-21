@@ -1,31 +1,35 @@
-From: "Klaas van Schelven" <klaas@vanschelven.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.httpretty: disable flaky test
-Date: Fri, 21 Feb 2020 08:16:47 +0000
-Message-ID: <80699.patch.934738dde9a2@nixpkgs.nixlore.dev>
-In-Reply-To: <80699@nixpkgs.nixlore.dev>
-References: <80699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: fix build
+Date: Fri, 21 Feb 2020 08:22:06 +0000
+Message-ID: <80700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80699/commits/934738dde9a26d9542183ebe1715fe4a046e9aa3
-X-GitHub-Login: vanschelven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80700
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As noted upstream: https://github.com/gabrielfalcao/HTTPretty/issues/376
----
- pkgs/development/python-modules/httpretty/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
-index 86b8ef13a7ae..79c0fbfcac8a 100644
---- a/pkgs/development/python-modules/httpretty/default.nix
-+++ b/pkgs/development/python-modules/httpretty/default.nix
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-     "tests.functional.test_httplib2.test_callback_response"
-     "tests.functional.test_requests.test_streaming_responses"
-     "tests.functional.test_httplib2.test_callback_response"
-+    "tests.functional.test_requests.test_httpretty_should_allow_adding_and_overwritting_by_kwargs_u2"
-   ];
- 
-   meta = with stdenv.lib; {
+ZHF: #80379
+
+@NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80700
+base-commit: 082c7f01811826bcd6fa82f9196fe037a36c0126
