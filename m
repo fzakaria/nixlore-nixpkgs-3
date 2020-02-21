@@ -1,33 +1,40 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechatScripts.weechat-matrix: enable on darwin
-Date: Fri, 21 Feb 2020 10:37:46 +0000
-Message-ID: <80712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechatScripts.weechat-matrix: enable on darwin
+Date: Fri, 21 Feb 2020 10:37:47 +0000
+Message-ID: <80712.patch.a5ea12728668@nixpkgs.nixlore.dev>
+In-Reply-To: <80712@nixpkgs.nixlore.dev>
+References: <80712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80712/commits/a5ea12728668e9ddcd809881281108bf173b5139
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-According to @Feliix42 this works fine on Mac.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80712
-base-commit: 74ace1f0eba184615e51e42ccff10d98828fffe1
+ .../networking/irc/weechat/scripts/weechat-matrix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
+index 845dd9287663..038611ca2898 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
+@@ -64,7 +64,7 @@ in buildPythonPackage {
+       --replace '/usr/bin/env -S python3' '${scriptPython}/bin/python'
+     substituteInPlace $out/bin/matrix_decrypt \
+       --replace '/usr/bin/env python3' '${scriptPython}/bin/python'
+-   
++
+     mkdir -p $out/${python.sitePackages}
+     cp -r $src/matrix $out/${python.sitePackages}/matrix
+   '';
+@@ -75,7 +75,7 @@ in buildPythonPackage {
+     description = "A Python plugin for Weechat that lets Weechat communicate over the Matrix protocol";
+     homepage = "https://github.com/poljar/weechat-matrix";
+     license = licenses.isc;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ tilpner emily ];
+   };
+ }
