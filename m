@@ -1,24 +1,40 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.nbval: 0.9.4 -> 0.9.5
-Date: Fri, 21 Feb 2020 04:20:20 +0000
-Message-ID: <80679.r362391654@nixpkgs.nixlore.dev>
-In-Reply-To: <80679@nixpkgs.nixlore.dev>
-References: <80679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] azure-cli: 2.0.81 -> 2.1.0
+Date: Fri, 21 Feb 2020 04:27:27 +0000
+Message-ID: <80687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80679#pullrequestreview-362391654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80687
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+backporting as it may contain security fixes
 
+backport of #80678
+(cherry picked from commit 4dd173560d472ff15703d6b5225f08f6dfeb771a)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 ```
-[7 built, 33 copied (229.1 MiB), 37.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80679
-5 package built:
-python27Packages.nbval python37Packages.nbval python37Packages.onnx python38Packages.nbval python38Packages.onnx
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80687
+1 package built:
+azure-cli
 ```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80687
+base-commit: 3b9b66d265d589946a20f04ea27490d7917d20db
