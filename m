@@ -1,39 +1,50 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/CODEOWNERS: remove myself from the Haskell code owners
-Date: Fri, 21 Feb 2020 09:04:30 +0000
-Message-ID: <80705.patch.de8bc79c425c@nixpkgs.nixlore.dev>
-In-Reply-To: <80705@nixpkgs.nixlore.dev>
-References: <80705@nixpkgs.nixlore.dev>
+Subject: Re: Alacritty won't start - found no glX extensions
+Date: Fri, 21 Feb 2020 09:07:29 +0000
+Message-ID: <80702.c589564133@nixpkgs.nixlore.dev>
+In-Reply-To: <80702@nixpkgs.nixlore.dev>
+References: <80702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80705/commits/de8bc79c425c0bca95cee95a8de9b94a0157b347
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80702#issuecomment-589564133
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+It might be the case that it does not find your opengl driver.
+The same version works on my system (TM).
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 27f4da36f2d2..d84c6a595383 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -66,11 +66,11 @@
- /doc/languages-frameworks/python.section.md     @FRidh
- 
- # Haskell
--/pkgs/development/compilers/ghc                       @basvandijk @cdepillabout
--/pkgs/development/haskell-modules                     @basvandijk @cdepillabout @infinisil
--/pkgs/development/haskell-modules/default.nix         @basvandijk @cdepillabout
--/pkgs/development/haskell-modules/generic-builder.nix @basvandijk @cdepillabout
--/pkgs/development/haskell-modules/hoogle.nix          @basvandijk @cdepillabout
-+/pkgs/development/compilers/ghc                       @cdepillabout
-+/pkgs/development/haskell-modules		      @cdepillabout @infinisil
-+/pkgs/development/haskell-modules/default.nix	      @cdepillabout
-+/pkgs/development/haskell-modules/generic-builder.nix @cdepillabout
-+/pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout
- 
- # Perl
- /pkgs/development/interpreters/perl @volth
+```
+$ alacritty  --version
+alacritty 0.4.1
+```
+
+First of all verify that alacritty finds your opengl driver.
+
+```
+╭─[~]
+╰─ % strace -f -o /tmp/alacritty alacritty
+
+╭─[~]
+╰─ % grep opengl /tmp/alacritty
+12661 openat(AT_FDCWD, "/run/opengl-driver/share/glvnd/egl_vendor.d", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 7
+12661 openat(AT_FDCWD, "/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json", O_RDONLY) = 7
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/tls/haswell/x86_64/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 stat("/run/opengl-driver/lib/tls/haswell/x86_64", 0x7ffdff5fd160) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/tls/haswell/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 stat("/run/opengl-driver/lib/tls/haswell", 0x7ffdff5fd160) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/tls/x86_64/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 stat("/run/opengl-driver/lib/tls/x86_64", 0x7ffdff5fd160) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/tls/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 stat("/run/opengl-driver/lib/tls", 0x7ffdff5fd160) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/haswell/x86_64/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 stat("/run/opengl-driver/lib/haswell/x86_64", 0x7ffdff5fd160) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/haswell/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 stat("/run/opengl-driver/lib/haswell", 0x7ffdff5fd160) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/x86_64/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 stat("/run/opengl-driver/lib/x86_64", 0x7ffdff5fd160) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/libGLX_mesa.so.0", O_RDONLY|O_CLOEXEC) = 7
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/dri/tls/i965_dri.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+12661 openat(AT_FDCWD, "/run/opengl-driver/lib/dri/i965_dri.so", O_RDONLY|O_CLOEXEC) = 8
+```
