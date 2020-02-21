@@ -1,17 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khronos: init at 1.0.5
-Date: Fri, 21 Feb 2020 21:59:21 +0000
-Message-ID: <80555.r362942541@nixpkgs.nixlore.dev>
-In-Reply-To: <80555@nixpkgs.nixlore.dev>
-References: <80555@nixpkgs.nixlore.dev>
+Subject: Re: pyplot not working in ipython
+Date: Fri, 21 Feb 2020 22:22:38 +0000
+Message-ID: <80147.c589862171@nixpkgs.nixlore.dev>
+In-Reply-To: <80147@nixpkgs.nixlore.dev>
+References: <80147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80555#pullrequestreview-362942541
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-589862171
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+I'm linking the issue related to this: #25351 https://github.com/NixOS/nixpkgs/pull/53816.
+I guess something recently changed because the Qt backend used to work: I'll try bisecting.
