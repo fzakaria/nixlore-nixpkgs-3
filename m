@@ -1,40 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtl_433: 19.08 -> 20.02
-Date: Fri, 21 Feb 2020 10:09:29 +0000
-Message-ID: <80709.patch.031db7bf17e5@nixpkgs.nixlore.dev>
-In-Reply-To: <80709@nixpkgs.nixlore.dev>
-References: <80709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfido2: build only Linux
+Date: Fri, 21 Feb 2020 10:14:23 +0000
+Message-ID: <80710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80709/commits/031db7bf17e56c93b7563f7842561348f44a74a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80710
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/rtl_433/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/applications/radio/rtl_433/default.nix b/pkgs/applications/radio/rtl_433/default.nix
-index 148ad35a1f05..5faac96d28f0 100644
---- a/pkgs/applications/radio/rtl_433/default.nix
-+++ b/pkgs/applications/radio/rtl_433/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation {
- 
--  version = "19.08";
-+  version = "20.02";
-   pname = "rtl_433";
- 
-   src = fetchFromGitHub {
-     owner = "merbanan";
-     repo = "rtl_433";
--    rev = "19.08";
--    sha256 = "0cm82gm5c86qfl4dw37h8wyk77947k6fv2n1pn3xvk3wz2ygsdi6";
-+    rev = "20.02";
-+    sha256 = "11991xky9gawkragdyg27qsf7kw5bhlg7ygvf3fn7ng00x4xbh1z";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+An attempt to fix the failed evaluation in https://github.com/NixOS/nixpkgs/pull/80196.
+
+We should build libfido2 with systemd only on Linux.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80710
+base-commit: 41944946de3a9ddb9dbe7c091bf6bc1d92f9c34b
