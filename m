@@ -1,35 +1,44 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: fix build
-Date: Fri, 21 Feb 2020 08:22:06 +0000
-Message-ID: <80700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: fix build
+Date: Fri, 21 Feb 2020 08:22:07 +0000
+Message-ID: <80700.patch.69668e93d829@nixpkgs.nixlore.dev>
+In-Reply-To: <80700@nixpkgs.nixlore.dev>
+References: <80700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80700/commits/69668e93d82945ed36f165407b4831276b6a1530
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #80379
-
-@NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80700
-base-commit: 082c7f01811826bcd6fa82f9196fe037a36c0126
+ pkgs/applications/video/kodi/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 4fae93aa1a18..eef390d30ed8 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchFromGitHub, autoconf, automake, libtool, makeWrapper, linuxHeaders
++{ stdenv, lib, fetchpatch, fetchurl, fetchFromGitHub, autoconf, automake, libtool, makeWrapper, linuxHeaders
+ , pkgconfig, cmake, gnumake, yasm, python2Packages
+ , libgcrypt, libgpgerror, libunistring
+ , boost, avahi, lame, autoreconfHook
+@@ -194,6 +194,15 @@ in stdenv.mkDerivation {
+       autoconf automake libtool # still needed for some components. Check if that is the case with 19.0
+     ] ++ lib.optionals useWayland [ wayland-protocols ];
+ 
++    patches = [
++      # Adds missing cassert includes, fixing builds. This will be unnecessary
++      # after 18.6 is released (which will contain this patch)
++      (fetchpatch {
++        url = "https://github.com/xbmc/xbmc/commit/d5947e6733fd564edb68df91fd6d389d9fb82319.patch";
++        sha256 = "1shlbsbfba3074wdyhl42vgin6jfzl7sy3zsvxaxkpx8g7my9jn2";
++      })
++    ];
++
+     cmakeFlags = [
+       "-Dlibdvdcss_URL=${libdvdcss.src}"
+       "-Dlibdvdnav_URL=${libdvdnav.src}"
