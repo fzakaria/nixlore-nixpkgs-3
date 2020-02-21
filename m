@@ -1,20 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ersinakinci" <ersinakinci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rambox: don't build from sources
-Date: Fri, 21 Feb 2020 15:29:25 +0000
-Message-ID: <80370.c589702361@nixpkgs.nixlore.dev>
-In-Reply-To: <80370@nixpkgs.nixlore.dev>
-References: <80370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slack: add Darwin target
+Date: Fri, 21 Feb 2020 15:41:18 +0000
+Message-ID: <80377.c589707771@nixpkgs.nixlore.dev>
+In-Reply-To: <80377@nixpkgs.nixlore.dev>
+References: <80377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80370#issuecomment-589702361
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80377#issuecomment-589707771
+X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 
-> The non-pro version does not start for me (also it is called ramboxpro atm):
+@mmahut you're correct, it's not available for Linux yet, sorry about that. I've downgraded back to 4.2.0.
 
-Looks like that solution doesn't work with rambox community edition, I've changed back to using binaries instead of launching electron
-
-@yegortimoshenko No need to sorry, it was a nice idea, but I would like to simplify maintaining of rambox
+On a separate note, is there a policy on having multiple versions for different platforms within the same package? Is it considered good/bad practice?
