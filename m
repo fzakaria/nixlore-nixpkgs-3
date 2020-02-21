@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] KSystemLog crashes when launched from menu
-Date: Fri, 21 Feb 2020 15:51:18 +0000
-Message-ID: <80711.c589712190@nixpkgs.nixlore.dev>
-In-Reply-To: <80711@nixpkgs.nixlore.dev>
-References: <80711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.pyodbc: 4.0.28 -> 4.0.30
+Date: Fri, 21 Feb 2020 15:51:37 +0000
+Message-ID: <80695.r362727334@nixpkgs.nixlore.dev>
+In-Reply-To: <80695@nixpkgs.nixlore.dev>
+References: <80695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80711#issuecomment-589712190
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80695#pullrequestreview-362727334
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The line you see in `journalctl` is harmless, but I haven't had a chance to investigate the crash yet.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
