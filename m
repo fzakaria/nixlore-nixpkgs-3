@@ -1,27 +1,32 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualbox-image: add params
-Date: Fri, 21 Feb 2020 16:40:27 +0000
-Message-ID: <80736.rc382685460@nixpkgs.nixlore.dev>
-In-Reply-To: <80736.rc382651551@nixpkgs.nixlore.dev>
-References: <80736@nixpkgs.nixlore.dev> <80736.rc382651551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marvin: 20.4.0 -> 20.5.0
+Date: Fri, 21 Feb 2020 16:40:58 +0000
+Message-ID: <80742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80736#discussion_r382685460
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80742
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
-> @@ -45,10 +45,41 @@ in {
-> [...]
->          '';
->        };
-> +      params = mkOption {
-> +        type = with types; attrsOf (oneOf [ str int bool (listOf str) ]);
-> +        example = {
-> +          audio = "alsa";
-> +          rtcuseutc = "on";
-> +          usb = "off";
+###### Motivation for this change
+Marvin is outdated, it should be updated.
 
-Ah, good point. Let me find out how that is possible.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80742
+base-commit: 7a56099d2d9a2a748ae488d527cb1cbdbc401f51
