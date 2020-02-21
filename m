@@ -1,41 +1,30 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb-connector-c: add mysqlclient.pc pkgconfig symlink
-Date: Fri, 21 Feb 2020 23:22:04 +0000
-Message-ID: <80756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb-connector-c: add mysqlclient.pc pkgconfig symlink
+Date: Fri, 21 Feb 2020 23:22:05 +0000
+Message-ID: <80756.patch.349a991bfbdf@nixpkgs.nixlore.dev>
+In-Reply-To: <80756@nixpkgs.nixlore.dev>
+References: <80756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80756/commits/349a991bfbdf85a7baa65a4e5bdfcc7320d78e43
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some projects, like the [mysqlclient-sys](https://crates.io/crates/mysqlclient-sys) rust crate, use `pkg-config` to locate the `mysqlclient` library.
-
-The `mariadb-connector-c` package only provides compatibility links for the mysql libs and includes. Adding the `mysqlclient.pc` link increases the compatibility with the build expecting the alternative name.
-
-This fixes the currently failing build of `bitwarden_rs-mysql` in `master` and `release-20.03`.
-
-ZHF: #80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @globin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80756
-base-commit: f43ec582d4fd7fe192fa008134481f4ffa2eaf11
+ pkgs/servers/sql/mariadb/connector-c/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
+index af344d637217..fb41890d4328 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/default.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation {
+     ln -sv mariadb $out/lib/mysql
+     ln -sv mariadb $out/include/mysql
+     ln -sv mariadb_version.h $out/include/mariadb/mysql_version.h
++    ln -sv libmariadb.pc $out/lib/pkgconfig/mysqlclient.pc
+   '';
+ 
+   meta = {
