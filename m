@@ -1,17 +1,33 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icon-lang: fix build
-Date: Fri, 21 Feb 2020 11:44:18 +0000
-Message-ID: <80714.c589619925@nixpkgs.nixlore.dev>
-In-Reply-To: <80714@nixpkgs.nixlore.dev>
-References: <80714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qogir-theme: 2019-10-25 -> 2020-02-20
+Date: Fri, 21 Feb 2020 11:48:47 +0000
+Message-ID: <80717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80714#issuecomment-589619925
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80717
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build icon-lang noweb
+###### Motivation for this change
 
-Well, I guess I don't have to put `install-man` in `installTargets`. Would prefer to minimize my changes.
+Update to version [2020-02-20](https://github.com/vinceliuice/Qogir-theme/releases/tag/2020-02-20)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80717
+base-commit: 41944946de3a9ddb9dbe7c091bf6bc1d92f9c34b
