@@ -1,40 +1,33 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/nixos-option: Fix build with nixUnstable
-Date: Sat, 22 Feb 2020 08:01:26 +0000
-Message-ID: <80775.patch.60eeb0d9632c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/nixos-install: switch to legacy nix-build command
+Date: Sat, 22 Feb 2020 08:01:27 +0000
+Message-ID: <80775.patch.6aeab444f0c0@nixpkgs.nixlore.dev>
 In-Reply-To: <80775@nixpkgs.nixlore.dev>
 References: <80775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80775/commits/60eeb0d9632ca5bd972b05008a0e49b52669d31a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80775/commits/6aeab444f0c070d1b7912f64ed855ddf41a2aaa9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix::baseNameOf returns std::string_view instead of std::string in unstable Nix,
-which cannot be autocast to `const char*` expected by `nix::LegacyArgs::LegacyArgs` constructor.
+Otherwise the command will likely fail with nix.package = nixUnstable set
+since the nix-command is still experimental.
 ---
- nixos/modules/installer/tools/nixos-option/nixos-option.cc | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/installer/tools/nixos-install.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-index 1a7b07a74f8a..1dd0a47ff4ad 100644
---- a/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-+++ b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-@@ -588,13 +588,14 @@ int main(int argc, char ** argv)
-     std::string optionsExpr = "(import <nixpkgs/nixos> {}).options";
-     std::string configExpr = "(import <nixpkgs/nixos> {}).config";
-     std::vector<std::string> args;
-+    std::string_view pname = nix::baseNameOf(argv[0]);
- 
-     struct MyArgs : nix::LegacyArgs, nix::MixEvalArgs
-     {
-         using nix::LegacyArgs::LegacyArgs;
-     };
- 
--    MyArgs myArgs(nix::baseNameOf(argv[0]), [&](Strings::iterator & arg, const Strings::iterator & end) {
-+    MyArgs myArgs(pname.data(), [&](Strings::iterator & arg, const Strings::iterator & end) {
-         if (*arg == "--help") {
-             nix::showManPage("nixos-option");
-         } else if (*arg == "--version") {
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index a3ff3fe2c0c1..dfc6548cdbd6 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -100,7 +100,7 @@ sub="auto?trusted=1"
+ if [[ -z $system ]]; then
+     echo "building the configuration in $NIXOS_CONFIG..."
+     outLink="$tmpdir/system"
+-    nix build --out-link "$outLink" --store "$mountPoint" "${extraBuildFlags[@]}" \
++    nix-build --out-link "$outLink" --store "$mountPoint" "${extraBuildFlags[@]}" \
+         --extra-substituters "$sub" \
+         -f '<nixpkgs/nixos>' system -I "nixos-config=$NIXOS_CONFIG" ${verbosity[@]} ${buildLogs}
+     system=$(readlink -f $outLink)
