@@ -1,17 +1,17 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fluidasserts: disable because of dependency issues
-Date: Sat, 22 Feb 2020 20:55:15 +0000
-Message-ID: <80822.c589997293@nixpkgs.nixlore.dev>
-In-Reply-To: <80822@nixpkgs.nixlore.dev>
-References: <80822@nixpkgs.nixlore.dev>
+Subject: Re: AMD Radeon RX 5700XT "(EE) No devices detected"
+Date: Sat, 22 Feb 2020 20:59:45 +0000
+Message-ID: <80815.c589997651@nixpkgs.nixlore.dev>
+In-Reply-To: <80815@nixpkgs.nixlore.dev>
+References: <80815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80822#issuecomment-589997293
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80815#issuecomment-589997651
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Please give it a look: https://github.com/NixOS/nixpkgs/pull/80828
+I have now tested this on the 20.03 branch (64829beee182dc41321b7c7c4b9a24a1ec6fe4a5) and the result is the same.
 
-I think this solves the underlaying problem (restrictive bounds)
+@jb55 you seem to know a lot about this stuff, do you have any diagnostic tips?
