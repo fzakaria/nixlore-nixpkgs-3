@@ -1,36 +1,33 @@
-From: "Chuck" <chuck@intelligence.org>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nixos-enter: Create /tmp
-Date: Sat, 22 Feb 2020 01:59:54 +0000
-Message-ID: <80769.patch.48810b2cfaf3@nixpkgs.nixlore.dev>
-In-Reply-To: <80769@nixpkgs.nixlore.dev>
-References: <80769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages: netlify-cli init at 2.59.1
+Date: Sat, 22 Feb 2020 02:01:04 +0000
+Message-ID: <80770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80769/commits/48810b2cfaf39f9278d759ac2a69a84981acb070
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/tmp is normally created by the systemd-tmpfiles-setup systemd service
-at startup.
+###### Motivation for this change
+Adds the [netlify-cli](https://github.com/netlify/cli) tool. Used generate.sh to create the nix build expressions, so this also updates other packages.
 
-Fixes #39140
+###### Things done
+Added netlify-cli to node-packages-v10.json and then ran `./generate.sh`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/installer/tools/nixos-enter.sh | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
-index 1fdd4627a902..d3006e9fe17f 100644
---- a/nixos/modules/installer/tools/nixos-enter.sh
-+++ b/nixos/modules/installer/tools/nixos-enter.sh
-@@ -69,6 +69,9 @@ mount --rbind /sys "$mountPoint/sys"
- 
-     # Run the activation script. Set $LOCALE_ARCHIVE to supress some Perl locale warnings.
-     LOCALE_ARCHIVE="$system/sw/lib/locale/locale-archive" chroot "$mountPoint" "$system/activate" 1>&2 || true
-+
-+    # Create /tmp
-+    chroot "$mountPoint" systemd-tmpfiles --create --remove --exclude-prefix=/dev 1>&2 || true
- )
- 
- exec chroot "$mountPoint" "${command[@]}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/80770
+base-commit: 234dba21e82b0e364907605457871a9fe2b3deb4
