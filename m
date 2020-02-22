@@ -1,66 +1,67 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.lazr-uri: init at 1.0.3
-Date: Sat, 22 Feb 2020 15:49:38 +0000
-Message-ID: <80808.patch.2bcf0dd42c41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.wadllib: init at 1.3.3
+Date: Sat, 22 Feb 2020 15:49:39 +0000
+Message-ID: <80808.patch.c265abdf8c7d@nixpkgs.nixlore.dev>
 In-Reply-To: <80808@nixpkgs.nixlore.dev>
 References: <80808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80808/commits/2bcf0dd42c415ce4b04e3697b35289de982297b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80808/commits/c265abdf8c7d45375aa8f7f857b7564791fede3f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lazr-uri/default.nix       | 27 +++++++++++++++++++
+ .../python-modules/wadllib/default.nix        | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/lazr-uri/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wadllib/default.nix
 
-diff --git a/pkgs/development/python-modules/lazr-uri/default.nix b/pkgs/development/python-modules/lazr-uri/default.nix
+diff --git a/pkgs/development/python-modules/wadllib/default.nix b/pkgs/development/python-modules/wadllib/default.nix
 new file mode 100644
-index 000000000000..d6b3cc29324c
+index 000000000000..87555fe774b7
 --- /dev/null
-+++ b/pkgs/development/python-modules/lazr-uri/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/wadllib/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
-+, isPy27
 +, fetchPypi
++, isPy3k
 +, setuptools
++, lazr-uri
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lazr.uri";
-+  version = "1.0.3";
-+
-+  disabled = isPy27; # namespace is broken for python2
++  pname = "wadllib";
++  version = "1.3.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "5c620b5993c8c6a73084176bfc51de64972b8373620476ed841931a49752dc8b";
++    sha256 = "1234cfe81e2cf223e56816f86df3aa18801d1770261865d93337b8b603be366e";
 +  };
 +
-+  propagatedBuildInputs = [ setuptools ];
++  propagatedBuildInputs = [ setuptools lazr-uri ];
++
++  doCheck = isPy3k;
 +
 +  meta = with lib; {
-+    description = "A self-contained, easily reusable library for parsing, manipulating";
-+    homepage = "https://launchpad.net/lazr.uri";
++    description = "Navigate HTTP resources using WADL files as guides";
++    homepage = "https://launchpad.net/wadllib";
 +    license = licenses.lgpl3;
 +    maintainers = [ maintainers.marsam ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 409fff8994c8..bb097b5550cb 100644
+index bb097b5550cb..aa36d16e0345 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -821,6 +821,8 @@ in {
+@@ -6172,6 +6172,8 @@ in {
  
-   lazr_delegates = callPackage ../development/python-modules/lazr/delegates.nix { };
+   vultr = callPackage ../development/python-modules/vultr { };
  
-+  lazr-uri = callPackage ../development/python-modules/lazr-uri { };
++  wadllib = callPackage ../development/python-modules/wadllib { };
 +
-   libmr = callPackage ../development/python-modules/libmr { };
+   waitress = callPackage ../development/python-modules/waitress { };
  
-   limitlessled = callPackage ../development/python-modules/limitlessled { };
+   waitress-django = callPackage ../development/python-modules/waitress-django { };
