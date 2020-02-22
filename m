@@ -1,17 +1,35 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD Radeon RX 5700XT "(EE) No devices detected"
-Date: Sat, 22 Feb 2020 20:59:45 +0000
-Message-ID: <80815.c589997651@nixpkgs.nixlore.dev>
-In-Reply-To: <80815@nixpkgs.nixlore.dev>
-References: <80815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tockloader: init at v1.4.0
+Date: Sat, 22 Feb 2020 21:02:14 +0000
+Message-ID: <80829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80815#issuecomment-589997651
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80829
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now tested this on the 20.03 branch (64829beee182dc41321b7c7c4b9a24a1ec6fe4a5) and the result is the same.
+###### Motivation for this change
 
-@jb55 you seem to know a lot about this stuff, do you have any diagnostic tips?
+Tockloader describes itself as a "Tool for programming Tock onto hardware boards."
+
+Personally I'm trying to get OpenSK (https://github.com/google/OpenSK) running on a Nordic nRF52840 MDK and the deploy process requires among other things tockloader.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80829
+base-commit: dfc492da9254d738a46298c2bbdc19ae65a4e10b
