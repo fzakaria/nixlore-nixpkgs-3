@@ -1,36 +1,42 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "Alexander Tomokhov" <alexoundos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL_mixer: enable MikMod
-Date: Sat, 22 Feb 2020 18:35:20 +0000
-Message-ID: <80817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL_mixer: enable MikMod
+Date: Sat, 22 Feb 2020 18:35:21 +0000
+Message-ID: <80817.patch.54ccb044de30@nixpkgs.nixlore.dev>
+In-Reply-To: <80817@nixpkgs.nixlore.dev>
+References: <80817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80817/commits/54ccb044de30e02badad5f484876e0420ed1ae5c
 X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[pingus](https://github.com/NixOS/nixpkgs/tree/46420bbaa3f8f79ce7b9ee68e98eba1f7bce2db6/pkgs/games/pingus) fails to play music without MikMod support from [SDL_mixer](https://github.com/NixOS/nixpkgs/tree/46420bbaa3f8f79ce7b9ee68e98eba1f7bce2db6/pkgs/development/libraries/SDL_mixer).
-
-With this change pingus plays music.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-    (no executable files)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-    ~8 KiB increase
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+pingus fails to play music without MikMod support from SDL_mixer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80817
-base-commit: c2c5dcc00b05f0f6007d7a997dc9d90aefb49f28
+ pkgs/development/libraries/SDL_mixer/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/SDL_mixer/default.nix b/pkgs/development/libraries/SDL_mixer/default.nix
+index 427439f496e9..a72636b71eb8 100644
+--- a/pkgs/development/libraries/SDL_mixer/default.nix
++++ b/pkgs/development/libraries/SDL_mixer/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, lib, fetchurl, SDL, libogg, libvorbis, smpeg, enableNativeMidi ? false, fluidsynth ? null }:
++{ stdenv, lib, fetchurl, SDL, libogg, libvorbis, smpeg, libmikmod
++, enableNativeMidi ? false, fluidsynth ? null }:
+ 
+ stdenv.mkDerivation rec {
+   pname   = "SDL_mixer";
+@@ -9,9 +10,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0alrhqgm40p4c92s26mimg9cm1y7rzr6m0p49687jxd9g6130i0n";
+   };
+ 
+-  buildInputs = [ SDL libogg libvorbis fluidsynth smpeg ];
++  buildInputs = [ SDL libogg libvorbis fluidsynth smpeg libmikmod ];
+ 
+-  configureFlags = [ "--disable-music-ogg-shared" ]
++  configureFlags = [ "--disable-music-ogg-shared" "--disable-music-mod-shared" ]
+     ++ lib.optional enableNativeMidi " --enable-music-native-midi-gpl"
+     ++ lib.optionals stdenv.isDarwin [ "--disable-sdltest" "--disable-smpegtest" ];
+ 
