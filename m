@@ -1,21 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Gnome updates staging
-Date: Sat, 22 Feb 2020 23:35:40 +0000
-Message-ID: <80594.c590008973@nixpkgs.nixlore.dev>
-In-Reply-To: <80594@nixpkgs.nixlore.dev>
-References: <80594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix R
+Date: Sat, 22 Feb 2020 23:40:42 +0000
+Message-ID: <80759.c590009296@nixpkgs.nixlore.dev>
+In-Reply-To: <80759@nixpkgs.nixlore.dev>
+References: <80759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80594#issuecomment-590008973
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80759#issuecomment-590009296
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Need to fix glib's `split-dev-programs.patch`. It would be nice if we didn't need this patch someday.
+Although that's probably not relevant, since the value has already lost precision before the mod is calculated, so there should be a warning.
 
-Did that. Please review that patch. I've built a selection of packages at the top.
-
-@GrahamcOfBorg build gtk3 glib
-
-(^ cuz darwin)
+I do still think that it makes sense to suppress the test until it's fixed upstream. It's arguably no worse than the version before the test was added.
