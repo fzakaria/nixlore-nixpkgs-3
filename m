@@ -1,36 +1,19 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpbm: fix typo on substituteInPlace parameters
-Date: Sat, 22 Feb 2020 13:33:19 +0000
-Message-ID: <80802.patch.8e08f7515aed@nixpkgs.nixlore.dev>
-In-Reply-To: <80802@nixpkgs.nixlore.dev>
-References: <80802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csound-manual: unstable-2019-02-22 -> 6.14.0
+Date: Sat, 22 Feb 2020 13:39:36 +0000
+Message-ID: <80780.r363029407@nixpkgs.nixlore.dev>
+In-Reply-To: <80780@nixpkgs.nixlore.dev>
+References: <80780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80802/commits/8e08f7515aed91689db2c978b00911043781a651
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80780#pullrequestreview-363029407
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like originally `-dSAFER` should have been replaced with
-`-dPARANOIDSAFER` instead of `-DSAFER` (capital D vs lower case d).
+Approved.
 
-This was pointed out in #75153. This might now finally (properly?) fix
-CVE-2005-2471.
----
- pkgs/tools/graphics/netpbm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+works on my computer, let's merge it
 
-diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index 9de7603c9730..b67e71c0fdf0 100644
---- a/pkgs/tools/graphics/netpbm/default.nix
-+++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation {
- 
-   postPatch = /* CVE-2005-2471, from Arch */ ''
-     substituteInPlace converter/other/pstopnm.c \
--      --replace '"-DSAFER"' '"-DPARANOIDSAFER"'
-+      --replace '"-dSAFER"' '"-dPARANOIDSAFER"'
-   '';
- 
-   buildInputs =
+Reviewed-by: hlolli <hlolli@users.noreply.github.com>
