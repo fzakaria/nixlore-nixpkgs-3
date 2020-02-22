@@ -1,21 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tockloader: init at v1.4.0
-Date: Sat, 22 Feb 2020 23:46:22 +0000
-Message-ID: <80829.c590009664@nixpkgs.nixlore.dev>
-In-Reply-To: <80829@nixpkgs.nixlore.dev>
-References: <80829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Python packages.fluidasserts
+Date: Sat, 22 Feb 2020 23:46:43 +0000
+Message-ID: <80828.r363057015@nixpkgs.nixlore.dev>
+In-Reply-To: <80828@nixpkgs.nixlore.dev>
+References: <80828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80829#issuecomment-590009664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80828#pullrequestreview-363057015
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is the python-packages.nix top-level file sorted?
+Approved.
 
-it's not.
+LGTM
 
-Some additions grouped similar packages. a  lot just did lexigraphical sorting.
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80828
+8 package built:
+fluidasserts python27Packages.pywinrm python37Packages.graphql-core python37Packages.graphql-server-core python37Packages.promise python37Packages.pywinrm python38Packages.graphql-core python38Packages.promise
+```
 
-Right now it's just a "best try"
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
