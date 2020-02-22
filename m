@@ -1,28 +1,33 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: fix build
-Date: Sat, 22 Feb 2020 05:19:44 +0000
-Message-ID: <80700.rc382887729@nixpkgs.nixlore.dev>
-In-Reply-To: <80700.rc382878220@nixpkgs.nixlore.dev>
-References: <80700@nixpkgs.nixlore.dev> <80700.rc382878220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exiftool: 11.70 -> 11.85
+Date: Sat, 22 Feb 2020 07:09:10 +0000
+Message-ID: <80773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80700#discussion_r382887729
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80773
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-> @@ -194,6 +194,13 @@ in stdenv.mkDerivation {
->        autoconf automake libtool # still needed for some components. Check if that is the case with 19.0
->      ] ++ lib.optionals useWayland [ wayland-protocols ];
->  
-> +    patches = [
-> +      (fetchpatch {
+###### Motivation for this change
 
-Probably something like the following (which is what I had before checking if somebody was already working on this... oops):
+https://exiftool.org/history.html#v11.85
 
-```
-      # Adds missing cassert includes, fixing builds. This will be unnecessary
-      # after 18.6 is released (which will contain this patch)
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80773
+base-commit: 1fe82110febdf005d97b2927610ee854a38a8f26
