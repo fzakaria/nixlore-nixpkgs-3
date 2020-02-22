@@ -1,19 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel-buildtools: 0.29.0 -> 1.0.0
-Date: Sat, 22 Feb 2020 00:37:26 +0000
-Message-ID: <80627.r362990653@nixpkgs.nixlore.dev>
-In-Reply-To: <80627@nixpkgs.nixlore.dev>
-References: <80627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 3.1.0 -> 3.1.2
+Date: Sat, 22 Feb 2020 00:39:24 +0000
+Message-ID: <80762.merged.1582331964@nixpkgs.nixlore.dev>
+In-Reply-To: <80762@nixpkgs.nixlore.dev>
+References: <80762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80627#pullrequestreview-362990653
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80762
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good, and I tested it on macOS.
-
-Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
+Merged into master as 20e7a3d6a698f2c0a6edc9182cdcb9926075537f.
