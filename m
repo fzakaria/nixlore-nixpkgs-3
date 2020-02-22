@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ostree: 2019.6 -> 2020.2
-Date: Sat, 22 Feb 2020 22:23:15 +0000
-Message-ID: <80837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ostree: 2019.6 -> 2020.2
+Date: Sat, 22 Feb 2020 22:23:16 +0000
+Message-ID: <80837.patch.9567d805f019@nixpkgs.nixlore.dev>
+In-Reply-To: <80837@nixpkgs.nixlore.dev>
+References: <80837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80837/commits/9567d805f01932f4933a07a15a73c64f16166b48
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/ostreedev/ostree/releases/tag/v2020.1
 https://github.com/ostreedev/ostree/releases/tag/v2020.2
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80837
-base-commit: ac9211f67b6fc1ab5e7f74aaa1bce1931d5b211d
+ pkgs/tools/misc/ostree/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
+index 4bc690bc45fd..05e7f9c05ef0 100644
+--- a/pkgs/tools/misc/ostree/default.nix
++++ b/pkgs/tools/misc/ostree/default.nix
+@@ -37,13 +37,13 @@ let
+   ]));
+ in stdenv.mkDerivation rec {
+   pname = "ostree";
+-  version = "2019.6";
++  version = "2020.2";
+ 
+   outputs = [ "out" "dev" "man" "installedTests" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/ostreedev/ostree/releases/download/v${version}/libostree-${version}.tar.xz";
+-    sha256 = "1bhrfbjna3rnymijxagzkdq2zl74g71s2xmimihjhvcw2zybi0jl";
++    sha256 = "0bbk0sg4m38g7j00hy358p2azxas87minpgz3avwma6jsylj1qjg";
+   };
+ 
+   patches = [
+@@ -52,12 +52,6 @@ in stdenv.mkDerivation rec {
+     # Patch from https://github.com/ostreedev/ostree/pull/1633
+     ./01-Drop-ostree-trivial-httpd-CLI-move-to-tests-director.patch
+ 
+-    # Fix tests running in Catalan instead of C locale.
+-    (fetchpatch {
+-      url = "https://github.com/ostreedev/ostree/commit/5135a1e58ade2bfafc8c1fda359540eafd72531e.patch";
+-      sha256 = "1crzaagw1zzx8v6rsnxb9jnc3ij9hlpvdl91w3skqdm28adx7yx8";
+-    })
+-
+     # Workarounds for https://github.com/ostreedev/ostree/issues/1592
+     ./fix-1592.patch
+ 
