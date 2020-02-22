@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-timeout: disable flaky test
-Date: Sat, 22 Feb 2020 08:33:14 +0000
-Message-ID: <80718.merged.1582360394@nixpkgs.nixlore.dev>
-In-Reply-To: <80718@nixpkgs.nixlore.dev>
-References: <80718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-mfa: init at v0.0.12
+Date: Sat, 22 Feb 2020 08:36:07 +0000
+Message-ID: <80686.rc382897454@nixpkgs.nixlore.dev>
+In-Reply-To: <80686.rc382414722@nixpkgs.nixlore.dev>
+References: <80686@nixpkgs.nixlore.dev> <80686.rc382414722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80718
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80686#discussion_r382897454
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57bcca369db8c0605ddf464a36a1021cb86bb537.
+> diff --git a/pkgs/tools/security/aws-mfa/default.nix b/pkgs/tools/security/aws-mfa/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "aws-mfa";
+> +  version = "0.0.12";
+> +  format = "wheel";
+> +
+> +  src = python3Packages.fetchPypi {
+> +    inherit version format;
+> +
+
+there's an extra line
