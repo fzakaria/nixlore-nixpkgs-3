@@ -1,67 +1,75 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.wadllib: init at 1.3.3
-Date: Sat, 22 Feb 2020 15:49:39 +0000
-Message-ID: <80808.patch.c265abdf8c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.lazr-restfulclient: init at 0.14.3
+Date: Sat, 22 Feb 2020 15:49:40 +0000
+Message-ID: <80808.patch.ec7b4dd5e846@nixpkgs.nixlore.dev>
 In-Reply-To: <80808@nixpkgs.nixlore.dev>
 References: <80808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80808/commits/c265abdf8c7d45375aa8f7f857b7564791fede3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80808/commits/ec7b4dd5e846662052f6844b4d92a2be766bb172
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wadllib/default.nix        | 28 +++++++++++++++++++
+ .../lazr-restfulclient/default.nix            | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/wadllib/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lazr-restfulclient/default.nix
 
-diff --git a/pkgs/development/python-modules/wadllib/default.nix b/pkgs/development/python-modules/wadllib/default.nix
+diff --git a/pkgs/development/python-modules/lazr-restfulclient/default.nix b/pkgs/development/python-modules/lazr-restfulclient/default.nix
 new file mode 100644
-index 000000000000..87555fe774b7
+index 000000000000..93956c51b256
 --- /dev/null
-+++ b/pkgs/development/python-modules/wadllib/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/lazr-restfulclient/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
++, isPy27
 +, fetchPypi
-+, isPy3k
++, distro
++, httplib2
++, oauthlib
 +, setuptools
-+, lazr-uri
++, six
++, wadllib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wadllib";
-+  version = "1.3.3";
++  pname = "lazr.restfulclient";
++  version = "0.14.3";
++
++  disabled = isPy27; # namespace is broken for python2
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1234cfe81e2cf223e56816f86df3aa18801d1770261865d93337b8b603be366e";
++    sha256 = "9f28bbb7c00374159376bd4ce36b4dacde7c6b86a0af625aa5e3ae214651a690";
 +  };
 +
-+  propagatedBuildInputs = [ setuptools lazr-uri ];
++  propagatedBuildInputs = [ distro httplib2 oauthlib setuptools six wadllib ];
 +
-+  doCheck = isPy3k;
++  doCheck = false; # requires to package lazr.restful, lazr.authentication, and wsgi_intercept
++
++  pythonImportsCheck = [ "lazr.restfulclient" ];
 +
 +  meta = with lib; {
-+    description = "Navigate HTTP resources using WADL files as guides";
-+    homepage = "https://launchpad.net/wadllib";
++    description = "A programmable client library that takes advantage of the commonalities among";
++    homepage = "https://launchpad.net/lazr.restfulclient";
 +    license = licenses.lgpl3;
 +    maintainers = [ maintainers.marsam ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb097b5550cb..aa36d16e0345 100644
+index aa36d16e0345..25aeffbe5ea6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6172,6 +6172,8 @@ in {
+@@ -821,6 +821,8 @@ in {
  
-   vultr = callPackage ../development/python-modules/vultr { };
+   lazr_delegates = callPackage ../development/python-modules/lazr/delegates.nix { };
  
-+  wadllib = callPackage ../development/python-modules/wadllib { };
++  lazr-restfulclient = callPackage ../development/python-modules/lazr-restfulclient { };
 +
-   waitress = callPackage ../development/python-modules/waitress { };
+   lazr-uri = callPackage ../development/python-modules/lazr-uri { };
  
-   waitress-django = callPackage ../development/python-modules/waitress-django { };
+   libmr = callPackage ../development/python-modules/libmr { };
