@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
-Date: Sat, 22 Feb 2020 03:02:29 +0000
-Message-ID: <80262.rc382880486@nixpkgs.nixlore.dev>
-In-Reply-To: <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
-References: <80262@nixpkgs.nixlore.dev> <80262.patch.89a630e08fe2@nixpkgs.nixlore.dev>
+Subject: Re: bazel broken on darwin
+Date: Sat, 22 Feb 2020 07:52:59 +0000
+Message-ID: <80440.closed.1582357979@nixpkgs.nixlore.dev>
+In-Reply-To: <80440@nixpkgs.nixlore.dev>
+References: <80440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#discussion_r382880486
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80440
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -114,24 +114,47 @@ stdenv.mkDerivation (filteredArgs // {
-> [...]
-> +  '' + (args.postUnpack or "");
-> +
-> +  # After unpacking and applying patches, check that the Cargo.lock matches our
-> +  # src package. Note that we do this after the patchPhase, because the
-> +  # patchPhase may create the Cargo.lock if upstream has not shipped one.
-> +  postPatch = (args.postPatch or "") + stdenv.lib.optionalString validateCargoDeps ''
-> +    (
-> +      cd $NIX_BUILD_TOP
-
-Why cd at all?
+Closed.
