@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uftrace: 0.9.3 -> 0.9.4
-Date: Sat, 22 Feb 2020 08:12:44 +0000
-Message-ID: <80747.merged.1582359164@nixpkgs.nixlore.dev>
-In-Reply-To: <80747@nixpkgs.nixlore.dev>
-References: <80747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Gnome updates staging
+Date: Sat, 22 Feb 2020 08:17:39 +0000
+Message-ID: <80594.c589931682@nixpkgs.nixlore.dev>
+In-Reply-To: <80594@nixpkgs.nixlore.dev>
+References: <80594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80747
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80594#issuecomment-589931682
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d95727892c347ef056f49923fcdc8c248cf282a.
+VTE changes https://gitlab.gnome.org/GNOME/vte/compare/0.58.2...0.58.3
