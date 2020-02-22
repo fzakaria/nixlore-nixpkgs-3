@@ -1,23 +1,33 @@
-From: "zeta-00" <zeta-00@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscodium not working with xmonad?
-Date: Sat, 22 Feb 2020 02:19:30 +0000
-Message-ID: <80749.c589907184@nixpkgs.nixlore.dev>
-In-Reply-To: <80749@nixpkgs.nixlore.dev>
-References: <80749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-query-tree-viewer: init at 0.2.0
+Date: Sat, 22 Feb 2020 02:19:51 +0000
+Message-ID: <80771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80749#issuecomment-589907184
-X-GitHub-Login: zeta-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80771
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eadwu 
-ok, i did that but it threw the same error:
-[zeta@nixos:/~]$ codium --verbose --log trace
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-[5374:0221/191851.563880:ERROR:sandbox_linux.cc(369)] InitializeSandbox() called with multiple threads in process gpu-process.
-[main 2020-02-22T02:18:51.611Z] Error: ENOENT: no such file or directory, mkdir
-[main 2020-02-22T02:18:51.613Z] Lifecycle#kill()
+###### Motivation for this change
 
-[zeta@nixos:/~]$
+Adds [`nix-query-tree-viewer`](https://github.com/cdepillabout/nix-query-tree-viewer).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80771
+base-commit: 4fc354411b681f2905b6c8926c4568715ccefc5c
