@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.19.0 -> 1.20.0
-Date: Sat, 22 Feb 2020 16:43:30 +0000
-Message-ID: <80810.c589974048@nixpkgs.nixlore.dev>
-In-Reply-To: <80810@nixpkgs.nixlore.dev>
-References: <80810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: fix typo on substituteInPlace parameters
+Date: Sat, 22 Feb 2020 16:51:13 +0000
+Message-ID: <80802.r363038711@nixpkgs.nixlore.dev>
+In-Reply-To: <80802@nixpkgs.nixlore.dev>
+References: <80802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80810#issuecomment-589974048
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80802#pullrequestreview-363038711
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test netdata
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
