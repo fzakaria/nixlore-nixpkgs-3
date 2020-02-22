@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cleanup GNOME3 default applications
-Date: Sun, 16 Feb 2020 15:50:47 +0000
-Message-ID: <67310.c586721527@nixpkgs.nixlore.dev>
-In-Reply-To: <67310@nixpkgs.nixlore.dev>
-References: <67310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixos/containers: add unprivileged option
+Date: Sat, 22 Feb 2020 13:39:00 +0000
+Message-ID: <67336.c589957136@nixpkgs.nixlore.dev>
+In-Reply-To: <67336@nixpkgs.nixlore.dev>
+References: <67336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67310#issuecomment-586721527
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67336#issuecomment-589957136
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-i-switched-to-manjaro-linux/5903/8
+Seems like the blocking issue has been fixed: (https://github.com/systemd/systemd/issues/13622), so as long as we will get the new systemd version we can continue to work on this :)
