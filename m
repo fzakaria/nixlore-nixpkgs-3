@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lib/systems:_don=E2=80=99t_clobber_"system"_in_pars?= =?utf-8?q?ed_info?=
-Date: Sat, 22 Feb 2020 19:16:14 +0000
-Message-ID: <80820@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_lib/systems:_don=E2=80=99t_clobber_"system"_in_pars?= =?utf-8?q?ed_info?=
+Date: Sat, 22 Feb 2020 19:16:15 +0000
+Message-ID: <80820.patch.030e79d3d279@nixpkgs.nixlore.dev>
+In-Reply-To: <80820@nixpkgs.nixlore.dev>
+References: <80820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80820/commits/030e79d3d27909bfc3d6fe3afc44965c549f6a2b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,23 +23,20 @@ Previously this gave:
 now it gives:
 
 "armv7l-linux"
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80820
-base-commit: bd91cacadf82b517c082e2a034ca90dd7b9fcd29
+ lib/systems/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 026117cc34fd..922a237733e0 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -123,7 +123,7 @@ rec {
+         else throw "Don't know how to run ${final.config} executables.";
+ 
+     } // mapAttrs (n: v: v final.parsed) inspect.predicates
+-      // args;
++      // builtins.removeAttrs args ["system"];
+   in assert final.useAndroidPrebuilt -> final.isAndroid;
+      assert lib.foldl
+        (pass: { assertion, message }:
