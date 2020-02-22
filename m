@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/17]_flatpak:_1.4.2_=E2=86=92_1.6.1?=
-Date: Sat, 22 Feb 2020 19:18:18 +0000
-Message-ID: <79416.c589989301@nixpkgs.nixlore.dev>
-In-Reply-To: <79416@nixpkgs.nixlore.dev>
-References: <79416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mariadb: 10.3.20 -> 10.3.22
+Date: Sat, 22 Feb 2020 20:37:12 +0000
+Message-ID: <79350.c589995904@nixpkgs.nixlore.dev>
+In-Reply-To: <79350@nixpkgs.nixlore.dev>
+References: <79350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79416#issuecomment-589989301
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79350#issuecomment-589995904
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/flatpak-error-the-name-org-freedesktop-accounts-was-not-provided-by-any-service-file/6000/4
+This release fixes [CVE-2020-2574](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-2574) and so the version bump commit should probably be back ported to `20.03`.
