@@ -1,27 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.qtawesome: 0.6.1 -> 0.7.0
-Date: Sat, 22 Feb 2020 18:00:27 +0000
-Message-ID: <80697.r363042109@nixpkgs.nixlore.dev>
-In-Reply-To: <80697@nixpkgs.nixlore.dev>
-References: <80697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Tony: init at 2.1.1
+Date: Sat, 22 Feb 2020 18:01:49 +0000
+Message-ID: <80816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80697#pullrequestreview-363042109
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80816
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-```
-[6 built, 3 copied (0.3 MiB), 0.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80697
-4 package marked as broken and skipped:
-cq-editor python37Packages.spyder python38Packages.spyder spyder
+Add new tool for musicians from the same suite of applications as sonic-visualiser.
 
-4 package built:
-python27Packages.qtawesome python27Packages.spyder python37Packages.qtawesome python38Packages.qtawesome
-```
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80816
+base-commit: e30abffb66446ae59e95fb888745269be546ad92
