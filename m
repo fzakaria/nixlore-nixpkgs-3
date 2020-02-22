@@ -1,33 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] parens
-Date: Sat, 22 Feb 2020 18:47:24 +0000
-Message-ID: <80818.patch.9819520f6963@nixpkgs.nixlore.dev>
-In-Reply-To: <80818@nixpkgs.nixlore.dev>
-References: <80818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-cue: init
+Date: Sat, 22 Feb 2020 18:51:46 +0000
+Message-ID: <80791.r363044603@nixpkgs.nixlore.dev>
+In-Reply-To: <80791@nixpkgs.nixlore.dev>
+References: <80791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80818/commits/9819520f6963361c2075acabace9ca1872d6615d
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80791#pullrequestreview-363044603
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/nixpkgs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 0710b31283da..fa63e4b46392 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -228,8 +228,8 @@ in
-         let
-           nixosExpectedSystem =
-             if config.nixpkgs.crossSystem != null
--            then config.nixpkgs.crossSystem.system or lib.systems.parse.doubleFromSystem (lib.systems.parse.mkSystemFromString config.nixpkgs.crossSystem.config)
--            else config.nixpkgs.localSystem.system or lib.systems.parse.doubleFromSystem (lib.systems.parse.mkSystemFromString config.nixpkgs.localSystem.config);
-+            then config.nixpkgs.crossSystem.system or (lib.systems.parse.doubleFromSystem (lib.systems.parse.mkSystemFromString config.nixpkgs.crossSystem.config))
-+            else config.nixpkgs.localSystem.system or (lib.systems.parse.doubleFromSystem (lib.systems.parse.mkSystemFromString config.nixpkgs.localSystem.config));
-           nixosOption =
-             if config.nixpkgs.crossSystem != null
-             then "nixpkgs.crossSystem"
+diff LGTM
+commits LGTM
+
+```
+[76 built, 37 copied (665.2 MiB), 145.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80791
+39 package built:
+vimPlugins.SpaceCamp vimPlugins.ale vimPlugins.bufexplorer vimPlugins.coc-git vimPlugins.coc-imselect vimPlugins.coc-metals vimPlugins.coc-python vimPlugins.coc-snippets vimPlugins.denite-git vimPlugins.denite-nvim vimPlugins.deoplete-fish vimPlugins.deoplete-khard vimPlugins.deoplete-nvim vimPlugins.fzf-vim vimPlugins.lh-vim-lib vimPlugins.neomake vimPlugins.nerdcommenter vimPlugins.nerdtree vimPlugins.nvim-lsp vimPlugins.open-browser-vim vimPlugins.swift-vim vimPlugins.tcomment_vim vimPlugins.tender-vim vimPlugins.vim-airline vimPlugins.vim-autoformat vimPlugins.vim-cue vimPlugins.vim-elixir vimPlugins.vim-fugitive vimPlugins.vim-go vimPlugins.vim-illuminate vimPlugins.vim-nftables vimPlugins.vim-snippets vimPlugins.vim-test vimPlugins.vim-textobj-user vimPlugins.vim-visual-multi vimPlugins.vimtex vimPlugins.vista-vim vimPlugins.yats-vim vimPlugins.youcompleteme
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
