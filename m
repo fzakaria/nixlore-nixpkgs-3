@@ -1,33 +1,27 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages: netlify-cli init at 2.59.1
-Date: Sat, 22 Feb 2020 02:01:04 +0000
-Message-ID: <80770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages: netlify-cli init at 2.59.1
+Date: Sat, 22 Feb 2020 02:01:05 +0000
+Message-ID: <80770.patch.5089fbfbeefd@nixpkgs.nixlore.dev>
+In-Reply-To: <80770@nixpkgs.nixlore.dev>
+References: <80770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80770/commits/5089fbfbeefd7c3fde563001b9f768e5f04b4601
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds the [netlify-cli](https://github.com/netlify/cli) tool. Used generate.sh to create the nix build expressions, so this also updates other packages.
-
-###### Things done
-Added netlify-cli to node-packages-v10.json and then ran `./generate.sh`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80770
-base-commit: 234dba21e82b0e364907605457871a9fe2b3deb4
+ .../node-packages/node-packages.json          |     1 +
+ .../node-packages/node-packages.nix           | 10468 +++++++++-------
+ pkgs/top-level/all-packages.nix               |     2 +
+ 3 files changed, 6228 insertions(+), 4243 deletions(-)
+
+[nixlore: this patch is 731220 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/5089fbfbeefd7c3fde563001b9f768e5f04b4601.patch
