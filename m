@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnulib: 20190811 -> 20200222
-Date: Sat, 22 Feb 2020 23:05:13 +0000
-Message-ID: <80840.c590006964@nixpkgs.nixlore.dev>
-In-Reply-To: <80840@nixpkgs.nixlore.dev>
-References: <80840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ldaptor: fix build
+Date: Sat, 22 Feb 2020 23:06:27 +0000
+Message-ID: <80834.r363055666@nixpkgs.nixlore.dev>
+In-Reply-To: <80834@nixpkgs.nixlore.dev>
+References: <80834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80840#issuecomment-590006964
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80834#pullrequestreview-363055666
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixos-20-03-beta/5935/13
+LGTM, please open backport PRs.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
