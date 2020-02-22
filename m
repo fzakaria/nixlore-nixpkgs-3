@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql fails to start if dataDir is not default
-Date: Sat, 22 Feb 2020 22:34:13 +0000
-Message-ID: <80827.c590004884@nixpkgs.nixlore.dev>
-In-Reply-To: <80827@nixpkgs.nixlore.dev>
-References: <80827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix R
+Date: Sat, 22 Feb 2020 22:35:53 +0000
+Message-ID: <80759.c590004994@nixpkgs.nixlore.dev>
+In-Reply-To: <80759@nixpkgs.nixlore.dev>
+References: <80759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80827#issuecomment-590004884
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80759#issuecomment-590004994
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zhen-hao what are the permissions on `/data1`?
+The calculation is done with long double on aarch64
