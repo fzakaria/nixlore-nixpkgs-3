@@ -1,40 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "enolan" <enolan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] driftnet: 1.1.5 -> 1.3.0
-Date: Sat, 22 Feb 2020 09:32:47 +0000
-Message-ID: <80783.patch.83e98adbf872@nixpkgs.nixlore.dev>
-In-Reply-To: <80783@nixpkgs.nixlore.dev>
-References: <80783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libeatmydata: fix launcher script - find shell library properly
+Date: Sat, 22 Feb 2020 10:49:18 +0000
+Message-ID: <80784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80783/commits/83e98adbf872eb12ac0f9d75137374e697692ab8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80784
+X-GitHub-Login: enolan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/driftnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The new version of the launcher script in version 105 doesn't have the #8665
+bug, but it does try to find the shell library using Debian tools, which
+obviously doesn't work on Nix. Removed the now-unnecessary makeWrapper and
+patched out the Debian bits.
 
-diff --git a/pkgs/tools/networking/driftnet/default.nix b/pkgs/tools/networking/driftnet/default.nix
-index a0f5b5b08420..b03e70d91067 100644
---- a/pkgs/tools/networking/driftnet/default.nix
-+++ b/pkgs/tools/networking/driftnet/default.nix
-@@ -6,7 +6,7 @@ with lib;
- 
- stdenv.mkDerivation {
-   pname = "driftnet";
--  version = "1.1.5";
-+  version = "1.3.0";
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "Driftnet watches network traffic, and picks out and displays JPEG and GIF images for display";
--    homepage = https://github.com/deiv/driftnet;
-+    homepage = "https://github.com/deiv/driftnet";
-     maintainers = with maintainers; [ offline ];
-     platforms = platforms.linux;
-     license = licenses.gpl2;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80784
+base-commit: d5220977a42e4ca8838092e56cf16ab9a4959d78
