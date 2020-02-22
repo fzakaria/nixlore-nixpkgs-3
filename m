@@ -1,35 +1,50 @@
-From: "maxxk" <maxxk@users.noreply.github.com>
+From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ldaptor: fix build
-Date: Sat, 22 Feb 2020 22:07:32 +0000
-Message-ID: <80834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ldaptor: fix build
+Date: Sat, 22 Feb 2020 22:07:33 +0000
+Message-ID: <80834.patch.50f3704c2f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <80834@nixpkgs.nixlore.dev>
+References: <80834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80834/commits/50f3704c2f8bf4fbdcdfb7aeca967d94028045e8
 X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add missing dependencies.
-
-ZHF: #80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80834
-base-commit: 2fea715779b23c03ba13096824e9084a933f5cc8
+ pkgs/development/python-modules/ldaptor/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ldaptor/default.nix b/pkgs/development/python-modules/ldaptor/default.nix
+index 49dc9a9b25b3..614fe60ada9d 100644
+--- a/pkgs/development/python-modules/ldaptor/default.nix
++++ b/pkgs/development/python-modules/ldaptor/default.nix
+@@ -2,9 +2,11 @@
+ , buildPythonPackage
+ , fetchPypi
+ , twisted
++, passlib
+ , pycrypto
+ , pyopenssl
+ , pyparsing
++, service-identity
+ , zope_interface
+ , isPy3k
+ }:
+@@ -19,7 +21,7 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    twisted pycrypto pyopenssl pyparsing zope_interface
++    twisted passlib pycrypto pyopenssl pyparsing service-identity zope_interface
+   ];
+ 
+   disabled = isPy3k;
+@@ -32,4 +34,4 @@ buildPythonPackage rec {
+     homepage = https://github.com/twisted/ldaptor;
+     license = lib.licenses.mit;
+   };
+-}
+\ No newline at end of file
++}
