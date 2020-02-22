@@ -1,36 +1,32 @@
 From: "Jeff Labonte" <grimsleepless@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add jefflabonte
-Date: Sat, 22 Feb 2020 01:18:14 +0000
-Message-ID: <80766.patch.c42cf79a1e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] brave: add jefflabonte to maintainer list
+Date: Sat, 22 Feb 2020 01:18:15 +0000
+Message-ID: <80766.patch.27ac376b6fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <80766@nixpkgs.nixlore.dev>
 References: <80766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80766/commits/c42cf79a1e35908edb665850ff9cbc4130fa6a26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80766/commits/27ac376b6fbda1c0a137b97751190ed1657af544
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f0614bdcb4c962440b9107f9e4c6d2f396b768f)
+(cherry picked from commit 9a4a2eb1d21a19330143944fb76b8387f5e6ca41)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/networking/browsers/brave/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index de6adbf69d51..d756762fcea1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3275,6 +3275,12 @@
-     githubId = 1198065;
-     name = "Jeffrey David Johnson";
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index ef0b8ec76190..a8fc541281c0 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -151,7 +151,7 @@ stdenv.mkDerivation rec {
+       contribute to your favorite creators automatically.
+     '';
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ uskudnik rht ];
++    maintainers = with maintainers; [ uskudnik rht jefflabonte ];
+     platforms = [ "x86_64-linux" ];
    };
-+  jefflabonte = {
-+    email = "grimsleepless@protonmail.com";
-+    github = "jefflabonte";
-+    githubId = 9425955;
-+    name = "Jean-François Labonté";
-+  };
-   jensbin = {
-     email = "jensbin+git@pm.me";
-     github = "jensbin";
+ }
