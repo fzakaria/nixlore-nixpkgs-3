@@ -1,21 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql fails to start if dataDir is not default
-Date: Sun, 23 Feb 2020 13:33:25 +0000
-Message-ID: <80827.c590069349@nixpkgs.nixlore.dev>
-In-Reply-To: <80827@nixpkgs.nixlore.dev>
-References: <80827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.importlib-metadata: 1.3.0 -> 1.5.0
+Date: Sun, 23 Feb 2020 13:45:40 +0000
+Message-ID: <80893.c590070449@nixpkgs.nixlore.dev>
+In-Reply-To: <80893@nixpkgs.nixlore.dev>
+References: <80893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80827#issuecomment-590069349
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80893#issuecomment-590070449
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks line `chmod` should be a one time required step and you're good to go :+1:
-
-https://github.com/NixOS/nixpkgs/blob/e17dff11049665db53d2f7096f9f23ec224237ab/nixos/modules/services/databases/postgresql.nix#L290
-
-Looks like `mkdir` with both `-p` and `-m` together pushes permissions up to all new parent directories. The `postgresql` module is still using `PermissionsStartOnly` (which is deprecated) so the module should be updated to remove that and fix your issue at the same time.
-
-Thanks for reporting!
+I couldn't quite figure out how to skip the `test_main.py`, which we might not need anyway, so I just deleted it to at least show it works (and unblock another branch of mine for now).
