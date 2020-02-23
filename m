@@ -1,10 +1,12 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rngd: fix clean shutdown
-Date: Sun, 23 Feb 2020 23:44:55 +0000
-Message-ID: <80920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rngd: fix clean shutdown
+Date: Sun, 23 Feb 2020 23:44:56 +0000
+Message-ID: <80920.patch.fa7615023554@nixpkgs.nixlore.dev>
+In-Reply-To: <80920@nixpkgs.nixlore.dev>
+References: <80920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80920/commits/fa7615023554f6ab140ee0cd7728551beb3be56c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +19,25 @@ we needed for shutdown to happen cleanly.
 Fixes #80871
 
 [0]: https://www.freedesktop.org/software/systemd/man/systemd.service.html#Default%20Dependencies
-
-###### Motivation for this change
-I could reliably reproduce  #80871 on shutdown.
-I narrowed down the only change to the unit that would be effective for my config was `DefaultDependencies`. I've rebooted my machine probably 20 times without an issue now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80920
-base-commit: f4dbf4402b689a7748ed2f0acfdb301a55a4cc30
+ nixos/modules/security/rngd.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/security/rngd.nix b/nixos/modules/security/rngd.nix
+index 5566c53897dc..cffa1a5849f9 100644
+--- a/nixos/modules/security/rngd.nix
++++ b/nixos/modules/security/rngd.nix
+@@ -37,6 +37,13 @@ in
+ 
+       after = [ "dev-random.device" ];
+ 
++      # Clean shutdown without DefaultDependencies
++      conflicts = [ "shutdown.target" ];
++      before = [
++        "sysinit.target"
++        "shutdown.target"
++      ];
++
+       description = "Hardware RNG Entropy Gatherer Daemon";
+ 
+       # rngd may have to start early to avoid entropy starvation during boot with encrypted swap
