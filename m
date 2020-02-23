@@ -1,47 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peek: 1.4.0 -> 1.5.1
-Date: Sun, 23 Feb 2020 01:22:27 +0000
-Message-ID: <80852.patch.794fc2269993@nixpkgs.nixlore.dev>
-In-Reply-To: <80852@nixpkgs.nixlore.dev>
-References: <80852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xv: 0.1.1 -> 0.1.2, rename to xxv
+Date: Sun, 23 Feb 2020 01:25:09 +0000
+Message-ID: <80853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80852/commits/794fc2269993c05f426724cbd9f86945e98a7cdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80853
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/peek/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/chrisvest/xxv/releases/tag/0.1.2
 
-diff --git a/pkgs/applications/video/peek/default.nix b/pkgs/applications/video/peek/default.nix
-index 4872b5ec2eb6..ce0ea532c4cd 100644
---- a/pkgs/applications/video/peek/default.nix
-+++ b/pkgs/applications/video/peek/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "peek";
--  version = "1.4.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "phw";
-     repo = "peek";
-     rev = version;
--    sha256 = "0q70hz9anqywqgksd43i8v9ijwy6djyzwnzzd94j44xqwsk9zdbb";
-+    sha256 = "1xwlfizga6hvjqq127py8vabaphsny928ar7mwqj9cyqfl6fx41x";
-   };
- 
-   nativeBuildInputs = [
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/phw/peek;
-+    homepage = "https://github.com/phw/peek";
-     description = "Simple animated GIF screen recorder with an easy to use interface";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ puffnfresh worldofpeace ];
+The `xv` tool was renamed to `xxv` and the license was updated.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80853
+base-commit: 1462c33f62e96b2f3198b5a401440f3fd041556f
