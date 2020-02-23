@@ -1,31 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-tour: init at 0.0.1
-Date: Sun, 23 Feb 2020 00:27:04 +0000
-Message-ID: <80323.rc382952542@nixpkgs.nixlore.dev>
-In-Reply-To: <80323.patch.50ad33cd0208@nixpkgs.nixlore.dev>
-References: <80323@nixpkgs.nixlore.dev> <80323.patch.50ad33cd0208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
+Date: Sun, 23 Feb 2020 00:27:34 +0000
+Message-ID: <80447.rc382952549@nixpkgs.nixlore.dev>
+In-Reply-To: <80447.rc381637434@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev> <80447.rc381637434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80323#discussion_r382952542
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#discussion_r382952549
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -109,7 +109,34 @@ in
 > [...]
-> +  #   };
-> +  # };
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://gitlab.gnome.org/GNOME/gnome-tour";
-> +    description = "GNOME Greeter & Tour";
-> +    maintainers = gnome3.maintainers;
-> +    license = licenses.gpl3;
+> +          options = {
+> +            name = mkOption {
+> +              type = types.str;
+> +              description = ''
+> +                Name of the database to create.
+> +              '';
+> +            };
+> +            lc_collate = mkOption {
 
-https://gitlab.gnome.org/GNOME/gnome-tour/blob/5dc5ec9d47ab739ff1f2a5c1a732aa7e5483e400/data/org.gnome.Tour.metainfo.xml.in.in#L6
+@mguentner I basically agree with you (that's why I suggested to merge this and discuss the issues about `ensure*` in a separate issue), however I certainly understand @grahamc's concerns about worsening the situtation in `nixos/postgresql` and I'd like to have this resolved before having those patches in upstream.
 
-```suggestion
-    license = licenses.gpl3Plus;
-```
+We'll probably talk about the entire issue synchronously on IRC and try to find a suitable comproise.
+
+Apart from this I'd probably add `matrix-synapse` at [`1.11`](https://github.com/matrix-org/synapse/releases/tag/v1.11.0) before considering this mergable again.
