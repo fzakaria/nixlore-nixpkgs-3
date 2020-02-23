@@ -1,15 +1,17 @@
-From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql fails to start if dataDir is not default
-Date: Sun, 23 Feb 2020 19:35:38 +0000
-Message-ID: <80827.c590107218@nixpkgs.nixlore.dev>
-In-Reply-To: <80827@nixpkgs.nixlore.dev>
-References: <80827@nixpkgs.nixlore.dev>
+Subject: Re: AMD Optimization compiler aocc
+Date: Sun, 23 Feb 2020 19:47:34 +0000
+Message-ID: <80626.c590108332@nixpkgs.nixlore.dev>
+In-Reply-To: <80626@nixpkgs.nixlore.dev>
+References: <80626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80827#issuecomment-590107218
-X-GitHub-Login: Zhen-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80626#issuecomment-590108332
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse  Thank you for your help!
+that's fair, you can look at how `clangStdenv` is created, that's a similar use case to creating a std env with a different compiler
+
+just also be aware that you will likely to had to build a different stdenv, which will require quite a bit of time for you to fully build something
