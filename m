@@ -1,31 +1,36 @@
-From: "pvdrz" <pvdrz@users.noreply.github.com>
+From: "Christian Poveda" <git@christianpoveda.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.msgpack: 0.6.2 -> 1.0.0
-Date: Sun, 23 Feb 2020 01:59:20 +0000
-Message-ID: <80855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.msgpack: 0.6.2 -> 1.0.0
+Date: Sun, 23 Feb 2020 01:59:21 +0000
+Message-ID: <80855.patch.9dfdd1659462@nixpkgs.nixlore.dev>
+In-Reply-To: <80855@nixpkgs.nixlore.dev>
+References: <80855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80855/commits/9dfdd1659462df38cc962ed6e7d5cb6febfea72b
 X-GitHub-Login: pvdrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80855
-base-commit: d5db5d12aa93251aa65a8501b4d5be6d1fa6e70d
+ pkgs/development/python-modules/msgpack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/msgpack/default.nix b/pkgs/development/python-modules/msgpack/default.nix
+index 20be837782ab..8095c151da7c 100644
+--- a/pkgs/development/python-modules/msgpack/default.nix
++++ b/pkgs/development/python-modules/msgpack/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "msgpack";
+-  version = "0.6.2";
++  version = "1.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ea3c2f859346fcd55fc46e96885301d9c2f7a36d453f5d8f2967840efa1e1830";
++    sha256 = "1h5mxh84rcw04dvxy1qbfn2hisavfqgilh9k09rgyjhd936dad4m";
+   };
+ 
+   checkPhase = ''
