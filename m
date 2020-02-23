@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: add `buildEnv` function for additional config on the CLI SAPI
-Date: Sun, 23 Feb 2020 01:16:31 +0000
-Message-ID: <79377.c590015566@nixpkgs.nixlore.dev>
-In-Reply-To: <79377@nixpkgs.nixlore.dev>
-References: <79377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyopengl: fix runtime shared library loading failure with 3.1.4
+Date: Sun, 23 Feb 2020 15:55:09 +0000
+Message-ID: <79154.c590083227@nixpkgs.nixlore.dev>
+In-Reply-To: <79154@nixpkgs.nixlore.dev>
+References: <79154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79377#issuecomment-590015566
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79154#issuecomment-590083227
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I think this looks good :+1: I hope this has value to more than just me, though... What do you think @etu?
+Any update?
