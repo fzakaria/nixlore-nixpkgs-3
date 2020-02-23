@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 4.8.0 -> 4.11.2
-Date: Sun, 23 Feb 2020 09:15:06 +0000
-Message-ID: <80879.patch.9c07c324bd37@nixpkgs.nixlore.dev>
-In-Reply-To: <80879@nixpkgs.nixlore.dev>
-References: <80879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry: Fix build with Python 3.8
+Date: Sun, 23 Feb 2020 09:15:17 +0000
+Message-ID: <80880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80879/commits/9c07c324bd3729e5e4c5d0b0aa5add3ffb83ab87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80880
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Poetry build with python 3.8 was broken:
+```
+$ nix-build -E 'with import ./. {}; poetry.override { python = python38; }'
+error: value is null while a set was expected, at /nix/store/24kjp6k6piq42jxvzx80imdx0ysz6grz-nixexprs.tar.xz
+  /pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix:569:27 (use '--show-trace' to show detailed location information)
+```
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index fc7575ea92ce..07612c96beef 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -30,11 +30,11 @@ let
- in
- mkDerivation rec {
-   pname = "calibre";
--  version = "4.8.0";
-+  version = "4.11.2";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
--    sha256 = "1lk44qh3hzqhpz2b00iik7cgjg4xm36qjh2pxflkjnbk691gbpqk";
-+    sha256 = "0fxmpygc2ybx8skwhp9j6gnk9drlfiz2cl9g55h10zgxkfzqzqgv";
-   };
- 
-   patches = [
+See https://github.com/nix-community/poetry2nix/issues/50 for further info. The proper fix might take a while to be implemented. This here is only a workaround until then.
+
+Ping @adisbladis 
+
+This PR is sponsored by [Niteo](https://niteo.co/) :sparkles: 
+
+###### Things done
+
+- [x] Checked that the normal Python 3.7 poetry still builds: `nix-build -A poetry`
+- [x] Checked that now a Python 3.8 poetry builds with `nix-build -E 'with import ./. {}; poetry.override { python = python38; }'`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80880
+base-commit: d4879a69620f4175482c952754d2fb61be72823d
