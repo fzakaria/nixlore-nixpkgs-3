@@ -1,36 +1,35 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] grub2: simplify gnulib usage
-Date: Sun, 23 Feb 2020 18:20:26 +0000
-Message-ID: <80905.patch.98bb71f41b19@nixpkgs.nixlore.dev>
-In-Reply-To: <80905@nixpkgs.nixlore.dev>
-References: <80905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fix lbzip2 build
+Date: Sun, 23 Feb 2020 18:28:18 +0000
+Message-ID: <80906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80905/commits/98bb71f41b194f00607308fab704397a9aaf971d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80906
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/grub/2.0x.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index 3f5485718dc5..3eec453824d7 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -83,12 +83,9 @@ stdenv.mkDerivation rec {
- 
-       unset CPP # setting CPP intereferes with dependency calculation
- 
--      cp -r ${gnulib} $PWD/gnulib
--      chmod u+w -R $PWD/gnulib
--
-       patchShebangs .
- 
--      ./bootstrap --no-git --gnulib-srcdir=$PWD/gnulib
-+      ./bootstrap --no-git --gnulib-srcdir=${gnulib}
- 
-       substituteInPlace ./configure --replace '/usr/share/fonts/unifont' '${unifont}/share/fonts'
-     '';
+Fix build of lbzip2. Depends on #80905. 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+ZHF: #80379 @NixOS/nixos-release-managers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80906
+base-commit: 02fc8dc4dcdc72d3b895b7cd707c69d5f5f04c28
