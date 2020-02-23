@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urh: 2.8.2 -> 2.8.3
-Date: Sun, 23 Feb 2020 04:28:43 +0000
-Message-ID: <80864.patch.0cdb0c37bfb3@nixpkgs.nixlore.dev>
-In-Reply-To: <80864@nixpkgs.nixlore.dev>
-References: <80864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.psutil: 5.6.7 -> 5.7.0
+Date: Sun, 23 Feb 2020 04:38:06 +0000
+Message-ID: <80772.r363065187@nixpkgs.nixlore.dev>
+In-Reply-To: <80772@nixpkgs.nixlore.dev>
+References: <80772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80864/commits/0cdb0c37bfb351c7c2eda683c8769eb2a560265e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80772#pullrequestreview-363065187
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/urh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/radio/urh/default.nix b/pkgs/applications/radio/urh/default.nix
-index 8ca42ab94acc..6c8615fd6310 100644
---- a/pkgs/applications/radio/urh/default.nix
-+++ b/pkgs/applications/radio/urh/default.nix
-@@ -5,13 +5,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "urh";
--  version = "2.8.2";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "jopohl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0cypm602zl3s4qggmafj4c246h65qgzsj3bsimvc5zz7jspk6m77";
-+    sha256 = "17104livp6fv2zg56sqv90lqb7ywqhq2qfnal1hriwwh1b92glv8";
-   };
- 
-   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+It doesn't build in python 2.7. It requires mock to be installed for the tests.
+```bash
+==================================== ERRORS ====================================
+_______________________ ERROR collecting test_system.py ________________________
+ImportError while importing test module '/nix/store/gbc2846c47iwii1w57xpma8kyiyvkh8n-python2.7-psutil-5.7.0/lib/python2.7/site-packages/psutil/tests/test_system.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/gbc2846c47iwii1w57xpma8kyiyvkh8n-python2.7-psutil-5.7.0/lib/python2.7/site-packages/psutil/tests/__init__.py:62: in <module>
+    import mock  # NOQA - requires "pip install mock"
+E   ImportError: No module named mock
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 errors during collection !!!!!!!!!!!!!!!!!!!!
+=========================== 1 error in 0.16 seconds ============================
+```
