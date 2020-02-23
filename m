@@ -1,33 +1,46 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Jason Felice" <jason.m.felice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin: fix NIX_LDFLAGS usages
-Date: Sun, 23 Feb 2020 12:10:31 +0000
-Message-ID: <80890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plan9port: fix linker flags for macosx
+Date: Sun, 23 Feb 2020 12:10:32 +0000
+Message-ID: <80890.patch.66932665d558@nixpkgs.nixlore.dev>
+In-Reply-To: <80890@nixpkgs.nixlore.dev>
+References: <80890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80890/commits/66932665d558aff3a966ffbe7363fce97adff456
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #80603 and  #80635.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4d2a8257edc33f03fc4bb26ff32f9db1d96c7d95)
+(cherry picked from commit 7724ef793adcfbbd9cd46f8836a3618687ee110d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80890
-base-commit: 449c060d125054a811ed3ae4fadb00935539ed27
+ pkgs/tools/system/plan9port/builder.sh | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/system/plan9port/builder.sh b/pkgs/tools/system/plan9port/builder.sh
+index f5c447ea0a53..7750de700617 100644
+--- a/pkgs/tools/system/plan9port/builder.sh
++++ b/pkgs/tools/system/plan9port/builder.sh
+@@ -5,18 +5,11 @@ export PLAN9_TARGET=$PLAN9
+ 
+ plan9portLinkFlags()
+ {
+-    local -a linkFlags=()
+     eval set -- "$NIX_LDFLAGS"
+-    while (( $# > 0 )); do
+-        if [[ $1 = -rpath ]]; then
+-            linkFlags+=( "-Wl,-rpath,$2" )
+-            shift 2
+-        else
+-            linkFlags+=( "$1" )
+-            shift
+-        fi
++    local flag
++    for flag in "$@"; do
++        printf ' -Wl,%s' "$flag"
+     done
+-    echo "${linkFlags[*]}"
+ }
+ 
+ configurePhase()
