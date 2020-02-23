@@ -1,15 +1,15 @@
-From: "RCHG" <RCHG@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rPackages.RcppArmadillo seems to be broken
-Date: Sat, 22 Feb 2020 18:27:52 +0000
-Message-ID: <71331.c589984676@nixpkgs.nixlore.dev>
-In-Reply-To: <71331@nixpkgs.nixlore.dev>
-References: <71331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Theming options for Gtk and Qt
+Date: Sun, 23 Feb 2020 00:51:42 +0000
+Message-ID: <71079.c590014121@nixpkgs.nixlore.dev>
+In-Reply-To: <71079@nixpkgs.nixlore.dev>
+References: <71079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71331#issuecomment-589984676
-X-GitHub-Login: RCHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079#issuecomment-590014121
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @bbernst, not yet any news on this. I guess that the main focus at this moment is NixOS 20.03
+:-1: I feel like at least @jtojnar @ttuegel and myself should have approved on this before it was merged. I even expressed that to @gnidorah. With release management I've had almost no time to look at these things, which I'm sorry about. I probably should have at least mentioned that here also for everyone to see, instead of the mentions I made on IRC.
