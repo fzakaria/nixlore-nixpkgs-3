@@ -1,32 +1,29 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tensorflow: command line flags not recognized by Bazel 2.0
-Date: Sun, 23 Feb 2020 06:30:54 +0000
-Message-ID: <77771.c590032366@nixpkgs.nixlore.dev>
-In-Reply-To: <77771@nixpkgs.nixlore.dev>
-References: <77771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aview: new at 1.3.0rc1-debian4
+Date: Sun, 23 Feb 2020 17:33:29 +0000
+Message-ID: <77711.rc383023393@nixpkgs.nixlore.dev>
+In-Reply-To: <77711.patch.9aec1c70507b@nixpkgs.nixlore.dev>
+References: <77711@nixpkgs.nixlore.dev> <77711.patch.9aec1c70507b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77771#issuecomment-590032366
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77711#discussion_r383023393
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Officially the supported bazel versions for 1.15.2 are
+> diff --git a/pkgs/applications/graphics/aview/default.nix b/pkgs/applications/graphics/aview/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [
+> +    aalib ncurses
+> +  ];
+> +
+> +  meta = {
+> +    homepage = http://aa-project.sourceforge.net/;
 
+```suggestion
+    homepage = "http://aa-project.sourceforge.net/aview/";
 ```
-_TF_MIN_BAZEL_VERSION = '0.24.1'
-_TF_MAX_BAZEL_VERSION = '0.26.1'
-```
-Although bazel 1.2.1 seems to work. I'm getting failures on pulling the MKL dependencies on bazel 2, which is strange given I'm not enabling MKL during the build... 
-```
-ERROR: /build/output/external/mkl_dnn/BUILD.bazel:53:1: no such package '@mkl_dnn//third_party/mkl_dnn': BUILD file not found in directory 'third_party/mkl_dnn' of external repository @mkl_dnn. Add a BUILD file to a directory to mark it as a package. and referenced by '@mkl_dnn//:mkl_dnn'
-Loading: 312 packages loaded
-ERROR: /build/output/external/mkl_dnn/BUILD.bazel:53:1: no such package '@mkl_dnn//third_party/mkl_dnn': BUILD file not found in directory 'third_party/mkl_dnn' of external repository @mkl_dnn. Add a BUILD file to a directory to mark it as a package. and referenced by '@mkl_dnn//:mkl_dnn'
-Loading: 312 packages loaded
-ERROR: /build/output/external/mkl_dnn/BUILD.bazel:53:1: no such package '@mkl_dnn//third_party/mkl_dnn': BUILD file not found in directory 'third_party/mkl_dnn' of external repository @mkl_dnn. Add a BUILD file to a directory to mark it as a package. and referenced by '@mkl_dnn//:mkl_dnn'
-Loading: 312 packages loaded
-```
-Maybe related? https://github.com/tensorflow/tensorflow/issues/36717
-
-I have a branch (currently not working) where I've added back bazel 1 https://github.com/mjlbach/nixpkgs/tree/bazel_1
