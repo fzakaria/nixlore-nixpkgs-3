@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
-Date: Sun, 23 Feb 2020 20:52:17 +0000
-Message-ID: <71378.c590114683@nixpkgs.nixlore.dev>
-In-Reply-To: <71378@nixpkgs.nixlore.dev>
-References: <71378@nixpkgs.nixlore.dev>
+Subject: Re: NixOps libvirtd fails since username can't be detected
+Date: Sun, 23 Feb 2020 21:12:03 +0000
+Message-ID: <71157.c590116683@nixpkgs.nixlore.dev>
+In-Reply-To: <71157@nixpkgs.nixlore.dev>
+References: <71157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#issuecomment-590114683
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71157#issuecomment-590116683
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still needs a rebase
+Within coming channel bumps of 19.09, 20.03, and unstable, this should be fixed. See #80680.
