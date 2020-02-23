@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pmyjavec" <pmyjavec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Theming options for Gtk and Qt"
-Date: Sun, 23 Feb 2020 01:43:43 +0000
-Message-ID: <80854.merged.1582422223@nixpkgs.nixlore.dev>
-In-Reply-To: <80854@nixpkgs.nixlore.dev>
-References: <80854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-mfa: init at v0.0.12
+Date: Sun, 23 Feb 2020 01:53:12 +0000
+Message-ID: <80686.rc382956306@nixpkgs.nixlore.dev>
+In-Reply-To: <80686.rc382414722@nixpkgs.nixlore.dev>
+References: <80686@nixpkgs.nixlore.dev> <80686.rc382414722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80854
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80686#discussion_r382956306
+X-GitHub-Login: pmyjavec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbef6cbf167f0decf8efb059a5314e7568fdc84d.
+> diff --git a/pkgs/tools/security/aws-mfa/default.nix b/pkgs/tools/security/aws-mfa/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "aws-mfa";
+> +  version = "0.0.12";
+> +  format = "wheel";
+> +
+> +  src = python3Packages.fetchPypi {
+> +    inherit version format;
+> +
+
+@jonringer fixed!
