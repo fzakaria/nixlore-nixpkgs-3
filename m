@@ -1,34 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gtk: init
-Date: Sun, 23 Feb 2020 07:54:16 +0000
-Message-ID: <80865.rc382973552@nixpkgs.nixlore.dev>
-In-Reply-To: <80865.patch.4c56dad69198@nixpkgs.nixlore.dev>
-References: <80865@nixpkgs.nixlore.dev> <80865.patch.4c56dad69198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.seaborn: use v0.9.1 for python 2
+Date: Sun, 23 Feb 2020 07:57:21 +0000
+Message-ID: <80832.rc382973732@nixpkgs.nixlore.dev>
+In-Reply-To: <80832.patch.7045c74cb2ab@nixpkgs.nixlore.dev>
+References: <80832@nixpkgs.nixlore.dev> <80832.patch.7045c74cb2ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80865#discussion_r382973552
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80832#discussion_r382973732
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/gtk/gtk.nix b/nixos/modules/config/gtk/gtk.nix
-> @@ -0,0 +1,160 @@
+> diff --git a/pkgs/development/python-modules/seaborn/0.9.1.nix b/pkgs/development/python-modules/seaborn/0.9.1.nix
+> @@ -0,0 +1,33 @@
 > [...]
+> +  # Computationally very demanding tests
+> +  doCheck = false;
 > +
-> +  optionalPackage = opt:
-> +    optional (opt != null && opt.package != null) opt.package;
-> +in
-> +{
-> +  options = {
-> +    gtk = {
-> +      enable = mkEnableOption "Gtk theming configuration";
+> +  meta = {
+> +    description = "Statisitical data visualization";
+> +    homepage = "http://stanford.edu/~mwaskom/software/seaborn/";
+> +    license = with lib.licenses; [ bsd3 ];
+> +    maintainers = with lib.maintainers; [ fridh ];
 
-I'm not sure about the namespace here when there's `gtk.iconCache`.
-
-I feel like this module is all about https://developer.gnome.org/gtk3/stable/GtkSettings.html.
-So I think we should do:
-* `nixos/modules/config/gtk/settings.nix`
-* `gtk.settings.enable` `gtk.settings.theme = {...`
-
-cc @jtojnar
+except I won't be maintaining a Python 2 version ;-)
