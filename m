@@ -1,27 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] liberfa: init at 1.7.0
-Date: Sun, 23 Feb 2020 18:24:48 +0000
-Message-ID: <79842.rc383027054@nixpkgs.nixlore.dev>
-In-Reply-To: <79842.patch.5fe5be3d8690@nixpkgs.nixlore.dev>
-References: <79842@nixpkgs.nixlore.dev> <79842.patch.5fe5be3d8690@nixpkgs.nixlore.dev>
+Date: Sun, 23 Feb 2020 18:26:00 +0000
+Message-ID: <79842.rc383027141@nixpkgs.nixlore.dev>
+In-Reply-To: <79842.patch.b621677c8828@nixpkgs.nixlore.dev>
+References: <79842@nixpkgs.nixlore.dev> <79842.patch.b621677c8828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r383027054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r383027141
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/liberfa/default.nix b/pkgs/development/libraries/liberfa/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "liberfa";
-> +    repo = "erfa";
-> +    rev = "v${version}";
-> +    sha256 = "1z4k2phrw6wwi0kax6ac80jk9c036gi7pmhmg6gaf3lk81k6xz2r";
-> +  };
-> +
-> +  preConfigure = "./bootstrap.sh";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4520,6 +4520,11 @@
+>      github = "minijackson";
+>      name = "Rémi Nicole";
+>    };
+> +  mir06 = {
+> +    email = "armin.leuprecht@uni-graz.at";
+> +    githup = "mir06";
+> +    name = "Armin Leuprecht
 
-Have you tried discarding it? Our `autoreconfHook` usually runs the standard commands most source put in `./bootstrap.sh`.
+Fix ofborg eval error:
+
+```suggestion
+    name = "Armin Leuprecht";
+```
