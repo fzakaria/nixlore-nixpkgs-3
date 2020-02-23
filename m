@@ -1,96 +1,62 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/haproxy: Revive the haproxy user and group
-Date: Sun, 23 Feb 2020 17:43:39 +0000
-Message-ID: <80904.patch.bb7ad853fbcb@nixpkgs.nixlore.dev>
-In-Reply-To: <80904@nixpkgs.nixlore.dev>
-References: <80904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
+Date: Sun, 23 Feb 2020 17:44:02 +0000
+Message-ID: <80856.c590095510@nixpkgs.nixlore.dev>
+In-Reply-To: <80856@nixpkgs.nixlore.dev>
+References: <80856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80904/commits/bb7ad853fbcbd158ff32c12d2d93941343418715
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#issuecomment-590095510
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running haproxy with "DynamicUser = true" doesn't really work, since
-it prohibits specifying a TLS certificate bundle with limited
-permissions. This revives the haproxy user and group, but makes them
-dynamically allocated by NixOS, rather than statically allocated. It
-also adds options to specify which user and group haproxy runs as.
----
- nixos/modules/misc/ids.nix                    |  4 +--
- nixos/modules/services/networking/haproxy.nix | 26 ++++++++++++++++++-
- 2 files changed, 27 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 979cdc5d4ad4..85e5534e906f 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -133,7 +133,7 @@ in
-       tcpcryptd = 93; # tcpcryptd uses a hard-coded uid. We patch it in Nixpkgs to match this choice.
-       firebird = 95;
-       #keys = 96; # unused
--      #haproxy = 97; # DynamicUser as of 2019-11-08
-+      #haproxy = 97; # dynamically allocated as of 2020-03-11
-       mongodb = 98;
-       openldap = 99;
-       #users = 100; # unused
-@@ -448,7 +448,7 @@ in
-       #tcpcryptd = 93; # unused
-       firebird = 95;
-       keys = 96;
--      #haproxy = 97; # DynamicUser as of 2019-11-08
-+      #haproxy = 97; # dynamically allocated as of 2020-03-11
-       #mongodb = 98; # unused
-       openldap = 99;
-       munin = 102;
-diff --git a/nixos/modules/services/networking/haproxy.nix b/nixos/modules/services/networking/haproxy.nix
-index aff71e5e97da..4678829986c6 100644
---- a/nixos/modules/services/networking/haproxy.nix
-+++ b/nixos/modules/services/networking/haproxy.nix
-@@ -26,6 +26,18 @@ with lib;
-         '';
-       };
- 
-+      user = mkOption {
-+        type = types.str;
-+        default = "haproxy";
-+        description = "User account under which haproxy runs.";
-+      };
-+
-+      group = mkOption {
-+        type = types.str;
-+        default = "haproxy";
-+        description = "Group account under which haproxy runs.";
-+      };
-+
-       config = mkOption {
-         type = types.nullOr types.lines;
-         default = null;
-@@ -49,7 +61,8 @@ with lib;
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        DynamicUser = true;
-+        User = cfg.user;
-+        Group = cfg.group;
-         Type = "notify";
-         # when running the config test, don't be quiet so we can see what goes wrong
-         ExecStartPre = "${pkgs.haproxy}/sbin/haproxy -c -f ${haproxyCfg}";
-@@ -60,5 +73,16 @@ with lib;
-         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-       };
-     };
-+
-+    users.users = optionalAttrs (cfg.user == "haproxy") {
-+      haproxy = {
-+        group = cfg.group;
-+        isSystemUser = true;
-+      };
-+    };
-+
-+    users.groups = optionalAttrs (cfg.group == "haproxy") {
-+      haproxy = {};
-+    };
-   };
- }
+An explanation for the AccuracySec change, in case you find the timers as confusing as I do:
+```
+17:35 <m1cr0m4n> Hey emilazy are you about? Just wanted to ask about
+the maths on AccuracySec. If I understand this correctly, does lowering
+the value for more certs not mean that they will run closer to the
+same time, rather than more spread out throughout a day?
+17:35 <emily> m1cr0m4n: no: the larger AccuracySec is, the larger
+the allowed skew
+17:35 <emily> it's a really confusing name, but check the systemd.timer
+manpage
+17:35 <emily> AccuracySec = 1s means "the time must be accurate to
+within 1s of what is specified"
+17:36 <emily> AccuracySec = 24h means "the time can vary within a
+24h period of what's determined"
+17:36 <m1cr0m4n> Right but, in this situation do you actually want
+to make it more accurate? I don't fully understand why you would
+17:36 <emily> so if you have 3 certs, it'll pick 3 random times of
+the day, and then coalesce them within 8h periods
+17:36 <emily> m1cr0m4n: let's say you have 100 certificates that all
+expire around the same time: hammering let's encrypt for all 100 of
+them at once is bad
+17:36 <emily> doing it 100 separate times throughout the day is better
+17:37 <emily> they'll still potentially coalesce statistically due
+to the random placement
+17:37 <emily> but basically we want to coalesce with other periodic
+timers for power management reasons, but not coalesce with other acme
+renewals for load management reasons
+17:37 <emily> (yuriks suggested this approach fwiw)
+17:37 <m1cr0m4n> yes I agree! I just don't get how that is happening
+here. The math is diving 24h by the number of certs, so you're gonna
+have like 24h/100 = < an 15 mins AccuracySec between certs.
+17:38 <emily> so, the cert renewal checks are initially set to run
+"daily", which means at midnight. If we didn't do any AccuracySec
+or skewing, it would renew all 100 at midnight. adding the 24h skew
+means that all 100 will be renewed at random times throughout the day
+17:38 <emily> adding AccuracySec = 24h means that it'll notice
+that all of these renewal timers are within the same 24h period,
+and coalesce them
+17:38 <emily> thus defeating the skew (it's still skewed relative to
+other NixOS systems, but the certs themselves don't get skewed)
+17:39 <emily> dividing 24h by the number of certs means that we
+"bucket" them approximately according to the number of certs
+17:40 <m1cr0m4n> Ok yeah..I think I understand :P Sorry, very confusing
+time maths
+17:41 <emily> I totally agree
+17:41 <emily> mind if I post this log to the PR to help others?
+17:41 <m1cr0m4n> Fire away! :)
+```
