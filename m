@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmh: init at 0.4
-Date: Sun, 23 Feb 2020 18:14:09 +0000
-Message-ID: <75312.rc383026315@nixpkgs.nixlore.dev>
-In-Reply-To: <75312.patch.b1c71ebe2b6a@nixpkgs.nixlore.dev>
-References: <75312@nixpkgs.nixlore.dev> <75312.patch.b1c71ebe2b6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legit: init at 1.2.0
+Date: Sun, 23 Feb 2020 18:51:52 +0000
+Message-ID: <75129.rc383028942@nixpkgs.nixlore.dev>
+In-Reply-To: <75129.rc383022123@nixpkgs.nixlore.dev>
+References: <75129@nixpkgs.nixlore.dev> <75129.rc383022123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75312#discussion_r383026315
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75129#discussion_r383028942
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mmh/default.nix b/pkgs/applications/networking/mailreaders/mmh/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/legit/default.nix b/pkgs/applications/version-management/git-and-tools/legit/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  buildInputs = [ ncurses ];
-> +  patches = [
-> +    ./patches/adjust-bash-completion-script.patch
-> +    ./patches/fix-spelling-errors.patch
-> +    ./patches/multipart-ascii.patch
+> +    click
+> +    clint
+> +    crayons
+> +    GitPython
+> +    six
 > +  ];
-> +  src = fetchurl {
-> +    url = "http://marmaro.de/prog/mmh/files/mmh-${version}.tar.gz";
+> +
+> +  # Unpin dependency versions.
 
-```suggestion
-    url = "https://marmaro.de/prog/mmh/files/mmh-${version}.tar.gz";
-```
+When i submitted this PR, legit was improperly dumping requirements.txt > install_requires. Removing arbitrary dependency constraints to avoid packaging arbitrary dependency versions seems to be how this is usually handled in nixpkgs. However, this has been corrected in a subsequent release so this can indeed be removed.
