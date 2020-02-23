@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Sun, 23 Feb 2020 12:36:12 +0000
-Message-ID: <80113.c590064303@nixpkgs.nixlore.dev>
-In-Reply-To: <80113@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.amqp-utils: fix amqp-0.19 dependency
+Date: Sun, 23 Feb 2020 12:43:25 +0000
+Message-ID: <80509.c590064932@nixpkgs.nixlore.dev>
+In-Reply-To: <80509@nixpkgs.nixlore.dev>
+References: <80509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#issuecomment-590064303
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80509#issuecomment-590064932
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> LTS-15.0 go into nixos-20.03
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/118
+Yeah, peti is planning on doing this.
