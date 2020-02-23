@@ -1,130 +1,33 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lightdm-tiny-greeter: init module
-Date: Sun, 23 Feb 2020 12:07:17 +0000
-Message-ID: <80889.patch.99f860a7a3a4@nixpkgs.nixlore.dev>
-In-Reply-To: <80889@nixpkgs.nixlore.dev>
-References: <80889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darwin: fix NIX_LDFLAGS usages
+Date: Sun, 23 Feb 2020 12:10:31 +0000
+Message-ID: <80890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80889/commits/99f860a7a3a46cc2867823fac412a686c20af0b3
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80890
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lightdm-greeters/tiny.nix                 | 92 +++++++++++++++++++
- .../services/x11/display-managers/lightdm.nix |  1 +
- 2 files changed, 93 insertions(+)
- create mode 100644 nixos/modules/services/x11/display-managers/lightdm-greeters/tiny.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/tiny.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/tiny.nix
-new file mode 100644
-index 000000000000..a9ba8e6280d6
---- /dev/null
-+++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/tiny.nix
-@@ -0,0 +1,92 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+
-+  dmcfg = config.services.xserver.displayManager;
-+  ldmcfg = dmcfg.lightdm;
-+  cfg = ldmcfg.greeters.tiny;
-+
-+in
-+{
-+  options = {
-+
-+    services.xserver.displayManager.lightdm.greeters.tiny = {
-+
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable lightdm-tiny-greeter as the lightdm greeter.
-+
-+          Note that this greeter starts only the default X session.
-+          You can configure the default X session using
-+          <xref linkend="opt-services.xserver.displayManager.defaultSession"/>.
-+        '';
-+      };
-+
-+      label = {
-+        user = mkOption {
-+          type = types.str;
-+          default = "Username";
-+          description = ''
-+            The string to represent the user_text label.
-+          '';
-+        };
-+
-+        pass = mkOption {
-+          type = types.str;
-+          default = "Password";
-+          description = ''
-+            The string to represent the pass_text label.
-+          '';
-+        };
-+      };
-+
-+
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        description = ''
-+          Section to describe style and ui.
-+        '';
-+      };
-+
-+    };
-+
-+  };
-+
-+  config = mkIf (ldmcfg.enable && cfg.enable) {
-+
-+    services.xserver.displayManager.lightdm.greeters.gtk.enable = false;
-+
-+    nixpkgs.config.lightdm-tiny-greeter.conf =
-+    let
-+      configHeader = ''
-+        #include <gtk/gtk.h>
-+        static const char *user_text = "${cfg.label.user}";
-+        static const char *pass_text = "${cfg.label.pass}";
-+        static const char *session = "${dmcfg.defaultSession}";
-+      '';
-+    in
-+      optionalString (cfg.extraConfig != "")
-+        (configHeader + cfg.extraConfig);
-+
-+    services.xserver.displayManager.lightdm.greeter =
-+      mkDefault {
-+        package = pkgs.lightdm-tiny-greeter.xgreeters;
-+        name = "lightdm-tiny-greeter";
-+      };
-+
-+    assertions = [
-+      {
-+        assertion = dmcfg.defaultSession != null;
-+        message = ''
-+          Please set: services.xserver.displayManager.defaultSession
-+        '';
-+      }
-+    ];
-+
-+  };
-+}
-diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
-index f7face0adb7e..cb7b5f959588 100644
---- a/nixos/modules/services/x11/display-managers/lightdm.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm.nix
-@@ -77,6 +77,7 @@ in
-     ./lightdm-greeters/mini.nix
-     ./lightdm-greeters/enso-os.nix
-     ./lightdm-greeters/pantheon.nix
-+    ./lightdm-greeters/tiny.nix
-   ];
- 
-   options = {
+Backport of #80603 and  #80635.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80890
+base-commit: 449c060d125054a811ed3ae4fadb00935539ed27
