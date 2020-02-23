@@ -1,16 +1,15 @@
-From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql fails to start if dataDir is not default
-Date: Sun, 23 Feb 2020 05:24:26 +0000
-Message-ID: <80827.c590028853@nixpkgs.nixlore.dev>
-In-Reply-To: <80827@nixpkgs.nixlore.dev>
-References: <80827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust 1.41: Fix build with no_std only target
+Date: Sun, 23 Feb 2020 05:48:46 +0000
+Message-ID: <80843.merged.1582436926@nixpkgs.nixlore.dev>
+In-Reply-To: <80843@nixpkgs.nixlore.dev>
+References: <80843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80827#issuecomment-590028853
-X-GitHub-Login: Zhen-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80843
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it works if I set it to `drwxr-xr-x`
-but `/data1` is created by the build/installation. why doesn't it set the right permission?
+Merged into master as 83a4705f49644e27f198931479628e8d29371d4f.
