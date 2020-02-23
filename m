@@ -1,29 +1,40 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/qt5: extend qt5 theming support
-Date: Sun, 23 Feb 2020 05:10:59 +0000
-Message-ID: <80866.patch.103aa991802a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/qt5: rename to qt
+Date: Sun, 23 Feb 2020 05:11:00 +0000
+Message-ID: <80866.patch.e2238b3b6ef7@nixpkgs.nixlore.dev>
 In-Reply-To: <80866@nixpkgs.nixlore.dev>
 References: <80866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80866/commits/103aa991802a9fc0459edb714653279d7701d390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80866/commits/e2238b3b6ef794bb69fd50497f0170ceaf85240e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/qt5.nix | 121 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 119 insertions(+), 2 deletions(-)
+ nixos/modules/config/qt.nix                   | 239 ++++++++++++++++++
+ nixos/modules/config/qt5.nix                  | 231 -----------------
+ nixos/modules/module-list.nix                 |   2 +-
+ .../x11/desktop-managers/pantheon.nix         |   7 +-
+ 4 files changed, 244 insertions(+), 235 deletions(-)
+ create mode 100644 nixos/modules/config/qt.nix
+ delete mode 100644 nixos/modules/config/qt5.nix
 
-diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
-index bc3be7068a0e..9aa9177c1b05 100644
---- a/nixos/modules/config/qt5.nix
-+++ b/nixos/modules/config/qt5.nix
-@@ -6,6 +6,43 @@ let
- 
-   cfg = config.qt5;
- 
+diff --git a/nixos/modules/config/qt.nix b/nixos/modules/config/qt.nix
+new file mode 100644
+index 000000000000..9cc84c00a02f
+--- /dev/null
++++ b/nixos/modules/config/qt.nix
+@@ -0,0 +1,239 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.qt;
++
 +  toQtIni = generators.toINI {
 +    mkKeyValue = key: value:
 +      let
@@ -61,37 +72,71 @@ index bc3be7068a0e..9aa9177c1b05 100644
 +      };
 +    };
 +  };
-   themeType = types.submodule {
-     options = {
-       package = mkOption {
-@@ -40,6 +77,10 @@ let
-           assertion = cfg.style != null && any (name: name == cfg.style.name) styles;
-           message = "`qt5.style.name` is not one of [ ${toString styles} ].";
-         }
++  themeType = types.submodule {
++    options = {
++      package = mkOption {
++        internal = true;
++        type = types.nullOr types.package;
++        default = null;
++      };
++      name = mkOption {
++        internal = true;
++        type = types.str;
++      };
++    };
++  };
++
++  optionalPackage = opt:
++    optional (opt != null && opt.package != null) opt.package;
++
++  platforms = {
++    gtk2 = rec {
++      description = ''
++        <varlistentry>
++          <term><literal>gtk2</literal></term>
++          <listitem><para>Use GTK2 theme with
++            <link xlink:href="https://github.com/qt/qtstyleplugins">qtstyleplugins</link>
++          </para></listitem>
++        </varlistentry>
++      '';
++      styles = [ "cleanlooks" "gtk2" "cde" "motif" "plastique" ];
++
++      assertions = [
++        {
++          assertion = cfg.style != null && any (name: name == cfg.style.name) styles;
++          message = "`qt5.style.name` is not one of [ ${toString styles} ].";
++        }
 +        {
 +          assertion = cfg.font == null && cfg.iconTheme == null;
-+          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
++          message = "`qt.font` and `qt.iconTheme` are only supported by kde platform.";
 +        }
-       ];
-       environment.variables.QT_QPA_PLATFORMTHEME = "gtk2";
-       environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
-@@ -55,13 +96,59 @@ let
-         </varlistentry>
-       '';
- 
++      ];
++      environment.variables.QT_QPA_PLATFORMTHEME = "gtk2";
++      environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
++      environment.systemPackages = [ pkgs.libsForQt5.qtstyleplugins ];
++    };
++    qgnomeplatform = {
++      description = ''
++        <varlistentry>
++          <term><literal>qgnomeplatform</literal></term>
++          <listitem><para>Use GNOME theme with
++            <link xlink:href="https://github.com/FedoraQt/QGnomePlatform">qgnomeplatform</link>
++          </para></listitem>
++        </varlistentry>
++      '';
++
 +      assertions = [
 +        {
 +          assertion = cfg.font == null && cfg.iconTheme == null;
-+          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
++          message = "`qt.font` and `qt.iconTheme` are only supported by kde platform.";
 +        }
 +      ];
-       environment.variables.QT_QPA_PLATFORMTHEME = "qgnomeplatform";
-       # TODO: make this optional once https://github.com/NixOS/nixpkgs/issues/54150 is fixed
-       # qgnomeplatform reads theme and other settings from dconf db
-       environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
--      environment.variables.XDG_DATA_DIRS = [ "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" ];
-       environment.systemPackages = [ pkgs.qgnomeplatform ];
-     };
++      environment.variables.QT_QPA_PLATFORMTHEME = "qgnomeplatform";
++      # TODO: make this optional once https://github.com/NixOS/nixpkgs/issues/54150 is fixed
++      # qgnomeplatform reads theme and other settings from dconf db
++      environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
++      environment.systemPackages = [ pkgs.qgnomeplatform ];
++    };
 +    gtk3 = {
 +      description = ''
 +        <varlistentry>
@@ -109,7 +154,7 @@ index bc3be7068a0e..9aa9177c1b05 100644
 +        }
 +        {
 +          assertion = cfg.font == null && cfg.iconTheme == null;
-+          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
++          message = "`qt.font` and `qt.iconTheme` are only supported by kde platform.";
 +        }
 +      ];
 +      environment.variables.QT_QPA_PLATFORMTHEME = "gtk3";
@@ -133,13 +178,36 @@ index bc3be7068a0e..9aa9177c1b05 100644
 +          Icons = icons;
 +        };
 +    };
-   };
- in
- 
-@@ -84,6 +171,32 @@ in
-         '';
-       };
- 
++  };
++in
++
++{
++
++  imports = [
++    (mkRenamedOptionModule [ "qt5" "style" ] [ "qt" "style" ])
++    (mkRenamedOptionModule [ "qt5" "enable" ] [ "qt" "enable" ])
++    (mkRenamedOptionModule [ "qt5" "platformTheme" ] [ "qt" "platformTheme" ])
++    (mkRenamedOptionModule [ "qt5" "font" ] [ "qt" "font" ])
++    (mkRenamedOptionModule [ "qt5" "iconTheme" ] [ "qt" "iconTheme" ])
++  ];
++
++  options = {
++    qt = {
++
++      enable = mkEnableOption "Qt theming configuration";
++
++      platformTheme = mkOption {
++        type = types.enum (attrNames platforms);
++        example = head (attrNames platforms);
++        description = ''
++          Selects the platform theme to use for Qt applications.</para>
++          <para>The options are
++          <variablelist>
++            ${concatStrings (mapAttrsToList (name: value: value.description) platforms)}
++          </variablelist>
++        '';
++      };
++
 +      font = mkOption {
 +        type = types.nullOr fontType;
 +        default = null;
@@ -166,20 +234,303 @@ index bc3be7068a0e..9aa9177c1b05 100644
 +        description = "The icon theme to use.";
 +      };
 +
-       style = mkOption {
-         type = types.nullOr themeType;
-         default = null;
-@@ -105,8 +218,12 @@ in
- 
-     environment.variables = attrByPath [ cfg.platformTheme "environment" "variables" ] {} platforms;
- 
++      style = mkOption {
++        type = types.nullOr themeType;
++        default = null;
++        example = literalExample ''
++          {
++            name = "Breeze";
++            package = pkgs.breeze-qt5;
++          };
++        '';
++        description = "The Qt style to use.";
++      };
++
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++    assertions = attrByPath [ cfg.platformTheme "assertions" ] [] platforms;
++
++    environment.variables = attrByPath [ cfg.platformTheme "environment" "variables" ] {} platforms;
++
 +    environment.etc = attrByPath [ cfg.platformTheme "environment" "etc" ] {} platforms;
 +
-     environment.systemPackages = attrByPath [ cfg.platformTheme "environment" "systemPackages" ] [] platforms
--      ++ optionalPackage cfg.style;
++    environment.systemPackages = attrByPath [ cfg.platformTheme "environment" "systemPackages" ] [] platforms
 +      ++ optionalPackage cfg.font
 +      ++ optionalPackage cfg.style
 +      ++ optionalPackage cfg.iconTheme;
++
++  };
++
++  meta.maintainers = with maintainers; [ worldofpeace gnidorah ];
++}
+diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
+deleted file mode 100644
+index 9aa9177c1b05..000000000000
+--- a/nixos/modules/config/qt5.nix
++++ /dev/null
+@@ -1,231 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-let
+-
+-  cfg = config.qt5;
+-
+-  toQtIni = generators.toINI {
+-    mkKeyValue = key: value:
+-      let
+-        value' =
+-          if isBool value then (if value then "true" else "false")
+-          else toString value;
+-      in
+-        "${key}=${value'}";
+-  };
+-
+-  general =
+-    optionalAttrs (cfg.font != null)
+-      {
+-        font = cfg.font.name;
+-        menuFont = cfg.font.name;
+-        toolBarFont = cfg.font.name;
+-      }
+-    //
+-    optionalAttrs (cfg.style != null)
+-      { widgetStyle = cfg.style.name; };
+-  icons =
+-    optionalAttrs (cfg.iconTheme != null)
+-      { Theme = cfg.iconTheme.name; };
+-
+-  fontType = types.submodule {
+-    options = {
+-      package = mkOption {
+-        internal = true;
+-        type = types.nullOr types.package;
+-        default = null;
+-      };
+-      name = mkOption {
+-        internal = true;
+-        type = types.str;
+-      };
+-    };
+-  };
+-  themeType = types.submodule {
+-    options = {
+-      package = mkOption {
+-        internal = true;
+-        type = types.nullOr types.package;
+-        default = null;
+-      };
+-      name = mkOption {
+-        internal = true;
+-        type = types.str;
+-      };
+-    };
+-  };
+-
+-  optionalPackage = opt:
+-    optional (opt != null && opt.package != null) opt.package;
+-
+-  platforms = {
+-    gtk2 = rec {
+-      description = ''
+-        <varlistentry>
+-          <term><literal>gtk2</literal></term>
+-          <listitem><para>Use GTK2 theme with
+-            <link xlink:href="https://github.com/qt/qtstyleplugins">qtstyleplugins</link>
+-          </para></listitem>
+-        </varlistentry>
+-      '';
+-      styles = [ "cleanlooks" "gtk2" "cde" "motif" "plastique" ];
+-
+-      assertions = [
+-        {
+-          assertion = cfg.style != null && any (name: name == cfg.style.name) styles;
+-          message = "`qt5.style.name` is not one of [ ${toString styles} ].";
+-        }
+-        {
+-          assertion = cfg.font == null && cfg.iconTheme == null;
+-          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
+-        }
+-      ];
+-      environment.variables.QT_QPA_PLATFORMTHEME = "gtk2";
+-      environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
+-      environment.systemPackages = [ pkgs.libsForQt5.qtstyleplugins ];
+-    };
+-    qgnomeplatform = {
+-      description = ''
+-        <varlistentry>
+-          <term><literal>qgnomeplatform</literal></term>
+-          <listitem><para>Use GNOME theme with
+-            <link xlink:href="https://github.com/FedoraQt/QGnomePlatform">qgnomeplatform</link>
+-          </para></listitem>
+-        </varlistentry>
+-      '';
+-
+-      assertions = [
+-        {
+-          assertion = cfg.font == null && cfg.iconTheme == null;
+-          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
+-        }
+-      ];
+-      environment.variables.QT_QPA_PLATFORMTHEME = "qgnomeplatform";
+-      # TODO: make this optional once https://github.com/NixOS/nixpkgs/issues/54150 is fixed
+-      # qgnomeplatform reads theme and other settings from dconf db
+-      environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
+-      environment.systemPackages = [ pkgs.qgnomeplatform ];
+-    };
+-    gtk3 = {
+-      description = ''
+-        <varlistentry>
+-          <term><literal>gtk3</literal></term>
+-          <listitem><para>Use GNOME theme with
+-            <link xlink:href="https://code.qt.io/cgit/qt/qtbase.git/tree/src/plugins/platformthemes/gtk3">gtk3</link>
+-          </para></listitem>
+-        </varlistentry>
+-      '';
+-
+-      assertions = [
+-        {
+-          assertion = cfg.style != null;
+-          message = "`qt5.platformTheme` gtk3 requires `qt5.style` to be set.";
+-        }
+-        {
+-          assertion = cfg.font == null && cfg.iconTheme == null;
+-          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
+-        }
+-      ];
+-      environment.variables.QT_QPA_PLATFORMTHEME = "gtk3";
+-      environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
+-    };
+-    kde = {
+-      description = ''
+-        <varlistentry>
+-          <term><literal>kde</literal></term>
+-          <listitem><para>Use Qt theme with
+-            <link xlink:href="https://code.qt.io/cgit/qt/qtbase.git/tree/src/platformsupport/themes/genericunix">qkdetheme</link>
+-          </para></listitem>
+-        </varlistentry>
+-      '';
+-
+-      environment.variables.XDG_CURRENT_DESKTOP = mkForce "KDE";
+-      environment.variables.KDE_SESSION_VERSION = "5";
+-      environment.etc."xdg/kdeglobals".text =
+-        toQtIni {
+-          General = general;
+-          Icons = icons;
+-        };
+-    };
+-  };
+-in
+-
+-{
+-
+-  options = {
+-    qt5 = {
+-
+-      enable = mkEnableOption "Qt5 theming configuration";
+-
+-      platformTheme = mkOption {
+-        type = types.enum (attrNames platforms);
+-        example = head (attrNames platforms);
+-        description = ''
+-          Selects the platform theme to use for Qt5 applications.</para>
+-          <para>The options are
+-          <variablelist>
+-            ${concatStrings (mapAttrsToList (name: value: value.description) platforms)}
+-          </variablelist>
+-        '';
+-      };
+-
+-      font = mkOption {
+-        type = types.nullOr fontType;
+-        default = null;
+-        example = literalExample ''
+-          {
+-            name = "Noto Sans,10,-1,5,50,0,0,0,0,0,Regular";
+-            package = pkgs.noto-fonts;
+-          }
+-        '';
+-        description = ''
+-          The font to use in Qt applications.
+-        '';
+-      };
+-
+-      iconTheme = mkOption {
+-        type = types.nullOr themeType;
+-        default = null;
+-        example = literalExample ''
+-          {
+-            name = "breeze";
+-            package = pkgs.breeze-icons;
+-          }
+-        '';
+-        description = "The icon theme to use.";
+-      };
+-
+-      style = mkOption {
+-        type = types.nullOr themeType;
+-        default = null;
+-        example = literalExample ''
+-          {
+-            name = "Breeze";
+-            package = pkgs.breeze-qt5;
+-          };
+-        '';
+-        description = "The Qt style to use.";
+-      };
+-
+-    };
+-  };
+-
+-  config = mkIf cfg.enable {
+-
+-    assertions = attrByPath [ cfg.platformTheme "assertions" ] [] platforms;
+-
+-    environment.variables = attrByPath [ cfg.platformTheme "environment" "variables" ] {} platforms;
+-
+-    environment.etc = attrByPath [ cfg.platformTheme "environment" "etc" ] {} platforms;
+-
+-    environment.systemPackages = attrByPath [ cfg.platformTheme "environment" "systemPackages" ] [] platforms
+-      ++ optionalPackage cfg.font
+-      ++ optionalPackage cfg.style
+-      ++ optionalPackage cfg.iconTheme;
+-
+-  };
+-
+-  meta.maintainers = with maintainers; [ worldofpeace gnidorah ];
+-}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7244a7e0a894..b30e38842018 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -26,7 +26,7 @@
+   ./config/nsswitch.nix
+   ./config/power-management.nix
+   ./config/pulseaudio.nix
+-  ./config/qt5.nix
++  ./config/qt.nix
+   ./config/resolvconf.nix
+   ./config/shells-environment.nix
+   ./config/swap.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 01fe230b8a43..a1564f9a0a33 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -245,9 +245,10 @@ in
+       programs.zsh.vteIntegration = mkDefault true;
  
-   };
+       # Harmonize Qt5 applications under Pantheon
+-      qt5.enable = true;
+-      qt5.platformTheme = "gnome";
+-      qt5.style = "adwaita";
++      qt.enable = true;
++      qt.platformTheme = "qgnomeplatform";
++      qt.style.name = "adwaita";
++      qt.style.package = pkgs.adwaita-qt;
  
+       # Default Fonts
+       fonts.fonts = with pkgs; [
