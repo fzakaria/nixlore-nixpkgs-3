@@ -1,27 +1,55 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cozette: Init at 1.5.1
-Date: Sun, 23 Feb 2020 23:18:28 +0000
-Message-ID: <80913.rc383049031@nixpkgs.nixlore.dev>
-In-Reply-To: <80913.patch.bad546f87294@nixpkgs.nixlore.dev>
-References: <80913@nixpkgs.nixlore.dev> <80913.patch.bad546f87294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/modules.nix: Add file context to unmerged values in mergeDefinitions
+Date: Sun, 23 Feb 2020 23:18:43 +0000
+Message-ID: <80919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80913#discussion_r383049031
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80919
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/cozette/default.nix b/pkgs/data/fonts/cozette/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    otName=$(basename $(stripHash $curSrc))
-> +    cp $curSrc ./$otName
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/fonts/misc
-> +    mkdir -p $out/share/fonts/truetype
-> +    cp -a *.otf $out/share/fonts/misc/
+This helps with troubleshooting exceptions in config values, which were hard
+to track down for options with many definitions.
+The trace will look like:
 
-I believe `.otf` fonts should go to `$out/share/fonts/opentype` -- this is why I think that: https://github.com/NixOS/nixpkgs/blob/92442113a39bd1c4d6b9923df71c95a70e32de8f/pkgs/data/fonts/unscii/default.nix#L32
+    error: while evaluating the attribute 'config.foo' at undefined position:
+    [...]
+    while evaluating the option `foo':
+    [...]
+    while evaluating definitions from `/home/user/mymod.nix':
+    while evaluating 'dischargeProperties' at /home/user/nixpkgs/lib/modules.nix:464:25, called from /home/user/nixpkgs/lib/modules.nix:392:137:
+    while evaluating the attribute 'value' at /home/user/nixpkgs/lib/modules.nix:277:44:
+    Value error!
+
+where the `/home/user/mymod.nix` module is
+
+    { lib, ... }: {
+      options.foo = lib.mkOption {
+        type = lib.types.lines;
+      };
+      config.foo = builtins.throw "Value error!";
+    }
+
+###### Motivation for this change
+
+Make error locations easier to find.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80919
+base-commit: a9b0ccd68e7ac9ad301c2e3d86dbdd70604ebd0e
