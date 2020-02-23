@@ -1,47 +1,73 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skim: 0.7.0 -> 0.8.0
+Subject: [PATCH 1/3] neatvnc: init at 0.1.0
 Date: Sun, 23 Feb 2020 17:00:53 +0000
-Message-ID: <80901.patch.5259b4f9cca2@nixpkgs.nixlore.dev>
-In-Reply-To: <80901@nixpkgs.nixlore.dev>
-References: <80901@nixpkgs.nixlore.dev>
+Message-ID: <80902.patch.5111cf2da994@nixpkgs.nixlore.dev>
+In-Reply-To: <80902@nixpkgs.nixlore.dev>
+References: <80902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80901/commits/5259b4f9cca28cf0f7db72a7394c8aed5ba91c60
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80902/commits/5111cf2da99481bf9f00b1f9bc9e996f01deb611
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/skim/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../development/libraries/neatvnc/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/libraries/neatvnc/default.nix
 
-diff --git a/pkgs/tools/misc/skim/default.nix b/pkgs/tools/misc/skim/default.nix
-index 550db58895d0..1472b4ae72f6 100644
---- a/pkgs/tools/misc/skim/default.nix
-+++ b/pkgs/tools/misc/skim/default.nix
-@@ -2,21 +2,18 @@
+diff --git a/pkgs/development/libraries/neatvnc/default.nix b/pkgs/development/libraries/neatvnc/default.nix
+new file mode 100644
+index 000000000000..8dbcf92feed8
+--- /dev/null
++++ b/pkgs/development/libraries/neatvnc/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchFromGitHub, meson, pkg-config, ninja
++, pixman, libuv, gnutls, libdrm
++# libjpeg_turbo: Optional, for tight encoding (disabled because experimental)
++}:
++
++stdenv.mkDerivation rec {
++  pname = "neatvnc";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "any1";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "04wcpwxlcf0bczcs97j21346mn6finfj7xgc2dsrwrw9xq8qa7wc";
++  };
++
++  nativeBuildInputs = [ meson pkg-config ninja ];
++  buildInputs = [ pixman libuv gnutls libdrm ];
++
++  meta = with stdenv.lib; {
++    description = "A VNC server library";
++    longDescription = ''
++      This is a liberally licensed VNC server library that's intended to be
++      fast and neat. Goals:
++      - Speed
++      - Clean interface
++      - Interoperability with the Freedesktop.org ecosystem
++    '';
++    inherit (src.meta) homepage;
++    license = licenses.isc;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ primeos ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 025c6a4631cc..608300709aca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13465,6 +13465,8 @@ in
  
- rustPlatform.buildRustPackage rec {
-   pname = "skim";
--  version = "0.7.0";
-+  version = "0.8.0";
+   neardal = callPackage ../development/libraries/neardal { };
  
-   src = fetchFromGitHub {
-     owner = "lotabout";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0is6zymvy673f1g466i3ayi4jawdl7pm9l3cbdxcw32h3snbkgqp";
-+    sha256 = "0b0x389khdqyzdb6mwbf31wdfn8xila756hb11l555iwipl271ci";
-   };
++  neatvnc = callPackage ../development/libraries/neatvnc { };
++
+   neon = callPackage ../development/libraries/neon { };
  
-   outputs = [ "out" "vim" ];
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "1dl530ac8i4wdw7lziskl7rhh3ak9ykcws3kpy64808kxg3b1jnz";
-+  cargoSha256 = "0xcsj8wprp9r6s7r2d2fnbicrc5pfnnx1gxyrq2qkj3rwr1q8ndg";
- 
-   patchPhase = ''
-     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
+   neon_0_29 = callPackage ../development/libraries/neon/0.29.nix {
