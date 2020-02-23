@@ -1,27 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
-Date: Sun, 23 Feb 2020 04:17:21 +0000
-Message-ID: <80402.rc382962507@nixpkgs.nixlore.dev>
-In-Reply-To: <80402.rc382959320@nixpkgs.nixlore.dev>
-References: <80402@nixpkgs.nixlore.dev> <80402.rc382959320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.scan-build: init at 2.0.18
+Date: Sun, 23 Feb 2020 06:29:38 +0000
+Message-ID: <80374.rc382968740@nixpkgs.nixlore.dev>
+In-Reply-To: <80374.rc381793690@nixpkgs.nixlore.dev>
+References: <80374@nixpkgs.nixlore.dev> <80374.rc381793690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#discussion_r382962507
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80374#discussion_r382968740
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/python-modules/scan-build/default.nix b/pkgs/development/python-modules/scan-build/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +    install -m 444 -D ${appimageContents}/Ripcord_Icon.png \
-> +      $out/share/icons/hicolor/512x512/apps/ripcord.png
-> +  '';
+> +    owner = "rizsotto";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1fpmpg41314qwy6prwknh0hkclcqc1lm7lbmh4r8scsfzs3zch6b";
+> +  };
 > +
-> +  profile = ''
-> +    export LC_ALL=C.UTF-8
-> +    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
-> +  '';
+> +  checkInputs = [ nose ];
+> +  checkPhase = "nosetests tests/unit";
 
-@cole-h Ahh, now I understand you. It wasn't suggested :+1:  Sorry if we confused you @bqv
+Huh, that's not failing for me. I'll look into it.
