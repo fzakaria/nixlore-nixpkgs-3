@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pt2-clone: init at 1.06
-Date: Sun, 23 Feb 2020 19:25:59 +0000
-Message-ID: <80611.r363116559@nixpkgs.nixlore.dev>
-In-Reply-To: <80611@nixpkgs.nixlore.dev>
-References: <80611@nixpkgs.nixlore.dev>
+Subject: Re: postgresql fails to start if dataDir is not default
+Date: Sun, 23 Feb 2020 19:35:38 +0000
+Message-ID: <80827.c590107218@nixpkgs.nixlore.dev>
+In-Reply-To: <80827@nixpkgs.nixlore.dev>
+References: <80827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80611#pullrequestreview-363116559
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80827#issuecomment-590107218
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+@aanderse  Thank you for your help!
