@@ -1,15 +1,27 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mopidy-mpris: init at 3.0.1 mopidy-somafm: init at 2.0.0 mopidy-youtube: 2.0.2 -> 3.0 mopidy-gmusic: 3.0.0 -> 4.0.0
-Date: Sun, 23 Feb 2020 08:18:01 +0000
-Message-ID: <78361.c590038764@nixpkgs.nixlore.dev>
-In-Reply-To: <78361@nixpkgs.nixlore.dev>
-References: <78361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_gnupg: init at 0.1
+Date: Sun, 23 Feb 2020 18:36:41 +0000
+Message-ID: <78143.rc383027877@nixpkgs.nixlore.dev>
+In-Reply-To: <78143.patch.d9d3013117db@nixpkgs.nixlore.dev>
+References: <78143@nixpkgs.nixlore.dev> <78143.patch.d9d3013117db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78361#issuecomment-590038764
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78143#discussion_r383027877
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least spotify-tunigo can be marked as broken without too much thinking: upstream project is deprecated, and most features are now implemented in the mopidy-spotify plugin.
+> diff --git a/pkgs/os-specific/linux/pam_gnupg/default.nix b/pkgs/os-specific/linux/pam_gnupg/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  configurePhase = ''
+> +    mkdir m4
+> +    ./autogen.sh
+> +    ./configure --with-moduledir="$out"/lib/security
+> +  '';
+> +
+> +  nativeBuildInputs = [ autoconf automake libtool pam gnupg ];
+> +
+
+No `meta`?
