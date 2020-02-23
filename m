@@ -1,31 +1,27 @@
-From: "Christian Poveda" <git@christianpoveda.xyz>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megasync: add -fpermissive to QMAKE_CXXFLAGS
-Date: Sun, 23 Feb 2020 00:52:36 +0000
-Message-ID: <80850.patch.0dc3aed68161@nixpkgs.nixlore.dev>
-In-Reply-To: <80850@nixpkgs.nixlore.dev>
-References: <80850@nixpkgs.nixlore.dev>
+Subject: ETags are wrong when serving files from the Nix store with nginx
+Date: Sun, 23 Feb 2020 01:05:19 +0000
+Message-ID: <80851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80850/commits/0dc3aed681612d2ce6e110933d23920c4083d4b5
-X-GitHub-Login: pvdrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80851
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/megasync/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+#48337 doesn't seem to have properly fixed the bug; the ETag appears to be shared between all files of the same derivation.
 
-diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
-index 6e51e3cda762..144c1950498d 100644
---- a/pkgs/applications/misc/megasync/default.nix
-+++ b/pkgs/applications/misc/megasync/default.nix
-@@ -109,7 +109,7 @@ mkDerivation rec {
-     qmake CONFIG+="release" MEGA.pro
-     pushd MEGASync
-       lrelease MEGASync.pro
--      DESKTOP_DESTDIR="$out" qmake PREFIX="$out" -o Makefile MEGASync.pro CONFIG+=release
-+      DESKTOP_DESTDIR="$out" qmake PREFIX="$out" "QMAKE_CXXFLAGS += -fpermissive" -o Makefile MEGASync.pro CONFIG+=release
-     popd
-   '';
- 
+**To reproduce**
+```
+emily@renko ~> curl -sI https://mew.build/ | grep etag
+etag: "iqhlq2b7rmki16cgyf1ll2wiimb6fk6x"
+emily@renko ~> curl -sI https://mew.build/notes.html | grep etag
+etag: "iqhlq2b7rmki16cgyf1ll2wiimb6fk6x"
+```
+**Expected behaviour**
+Distinct ETags for distinct paths.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80851
