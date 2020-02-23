@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] package etesync-dav
-Date: Sat, 22 Feb 2020 19:15:34 +0000
-Message-ID: <76886.c589989023@nixpkgs.nixlore.dev>
-In-Reply-To: <76886@nixpkgs.nixlore.dev>
-References: <76886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schismtracker: 20120105 -> 20190805
+Date: Sun, 23 Feb 2020 17:49:17 +0000
+Message-ID: <76725.r363111316@nixpkgs.nixlore.dev>
+In-Reply-To: <76725@nixpkgs.nixlore.dev>
+References: <76725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76886#issuecomment-589989023
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76725#pullrequestreview-363111316
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin failures don't seem to be related to this PR
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
