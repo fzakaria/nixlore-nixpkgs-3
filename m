@@ -1,72 +1,71 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wayvnc: init at 0.1.0
-Date: Sun, 23 Feb 2020 17:00:54 +0000
-Message-ID: <80902.patch.f58a7349f92d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] neatvnc: Disable the CPU acceleration by default
+Date: Sun, 23 Feb 2020 17:00:55 +0000
+Message-ID: <80902.patch.c1e77269cf79@nixpkgs.nixlore.dev>
 In-Reply-To: <80902@nixpkgs.nixlore.dev>
 References: <80902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80902/commits/f58a7349f92d830f1e496375f815452da3e5d192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80902/commits/c1e77269cf7975386c52b5bd9f54808ffd318d4f
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/remote/wayvnc/default.nix      | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/networking/remote/wayvnc/default.nix
+For Nixpkgs it seems best to disable the usage of CPU extensions by
+default as older CPUs don't support them which will result in a crash at
+runtime (SIGILL: Illegal instruction) [0].
+The performance on my old test system was more than enough anyway
+(usually ~10% CPU usage due to wayvnc).
 
-diff --git a/pkgs/applications/networking/remote/wayvnc/default.nix b/pkgs/applications/networking/remote/wayvnc/default.nix
+[0]: https://github.com/any1/neatvnc/issues/21
+---
+ pkgs/development/libraries/neatvnc/default.nix  |  3 +++
+ .../neatvnc/disable-cpu-acceleration.patch      | 17 +++++++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/libraries/neatvnc/disable-cpu-acceleration.patch
+
+diff --git a/pkgs/development/libraries/neatvnc/default.nix b/pkgs/development/libraries/neatvnc/default.nix
+index 8dbcf92feed8..127f25a50bea 100644
+--- a/pkgs/development/libraries/neatvnc/default.nix
++++ b/pkgs/development/libraries/neatvnc/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchFromGitHub, meson, pkg-config, ninja
+ , pixman, libuv, gnutls, libdrm
+ # libjpeg_turbo: Optional, for tight encoding (disabled because experimental)
++, enableCpuAcceleration ? false # Whether to use CPU extensions (e.g. AVX)
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,6 +18,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ meson pkg-config ninja ];
+   buildInputs = [ pixman libuv gnutls libdrm ];
+ 
++  patches = stdenv.lib.optional (!enableCpuAcceleration) ./disable-cpu-acceleration.patch;
++
+   meta = with stdenv.lib; {
+     description = "A VNC server library";
+     longDescription = ''
+diff --git a/pkgs/development/libraries/neatvnc/disable-cpu-acceleration.patch b/pkgs/development/libraries/neatvnc/disable-cpu-acceleration.patch
 new file mode 100644
-index 000000000000..b1498d0a9ce7
+index 000000000000..97b77c02df48
 --- /dev/null
-+++ b/pkgs/applications/networking/remote/wayvnc/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, meson, pkg-config, ninja
-+, pixman, libuv, libGL, libxkbcommon, wayland, neatvnc, libdrm, libX11
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wayvnc";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "any1";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "17c30c33zzhhlqzc4a5dd1y74ch7c8gsm98wvcn4n1fv50fbmpbd";
-+  };
-+
-+  nativeBuildInputs = [ meson pkg-config ninja ];
-+  buildInputs = [ pixman libuv libGL libxkbcommon wayland neatvnc libdrm libX11 ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A VNC server for wlroots based Wayland compositors";
-+    longDescription = ''
-+      This is a VNC server for wlroots based Wayland compositors. It attaches
-+      to a running Wayland session, creates virtual input devices and exposes a
-+      single display via the RFB protocol. The Wayland session may be a
-+      headless one, so it is also possible to run wayvnc without a physical
-+      display attached.
-+    '';
-+    inherit (src.meta) homepage;
-+    license = licenses.isc;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ primeos ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 608300709aca..cfb5369593bd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22166,6 +22166,8 @@ in
- 
-   wayv = callPackage ../tools/X11/wayv {};
- 
-+  wayvnc = callPackage ../applications/networking/remote/wayvnc { };
-+
-   webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {};
- 
-   webtorrent_desktop = callPackage ../applications/video/webtorrent_desktop {};
++++ b/pkgs/development/libraries/neatvnc/disable-cpu-acceleration.patch
+@@ -0,0 +1,17 @@
++diff --git a/meson.build b/meson.build
++index 31dd8b8..8761087 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -21,12 +21,6 @@ endif
++ 
++ cpu = host_machine.cpu_family()
++ 
++-if cpu == 'x86_64'
++-	c_args += '-mavx'
++-elif cpu == 'arm'
++-	c_args += '-mfpu=neon'
++-endif
++-
++ add_project_arguments(c_args, language: 'c')
++ 
++ cc = meson.get_compiler('c')
