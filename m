@@ -1,27 +1,27 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] luaPackages.luv: cleanup build
-Date: Sun, 23 Feb 2020 03:36:31 +0000
-Message-ID: <80528.rc382960811@nixpkgs.nixlore.dev>
-In-Reply-To: <80528.patch.e397f80d9a99@nixpkgs.nixlore.dev>
-References: <80528@nixpkgs.nixlore.dev> <80528.patch.e397f80d9a99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
+Date: Sun, 23 Feb 2020 04:17:21 +0000
+Message-ID: <80402.rc382962507@nixpkgs.nixlore.dev>
+In-Reply-To: <80402.rc382959320@nixpkgs.nixlore.dev>
+References: <80402@nixpkgs.nixlore.dev> <80402.rc382959320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528#discussion_r382960811
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#discussion_r382962507
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -264,36 +264,58 @@ with super;
+> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    ]
-> +    # TODO: Check if that's needed on darwin
-> +    ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
-> +      pkgs.fixDarwinDylibNames
-> +    ]
-> +    ;
-> +    # Fixup linking libluv.dylib, for some reason it's not linked against lua correctly.
-> +    # TODO: Check if that's needed on darwin
+> +    install -m 444 -D ${appimageContents}/Ripcord_Icon.png \
+> +      $out/share/icons/hicolor/512x512/apps/ripcord.png
+> +  '';
+> +
+> +  profile = ''
+> +    export LC_ALL=C.UTF-8
+> +    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
+> +  '';
 
-This is still necessary. Without it the linker step explodes with a large number of `_lua_*`  symbols missing.
+@cole-h Ahh, now I understand you. It wasn't suggested :+1:  Sorry if we confused you @bqv
