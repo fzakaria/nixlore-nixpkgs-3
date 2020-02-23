@@ -1,58 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Long startup and shutdown on 20.03 BETA
-Date: Sun, 23 Feb 2020 10:54:37 +0000
-Message-ID: <80871.c590055848@nixpkgs.nixlore.dev>
-In-Reply-To: <80871@nixpkgs.nixlore.dev>
-References: <80871@nixpkgs.nixlore.dev>
+Subject: Re: ETags are wrong when serving files from the Nix store with nginx
+Date: Sun, 23 Feb 2020 11:04:47 +0000
+Message-ID: <80851.c590056682@nixpkgs.nixlore.dev>
+In-Reply-To: <80851@nixpkgs.nixlore.dev>
+References: <80851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80871#issuecomment-590055848
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80851#issuecomment-590056682
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reproduce the boot time issue on `20.03` too. 
+ETags are compared per-resource, at least as far as I understand [RFC 7232](https://tools.ietf.org/html/rfc7232), which speaks in terms of target resources:
 
-On a `19.09` I have the following output for `rngd` (reversed journalctl output) :
+> Conditional request preconditions are based on the state of the
+   target resource as a whole (its current value set) or the state as
+   observed in a previously obtained representation (one value in that
+   set). [...]
 
-```
--- Reboot --
-févr. 22 23:08:33 ely-lenovo rngd[660]: [jitter]: Closing thread 3
-févr. 22 23:08:33 ely-lenovo rngd[660]: [jitter]: Closing thread 2
-févr. 22 23:08:33 ely-lenovo rngd[660]: [jitter]: Closing thread 1
-févr. 22 23:08:33 ely-lenovo rngd[660]: [jitter]: Closing thread 0
-févr. 22 23:08:33 ely-lenovo rngd[660]: [jitter]: Shutting down
-févr. 22 23:08:33 ely-lenovo rngd[660]: [rdrand]: Shutting down
-févr. 22 23:08:33 ely-lenovo rngd[660]: [hwrng ]: Shutting down
-févr. 22 12:32:49 ely-lenovo rngd[660]: [pkcs11]: Initialization Failed
-févr. 22 12:32:49 ely-lenovo rngd[660]: [pkcs11]: No pkcs11 slots available
-févr. 22 12:32:49 ely-lenovo rngd[660]: [jitter]: Initialized
-févr. 22 12:32:49 ely-lenovo rngd[660]: [jitter]: Enabling JITTER rng support
-févr. 22 12:32:49 ely-lenovo rngd[660]: [jitter]: Unable to obtain AES key, disabling AES in JITTER source
-févr. 22 12:32:49 ely-lenovo rngd[660]: [jitter]: Initializing AES buffer
-févr. 22 12:32:49 ely-lenovo rngd[660]: [rdrand]: Initialized
-févr. 22 12:32:49 ely-lenovo rngd[660]: [rdrand]: Enabling RDSEED rng support
-févr. 22 12:32:49 ely-lenovo rngd[660]: [hwrng ]: Initialized
-févr. 22 12:32:49 ely-lenovo rngd[660]: Initializing available sources
-févr. 22 12:32:49 ely-lenovo systemd[1]: Started Hardware RNG Entropy Gatherer Daemon.
-```
-
-On `20.03` I have the following output (also reversed journalctl log) :
-
-```
--- Reboot --
-févr. 23 00:02:53 ely-lenovo rngd[665]: [pkcs11]: Initialization Failed
-févr. 23 00:02:53 ely-lenovo rngd[665]: [pkcs11]: No pkcs11 slots available
-févr. 23 00:02:53 ely-lenovo rngd[665]: [jitter]: Initialized
-févr. 23 00:02:53 ely-lenovo rngd[665]: [jitter]: Enabling JITTER rng support
-févr. 23 00:02:53 ely-lenovo rngd[665]: [jitter]: Unable to obtain AES key, disabling AES in JITTER source
-févr. 23 00:02:53 ely-lenovo rngd[665]: [jitter]: Initializing AES buffer
-févr. 23 00:02:53 ely-lenovo rngd[665]: [rdrand]: Initialized
-févr. 23 00:02:53 ely-lenovo rngd[665]: [rdrand]: Enabling RDSEED rng support
-févr. 23 00:02:53 ely-lenovo rngd[665]: [hwrng ]: Initialized
-févr. 23 00:02:53 ely-lenovo rngd[665]: Initializing available sources
-févr. 23 00:02:53 ely-lenovo systemd[1]: Started Hardware RNG Entropy Gatherer Daemon.
-```
-
-I have the feeling that the `rngd` daemon is not behaving properly and is causing bootup/shutdowns to be stuck while waiting it.
+In which case, if true, it shouldn't matter if all resources share the same ETag. By the way, `iqhlq2b7rmki16cgyf1ll2wiimb6fk6x` is the corresponding Nix store hash. Do you run into any issues with the current behavior?
