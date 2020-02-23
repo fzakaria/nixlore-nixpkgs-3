@@ -1,19 +1,35 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: add support for non-default bins
-Date: Sun, 23 Feb 2020 10:09:49 +0000
-Message-ID: <80869.c590052363@nixpkgs.nixlore.dev>
-In-Reply-To: <80869@nixpkgs.nixlore.dev>
-References: <80869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssb-patchwork: 3.17.4 -> 3.17.5
+Date: Sun, 23 Feb 2020 10:18:08 +0000
+Message-ID: <80884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80869#issuecomment-590052363
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80884
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No objection to the addition but why aren't you just passing `--bins` to
-cargo? That would get you all the binaries without having to specify any
-names. Another related topic might be creating example executables (as
-dedicated output?). Sometimes libraries provide example implementations
-that are all one really needs.
+#### Motivation for this change
+
+Third update this week :/
+
+Tested locally.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80884
+base-commit: 23f265cdf5133209984a511af9b39f61538121f6
