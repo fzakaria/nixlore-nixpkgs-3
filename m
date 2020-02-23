@@ -1,45 +1,27 @@
-From: "Tyler Compton" <xaviosx@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_12, go_1_13: remove velovix from maintainers
-Date: Sun, 23 Feb 2020 23:16:52 +0000
-Message-ID: <80918.patch.2ae7a8d710d8@nixpkgs.nixlore.dev>
-In-Reply-To: <80918@nixpkgs.nixlore.dev>
-References: <80918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cozette: Init at 1.5.1
+Date: Sun, 23 Feb 2020 23:17:50 +0000
+Message-ID: <80913.rc383048989@nixpkgs.nixlore.dev>
+In-Reply-To: <80913.patch.bad546f87294@nixpkgs.nixlore.dev>
+References: <80913@nixpkgs.nixlore.dev> <80913.patch.bad546f87294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80918/commits/2ae7a8d710d80f01a439ae1b567005e1e3230d57
-X-GitHub-Login: velovix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80913#discussion_r383048989
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.12.nix | 2 +-
- pkgs/development/compilers/go/1.13.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/cozette/default.nix b/pkgs/data/fonts/cozette/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A bitmap programming font optimized for coziness.";
+> +    homepage = "https://github.com/slavfox/cozette";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
-index 78ffa9658752..35bcfa36e993 100644
---- a/pkgs/development/compilers/go/1.12.nix
-+++ b/pkgs/development/compilers/go/1.12.nix
-@@ -242,7 +242,7 @@ stdenv.mkDerivation rec {
-     homepage = http://golang.org/;
-     description = "The Go Programming language";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ cstrahan orivej velovix mic92 rvolosatovs Frostman ];
-+    maintainers = with maintainers; [ cstrahan orivej mic92 rvolosatovs Frostman ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
- }
-diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
-index 71a056109224..aa8812730323 100644
---- a/pkgs/development/compilers/go/1.13.nix
-+++ b/pkgs/development/compilers/go/1.13.nix
-@@ -239,7 +239,7 @@ stdenv.mkDerivation rec {
-     homepage = http://golang.org/;
-     description = "The Go Programming language";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ cstrahan orivej velovix mic92 rvolosatovs kalbasit Frostman ];
-+    maintainers = with maintainers; [ cstrahan orivej mic92 rvolosatovs kalbasit Frostman ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+This (`maintainers`) should be set. See https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes, the last bullet. If you add yourself as the maintainer, be sure to do so in a separate commit, please.
