@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cozette: Init at 1.5.1
-Date: Sun, 23 Feb 2020 23:46:56 +0000
-Message-ID: <80913.c590131044@nixpkgs.nixlore.dev>
-In-Reply-To: <80913@nixpkgs.nixlore.dev>
-References: <80913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix R
+Date: Sun, 23 Feb 2020 23:47:40 +0000
+Message-ID: <80759.r363133418@nixpkgs.nixlore.dev>
+In-Reply-To: <80759@nixpkgs.nixlore.dev>
+References: <80759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80913#issuecomment-590131044
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80759#pullrequestreview-363133418
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was looking into packaging this myself, but wanted to try building it from source. As you can probably tell, that didn't go according to plan, so thanks for picking this up!
+Approved.
 
-I think it's fine not to build from source for a font. Given the package is simply copying files it could even be a fixed output derivation.
+Reviewed-by: timokau <timokau@users.noreply.github.com>
