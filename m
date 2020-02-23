@@ -1,33 +1,50 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.importlib-metadata: 1.3.0 -> 1.5.0
-Date: Sun, 23 Feb 2020 13:13:53 +0000
-Message-ID: <80893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.importlib-metadata: 1.3.0 -> 1.5.0
+Date: Sun, 23 Feb 2020 13:13:54 +0000
+Message-ID: <80893.patch.424fe9a0d6a0@nixpkgs.nixlore.dev>
+In-Reply-To: <80893@nixpkgs.nixlore.dev>
+References: <80893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80893/commits/424fe9a0d6a0dc2877c2e8a7ba4329e228c45cb8
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `importlib-metadata` to latest (`1.5.0`).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80893
-base-commit: 2ddfc4523570ade9cb8949c6ae98293222aa8d14
+ .../python-modules/importlib-metadata/default.nix      | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index 5b7a249d65a7..f22354e41b5c 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -13,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "importlib-metadata";
+-  version = "1.3.0";
++  version = "1.5.0";
+ 
+   src = fetchPypi {
+     pname = "importlib_metadata";
+     inherit version;
+-    sha256 = "0ibvvqajphwdclbr236gikvyja0ynvqjlix38kvsabgrf0jqafh7";
++    sha256 = "00ikdj4gjhankdljnz7g5ggak4k9lql2926x0x117ir9j2lv7x86";
+   };
+ 
+   nativeBuildInputs = [ setuptools_scm ];
+@@ -28,6 +28,12 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ importlib-resources packaging ];
+ 
++  # removing test_main.py - it requires 'pyflakefs'
++  # and adding `pyflakefs` to `checkInputs` causes infinite recursion.
++  preCheck = ''
++    rm importlib_metadata/tests/test_main.py
++  '';
++
+   meta = with lib; {
+     description = "Read metadata from Python packages";
+     homepage = https://importlib-metadata.readthedocs.io/;
