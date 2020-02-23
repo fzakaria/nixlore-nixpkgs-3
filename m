@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.seaborn: use v0.9.1 for python 2
-Date: Sun, 23 Feb 2020 07:57:21 +0000
-Message-ID: <80832.rc382973732@nixpkgs.nixlore.dev>
-In-Reply-To: <80832.patch.7045c74cb2ab@nixpkgs.nixlore.dev>
-References: <80832@nixpkgs.nixlore.dev> <80832.patch.7045c74cb2ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: 0.12.17 -> 1.0.3 (20.03 Backport)
+Date: Sun, 23 Feb 2020 07:59:45 +0000
+Message-ID: <80826.merged.1582444785@nixpkgs.nixlore.dev>
+In-Reply-To: <80826@nixpkgs.nixlore.dev>
+References: <80826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80832#discussion_r382973732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80826
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seaborn/0.9.1.nix b/pkgs/development/python-modules/seaborn/0.9.1.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  # Computationally very demanding tests
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Statisitical data visualization";
-> +    homepage = "http://stanford.edu/~mwaskom/software/seaborn/";
-> +    license = with lib.licenses; [ bsd3 ];
-> +    maintainers = with lib.maintainers; [ fridh ];
-
-except I won't be maintaining a Python 2 version ;-)
+Merged into release-20.03 as 81e45e839e0d22d1a426a3d2d8821096f2958797.
