@@ -1,44 +1,15 @@
-From: "Emily" <vcs@emily.moe>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: move the crt to fullchain.pem
-Date: Sun, 23 Feb 2020 04:14:18 +0000
-Message-ID: <80861.patch.8ecbd97f8299@nixpkgs.nixlore.dev>
-In-Reply-To: <80861@nixpkgs.nixlore.dev>
-References: <80861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
+Date: Sun, 23 Feb 2020 04:17:26 +0000
+Message-ID: <80856.c590024926@nixpkgs.nixlore.dev>
+In-Reply-To: <80856@nixpkgs.nixlore.dev>
+References: <80856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80861/commits/8ecbd97f82997063192cd97188422b93b90b95ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#issuecomment-590024926
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lego already bundles the chain with the certificate,[1] so the current
-code, designed for simp_le, was resulting in duplicate certificate
-chains, manifesting as "Chain issues: Incorrect order, Extra certs" on
-the Qualys SSL Server Test.
-
-cert.pem stays around as a symlink for backwards compatibility.
-
-[1] https://github.com/go-acme/lego/blob/5cdc0002e9abb2463fffc962dadc3479f72d7486/acme/api/certificate.go#L40-L44
----
- nixos/modules/security/acme.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 7da6666f79c6..238c18242c19 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -325,10 +325,10 @@ in
-                           KEY=${spath}/certificates/${keyName}.key
-                           if [ -e $KEY -a $KEY -nt key.pem ]; then
-                             cp -p ${spath}/certificates/${keyName}.key key.pem
--                            cp -p ${spath}/certificates/${keyName}.crt cert.pem
-+                            cp -p ${spath}/certificates/${keyName}.crt fullchain.pem
-                             cp -p ${spath}/certificates/${keyName}.issuer.crt chain.pem
--                            cat cert.pem chain.pem > fullchain.pem
--                            cat key.pem cert.pem chain.pem > full.pem
-+                            ln -s fullchain.pem cert.pem
-+                            cat key.pem fullchain.pem > full.pem
-                             chmod ${rights} *.pem
-                             chown '${data.user}:${data.group}' *.pem
-                           fi
+Confirmed that this still passes the acme tests for me.
