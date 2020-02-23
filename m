@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreswan: 3.29 -> 3.30
-Date: Sun, 23 Feb 2020 21:55:53 +0000
-Message-ID: <80605.r363125211@nixpkgs.nixlore.dev>
-In-Reply-To: <80605@nixpkgs.nixlore.dev>
-References: <80605@nixpkgs.nixlore.dev>
+Subject: Re: ETags are wrong when serving files from the Nix store with nginx
+Date: Sun, 23 Feb 2020 21:56:57 +0000
+Message-ID: <80851.c590121033@nixpkgs.nixlore.dev>
+In-Reply-To: <80851@nixpkgs.nixlore.dev>
+References: <80851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80605#pullrequestreview-363125211
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80851#issuecomment-590121033
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That makes sense, on second thought, given that it's usually derived from the mtime... I can imagine clients being broken enough to globally cache based on it, but I haven't experienced it yet in practice.
 
-LGTM
-shows usage
-
-```
-[3 built, 10 copied (31.4 MiB), 5.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80605
-1 package marked as broken and skipped:
-hash-slinger
-
-1 package built:
-libreswan
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+My preferred approach would be to just hash the entire Nix store path, which would ensure a more unique ETag without meaningful overhead, but the current approach is probably fine.
