@@ -1,51 +1,27 @@
-From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.ldaptor: fix build
-Date: Sun, 23 Feb 2020 08:30:46 +0000
-Message-ID: <80877.patch.ccf915c4c727@nixpkgs.nixlore.dev>
-In-Reply-To: <80877@nixpkgs.nixlore.dev>
-References: <80877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2003: mention python driver
+Date: Sun, 23 Feb 2020 08:33:34 +0000
+Message-ID: <80848.rc382983365@nixpkgs.nixlore.dev>
+In-Reply-To: <80848.patch.a435d41af5ca@nixpkgs.nixlore.dev>
+References: <80848@nixpkgs.nixlore.dev> <80848.patch.a435d41af5ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80877/commits/ccf915c4c727fe4abe49eccee947a2d13153b594
-X-GitHub-Login: maxxk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80848#discussion_r382983365
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50f3704c2f8bf4fbdcdfb7aeca967d94028045e8)
----
- pkgs/development/python-modules/ldaptor/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -75,6 +75,24 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
+> [...]
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     The testing driver implementation in NixOS is now in Python <filename>make-test-python.nix</filename>.
+> +     This was done by Jacek Galowicz <link xlink:href="https://github.com/tfc">(@tfc)</link>, and with the
+> +     collaboration of Julian Stecklina <link xlink:href="https://github.com/blitz">(@blitz)</link> and
+> +     <link xlink:href="https://github.com/jtraue">@jtraue</link>. All documentation has been updated to use this
 
-diff --git a/pkgs/development/python-modules/ldaptor/default.nix b/pkgs/development/python-modules/ldaptor/default.nix
-index 49dc9a9b25b3..614fe60ada9d 100644
---- a/pkgs/development/python-modules/ldaptor/default.nix
-+++ b/pkgs/development/python-modules/ldaptor/default.nix
-@@ -2,9 +2,11 @@
- , buildPythonPackage
- , fetchPypi
- , twisted
-+, passlib
- , pycrypto
- , pyopenssl
- , pyparsing
-+, service-identity
- , zope_interface
- , isPy3k
- }:
-@@ -19,7 +21,7 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [
--    twisted pycrypto pyopenssl pyparsing zope_interface
-+    twisted passlib pycrypto pyopenssl pyparsing service-identity zope_interface
-   ];
- 
-   disabled = isPy3k;
-@@ -32,4 +34,4 @@ buildPythonPackage rec {
-     homepage = https://github.com/twisted/ldaptor;
-     license = lib.licenses.mit;
-   };
--}
-\ No newline at end of file
-+}
+her real name is Jana Traue
