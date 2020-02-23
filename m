@@ -1,43 +1,33 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "crawford" <crawford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: XFCE4-14 Notification area visual glitch
-Date: Sun, 23 Feb 2020 06:05:46 +0000
-Message-ID: <80868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: add support for non-default bins
+Date: Sun, 23 Feb 2020 06:08:31 +0000
+Message-ID: <80869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80868
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80869
+X-GitHub-Login: crawford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-the icons in the notification area has a visual glitch
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install xfce4-14
+In order to eventually package sccache-dist, I need to plumb through the `--bin` flag to `cargo build` (i.e. `cargo build --bin sccache-dist`).
 
+###### Things done
 
-**Expected behavior**
-Notification area icons appears correctly
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/9425955/75104542-786e1a80-55d8-11ea-8d41-6674b4ae901f.png)
-
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.21, NixOS, 19.09.2145.c2c5dcc00b0 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3pre6895_84de821`
- - channels(root): `"nixos-19.09.2145.c2c5dcc00b0, nixos-unstable-20.09pre213040.f77e057cda6"`
- - channels(jflabonte): `"home-manager, nixpkgs-19.09.2145.c2c5dcc00b0, nixpkgs-unstable-20.09pre214209.f098b0dd2cd"`
- - nixpkgs: `/home/jflabonte/.nix-defexpr/channels/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/80868
+GitHub: https://github.com/NixOS/nixpkgs/pull/80869
+base-commit: 83a4705f49644e27f198931479628e8d29371d4f
