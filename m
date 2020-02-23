@@ -1,27 +1,30 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cut-the-crap: init at 1.0.0
-Date: Sun, 23 Feb 2020 17:52:28 +0000
-Message-ID: <75794.rc383024625@nixpkgs.nixlore.dev>
-In-Reply-To: <75794@nixpkgs.nixlore.dev>
-References: <75794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nncp: init at 5.3.3
+Date: Sun, 23 Feb 2020 18:43:09 +0000
+Message-ID: <75772.rc383028323@nixpkgs.nixlore.dev>
+In-Reply-To: <75772.patch.31ae9dd6abb9@nixpkgs.nixlore.dev>
+References: <75772@nixpkgs.nixlore.dev> <75772.patch.31ae9dd6abb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794#discussion_r383024625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75772#discussion_r383028323
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/cut-the-crap/default.nix b/pkgs/applications/video/cut-the-crap/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +}:
-> +(mkDerivation {
-> +  pname = "cut-the-crap";
-> +  version = "1.0.0";
-> +  src = fetchgit {
-> +    url = "https://github.com/jappeace/cut-the-crap";
-> +    sha256 = "1z4s0zan421q4722k32p0n33bsh7di1m6pbbdzqi7j87lfd9i7nk";
-> +    rev = "0ea8a0a0fd3e8d85f44337f13ef2445d22d1bf97";
+> +      server, can use push and poll behaviour model.
+> +
+> +      Out-of-box offline sneakernet/floppynet, dead drops, sequential
+> +      and append-only CD-ROM/tape storages, air-gapped computers
+> +      support. But online TCP daemon with full-duplex resumable data
+> +      transmission exists.
+> +    '';
+> +    homepage = http://www.nncpgo.org/;
 
-Why not use https://github.com/jappeace/cut-the-crap/releases/tag/1.0.0 ?
+```suggestion
+    homepage = "http://www.nncpgo.org/";
+```
+Note: Funny they don't have a valid SSL certificate on their website, while they create an internet security related software :).
