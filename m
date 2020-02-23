@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfido2: 1.3.0 -> 1.3.1
-Date: Sun, 23 Feb 2020 20:07:49 +0000
-Message-ID: <80781.closed.1582488469@nixpkgs.nixlore.dev>
-In-Reply-To: <80781@nixpkgs.nixlore.dev>
-References: <80781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.psutil: 5.6.7 -> 5.7.0
+Date: Sun, 23 Feb 2020 20:08:31 +0000
+Message-ID: <80772.c590110320@nixpkgs.nixlore.dev>
+In-Reply-To: <80772@nixpkgs.nixlore.dev>
+References: <80772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80781
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80772#issuecomment-590110320
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build python3Packages.psutil pythonPackages.psutil python38Packages.psutil
