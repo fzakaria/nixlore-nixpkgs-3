@@ -1,18 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender segfaults on start
-Date: Sun, 23 Feb 2020 20:01:52 +0000
-Message-ID: <75868.c590109717@nixpkgs.nixlore.dev>
-In-Reply-To: <75868@nixpkgs.nixlore.dev>
-References: <75868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nncp: init at 5.3.3
+Date: Sun, 23 Feb 2020 20:05:59 +0000
+Message-ID: <75772.rc383034183@nixpkgs.nixlore.dev>
+In-Reply-To: <75772.rc383028323@nixpkgs.nixlore.dev>
+References: <75772@nixpkgs.nixlore.dev> <75772.rc383028323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75868#issuecomment-590109717
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75772#discussion_r383034183
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps you should start by trying to gather more logs, e.g.
-```bash
-env LIBGL_DEBUG=verbose blender
-```
+> diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      server, can use push and poll behaviour model.
+> +
+> +      Out-of-box offline sneakernet/floppynet, dead drops, sequential
+> +      and append-only CD-ROM/tape storages, air-gapped computers
+> +      support. But online TCP daemon with full-duplex resumable data
+> +      transmission exists.
+> +    '';
+> +    homepage = http://www.nncpgo.org/;
+
+:) it seems they have a rather special setup.
