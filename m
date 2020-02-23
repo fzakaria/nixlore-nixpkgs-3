@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hover: init at 0.43.0
-Date: Sun, 23 Feb 2020 21:33:53 +0000
-Message-ID: <80075.c590118840@nixpkgs.nixlore.dev>
-In-Reply-To: <80075@nixpkgs.nixlore.dev>
-References: <80075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
+Date: Sun, 23 Feb 2020 22:05:31 +0000
+Message-ID: <80402.rc383042784@nixpkgs.nixlore.dev>
+In-Reply-To: <80402.rc381807694@nixpkgs.nixlore.dev>
+References: <80402@nixpkgs.nixlore.dev> <80402.rc381807694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-590118840
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#discussion_r383042784
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1037,6 +1037,12 @@
+> [...]
+>      name = "Boris Sukholitko";
+>    };
+> +  bqv = {
+> +    email = "bqv@fron.io";
+> +    github = "bqv";
+> +    githubId = 822863;
+> +    name = "Tony O";
+> +  };
 
-https://discourse.nixos.org/t/help-with-buildfhsuserenv/6014/1
+No problem. I've separated this out
