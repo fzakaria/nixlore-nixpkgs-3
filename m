@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OfBorg is speedy again
-Date: Sun, 23 Feb 2020 20:48:58 +0000
-Message-ID: <80495.c590114362@nixpkgs.nixlore.dev>
-In-Reply-To: <80495@nixpkgs.nixlore.dev>
-References: <80495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 0.32.1 -> 0.33.0
+Date: Sun, 23 Feb 2020 21:09:18 +0000
+Message-ID: <80390.c590116406@nixpkgs.nixlore.dev>
+In-Reply-To: <80390@nixpkgs.nixlore.dev>
+References: <80390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80495#issuecomment-590114362
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80390#issuecomment-590116406
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-less relevant :)
+~Will merge on Feb 25 12 pm UTC unless anyone minds otherwise.~
