@@ -1,38 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-tour: init at 0.0.1
-Date: Sun, 23 Feb 2020 12:07:51 +0000
-Message-ID: <80323.rc382998282@nixpkgs.nixlore.dev>
-In-Reply-To: <80323.rc382952425@nixpkgs.nixlore.dev>
-References: <80323@nixpkgs.nixlore.dev> <80323.rc382952425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gdm: Fix pulseaudio tmpfiles structure
+Date: Sun, 23 Feb 2020 12:25:32 +0000
+Message-ID: <80274.c590063311@nixpkgs.nixlore.dev>
+In-Reply-To: <80274@nixpkgs.nixlore.dev>
+References: <80274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80323#discussion_r382998282
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80274#issuecomment-590063311
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    python3
-> +  ];
-> +
-> +  buildInputs = [
-> +    gtk3
-> +    glib
-> +    gdk-pixbuf
-> +    gettext
-
-It would use the one from glibc on Linux if the feature is enabled:
-
-https://github.com/Koka/gettext-rs/blob/a45ddb41d19e305b99211309bcac32f7fdbef1e8/gettext-sys/build.rs#L65-L82
-
-It is not enabled by default:
-
-https://github.com/Koka/gettext-rs/blob/a45ddb41d19e305b99211309bcac32f7fdbef1e8/gettext-sys/Cargo.toml#L13-L14
-https://github.com/Koka/gettext-rs/blob/a45ddb41d19e305b99211309bcac32f7fdbef1e8/Cargo.toml#L22-L23
-
-but fortunately gnome-tour does enable it:
-
-https://gitlab.gnome.org/GNOME/gnome-tour/-/blob/5dc5ec9d47ab739ff1f2a5c1a732aa7e5483e400/Cargo.toml#L13
+Made a clean vm and looked for the file
+```
+[root@nixos:/run/gdm/.config/pulse]# ll
+total 20
+-rw------- 1 gdm  gdm  108 Feb 23 12:22 8169178e55f3457b8553dd899e413214-card-database.x86_64-pc-linux-gnu.simple
+-rw------- 1 gdm  gdm    1 Feb 23 12:22 8169178e55f3457b8553dd899e413214-default-sink
+-rw------- 1 gdm  gdm    1 Feb 23 12:22 8169178e55f3457b8553dd899e413214-default-source
+-rw------- 1 gdm  gdm  459 Feb 23 12:22 8169178e55f3457b8553dd899e413214-device-volumes.x86_64-pc-linux-gnu.simple
+-rw------- 1 gdm  gdm  256 Feb 23 12:22 cookie
+lrwxrwxrwx 1 root root  54 Feb 23 12:22 default.pa -> /nix/store/df6p9q81pjrv73ijq7yzvprmp2xpiggi-default.pa
+```
