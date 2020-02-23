@@ -1,22 +1,27 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: obfuscate stateVersion to discourage modification
-Date: Sun, 23 Feb 2020 22:12:37 +0000
-Message-ID: <80907.c590122482@nixpkgs.nixlore.dev>
-In-Reply-To: <80907@nixpkgs.nixlore.dev>
-References: <80907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpx: 1.4.0 -> 1.4.1
+Date: Sun, 23 Feb 2020 22:12:52 +0000
+Message-ID: <80596.r363126385@nixpkgs.nixlore.dev>
+In-Reply-To: <80596@nixpkgs.nixlore.dev>
+References: <80596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80907#issuecomment-590122482
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80596#pullrequestreview-363126385
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple I'm aware it's a weird "solution", to a problem you don't have.
+Approved.
 
-This is not supposed to help people familiar with what stateVersion does, but those who skip or misinterpret the comment above stateVersion, and end up feeling like they need to change it. And that does happen, more often than you might think. This PR was prompted by another person running into hard-to-diagnose issues that occur when you *don't* know what stateVersion does.
+LGTM
+shows usage
 
-Either way, something needs to improve about error handling of `stateVersion = "nixos-unstable";`.
+```
+[3 built, 2 copied (1.6 MiB), 0.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80596
+1 package built:
+hpx
+```
 
-Being able to read changelogs is a good point, I hadn't considered that before.
-Do you think it would be sufficient to add a comment about the initially installed version above?
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
