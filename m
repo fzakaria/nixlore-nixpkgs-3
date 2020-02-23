@@ -1,31 +1,20 @@
-From: "Miles Breslin" <milesbreslin@gmail.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix nnn configuration file
-Date: Sun, 23 Feb 2020 08:55:52 +0000
-Message-ID: <80878.patch.7fae3b1ca80e@nixpkgs.nixlore.dev>
-In-Reply-To: <80878@nixpkgs.nixlore.dev>
-References: <80878@nixpkgs.nixlore.dev>
+Subject: Re: Alacritty won't start - found no glX extensions
+Date: Sun, 23 Feb 2020 09:03:27 +0000
+Message-ID: <80702.c590047338@nixpkgs.nixlore.dev>
+In-Reply-To: <80702@nixpkgs.nixlore.dev>
+References: <80702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80878/commits/7fae3b1ca80e844adfddee837f681916dec90811
-X-GitHub-Login: MilesBreslin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80702#issuecomment-590047338
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nnn/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I confirm that `nix-env -u ... --always` fixes the problem. 
 
-diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-index 67f0b4b39260..576b171aad08 100644
---- a/pkgs/applications/misc/nnn/default.nix
-+++ b/pkgs/applications/misc/nnn/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   configFile = optionalString (conf != null) (builtins.toFile "nnn.h" conf);
--  preBuild = optionalString (conf != null) "cp ${configFile} nnn.h";
-+  preBuild = optionalString (conf != null) "cp ${configFile} src/nnn.h";
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ readline ncurses ];
+There is a thread on discourse that explains the reasons behind this kind of problems with libGL:
+https://discourse.nixos.org/t/libgl-undefined-symbol-glxgl-core-functions/512/6
+
+I'll close this issue as there is apparently no solution.
