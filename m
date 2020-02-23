@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules.nix: Add file context to unmerged values in mergeDefinitions
-Date: Sun, 23 Feb 2020 23:18:43 +0000
-Message-ID: <80919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules.nix: Add file context to unmerged values in mergeDefinitions
+Date: Sun, 23 Feb 2020 23:18:44 +0000
+Message-ID: <80919.patch.9c0ab2f26db2@nixpkgs.nixlore.dev>
+In-Reply-To: <80919@nixpkgs.nixlore.dev>
+References: <80919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80919/commits/9c0ab2f26db26c21950e5c61fb06570cb4c5c79a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,25 +33,20 @@ where the `/home/user/mymod.nix` module is
       };
       config.foo = builtins.throw "Value error!";
     }
-
-###### Motivation for this change
-
-Make error locations easier to find.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80919
-base-commit: a9b0ccd68e7ac9ad301c2e3d86dbdd70604ebd0e
+ lib/modules.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 2b1faf4f0c28..6cbef5632bd7 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -389,7 +389,7 @@ rec {
+       let
+         # Process mkMerge and mkIf properties.
+         defs' = concatMap (m:
+-          map (value: { inherit (m) file; inherit value; }) (dischargeProperties m.value)
++          map (value: { inherit (m) file; inherit value; }) (builtins.addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+         ) defs;
+ 
+         # Process mkOverride properties.
