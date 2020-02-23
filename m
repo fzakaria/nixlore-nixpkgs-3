@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsutils: init at 3.2.6-14
-Date: Sun, 23 Feb 2020 18:35:31 +0000
-Message-ID: <77866.rc383027774@nixpkgs.nixlore.dev>
-In-Reply-To: <77866.patch.a23dd5062040@nixpkgs.nixlore.dev>
-References: <77866@nixpkgs.nixlore.dev> <77866.patch.a23dd5062040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex-mpv-shim: init at 1.7.12
+Date: Sun, 23 Feb 2020 19:07:51 +0000
+Message-ID: <77884.rc383030106@nixpkgs.nixlore.dev>
+In-Reply-To: <77884@nixpkgs.nixlore.dev>
+References: <77884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77866#discussion_r383027774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77884#discussion_r383030106
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/hfsutils/default.nix b/pkgs/tools/filesystems/hfsutils/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/python-modules/mpv-jsonipc/default.nix b/pkgs/development/python-modules/mpv-jsonipc/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    })
-> +  ];
 > +
-> +  sourceRoot = "${pname}-${baseversion}";
+> +  # doesn't include tests
+> +  doCheck = false;
 > +
-> +  # Apply patches from debian
-> +  prePatch = ''
-> +    for p in $(cat ../debian/patches/series); do
+> +  propagatedBuildInputs = [ requests tqdm websocket_client ];
+> +
+> +  checkInputs = [ pytest pillow ]
+> +    ++ lib.optionals isPy27 [ mock ];
 
-Isn't it possible to use the `patches` attribute instead of this?
+I think you can inspect the version of `python` via some attribute of it. So please try and use that and don't import `isPy27`.
