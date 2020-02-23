@@ -1,35 +1,40 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix lbzip2 build
-Date: Sun, 23 Feb 2020 18:28:18 +0000
-Message-ID: <80906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gnulib: 20190811 -> 20200223
+Date: Sun, 23 Feb 2020 18:28:19 +0000
+Message-ID: <80906.patch.9d5cc98363d0@nixpkgs.nixlore.dev>
+In-Reply-To: <80906@nixpkgs.nixlore.dev>
+References: <80906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80906/commits/9d5cc98363d0cb4376f49e9c9275d58584e5c3c3
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build of lbzip2. Depends on #80905. 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-ZHF: #80379 @NixOS/nixos-release-managers
-
+This update makes gnulib work even if it is installed into a readonly
+location, so some hacks in nixpkgs can be removed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80906
-base-commit: 02fc8dc4dcdc72d3b895b7cd707c69d5f5f04c28
+ pkgs/development/tools/gnulib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
+index 316c38706d3d..368a1520ca00 100644
+--- a/pkgs/development/tools/gnulib/default.nix
++++ b/pkgs/development/tools/gnulib/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "gnulib";
+-  version = "20190811";
++  version = "20200223";
+ 
+   src = fetchgit {
+     url = https://git.savannah.gnu.org/r/gnulib.git;
+-    rev = "6430babe47ece6953cf18ef07c1d8642c8588e89";
+-    sha256 = "14kgykbjly03dlb25sllcfcrpk7zkypa449gr3zbqv4rhpmnzizg";
++    rev = "292fd5d6ff5ecce81ec3c648f353732a9ece83c0";
++    sha256 = "0hkg3nql8nsll0vrqk4ifda0v4kpi67xz42r8daqsql6c4rciqnw";
+   };
+ 
+   dontFixup = true;
