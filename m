@@ -1,15 +1,15 @@
-From: "patrl" <patrl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nvidia: prime render offload
-Date: Mon, 10 Feb 2020 21:31:07 +0000
-Message-ID: <66601.c584366609@nixpkgs.nixlore.dev>
-In-Reply-To: <66601@nixpkgs.nixlore.dev>
-References: <66601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig{,-proxy}: 2.14.4 -> 3.0.0, add build options customization
+Date: Sun, 23 Feb 2020 17:56:32 +0000
+Message-ID: <66646.c590096925@nixpkgs.nixlore.dev>
+In-Reply-To: <66646@nixpkgs.nixlore.dev>
+References: <66646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-584366609
-X-GitHub-Login: patrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66646#issuecomment-590096925
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything preventing this from being merged? I've been eagerly waiting for this to land in master.
+See the automated https://github.com/NixOS/nixpkgs/pull/76476 - you may want to suggest closing it in favor of this.
