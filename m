@@ -1,15 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tollb" <tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: install shell completions
-Date: Mon, 24 Feb 2020 12:24:40 +0000
-Message-ID: <80948.c590295534@nixpkgs.nixlore.dev>
-In-Reply-To: <80948@nixpkgs.nixlore.dev>
-References: <80948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: Fix abort w/NIX_DEBUG_INFO_DIRS patch
+Date: Mon, 24 Feb 2020 12:28:57 +0000
+Message-ID: <80929.rc383237163@nixpkgs.nixlore.dev>
+In-Reply-To: <80929.rc383086981@nixpkgs.nixlore.dev>
+References: <80929@nixpkgs.nixlore.dev> <80929.rc383086981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80948#issuecomment-590295534
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80929#discussion_r383237163
+X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @leenaars
+> diff --git a/pkgs/development/tools/misc/gdb/debug-info-from-env.patch b/pkgs/development/tools/misc/gdb/debug-info-from-env.patch
+> @@ -3,11 +3,13 @@ of directories with separate debugging information files.
+> [...]
+>   
+>  -  debug_file_directory = relocate_gdb_directory (DEBUGDIR,
+>  +  debug_file_directory = getenv("NIX_DEBUG_INFO_DIRS");
+>  +
+>  +  if (debug_file_directory == NULL)
+>  +    debug_file_directory = relocate_gdb_directory (DEBUGDIR,
+>   						 DEBUGDIR_RELOCATABLE);
+> ++  else debug_file_directory = xstrdup(debug_file_directory);
+
+Thanks for the review. I've updated with your suggested change.
