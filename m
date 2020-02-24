@@ -1,13 +1,13 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beamPackages.hex: 0.20.1 -> 0.20.5
-Date: Mon, 24 Feb 2020 12:10:40 +0000
-Message-ID: <79203.rc383229776@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 12:10:54 +0000
+Message-ID: <79203.rc383229876@nixpkgs.nixlore.dev>
 In-Reply-To: <79203.rc383225618@nixpkgs.nixlore.dev>
 References: <79203@nixpkgs.nixlore.dev> <79203.rc383225618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79203#discussion_r383229776
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79203#discussion_r383229876
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,12 @@ Content-Transfer-Encoding: 8bit
 > +    # How to obtain `sha256`:
 > +    # nix-prefetch-url --unpack https://github.com/hexpm/hex/archive/v${version}.tar.gz
 
-But of course, I can remove it here.
-But I still would add this on pkgs where the fetchFromGitHub is not do be found directly beneath the `version`.
+```
+$ nix-shell -p nix-prefetch-github --run 'nix-prefetch-github hexpm hex --rev v0.20.5'
+{
+    "owner": "hexpm",
+    "repo": "hex",
+    "rev": "3f49ed54d2858f6fdb9a06c3f7b242b3dbe1d081",
+    "sha256": "1wz6n4qrmsb4kkww6lrdbs99xzwp4dyjjmr8m4drcwn3sd2k9ba6"
+}
+```
