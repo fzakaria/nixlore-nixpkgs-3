@@ -1,52 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.ocp-index:_1.1.9_=E2=86=92_1.2?=
-Date: Mon, 24 Feb 2020 17:21:53 +0000
-Message-ID: <80972.patch.6d67d6f0f633@nixpkgs.nixlore.dev>
-In-Reply-To: <80972@nixpkgs.nixlore.dev>
-References: <80972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: provide fallback for kernels with missing prlimit64
+Date: Mon, 24 Feb 2020 17:21:59 +0000
+Message-ID: <80961.c590448354@nixpkgs.nixlore.dev>
+In-Reply-To: <80961@nixpkgs.nixlore.dev>
+References: <80961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80972/commits/6d67d6f0f633d85c1dc832e95051b2fc3083005b
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80961#issuecomment-590448354
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ocaml/ocp-index/default.nix            | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+A quick look into the log makes me doubtful whether it's worth for us trying to keep the RHEL 6 support.
+```
+$ git log -p glibc-2.25..glibc-2.30 sysdeps/unix/sysv/linux/x86_64/kernel-features.h sysdeps/unix/sysv/linux/kernel-features.h
+```
+I fear we'll still be in a state that kind-of works but won't be really reliable, so I don't know who will find that valuable.
 
-diff --git a/pkgs/development/tools/ocaml/ocp-index/default.nix b/pkgs/development/tools/ocaml/ocp-index/default.nix
-index 9ea01a8dca72..cf2be985b143 100644
---- a/pkgs/development/tools/ocaml/ocp-index/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-index/default.nix
-@@ -1,14 +1,12 @@
--{ stdenv, fetchFromGitHub, buildDunePackage, ocp-build, ocp-indent, cmdliner, re,  }:
-+{ lib, fetchurl, buildDunePackage, ocp-build, ocp-indent, cmdliner, re }:
- 
- buildDunePackage rec {
-   pname = "ocp-index";
--  version = "1.1.9";
-+  version = "1.2";
- 
--  src = fetchFromGitHub {
--    owner = "OCamlPro";
--    repo = pname;
--    rev = version;
--    sha256 = "0dq1kap16xfajc6gg9hbiadax782winpvxnr3dkm2ncznnxds37p";
-+  src = fetchurl {
-+    url = "https://github.com/OCamlPro/ocp-index/releases/download/${version}/ocp-index-${version}.tbz";
-+    sha256 = "1lchw02sakjjppmzr0rzlarwbg1lc2bl7pwcfpsiycnaz46x6gmr";
-   };
- 
-   buildInputs = [ ocp-build cmdliner re ];
-@@ -18,7 +16,7 @@ buildDunePackage rec {
-   meta = {
-     homepage = http://typerex.ocamlpro.com/ocp-index.html;
-     description = "A simple and light-weight documentation extractor for OCaml";
--    license = stdenv.lib.licenses.lgpl3;
--    maintainers = with stdenv.lib.maintainers; [ vbgl ];
-+    license = lib.licenses.lgpl3;
-+    maintainers = with lib.maintainers; [ vbgl ];
-   };
- }
+_This year RHEL 6 [is transitioning](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux#RHEL_6) to "Extended Life-cycle Support" for another four years, and there are RHEL 7 and even 8 for some time._
