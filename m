@@ -1,13 +1,13 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "ersinakinci" <ersinakinci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
-Date: Mon, 24 Feb 2020 21:10:05 +0000
-Message-ID: <71972.rc383515759@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 23:48:09 +0000
+Message-ID: <71972.rc383581696@nixpkgs.nixlore.dev>
 In-Reply-To: <71972.rc339304243@nixpkgs.nixlore.dev>
 References: <71972@nixpkgs.nixlore.dev> <71972.rc339304243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#discussion_r383515759
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#discussion_r383581696
+X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # sufficient permissions, so this code forces g:Lf_CacheDirectory to point
 > +    # to $TMPDIR only when $HOME == /homeless-shelter, i.e., only during builds.
 
-Just fyi, the `export HOME` fix was used in #72506 which appears to be close to being merged.
+@FelschR, correct 🙂. I will clean up this PR and ask for this to be merged once https://github.com/NixOS/nixpkgs/pull/72506 gets merged.
