@@ -1,27 +1,43 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
-Date: Mon, 24 Feb 2020 14:19:21 +0000
-Message-ID: <80856.rc383290100@nixpkgs.nixlore.dev>
-In-Reply-To: <80856.rc383217220@nixpkgs.nixlore.dev>
-References: <80856@nixpkgs.nixlore.dev> <80856.rc383217220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: add support for non-default bins
+Date: Mon, 24 Feb 2020 14:23:23 +0000
+Message-ID: <80869.c590343441@nixpkgs.nixlore.dev>
+In-Reply-To: <80869@nixpkgs.nixlore.dev>
+References: <80869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#discussion_r383290100
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80869#issuecomment-590343441
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -399,7 +399,17 @@ in
-> [...]
-> +        # to run the check.
-> +        # This allows the coalescing of multiple timer jobs.
-> +        # We divide by the number of certificates so that if you
-> +        # have many certificates, the renewals are distributed over
-> +        # the course of the day to avoid rate limits.
-> +        numCerts = length (attrNames cfg.certs);
-> +        _24hSecs = 60 * 60 * 24;
-> +        AccuracySec = if numCerts == 0 then null else "${toString (builtins.div _24hSecs numCerts)}s";
+On 07:09 23.02.20, Alex Crawford wrote:
+> In my case, I’m trying to package sccache-dist separately from sccache
+> (which is already packaged by someone else). Both sccache and
+> sccache-dist are designed to be used on their own or in conjunction,
+> so I think it makes sense to allow these to be installed
+> independently. If I were to use `--bins` in the sccache-dist
+> derivation, that would cause a conflict with the sccache derivation
+> (both would install `sccache`).
 
-Correct, as we asser that `cfg.certs != {}` at the top. though that's a bit of a weird check in my opinion
+Wow. I wasn't aware that `cargo` would handle it like that. Looking at
+the `Cargo.toml` of the project it seems like it should be able to build
+both binaries (with different names):
+
+
+```toml
+[[bin]]
+name = "sccache"
+
+[[bin]]
+name = "sccache-dist"
+required-features = ["dist-server"]
+```
+
+In that case that flag actually makes sense but probably is also worth
+an upstream (as in cargo) bug. It should just create the `sccache-dist`
+bin with the proper name as defined in the `Cargo.toml`.
+
+
+LGTM :+1:
