@@ -1,27 +1,17 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Fix abort w/NIX_DEBUG_INFO_DIRS patch
-Date: Mon, 24 Feb 2020 12:28:57 +0000
-Message-ID: <80929.rc383237163@nixpkgs.nixlore.dev>
-In-Reply-To: <80929.rc383086981@nixpkgs.nixlore.dev>
-References: <80929@nixpkgs.nixlore.dev> <80929.rc383086981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mate.mate-themes: 3.22.20 -> 3.22.21
+Date: Mon, 24 Feb 2020 12:35:47 +0000
+Message-ID: <80925.r363357497@nixpkgs.nixlore.dev>
+In-Reply-To: <80925@nixpkgs.nixlore.dev>
+References: <80925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80929#discussion_r383237163
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80925#pullrequestreview-363357497
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gdb/debug-info-from-env.patch b/pkgs/development/tools/misc/gdb/debug-info-from-env.patch
-> @@ -3,11 +3,13 @@ of directories with separate debugging information files.
-> [...]
->   
->  -  debug_file_directory = relocate_gdb_directory (DEBUGDIR,
->  +  debug_file_directory = getenv("NIX_DEBUG_INFO_DIRS");
->  +
->  +  if (debug_file_directory == NULL)
->  +    debug_file_directory = relocate_gdb_directory (DEBUGDIR,
->   						 DEBUGDIR_RELOCATABLE);
-> ++  else debug_file_directory = xstrdup(debug_file_directory);
+Approved.
 
-Thanks for the review. I've updated with your suggested change.
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
