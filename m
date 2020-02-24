@@ -1,15 +1,18 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: add `buildEnv` function for additional config on the CLI SAPI
-Date: Mon, 24 Feb 2020 09:30:30 +0000
-Message-ID: <79377.c590233390@nixpkgs.nixlore.dev>
-In-Reply-To: <79377@nixpkgs.nixlore.dev>
-References: <79377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.hex: 0.20.1 -> 0.20.5
+Date: Mon, 24 Feb 2020 09:44:22 +0000
+Message-ID: <79203.c590238437@nixpkgs.nixlore.dev>
+In-Reply-To: <79203@nixpkgs.nixlore.dev>
+References: <79203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79377#issuecomment-590233390
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79203#issuecomment-590238437
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, Interesting thing here. I've haven't had the time to test it yet. But it looks promising :slightly_smiling_face:
+Calling the Elixir maintainers:
+@the-kenny @havvy @couchemar @ankhers @filalex77
+
+Hey guys, could anybody help me to get this merged?
