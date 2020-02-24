@@ -1,35 +1,38 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: prevent warning about missing X-Frame-Option
-Date: Mon, 24 Feb 2020 21:15:22 +0000
-Message-ID: <80981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: prevent warning about missing X-Frame-Option
+Date: Mon, 24 Feb 2020 21:15:23 +0000
+Message-ID: <80981.patch.119a7aae504a@nixpkgs.nixlore.dev>
+In-Reply-To: <80981@nixpkgs.nixlore.dev>
+References: <80981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80981/commits/119a7aae504aea03654d39c68666e1cd4e28bd56
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Prevent warnings in Nextcloud about missing X-Frame-Option headers.
-
-###### Things done
-
-My nextcloud instance now displays now warnings anymore.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80981
-base-commit: 3d72b9d1038bab1f1f4f3154785c4da2580dfe76
+ nixos/modules/services/web-apps/nextcloud.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index d79f2bb735fa..53bd518d857e 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -533,6 +533,7 @@ in {
+                 add_header X-Robots-Tag none;
+                 add_header X-Download-Options noopen;
+                 add_header X-Permitted-Cross-Domain-Policies none;
++                add_header X-Frame-Options sameorigin;
+                 add_header Referrer-Policy no-referrer;
+                 access_log off;
+               '';
+@@ -547,6 +548,7 @@ in {
+               add_header X-Robots-Tag none;
+               add_header X-Download-Options noopen;
+               add_header X-Permitted-Cross-Domain-Policies none;
++              add_header X-Frame-Options sameorigin;
+               add_header Referrer-Policy no-referrer;
+               add_header Strict-Transport-Security "max-age=15552000; includeSubDomains" always;
+               error_page 403 /core/templates/403.php;
