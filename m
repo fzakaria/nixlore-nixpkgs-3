@@ -1,27 +1,27 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tpm2: init
-Date: Mon, 17 Feb 2020 21:58:02 +0000
-Message-ID: <72029.rc380378493@nixpkgs.nixlore.dev>
-In-Reply-To: <72029.rc374940286@nixpkgs.nixlore.dev>
-References: <72029@nixpkgs.nixlore.dev> <72029.rc374940286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
+Date: Mon, 24 Feb 2020 21:10:05 +0000
+Message-ID: <71972.rc383515759@nixpkgs.nixlore.dev>
+In-Reply-To: <71972.rc339304243@nixpkgs.nixlore.dev>
+References: <71972@nixpkgs.nixlore.dev> <71972.rc339304243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#discussion_r380378493
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#discussion_r383515759
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-> @@ -0,0 +1,162 @@
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -213,6 +213,29 @@ self: super: {
 > [...]
-> +              <literal>TPM2_PKCS11_TCTI</literal>
-> +            </para>
-> +          </listitem>
-> +        </itemizedlist>
-> +      '';
-> +      type = lib.types.submodule ({
-> +        options = {
-> +          enable = lib.mkEnableOption "common TPM2 TCTI environment variables";
+> +    '';
+> +    # HACK: Installing this plugin triggers Vim/Neovim to reload along with
+> +    # this plugin, which triggers autoload/lfMru.vim to load, which in turn
+> +    # attempts to read the g:Lf_CacheDirectory setting. That setting is set to
+> +    # $HOME, which during the build points to the non-existent
+> +    # /homeless-shelter. lfMru.vim tries to create the directory but lacks
+> +    # sufficient permissions, so this code forces g:Lf_CacheDirectory to point
+> +    # to $TMPDIR only when $HOME == /homeless-shelter, i.e., only during builds.
 
-Can do.
+Just fyi, the `export HOME` fix was used in #72506 which appears to be close to being merged.
