@@ -1,27 +1,34 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2003: mention python driver
-Date: Mon, 24 Feb 2020 13:34:18 +0000
-Message-ID: <80848.rc383266682@nixpkgs.nixlore.dev>
-In-Reply-To: <80848.rc382983365@nixpkgs.nixlore.dev>
-References: <80848@nixpkgs.nixlore.dev> <80848.rc382983365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poetry2nix: 1.4.0 -> 1.5.0
+Date: Mon, 24 Feb 2020 13:41:07 +0000
+Message-ID: <80958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80848#discussion_r383266682
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80958
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -75,6 +75,24 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
-> [...]
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     The testing driver implementation in NixOS is now in Python <filename>make-test-python.nix</filename>.
-> +     This was done by Jacek Galowicz <link xlink:href="https://github.com/tfc">(@tfc)</link>, and with the
-> +     collaboration of Julian Stecklina <link xlink:href="https://github.com/blitz">(@blitz)</link> and
-> +     <link xlink:href="https://github.com/jtraue">@jtraue</link>. All documentation has been updated to use this
+###### Motivation for this change
+This fixes a bug that required a workaround in the `poetry` derivation.
 
-Yes, Julian and Jana are ok with it, i just confirmed with them.
+cc @Infinisil
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80958
+base-commit: da84ff331bf3d7a12c5fb591ac5ae65c2847162b
