@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: add a debug-output to a few packages
-Date: Mon, 24 Feb 2020 02:14:36 +0000
-Message-ID: <80751.c590146817@nixpkgs.nixlore.dev>
-In-Reply-To: <80751@nixpkgs.nixlore.dev>
-References: <80751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vazir-fonts: 19.2.0 -> 22.1.0
+Date: Mon, 24 Feb 2020 02:15:16 +0000
+Message-ID: <80928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751#issuecomment-590146817
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80928
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were [concerns](https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-246314513) about this taking too much space in binary cache so for now we have only added it to libraries whose rebuild would be too much effort for user, not leaf packages.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80928
+base-commit: a850d0a83df705578b64cc7a2e81ff2e7fe765c4
