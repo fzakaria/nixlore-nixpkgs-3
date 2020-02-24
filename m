@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 243.4 -> 243.7
-Date: Mon, 24 Feb 2020 17:45:54 +0000
-Message-ID: <80480.c590460798@nixpkgs.nixlore.dev>
-In-Reply-To: <80480@nixpkgs.nixlore.dev>
-References: <80480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 8.1p1 -> 8.2p1
+Date: Mon, 24 Feb 2020 18:01:39 +0000
+Message-ID: <80196.c590467946@nixpkgs.nixlore.dev>
+In-Reply-To: <80196@nixpkgs.nixlore.dev>
+References: <80196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80480#issuecomment-590460798
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196#issuecomment-590467946
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed. I just pushed `e7d881488292fc8bdf96acd12767eca1bd65adae` to https://github.com/NixOS/systemd, so this should be good to merge.
+Since #80909 was just merged, I updated my PR to enable FIDO2 support for Darwin too.
