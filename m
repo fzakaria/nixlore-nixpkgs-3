@@ -1,51 +1,17 @@
-From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: Fix abort w/NIX_DEBUG_INFO_DIRS patch
-Date: Mon, 24 Feb 2020 02:31:24 +0000
-Message-ID: <80929.patch.ba106461d59e@nixpkgs.nixlore.dev>
-In-Reply-To: <80929@nixpkgs.nixlore.dev>
-References: <80929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: add a debug-output to a few packages
+Date: Mon, 24 Feb 2020 02:33:26 +0000
+Message-ID: <80751.c590149150@nixpkgs.nixlore.dev>
+In-Reply-To: <80751@nixpkgs.nixlore.dev>
+References: <80751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80929/commits/ba106461d59ee6027e13661df962036f6dfed9f2
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751#issuecomment-590149150
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current gdb patch to support NIX_DEBUG_INFO_DIRS fails if
-the user attempts to change the debug file directory to a
-value other than the default. For instance:
+That's actually a fair argument, however I guess that the packages I changed are rather popular (and not that many), so the outcome wins here - at least in my opinion.
 
-(gdb) set debug-file-directory /run/booted-system/sw/lib/debug
-
-results in:
-
-munmap_chunk(): invalid pointer
-Aborted (core dumped)
-
-To fix this issue, the debug_file_directory is allocated
-with xstrdup so that a subsequent call to xfree will succeed.
----
- pkgs/development/tools/misc/gdb/debug-info-from-env.patch | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/gdb/debug-info-from-env.patch b/pkgs/development/tools/misc/gdb/debug-info-from-env.patch
-index a7eda2c7e173..499b61ba8696 100644
---- a/pkgs/development/tools/misc/gdb/debug-info-from-env.patch
-+++ b/pkgs/development/tools/misc/gdb/debug-info-from-env.patch
-@@ -3,11 +3,13 @@ of directories with separate debugging information files.
- 
- --- a/gdb/main.c
- +++ b/gdb/main.c
--@@ -551,3 +551,6 @@ captured_main_1 (struct captured_main_args *context)
-+@@ -556,3 +556,8 @@ captured_main_1 (struct captured_main_args *context)
-  
- -  debug_file_directory = relocate_gdb_directory (DEBUGDIR,
- +  debug_file_directory = getenv("NIX_DEBUG_INFO_DIRS");
- +
--+  if (debug_file_directory == NULL)
-++  if (debug_file_directory != NULL)
-++    debug_file_directory = xstrdup(debug_file_directory);
-++  else
- +    debug_file_directory = relocate_gdb_directory (DEBUGDIR,
-  						 DEBUGDIR_RELOCATABLE);
+@edolstra do the concerns you raised back in 2016 still apply? (tbh I'm not sure about what the current upstream infrastructure is able to withstand). If needed I'm also happy to provide more detailed information about the per-package impact on storage.
