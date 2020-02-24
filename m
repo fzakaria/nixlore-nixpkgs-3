@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_0_2: mark as insecure; fixes #77503 (kinda)
-Date: Mon, 24 Feb 2020 21:29:53 +0000
-Message-ID: <80746.c590558147@nixpkgs.nixlore.dev>
-In-Reply-To: <80746@nixpkgs.nixlore.dev>
-References: <80746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seasocks: remove unneeded patch
+Date: Mon, 24 Feb 2020 21:31:26 +0000
+Message-ID: <80983.merged.1582579886@nixpkgs.nixlore.dev>
+In-Reply-To: <80983@nixpkgs.nixlore.dev>
+References: <80983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80746#issuecomment-590558147
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80983
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm +1 on merging this now and backporting. It doesn't permanently break people, they can still get it by allowing openssl anyway.
+Merged into master as 509533426b374925ceec85c99c277c80aaf98ed8.
