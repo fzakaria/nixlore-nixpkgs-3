@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
-Date: Mon, 24 Feb 2020 11:39:25 +0000
-Message-ID: <80856.rc383217220@nixpkgs.nixlore.dev>
-In-Reply-To: <80856.patch.7b14bbd7342c@nixpkgs.nixlore.dev>
-References: <80856@nixpkgs.nixlore.dev> <80856.patch.7b14bbd7342c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/pam: Add nodelay option
+Date: Mon, 24 Feb 2020 11:40:32 +0000
+Message-ID: <80896.rc383217667@nixpkgs.nixlore.dev>
+In-Reply-To: <80896.rc383069165@nixpkgs.nixlore.dev>
+References: <80896@nixpkgs.nixlore.dev> <80896.rc383069165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#discussion_r383217220
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80896#discussion_r383217667
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -399,7 +399,17 @@ in
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -219,6 +219,14 @@ let
 > [...]
-> +        # to run the check.
-> +        # This allows the coalescing of multiple timer jobs.
-> +        # We divide by the number of certificates so that if you
-> +        # have many certificates, the renewals are distributed over
-> +        # the course of the day to avoid rate limits.
-> +        numCerts = length (attrNames cfg.certs);
-> +        _24hSecs = 60 * 60 * 24;
-> +        AccuracySec = if numCerts == 0 then null else "${toString (builtins.div _24hSecs numCerts)}s";
+>        };
+>  
+> +      nodelay = mkOption {
+> +        default = false;
+> +	type = types.bool;
+> +	description = ''
+> +	  Wheather the delay after typing a wrong password should be disabled.
+> +	'';
 
-It's early here and I'm fuzzy so pardon if I'm completely misreading... but won't `numCerts` always be non zero?
+Sorry, somehow a tab char got in there, is now fixed.
