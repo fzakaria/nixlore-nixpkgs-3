@@ -1,15 +1,15 @@
-From: "leigh-perry" <leigh-perry@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 268.0.0 -> 281.0.0
-Date: Mon, 24 Feb 2020 00:07:45 +0000
-Message-ID: <80692.closed.1582502865@nixpkgs.nixlore.dev>
-In-Reply-To: <80692@nixpkgs.nixlore.dev>
-References: <80692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] release-combined: readd keymap tests (again)
+Date: Mon, 24 Feb 2020 00:11:41 +0000
+Message-ID: <80835.merged.1582503101@nixpkgs.nixlore.dev>
+In-Reply-To: <80835@nixpkgs.nixlore.dev>
+References: <80835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80692
-X-GitHub-Login: leigh-perry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80835
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-20.03 as 68df00b0ba61eb304549dd52154622fdcc4c806e.
