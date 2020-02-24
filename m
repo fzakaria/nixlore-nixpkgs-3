@@ -1,34 +1,49 @@
-From: "maxxk" <maxxk@users.noreply.github.com>
+From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] pythonPackages.pyfribidi: fix build
-Date: Mon, 24 Feb 2020 08:17:51 +0000
-Message-ID: <80938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pyfribidi: fix build
+Date: Mon, 24 Feb 2020 08:17:52 +0000
+Message-ID: <80938.patch.ca8053c48233@nixpkgs.nixlore.dev>
+In-Reply-To: <80938@nixpkgs.nixlore.dev>
+References: <80938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80938/commits/ca8053c482330b35b7d47151f271b53a7213629f
 X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backports #80838
-ZHF: #80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4644a4c482ef66ac54d5860629cfd1b8f1820537)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80938
-base-commit: 68df00b0ba61eb304549dd52154622fdcc4c806e
+ pkgs/development/python-modules/pyfribidi/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyfribidi/default.nix b/pkgs/development/python-modules/pyfribidi/default.nix
+index 50a0bfa1e22f..6e9e56eee33c 100644
+--- a/pkgs/development/python-modules/pyfribidi/default.nix
++++ b/pkgs/development/python-modules/pyfribidi/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, isPy3k
+ , isPyPy
++, six
+ }:
+ 
+ buildPythonPackage rec {
+   version = "0.12.0";
+   pname = "pyfribidi";
+-  disabled = isPy3k || isPyPy;
++  disabled = isPyPy;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -16,6 +16,8 @@ buildPythonPackage rec {
+     sha256 = "64726a4a56783acdc79c6b9b3a15f16e6071077c897a0b999f3b43f744bc621c";
+   };
+ 
++  propagatedBuildInputs = [ six ];
++
+   meta = with stdenv.lib; {
+     description = "A simple wrapper around fribidi";
+     homepage = https://github.com/pediapress/pyfribidi;
