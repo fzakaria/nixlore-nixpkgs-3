@@ -1,22 +1,17 @@
 From: "livnev" <livnev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.GlibObjectIntrospection: needs cairo to build test libs
-Date: Sun, 23 Feb 2020 19:37:06 +0000
-Message-ID: <68115.rc383032144@nixpkgs.nixlore.dev>
-In-Reply-To: <68115.rc383025090@nixpkgs.nixlore.dev>
-References: <68115@nixpkgs.nixlore.dev> <68115.rc383025090@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 08:18:35 +0000
+Message-ID: <68115.c590208553@nixpkgs.nixlore.dev>
+In-Reply-To: <68115@nixpkgs.nixlore.dev>
+References: <68115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68115#discussion_r383032144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68115#issuecomment-590208553
 X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -7212,6 +7212,7 @@ let
->        url = mirror://cpan/authors/id/X/XA/XAOC/Glib-Object-Introspection-0.047.tar.gz;
->        sha256 = "1sk32pcv4ik3sniqbjrz8nlw7f2a76l87wx1rwdjypv6h9pjnrnk";
->      };
-> +    buildInputs = [ pkgs.cairo ];
+> Is including `nextcloud: 18.0.0 -> 18.0.1` to this PR intentional?
 
-I changed it to `checkInputs`, fixed.
+Nope, not at all. That somehow appeared after I rebased on latest master. I rebased on latest master again and now it's gone, so I think we're good. Sorry about that.
