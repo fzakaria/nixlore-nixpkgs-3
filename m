@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty does not start more
-Date: Mon, 24 Feb 2020 22:21:43 +0000
-Message-ID: <80936.c590578961@nixpkgs.nixlore.dev>
-In-Reply-To: <80936@nixpkgs.nixlore.dev>
-References: <80936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] pythonPackages.pyfribidi: fix build
+Date: Mon, 24 Feb 2020 22:24:20 +0000
+Message-ID: <80938.merged.1582583060@nixpkgs.nixlore.dev>
+In-Reply-To: <80938@nixpkgs.nixlore.dev>
+References: <80938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-590578961
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80938
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may be but I can't reproduce it on the same machine where I tested #75868.
+Merged into release-20.03 as 39f82581990e370848e4e160c825ab13fae0f62d.
