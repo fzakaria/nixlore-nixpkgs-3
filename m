@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vde2: update homepage
-Date: Mon, 24 Feb 2020 22:08:14 +0000
-Message-ID: <80986.patch.e5c3bb410334@nixpkgs.nixlore.dev>
-In-Reply-To: <80986@nixpkgs.nixlore.dev>
-References: <80986@nixpkgs.nixlore.dev>
+Subject: Re: seafile-client: fails to launch due to `Could not find the Qt platform plugin "xcb"` in 20.03
+Date: Mon, 24 Feb 2020 22:09:51 +0000
+Message-ID: <80976.c590574279@nixpkgs.nixlore.dev>
+In-Reply-To: <80976@nixpkgs.nixlore.dev>
+References: <80976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80986/commits/e5c3bb410334699acc59a8a52fd1176a13c0779d
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80976#issuecomment-590574279
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/vde2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/vde2/default.nix b/pkgs/tools/networking/vde2/default.nix
-index 55d83eb719ce..be3d12678613 100644
---- a/pkgs/tools/networking/vde2/default.nix
-+++ b/pkgs/tools/networking/vde2/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   hardeningDisable = [ "format" ];
- 
-   meta = with stdenv.lib; {
--    homepage = http://vde.sourceforge.net/;
-+    homepage = "https://github.com/virtualsquare/vde-2";
-     description = "Virtual Distributed Ethernet, an Ethernet compliant virtual network";
-     platforms = platforms.unix;
-     license = licenses.gpl2;
+@worldofpeace Oh, I'm well aware of the Qt Apps problem in general. What I'm wondering is why I did not run into this issue before 20.03. I'm using seafile since 17.03, and I'm not using a Qt DE that circumvents the problem, so I'm wondering why this problem ocured first in 20.03.
