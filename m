@@ -1,27 +1,17 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cut-the-crap: init at 1.0.0
-Date: Mon, 24 Feb 2020 16:02:41 +0000
-Message-ID: <75794.rc383354925@nixpkgs.nixlore.dev>
-In-Reply-To: <75794.rc383024623@nixpkgs.nixlore.dev>
-References: <75794@nixpkgs.nixlore.dev> <75794.rc383024623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ettercap: fix pango not finding hb.h from harfbuzz
+Date: Mon, 24 Feb 2020 17:34:36 +0000
+Message-ID: <75789.c590454978@nixpkgs.nixlore.dev>
+In-Reply-To: <75789@nixpkgs.nixlore.dev>
+References: <75789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794#discussion_r383354925
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75789#issuecomment-590454978
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/cut-the-crap/default.nix b/pkgs/applications/video/cut-the-crap/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +  testHaskellDepends = [
-> +    base exceptions generic-lens hspec hspec-core lens
-> +    optparse-applicative optparse-generic regex-tdfa shelly
-> +    system-filepath temporary text unliftio-core
-> +  ];
-> +  prePatch = "hpack";
-> +  license = stdenv.lib.licenses.mit;
+Thanks, I pushed this in b9f7819bd337491b0dda0ee6962653ef5d1a19b5 (with an additional TODO).
 
-This is generated, but at the moment I'm waiting for haskellPackages to be updated so I can just do cdepillabout's suggestion.
+It should work with the next release / https://github.com/Ettercap/ettercap/commit/02960cbc8a7993819f9a03681066602db838837d but `NIX_CFLAGS_COMPILE` should be fine for the meantime (it's hacky but definitely way better than a broken build and cherry-picking patches can sometimes also cause problems).
