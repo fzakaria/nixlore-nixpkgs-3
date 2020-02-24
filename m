@@ -1,22 +1,17 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
-Date: Mon, 24 Feb 2020 12:44:18 +0000
-Message-ID: <80952.c590301882@nixpkgs.nixlore.dev>
-In-Reply-To: <80952@nixpkgs.nixlore.dev>
-References: <80952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 2.0.0 -> 2.1.0
+Date: Mon, 24 Feb 2020 12:46:07 +0000
+Message-ID: <80739.c590302474@nixpkgs.nixlore.dev>
+In-Reply-To: <80739@nixpkgs.nixlore.dev>
+References: <80739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952#issuecomment-590301882
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80739#issuecomment-590302474
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The TinyTinyRSS clients that weren't compatible:
+> In that case the `.bazelversion` becomes a check that makes sure the version you're running matches it.
 
-- https://f-droid.org/en/packages/org.ttrssreader/
-- https://f-droid.org/en/packages/org.fox.tttrss/
-
-The browser that wasn't compatible:
-
-- LineageOS built-in Jelly browser version 8.1.0: https://www.apkmirror.com/apk/lineageos/lineageos-jelly-browser/lineageos-jelly-browser-8-1-0-release/lineageos-jelly-browser-8-1-0-android-apk-download/
+That looks like what we should be doing.
