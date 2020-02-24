@@ -1,31 +1,31 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] bazel-watcher: update fixed output hash
-Date: Mon, 24 Feb 2020 12:54:48 +0000
-Message-ID: <80953.patch.9683826ffa9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] tensorflow-probabilit: update fixed output hash
+Date: Mon, 24 Feb 2020 12:54:49 +0000
+Message-ID: <80953.patch.fa7b4d513c56@nixpkgs.nixlore.dev>
 In-Reply-To: <80953@nixpkgs.nixlore.dev>
 References: <80953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80953/commits/9683826ffa9b17f812d1baff556e2ca2ac4334ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80953/commits/fa7b4d513c56e39e41e92cb73766f7adc341ab9e
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bazel-watcher/default.nix | 2 +-
+ .../python-modules/tensorflow-probability/default.nix           | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
-index 62ecc47b17bd..29276fb6bfba 100644
---- a/pkgs/development/tools/bazel-watcher/default.nix
-+++ b/pkgs/development/tools/bazel-watcher/default.nix
-@@ -62,7 +62,7 @@ buildBazelPackage rec {
-       sed -e '/^FILE:@bazel_gazelle_go_repository_tools.*/d' -i $bazelOut/external/\@*.marker
-     '';
+diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
+index b585ab4f81b5..99a3a978a4e7 100644
+--- a/pkgs/development/python-modules/tensorflow-probability/default.nix
++++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
+@@ -42,7 +42,7 @@ let
+     bazelTarget = ":pip_pkg";
  
--    sha256 = "0g2y283glx2ykxxqc3vsg520a6s2w5d937wndhgpfajc5yjgiz43";
-+    sha256 = "0cmj186n2y1g9kkdhcivmh2qvigvpnbp03m575b7hgsxi1cp3ssj";
-   };
+     fetchAttrs = {
+-      sha256 = "0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
++      sha256 = "0135nxxvkmjzpd80r1g9fdkk9h62g0xlvp32g5zgk0hkma5kq0bx";
+     };
  
-   buildAttrs = {
+     buildAttrs = {
