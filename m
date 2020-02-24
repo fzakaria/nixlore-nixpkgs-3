@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64-linux ghostscript-9.50 broken on hydra
-Date: Mon, 24 Feb 2020 00:02:22 +0000
-Message-ID: <76051.c590132613@nixpkgs.nixlore.dev>
-In-Reply-To: <76051@nixpkgs.nixlore.dev>
-References: <76051@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule appears to fail to find a mod file, even when the go build/go install/go mod download works
+Date: Mon, 24 Feb 2020 09:47:33 +0000
+Message-ID: <75926.c590239649@nixpkgs.nixlore.dev>
+In-Reply-To: <75926@nixpkgs.nixlore.dev>
+References: <75926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76051#issuecomment-590132613
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75926#issuecomment-590239649
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's be fixed, (and then broken again), and having an issue open doesn't seem to improve the situation :/
+@CMCDragonkai This is actually still an open issue (which I can reproduce), since `buildGoModule` indeed does not point out that the hash is wrong.
