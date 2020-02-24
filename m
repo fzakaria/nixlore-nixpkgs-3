@@ -1,19 +1,17 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: while setting up the build environment: getting attributes of path '/etc/hosts': Permission denied
-Date: Wed, 18 Dec 2019 22:27:23 +0000
-Message-ID: <41651.c567240977@nixpkgs.nixlore.dev>
-In-Reply-To: <41651@nixpkgs.nixlore.dev>
-References: <41651@nixpkgs.nixlore.dev>
+Subject: Re: 'gi.repository.Gst' object has no attribute '_overrides_module'
+Date: Mon, 24 Feb 2020 02:25:14 +0000
+Message-ID: <41711.c590148150@nixpkgs.nixlore.dev>
+In-Reply-To: <41711@nixpkgs.nixlore.dev>
+References: <41711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41651#issuecomment-567240977
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41711#issuecomment-590148150
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this same error when I by accident added my ssh private key to the sandbox (file permission 600)...
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'd assume this should be a bug then? As the only way to recover that I know of is, booting into a previous generation.
-
-Setting the file permission to 777 temporarily, still results in the same error.
+https://discourse.nixos.org/t/pygobject3-fails-gi-require-version-notify-0-7/5989/10
