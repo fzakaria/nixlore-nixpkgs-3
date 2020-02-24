@@ -1,27 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add nix-store-gcs-proxy service
-Date: Mon, 24 Feb 2020 21:25:39 +0000
-Message-ID: <79925.rc383523508@nixpkgs.nixlore.dev>
-In-Reply-To: <79925.rc382030675@nixpkgs.nixlore.dev>
-References: <79925@nixpkgs.nixlore.dev> <79925.rc382030675@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 21:26:58 +0000
+Message-ID: <79925.c590556906@nixpkgs.nixlore.dev>
+In-Reply-To: <79925@nixpkgs.nixlore.dev>
+References: <79925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79925#discussion_r383523508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79925#issuecomment-590556906
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nix-store-gcs-proxy.nix b/nixos/tests/nix-store-gcs-proxy.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +        address = "localhost:5555";
-> +      };
-> +    };
-> +  };
-> +
-> +  testScript = ''
-> +    start_all()
-> +    # the nix-store-gcs-proxy executable needs valid credentials to be
-
-Let's just drop this test as it's not really useful in its current form.
+Agreed, let's merge this without the test. Not all modules need to be thoroughly tested and if it works that's good enough for me.
