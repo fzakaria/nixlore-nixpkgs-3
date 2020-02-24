@@ -1,33 +1,40 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.ocp-index:_1.1.9_=E2=86=92_1.2?=
-Date: Mon, 24 Feb 2020 17:21:51 +0000
-Message-ID: <80972@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.ocp-build:_fix_for_OCaml_=E2=89=A5_4.?= =?utf-8?q?08?=
+Date: Mon, 24 Feb 2020 17:21:52 +0000
+Message-ID: <80972.patch.c067843f3117@nixpkgs.nixlore.dev>
+In-Reply-To: <80972@nixpkgs.nixlore.dev>
+References: <80972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80972/commits/c067843f3117d07f68f5432dc3fcc13663273730
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml ≥ 4.08
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80972
-base-commit: 7c8351de974817e67988ee3adc5d5e8b4de43598
+ pkgs/development/tools/ocaml/ocp-build/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/ocaml/ocp-build/default.nix b/pkgs/development/tools/ocaml/ocp-build/default.nix
+index cf5372bdc202..ca74a701315a 100644
+--- a/pkgs/development/tools/ocaml/ocp-build/default.nix
++++ b/pkgs/development/tools/ocaml/ocp-build/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, ocaml, findlib, ncurses }:
++{ stdenv, fetchpatch, fetchFromGitHub, ocaml, findlib, ncurses }:
+ let
+   version = "1.99.19-beta";
+ in
+@@ -13,6 +13,11 @@ stdenv.mkDerivation {
+     sha256 = "162k5l0cxyqanxlml5v8mqapdq5qbqc9m4b8wdjq7mf523b3h2zj";
+   };
+ 
++  patches = stdenv.lib.optional (stdenv.lib.versionAtLeast ocaml.version "4.08") (fetchpatch {
++    url = "https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/ocp-pp/ocp-pp.1.99.19-beta/files/0001-Fix-ocp-pp-for-changes-in-compiler-libs.patch";
++    sha256 = "0s0s2hh4d7cmwd6i7ixjgb79vij0r1v54m0vwwi26b3fips09qyn";
++  });
++
+   buildInputs = [ ocaml findlib ];
+   propagatedBuildInputs = [ ncurses ];
+   preInstall = "mkdir -p $out/bin";
