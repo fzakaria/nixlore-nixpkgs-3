@@ -1,45 +1,37 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmtpd: 6.6.3p1 -> 6.6.4p1
-Date: Mon, 24 Feb 2020 20:25:37 +0000
-Message-ID: <80978.patch.09725e5f9e89@nixpkgs.nixlore.dev>
-In-Reply-To: <80978@nixpkgs.nixlore.dev>
-References: <80978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anydesk: add update script
+Date: Mon, 24 Feb 2020 20:33:06 +0000
+Message-ID: <80979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80978/commits/09725e5f9e896befcb7a1e292eae99c85a7a13b2
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80979
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes aren't available at this time [1] it is likely to be
-related to a recent mail to oss-security (either [2] or [3]).
+###### Motivation for this change
 
-[1] https://www.mail-archive.com/misc@opensmtpd.org/msg04888.html
-[2] https://www.openwall.com/lists/oss-security/2020/02/24/5
-[3] https://www.openwall.com/lists/oss-security/2020/02/24/4
+Make it auto-update
+
+###### Things done
+
+Don't know if this is the right way to do things. Also doesn't fully work yet, just the standalone script works if executed in the right folder.
+
+Having some kindof wrapper / wrapper function would be cool.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/mail/opensmtpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
-index 7174b45a6f77..76b247cfd841 100644
---- a/pkgs/servers/mail/opensmtpd/default.nix
-+++ b/pkgs/servers/mail/opensmtpd/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opensmtpd";
--  version = "6.6.3p1";
-+  version = "6.6.4p1";
- 
-   nativeBuildInputs = [ autoconf automake libtool bison ];
-   buildInputs = [ libasr libevent zlib libressl db pam ];
- 
-   src = fetchurl {
-     url = "https://www.opensmtpd.org/archives/${pname}-${version}.tar.gz";
--    sha256 = "1dqysjlyl0x3qzdzc9sjrla0063vpmlyq735lzf88p7wgzmw1xwy";
-+    sha256 = "1kyph9ycq0j21dl9n1sq5fns9p4gckdi0fmnf8awrcwrdcm9dyg2";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/80979
+base-commit: 9237dc588e6c7c0d8166c00d7d551926ac7c288d
