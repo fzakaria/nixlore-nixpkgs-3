@@ -1,33 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Backport `expect` stty fix
-Date: Mon, 24 Feb 2020 22:28:48 +0000
-Message-ID: <80988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] expect: patch configure after the autoreconf phase, not before it
+Date: Mon, 24 Feb 2020 22:28:49 +0000
+Message-ID: <80988.patch.f02510278c90@nixpkgs.nixlore.dev>
+In-Reply-To: <80988@nixpkgs.nixlore.dev>
+References: <80988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80988/commits/f02510278c901045bae8b091b9b989e9857ab538
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport https://github.com/NixOS/nixpkgs/pull/80319
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: #79863
+(cherry picked from commit b30dc0ff8934e8add2978737d252c49fadf62b0b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80988
-base-commit: 39f82581990e370848e4e160c825ab13fae0f62d
+ pkgs/tools/misc/expect/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
+index 4a6f62f995ba..6c9f348b8a19 100644
+--- a/pkgs/tools/misc/expect/default.nix
++++ b/pkgs/tools/misc/expect/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  postPatch = ''
++  preConfigure = ''
+     sed -i "s,/bin/stty,$(type -p stty),g" configure
+   '';
+ 
