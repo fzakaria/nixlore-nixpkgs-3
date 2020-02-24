@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysaml2: fix tests on 32bit systems
-Date: Mon, 24 Feb 2020 11:39:23 +0000
-Message-ID: <80895.merged.1582544363@nixpkgs.nixlore.dev>
-In-Reply-To: <80895@nixpkgs.nixlore.dev>
-References: <80895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
+Date: Mon, 24 Feb 2020 11:39:25 +0000
+Message-ID: <80856.rc383217220@nixpkgs.nixlore.dev>
+In-Reply-To: <80856.patch.7b14bbd7342c@nixpkgs.nixlore.dev>
+References: <80856@nixpkgs.nixlore.dev> <80856.patch.7b14bbd7342c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80895
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#discussion_r383217220
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ded2578b0f972d1954eb97fffd9bcbf87defbc9.
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -399,7 +399,17 @@ in
+> [...]
+> +        # to run the check.
+> +        # This allows the coalescing of multiple timer jobs.
+> +        # We divide by the number of certificates so that if you
+> +        # have many certificates, the renewals are distributed over
+> +        # the course of the day to avoid rate limits.
+> +        numCerts = length (attrNames cfg.certs);
+> +        _24hSecs = 60 * 60 * 24;
+> +        AccuracySec = if numCerts == 0 then null else "${toString (builtins.div _24hSecs numCerts)}s";
+
+It's early here and I'm fuzzy so pardon if I'm completely misreading... but won't `numCerts` always be non zero?
