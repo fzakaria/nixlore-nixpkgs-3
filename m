@@ -1,15 +1,22 @@
-From: "crawford" <crawford@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: add support for non-default bins
-Date: Mon, 24 Feb 2020 14:59:39 +0000
-Message-ID: <80869.c590363417@nixpkgs.nixlore.dev>
-In-Reply-To: <80869@nixpkgs.nixlore.dev>
-References: <80869@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Mon, 24 Feb 2020 15:02:37 +0000
+Message-ID: <80936.c590365054@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80869#issuecomment-590363417
-X-GitHub-Login: crawford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-590365054
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me clarify. Cargo _will_ build both binaries with the `--bins` flag (each one will have the respective name specified in Cargo.toml). The issue is just that if I install the sccache derivation, I won’t be able to install the (as of yet nonexistent) sccache-dist derivation (due to both providing `sccache`).
+Still don't running
+
+```
+❯ env MESA_GL_VERSION_OVERRIDE=3.3 kitty
+[055 16:02:21.181352] [glfw error 65542]: GLX: No GLXFBConfigs returned
+[055 16:02:21.181372] [glfw error 65545]: GLX: Failed to find a suitable GLXFBConfig
+[055 16:02:21.181380] Failed to create GLFW temp window! This usually happens because of old/broken OpenGL drivers. kitty requires working OpenGL 3.3 drivers.
+```
