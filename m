@@ -1,35 +1,27 @@
-From: "Stephane" <stephane@github.frozenid.net>
+From: "haskelious" <haskelious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add sstef
-Date: Mon, 24 Feb 2020 12:56:09 +0000
-Message-ID: <80954.patch.dd126e42ac3c@nixpkgs.nixlore.dev>
-In-Reply-To: <80954@nixpkgs.nixlore.dev>
-References: <80954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metastore: init at 1.1.2
+Date: Mon, 24 Feb 2020 12:57:07 +0000
+Message-ID: <80914.rc383248954@nixpkgs.nixlore.dev>
+In-Reply-To: <80914.rc383090318@nixpkgs.nixlore.dev>
+References: <80914@nixpkgs.nixlore.dev> <80914.rc383090318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80954/commits/dd126e42ac3c42b0baec854da1717978b561b811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80914#discussion_r383248954
 X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6790,6 +6790,12 @@
+> [...]
+>      name = "Severen Redwood";
+>    };
+> +  sstef = {
+> +    email = "stephane@nix.frozenid.net";
+> +    github = "fkstef";
+> +    githubId = 8668915;
+> +    name = "Stephane Schitter";
+> +  };
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6beba4aa74a7..92201d423024 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6796,6 +6796,12 @@
-     githubId = 4061736;
-     name = "Severen Redwood";
-   };
-+  sstef = {
-+    email = "stephane@nix.frozenid.net";
-+    github = "fkstef";
-+    githubId = 8668915;
-+    name = "Stephane Schitter";
-+  };
-   steell = {
-     email = "steve@steellworks.com";
-     github = "Steell";
+I moved this part to this pull request: https://github.com/NixOS/nixpkgs/pull/80954
