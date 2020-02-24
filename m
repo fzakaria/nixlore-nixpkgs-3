@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seasocks: remove unneeded patch
-Date: Mon, 24 Feb 2020 21:32:45 +0000
-Message-ID: <80983.c590559323@nixpkgs.nixlore.dev>
-In-Reply-To: <80983@nixpkgs.nixlore.dev>
-References: <80983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: 6.6.3p1 -> 6.6.4p1
+Date: Mon, 24 Feb 2020 21:34:38 +0000
+Message-ID: <80978.r363717309@nixpkgs.nixlore.dev>
+In-Reply-To: <80978@nixpkgs.nixlore.dev>
+References: <80978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80983#issuecomment-590559323
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80978#pullrequestreview-363717309
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.03 in eb33682edb40b1f47fdef47346744ff27f447ff0
+Approved.
+
+nix-review is happy, and `nixos/tests/opensmtpd.nix` is successful.
+
+All green lights for me!
+
+Thanks for such quick reaction time.
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
