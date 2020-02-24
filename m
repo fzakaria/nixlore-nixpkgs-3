@@ -1,31 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enabling persistent user instance systemd
-Date: Mon, 06 Jan 2020 17:12:43 +0000
-Message-ID: <3702.c571224768@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 07:23:51 +0000
+Message-ID: <3702.c590194632@nixpkgs.nixlore.dev>
 In-Reply-To: <3702@nixpkgs.nixlore.dev>
 References: <3702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702#issuecomment-571224768
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702#issuecomment-590194632
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you only allow declarative, a simple implementation like I used in our config should be fine:
-
-```
-    # This enables “lingering” for the CI user.
-    # Inspired by the discussion (and linked code)
-    # in https://github.com/NixOS/nixpkgs/issues/3702
-    # This should just be a NixOS option really.
-    system.activationScripts = {
-      enableLingering = ''
-        # remove all existing lingering users
-        rm -r /var/lib/systemd/linger
-        mkdir /var/lib/systemd/linger
-        # enable for the subset of declared users
-        touch /var/lib/systemd/linger/${constants.ci-user-name}
-      '';
-    };
-```
+It could be a global policy, but then specific to each to each user?
