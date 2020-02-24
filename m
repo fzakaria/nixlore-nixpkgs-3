@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rngd: fix clean shutdown
-Date: Mon, 24 Feb 2020 15:49:41 +0000
-Message-ID: <80920.c590395825@nixpkgs.nixlore.dev>
-In-Reply-To: <80920@nixpkgs.nixlore.dev>
-References: <80920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.weechat-autosort: 3.4 -> 3.8
+Date: Mon, 24 Feb 2020 15:52:50 +0000
+Message-ID: <80763.c590397700@nixpkgs.nixlore.dev>
+In-Reply-To: <80763@nixpkgs.nixlore.dev>
+References: <80763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80920#issuecomment-590395825
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80763#issuecomment-590397700
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think there's still something suspicious, as rngd takes quite a lot of total CPU time during system startup for me (on 20.03 beta, notebook with minimal services).
-
-How'd you measure it exactly?
+@GrahamcOfBorg build weechatScripts.weechat-autosort
