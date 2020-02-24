@@ -1,27 +1,19 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/pam: Add nodelay option
-Date: Mon, 24 Feb 2020 11:40:32 +0000
-Message-ID: <80896.rc383217667@nixpkgs.nixlore.dev>
-In-Reply-To: <80896.rc383069165@nixpkgs.nixlore.dev>
-References: <80896@nixpkgs.nixlore.dev> <80896.rc383069165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 1.3.1 -> 1.4.0
+Date: Mon, 24 Feb 2020 11:41:01 +0000
+Message-ID: <80836.r363329587@nixpkgs.nixlore.dev>
+In-Reply-To: <80836@nixpkgs.nixlore.dev>
+References: <80836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80896#discussion_r383217667
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80836#pullrequestreview-363329587
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -219,6 +219,14 @@ let
-> [...]
->        };
->  
-> +      nodelay = mkOption {
-> +        default = false;
-> +	type = types.bool;
-> +	description = ''
-> +	  Wheather the delay after typing a wrong password should be disabled.
-> +	'';
+Approved.
 
-Sorry, somehow a tab char got in there, is now fixed.
+LGTM :tiger:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
