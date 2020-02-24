@@ -1,8 +1,8 @@
 From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Updating node packages and adding yaml-language-server
-Date: Mon, 24 Feb 2020 23:12:50 +0000
-Message-ID: <78926.closed.1582585970@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 23:13:12 +0000
+Message-ID: <78926.merged.1582585992@nixpkgs.nixlore.dev>
 In-Reply-To: <78926@nixpkgs.nixlore.dev>
 References: <78926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8883371fd116b7a56d22b47ab95e62b41503d756.
