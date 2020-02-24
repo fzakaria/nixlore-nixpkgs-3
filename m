@@ -1,47 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.gssapi: 1.6.1 -> 1.6.2
-Date: Mon, 24 Feb 2020 08:23:09 +0000
-Message-ID: <80939.patch.f75906dbc99c@nixpkgs.nixlore.dev>
-In-Reply-To: <80939@nixpkgs.nixlore.dev>
-References: <80939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ipykernel: fix build on darwin
+Date: Mon, 24 Feb 2020 08:33:41 +0000
+Message-ID: <80940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80939/commits/f75906dbc99c0fbb87ac47e4f42c4982c8835b1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80940
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gssapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
-index 00c9b86c5eba..622360edd24e 100644
---- a/pkgs/development/python-modules/gssapi/default.nix
-+++ b/pkgs/development/python-modules/gssapi/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "gssapi";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "pythongssapi";
-     repo = "python-${pname}";
-     rev = "v${version}";
--    sha256 = "0n13vb3v50vr04vrnql2w00gri0gcf08i0pr0q2p4w8scbsw7kjk";
-+    sha256 = "195x3zqzyv491i9hf7l4asmic5pb2w3l1r7bps89651wkb3mrz1l";
-   };
- 
-   # It's used to locate headers
-@@ -63,7 +63,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
--    homepage = https://pypi.python.org/pypi/gssapi;
-+    homepage = "https://pypi.python.org/pypi/gssapi";
-     description = "Python GSSAPI Wrapper";
-     license = licenses.mit;
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80940
+base-commit: 3a0da440a354c36f7bbca6d7399b0737cd675637
