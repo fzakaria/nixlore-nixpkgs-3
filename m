@@ -1,32 +1,43 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] various: use qt5's mkDerivation
-Date: Mon, 24 Feb 2020 21:15:47 +0000
-Message-ID: <80982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] seafile-client: use qt5's mkDerivation
+Date: Mon, 24 Feb 2020 21:15:48 +0000
+Message-ID: <80982.patch.43bb5bffda01@nixpkgs.nixlore.dev>
+In-Reply-To: <80982@nixpkgs.nixlore.dev>
+References: <80982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80982/commits/43bb5bffda01e7a6e7c18d24f755b729b43b957a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-Made sure the binaries at $out/bin were wrappers.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #80976
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80982
-base-commit: 3d72b9d1038bab1f1f4f3154785c4da2580dfe76
+ pkgs/applications/networking/seafile-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 1b96e9fb663c..75ba68db3a80 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, lib, fetchFromGitHub, pkgconfig, cmake, qtbase, qttools
++{ mkDerivation, lib, fetchFromGitHub, pkgconfig, cmake, qtbase, qttools
+ , seafile-shared, ccnet, jansson, libsearpc
+ , withShibboleth ? true, qtwebengine }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "seafile-client";
+   version = "7.0.5";
+ 
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withShibboleth "-DBUILD_SHIBBOLETH_SUPPORT=ON";
+ 
+   qtWrapperArgs = [
+-    "--suffix PATH : ${stdenv.lib.makeBinPath [ ccnet seafile-shared ]}"
++    "--suffix PATH : ${lib.makeBinPath [ ccnet seafile-shared ]}"
+   ];
+ 
+   meta = with lib; {
