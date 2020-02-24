@@ -1,26 +1,31 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cozette: Init at 1.5.1
-Date: Mon, 24 Feb 2020 18:48:36 +0000
-Message-ID: <80913.r363617080@nixpkgs.nixlore.dev>
-In-Reply-To: <80913@nixpkgs.nixlore.dev>
-References: <80913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc: add 8.8.3 (copied from 8.8.2)
+Date: Mon, 24 Feb 2020 19:05:47 +0000
+Message-ID: <80975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80913#pullrequestreview-363617080
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80975
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM! Thanks again for dealing with my various nitpicks :)
+###### Things done
 
-```
-[5 built, 19 copied (13.0 MiB), 3.6 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80913
-1 package built:
-cozette
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80975
+base-commit: f7300c661d044af67e0d3dfb390ad3f95b030e44
