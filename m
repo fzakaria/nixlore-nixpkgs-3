@@ -1,36 +1,19 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 6.6.3p1 -> 6.6.4p1
-Date: Mon, 24 Feb 2020 22:43:41 +0000
-Message-ID: <80978.c590586872@nixpkgs.nixlore.dev>
-In-Reply-To: <80978@nixpkgs.nixlore.dev>
-References: <80978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.gphoto2: 2.0.0 -> 2.1.0
+Date: Mon, 24 Feb 2020 22:44:13 +0000
+Message-ID: <80945.c590587055@nixpkgs.nixlore.dev>
+In-Reply-To: <80945@nixpkgs.nixlore.dev>
+References: <80945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80978#issuecomment-590586872
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80945#issuecomment-590587055
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, that thought left my mind when I noticed there was already a PR…
+> v2.2.1 is available, I see no reason not to use it (https://github.com/jim-easterbrook/python-gphoto2/releases/tag/v2.2.1).
 
-For 20.03, it's currently on 6.6.2p1, so backporting should hopefully
-not be a problem, I'll let you do it if you agree with me.
+It's a bot so it can't respond.
 
-19.09, OTOH, is on 6.4.2p1. I'm inquiring whether someone already has a
-patch for it. If not, despite it being a change probably bigger than
-what we would like it to, its changelog doesn't mention any removal or
-change of semantics of configuration, and thus shouldn't be a
-backwards-compatibility hazard should we decide to just bump it to
-6.6.4p1.
-
-Andreas Rammhold <notifications@github.com> writes:
-
-> We still have to backport some version of those fixes to 19.09 and 20.03. As at least one of them provides some kind of remote code execution this has rather high severity.
->
-> Thoughts? @Ekleog
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/80978#issuecomment-590561939
+Will close so it can just regenerate it.
