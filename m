@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 0.7.0 -> 0.8.0
-Date: Mon, 24 Feb 2020 01:27:57 +0000
-Message-ID: <80901.merged.1582507677@nixpkgs.nixlore.dev>
-In-Reply-To: <80901@nixpkgs.nixlore.dev>
-References: <80901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: Revive the haproxy user and group
+Date: Mon, 24 Feb 2020 01:40:37 +0000
+Message-ID: <80904.c590143262@nixpkgs.nixlore.dev>
+In-Reply-To: <80904@nixpkgs.nixlore.dev>
+References: <80904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80901
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80904#issuecomment-590143262
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2702da0d8fa029d2d664d4bed33200c13c5965c6.
+Instead of having haproxy be responsible for reading the cert from a certain location, why not have a 3rd party service take care of it? That way you separate the concerns.
