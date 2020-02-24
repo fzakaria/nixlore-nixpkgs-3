@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: use qt5's mkDerivation
-Date: Mon, 24 Feb 2020 21:17:26 +0000
-Message-ID: <80982.c590552916@nixpkgs.nixlore.dev>
-In-Reply-To: <80982@nixpkgs.nixlore.dev>
-References: <80982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.65.1 -> 0.65.3
+Date: Mon, 24 Feb 2020 21:25:49 +0000
+Message-ID: <80965.r363711850@nixpkgs.nixlore.dev>
+In-Reply-To: <80965@nixpkgs.nixlore.dev>
+References: <80965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80982#issuecomment-590552916
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80965#pullrequestreview-363711850
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be backported to 19.09 and 20.03.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
