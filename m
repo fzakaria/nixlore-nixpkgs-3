@@ -1,26 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.3.7_=E2=86=92_1.3.8?=
-Date: Mon, 24 Feb 2020 02:04:08 +0000
-Message-ID: <80101.rc383064472@nixpkgs.nixlore.dev>
-In-Reply-To: <80101.rc379363958@nixpkgs.nixlore.dev>
-References: <80101@nixpkgs.nixlore.dev> <80101.rc379363958@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 02:11:20 +0000
+Message-ID: <80101.merged.1582510280@nixpkgs.nixlore.dev>
+In-Reply-To: <80101@nixpkgs.nixlore.dev>
+References: <80101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80101#discussion_r383064472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80101
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -162,6 +163,12 @@ stdenv.mkDerivation rec {
->        # needs a different set of modules than po/make-images
->        inherit installedTestsPython;
->      })
-> +
-> +    # Find the correct lds and crt name when specifying -Defi_ldsdir
-> +    (fetchpatch {
-> +      url = "https://github.com/fwupd/fwupd/commit/52cda3db9ca9ab4faf99310edf29df926a713b5c.patch";
-> +      sha256 = "sha256-JtRsMJ5/Twsq5GcYrt6BYU1UGu88jvF9PtpX9Vs6UkM=";
-
-For now, I switched back to `base32` hash.
+Merged into master as a850d0a83df705578b64cc7a2e81ff2e7fe765c4.
