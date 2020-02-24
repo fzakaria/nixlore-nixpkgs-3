@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] release-combined: readd keymap tests (again)
-Date: Mon, 24 Feb 2020 00:11:41 +0000
-Message-ID: <80835.merged.1582503101@nixpkgs.nixlore.dev>
-In-Reply-To: <80835@nixpkgs.nixlore.dev>
-References: <80835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] breezy: init at 3.0.2
+Date: Mon, 24 Feb 2020 00:16:11 +0000
+Message-ID: <80808.c590134194@nixpkgs.nixlore.dev>
+In-Reply-To: <80808@nixpkgs.nixlore.dev>
+References: <80808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80835
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80808#issuecomment-590134194
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 68df00b0ba61eb304549dd52154622fdcc4c806e.
+after more investigating, it's because https://github.com/NixOS/nixpkgs/pull/80595 hasn't found it's way into master yet
+
+The pythonImportsCheck phase will run before setuptoolsCheckPhase, which means that the PWD will be set to $out, thus setup.py will not be present
