@@ -1,34 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] expect: use postPatch for stty patch
-Date: Mon, 24 Feb 2020 22:28:50 +0000
-Message-ID: <80988.patch.dd327fc0c20a@nixpkgs.nixlore.dev>
-In-Reply-To: <80988@nixpkgs.nixlore.dev>
-References: <80988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] siege: 4.0.4 -> 4.0.5
+Date: Mon, 24 Feb 2020 22:28:54 +0000
+Message-ID: <80989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80988/commits/dd327fc0c20add2db6f6863f250d8d7f5b4bd5a3
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80989
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 46a93a7fdb2bccf0feaa6b3945251b4b1b1378d4)
----
- pkgs/tools/misc/expect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
-index 6c9f348b8a19..9fcff332de6d 100644
---- a/pkgs/tools/misc/expect/default.nix
-+++ b/pkgs/tools/misc/expect/default.nix
-@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
- 
--  preConfigure = ''
--    sed -i "s,/bin/stty,$(type -p stty),g" configure
-+  postPatch = ''
-+    sed -i "s,/bin/stty,$(type -p stty),g" configure.in
-   '';
- 
-   configureFlags = [
+package upgrade
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80989
+base-commit: 9d0c560867c80c3d2f9b53d8201f5dc6e3b3a642
