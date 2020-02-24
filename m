@@ -1,52 +1,32 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
-Date: Mon, 24 Feb 2020 12:22:49 +0000
-Message-ID: <80952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
+Date: Mon, 24 Feb 2020 12:22:50 +0000
+Message-ID: <80952.patch.c6ef4afd59ac@nixpkgs.nixlore.dev>
+In-Reply-To: <80952@nixpkgs.nixlore.dev>
+References: <80952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952/commits/c6ef4afd59aca990a97604209d986320514a6e91
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In short: Some browsers / apps weren't able to connect to my web sites/services because of cipher mismatch.
-
-I have some web pages and services running behind nginx. I use SSL with:
-```
-        forceSSL = true;
-        enableACME = true;
-```
-SSL works for most browsers I've used, but one browser on my Android device and some TinyTinyRSS clients on my Android device refuse to connect because of `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`.
-
-I got some help from `dminuoso` in IRC. He pointed this website: https://syslink.pl/cipherlist/
-
-Based on that, I added this to my configuration:
-```
-config.services.nginx.sslCiphers = "EECDH+AESGCM:EDH+AESGCM:" + options.services.nginx.sslCiphers.default
-```
-After that change, all the browsers and RSS clients managed to connect. So, I decided to make a pull request that modifies the default value.
-
-**Disclaimer: I'm not at all familiar with SSL cipher stuff. Someone should review if this change affects security badly.**
-
-Do you think this makes sense?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See: https://syslink.pl/cipherlist/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80952
-base-commit: 8cf6d496bc5d17d175a69b71df34debd0d68d935
+ nixos/modules/services/web-servers/nginx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index c8602e5975b3..76a496541ec0 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -487,7 +487,7 @@ in
+ 
+       sslCiphers = mkOption {
+         type = types.str;
+-        default = "EECDH+aRSA+AESGCM:EDH+aRSA:EECDH+aRSA:+AES256:+AES128:+SHA1:!CAMELLIA:!SEED:!3DES:!DES:!RC4:!eNULL";
++        default = "EECDH+AESGCM:EDH+AESGCM:EECDH+aRSA+AESGCM:EDH+aRSA:EECDH+aRSA:+AES256:+AES128:+SHA1:!CAMELLIA:!SEED:!3DES:!DES:!RC4:!eNULL";
+         description = "Ciphers to choose from when negotiating tls handshakes.";
+       };
+ 
