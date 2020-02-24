@@ -1,31 +1,31 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] tensorflow-probabilit: update fixed output hash
-Date: Mon, 24 Feb 2020 12:54:49 +0000
-Message-ID: <80953.patch.fa7b4d513c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] bazel-remote: update fixed output hash
+Date: Mon, 24 Feb 2020 12:54:50 +0000
+Message-ID: <80953.patch.0ff376c03f14@nixpkgs.nixlore.dev>
 In-Reply-To: <80953@nixpkgs.nixlore.dev>
 References: <80953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80953/commits/fa7b4d513c56e39e41e92cb73766f7adc341ab9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80953/commits/0ff376c03f1459e12ae5e28b7ef298e1311fce36
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow-probability/default.nix           | 2 +-
+ .../tools/build-managers/bazel/bazel-remote/default.nix         | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-index b585ab4f81b5..99a3a978a4e7 100644
---- a/pkgs/development/python-modules/tensorflow-probability/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
-@@ -42,7 +42,7 @@ let
-     bazelTarget = ":pip_pkg";
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+index ffdeb01c2bb1..88dd7f45ab58 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+@@ -64,7 +64,7 @@ buildBazelPackage rec {
+       sed -e '/^FILE:@bazel_gazelle_go_repository_tools.*/d' -i $bazelOut/external/\@*.marker
+     '';
  
-     fetchAttrs = {
--      sha256 = "0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
-+      sha256 = "0135nxxvkmjzpd80r1g9fdkk9h62g0xlvp32g5zgk0hkma5kq0bx";
-     };
+-    sha256 = "1n66hg1w5jv2rc8q4sjlaf0agvxr713aa40mbkhgjv57x9j7bgn0";
++    sha256 = "0lnwc7ya6sjlx6jk5dwws166vli1lzdfc256f9g6dy1fci3sc17y";
+   };
  
-     buildAttrs = {
+   buildAttrs = {
