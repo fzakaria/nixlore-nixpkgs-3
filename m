@@ -1,33 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "leigh-perry" <leigh-perry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mate.mate-themes: don't drop icon caches
-Date: Mon, 24 Feb 2020 01:01:40 +0000
-Message-ID: <80925.patch.de19630ba933@nixpkgs.nixlore.dev>
-In-Reply-To: <80925@nixpkgs.nixlore.dev>
-References: <80925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: 268.0.0 -> 281.0.0
+Date: Mon, 24 Feb 2020 01:21:41 +0000
+Message-ID: <80923.c590141081@nixpkgs.nixlore.dev>
+In-Reply-To: <80923@nixpkgs.nixlore.dev>
+References: <80923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80925/commits/de19630ba933b512d0a9b2772ed424e63bba9504
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80923#issuecomment-590141081
+X-GitHub-Login: leigh-perry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set dontDropIconThemeCache so the gtk setup hook doesn't remove the
-icon cache.
----
- pkgs/desktops/mate/mate-themes/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
-index 7c32656b9705..ffa902a28916 100644
---- a/pkgs/desktops/mate/mate-themes/default.nix
-+++ b/pkgs/desktops/mate/mate-themes/default.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
- 
-   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
- 
-+  dontDropIconThemeCache = true;
-+
-   postInstall = ''
-     gtk-update-icon-cache "$out"/share/icons/ContrastHigh
-   '';
+@artemist I have made the requested change. Thanks for your help and patience
