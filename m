@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-manager: allow executable background
-Date: Tue, 28 Jan 2020 15:43:39 +0000
-Message-ID: <49492.closed.1580226219@nixpkgs.nixlore.dev>
-In-Reply-To: <49492@nixpkgs.nixlore.dev>
-References: <49492@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Interactions of `restartIfChanged, reloadIfChanged, stopIfChanged` is fragile
+Date: Mon, 24 Feb 2020 15:01:52 +0000
+Message-ID: <49528.c590364623@nixpkgs.nixlore.dev>
+In-Reply-To: <49528@nixpkgs.nixlore.dev>
+References: <49528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49492
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49528#issuecomment-590364623
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/design-choice-of-switch-to-configuration/6016/2
