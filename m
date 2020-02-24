@@ -1,31 +1,47 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vazir-fonts: 19.2.0 -> 22.1.0
-Date: Mon, 24 Feb 2020 02:15:16 +0000
-Message-ID: <80928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vazir-fonts: 19.2.0 -> 22.1.0
+Date: Mon, 24 Feb 2020 02:15:17 +0000
+Message-ID: <80928.patch.c4dcd8c56f82@nixpkgs.nixlore.dev>
+In-Reply-To: <80928@nixpkgs.nixlore.dev>
+References: <80928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80928/commits/c4dcd8c56f82015855ee92a24711240c5e042b03
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80928
-base-commit: a850d0a83df705578b64cc7a2e81ff2e7fe765c4
+ pkgs/data/fonts/vazir-fonts/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/fonts/vazir-fonts/default.nix b/pkgs/data/fonts/vazir-fonts/default.nix
+index f39867538099..a41013fd490c 100755
+--- a/pkgs/data/fonts/vazir-fonts/default.nix
++++ b/pkgs/data/fonts/vazir-fonts/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "vazir-fonts";
+-  version = "19.2.0";
++  version = "22.1.0";
+ in fetchFromGitHub {
+   name = "${pname}-${version}";
+ 
+@@ -12,12 +12,12 @@ in fetchFromGitHub {
+ 
+   postFetch = ''
+     tar xf $downloadedFile --strip=1
+-    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/vazir-fonts {} \;
++    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
+   '';
+-  sha256 = "008h095rjrcjhz9h02v6cf3gv64khj21lii4zffgpdlmvfs29f8l";
++  sha256 = "1nh3pyyw3082aizdwgyihh4z122z7kzp45ry7lzdhq9lshkpzglc";
+ 
+   meta = with lib; {
+-    homepage = https://github.com/rastikerdar/vazir-font;
++    homepage = "https://github.com/rastikerdar/vazir-font";
+     description = "A Persian (Farsi) Font - قلم (فونت) فارسی وزیر";
+     license = licenses.ofl;
+     platforms = platforms.all;
