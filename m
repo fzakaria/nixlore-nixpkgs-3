@@ -1,47 +1,21 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dayflip" <dayflip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vazir-fonts: 19.2.0 -> 22.1.0
-Date: Mon, 24 Feb 2020 02:15:17 +0000
-Message-ID: <80928.patch.c4dcd8c56f82@nixpkgs.nixlore.dev>
-In-Reply-To: <80928@nixpkgs.nixlore.dev>
-References: <80928@nixpkgs.nixlore.dev>
+Subject: Re: Long startup and shutdown on 20.03 BETA
+Date: Mon, 24 Feb 2020 02:16:35 +0000
+Message-ID: <80871.c590147053@nixpkgs.nixlore.dev>
+In-Reply-To: <80871@nixpkgs.nixlore.dev>
+References: <80871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80928/commits/c4dcd8c56f82015855ee92a24711240c5e042b03
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80871#issuecomment-590147053
+X-GitHub-Login: dayflip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/vazir-fonts/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@tokudan i had to convert it to png. to post it here.
+From what I can tell. Half sec for display-manager.service and then 8 sec to user-175.slice to load. Then nscd.service took 21 sec. After that. 38.5 sec user-1000.slice. And dev-fuse.device took 19.5 sec.
+![boots](https://user-images.githubusercontent.com/16393032/75125091-8f604b80-5670-11ea-93bb-b69341ae2cb2.png)
 
-diff --git a/pkgs/data/fonts/vazir-fonts/default.nix b/pkgs/data/fonts/vazir-fonts/default.nix
-index f39867538099..a41013fd490c 100755
---- a/pkgs/data/fonts/vazir-fonts/default.nix
-+++ b/pkgs/data/fonts/vazir-fonts/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "vazir-fonts";
--  version = "19.2.0";
-+  version = "22.1.0";
- in fetchFromGitHub {
-   name = "${pname}-${version}";
- 
-@@ -12,12 +12,12 @@ in fetchFromGitHub {
- 
-   postFetch = ''
-     tar xf $downloadedFile --strip=1
--    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/vazir-fonts {} \;
-+    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
-   '';
--  sha256 = "008h095rjrcjhz9h02v6cf3gv64khj21lii4zffgpdlmvfs29f8l";
-+  sha256 = "1nh3pyyw3082aizdwgyihh4z122z7kzp45ry7lzdhq9lshkpzglc";
- 
-   meta = with lib; {
--    homepage = https://github.com/rastikerdar/vazir-font;
-+    homepage = "https://github.com/rastikerdar/vazir-font";
-     description = "A Persian (Farsi) Font - قلم (فونت) فارسی وزیر";
-     license = licenses.ofl;
-     platforms = platforms.all;
+Don't think this is giving me the full picture. What other stuff can help pin point the long startup?
+
+Just switch to kernel 4.19. Same issue. Should I upload both my configuration.nix and hardware-configuration.nix?
