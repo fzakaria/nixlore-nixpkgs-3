@@ -1,55 +1,52 @@
-From: "elseym" <elseym@me.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termshark: 1.0.0 -> 2.1.1
-Date: Mon, 24 Feb 2020 12:22:10 +0000
-Message-ID: <80951.patch.dcd43950095b@nixpkgs.nixlore.dev>
-In-Reply-To: <80951@nixpkgs.nixlore.dev>
-References: <80951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
+Date: Mon, 24 Feb 2020 12:22:49 +0000
+Message-ID: <80952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80951/commits/dcd43950095b54c39da58a763fdb72fe4482705f
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/termshark/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/termshark/default.nix b/pkgs/tools/networking/termshark/default.nix
-index 3361127afede..35b92e0f653b 100644
---- a/pkgs/tools/networking/termshark/default.nix
-+++ b/pkgs/tools/networking/termshark/default.nix
-@@ -2,19 +2,19 @@
- 
- buildGoModule rec {
-   pname = "termshark";
--  version = "1.0.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "gcla";
-     repo = "termshark";
-     rev = "v${version}";
--    sha256 = "1h9wysvd7i4vzn9qyswrmckmshxmh24ypvca98balkyhsxjwlb6j";
-+    sha256 = "14h548apg3zvjvq6yy22hpw2ziy5vmwyr04vv59ls1mjg4qf2v8b";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ wireshark-cli ];
- 
--  modSha256 = "09mbjbk5wa18z4xis5b2v2v0b04mf4d896yp88vcj8d8hsmbmc6g";
-+  modSha256 = "0lp4gky76di7as78421p3lsirfr7mic3z204ildvj6gf6d15svpr";
- 
-   postFixup = ''
-     wrapProgram $out/bin/termshark --prefix PATH : ${stdenv.lib.makeBinPath [ wireshark-cli ]}
-@@ -28,8 +28,7 @@ buildGoModule rec {
-   meta = with stdenv.lib; {
-     homepage = https://termshark.io/;
-     description = "A terminal UI for wireshark-cli, inspired by Wireshark";
--    platforms = platforms.linux;
-     license = licenses.mit;
--    maintainers = [ maintainers.winpat ];
-+    maintainers = with maintainers; [ winpat elseym ];
-   };
- }
+In short: Some browsers / apps weren't able to connect to my web sites/services because of cipher mismatch.
+
+I have some web pages and services running behind nginx. I use SSL with:
+```
+        forceSSL = true;
+        enableACME = true;
+```
+SSL works for most browsers I've used, but one browser on my Android device and some TinyTinyRSS clients on my Android device refuse to connect because of `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`.
+
+I got some help from `dminuoso` in IRC. He pointed this website: https://syslink.pl/cipherlist/
+
+Based on that, I added this to my configuration:
+```
+config.services.nginx.sslCiphers = "EECDH+AESGCM:EDH+AESGCM:" + options.services.nginx.sslCiphers.default
+```
+After that change, all the browsers and RSS clients managed to connect. So, I decided to make a pull request that modifies the default value.
+
+**Disclaimer: I'm not at all familiar with SSL cipher stuff. Someone should review if this change affects security badly.**
+
+Do you think this makes sense?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/80952
+base-commit: 8cf6d496bc5d17d175a69b71df34debd0d68d935
