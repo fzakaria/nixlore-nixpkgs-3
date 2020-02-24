@@ -1,18 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mtreca" <mtreca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: Allow others to read the directory
-Date: Mon, 24 Feb 2020 07:05:43 +0000
-Message-ID: <78113.c590190671@nixpkgs.nixlore.dev>
-In-Reply-To: <78113@nixpkgs.nixlore.dev>
-References: <78113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_gnupg: init at 0.1
+Date: Mon, 24 Feb 2020 13:12:49 +0000
+Message-ID: <78143.rc383256273@nixpkgs.nixlore.dev>
+In-Reply-To: <78143.rc383027877@nixpkgs.nixlore.dev>
+References: <78143@nixpkgs.nixlore.dev> <78143.rc383027877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78113#issuecomment-590190671
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78143#discussion_r383256273
+X-GitHub-Login: mtreca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merging this for now to have a fix.
-we should backport this to 20.03 probably
+> diff --git a/pkgs/os-specific/linux/pam_gnupg/default.nix b/pkgs/os-specific/linux/pam_gnupg/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  configurePhase = ''
+> +    mkdir m4
+> +    ./autogen.sh
+> +    ./configure --with-moduledir="$out"/lib/security
+> +  '';
+> +
+> +  nativeBuildInputs = [ autoconf automake libtool pam gnupg ];
+> +
 
-I will try to rewrite some stuff to not rely on a preStart script and maybe do this via activationScript or some other way to address the complains in: https://github.com/NixOS/nixpkgs/issues/55161
+Oops. Done.
