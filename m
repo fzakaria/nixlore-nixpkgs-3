@@ -1,37 +1,15 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] tensorflow: update fixed output hashes
-Date: Mon, 24 Feb 2020 12:54:53 +0000
-Message-ID: <80953.patch.642bea6cecf5@nixpkgs.nixlore.dev>
-In-Reply-To: <80953@nixpkgs.nixlore.dev>
-References: <80953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 2.0.0 -> 2.1.0
+Date: Mon, 24 Feb 2020 12:54:58 +0000
+Message-ID: <80739.c590305500@nixpkgs.nixlore.dev>
+In-Reply-To: <80739@nixpkgs.nixlore.dev>
+References: <80739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80953/commits/642bea6cecf5ee1258b2a317f6e56278c7a355b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80739#issuecomment-590305500
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tensorflow/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 5422503173ca..cdf659a74dc7 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -296,10 +296,12 @@ let
-       TF_SYSTEM_LIBS = null;
- 
-       # cudaSupport causes fetch of ncclArchive, resulting in different hashes
-+      # FIXME: can't (re)produce this output with current bazel.
-+      # FIXME: build log: https://gist.github.com/andir/eff3e9c8eda5b56c8ea84903aed9cc35
-       sha256 = if cudaSupport then
--        "1p544yk7jcspgc4qr4amw11ds16c2an5yxvagx5pmwawz0s083pf"
-+        "0gyhjvzshgj59mbns8njlfl9qpz4sdg4j0xs2dva0w2nql7cr7im"
-       else
--        "1dqbw3k3avqiy9xpgs44l6z65ab5rjjlxwig8z7gcl7fw9h6sbq9";
-+        "04jvg3mc2si4xdbszc1vnw1rmf22p7snbjphmnklp7bc39jxkcrz";
-     };
- 
-     buildAttrs = {
+Please don't just update this version. Does 2.0 remain compatible with 2.1 in all cases? If not we should consider having another attribute within nixpkgs. The update to Bazel 2.0 already caused some breakage that we didn't get rid of yet. See the relevant conversations in https://github.com/NixOS/nixpkgs/pull/76851 and my WIP PR #80953.
