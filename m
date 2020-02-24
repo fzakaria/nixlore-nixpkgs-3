@@ -1,15 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] breezy: init at 3.0.2
-Date: Mon, 24 Feb 2020 00:29:28 +0000
-Message-ID: <80808.c590135486@nixpkgs.nixlore.dev>
-In-Reply-To: <80808@nixpkgs.nixlore.dev>
-References: <80808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.importlib-metadata: 1.3.0 -> 1.5.0
+Date: Mon, 24 Feb 2020 00:30:03 +0000
+Message-ID: <80893.rc383055281@nixpkgs.nixlore.dev>
+In-Reply-To: <80893.rc383055144@nixpkgs.nixlore.dev>
+References: <80893@nixpkgs.nixlore.dev> <80893.rc383055144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80808#issuecomment-590135486
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80893#discussion_r383055281
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for now, I would just do the `pythonImportsCheck` on expressions that you're not testing. Eventually we will be able to do tests + pythonImportsCheck
+> diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+> @@ -27,6 +27,11 @@ buildPythonPackage rec {
+>      ++ lib.optionals (!isPy3k) [ pathlib2 contextlib2 configparser ];
+>  
+>    checkInputs = [ importlib-resources packaging ];
+> +  preCheck = ''
+> +    # removing test_main.py - it requires 'pyflakefs'
+> +    # and adding `pyflakefs` to `checkInputs` causes infinite recursion.
+
+makes sense, thx. addressed and pushed already.
