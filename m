@@ -1,27 +1,31 @@
-From: "brettlyons" <brettlyons@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Cozette: Init at 1.5.1
-Date: Mon, 24 Feb 2020 18:10:19 +0000
-Message-ID: <80913.rc383427695@nixpkgs.nixlore.dev>
-In-Reply-To: <80913.rc383407626@nixpkgs.nixlore.dev>
-References: <80913@nixpkgs.nixlore.dev> <80913.rc383407626@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 18:16:49 +0000
+Message-ID: <80913.rc383430858@nixpkgs.nixlore.dev>
+In-Reply-To: <80913.patch.bad546f87294@nixpkgs.nixlore.dev>
+References: <80913@nixpkgs.nixlore.dev> <80913.patch.bad546f87294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80913#discussion_r383427695
-X-GitHub-Login: brettlyons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80913#discussion_r383430858
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/data/fonts/cozette/default.nix b/pkgs/data/fonts/cozette/default.nix
-> @@ -0,0 +1,59 @@
+> @@ -0,0 +1,61 @@
 > [...]
-> +  outputs = [ "out" ];
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "A bitmap programming font optimized for coziness.";
-> +    homepage = "https://github.com/slavfox/cozette";
-> +    license = licenses.mit;
-> +    platforms = platforms.all;
-> +    maintainers = with maintainers; [ brettlyons ];
+> +let
+> +  version = "1.5.1";
+> +  releaseUrl =
+> +    "https://github.com/slavfox/Cozette/releases/download/v.${version}";
+> +in stdenv.mkDerivation rec {
+> +  inherit version;
+> +  pname = "Cozette";
 
-Okay.
+```suggestion
+  pname = "Cozette";
+  inherit version;
+
+```
