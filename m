@@ -1,29 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metastore: init at 1.1.2
-Date: Mon, 24 Feb 2020 05:30:34 +0000
-Message-ID: <80914.rc383090475@nixpkgs.nixlore.dev>
-In-Reply-To: <80914.patch.fca772a55171@nixpkgs.nixlore.dev>
-References: <80914@nixpkgs.nixlore.dev> <80914.patch.fca772a55171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 11.70 -> 11.85
+Date: Mon, 24 Feb 2020 06:09:53 +0000
+Message-ID: <80773.r363181579@nixpkgs.nixlore.dev>
+In-Reply-To: <80773@nixpkgs.nixlore.dev>
+References: <80773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80914#discussion_r383090475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80773#pullrequestreview-363181579
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/metastore/default.nix b/pkgs/os-specific/linux/metastore/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  installFlags = [ "DESTDIR=$(out)" "PREFIX=/" ];
-> +
-> +  meta = {
-> +    description = "Store and restore metadata from a filesystem";
-> +    homepage = "https://software.przemoc.net/#metastore";
-> +    license = stdenv.lib.licenses.gpl2;
-> +    maintainers = stdenv.lib.maintainers.sstef;
-> +    platforms = stdenv.lib.platforms.linux;
+Approved.
 
-```suggestion
-    platforms = platforms.linux;
+diff LGTM
+no regressions
+
 ```
+https://github.com/NixOS/nixpkgs/pull/80773
+10 package built:
+digikam exiftool fgallery hugin pdf-redact-tools perl528Packages.ImageExifTool rapid-photo-downloader shutter styx timelapse-deflicker
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
