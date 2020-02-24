@@ -1,30 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metastore: init at 1.1.2
-Date: Mon, 24 Feb 2020 05:29:14 +0000
-Message-ID: <80914.rc383090318@nixpkgs.nixlore.dev>
-In-Reply-To: <80914@nixpkgs.nixlore.dev>
-References: <80914@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2020 05:29:34 +0000
+Message-ID: <80914.rc383090349@nixpkgs.nixlore.dev>
+In-Reply-To: <80914.patch.fca772a55171@nixpkgs.nixlore.dev>
+References: <80914@nixpkgs.nixlore.dev> <80914.patch.fca772a55171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80914#discussion_r383090318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80914#discussion_r383090349
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -6790,6 +6790,12 @@
+> diff --git a/pkgs/os-specific/linux/metastore/default.nix b/pkgs/os-specific/linux/metastore/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
->      name = "Severen Redwood";
->    };
-> +  sstef = {
-> +    email = "stephane@nix.frozenid.net";
-> +    github = "fkstef";
-> +    githubId = 8668915;
-> +    name = "Stephane Schitter";
+> +    rev = "v${version}";
+> +    sha256 = "0mb10wfckswqgi0bq25ncgabnd3iwj7s7hhg3wpcyfgckdynwizv";
 > +  };
+> +
+> +  buildInputs = [ libbsd ];
+> +  installFlags = [ "DESTDIR=$(out)" "PREFIX=/" ];
+> +
+> +  meta = {
 
-should be a separate commit
-```
-maintainers: add sstef
+```suggestion
+  meta = with stdenv.lib; {
 ```
