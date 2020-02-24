@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojave-gtk-theme: 2019-12-12 -> 2020-02-20
-Date: Mon, 24 Feb 2020 21:05:00 +0000
-Message-ID: <80638.merged.1582578300@nixpkgs.nixlore.dev>
-In-Reply-To: <80638@nixpkgs.nixlore.dev>
-References: <80638@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Mon, 24 Feb 2020 21:09:49 +0000
+Message-ID: <80936.c590549723@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80638
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-590549723
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed88c28d99f1cd9a2a7b4f6c58f234393bc028c3.
+Could this be the same as https://github.com/NixOS/nixpkgs/issues/75868 ?
