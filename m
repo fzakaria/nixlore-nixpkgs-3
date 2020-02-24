@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Redcroft" <Redcroft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt "clear linux" patches?
-Date: Thu, 13 Feb 2020 07:47:11 +0000
-Message-ID: <63708.c585595391@nixpkgs.nixlore.dev>
-In-Reply-To: <63708@nixpkgs.nixlore.dev>
-References: <63708@nixpkgs.nixlore.dev>
+Subject: Re: mopidy-gmusic: failed with exit code 25
+Date: Mon, 24 Feb 2020 12:06:12 +0000
+Message-ID: <63861.c590289468@nixpkgs.nixlore.dev>
+In-Reply-To: <63861@nixpkgs.nixlore.dev>
+References: <63861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63708#issuecomment-585595391
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63861#issuecomment-590289468
+X-GitHub-Login: Redcroft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, LTO should break only a relatively small fraction of packages, and it's an option (in principle) suitable for enabling by default.  I already posted [this SUSE link](https://hubicka.blogspot.com/2019/05/gcc-9-link-time-and-inter-procedural.html); I expect we'd be able to piggy-back on their work on fixing some of the breakages, too.
+This issue is still occuring on 19.09, any workaround rather than running in nix-shell?
