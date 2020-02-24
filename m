@@ -1,58 +1,43 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ipmitool: cleanup expression
-Date: Mon, 24 Feb 2020 22:11:07 +0000
-Message-ID: <80987.patch.43ec75d47083@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ipmitool: fix compile on darwin
+Date: Mon, 24 Feb 2020 22:11:08 +0000
+Message-ID: <80987.patch.82217553b0e5@nixpkgs.nixlore.dev>
 In-Reply-To: <80987@nixpkgs.nixlore.dev>
 References: <80987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80987/commits/43ec75d47083ae4e35ebad14e25dd6249c19f44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80987/commits/82217553b0e5926bb8f178a31b5511dc0fe895f1
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* remove no-op substitution of s6_addr16 -> s6_addr
-
-This string doesn't exist anymore in that file.
-
-* clean up configureFlags
 ---
- pkgs/tools/system/ipmitool/default.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/tools/system/ipmitool/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/system/ipmitool/default.nix b/pkgs/tools/system/ipmitool/default.nix
-index e86dc14b0201..75bfd7126613 100644
+index 75bfd7126613..2b6479198c97 100644
 --- a/pkgs/tools/system/ipmitool/default.nix
 +++ b/pkgs/tools/system/ipmitool/default.nix
-@@ -19,19 +19,19 @@ stdenv.mkDerivation {
+@@ -17,6 +17,11 @@ stdenv.mkDerivation {
+       url = "https://sources.debian.org/data/main/i/ipmitool/1.8.18-6/debian/patches/0120-openssl1.1.patch";
+       sha256 = "1xvsjxb782lzy72bnqqnsk3r5h4zl3na95s4pqn2qg7cic2mnbfk";
      })
++    # Fix build on non-linux systems
++    (fetchpatch {
++      url = "https://github.com/ipmitool/ipmitool/commit/5db314f694f75c575cd7c9ffe9ee57aaf3a88866.patch";
++      sha256 = "01niwrgajhrdhl441gzmw6v1r1yc3i8kn98db4b6smfn5fwdp1pa";
++    })
    ];
  
--  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
--    substituteInPlace src/plugins/ipmi_intf.c --replace "s6_addr16" "s6_addr"
--  '';
--
    buildInputs = [ openssl ];
- 
--  preConfigure = ''
--    configureFlagsArray=(
--      --infodir=$out/share/info
--      --mandir=$out/share/man
--      ${if static then "LDFLAGS=-static --enable-static --disable-shared" else "--enable-shared"}
--    )
--  '';
-+  configureFlags = [
-+    "--infodir=${placeholder "out"}/share/info"
-+    "--mandir=${placeholder "out"}/share/man"
-+  ] ++ stdenv.lib.optionals static [
-+    "LDFLAGS=-static"
-+    "--enable-static"
-+    "--disable-shared"
-+  ] ++ stdenv.lib.optionals (!static) [
-+    "--enable-shared"
-+  ];
-+
-   makeFlags = stdenv.lib.optional static "AM_LDFLAGS=-all-static";
-   dontDisableStatic = static;
- 
+@@ -39,7 +44,7 @@ stdenv.mkDerivation {
+     description = ''Command-line interface to IPMI-enabled devices'';
+     license = licenses.bsd3;
+     homepage = https://sourceforge.net/projects/ipmitool/;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ fpletz ];
+   };
+ }
