@@ -1,17 +1,24 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.weechat-autosort: 3.4 -> 3.8
-Date: Mon, 24 Feb 2020 16:19:03 +0000
-Message-ID: <80763.r363516240@nixpkgs.nixlore.dev>
-In-Reply-To: <80763@nixpkgs.nixlore.dev>
-References: <80763@nixpkgs.nixlore.dev>
+Subject: Package request: jSite
+Date: Mon, 24 Feb 2020 16:19:19 +0000
+Message-ID: <80966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80763#pullrequestreview-363516240
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80966
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+jSite is a tool that uploads websites from a local directory into Freenet.
+This tool is used to mirror entire sites into [Freenet](https://freenetproject.org) rather than singular pages. It's written in Java, and uses Gradle.
 
-Reviewed-by: lukateras <lukateras@users.noreply.github.com>
+**Metadata**
+* homepage URL: https://github.com/Bombe/jSite
+* source URL:  https://github.com/Bombe/jSite
+* license: GPL 2
+* platforms: Java, Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/80966
