@@ -1,33 +1,80 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.msgpack: 0.6.2 -> 1.0.0
-Date: Mon, 24 Feb 2020 07:49:12 +0000
-Message-ID: <80934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pynvim: use msgpack 1.0.0
+Date: Mon, 24 Feb 2020 07:49:13 +0000
+Message-ID: <80934.patch.fe719d023c41@nixpkgs.nixlore.dev>
+In-Reply-To: <80934@nixpkgs.nixlore.dev>
+References: <80934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80934/commits/fe719d023c41b9d87bcbb1a03b1bbacdeed5d944
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Needed by vimPlugins.deoplete.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Updating the default version currently breaks a number of other
+packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80934
-base-commit: 3a0da440a354c36f7bbca6d7399b0737cd675637
+ .../python-modules/msgpack/1.0.0.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++-
+ 2 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/msgpack/1.0.0.nix
+
+diff --git a/pkgs/development/python-modules/msgpack/1.0.0.nix b/pkgs/development/python-modules/msgpack/1.0.0.nix
+new file mode 100644
+index 000000000000..8095c151da7c
+--- /dev/null
++++ b/pkgs/development/python-modules/msgpack/1.0.0.nix
+@@ -0,0 +1,28 @@
++{ buildPythonPackage
++, fetchPypi
++, pytest
++, lib
++}:
++
++buildPythonPackage rec {
++  pname = "msgpack";
++  version = "1.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1h5mxh84rcw04dvxy1qbfn2hisavfqgilh9k09rgyjhd936dad4m";
++  };
++
++  checkPhase = ''
++    py.test
++  '';
++
++  checkInputs = [ pytest ];
++
++  meta = {
++    homepage = https://github.com/msgpack/msgpack-python;
++    description = "MessagePack serializer implementation for Python";
++    license = lib.licenses.asl20;
++    # maintainers =  ?? ;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3b5e60ae9607..d9d31dea3020 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4346,6 +4346,8 @@ in {
+ 
+   msgpack = callPackage ../development/python-modules/msgpack {};
+ 
++  msgpack_1_0_0 = callPackage ../development/python-modules/msgpack/1.0.0.nix {};
++
+   msgpack-numpy = callPackage ../development/python-modules/msgpack-numpy {};
+ 
+   msrplib = callPackage ../development/python-modules/msrplib { };
+@@ -6468,7 +6470,9 @@ in {
+ 
+   trollius = callPackage ../development/python-modules/trollius {};
+ 
+-  pynvim = callPackage ../development/python-modules/pynvim {};
++  pynvim = callPackage ../development/python-modules/pynvim {
++    msgpack = self.msgpack_1_0_0;
++  };
+ 
+   typogrify = callPackage ../development/python-modules/typogrify { };
+ 
