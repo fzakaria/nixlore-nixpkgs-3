@@ -1,31 +1,53 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] umoci: 0.4.4 -> 0.4.5
-Date: Mon, 24 Feb 2020 20:55:43 +0000
-Message-ID: <80980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umoci: 0.4.4 -> 0.4.5
+Date: Mon, 24 Feb 2020 20:55:44 +0000
+Message-ID: <80980.patch.4ddbe3f26302@nixpkgs.nixlore.dev>
+In-Reply-To: <80980@nixpkgs.nixlore.dev>
+References: <80980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80980/commits/4ddbe3f2630220bbf97680bb5ddcf7f426e4d4d0
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/80980
-base-commit: 9237dc588e6c7c0d8166c00d7d551926ac7c288d
+ .../virtualization/umoci/default.nix             | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/umoci/default.nix b/pkgs/applications/virtualization/umoci/default.nix
+index 245bb841af63..f07bb0fc164e 100644
+--- a/pkgs/applications/virtualization/umoci/default.nix
++++ b/pkgs/applications/virtualization/umoci/default.nix
+@@ -1,21 +1,23 @@
+-{ stdenv, fetchFromGitHub, buildGoPackage }:
++{ lib, fetchFromGitHub, buildGoPackage }:
+ 
+ buildGoPackage rec {
+   pname = "umoci";
+-  version = "0.4.4";
+-
+-  goPackagePath = "github.com/openSUSE/umoci";
++  version = "0.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "openSUSE";
+     repo = "umoci";
+     rev = "v${version}";
+-    sha256 = "1mmk9y6xk0qk5rgysmm7x16b025zzwa2sd13jd32drd48scai2dw";
++    sha256 = "1gzj4nnys73wajdwjn5jsskvnhzh8s2vmyl76ax8drpvw19bd5g3";
+   };
+ 
+-  meta = with stdenv.lib; {
++  goPackagePath = "github.com/openSUSE/umoci";
++
++  buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
++
++  meta = with lib; {
+     description = "umoci modifies Open Container images";
+-    homepage = https://umo.ci;
++    homepage = "https://umo.ci";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ zokrezyl ];
+     platforms = platforms.linux;
