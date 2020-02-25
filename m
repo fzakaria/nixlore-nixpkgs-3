@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl_433: 19.08 -> 20.02
-Date: Tue, 25 Feb 2020 22:58:55 +0000
-Message-ID: <80709.merged.1582671535@nixpkgs.nixlore.dev>
-In-Reply-To: <80709@nixpkgs.nixlore.dev>
-References: <80709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vde2: fix build with latest openssl
+Date: Tue, 25 Feb 2020 23:11:18 +0000
+Message-ID: <80986.c591125168@nixpkgs.nixlore.dev>
+In-Reply-To: <80986@nixpkgs.nixlore.dev>
+References: <80986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80709
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80986#issuecomment-591125168
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26277c18fbe259b7480455350f284b6571ed61ed.
+backported to 20.03 in 1a450f03c950e618c47ab8908ab32f02e14c3004, c5e6fbd20399873ad7689840d88175d564b06724.
