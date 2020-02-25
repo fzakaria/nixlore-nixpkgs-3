@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: 0.23.19 -> 0.23.20
-Date: Tue, 25 Feb 2020 18:22:52 +0000
-Message-ID: <80698.c590995833@nixpkgs.nixlore.dev>
-In-Reply-To: <80698@nixpkgs.nixlore.dev>
-References: <80698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] pythonPackages.fipy: 3.3 -> 3.4.1
+Date: Tue, 25 Feb 2020 18:28:04 +0000
+Message-ID: <81041.c590998247@nixpkgs.nixlore.dev>
+In-Reply-To: <81041@nixpkgs.nixlore.dev>
+References: <81041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80698#issuecomment-590995833
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81041#issuecomment-590998247
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nix-review pr 81041` [1](https://github.com/Mic92/nix-review)
 
-https://discourse.nixos.org/t/flatpak-error-the-name-org-freedesktop-accounts-was-not-provided-by-any-service-file/6000/10
+  3 package were built:
+- python27Packages.fipy
+  - python37Packages.fipy
+  - python38Packages.fipy
