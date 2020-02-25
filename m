@@ -1,20 +1,27 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] pythonPackages.sfepy: 2019.2 -> 2019.4
-Date: Tue, 25 Feb 2020 18:46:56 +0000
-Message-ID: <81043.c591006933@nixpkgs.nixlore.dev>
-In-Reply-To: <81043@nixpkgs.nixlore.dev>
-References: <81043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.MozillaCA: replace outdated cacert.pem with pkgs.cacert
+Date: Tue, 25 Feb 2020 18:53:36 +0000
+Message-ID: <80991.rc384058453@nixpkgs.nixlore.dev>
+In-Reply-To: <80991.patch.243b4cd69ed1@nixpkgs.nixlore.dev>
+References: <80991@nixpkgs.nixlore.dev> <80991.patch.243b4cd69ed1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81043#issuecomment-591006933
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80991#discussion_r384058453
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 81043` [1](https://github.com/Mic92/nix-review)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -13120,6 +13120,16 @@ let
+> [...]
+> +    buildInputs = [ pkgs.cacert ];
+> +
+> +    postPatch = ''
+> +      rm lib/Mozilla/CA/cacert.pem
+> +      rmdir lib/Mozilla/CA
+> +      substituteInPlace lib/Mozilla/CA.pm \
+> +        --replace 'return $file;' 'return "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";';
+> +    '';
 
-  3 package were built:
-- python27Packages.sfepy
-  - python37Packages.sfepy
-  - python38Packages.sfepy
+I am not sure what you are mean by `canonicalized`. @conferno solution looks ok to me.
