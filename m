@@ -1,54 +1,41 @@
-From: "Brett Lyons" <blyons@fastmail.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "vimPlugins.notational-fzf-vim: init at 2019-12-03"
-Date: Tue, 25 Feb 2020 20:56:31 +0000
-Message-ID: <81054.patch.d47dbc41073b@nixpkgs.nixlore.dev>
-In-Reply-To: <81054@nixpkgs.nixlore.dev>
-References: <81054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] python37Packages.starlette: 0.13 -> 0.12.9
+Date: Tue, 25 Feb 2020 20:59:19 +0000
+Message-ID: <81055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81054/commits/d47dbc41073b4e403cd87c4e9f17662ba3eb3981
-X-GitHub-Login: brettlyons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81055
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0eb33b0485b6a681aebdc99ce3c169c6faac1158.
----
- pkgs/misc/vim-plugins/generated.nix    | 11 -----------
- pkgs/misc/vim-plugins/vim-plugin-names |  1 -
- 2 files changed, 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3c5e76e2a4af..9b2ca0617249 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2157,17 +2157,6 @@ let
-     };
-   };
- 
--  notational-fzf-vim = buildVimPluginFrom2Nix {
--    pname = "notational-fzf-vim";
--    version = "2019-12-03";
--    src = fetchFromGitHub {
--      owner = "alok";
--      repo = "notational-fzf-vim";
--      rev = "16ea3477c8dbf3167f15246a29bd1d1fcc18c914";
--      sha256 = "1j1nfb297rqmg2h96hx4bmgxq55z179fh4f1ak79d6v815mr72bi";
--    };
--  };
--
-   NrrwRgn = buildVimPluginFrom2Nix {
-     pname = "NrrwRgn";
-     version = "2019-12-12";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index af06e12ab6bc..8ca094b6319c 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -4,7 +4,6 @@ airblade/vim-rooter
- ajh17/Spacegray.vim
- aklt/plantuml-syntax
- albfan/nerdtree-git-plugin
--alok/notational-fzf-vim
- altercation/vim-colors-solarized
- alvan/vim-closetag
- alx741/vim-hindent
+ - Revert Starlette to 0.12.9 as Fastapi requires that specific
+   version of Starlette. Fastapi is Starlette's only dependent.
+
+ - Use fetchurl in place of fetchPypi as fetchurl gets all of the
+   Starlette test suite, (fetchPypi fails to get any starlette tests)
+
+This changes fixes [Starlette fails](https://hydra.nixos.org/eval/1572384?filter=starlette&compare=1572343&full=#tabs-still-fail) and [Fastapi fails](https://hydra.nixos.org/eval/1572384?filter=fastapi&compare=1572343&full=#tabs-still-fail)
+
+For ZHF: #80379
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81055
+base-commit: ae0222c27ed0f9b4c4560c964aa4b16649aec2b5
