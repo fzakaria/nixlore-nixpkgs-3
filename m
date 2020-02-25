@@ -1,31 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.flask-babelex: 0.9.3 -> 0.9.4
-Date: Tue, 25 Feb 2020 08:07:45 +0000
-Message-ID: <80942.r363935025@nixpkgs.nixlore.dev>
-In-Reply-To: <80942@nixpkgs.nixlore.dev>
-References: <80942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.telethon: 1.10.10 -> 1.11.2
+Date: Tue, 25 Feb 2020 08:12:47 +0000
+Message-ID: <80971.r363937492@nixpkgs.nixlore.dev>
+In-Reply-To: <80971@nixpkgs.nixlore.dev>
+References: <80971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80942#pullrequestreview-363935025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80971#pullrequestreview-363937492
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+mautrix-telegram fails after this
 
-failure broken on master
 ```
-[9 built (1 failed), 19 copied (5.4 MiB), 1.1 MiB DL]
-error: build of '/nix/store/jkq2nb30i32gc9ank7z3yn290630ipcy-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/80942
+error: build of '/nix/store/p8qpl2qwxhw8c5v01alix5migvriyhqx-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/80971
 1 package failed to build:
-python38Packages.apache-airflow
+mautrix-telegram
 
-8 package built:
-apache-airflow buku python27Packages.flask-admin python27Packages.flask-babelex python37Packages.flask-admin python37Packages.flask-babelex python38Packages.flask-admin python38Packages.flask-babelex
+2 package built:
+python37Packages.telethon python38Packages.telethon
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
