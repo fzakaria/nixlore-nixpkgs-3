@@ -1,75 +1,32 @@
-From: "Brian Leung" <leungbk@mailfence.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] emacsPackages.apheleia: init at 2021-05-23
-Date: Tue, 25 Feb 2020 22:23:08 +0000
-Message-ID: <81061.patch.cf88d436dc2a@nixpkgs.nixlore.dev>
-In-Reply-To: <81061@nixpkgs.nixlore.dev>
-References: <81061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.hibernate-status: init at 1.5
+Date: Tue, 25 Feb 2020 22:29:59 +0000
+Message-ID: <81062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81061/commits/cf88d436dc2a511700c955008ab6a0c608351d17
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81062
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/apheleia/default.nix | 36 +++++++++++++++++++
- .../emacs/elisp-packages/manual-packages.nix  |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
+###### Motivation for this change
+Add gnome extension `hibernate-status` button
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
-new file mode 100644
-index 000000000000..658a18c05867
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, emacs, lib }:
-+
-+stdenv.mkDerivation {
-+  pname = "apheleia";
-+  version = "2021-05-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "raxod502";
-+    repo = "apheleia";
-+    rev = "f865c165dac606187a66b2b25a57d5099b452120";
-+    sha256 = "sha256-n37jJsNOGhSjUtQysG3NVIjjayhbOa52iTXBc8SyKXE=";
-+  };
-+
-+  buildInputs = [ emacs ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    emacs -L . --batch -f batch-byte-compile *.el
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -d $out/share/emacs/site-lisp
-+    install *.el *.elc $out/share/emacs/site-lisp
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Reformat buffer stably";
-+    homepage = "https://github.com/raxod502/apheleia";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ leungbk ];
-+    platforms = emacs.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 0b54dcca1993..f862a1ae8a54 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -65,6 +65,8 @@
-     };
-   };
- 
-+  apheleia = callPackage ./apheleia {};
-+
-   emacspeak = callPackage ./emacspeak {};
- 
-   ess-R-object-popup =
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81062
+base-commit: 88f8631de55681651954d5203f8b21671a7a1462
