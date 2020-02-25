@@ -1,38 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bump discord-{ptb,canary}
-Date: Tue, 25 Feb 2020 20:01:33 +0000
-Message-ID: <81050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] discord-ptb: 0.0.16 -> 0.0.18
+Date: Tue, 25 Feb 2020 20:01:34 +0000
+Message-ID: <81050.patch.72921d0f3811@nixpkgs.nixlore.dev>
+In-Reply-To: <81050@nixpkgs.nixlore.dev>
+References: <81050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81050/commits/72921d0f38118e07bc53c77bb1c8920d1d5097ab
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-follow up to https://github.com/NixOS/nixpkgs/pull/81044
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/81050
-2 package built:
-discord-canary discord-ptb
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81050
-base-commit: 3ec9925f2187fc1d1bb9a6c0e15306ccf5b7261c
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 7e753049da5c..48f4eb49b1d7 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -17,10 +17,10 @@ in {
+     pname = "discord-ptb";
+     binaryName = "DiscordPTB";
+     desktopName = "Discord PTB";
+-    version = "0.0.16";
++    version = "0.0.18";
+     src = fetchurl {
+       url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-      sha256 = "1ia94xvzygim9rx1sjnnss518ggw0i20mhp9pby33q70ha35n0aq";
++      sha256 = "1v9xph7shpmabwysbc08qqlkydzgsir8rwarrjf01xmpcpyia17g";
+     };
+   };
+   canary = callPackage ./base.nix rec {
