@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F10.ocaml:_4.10.0+r?= =?utf-8?q?c2_=E2=86=92_4.10.0?=
-Date: Tue, 25 Feb 2020 20:41:10 +0000
-Message-ID: <81009.c591058320@nixpkgs.nixlore.dev>
-In-Reply-To: <81009@nixpkgs.nixlore.dev>
-References: <81009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipykernel: fix build on darwin
+Date: Tue, 25 Feb 2020 20:43:15 +0000
+Message-ID: <80940.r364433748@nixpkgs.nixlore.dev>
+In-Reply-To: <80940@nixpkgs.nixlore.dev>
+References: <80940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81009#issuecomment-591058320
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80940#pullrequestreview-364433748
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages_latest.utop
+the 2 commits should probably be squashed
+
+nixpkgs doesn't have a python3.4 interpreter, so the disable change is largely a "noop"
