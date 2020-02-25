@@ -1,40 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kraem" <ebrin.ronnie@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] discord: 0.0.9 -> 0.0.10
-Date: Tue, 25 Feb 2020 20:54:13 +0000
-Message-ID: <81052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] discord: 0.0.9 -> 0.0.10
+Date: Tue, 25 Feb 2020 20:54:14 +0000
+Message-ID: <81052.patch.7a20cc894574@nixpkgs.nixlore.dev>
+In-Reply-To: <81052@nixpkgs.nixlore.dev>
+References: <81052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81052/commits/7a20cc8945748319c5d63f1c7e48921d8bb45cc7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport of #81050 #81044
-
-essentially app is unusable (on NixOS) unless the latest version is used
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[7 built, 120 copied (376.6 MiB), 80.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/81052
-3 package built:
-discord discord-canary discord-ptb
-```
-
+(cherry picked from commit 3ec9925f2187fc1d1bb9a6c0e15306ccf5b7261c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81052
-base-commit: ae0222c27ed0f9b4c4560c964aa4b16649aec2b5
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 70b36c663873..7e753049da5c 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -7,10 +7,10 @@ in {
+     pname = "discord";
+     binaryName = "Discord";
+     desktopName = "Discord";
+-    version = "0.0.9";
++    version = "0.0.10";
+     src = fetchurl {
+       url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-      sha256 = "1i0f8id10rh2fx381hx151qckvvh8hbznfsfav8w0dfbd1bransf";
++      sha256 = "0kx92i8naqr3algmyy3wyzbh8146z7gigxwf1nbpg1gl16wlplaq";
+     };
+   };
+   ptb = callPackage ./base.nix rec {
