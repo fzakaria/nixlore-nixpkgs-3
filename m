@@ -1,79 +1,92 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] netpbm: add updateScript
-Date: Tue, 25 Feb 2020 22:38:46 +0000
-Message-ID: <81063.patch.b19ce7cfe90d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] netpbm: Clean up
+Date: Tue, 25 Feb 2020 22:38:47 +0000
+Message-ID: <81063.patch.8ea075bcb9b9@nixpkgs.nixlore.dev>
 In-Reply-To: <81063@nixpkgs.nixlore.dev>
 References: <81063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81063/commits/b19ce7cfe90d984e0d230b967fbbb80a112a204f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81063/commits/8ea075bcb9b959f48fa0100bc94cae17713b31ea
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* Format with nixpkgs-fmt
+* Move build tools to nativeBuildInputs
+* Clarify license
 ---
- pkgs/tools/graphics/netpbm/default.nix |  2 ++
- pkgs/tools/graphics/netpbm/update.sh   | 40 ++++++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100755 pkgs/tools/graphics/netpbm/update.sh
+ pkgs/tools/graphics/netpbm/default.nix | 41 ++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index b67e71c0fdf0..903c6336bcda 100644
+index 903c6336bcda..b5a46f22533d 100644
 --- a/pkgs/tools/graphics/netpbm/default.nix
 +++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -61,6 +61,8 @@ stdenv.mkDerivation {
-     done
+@@ -1,6 +1,18 @@
+-{ lib, stdenv, fetchsvn, pkgconfig, libjpeg, libpng, flex, zlib, perl, libxml2
+-, makeWrapper, libtiff
+-, enableX11 ? false, libX11 }:
++{ lib
++, stdenv
++, fetchsvn
++, pkgconfig
++, libjpeg
++, libpng
++, flex
++, zlib
++, perl
++, libxml2
++, makeWrapper
++, libtiff
++, enableX11 ? false
++, libX11
++}:
+ 
+ stdenv.mkDerivation {
+   # Determine version and revision from:
+@@ -18,9 +30,20 @@ stdenv.mkDerivation {
+       --replace '"-dSAFER"' '"-dPARANOIDSAFER"'
    '';
  
-+  passthru.updateScript = ./update.sh;
+-  buildInputs =
+-    [ pkgconfig flex zlib perl libpng libjpeg libxml2 makeWrapper libtiff ]
+-    ++ lib.optional enableX11 libX11;
++  nativeBuildInputs = [
++    pkgconfig
++    flex
++    makeWrapper
++  ];
 +
++  buildInputs = [
++    zlib
++    perl
++    libpng
++    libjpeg
++    libxml2
++    libtiff
++  ] ++ lib.optional enableX11 libX11;
+ 
+   configurePhase = ''
+     cp config.mk.in config.mk
+@@ -30,7 +53,7 @@ stdenv.mkDerivation {
+         --replace "TIFFHDR_DIR =" "TIFFHDR_DIR = ${libtiff.dev}/include" \
+         --replace "JPEGLIB = NONE" "JPEGLIB = ${libjpeg.out}/lib/libjpeg.so" \
+         --replace "JPEGHDR_DIR =" "JPEGHDR_DIR = ${libjpeg.dev}/include"
+-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     echo "LDSHLIB=-dynamiclib -install_name $out/lib/libnetpbm.\$(MAJ).dylib" >> config.mk
+     echo "NETPBMLIBTYPE = dylib" >> config.mk
+     echo "NETPBMLIBSUFFIX = dylib" >> config.mk
+@@ -64,9 +87,9 @@ stdenv.mkDerivation {
+   passthru.updateScript = ./update.sh;
+ 
    meta = {
-     homepage = http://netpbm.sourceforge.net/;
+-    homepage = http://netpbm.sourceforge.net/;
++    homepage = "http://netpbm.sourceforge.net/";
      description = "Toolkit for manipulation of graphic images";
-diff --git a/pkgs/tools/graphics/netpbm/update.sh b/pkgs/tools/graphics/netpbm/update.sh
-new file mode 100755
-index 000000000000..670e872e951d
---- /dev/null
-+++ b/pkgs/tools/graphics/netpbm/update.sh
-@@ -0,0 +1,40 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -p bash -p subversion -p common-updater-scripts -i bash
-+
-+die() {
-+    echo "error: $1" >&2
-+    exit 1
-+}
-+
-+attr=netpbm
-+svnRoot=https://svn.code.sf.net/p/netpbm/code/advanced
-+
-+oldRev=$(nix-instantiate --eval -E "with import ./. {}; $attr.src.rev" | tr -d '"')
-+if [[ -z "$oldRev" ]]; then
-+    die "Could not extract old revision."
-+fi
-+
-+latestRev=$(svn info --show-item "last-changed-revision" "$svnRoot")
-+if [[ -z "$latestRev" ]]; then
-+    die "Could not find out last changed revision."
-+fi
-+
-+versionInfo=$(svn cat -r "$latestRev" "$svnRoot/version.mk")
-+if [[ -z "$versionInfo" ]]; then
-+    die "Could not get version info."
-+fi
-+
-+nixFile=$(nix-instantiate --eval --strict -A "$attr.meta.position" | sed -re 's/^"(.*):[0-9]+"$/\1/')
-+if [[ ! -f "$nixFile" ]]; then
-+    die "Could not evaluate '$attr.meta.position' to locate the .nix file!"
-+fi
-+
-+# h remembers if we found the pattern; on the last line, if a pattern was previously found, we exit with 1
-+# https://stackoverflow.com/a/12145797/160386
-+sed -i "$nixFile" -re '/(\brev\b\s*=\s*)"'"$oldRev"'"/{ s||\1"'"$latestRev"'"|; h }; ${x; /./{x; q1}; x}' && die "Unable to update revision."
-+
-+majorRelease=$(grep --perl-regex --only-matching 'NETPBM_MAJOR_RELEASE = \K.+' <<< "$versionInfo")
-+minorRelease=$(grep --perl-regex --only-matching 'NETPBM_MINOR_RELEASE = \K.+' <<< "$versionInfo")
-+pointRelease=$(grep --perl-regex --only-matching 'NETPBM_POINT_RELEASE = \K.+' <<< "$versionInfo")
-+
-+update-source-version "$attr" "$majorRelease.$minorRelease.$pointRelease"
+-    license = "GPL,free";
++    license = lib.licenses.free; # http://netpbm.svn.code.sourceforge.net/p/netpbm/code/trunk/doc/copyright_summary
+     platforms = with stdenv.lib.platforms; linux ++ darwin;
+   };
+ }
