@@ -1,21 +1,28 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Application Migration to fetchCargoTarball Implementation
-Date: Tue, 25 Feb 2020 04:56:30 +0000
-Message-ID: <79975.c590683466@nixpkgs.nixlore.dev>
-In-Reply-To: <79975@nixpkgs.nixlore.dev>
-References: <79975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liberfa: init at 1.7.0
+Date: Tue, 25 Feb 2020 06:30:02 +0000
+Message-ID: <79842.rc383681187@nixpkgs.nixlore.dev>
+In-Reply-To: <79842.patch.b621677c8828@nixpkgs.nixlore.dev>
+References: <79842@nixpkgs.nixlore.dev> <79842.patch.b621677c8828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-590683466
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r383681187
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing `legacyCargoFetcher` and updating the `cargoSha256` for `pkgs/development/tools/parinfer-rust/default.nix` behaved weirdly.  On NixOS, it built successfully, but the same commit on MacOS  complained that the same hash is incorrect and tells me to enter all 1s to recompute it.  
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4520,6 +4520,11 @@
+>      github = "minijackson";
+>      name = "Rémi Nicole";
+>    };
+> +  mir06 = {
+> +    email = "armin.leuprecht@uni-graz.at";
+> +    githup = "mir06";
 
-When I do so, it suggests the hash I tried in the first place.  When I added the hash back, it built.  After it successfully built, I seem to be able to use it from the nix store without issues?
+```suggestion
+    github = "mir06";
+```
 
-Is it possible there's something nondeterministic here?
-
-See #81005
+And please add there your github ID - it's available here - https://caius.github.io/github_id/
