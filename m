@@ -1,33 +1,83 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platforms: add bigEndian and littleEndian
-Date: Tue, 25 Feb 2020 11:11:57 +0000
-Message-ID: <81014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platforms: add bigEndian and littleEndian
+Date: Tue, 25 Feb 2020 11:11:58 +0000
+Message-ID: <81014.patch.4fc8c5098d28@nixpkgs.nixlore.dev>
+In-Reply-To: <81014@nixpkgs.nixlore.dev>
+References: <81014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81014/commits/4fc8c5098d28aa8980fe7f581121ddf731fdd901
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This would be useful for #80611 and #80612. The website for those programs advertises compatibility with little-endian systems only, and doing the system filtering in the package would be a bit ugly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81014
-base-commit: fcf1df1ceba9700a3dcad6501ec84678f61bf824
+ lib/systems/doubles.nix | 53 ++++++++++++++++++++++-------------------
+ 1 file changed, 28 insertions(+), 25 deletions(-)
+
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index fb7d722e737e..517a7296afd2 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -50,32 +50,35 @@ in {
+ 
+   none = [];
+ 
+-  arm     = filterDoubles predicates.isAarch32;
+-  aarch64 = filterDoubles predicates.isAarch64;
+-  x86     = filterDoubles predicates.isx86;
+-  i686    = filterDoubles predicates.isi686;
+-  x86_64  = filterDoubles predicates.isx86_64;
+-  mips    = filterDoubles predicates.isMips;
+-  riscv   = filterDoubles predicates.isRiscV;
+-  vc4     = filterDoubles predicates.isVc4;
+-  js      = filterDoubles predicates.isJavaScript;
+-
+-  cygwin  = filterDoubles predicates.isCygwin;
+-  darwin  = filterDoubles predicates.isDarwin;
+-  freebsd = filterDoubles predicates.isFreeBSD;
++  arm           = filterDoubles predicates.isAarch32;
++  aarch64       = filterDoubles predicates.isAarch64;
++  x86           = filterDoubles predicates.isx86;
++  i686          = filterDoubles predicates.isi686;
++  x86_64        = filterDoubles predicates.isx86_64;
++  mips          = filterDoubles predicates.isMips;
++  riscv         = filterDoubles predicates.isRiscV;
++  vc4           = filterDoubles predicates.isVc4;
++  js            = filterDoubles predicates.isJavaScript;
++
++  bigEndian     = filterDoubles predicates.isBigEndian;
++  littleEndian  = filterDoubles predicates.isLittleEndian;
++
++  cygwin        = filterDoubles predicates.isCygwin;
++  darwin        = filterDoubles predicates.isDarwin;
++  freebsd       = filterDoubles predicates.isFreeBSD;
+   # Should be better, but MinGW is unclear.
+-  gnu     = filterDoubles (matchAttrs { kernel = parse.kernels.linux; abi = parse.abis.gnu; }) ++ filterDoubles (matchAttrs { kernel = parse.kernels.linux; abi = parse.abis.gnueabi; }) ++ filterDoubles (matchAttrs { kernel = parse.kernels.linux; abi = parse.abis.gnueabihf; });
+-  illumos = filterDoubles predicates.isSunOS;
+-  linux   = filterDoubles predicates.isLinux;
+-  netbsd  = filterDoubles predicates.isNetBSD;
+-  openbsd = filterDoubles predicates.isOpenBSD;
+-  unix    = filterDoubles predicates.isUnix;
+-  wasi    = filterDoubles predicates.isWasi;
+-  redox   = filterDoubles predicates.isRedox;
+-  windows = filterDoubles predicates.isWindows;
+-  genode  = filterDoubles predicates.isGenode;
+-
+-  embedded = filterDoubles predicates.isNone;
++  gnu           = filterDoubles (matchAttrs { kernel = parse.kernels.linux; abi = parse.abis.gnu; }) ++ filterDoubles (matchAttrs { kernel = parse.kernels.linux; abi = parse.abis.gnueabi; }) ++ filterDoubles (matchAttrs { kernel = parse.kernels.linux; abi = parse.abis.gnueabihf; });
++  illumos       = filterDoubles predicates.isSunOS;
++  linux         = filterDoubles predicates.isLinux;
++  netbsd        = filterDoubles predicates.isNetBSD;
++  openbsd       = filterDoubles predicates.isOpenBSD;
++  unix          = filterDoubles predicates.isUnix;
++  wasi          = filterDoubles predicates.isWasi;
++  redox         = filterDoubles predicates.isRedox;
++  windows       = filterDoubles predicates.isWindows;
++  genode        = filterDoubles predicates.isGenode;
++
++  embedded      = filterDoubles predicates.isNone;
+ 
+   mesaPlatforms = ["i686-linux" "x86_64-linux" "x86_64-darwin" "armv5tel-linux" "armv6l-linux" "armv7l-linux" "armv7a-linux" "aarch64-linux" "powerpc64le-linux"];
+ }
