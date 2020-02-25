@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_gnupg: init at 0.1
-Date: Tue, 25 Feb 2020 17:41:09 +0000
-Message-ID: <78143.c590983586@nixpkgs.nixlore.dev>
-In-Reply-To: <78143@nixpkgs.nixlore.dev>
-References: <78143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mc: 4.8.23 -> 4.8.24
+Date: Tue, 25 Feb 2020 19:16:17 +0000
+Message-ID: <78172.c591020730@nixpkgs.nixlore.dev>
+In-Reply-To: <78172@nixpkgs.nixlore.dev>
+References: <78172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78143#issuecomment-590983586
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78172#issuecomment-591020730
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution @vxid, one more thing I noticed now: Please change the name of the PR to reflect the commit message + usually most of the times it's `init` not `Init` (lowercase).
+cc @Mic92
