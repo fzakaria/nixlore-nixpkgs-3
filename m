@@ -1,41 +1,61 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "Daniel Wheeler" <daniel.wheeler2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] python37Packages.starlette: 0.13 -> 0.12.9
-Date: Tue, 25 Feb 2020 20:59:19 +0000
-Message-ID: <81055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.starlette: 0.13 -> 0.12.9
+Date: Tue, 25 Feb 2020 20:59:20 +0000
+Message-ID: <81055.patch.1ab46072f6de@nixpkgs.nixlore.dev>
+In-Reply-To: <81055@nixpkgs.nixlore.dev>
+References: <81055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81055/commits/1ab46072f6decad992bdf52845d43bde84cac239
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
  - Revert Starlette to 0.12.9 as Fastapi requires that specific
-   version of Starlette. Fastapi is Starlette's only dependent.
+   version 16of Starlette. Fastapi is Starlette's only dependent.
 
- - Use fetchurl in place of fetchPypi as fetchurl gets all of the
-   Starlette test suite, (fetchPypi fails to get any starlette tests)
-
-This changes fixes [Starlette fails](https://hydra.nixos.org/eval/1572384?filter=starlette&compare=1572343&full=#tabs-still-fail) and [Fastapi fails](https://hydra.nixos.org/eval/1572384?filter=fastapi&compare=1572343&full=#tabs-still-fail)
-
-For ZHF: #80379
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ - Use fetchurl in place of fetchPypi as fetchurl gets all the
+   Starlette test suite.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81055
-base-commit: ae0222c27ed0f9b4c4560c964aa4b16649aec2b5
+ pkgs/development/python-modules/starlette/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index a2170db1bd48..aec61895d939 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , buildPythonPackage
+-, fetchPypi
++, fetchurl
+ , aiofiles
+ , graphene
+ , itsdangerous
+@@ -20,12 +20,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "starlette";
+-  version = "0.13.0";
++  version = "0.12.9";
+   disabled = isPy27;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "6bd414152d40d000ccbf6aa40ed89718b40868366a0f69fb83034f416303acef";
++  src = fetchurl {
++    url = "https://github.com/encode/starlette/archive/${version}.tar.gz";
++    sha256 = "0d3g44hajqmjlr46mf527algqf6a5zh7k7dssl6hwzqm71qr09jp";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -44,6 +44,7 @@ buildPythonPackage rec {
+   checkInputs = [
+     pytest
+     aiosqlite
++    graphene
+   ];
+ 
+   checkPhase = ''
