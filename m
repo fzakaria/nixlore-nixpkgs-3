@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 10:48:59 +0000
-Message-ID: <80931.rc383801917@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.patch.25300d75be23@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.patch.25300d75be23@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 10:50:51 +0000
+Message-ID: <80931.rc383802966@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.rc383801917@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.rc383801917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383801917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383802966
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = "install -Dm755 smartdns $out/bin/smartdns";
 
-`installPhase` should start with `runHook preInstall` and end with `runHook postInstall`.
+Could you also install the service file? Will need to be patched similarly to https://git.archlinux.org/svntogit/community.git/tree/trunk/systemd.patch?h=packages/smartdns
