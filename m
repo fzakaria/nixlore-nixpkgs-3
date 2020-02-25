@@ -1,29 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thinkpad-scripts: init at 4.12.0
-Date: Tue, 25 Feb 2020 08:25:13 +0000
-Message-ID: <81007.rc383720874@nixpkgs.nixlore.dev>
-In-Reply-To: <81007.patch.9ab5fbfb9650@nixpkgs.nixlore.dev>
-References: <81007@nixpkgs.nixlore.dev> <81007.patch.9ab5fbfb9650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keycloak: init 9.0.0
+Date: Tue, 25 Feb 2020 08:36:58 +0000
+Message-ID: <80897.rc383726531@nixpkgs.nixlore.dev>
+In-Reply-To: <80897.patch.3b9ae13d7718@nixpkgs.nixlore.dev>
+References: <80897@nixpkgs.nixlore.dev> <80897.patch.3b9ae13d7718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81007#discussion_r383720874
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80897#discussion_r383726531
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/thinkpad-scripts/default.nix b/pkgs/tools/misc/thinkpad-scripts/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  makeFlags = [
-> +    "DESTDIR=$(out)"
-> +    "SPHINXBUILD=${python3Packages.sphinx}/bin/sphinx-build"
-> +    "SHELL=${bash}/bin/bash"
-> +  ];
-> +
-> +  buildInputs = with python3Packages; [ sphinx ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15349,6 +15349,8 @@ in
+>  
+>    jetty = callPackage ../servers/http/jetty { };
+>  
+> +  keycloak = callPackage ../servers/keycloak {};
 
 ```suggestion
-  nativeBuildInputs = with python3Packages; [ sphinx ];
+  keycloak = callPackage ../servers/keycloak { };
 ```
