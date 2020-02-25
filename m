@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ettercap: fix pango not finding hb.h from harfbuzz
-Date: Mon, 24 Feb 2020 20:57:17 +0000
-Message-ID: <75789.c590544766@nixpkgs.nixlore.dev>
-In-Reply-To: <75789@nixpkgs.nixlore.dev>
-References: <75789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swt: 4.5 -> 4.14
+Date: Tue, 25 Feb 2020 04:18:22 +0000
+Message-ID: <75609.c590675235@nixpkgs.nixlore.dev>
+In-Reply-To: <75609@nixpkgs.nixlore.dev>
+References: <75609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75789#issuecomment-590544766
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75609#issuecomment-590675235
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.03 in 834841cd1eb759159cb96cf392848737f23f6132
+I tested this with nix-review:
+
+```
+6 package built:
+areca azureus ipscan swt tuxguitar vuze
+```
+
+However this does not fix #76168 for me, and it does not seem like the swt package is used in any way by JDK or Eclipse.
