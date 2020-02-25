@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Lumpy, sambamba, and samblaster
-Date: Tue, 25 Feb 2020 06:22:58 +0000
-Message-ID: <75843.rc383679152@nixpkgs.nixlore.dev>
-In-Reply-To: <75843.rc383679047@nixpkgs.nixlore.dev>
-References: <75843@nixpkgs.nixlore.dev> <75843.rc383679047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cut-the-crap: init at 1.0.0
+Date: Tue, 25 Feb 2020 06:39:48 +0000
+Message-ID: <75794.rc383683915@nixpkgs.nixlore.dev>
+In-Reply-To: <75794.rc383024625@nixpkgs.nixlore.dev>
+References: <75794@nixpkgs.nixlore.dev> <75794.rc383024625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75843#discussion_r383679152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794#discussion_r383683915
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/sambamba/default.nix b/pkgs/applications/science/biology/sambamba/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/applications/video/cut-the-crap/default.nix b/pkgs/applications/video/cut-the-crap/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ which python3 dmd ldc ];
-> +  buildInputs = [ zlib ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp bin/sambamba-${version} $out/bin/sambamba
+> +}:
+> +(mkDerivation {
+> +  pname = "cut-the-crap";
+> +  version = "1.0.0";
+> +  src = fetchgit {
+> +    url = "https://github.com/jappeace/cut-the-crap";
+> +    sha256 = "1z4s0zan421q4722k32p0n33bsh7di1m6pbbdzqi7j87lfd9i7nk";
+> +    rev = "0ea8a0a0fd3e8d85f44337f13ef2445d22d1bf97";
 
-And also a `test` target..
+Maybe that's also automatically generated... I'll leave this review to someone else more familiar with Haskell :)
