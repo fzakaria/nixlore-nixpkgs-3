@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nncp: init at 5.3.3
-Date: Tue, 25 Feb 2020 13:16:25 +0000
-Message-ID: <75772.rc383870837@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 13:24:34 +0000
+Message-ID: <75772.rc383874991@nixpkgs.nixlore.dev>
 In-Reply-To: <75772.rc383028421@nixpkgs.nixlore.dev>
 References: <75772@nixpkgs.nixlore.dev> <75772.rc383028421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75772#discussion_r383870837
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75772#discussion_r383874991
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  makeFlags = [
 > +    "PREFIX=$$out"
 
-How did it fail? See https://nixos.org/nix/manual/#builtin-placeholder
+It works with placeholder. When removing the PREFIX line entirely, it fails with
+
+`mkdir: cannot create directory '/usr': Permission denied`
