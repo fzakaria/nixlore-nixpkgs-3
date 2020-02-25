@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: install shell completions
-Date: Tue, 25 Feb 2020 22:21:50 +0000
-Message-ID: <80948.merged.1582669310@nixpkgs.nixlore.dev>
-In-Reply-To: <80948@nixpkgs.nixlore.dev>
-References: <80948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python.pkgs.slackclient: 1.2.1 -> 2.5.0
+Date: Tue, 25 Feb 2020 22:24:41 +0000
+Message-ID: <80755.c591102505@nixpkgs.nixlore.dev>
+In-Reply-To: <80755@nixpkgs.nixlore.dev>
+References: <80755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80948
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80755#issuecomment-591102505
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88f8631de55681651954d5203f8b21671a7a1462.
+`slackclient` v2 support in `errbot` seems to be blocked on https://github.com/errbotio/errbot/pull/1367.
