@@ -1,22 +1,27 @@
-From: "ngerstle" <ngerstle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keycloak: init 9.0.0
-Date: Tue, 25 Feb 2020 19:54:01 +0000
-Message-ID: <80897.rc384091091@nixpkgs.nixlore.dev>
-In-Reply-To: <80897.rc383726531@nixpkgs.nixlore.dev>
-References: <80897@nixpkgs.nixlore.dev> <80897.rc383726531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.9 -> 0.0.10
+Date: Tue, 25 Feb 2020 19:54:52 +0000
+Message-ID: <81044.r364405103@nixpkgs.nixlore.dev>
+In-Reply-To: <81044@nixpkgs.nixlore.dev>
+References: <81044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80897#discussion_r384091091
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81044#pullrequestreview-364405103
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15349,6 +15349,8 @@ in
->  
->    jetty = callPackage ../servers/http/jetty { };
->  
-> +  keycloak = callPackage ../servers/keycloak {};
+Approved.
 
-fixed, thanks.
+diff LGTM
+app opens fine, and appears to work as intended
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/81044
+1 package built:
+discord
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
