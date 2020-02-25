@@ -1,17 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tensorflow: command line flags not recognized by Bazel 2.0
-Date: Mon, 24 Feb 2020 18:28:31 +0000
-Message-ID: <77771.c590479557@nixpkgs.nixlore.dev>
-In-Reply-To: <77771@nixpkgs.nixlore.dev>
-References: <77771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
+Date: Tue, 25 Feb 2020 02:28:49 +0000
+Message-ID: <77752.c590649989@nixpkgs.nixlore.dev>
+In-Reply-To: <77752@nixpkgs.nixlore.dev>
+References: <77752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77771#issuecomment-590479557
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-590649989
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branch has all of the necessary tensorflow and bazel patches applied:
-
-https://github.com/mjlbach/nixpkgs/tree/tensorflow_1_compat
+Bumped to 2020-02-25 and fix binary name.
