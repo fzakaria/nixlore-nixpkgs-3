@@ -1,27 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [ZHF] pythonPackages.reproject: fix tests
-Date: Tue, 25 Feb 2020 21:12:21 +0000
-Message-ID: <81037.rc384128674@nixpkgs.nixlore.dev>
-In-Reply-To: <81037.patch.dee42c2ab200@nixpkgs.nixlore.dev>
-References: <81037@nixpkgs.nixlore.dev> <81037.patch.dee42c2ab200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metastore: init at 1.1.2
+Date: Tue, 25 Feb 2020 21:15:16 +0000
+Message-ID: <80914.rc384130145@nixpkgs.nixlore.dev>
+In-Reply-To: <80914.patch.fca772a55171@nixpkgs.nixlore.dev>
+References: <80914@nixpkgs.nixlore.dev> <80914.patch.fca772a55171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81037#discussion_r384128674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80914#discussion_r384130145
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
-> @@ -24,6 +25,12 @@ buildPythonPackage rec {
->  
->    nativeBuildInputs = [ astropy-helpers cython ];
->  
-> +  # Fix tests
-> +  patches = [ (fetchpatch {
-> +    url = "https://github.com/astropy/reproject/pull/218.patch";
+> diff --git a/pkgs/os-specific/linux/metastore/default.nix b/pkgs/os-specific/linux/metastore/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, libbsd, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "1.1.2";
+> +  pname = "metastore";
 
-this url isn't stable, please use commit patch
+please add new line between pname and src.
 ```suggestion
-    url = "https://github.com/astropy/reproject/pull/218/commits/4661e075137424813ed77f1ebcbc251fee1b8467.patch";
+  pname = "metastore";
+
 ```
