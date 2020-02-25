@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coreboot-utils 4.11
-Date: Tue, 25 Feb 2020 17:51:29 +0000
-Message-ID: <79210.closed.1582653089@nixpkgs.nixlore.dev>
-In-Reply-To: <79210@nixpkgs.nixlore.dev>
-References: <79210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.7.1 -> 0.7.2
+Date: Tue, 25 Feb 2020 18:00:31 +0000
+Message-ID: <79224.c590987608@nixpkgs.nixlore.dev>
+In-Reply-To: <79224@nixpkgs.nixlore.dev>
+References: <79224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79224#issuecomment-590987608
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/81040.
