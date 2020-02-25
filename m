@@ -1,18 +1,19 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: found duplicate version of package
-Date: Tue, 18 Feb 2020 13:06:12 +0000
-Message-ID: <30742.c587450709@nixpkgs.nixlore.dev>
-In-Reply-To: <30742@nixpkgs.nixlore.dev>
-References: <30742@nixpkgs.nixlore.dev>
+Subject: Re: Problem using SWT with
+Date: Tue, 25 Feb 2020 04:06:54 +0000
+Message-ID: <30826.c590672944@nixpkgs.nixlore.dev>
+In-Reply-To: <30826@nixpkgs.nixlore.dev>
+References: <30826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30742#issuecomment-587450709
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30826#issuecomment-590672944
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unstable and/or master, and simply trying to build that expression suffices to create that error.
-
-Here is it wrapped in a shell script for your convenience:
-https://termbin.com/fo72
+To get the path for the current swt package:
+```
+$ java -Djava.library.path=$(nix-build --no-out-link "<nixpkgs>" -A swt)/lib/ -cp "target/openaudible-jar-with-dependencies.jar:$(nix-build --no-out-link "<nixpkgs>" -A swt)/jars/swt.jar" org.openaudible.desktop.Application
+```
+I'll close this, if this is still an issue please comment.
