@@ -1,41 +1,35 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] netpbm: Remove "CVE" patch
-Date: Tue, 25 Feb 2020 22:38:55 +0000
-Message-ID: <81063.patch.7566c09a0ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <81063@nixpkgs.nixlore.dev>
-References: <81063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] R: fix build on aarch64 by removing a failing test
+Date: Tue, 25 Feb 2020 22:40:27 +0000
+Message-ID: <81064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81063/commits/7566c09a0cccbf184846ee0d5e49973994d13b35
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81064
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CVE was patched upstream long ago.
+###### Motivation for this change
+Fix R on aarch64 in 20.03
 
-http://cve.circl.lu/cve/CVE-2005-2471
+###### Things done
+Backported changes from #80759
 
--dPARANOIDSAFER seems not to be supported any more.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://phabricator.wikimedia.org/T136402#2338482
-https://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=79a06b45e784e6839b2b2129cd2620ea606254e1
+cc  @NixOS/nixos-release-managers
+
 ---
- pkgs/tools/graphics/netpbm/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index 78c12e3b8dce..8f3a5ea274ec 100644
---- a/pkgs/tools/graphics/netpbm/default.nix
-+++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -28,10 +28,6 @@ stdenv.mkDerivation {
-   };
- 
-   postPatch = ''
--    # CVE-2005-2471, from Arch
--    substituteInPlace converter/other/pstopnm.c \
--      --replace '"-dSAFER"' '"-dPARANOIDSAFER"'
--
-     # Install libnetpbm.so symlink to correct destination
-     substituteInPlace lib/Makefile \
-       --replace '/sharedlink' '/lib'
+GitHub: https://github.com/NixOS/nixpkgs/pull/81064
+base-commit: ae0222c27ed0f9b4c4560c964aa4b16649aec2b5
