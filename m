@@ -1,24 +1,15 @@
-From: "mir06" <mir06@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liberfa: init at 1.7.0
-Date: Tue, 25 Feb 2020 08:30:42 +0000
-Message-ID: <79842.rc383723422@nixpkgs.nixlore.dev>
-In-Reply-To: <79842.rc383681187@nixpkgs.nixlore.dev>
-References: <79842@nixpkgs.nixlore.dev> <79842.rc383681187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: patch upstream issue #18
+Date: Tue, 25 Feb 2020 08:36:58 +0000
+Message-ID: <80014.merged.1582619818@nixpkgs.nixlore.dev>
+In-Reply-To: <80014@nixpkgs.nixlore.dev>
+References: <80014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79842#discussion_r383723422
-X-GitHub-Login: mir06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80014
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4520,6 +4520,11 @@
->      github = "minijackson";
->      name = "Rémi Nicole";
->    };
-> +  mir06 = {
-> +    email = "armin.leuprecht@uni-graz.at";
-> +    githup = "mir06";
-
-Oh another typo. Thx!
+Merged into master as d7c6c9a79366fa1075d3442adbc212d44bff1e92.
