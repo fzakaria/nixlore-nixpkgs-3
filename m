@@ -1,37 +1,53 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libgphoto2: 2.5.23 -> 2.5.24 (+ pythonPackages.gphoto2: 2.1.0 -> 2.2.1)
-Date: Tue, 25 Feb 2020 13:38:35 +0000
-Message-ID: <81021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgphoto2: 2.5.23 -> 2.5.24
+Date: Tue, 25 Feb 2020 13:38:36 +0000
+Message-ID: <81021.patch.7da64287e20c@nixpkgs.nixlore.dev>
+In-Reply-To: <81021@nixpkgs.nixlore.dev>
+References: <81021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81021/commits/7da64287e20c6ca63066041b201e8d53edf460fc
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update libgphoto2 and python binding.
-
-cc @jfrankenau
-
-This replaces #80945
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://github.com/gphoto/libgphoto2/releases/tag/v2.5.24 for
+release information
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81021
-base-commit: d1d4d90bd31d587e64ed550f9e82332ffc77d708
+ pkgs/development/libraries/libgphoto2/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
+index 6203b8c7b712..e79c16d8f065 100644
+--- a/pkgs/development/libraries/libgphoto2/default.nix
++++ b/pkgs/development/libraries/libgphoto2/default.nix
+@@ -6,8 +6,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "gphoto";
+     repo = "libgphoto2";
+-    rev = meta.tag;
+-    sha256 = "1sc2ycx11khf0qzp1cqxxx1qymv6bjfbkx3vvbwz6wnbyvsigxz2";
++    rev = "v${meta.version}";
++    sha256 = "00palr44p9z3j6dfyhncqi2rxmrxk8lb53814f0322njwbfkyxq6";
+   };
+ 
+   patches = [];
+@@ -26,15 +26,14 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = http://www.gphoto.org/proj/libgphoto2/;
++    homepage = "http://www.gphoto.org/proj/libgphoto2/";
+     description = "A library for accessing digital cameras";
+     longDescription = ''
+       This is the library backend for gphoto2. It contains the code for PTP,
+       MTP, and other vendor specific protocols for controlling and transferring data
+       from digital cameras.
+     '';
+-    version = "2.5.23";
+-    tag = "libgphoto2-2_5_23-release";
++    version = "2.5.24";
+     # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
+     license = stdenv.lib.licenses.lgpl21Plus;
+     platforms = with stdenv.lib.platforms; unix;
