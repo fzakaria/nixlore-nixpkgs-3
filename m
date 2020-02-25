@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 15:31:48 +0000
-Message-ID: <80931.rc383953745@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.rc383945723@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.rc383945723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinear: use absolute install name on Darwin
+Date: Tue, 25 Feb 2020 15:31:54 +0000
+Message-ID: <81015.merged.1582644714@nixpkgs.nixlore.dev>
+In-Reply-To: <81015@nixpkgs.nixlore.dev>
+References: <81015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383953745
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81015
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ openssl ];
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      url =
-> +        "https://git.archlinux.org/svntogit/community.git/plain/trunk/systemd.patch?h=packages/smartdns";
-
-And also about `StartLimitBurst` and `StartLimitIntervalSec` belonging to [`Unit` section](https://www.freedesktop.org/software/systemd/man/systemd.unit.html#StartLimitIntervalSec=interval), not [`Service` section](https://www.freedesktop.org/software/systemd/man/systemd.service.html).
+Merged into master as 1a73b69e2067a3b3daf0fc7a9d9479e8a5f16b2f.
