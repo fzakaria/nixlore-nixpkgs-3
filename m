@@ -1,36 +1,44 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.gphoto2: 2.1.0 -> 2.2.1
-Date: Tue, 25 Feb 2020 13:38:37 +0000
-Message-ID: <81021.patch.ce0a26f19b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <81021@nixpkgs.nixlore.dev>
-References: <81021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.03] nixos/parsoid: fix service by reinstating nodePackages.parsoid
+Date: Tue, 25 Feb 2020 13:40:59 +0000
+Message-ID: <81022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81021/commits/ce0a26f19b1b2c5771cf96450ef481775008a819
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81022
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gphoto2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of #80998. The `node2nix` run resulted in quite a bit of updated node packages. ~Should I split this in separate commit?~(done) Try to pick out only changes needed for adding parsoid?
 
-diff --git a/pkgs/development/python-modules/gphoto2/default.nix b/pkgs/development/python-modules/gphoto2/default.nix
-index 2c8a5a0106a7..1040a4be3f12 100644
---- a/pkgs/development/python-modules/gphoto2/default.nix
-+++ b/pkgs/development/python-modules/gphoto2/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "gphoto2";
--  version = "2.1.0";
-+  version = "2.2.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1fdmlyy3lbc6ggfn60fjizaz5icxd676y7gz9nzfy3l4id7mfyk4";
-+    sha256 = "118zm25c8mlajfl0pzssnwz4b8lamj9dgymla9rn4nla7l244a0r";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+cc @Mic92 
+
+----
+
+Fixes `services.parsoid` (MediaWiki [VisualEditor](https://www.mediawiki.org/wiki/Extension:VisualEditor) backend) which does not work at least since 2b8cde0ce25b4f35fce23c9ad388b3726d285d0b. Also enables systemd sandboxing, namely `DynamicUser` instead of using `nobody` which is a bad thing according to #55370.
+
+###### Motivation for this change
+
+The nixos/parsoid module is currently broken because it referes to nonexistent package:
+```
+error: attribute 'parsoid-git://github.com/abbradar/parsoid#stable' missing, at /nix/store/kyf94wnik8sx13csarz8cjajgw1jaswb-source/nixos/modules/services/misc/parsoid.nix:9:13
+```
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux) 
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81022
+base-commit: f823335caa86efc96f53f1ba044e4d1a4e83e331
