@@ -1,39 +1,44 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ycmd: 2019-09-19 -> 2020-02-22
-Date: Tue, 25 Feb 2020 15:54:05 +0000
-Message-ID: <81034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ycmd: 2019-09-19 -> 2020-02-22
+Date: Tue, 25 Feb 2020 15:54:06 +0000
+Message-ID: <81034.patch.cca60b0a99a8@nixpkgs.nixlore.dev>
+In-Reply-To: <81034@nixpkgs.nixlore.dev>
+References: <81034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81034/commits/cca60b0a99a8c7e8374dfe36bd7fb2e082ff56c5
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It seems YCMD was left behind (from YCM) with #80218.
-This normally might not make a difference, but this time, they came out of sync with commits that dropped python2 support.
+drop support for python2
 
-The commits mentioned are https://github.com/ycm-core/YouCompleteMe/pull/3566 and https://github.com/ycm-core/ycmd/pull/1382, both of which were merged within the last month.
+ycmd dropped support for python2 with https://github.com/ycm-core/ycmd/pull/1382
 
-This broke YouCompleteMe, throwing the message:
-`YouCompleteMe unavailable: No module named 'future'`
-
-###### Things done
-This PR updates YCMD and disables python2 support for both YCM and YCMD.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+youcompleteme dropped support for python2 with https://github.com/ycm-core/YouCompleteMe/pull/3566
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81034
-base-commit: b1ec189c9faa017e7a8dc3aa3b8243da3d61b8c7
+ pkgs/development/tools/misc/ycmd/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
+index eac81aa7f171..7befc0fef2d7 100644
+--- a/pkgs/development/tools/misc/ycmd/default.nix
++++ b/pkgs/development/tools/misc/ycmd/default.nix
+@@ -8,12 +8,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "ycmd";
+-  version = "2019-09-19";
++  version = "2020-02-22";
++  disabled = !python.isPy3k;
+ 
+   src = fetchgit {
+     url = "https://github.com/Valloric/ycmd.git";
+-    rev = "c6d360775b0c5c82e2513dce7b625f8bf3812702";
+-    sha256 = "19rxlval20gg65xc5p7q9cnzfm9zw2j0m6vxxk0vqlalcyh0rnzd";
++    rev = "9a6b86e3a156066335b678c328f226229746bae5";
++    sha256 = "1c5axdngxaxj5vc6lr8sxb99mr5adsm1dnjckaxc23kq78pc8cn7";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
