@@ -1,85 +1,33 @@
 From: "Thibault Gagnaux" <thibault@gagnaux.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] Revert "feat: Attempt to fix 3_4"
-Date: Tue, 25 Feb 2020 14:34:42 +0000
-Message-ID: <81027.patch.871613e28e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] mongodb: 3.4.22 -> 3.4.24 & fix ssl
+Date: Tue, 25 Feb 2020 14:34:43 +0000
+Message-ID: <81027.patch.63ba5d8b529e@nixpkgs.nixlore.dev>
 In-Reply-To: <81027@nixpkgs.nixlore.dev>
 References: <81027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81027/commits/871613e28e9b914d2adc37ccfd04dcf7c9ed0b10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81027/commits/63ba5d8b529eba2101cd9cb90817fb1a94e07849
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit be023808c59d3a43a5fd0059b7191cedbcda5bcc.
+Reverts previous ssl fix commit and updates the mongodb version which fixes the ssl compile problem on darwin.
 ---
- pkgs/servers/nosql/mongodb/v3_4.nix | 4 +---
- pkgs/servers/nosql/mongodb/v3_6.nix | 4 +---
- pkgs/servers/nosql/mongodb/v4_0.nix | 4 +---
- pkgs/top-level/all-packages.nix     | 1 -
- 4 files changed, 3 insertions(+), 10 deletions(-)
+ pkgs/servers/nosql/mongodb/v3_4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nosql/mongodb/v3_4.nix b/pkgs/servers/nosql/mongodb/v3_4.nix
-index e3d58ac70a38..113fa0680c3b 100644
+index 113fa0680c3b..2f02ae7f72ad 100644
 --- a/pkgs/servers/nosql/mongodb/v3_4.nix
 +++ b/pkgs/servers/nosql/mongodb/v3_4.nix
-@@ -1,11 +1,9 @@
--{ stdenv, callPackage, lib, sasl, boost, openssl, Security, CoreFoundation, cctools }:
-+{ stdenv, callPackage, lib, sasl, boost, Security, CoreFoundation, cctools }:
- 
- let
-   buildMongoDB = callPackage ./mongodb.nix {
-     inherit sasl;
-     inherit boost;
--    inherit openssl;
--
-     inherit Security;
-     inherit CoreFoundation;
+@@ -9,7 +9,7 @@ let
      inherit cctools;
-diff --git a/pkgs/servers/nosql/mongodb/v3_6.nix b/pkgs/servers/nosql/mongodb/v3_6.nix
-index 963f5fbc0347..68f83631c801 100644
---- a/pkgs/servers/nosql/mongodb/v3_6.nix
-+++ b/pkgs/servers/nosql/mongodb/v3_6.nix
-@@ -1,11 +1,9 @@
--{ stdenv, callPackage, lib, sasl, boost, openssl, Security, CoreFoundation, cctools }:
-+{ stdenv, callPackage, lib, sasl, boost, Security, CoreFoundation, cctools }:
- 
- let
-   buildMongoDB = callPackage ./mongodb.nix {
-     inherit sasl;
-     inherit boost;
--    inherit openssl;
--
-     inherit Security;
-     inherit CoreFoundation;
-     inherit cctools;
-diff --git a/pkgs/servers/nosql/mongodb/v4_0.nix b/pkgs/servers/nosql/mongodb/v4_0.nix
-index 9f9179aa343e..51ce1e25062d 100644
---- a/pkgs/servers/nosql/mongodb/v4_0.nix
-+++ b/pkgs/servers/nosql/mongodb/v4_0.nix
-@@ -1,11 +1,9 @@
--{ stdenv, callPackage, lib, sasl, boost, openssl, Security, CoreFoundation, cctools }:
-+{ stdenv, callPackage, lib, sasl, boost, Security, CoreFoundation, cctools }:
- 
- let
-   buildMongoDB = callPackage ./mongodb.nix {
-     inherit sasl;
-     inherit boost;
--    inherit openssl;
--
-     inherit Security;
-     inherit CoreFoundation;
-     inherit cctools;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1acabd20fa03..13d8b27eedd2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15614,7 +15614,6 @@ in
-   mongodb-3_4 = callPackage ../servers/nosql/mongodb/v3_4.nix {
-     sasl = cyrus_sasl;
-     boost = boost160;
--    openssl = openssl_1_0_2;
-     inherit (darwin) cctools;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
    };
+ in buildMongoDB {
+-  version = "3.4.22";
+-  sha256 = "1rizrr69b26y7fb973n52hk387sf3mxzqg8wka4f3zdjdidfyiny";
++  version = "3.4.24";
++  sha256 = "0j6mvgv0jnsnvgkl8505bl88kbxkba66qijlpi1la0dd5pd1imfr";
+   patches = [ ./forget-build-dependencies-3-4.patch ];
+ }
