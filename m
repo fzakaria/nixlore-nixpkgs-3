@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_0_2: mark as insecure; fixes #77503 (kinda)
-Date: Tue, 25 Feb 2020 10:42:47 +0000
-Message-ID: <80746.c590803036@nixpkgs.nixlore.dev>
-In-Reply-To: <80746@nixpkgs.nixlore.dev>
-References: <80746@nixpkgs.nixlore.dev>
+Subject: Re: Kitty does not start more
+Date: Tue, 25 Feb 2020 10:44:03 +0000
+Message-ID: <80936.c590803572@nixpkgs.nixlore.dev>
+In-Reply-To: <80936@nixpkgs.nixlore.dev>
+References: <80936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80746#issuecomment-590803036
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-590803572
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc tensorflow maintainers: @jyp, @abbradar.  _Perhaps it would be best to systematically ping maintainers of all affected packages._
+```
+❯ LIBGL_DEBUG=verbose kitty
+[056 11:43:24.816491] [glfw error 65542]: GLX: No GLXFBConfigs returned
+[056 11:43:24.816512] [glfw error 65545]: GLX: Failed to find a suitable GLXFBConfig
+[056 11:43:24.816535] Failed to create GLFW temp window! This usually happens because of old/broken OpenGL drivers. kitty requires working OpenGL 3.3 drivers.
+```
+
+Similar issue happends also with alacritty. I guess it's a general problem
