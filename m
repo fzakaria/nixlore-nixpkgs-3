@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jammerful" <jammerful@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/loolwsd: init - LibreOffice/Collabora Online
-Date: Tue, 25 Feb 2020 08:05:18 +0000
-Message-ID: <77383.c590736150@nixpkgs.nixlore.dev>
-In-Reply-To: <77383@nixpkgs.nixlore.dev>
-References: <77383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerrit: 3.0.2 -> 3.1.2
+Date: Tue, 25 Feb 2020 16:16:21 +0000
+Message-ID: <77077.r364275199@nixpkgs.nixlore.dev>
+In-Reply-To: <77077@nixpkgs.nixlore.dev>
+References: <77077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383#issuecomment-590736150
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77077#pullrequestreview-364275199
+X-GitHub-Login: jammerful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libreoffice-online collabora-office  collabora-online
+Approved.
+
+Tested on my mac, works as expected.
+
+Reviewed-by: jammerful <jammerful@users.noreply.github.com>
