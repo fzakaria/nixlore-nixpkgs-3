@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 11:36:04 +0000
-Message-ID: <80931.rc383824798@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.rc383801917@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.rc383801917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tui: 0.14.0 -> 0.15.0
+Date: Tue, 25 Feb 2020 11:36:12 +0000
+Message-ID: <81000.merged.1582630572@nixpkgs.nixlore.dev>
+In-Reply-To: <81000@nixpkgs.nixlore.dev>
+References: <81000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383824798
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81000
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "06kgmahgma0ybhacqzj5sfazmhzs3p27a0sxik4xbbk3dyqn9ykj";
-> +  };
-> +
-> +  buildInputs = [ openssl ];
-> +
-> +  sourceRoot = "source/src";
-> +
-> +  installPhase = "install -Dm755 smartdns $out/bin/smartdns";
-
-You can just choose to override `ExecStart` in the module. Or use `environment.etc."smartdns/smartdns.conf".source = confFile;` instead of passing the config path as an argument.
+Merged into master as 5ae5163216bbca2511b87bd63bc2d39e7f01f614.
