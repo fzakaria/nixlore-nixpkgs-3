@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.MozillaCA: replace outdated cacert.pem with pkgs.cacert
-Date: Tue, 25 Feb 2020 18:54:05 +0000
-Message-ID: <80991.rc384058685@nixpkgs.nixlore.dev>
-In-Reply-To: <80991.patch.243b4cd69ed1@nixpkgs.nixlore.dev>
-References: <80991@nixpkgs.nixlore.dev> <80991.patch.243b4cd69ed1@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 19:04:29 +0000
+Message-ID: <80991.rc384064507@nixpkgs.nixlore.dev>
+In-Reply-To: <80991.rc384058685@nixpkgs.nixlore.dev>
+References: <80991@nixpkgs.nixlore.dev> <80991.rc384058685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80991#discussion_r384058685
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80991#discussion_r384064507
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    buildInputs = [ pkgs.cacert ];
 
-This line should be unnecessary.
+Fixed
