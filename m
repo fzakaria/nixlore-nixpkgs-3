@@ -1,15 +1,33 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Fix abort w/NIX_DEBUG_INFO_DIRS patch
-Date: Tue, 25 Feb 2020 01:18:09 +0000
-Message-ID: <80929.merged.1582593489@nixpkgs.nixlore.dev>
-In-Reply-To: <80929@nixpkgs.nixlore.dev>
-References: <80929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify-tui: 0.14.0 -> 0.15.0
+Date: Tue, 25 Feb 2020 01:31:06 +0000
+Message-ID: <81000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80929
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81000
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ad337f7f3ac02616132b39a07822d1254bd36ba3.
+
+###### Motivation for this change
+Changelog: https://github.com/Rigellute/spotify-tui/releases/tag/v0.15.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81000
+base-commit: b8a00580d0d03fe6fb1c2e915830d508ae672bff
