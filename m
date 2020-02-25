@@ -1,34 +1,27 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 11:03:04 +0000
-Message-ID: <80931.rc383809528@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.rc383801917@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.rc383801917@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 11:05:44 +0000
+Message-ID: <80931.rc383810823@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.rc383801584@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.rc383801584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383809528
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383810823
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +    sha256 = "06kgmahgma0ybhacqzj5sfazmhzs3p27a0sxik4xbbk3dyqn9ykj";
+> +        description =
+> +          "Any extra config that will be appended in configuration file";
+> +      };
+> +    };
 > +  };
 > +
-> +  buildInputs = [ openssl ];
-> +
-> +  sourceRoot = "source/src";
-> +
-> +  installPhase = "install -Dm755 smartdns $out/bin/smartdns";
+> +  config = mkIf cfg.enable {
+> +    systemd.services.smartdns = {
 
-> > > `installPhase` should start with `runHook preInstall` and end with `runHook postInstall`.
-> > 
-> > 
-> > But I don't see the point there, since literally the `installPhase` is quite trivial.
-> 
-> This is done so that when user does `smartdns.overrideAttrs (attrs: { postInstall = ''do something with the installation''; })` it still works.
-
-Got it.
+Just search for `systemd.packages` in pull requests. Example: https://github.com/NixOS/nixpkgs/pull/59480
