@@ -1,27 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nncp: init at 5.3.3
-Date: Tue, 25 Feb 2020 13:31:33 +0000
-Message-ID: <75772.rc383878666@nixpkgs.nixlore.dev>
-In-Reply-To: <75772.rc383028462@nixpkgs.nixlore.dev>
-References: <75772@nixpkgs.nixlore.dev> <75772.rc383028462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
+Date: Tue, 25 Feb 2020 19:15:33 +0000
+Message-ID: <75800.c591020375@nixpkgs.nixlore.dev>
+In-Reply-To: <75800@nixpkgs.nixlore.dev>
+References: <75800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75772#discussion_r383878666
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#issuecomment-591020375
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  preConfigure = ''
-> +    export GOCACHE=$PWD/.cache
-> +  '';
-> +
-> +  makeFlags = [
-> +    "PREFIX=$$out"
-> +    "CFGPATH=/etc/nncp.hjson"
-> +    "SENDMAIL=/run/wrappers/bin/sendmail"
-
-I has to be just a path w/o arg to make sense. I'll leave it in /run/wrappers, it is only referenced in the default-config-file generator.
+As I didn't find a way to mark an already reviewed PR back as draft, I added a `do no merge` note at the top. I just found a weird issue where `iwd` segfaults when I want to connect to a certain SSID (only reproducible with this SSID) and as I'm running `iwd` with these changes I'd like to make sure first that this is either unrelated or gets fixed by me :)
