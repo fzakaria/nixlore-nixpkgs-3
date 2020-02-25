@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.livelossplot: init at v0.5.0
-Date: Tue, 25 Feb 2020 20:42:01 +0000
-Message-ID: <77281.rc384114406@nixpkgs.nixlore.dev>
-In-Reply-To: <77281.patch.43d6898ea2dd@nixpkgs.nixlore.dev>
-References: <77281@nixpkgs.nixlore.dev> <77281.patch.43d6898ea2dd@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 20:52:56 +0000
+Message-ID: <77281.rc384119439@nixpkgs.nixlore.dev>
+In-Reply-To: <77281.rc384114406@nixpkgs.nixlore.dev>
+References: <77281@nixpkgs.nixlore.dev> <77281.rc384114406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77281#discussion_r384114406
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77281#discussion_r384119439
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-just to give some assurance that the package is actually usable.
-```suggestion
-  doCheck = false;
-  pythonImportsCheck = [ "livelossplot" ];
-```
+Done.
