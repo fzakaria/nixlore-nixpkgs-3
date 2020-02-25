@@ -1,13 +1,13 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 11:29:34 +0000
-Message-ID: <80931.rc383821832@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 11:36:04 +0000
+Message-ID: <80931.rc383824798@nixpkgs.nixlore.dev>
 In-Reply-To: <80931.rc383801917@nixpkgs.nixlore.dev>
 References: <80931@nixpkgs.nixlore.dev> <80931.rc383801917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383821832
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383824798
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = "install -Dm755 smartdns $out/bin/smartdns";
 
-However I also need to pipe in the customized configuration for smartdns via modification on `script` or `ExecStart`, and packages like `stubby` or `dnsmasq` also do so. Both of them have not used the service file provided by upstream. And I don't see how to do both, additional patch doesn't seem to work.
+You can just choose to override `ExecStart` in the module. Or use `environment.etc."smartdns/smartdns.conf".source = confFile;` instead of passing the config path as an argument.
