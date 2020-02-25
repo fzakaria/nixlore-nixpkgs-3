@@ -1,27 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 16:42:11 +0000
-Message-ID: <80931.rc383989798@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
+Subject: Re: No llvm_9 nor llvm_10 available via nix-env ?
+Date: Tue, 25 Feb 2020 16:42:13 +0000
+Message-ID: <81032.c590953203@nixpkgs.nixlore.dev>
+In-Reply-To: <81032@nixpkgs.nixlore.dev>
+References: <81032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383989798
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81032#issuecomment-590953203
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    cache-size ${toString cfg.cacheSize}
-> +    ${cfg.servers}
-> +    ${cfg.extraConfig}
-> +  '';
-> +in {
-> +  options.services.smartdns = {
-> +    enable = mkEnableOption "SmartDNS DNS server";
-> +    servers = mkOption {
-
-How does this differ from `extraConfig` it is both just lines.
+```
+nix-env -iA llvm_9 -f channel:nixpkgs-unstable
+unpacking 'https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz'...
+installing 'llvm-9.0.1'
+```
+`llvm_10` should be available after f111c6f9cebacc0201f59c25d6be0683014a3935 lands on the channel
