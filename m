@@ -1,22 +1,23 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.coc-prettier: Add override
-Date: Mon, 24 Feb 2020 18:22:39 +0000
-Message-ID: <72506.rc383433546@nixpkgs.nixlore.dev>
-In-Reply-To: <72506.rc348699057@nixpkgs.nixlore.dev>
-References: <72506@nixpkgs.nixlore.dev> <72506.rc348699057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.isort: Add explicit setuptools dep and bin test
+Date: Tue, 25 Feb 2020 12:39:25 +0000
+Message-ID: <72204.c590846611@nixpkgs.nixlore.dev>
+In-Reply-To: <72204@nixpkgs.nixlore.dev>
+References: <72204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72506#discussion_r383433546
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72204#issuecomment-590846611
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-> @@ -16,6 +16,7 @@
->  , "browserify"
->  , "castnow"
->  , "clean-css"
-> +, "coc-prettier"
-
-Just as a reminder from November, I agree that this is weird, but apparently regenerating the entire node-packages-v10.nix and updating a ton of NPM packages in the process is the blessed path. I'm basing this off of 1) a conversation I had in the #nixos IRC channel and 2) the documentation.
+Noting for discoverability that the problem that this PR fixes shows up on NixOS 19.09 with the following traceback:
+```
+Traceback (most recent call last):
+  File "/nix/store/36xszzy4hrhnl2rfv9m945ib0g42sabg-python3.7-isort-4.3.20/bin/.isort-wrapped", line 7, in <module>
+    from isort.main import main
+  File "/nix/store/47c892k7bxb87z0m915xv411cacwr4a2-python3-3.7.5-env/lib/python3.7/site-packages/isort/main.py", line 29, in <module>
+    import setuptools
+ModuleNotFoundError: No module named 'setuptools'
+```
