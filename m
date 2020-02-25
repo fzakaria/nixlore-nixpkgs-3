@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] opensmtpd: bump to 6.6.4p1
-Date: Mon, 24 Feb 2020 23:58:48 +0000
-Message-ID: <80993.merged.1582588728@nixpkgs.nixlore.dev>
-In-Reply-To: <80993@nixpkgs.nixlore.dev>
-References: <80993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildBazelPackage: poison all the fixed output derivations
+Date: Tue, 25 Feb 2020 00:09:02 +0000
+Message-ID: <80953.c590612795@nixpkgs.nixlore.dev>
+In-Reply-To: <80953@nixpkgs.nixlore.dev>
+References: <80953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80993
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80953#issuecomment-590612795
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 6c14cc10fa80b329ff70e9c21903308cc0133e0a.
+Isn't this an issue with fixed output derivations in general? Since they check the output hash before checking whether the inputs are the same you can change the inputs and still get the old cached value. This affects more than just bazel version changes, for example other `buildInputs` changes would also be potentially ignored like that. I think this issue should be addressed in fixed output derivations in general, not worked around with a specific hack like this.
