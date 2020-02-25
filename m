@@ -1,22 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Gambit and Gerbil, fix #78921
-Date: Tue, 25 Feb 2020 20:46:29 +0000
-Message-ID: <80224.rc384116426@nixpkgs.nixlore.dev>
-In-Reply-To: <80224.rc383620947@nixpkgs.nixlore.dev>
-References: <80224@nixpkgs.nixlore.dev> <80224.rc383620947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
+Date: Tue, 25 Feb 2020 20:50:40 +0000
+Message-ID: <80355.c591062413@nixpkgs.nixlore.dev>
+In-Reply-To: <80355@nixpkgs.nixlore.dev>
+References: <80355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384116426
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-591062413
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -38,6 +38,10 @@ stdenv.mkDerivation rec {
->        #--enable-inline-jumps
->        #--enable-char-size=1" ; default is 4
->      )
-> +    export CC=${gcc}/bin/gcc CXX=${gcc}/bin/g++ \
+It's an unusual situation, in that `ghc822Binary` is only really there to bootstrap other GHC builds, but isn't it a bit odd to have a compiler package which can't compile anything on its own?
 
-Maybe it is even worth a comment that the Gambit codebase manages to violate the basic assumptions about the compiler performance and compiled-code performance…
+Is it even possible to make `hscolour` depend on `llvm` when built by `ghc822Binary` on aarch64?
