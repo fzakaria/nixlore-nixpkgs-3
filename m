@@ -1,42 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datamash: 1.5 -> 1.6
-Date: Tue, 25 Feb 2020 23:38:34 +0000
-Message-ID: <81068.patch.10f3643c7c5e@nixpkgs.nixlore.dev>
-In-Reply-To: <81068@nixpkgs.nixlore.dev>
-References: <81068@nixpkgs.nixlore.dev>
+Subject: ACME module does not request certificate afte rebuild
+Date: Tue, 25 Feb 2020 23:46:20 +0000
+Message-ID: <81069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81068/commits/10f3643c7c5e7acdf9a36d8f728cf4f11583d2b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81069
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/datamash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/misc/datamash/default.nix b/pkgs/tools/misc/datamash/default.nix
-index 18e80ab6e4aa..f66f2b97d141 100644
---- a/pkgs/tools/misc/datamash/default.nix
-+++ b/pkgs/tools/misc/datamash/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "datamash";
--  version = "1.5";
-+  version = "1.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1b91pbdarnfmbhid8aa2f50k0fln8n7pg62782b4y0jlzvaljqi2";
-+    sha256 = "1jvqxcyh0aghnqh3m2rk5av1x0038flcmfzd493vasv1k69vgfdr";
-   };
- 
-   meta = with stdenv.lib; {
-     description = "A command-line program which performs basic numeric,textual and statistical operations on input textual data files";
--    homepage = https://www.gnu.org/software/datamash/;
-+    homepage = "https://www.gnu.org/software/datamash/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ pSub vrthra ];
+I have configured the new ACME module (from 20.03) and after a rebuild nothing happened. I expected to have a certificate or a (failed) certificate request, but neither of these happened.
+
+Apparently I have to wait four days until my certificates would automatically appear, that is a bit long.
+```
+NEXT                         LEFT        LAST                         PASSED  UNIT                            ACTIVATES
+Wed 2020-02-26 01:01:55 CET  16min left  Tue 2020-02-25 01:01:55 CET  23h ago systemd-tmpfiles-clean.timer    systemd-tmpfiles-clean.service
+Mon 2020-03-02 00:39:57 CET  4 days left n/a                          n/a     acme-hermes.lossy.network.timer acme-hermes.lossy.network.service
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Configure a certificate through security.acme
+2. Rebuild
+3. The certificate request doesn't happen before the systemd-timer is due
+
+**Expected behavior**
+I should have a certificate as soon as possible.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.5, NixOS, 20.09.git.e661d071f50 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(root): `"nixos-20.09pre214664.d363be93b49, nixos-hardware, nixos-unstable-20.09pre214664.d363be93b49"`
+ - channels(hexa): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+
+@m1cr0man
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81069
