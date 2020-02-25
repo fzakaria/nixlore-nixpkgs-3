@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sccache: 0.2.12 -> 0.2.13
-Date: Tue, 25 Feb 2020 10:00:15 +0000
-Message-ID: <81008.merged.1582624815@nixpkgs.nixlore.dev>
-In-Reply-To: <81008@nixpkgs.nixlore.dev>
-References: <81008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 2.0.0 -> 2.1.0
+Date: Tue, 25 Feb 2020 10:16:36 +0000
+Message-ID: <80739.c590791021@nixpkgs.nixlore.dev>
+In-Reply-To: <80739@nixpkgs.nixlore.dev>
+References: <80739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81008
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80739#issuecomment-590791021
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d363be93b4957fce418a00340edc8b9bad5a1c88.
+> Should I close this PR and resubmit separate ones, or is it sufficient to create a new one with the version change?
+
+It’s fine if you pull it out in a separate commit, they can both be in this PR.
