@@ -1,65 +1,124 @@
 From: "Nathan Smyth" <nathan.smyth@mongodb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] chore: Bump up all build versions
-Date: Tue, 25 Feb 2020 14:34:27 +0000
-Message-ID: <81027.patch.df220d4f4f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] test: Update MongoDB tests for new pkgs
+Date: Tue, 25 Feb 2020 14:34:28 +0000
+Message-ID: <81027.patch.3cf824f55c44@nixpkgs.nixlore.dev>
 In-Reply-To: <81027@nixpkgs.nixlore.dev>
 References: <81027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81027/commits/df220d4f4f28221ef5ac2ac760f70de67ab74fea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81027/commits/3cf824f55c445f3bb8bfa22681344b079b84aee5
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Now has tests for 3.4, 3.6, 4.0. Has some duplication, but it appears to
+work on my machine.
 ---
- pkgs/servers/nosql/mongodb/v3_4.nix | 4 ++--
- pkgs/servers/nosql/mongodb/v3_6.nix | 4 ++--
- pkgs/servers/nosql/mongodb/v4_0.nix | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ nixos/tests/mongodb.nix | 91 ++++++++++++++++++++++++++++++-----------
+ 1 file changed, 68 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/servers/nosql/mongodb/v3_4.nix b/pkgs/servers/nosql/mongodb/v3_4.nix
-index 07d27545a583..2462f26b13b3 100644
---- a/pkgs/servers/nosql/mongodb/v3_4.nix
-+++ b/pkgs/servers/nosql/mongodb/v3_4.nix
-@@ -4,8 +4,8 @@ let
-   buildMongoDB = callPackage ./mongodb.nix { inherit sasl; inherit boost; inherit Security; };
- in
-   buildMongoDB {
--    version = "3.4.20";
--    sha256 = "15avrhakbspz0q1w5n7dqzjjfkxi7md64a9axl97gfxi4ln7mhz0";
-+    version = "3.4.22";
-+    sha256 = "1rizrr69b26y7fb973n52hk387sf3mxzqg8wka4f3zdjdidfyiny";
-     patches = [
-       ./forget-build-dependencies-3-4.patch
-     ];
-diff --git a/pkgs/servers/nosql/mongodb/v3_6.nix b/pkgs/servers/nosql/mongodb/v3_6.nix
-index 9000a2b5ed5f..17a716ddb759 100644
---- a/pkgs/servers/nosql/mongodb/v3_6.nix
-+++ b/pkgs/servers/nosql/mongodb/v3_6.nix
-@@ -4,8 +4,8 @@ let
-   buildMongoDB = callPackage ./mongodb.nix { inherit sasl; inherit boost; inherit Security; };
- in
-   buildMongoDB {
--    version = "3.6.12";
--    sha256 = "1fi1ccid4rnfjg6yn3183qrhjqc8hz7jfgdpwp1dy6piw6z85n3l";
-+    version = "3.6.13";
-+    sha256 = "1mbvk4bmabrswjdm01jssxcygjpq5799zqyx901nsi12vlcymwg4";
-     patches = [
-       ./forget-build-dependencies.patch
-     ];
-diff --git a/pkgs/servers/nosql/mongodb/v4_0.nix b/pkgs/servers/nosql/mongodb/v4_0.nix
-index 75e0cecc573e..5ce45b9c93ad 100644
---- a/pkgs/servers/nosql/mongodb/v4_0.nix
-+++ b/pkgs/servers/nosql/mongodb/v4_0.nix
-@@ -4,8 +4,8 @@ let
-   buildMongoDB = callPackage ./mongodb.nix { inherit sasl; inherit boost; inherit Security; };
- in
-   buildMongoDB {
--    version = "4.0.9";
--    sha256 = "0klm6dl1pr9wq4ghm2jjn3wzs1zpj1aabqjqjfddanxq2an7scph";
-+    version = "4.0.11";
-+    sha256 = "0kry8kzzpah0l7j8xa333y1ixwvarc28ip3f6lx5590yy11j8ry2";
-     patches = [
-       ./forget-build-dependencies.patch
-     ];
+diff --git a/nixos/tests/mongodb.nix b/nixos/tests/mongodb.nix
+index 9ebf84eed232..7050f95bc6de 100644
+--- a/nixos/tests/mongodb.nix
++++ b/nixos/tests/mongodb.nix
+@@ -12,31 +12,76 @@ in {
+   };
+ 
+   nodes = {
+-    one =
+-      { ... }:
+-        {
+-          services = {
+-           mongodb.enable = true;
+-           mongodb.enableAuth = true;
+-           mongodb.initialRootPassword = "root";
+-           mongodb.initialScript = pkgs.writeText "mongodb_initial.js" ''
+-             db = db.getSiblingDB("nixtest");
+-             db.createUser({user:"nixtest",pwd:"nixtest",roles:[{role:"readWrite",db:"nixtest"}]});
+-           '';
+-           mongodb.extraConfig = ''
+-             # Allow starting engine with only a small virtual disk
+-             storage.journal.enabled: false
+-             storage.mmapv1.smallFiles: true
+-           '';
+-          };
+-        };
++    v3_4 = { ... }:
++    {
++      services = {
++        mongodb.enable = true;
++        mongodb.package = pkgs.mongodb-3_4;
++        mongodb.enableAuth = true;
++        mongodb.initialRootPassword = "root";
++        mongodb.initialScript = pkgs.writeText "mongodb_initial.js" ''
++            db = db.getSiblingDB("nixtest");
++            db.createUser({user:"nixtest",pwd:"nixtest",roles:[{role:"readWrite",db:"nixtest"}]});
++        '';
++        mongodb.extraConfig = ''
++            # Allow starting engine with only a small virtual disk
++            storage.journal.enabled: false
++            storage.mmapv1.smallFiles: true
++        '';
++      };
+     };
+ 
++    v3_6 = { ... }:
++    {
++      services = {
++        mongodb.enable = true;
++        mongodb.package = pkgs.mongodb-3_6;
++        mongodb.enableAuth = true;
++        mongodb.initialRootPassword = "root";
++        mongodb.initialScript = pkgs.writeText "mongodb_initial.js" ''
++              db = db.getSiblingDB("nixtest");
++              db.createUser({user:"nixtest",pwd:"nixtest",roles:[{role:"readWrite",db:"nixtest"}]});
++        '';
++        mongodb.extraConfig = ''
++              storage.journal.enabled: false
++        '';
++      };
++    };
++
++    v4_0 = { ... }:
++    {
++      services = {
++        mongodb.enable = true;
++        mongodb.package = pkgs.mongodb-4_0;
++        mongodb.enableAuth = true;
++        mongodb.initialRootPassword = "root";
++        mongodb.initialScript = pkgs.writeText "mongodb_initial.js" ''
++              db = db.getSiblingDB("nixtest");
++              db.createUser({user:"nixtest",pwd:"nixtest",roles:[{role:"readWrite",db:"nixtest"}]});
++        '';
++        mongodb.extraConfig = ''
++              storage.journal.enabled: false
++        '';
++      };
++    };
++
++
++  };
++
+   testScript = ''
+-    start_all()
+-    one.wait_for_unit("mongodb.service")
+-    one.succeed(
+-        "mongo -u nixtest -p nixtest nixtest ${testQuery} | grep -q hello"
+-    )
++         $v3_4->start;
++         $v3_4->waitForUnit("mongodb.service");
++         $v3_4->succeed("mongo -u nixtest -p nixtest nixtest ${testQuery}") =~ /hello/ or die;
++         $v3_4->shutdown;
++
++         $v3_6->start;
++         $v3_6->waitForUnit("mongodb.service");
++         $v3_6->succeed("mongo -u nixtest -p nixtest nixtest ${testQuery}") =~ /hello/ or die;
++         $v3_6->shutdown;
++
++         $v4_0->start;
++         $v4_0->waitForUnit("mongodb.service");
++         $v4_0->succeed("mongo -u nixtest -p nixtest nixtest ${testQuery}") =~ /hello/ or die;
++         $v4_0->shutdown;
+   '';
+ })
