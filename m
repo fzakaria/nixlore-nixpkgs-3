@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pam_gnupg: init at 0.1
-Date: Tue, 25 Feb 2020 06:32:05 +0000
-Message-ID: <78143.rc383681794@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 06:37:55 +0000
+Message-ID: <78143.rc383683369@nixpkgs.nixlore.dev>
 In-Reply-To: <78143.patch.d9d3013117db@nixpkgs.nixlore.dev>
 References: <78143@nixpkgs.nixlore.dev> <78143.patch.d9d3013117db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78143#discussion_r383681794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78143#discussion_r383683369
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,29 @@
 > [...]
 > +
-> +with stdenv.lib;
+> +  nativeBuildInputs = [ autoreconfHook libtool ];
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "pam_gnupg";
-> +  version = "0.1";
-> +
-> +  src = fetchurl {
+> +  meta = {
+> +    homepage = https://github.com/cruegge/pam-gnupg;
+> +    description = "Unlock GnuPG keys on login";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ 0x6d6178 ];
 
-Please use `fetchFromGitHub`
+Oh and it seems there's a problem with your username :)
+```suggestion
+    maintainers = with maintainers; [ vxid ];
+```
