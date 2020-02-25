@@ -1,58 +1,59 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] netpbm: add pre/post phase hooks
-Date: Tue, 25 Feb 2020 22:38:48 +0000
-Message-ID: <81063.patch.6b4d057b667e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/10]_netpbm:_10.82.01_=E2=86=92_10.89.1?=
+Date: Tue, 25 Feb 2020 22:38:49 +0000
+Message-ID: <81063.patch.aa1aefd06a13@nixpkgs.nixlore.dev>
 In-Reply-To: <81063@nixpkgs.nixlore.dev>
 References: <81063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81063/commits/6b4d057b667e0f05fe36bd385aa81dc69f709bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81063/commits/aa1aefd06a135f88a87e871dba3a1665130d3d8d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://sourceforge.net/p/netpbm/code/3735/tree//advanced/doc/HISTORY
 ---
- pkgs/tools/graphics/netpbm/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/graphics/netpbm/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index b5a46f22533d..9e6e95114065 100644
+index 9e6e95114065..99946c5a9e5b 100644
 --- a/pkgs/tools/graphics/netpbm/default.nix
 +++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -46,6 +46,8 @@ stdenv.mkDerivation {
-   ] ++ lib.optional enableX11 libX11;
+@@ -17,17 +17,22 @@
+ stdenv.mkDerivation {
+   # Determine version and revision from:
+   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
+-  name = "netpbm-10.82.01";
++  name = "netpbm-10.89.1";
  
-   configurePhase = ''
-+    runHook preConfigure
+   src = fetchsvn {
+     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
+-    rev = "3264";
+-    sha256 = "17fmyjbxp1l18rma7gb0m8wd9kx2iwhqs8dd6fpalsn2cr8mf8hf";
++    rev = "3735";
++    sha256 = "hRepEUBlf83p77Amjze+Qz7XTHhCuPdV01K/UabR89Q=";
+   };
+ 
+-  postPatch = /* CVE-2005-2471, from Arch */ ''
++  postPatch = ''
++    # CVE-2005-2471, from Arch
+     substituteInPlace converter/other/pstopnm.c \
+       --replace '"-dSAFER"' '"-dPARANOIDSAFER"'
 +
-     cp config.mk.in config.mk
-     echo "STATICLIB_TOO = n" >> config.mk
-     substituteInPlace "config.mk" \
-@@ -57,6 +59,8 @@ stdenv.mkDerivation {
-     echo "LDSHLIB=-dynamiclib -install_name $out/lib/libnetpbm.\$(MAJ).dylib" >> config.mk
-     echo "NETPBMLIBTYPE = dylib" >> config.mk
-     echo "NETPBMLIBSUFFIX = dylib" >> config.mk
-+
-+    runHook postConfigure
++    # Install libnetpbm.so symlink to correct destination
++    substituteInPlace lib/Makefile \
++      --replace '/sharedlink' '/lib'
    '';
  
-   preBuild = ''
-@@ -71,6 +75,8 @@ stdenv.mkDerivation {
-   enableParallelBuilding = false;
+   nativeBuildInputs = [
+@@ -79,7 +84,7 @@ stdenv.mkDerivation {
  
-   installPhase = ''
-+    runHook preInstall
-+
      make package pkgdir=$out
  
-     rm -rf $out/link $out/*_template $out/{pkginfo,README,VERSION} $out/man/web
-@@ -82,6 +88,8 @@ stdenv.mkDerivation {
-     for prog in ppmquant; do
-         wrapProgram "$out/bin/$prog" --prefix PATH : "$out/bin"
-     done
-+
-+    runHook postInstall
-   '';
+-    rm -rf $out/link $out/*_template $out/{pkginfo,README,VERSION} $out/man/web
++    rm -rf $out/*_template $out/{pkginfo,README,VERSION} $out/man/web
  
-   passthru.updateScript = ./update.sh;
+     mkdir -p $out/share/netpbm
+     mv $out/misc $out/share/netpbm/
