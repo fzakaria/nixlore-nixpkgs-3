@@ -1,27 +1,27 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 16:48:07 +0000
-Message-ID: <80931.rc383993538@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.rc383991798@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.rc383991798@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 16:49:52 +0000
+Message-ID: <80931.rc383994776@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.rc383989798@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.rc383989798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383993538
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383994776
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +      sha256 = "0jxzsgxz6y1a4mvwk6d5carxv4nxsswpfs1a6jkplzy2gr0g8281";
-> +    })
-> +  ];
-> +
-> +  patchFlags = [ "-p1" "systemd/smartdns.service" ];
-> +
-> +  postPatch =
-> +    "substituteInPlace systemd/smartdns.service --replace /usr/bin/smartdns $out/bin/smartdns";
+> +    cache-size ${toString cfg.cacheSize}
+> +    ${cfg.servers}
+> +    ${cfg.extraConfig}
+> +  '';
+> +in {
+> +  options.services.smartdns = {
+> +    enable = mkEnableOption "SmartDNS DNS server";
+> +    servers = mkOption {
 
-Why? shouldn't I keep it in one-liner form?
+I do not see any difference in syntax either. `server-*` are just a subset of config parameters as I understand it.
