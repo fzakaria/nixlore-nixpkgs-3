@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "enolan" <enolan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.jinja2: disable tests on 32bit systems
-Date: Tue, 25 Feb 2020 00:34:22 +0000
-Message-ID: <80888.c590619899@nixpkgs.nixlore.dev>
-In-Reply-To: <80888@nixpkgs.nixlore.dev>
-References: <80888@nixpkgs.nixlore.dev>
+Subject: Re: Steam login window "slides" down off the screen on launch
+Date: Tue, 25 Feb 2020 00:35:26 +0000
+Message-ID: <80996.c590620181@nixpkgs.nixlore.dev>
+In-Reply-To: <80996@nixpkgs.nixlore.dev>
+References: <80996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80888#issuecomment-590619899
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80996#issuecomment-590620181
+X-GitHub-Login: enolan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in 88c1b21c59ddbe553f49d190a7ba5db158485263
+Checked, this doesn't happen in Openbox. It did used to work, there was a regression at some point.
