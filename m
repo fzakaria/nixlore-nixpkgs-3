@@ -1,74 +1,62 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustPackage: do validateCargoDeps after patchPhase
-Date: Tue, 25 Feb 2020 23:14:35 +0000
-Message-ID: <81065.patch.8f036e19cb1a@nixpkgs.nixlore.dev>
-In-Reply-To: <81065@nixpkgs.nixlore.dev>
-References: <81065@nixpkgs.nixlore.dev>
+Subject: nixos-activation script failing to start due to missing XDG_CONFIG_HOME env variable
+Date: Tue, 25 Feb 2020 23:16:53 +0000
+Message-ID: <81066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81065/commits/8f036e19cb1acb57e93e1d3ddbbefc191fe06f04
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81066
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+**Describe the bug**
+When updating a system on the nixos-unstable channel that is using kde, you get the following message.
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 3fdfc0636f94..3612ff80842a 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -52,12 +52,12 @@ let
-   setupVendorDir = if cargoVendorDir == null
-     then (''
-       unpackFile "$cargoDeps"
--      cargoDepsCopy=$(stripHash $cargoDeps)
-+      cargoDepsCopy=$(pwd)/$(stripHash $cargoDeps)
-     '' + stdenv.lib.optionalString legacyCargoFetcher ''
-       chmod -R +w "$cargoDepsCopy"
-     '')
-     else ''
--      cargoDepsCopy="$sourceRoot/${cargoVendorDir}"
-+      cargoDepsCopy="$(pwd)/$sourceRoot/${cargoVendorDir}"
-     '';
- 
-   rustTarget = if target == null then rust.toRustTarget stdenv.hostPlatform else target;
-@@ -93,12 +93,12 @@ stdenv.mkDerivation (filteredArgs // {
-     ${setupVendorDir}
- 
-     mkdir .cargo
--    config="$(pwd)/$cargoDepsCopy/.cargo/config";
-+    config="$cargoDepsCopy/.cargo/config";
-     if [[ ! -e $config ]]; then
-       config=${./fetchcargo-default-config.toml};
-     fi;
-     substitute $config .cargo/config \
--      --subst-var-by vendor "$(pwd)/$cargoDepsCopy"
-+      --subst-var-by vendor "$cargoDepsCopy"
- 
-     cat >> .cargo/config <<'EOF'
-     [target."${rust.toRustTarget stdenv.buildPlatform}"]
-@@ -114,8 +114,10 @@ stdenv.mkDerivation (filteredArgs // {
-     EOF
- 
-     export RUST_LOG=${logLevel}
--  '' + stdenv.lib.optionalString validateCargoDeps ''
--    if ! diff source/Cargo.lock $cargoDepsCopy/Cargo.lock ; then
-+  ''+ (args.postUnpack or "");
-+
-+  postPatch = (args.postPatch or "") + stdenv.lib.optionalString validateCargoDeps ''
-+    if ! diff Cargo.lock $cargoDepsCopy/Cargo.lock ; then
-       echo
-       echo "ERROR: cargoSha256 is out of date"
-       echo
-@@ -131,7 +133,7 @@ stdenv.mkDerivation (filteredArgs // {
-     fi
-   '' + ''
-     unset cargoDepsCopy
--  '' + (args.postUnpack or "");
-+  '';
- 
-   configurePhase = args.configurePhase or ''
-     runHook preConfigure
+```
+Job for `nixos-activation.service` failed because the control process exited with error code.
+See "systemctl --user status nixos-activation.service" and "journalctl --user -xe" for details.
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Have a nixos system on nixos-unstable using kde.
+2. Update system with sudo nixos-rebuild switch
+
+**Expected behavior**
+The `nixos-activation.service` service restarts without issues.
+
+**Additional context**
+The journal ctl log is here
+```
+-- Reboot --
+Feb 26 00:03:04 mdedetrich-nixos-laptop systemd[1317]: Starting Run user-specific NixOS activation...
+Feb 26 00:03:04 mdedetrich-nixos-laptop z07ggcqgi0b6imajc5z045x7isipbgf5-unit-script-nixos-activation-start[19333]: removed '/home/mdedetrich/.cache/icon-cache.kcache'
+Feb 26 00:03:04 mdedetrich-nixos-laptop z07ggcqgi0b6imajc5z045x7isipbgf5-unit-script-nixos-activation-start[19333]: /nix/store/z07ggcqgi0b6imajc5z045x7isipbgf5-unit-script-nixos-activation-start: line 22: XDG_CONFIG_HOME: parameter null or not set
+Feb 26 00:03:04 mdedetrich-nixos-laptop systemd[1317]: nixos-activation.service: Main process exited, code=exited, status=1/FAILURE
+Feb 26 00:03:04 mdedetrich-nixos-laptop systemd[1317]: nixos-activation.service: Failed with result 'exit-code'.
+Feb 26 00:03:04 mdedetrich-nixos-laptop systemd[1317]: Failed to start Run user-specific NixOS activation.
+```
+
+**Metadata**
+```
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/8zqljq8rbb29whgz9m7jv1i9n24llswi-bash-interactive-4.4-p23-dev
+copying path '/nix/store/8zqljq8rbb29whgz9m7jv1i9n24llswi-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.5, NixOS, 20.09pre214664.d363be93b49 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(root): `"nixos-20.09pre214664.d363be93b49"`
+ - channels(mdedetrich): `"nixpkgs-20.09pre214374.1fe82110feb"`
+ - nixpkgs: `/home/mdedetrich/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+attribute: kde
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81066
