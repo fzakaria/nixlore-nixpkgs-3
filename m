@@ -1,38 +1,42 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.swagger-spec-validator 2.4.3 -> 2.5.0
-Date: Tue, 25 Feb 2020 13:16:51 +0000
-Message-ID: <81018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.swagger-spec-validator 2.4.3 -> 2.5.0
+Date: Tue, 25 Feb 2020 13:16:52 +0000
+Message-ID: <81018.patch.efa25157e92a@nixpkgs.nixlore.dev>
+In-Reply-To: <81018@nixpkgs.nixlore.dev>
+References: <81018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81018/commits/efa25157e92af69d8871ecd1c3e7abeb4a2877c3
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
 Includes various upstream fixes of the tests, see
 
 * https://github.com/Yelp/swagger_spec_validator/pull/117
 * https://github.com/Yelp/swagger_spec_validator/pull/121
-
-The associated breakage (now fixed) was also showing up in Hydra, in other words: ZHF: #80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81018
-base-commit: 8246c35875d1564b99e2e65db229abaa11a09386
+ .../python-modules/swagger-spec-validator/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/swagger-spec-validator/default.nix b/pkgs/development/python-modules/swagger-spec-validator/default.nix
+index 3c83aa643f5d..bdb78096aef2 100644
+--- a/pkgs/development/python-modules/swagger-spec-validator/default.nix
++++ b/pkgs/development/python-modules/swagger-spec-validator/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "swagger-spec-validator";
+-  version = "2.4.3";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Yelp";
+     repo = "swagger_spec_validator";
+     rev = "v" + version;
+-    sha256 = "02f8amc6iq2clxxmrz8hirbb57sizaxijp0higqy16shk63ibalw";
++    sha256 = "0qlkiyncdh7cdyjvnwjpv9i7y75ghwnpyqkkpfaa8hg698na13pw";
+   };
+ 
+   checkInputs = [
