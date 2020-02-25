@@ -1,70 +1,37 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] R: fix build on aarch64 by removing a failing test
-Date: Tue, 25 Feb 2020 22:40:29 +0000
-Message-ID: <81064.patch.5675bfa44fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <81064@nixpkgs.nixlore.dev>
-References: <81064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: do validateCargoDeps after patchPhase
+Date: Tue, 25 Feb 2020 23:14:34 +0000
+Message-ID: <81065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81064/commits/5675bfa44fa97f3018e1087a3eeb421edb78b833
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81065
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae9e09a2e1ee1d003074b888a5cccd30faf93b03)
+###### Motivation for this change
 
-Required to fix R on aarch64, pending upstream fix
+This is an attempt to fix some issues that got mentioned in #79975 with the new `fetchCargoTarball` fetcher.
+
+The primary issue seems to be that `validateCargoDeps` is checked during `postUnpack` when `cargoPatches` is not applied yet and builds that have to modify `Cargo.lock` will therefore fail the check.
+
+###### Things done
+
+I tested the `cargo`, `rls` and `clippy` builds which use the `cargoVendorDir` flag, `rink` and `git-dit` (update wip) which use `cargoPatches` to create the `Cargo.lock` and other crates like `cargo-web` or `parinfer-rust` which use the upstream `Cargo.lock`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- ...01-Disable-test-pending-upstream-fix.patch | 26 +++++++++++++++++++
- pkgs/applications/science/math/R/default.nix  |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/science/math/R/0001-Disable-test-pending-upstream-fix.patch
-
-diff --git a/pkgs/applications/science/math/R/0001-Disable-test-pending-upstream-fix.patch b/pkgs/applications/science/math/R/0001-Disable-test-pending-upstream-fix.patch
-new file mode 100644
-index 000000000000..7bf32df0b7a3
---- /dev/null
-+++ b/pkgs/applications/science/math/R/0001-Disable-test-pending-upstream-fix.patch
-@@ -0,0 +1,26 @@
-+From 85ede2cf452800710de136f4f864921d3bb9773c Mon Sep 17 00:00:00 2001
-+From: Tom Hall <tahall256@protonmail.ch>
-+Date: Fri, 21 Feb 2020 22:56:06 +0000
-+Subject: [PATCH] Disable test pending upstream fix
-+
-+See https://bugs.r-project.org/bugzilla/show_bug.cgi?id=17718
-+---
-+ tests/reg-tests-1d.R | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/tests/reg-tests-1d.R b/tests/reg-tests-1d.R
-+index 9b551a1fc8..18ce6027ed 100644
-+--- a/tests/reg-tests-1d.R
-++++ b/tests/reg-tests-1d.R
-+@@ -3079,7 +3079,7 @@ stopifnot(exprs = {
-+     x[1:52] %% 3 == 2:1
-+    -x[1:52] %% 3 == 1:2
-+ }) # larger x suffer from cancellation (well, warning too early now):
-+-tools::assertWarning(x[60:68] %% 3)
-++#tools::assertWarning(x[60:68] %% 3)
-+ 
-+ 
-+ ## Hilmar Berger's on R-devel list: 'data.frame() == NULL' etc
-+-- 
-+2.24.1
-+
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 914f6a49b179..f613f94b9ccd 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./no-usr-local-search-paths.patch
-+  ] ++ stdenv.lib.optionals stdenv.hostPlatform.isAarch64 [
-+    # Remove a test which fails on aarch64.
-+    # See https://bugs.r-project.org/bugzilla/show_bug.cgi?id=17718
-+    ./0001-Disable-test-pending-upstream-fix.patch
-   ];
- 
-   prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/81065
+base-commit: b93ef3bf00f36c5cdb80023b5c7b6d83d08e233e
