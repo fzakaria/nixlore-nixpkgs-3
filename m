@@ -1,47 +1,15 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Application Migration to fetchCargoTarball Implementation
-Date: Tue, 25 Feb 2020 21:08:37 +0000
-Message-ID: <79975.c591069991@nixpkgs.nixlore.dev>
-In-Reply-To: <79975@nixpkgs.nixlore.dev>
-References: <79975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] octave: Use qt5 and other improvements
+Date: Tue, 25 Feb 2020 21:55:06 +0000
+Message-ID: <79864.c591089959@nixpkgs.nixlore.dev>
+In-Reply-To: <79864@nixpkgs.nixlore.dev>
+References: <79864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-591069991
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79864#issuecomment-591089959
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue arises because in `pkgs/build-support/rust/default.nix` `validateCargoDeps` is checked during `postUnpack`, before the `cargoPatches` are applied.
-
-This would have also happened with `fetchcargo`  and `verifyCargoDeps = true`.
-
-Doing the `validateCargoDeps` check after `postPatch` fixes the issue:
-```patch
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 3fdfc0636f9..e13662eaefc 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -114,7 +114,9 @@ stdenv.mkDerivation (filteredArgs // {
-     EOF
-
-     export RUST_LOG=${logLevel}
--  '' + stdenv.lib.optionalString validateCargoDeps ''
-+  ''+ (args.postUnpack or "");
-+
-+  postPatch = (args.postPatch or "") + stdenv.lib.optionalString validateCargoDeps ''
-     if ! diff source/Cargo.lock $cargoDepsCopy/Cargo.lock ; then
-       echo
-       echo "ERROR: cargoSha256 is out of date"
-@@ -131,7 +133,7 @@ stdenv.mkDerivation (filteredArgs // {
-     fi
-   '' + ''
-     unset cargoDepsCopy
--  '' + (args.postUnpack or "");
-+  '';
-
-   configurePhase = args.configurePhase or ''
-     runHook preConfigure
-```
-
-Tested with the `rink` crate after removing `legacyCargoFetcher`, but not further.
+Maybe explicitly passing all the options is better than passing only the non-default options _and_ also writing this full printout? The explanations of the options naturally live in `default.nix`
