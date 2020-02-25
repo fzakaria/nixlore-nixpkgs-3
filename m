@@ -1,26 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: made phantomjs2 optional
-Date: Tue, 25 Feb 2020 19:43:22 +0000
-Message-ID: <80666.rc384085286@nixpkgs.nixlore.dev>
-In-Reply-To: <80666.rc382741483@nixpkgs.nixlore.dev>
-References: <80666@nixpkgs.nixlore.dev> <80666.rc382741483@nixpkgs.nixlore.dev>
+Subject: tlp: bump to 1.3.1 needed
+Date: Tue, 25 Feb 2020 19:47:17 +0000
+Message-ID: <81049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80666#discussion_r384085286
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81049
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -59,7 +59,15 @@
-> 
->    <itemizedlist>
->     <listitem>
-> -    <para />
-> +    <para>
-> +        Grafana is now built without support for phantomjs by default. Phantomjs support has been deprecated in grafana <link>https://grafana.com/docs/grafana/latest/guides/whats-new-in-v6-4/</link> and the <literal>phantomjs</literal> project is currently unmaintained.
-> +        It can still be enabled by providing <literal>phantomJsSupport = true</literal> to the package instanciation.
-> +        For example in nixos: <literal>
+**Describe the bug**
+Our current version of tlp, 1.2.1, is ancient and misses the large number of fixes in versions 1.3.0 and 1.3.1. A bump is warranted, but is nontrivial since a lot has changed.
 
-So the issue was a missing `xlink:href` in your `link`-tag. Rebased onto latest master and fixed the release-notes nwo :)
+**Additional context**
+https://github.com/linrunner/TLP/releases
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+    - tlp
+# a list of nixos modules affected by the problem
+module:
+    - services.tlp
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81049
