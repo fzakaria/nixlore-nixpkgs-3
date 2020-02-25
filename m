@@ -1,39 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] blender: 2.81a -> 2.82
-Date: Tue, 25 Feb 2020 16:47:58 +0000
-Message-ID: <81036.patch.879ce0f9126a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] blender: fix build on darwin
+Date: Tue, 25 Feb 2020 16:47:59 +0000
+Message-ID: <81036.patch.ae9aa3c0a636@nixpkgs.nixlore.dev>
 In-Reply-To: <81036@nixpkgs.nixlore.dev>
 References: <81036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81036/commits/879ce0f9126a90e738d9c098a7bfbdfdf2a8334b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81036/commits/ae9aa3c0a636a3ad5a589ef4a75f3aa86f80c384
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a2c2e48b40adab228a83ad673b9cb78cf6ad165)
+We don't compile blender with alembic. The linux build is able to detect
+that, but this is not done for darwin. This explicitly disables alembic
+to fix blender build on darwin.
+
+(cherry picked from commit ac560382c5fe69b8b5375a44117da99a35cbf8a6)
 
 cc #80155
 ---
- pkgs/applications/misc/blender/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/blender/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 83f2bf63642d..ab1c82a7fe4a 100644
+index ab1c82a7fe4a..c14d0cda1df5 100644
 --- a/pkgs/applications/misc/blender/default.nix
 +++ b/pkgs/applications/misc/blender/default.nix
-@@ -17,11 +17,11 @@ let python = python3Packages.python; in
+@@ -75,7 +75,9 @@ stdenv.mkDerivation rec {
+     '';
  
- stdenv.mkDerivation rec {
-   pname = "blender";
--  version = "2.81a";
-+  version = "2.82";
- 
-   src = fetchurl {
-     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
--    sha256 = "1zl0ar95qkxsrbqw9miz2hrjijlqjl06vg3clfk9rm7krr2l3b2j";
-+    sha256 = "0rgw8nilvn6k6r7p28y2l1rwpami1cc8xz473jaahn7wa4ndyah0";
-   };
- 
-   patches = lib.optional stdenv.isDarwin ./darwin.patch;
+   cmakeFlags =
+-    [ "-DWITH_MOD_OCEANSIM=ON"
++    [
++      "-DWITH_ALEMBIC=OFF"
++      "-DWITH_MOD_OCEANSIM=ON"
+       "-DWITH_CODEC_FFMPEG=ON"
+       "-DWITH_CODEC_SNDFILE=ON"
+       "-DWITH_INSTALL_PORTABLE=OFF"
