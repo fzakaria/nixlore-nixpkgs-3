@@ -1,15 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyamlcpp: don't use multiple outputs
-Date: Tue, 25 Feb 2020 09:18:49 +0000
-Message-ID: <81004.c590765037@nixpkgs.nixlore.dev>
-In-Reply-To: <81004@nixpkgs.nixlore.dev>
-References: <81004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/parsoid: fix service by reinstating nodePackages.parsoid
+Date: Tue, 25 Feb 2020 09:19:45 +0000
+Message-ID: <80998.rc383749134@nixpkgs.nixlore.dev>
+In-Reply-To: <80998.patch.9b0a9577f78f@nixpkgs.nixlore.dev>
+References: <80998@nixpkgs.nixlore.dev> <80998.patch.9b0a9577f78f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81004#issuecomment-590765037
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80998#discussion_r383749134
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not really liking this as we would ship the development headers for everyone using the lib. IIRC there was some discussions a few years ago about exactly this and I thought we fixed this. I'll look into this again.
+> diff --git a/nixos/modules/services/misc/parsoid.nix b/nixos/modules/services/misc/parsoid.nix
+> @@ -98,8 +98,29 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>        serviceConfig = {
+> -        User = "nobody";
+
+Yeah, nobody should be never used actually for services.
