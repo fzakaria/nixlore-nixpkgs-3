@@ -1,21 +1,51 @@
-From: "brettlyons" <brettlyons@users.noreply.github.com>
+From: "Brett Lyons" <blyons@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Remove vimPlugins.notational-fzf-vim
-Date: Tue, 25 Feb 2020 20:56:29 +0000
-Message-ID: <81054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "vimPlugins.notational-fzf-vim: Fix missing runtime deps"
+Date: Tue, 25 Feb 2020 20:56:30 +0000
+Message-ID: <81054.patch.d605ce73e735@nixpkgs.nixlore.dev>
+In-Reply-To: <81054@nixpkgs.nixlore.dev>
+References: <81054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81054/commits/d605ce73e735d24597252cc2657a7aa2adc4e80a
 X-GitHub-Login: brettlyons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vimPlugins.notational-fzf-vim as it is in nixos-unstable currently doesn't build.  This PR removes it.
-
-This plugin requires two patches to the plugin to set up a hardcoded search path for what is a more limited version of a duplicated feature that vimPlugins.fzf-vim already has available.
-
-I became aware of that after i made these commits and pr's, so, reverting.
-
+This reverts commit 976aa974354aa7f05d341a33e7c6854a8410f172.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81054
-base-commit: da5e340f74b1bdc0e0283f468b7cf8c027cc1a9d
+ pkgs/misc/vim-plugins/overrides.nix | 14 --------------
+ 1 file changed, 14 deletions(-)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index cecd53ae8201..c115f9b1cd62 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -28,9 +28,6 @@
+ 
+ # vCoolor dependency
+ , gnome3
+-
+-# notational-fzf-vim dependencies
+-, ripgrep
+ }:
+ 
+ self: super: {
+@@ -252,17 +249,6 @@ self: super: {
+   ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs(old: {
+     dependencies = with super; [ ultisnips ];
+   });
+-  
+-  notational-fzf-vim = super.notational-fzf-vim.overrideAttrs(old: {
+-    dependencies = with self; [ fzf-vim ];
+-    patchPhase = ''
+-      substituteInPlace plugin/notational_fzf.vim \
+-        --replace "'rg'" "'${ripgrep}/bin/rg'" \
+-        --replace \
+-        "let s:python_executable = executable('pypy3') ? 'pypy3' : 'python3'" \
+-        "let s:python_executable = '${python3}/bin/python3'"
+-    '';
+-  });
+ 
+   fzf-vim = super.fzf-vim.overrideAttrs(old: {
+     dependencies = [ self.fzfWrapper ];
