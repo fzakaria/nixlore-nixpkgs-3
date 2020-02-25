@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cut-the-crap: init at 1.0.0
-Date: Tue, 25 Feb 2020 06:39:48 +0000
-Message-ID: <75794.rc383683915@nixpkgs.nixlore.dev>
-In-Reply-To: <75794.rc383024625@nixpkgs.nixlore.dev>
-References: <75794@nixpkgs.nixlore.dev> <75794.rc383024625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swt: 4.5 -> 4.14
+Date: Tue, 25 Feb 2020 06:44:02 +0000
+Message-ID: <75609.c590710198@nixpkgs.nixlore.dev>
+In-Reply-To: <75609@nixpkgs.nixlore.dev>
+References: <75609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75794#discussion_r383683915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75609#issuecomment-590710198
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/cut-the-crap/default.nix b/pkgs/applications/video/cut-the-crap/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +}:
-> +(mkDerivation {
-> +  pname = "cut-the-crap";
-> +  version = "1.0.0";
-> +  src = fetchgit {
-> +    url = "https://github.com/jappeace/cut-the-crap";
-> +    sha256 = "1z4s0zan421q4722k32p0n33bsh7di1m6pbbdzqi7j87lfd9i7nk";
-> +    rev = "0ea8a0a0fd3e8d85f44337f13ef2445d22d1bf97";
-
-Maybe that's also automatically generated... I'll leave this review to someone else more familiar with Haskell :)
+I see. TBH I've lost interest in this update, maybe we should create a `swt4_14` derivation or likewise. I'm not closing this PR as there have been useful efforts made here.
