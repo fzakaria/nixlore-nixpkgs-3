@@ -1,13 +1,13 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 11:02:18 +0000
-Message-ID: <80931.rc383809181@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 11:02:26 +0000
+Message-ID: <80931.rc383809243@nixpkgs.nixlore.dev>
 In-Reply-To: <80931.rc383801917@nixpkgs.nixlore.dev>
 References: <80931@nixpkgs.nixlore.dev> <80931.rc383801917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383809181
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383809243
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = "install -Dm755 smartdns $out/bin/smartdns";
 
-> It is better to use as much upstream configs as possible to reduce the maintenance effort (the upstream service file will always have the recommended settings).
+> > `installPhase` should start with `runHook preInstall` and end with `runHook postInstall`.
 > 
-> It would be even better if upstream used a regular build tool like Meson, Autotools or CMake that would install all the files to their appropriate locations and patch the paths in the service file according to the chosen `--prefix` so we did not even have to maintain our own `installPhase`.
+> But I don't see the point there, since literally the `installPhase` is quite trivial.
 
-`installPhase` is required since upstream has not taken steps into such tools. I will try to use upstream service file instead but would you like to give me an example package? It will be gladly.
+This is done so that when user does `smartdns.overrideAttrs (attrs: { postInstall = ''do something with the installation''; })` it still works.
