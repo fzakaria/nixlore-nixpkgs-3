@@ -1,27 +1,17 @@
-From: "richardtjornhammar" <richardtjornhammar@users.noreply.github.com>
+From: "nbr" <nbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rPackages.RcppArmadillo seems to be broken
-Date: Tue, 25 Feb 2020 11:08:13 +0000
-Message-ID: <71331.c590813501@nixpkgs.nixlore.dev>
-In-Reply-To: <71331@nixpkgs.nixlore.dev>
-References: <71331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearchPlugins: add analysis-icu plugin
+Date: Tue, 25 Feb 2020 15:07:04 +0000
+Message-ID: <71235.c590913001@nixpkgs.nixlore.dev>
+In-Reply-To: <71235@nixpkgs.nixlore.dev>
+References: <71235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71331#issuecomment-590813501
-X-GitHub-Login: richardtjornhammar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71235#issuecomment-590913001
+X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can get this error with below arma.nix shell:
+> @nbr Can you fixup your history with interactive rebase to have one commit `elasticsearchPlugins: add analysis-icu plugin`?
 
-`
-{ pkgs ? import <nixpkgs> {} }:
-
-with pkgs;
-
-mkShell {
-  buildInputs = [
-    rPackages.RcppArmadillo
-  ];
-}
-`
+@worldofpeace Done. Thanks for guiding this PR through.
