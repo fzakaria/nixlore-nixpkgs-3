@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.livelossplot: init at v0.5.0
-Date: Tue, 25 Feb 2020 20:52:56 +0000
-Message-ID: <77281.rc384119439@nixpkgs.nixlore.dev>
-In-Reply-To: <77281.rc384114406@nixpkgs.nixlore.dev>
-References: <77281@nixpkgs.nixlore.dev> <77281.rc384114406@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 22:10:20 +0000
+Message-ID: <77281.rc384157251@nixpkgs.nixlore.dev>
+In-Reply-To: <77281.rc383029455@nixpkgs.nixlore.dev>
+References: <77281@nixpkgs.nixlore.dev> <77281.rc383029455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77281#discussion_r384119439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77281#discussion_r384157251
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/livelossplot/default.nix b/pkgs/development/python-modules/livelossplot/default.nix
 > @@ -0,0 +1,26 @@
 > [...]
-> +    repo   = pname;
-> +    rev    = "v.${version}";
-> +    sha256 = "0hih8z6y8pb1khp9nf8r4v4a4lv0rzrisd350qiakim83kakfy10";
+> +    sha256 = "1gvs30ypqnqi9d9zwi0y74lrzxfngmcsb435w2mb8215rqfrgmr4";
 > +  };
 > +
 > +  propagatedBuildInputs = [ matplotlib notebook ];
 > +
 > +  doCheck = false;
+> +  # very heavy dependencies: Keras, Pytorch, Tensorflow, Poutyne, Neptune
+> +  # (latter two not in Nixpkgs)
 
-Done.
+Added a `pythonImportsCheck`.
