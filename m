@@ -1,40 +1,40 @@
 From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] emacsPackages.isearch-prop: init at 2019-05-01
-Date: Tue, 25 Feb 2020 22:23:03 +0000
-Message-ID: <81061.patch.473f1423432d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] emacsPackages.git-undo: init at 2019-10-13
+Date: Tue, 25 Feb 2020 22:23:04 +0000
+Message-ID: <81061.patch.f135fdad38ec@nixpkgs.nixlore.dev>
 In-Reply-To: <81061@nixpkgs.nixlore.dev>
 References: <81061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81061/commits/473f1423432dafaad42684b131aedebcd3238178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81061/commits/f135fdad38ecacf7735aff89f66d78b865890d2b
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/isearch-prop/default.nix   | 36 +++++++++++++++++++
+ .../emacs/elisp-packages/git-undo/default.nix | 36 +++++++++++++++++++
  .../emacs/elisp-packages/manual-packages.nix  |  2 ++
  2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix b/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
 new file mode 100644
-index 000000000000..0db28255f70c
+index 000000000000..1b4da6340dc2
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
 @@ -0,0 +1,36 @@
 +{ stdenv, fetchFromGitHub, emacs, lib }:
 +
 +stdenv.mkDerivation {
-+  pname = "isearch-prop";
-+  version = "2019-05-01";
++  pname = "git-undo";
++  version = "2019-10-13";
 +
 +  src = fetchFromGitHub {
-+    owner = "emacsmirror";
-+    repo = "isearch-prop";
-+    rev = "4a2765f835dd115d472142da05215c4c748809f4";
-+    sha256 = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
++    owner = "jwiegley";
++    repo = "git-undo-el";
++    rev = "cf31e38e7889e6ade7d2d2b9f8719fd44f52feb5";
++    sha256 = "sha256-cVkK9EF6qQyVV3uVqnBEjF8e9nEx/8ixnM8PvxqCyYE=";
 +  };
 +
 +  buildInputs = [ emacs ];
@@ -53,23 +53,23 @@ index 000000000000..0db28255f70c
 +  '';
 +
 +  meta = {
-+    description = "Search text- or overlay-property contexts";
-+    homepage = "https://www.emacswiki.org/emacs/download/isearch-prop.el";
-+    license = lib.licenses.gpl3Plus;
++    description = "Revert region to most recent Git-historical version";
++    homepage = "https://github.com/jwiegley/git-undo-el";
++    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ leungbk ];
 +    platforms = emacs.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index fc71bc574b6a..061d58fbc5bc 100644
+index 061d58fbc5bc..9e0631c5d112 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -113,6 +113,8 @@
+@@ -88,6 +88,8 @@
+     };
+   };
  
-   isearch-plus = callPackage ./isearch-plus { };
- 
-+  isearch-prop = callPackage ./isearch-prop { };
++  git-undo = callPackage ./git-undo { };
 +
-   jam-mode = callPackage ./jam-mode { };
- 
-   llvm-mode = trivialBuild {
+   haskell-unicode-input-method = melpaBuild {
+     pname = "emacs-haskell-unicode-input-method";
+     version = "20110905.2307";
