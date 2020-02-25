@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] js_of_ocaml: 3.4.0 -> 3.5.2
-Date: Tue, 25 Feb 2020 07:19:22 +0000
-Message-ID: <75766.c590720693@nixpkgs.nixlore.dev>
-In-Reply-To: <75766@nixpkgs.nixlore.dev>
-References: <75766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nncp: init at 5.3.3
+Date: Tue, 25 Feb 2020 09:38:21 +0000
+Message-ID: <75772.rc383759556@nixpkgs.nixlore.dev>
+In-Reply-To: <75772.rc383028462@nixpkgs.nixlore.dev>
+References: <75772@nixpkgs.nixlore.dev> <75772.rc383028462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75766#issuecomment-590720693
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75772#discussion_r383759556
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve just pushed an update of eliom and ocsigen-toolkit. In order to update ocsigen-start (which needs pgocaml_ppx), could you please rebase? Thanks.
+> diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  preConfigure = ''
+> +    export GOCACHE=$PWD/.cache
+> +  '';
+> +
+> +  makeFlags = [
+> +    "PREFIX=$$out"
+> +    "CFGPATH=/etc/nncp.hjson"
+> +    "SENDMAIL=/run/wrappers/bin/sendmail"
+
+$SENDMAIL is just used to set the default path in the generated config file. NNCP default is `/usr/sbin/sendmail`, so `/run/wrappers/bin/sendmail`, which is just a wrapper for the system MTA (if installed) in NixOS, seems to be the best choice here.
