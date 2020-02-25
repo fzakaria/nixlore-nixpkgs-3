@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fastdtw: init at 0.3.4
-Date: Tue, 25 Feb 2020 05:57:25 +0000
-Message-ID: <78868.c590697980@nixpkgs.nixlore.dev>
-In-Reply-To: <78868@nixpkgs.nixlore.dev>
-References: <78868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackmagic: v1.6.1-317-gc9c8b08 -> v1.6.1-409-g7a595ea (add new targets)
+Date: Tue, 25 Feb 2020 07:59:51 +0000
+Message-ID: <79026.c590734052@nixpkgs.nixlore.dev>
+In-Reply-To: <79026@nixpkgs.nixlore.dev>
+References: <79026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78868#issuecomment-590697980
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79026#issuecomment-590734052
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.fastdtw python38Packages.fastdtw
+@GrahamcOfBorg build blackmagic
