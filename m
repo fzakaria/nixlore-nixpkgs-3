@@ -1,33 +1,38 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "Jeff Slight" <jslight90@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Gitlab v12.8
-Date: Tue, 25 Feb 2020 21:34:30 +0000
-Message-ID: <81057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gitlab-workhorse: 8.20.0 -> 8.21.0
+Date: Tue, 25 Feb 2020 21:34:31 +0000
+Message-ID: <81057.patch.146f25a72db1@nixpkgs.nixlore.dev>
+In-Reply-To: <81057@nixpkgs.nixlore.dev>
+References: <81057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81057/commits/146f25a72db159d28b923724be3513a665409b37
 X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update GitLab to latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81057
-base-commit: 26277c18fbe259b7480455350f284b6571ed61ed
+ .../version-management/gitlab/gitlab-workhorse/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index 9506a9a86c30..937c3576fc33 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -3,13 +3,13 @@
+ buildGoPackage rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "8.20.0";
++  version = "8.21.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-workhorse";
+     rev = "v${version}";
+-    sha256 = "0a64qrbyxvpqgf5ksczn3kisbhyx6fcw58g5nlag4jnjj6w5i0wr";
++    sha256 = "04vhshm9lwnx77q9l7znxwkvvwm3gxgxw12y1xwahfilj352xr7q";
+   };
+ 
+   goPackagePath = "gitlab.com/gitlab-org/gitlab-workhorse";
