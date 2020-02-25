@@ -1,15 +1,22 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
-Date: Tue, 25 Feb 2020 20:16:13 +0000
-Message-ID: <80355.c591047905@nixpkgs.nixlore.dev>
-In-Reply-To: <80355@nixpkgs.nixlore.dev>
-References: <80355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Gambit and Gerbil, fix #78921
+Date: Tue, 25 Feb 2020 20:17:37 +0000
+Message-ID: <80224.rc384102975@nixpkgs.nixlore.dev>
+In-Reply-To: <80224.rc383620947@nixpkgs.nixlore.dev>
+References: <80224@nixpkgs.nixlore.dev> <80224.rc383620947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-591047905
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384102975
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I'm not sure if I've understood correctly. Are you suggesting that packages which depend on `ghc822Binary` should be responsible for adding `llvm` to their `buildInputs` instead (on platforms where it's required)?
+> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+> @@ -38,6 +38,10 @@ stdenv.mkDerivation rec {
+>        #--enable-inline-jumps
+>        #--enable-char-size=1" ; default is 4
+>      )
+> +    export CC=${gcc}/bin/gcc CXX=${gcc}/bin/g++ \
+
+So not only is clang significantly slower (10x to +15% depending on settings), it generates code that is 3x slower!
