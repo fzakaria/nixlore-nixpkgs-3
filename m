@@ -1,15 +1,22 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.msgpack: 0.6.2 -> 1.0.0
-Date: Tue, 25 Feb 2020 19:52:02 +0000
-Message-ID: <81047.c591037379@nixpkgs.nixlore.dev>
-In-Reply-To: <81047@nixpkgs.nixlore.dev>
-References: <81047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keycloak: init 9.0.0
+Date: Tue, 25 Feb 2020 19:54:01 +0000
+Message-ID: <80897.rc384091091@nixpkgs.nixlore.dev>
+In-Reply-To: <80897.rc383726531@nixpkgs.nixlore.dev>
+References: <80897@nixpkgs.nixlore.dev> <80897.rc383726531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81047#issuecomment-591037379
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80897#discussion_r384091091
+X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lots of failures coming in from `nixpkgs-review`, I think we might need to split this into `msgpack_0_6_2` and `msgpack` to account for the ~20 or so pkgs that don't work with 1.0
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15349,6 +15349,8 @@ in
+>  
+>    jetty = callPackage ../servers/http/jetty { };
+>  
+> +  keycloak = callPackage ../servers/keycloak {};
+
+fixed, thanks.
