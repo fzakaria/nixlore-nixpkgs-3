@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 11:05:44 +0000
-Message-ID: <80931.rc383810823@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 11:07:26 +0000
+Message-ID: <80931.rc383811636@nixpkgs.nixlore.dev>
 In-Reply-To: <80931.rc383801584@nixpkgs.nixlore.dev>
 References: <80931@nixpkgs.nixlore.dev> <80931.rc383801584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383810823
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383811636
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = mkIf cfg.enable {
 > +    systemd.services.smartdns = {
 
-Just search for `systemd.packages` in pull requests. Example: https://github.com/NixOS/nixpkgs/pull/59480
+Thanks
