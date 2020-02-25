@@ -1,22 +1,27 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty does not start more
-Date: Tue, 25 Feb 2020 10:44:03 +0000
-Message-ID: <80936.c590803572@nixpkgs.nixlore.dev>
-In-Reply-To: <80936@nixpkgs.nixlore.dev>
-References: <80936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smartdns: init at 30
+Date: Tue, 25 Feb 2020 10:48:26 +0000
+Message-ID: <80931.rc383801584@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-590803572
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383801584
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ LIBGL_DEBUG=verbose kitty
-[056 11:43:24.816491] [glfw error 65542]: GLX: No GLXFBConfigs returned
-[056 11:43:24.816512] [glfw error 65545]: GLX: Failed to find a suitable GLXFBConfig
-[056 11:43:24.816535] Failed to create GLFW temp window! This usually happens because of old/broken OpenGL drivers. kitty requires working OpenGL 3.3 drivers.
-```
+> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +        description =
+> +          "Any extra config that will be appended in configuration file";
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.smartdns = {
 
-Similar issue happends also with alacritty. I guess it's a general problem
+Could you use upstream service file instead using `systemd.packages` option?
