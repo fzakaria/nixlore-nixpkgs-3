@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 17:01:37 +0000
-Message-ID: <80931.rc384002585@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 17:02:51 +0000
+Message-ID: <80931.rc384003373@nixpkgs.nixlore.dev>
 In-Reply-To: <80931.rc383991798@nixpkgs.nixlore.dev>
 References: <80931@nixpkgs.nixlore.dev> <80931.rc383991798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r384002585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r384003373
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch =
 > +    "substituteInPlace systemd/smartdns.service --replace /usr/bin/smartdns $out/bin/smartdns";
 
-This is a convention to make the diffs clean when adding new commands to the `postPatch` section.
+Also it will avoid the unidiomatic line break between `=` and `"`.
