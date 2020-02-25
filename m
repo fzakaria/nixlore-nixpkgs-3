@@ -1,15 +1,24 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: rectify URLs
-Date: Tue, 25 Feb 2020 15:41:29 +0000
-Message-ID: <81024.c590930919@nixpkgs.nixlore.dev>
-In-Reply-To: <81024@nixpkgs.nixlore.dev>
-References: <81024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smartdns: init at 30
+Date: Tue, 25 Feb 2020 15:42:29 +0000
+Message-ID: <80931.rc383961109@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.patch.25300d75be23@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.patch.25300d75be23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81024#issuecomment-590930919
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383961109
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, will relocate the patch! (DONE!)
+> diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
+> @@ -0,0 +1,54 @@
+> +
+> +{ stdenv, fetchFromGitHub, openssl, fetchpatch }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "smartdns";
+> +  version = "29";
+
+Looks like they just released https://github.com/pymumu/smartdns/releases/tag/Release30
