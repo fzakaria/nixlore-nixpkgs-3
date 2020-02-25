@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.qiskit-terra: init at 0.12.0
-Date: Tue, 25 Feb 2020 08:16:06 +0000
-Message-ID: <80464.c590740126@nixpkgs.nixlore.dev>
-In-Reply-To: <80464@nixpkgs.nixlore.dev>
-References: <80464@nixpkgs.nixlore.dev>
+Subject: Re: pyplot not working in ipython
+Date: Tue, 25 Feb 2020 09:16:44 +0000
+Message-ID: <80147.c590764149@nixpkgs.nixlore.dev>
+In-Reply-To: <80147@nixpkgs.nixlore.dev>
+References: <80147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80464#issuecomment-590740126
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-590764149
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.qiskit-terra python38Packages.qiskit-terra
+Just a small heads-up: use the matplotlib TK backend in the meantime, it is sleek and works.
