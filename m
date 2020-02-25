@@ -1,13 +1,13 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update Gambit and Gerbil, fix #78921
-Date: Tue, 25 Feb 2020 21:54:31 +0000
-Message-ID: <80224.rc384149618@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 21:59:15 +0000
+Message-ID: <80224.rc384152052@nixpkgs.nixlore.dev>
 In-Reply-To: <80224.rc383914447@nixpkgs.nixlore.dev>
 References: <80224@nixpkgs.nixlore.dev> <80224.rc383914447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384149618
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384152052
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    ./configure ''${options[@]}
 > +  postConfigure = ''
 
-Not sure what you mean. The build recipe works for me and for the borg. What "does not run"?
+I believe «does not run» is about just the `postConfigure` part. The build might succeed without this part being run.
