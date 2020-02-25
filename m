@@ -1,58 +1,43 @@
 From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] emacsPackages.mu4e-patch: init at 2019-05-09
-Date: Tue, 25 Feb 2020 22:23:07 +0000
-Message-ID: <81061.patch.b736e9048b1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] emacsPackages.apheleia: init at 2021-05-23
+Date: Tue, 25 Feb 2020 22:23:08 +0000
+Message-ID: <81061.patch.cf88d436dc2a@nixpkgs.nixlore.dev>
 In-Reply-To: <81061@nixpkgs.nixlore.dev>
 References: <81061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81061/commits/b736e9048b1b833b5d6bfd6959a010f20081c70c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81061/commits/cf88d436dc2a511700c955008ab6a0c608351d17
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/manual-packages.nix  |  2 +
- .../elisp-packages/mu4e-patch/default.nix     | 38 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix
+ .../emacs/elisp-packages/apheleia/default.nix | 36 +++++++++++++++++++
+ .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 8ad0846847df..0b54dcca1993 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -185,6 +185,8 @@
- 
-   };
- 
-+  mu4e-patch = callPackage ./mu4e-patch { };
-+
-   org-mac-link =
-     callPackage ./org-mac-link { };
- 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix b/pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
 new file mode 100644
-index 000000000000..4a436339ebc4
+index 000000000000..658a18c05867
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
+@@ -0,0 +1,36 @@
 +{ stdenv, fetchFromGitHub, emacs, lib }:
 +
 +stdenv.mkDerivation {
-+  pname = "mu4e-patch";
-+  version = "2019-05-09";
++  pname = "apheleia";
++  version = "2021-05-23";
 +
 +  src = fetchFromGitHub {
-+    owner = "seanfarley";
-+    repo = "mu4e-patch";
-+    rev = "522da46c1653b1cacc79cde91d6534da7ae9517d";
-+    sha256 = "sha256-1lV4dDuCdyCUXi/In2DzYJPEHuAc9Jfbz2ZecNZwn4I=";
++    owner = "raxod502";
++    repo = "apheleia";
++    rev = "f865c165dac606187a66b2b25a57d5099b452120";
++    sha256 = "sha256-n37jJsNOGhSjUtQysG3NVIjjayhbOa52iTXBc8SyKXE=";
 +  };
 +
-+  buildInputs = [
-+    emacs
-+  ];
++  buildInputs = [ emacs ];
 +
 +  buildPhase = ''
 +    runHook preBuild
@@ -68,10 +53,23 @@ index 000000000000..4a436339ebc4
 +  '';
 +
 +  meta = {
-+    description = "Colorize patch emails in mu4e";
-+    homepage = "https://github.com/seanfarley/mu4e-patch";
-+    license = lib.licenses.gpl3Plus;
++    description = "Reformat buffer stably";
++    homepage = "https://github.com/raxod502/apheleia";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ leungbk ];
 +    platforms = emacs.meta.platforms;
 +  };
 +}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 0b54dcca1993..f862a1ae8a54 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -65,6 +65,8 @@
+     };
+   };
+ 
++  apheleia = callPackage ./apheleia {};
++
+   emacspeak = callPackage ./emacspeak {};
+ 
+   ess-R-object-popup =
