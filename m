@@ -1,12 +1,12 @@
 From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update Gambit and Gerbil, fix #78921
-Date: Tue, 25 Feb 2020 20:17:37 +0000
-Message-ID: <80224.rc384102975@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 20:21:48 +0000
+Message-ID: <80224.rc384104969@nixpkgs.nixlore.dev>
 In-Reply-To: <80224.rc383620947@nixpkgs.nixlore.dev>
 References: <80224@nixpkgs.nixlore.dev> <80224.rc383620947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384102975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384104969
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      )
 > +    export CC=${gcc}/bin/gcc CXX=${gcc}/bin/g++ \
 
-So not only is clang significantly slower (10x to +15% depending on settings), it generates code that is 3x slower!
+I don't remember the numbers that were quoted at the recent Gambit@30 conference, but I remember that they were also skewed significantly in favor of GCC.
+
+I'm sure that Gambit and/or Clang could be fixed to make the combination faster, but that's work that no one has done yet.
