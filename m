@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyamlcpp: don't use multiple outputs
-Date: Tue, 25 Feb 2020 09:52:12 +0000
-Message-ID: <81004.merged.1582624332@nixpkgs.nixlore.dev>
-In-Reply-To: <81004@nixpkgs.nixlore.dev>
-References: <81004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: add 8.8.3 (copied from 8.8.2)
+Date: Tue, 25 Feb 2020 09:53:24 +0000
+Message-ID: <80975.c590780839@nixpkgs.nixlore.dev>
+In-Reply-To: <80975@nixpkgs.nixlore.dev>
+References: <80975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81004
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80975#issuecomment-590780839
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52a076e3a4d8aace83deefdd48a76dc0b6d4902c.
+@GrahamcOfBorg build haskell.compiler.ghc883
+
+@ggreif The CI failure is probably from some other problem in `haskell-updates`.  It is likely this PR didn't cause it, so you can probably ignore it.
