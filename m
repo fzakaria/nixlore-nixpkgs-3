@@ -1,35 +1,54 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] R: fix build on aarch64 by removing a failing test
-Date: Tue, 25 Feb 2020 22:40:27 +0000
-Message-ID: <81064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] R: Enable java support on all platforms
+Date: Tue, 25 Feb 2020 22:40:28 +0000
+Message-ID: <81064.patch.fcf48b858380@nixpkgs.nixlore.dev>
+In-Reply-To: <81064@nixpkgs.nixlore.dev>
+References: <81064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81064/commits/fcf48b858380e21c3f020c8180f4ef252d7ae4b1
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix R on aarch64 in 20.03
+(cherry picked from commit 4e5aeca90bba12fb23e87e63dfedbd0890bc6139)
 
-###### Things done
-Backported changes from #80759
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc  @NixOS/nixos-release-managers
-
+This is required to fix R on aarch64
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81064
-base-commit: ae0222c27ed0f9b4c4560c964aa4b16649aec2b5
+ pkgs/applications/science/math/R/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 517fc9d7b320..914f6a49b179 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -7,7 +7,6 @@
+ # R as of writing does not support outputting both .so and .a files; it outputs:
+ #     --enable-R-static-lib conflicts with --enable-R-shlib and will be ignored
+ , static ? false
+-, javaSupport ? (!stdenv.hostPlatform.isAarch32 && !stdenv.hostPlatform.isAarch64)
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -23,9 +22,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     bzip2 gfortran libX11 libXmu libXt libXt libjpeg libpng libtiff ncurses
+     pango pcre perl readline texLive xz zlib less texinfo graphviz icu
+-    pkgconfig bison imake which openblas curl tcl tk
+-  ] ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ]
+-    ++ stdenv.lib.optional javaSupport jdk;
++    pkgconfig bison imake which openblas curl tcl tk jdk
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ];
+ 
+   patches = [
+     ./no-usr-local-search-paths.patch
+@@ -57,7 +55,7 @@ stdenv.mkDerivation rec {
+       CC=$(type -p cc)
+       CXX=$(type -p c++)
+       FC="${gfortran}/bin/gfortran" F77="${gfortran}/bin/gfortran"
+-      ${stdenv.lib.optionalString javaSupport "JAVA_HOME=\"${jdk}\""}
++      JAVA_HOME="${jdk}"
+       RANLIB=$(type -p ranlib)
+       R_SHELL="${stdenv.shell}"
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
