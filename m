@@ -1,17 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ccellado" <ccellado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: init at 1.6.4
-Date: Tue, 25 Feb 2020 08:18:09 +0000
-Message-ID: <80696.r363940304@nixpkgs.nixlore.dev>
-In-Reply-To: <80696@nixpkgs.nixlore.dev>
-References: <80696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deadbeef: 1.8.0 -> 1.8.2
+Date: Tue, 25 Feb 2020 08:21:44 +0000
+Message-ID: <81010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80696#pullrequestreview-363940304
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81010
+X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+New release : https://github.com/DeaDBeeF-Player/deadbeef/releases/tag/1.8.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81010
+base-commit: e1e71e5886576a5054fecb47d21b0515aff08367
