@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 25 Feb 2020 10:48:26 +0000
-Message-ID: <80931.rc383801584@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2020 10:48:59 +0000
+Message-ID: <80931.rc383801917@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.patch.25300d75be23@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.patch.25300d75be23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383801584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r383801917
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/tools/networking/smartdns/default.nix b/pkgs/tools/networking/smartdns/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +        description =
-> +          "Any extra config that will be appended in configuration file";
-> +      };
-> +    };
+> +    sha256 = "06kgmahgma0ybhacqzj5sfazmhzs3p27a0sxik4xbbk3dyqn9ykj";
 > +  };
 > +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.smartdns = {
+> +  buildInputs = [ openssl ];
+> +
+> +  sourceRoot = "source/src";
+> +
+> +  installPhase = "install -Dm755 smartdns $out/bin/smartdns";
 
-Could you use upstream service file instead using `systemd.packages` option?
+`installPhase` should start with `runHook preInstall` and end with `runHook postInstall`.
