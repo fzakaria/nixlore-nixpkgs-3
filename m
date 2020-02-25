@@ -1,49 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ACME module does not request certificate afte rebuild
-Date: Tue, 25 Feb 2020 23:46:20 +0000
-Message-ID: <81069@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_netpbm:_10.82.01_=E2=86=92_10.89.1?=
+Date: Tue, 25 Feb 2020 23:47:00 +0000
+Message-ID: <81063.rc384196194@nixpkgs.nixlore.dev>
+In-Reply-To: <81063.patch.7566c09a0ccc@nixpkgs.nixlore.dev>
+References: <81063@nixpkgs.nixlore.dev> <81063.patch.7566c09a0ccc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81069
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81063#discussion_r384196194
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
+> @@ -1,39 +1,75 @@
+> [...]
+> -    sha256 = "17fmyjbxp1l18rma7gb0m8wd9kx2iwhqs8dd6fpalsn2cr8mf8hf";
+> +    rev = "3735";
+> +    sha256 = "hRepEUBlf83p77Amjze+Qz7XTHhCuPdV01K/UabR89Q=";
+>    };
+>  
+> -  postPatch = /* CVE-2005-2471, from Arch */ ''
+> +  postPatch = ''
+> +    # CVE-2005-2471, from Arch
 
-I have configured the new ACME module (from 20.03) and after a rebuild nothing happened. I expected to have a certificate or a (failed) certificate request, but neither of these happened.
-
-Apparently I have to wait four days until my certificates would automatically appear, that is a bit long.
-```
-NEXT                         LEFT        LAST                         PASSED  UNIT                            ACTIVATES
-Wed 2020-02-26 01:01:55 CET  16min left  Tue 2020-02-25 01:01:55 CET  23h ago systemd-tmpfiles-clean.timer    systemd-tmpfiles-clean.service
-Mon 2020-03-02 00:39:57 CET  4 days left n/a                          n/a     acme-hermes.lossy.network.timer acme-hermes.lossy.network.service
-```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Configure a certificate through security.acme
-2. Rebuild
-3. The certificate request doesn't happen before the systemd-timer is due
-
-**Expected behavior**
-I should have a certificate as soon as possible.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.5, NixOS, 20.09.git.e661d071f50 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre214664.d363be93b49, nixos-hardware, nixos-unstable-20.09pre214664.d363be93b49"`
- - channels(hexa): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-
-@m1cr0man
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81069
+Is there an upstream bug?
