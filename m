@@ -1,15 +1,22 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.6.0 -> 0.6.1
-Date: Wed, 26 Feb 2020 16:19:24 +0000
-Message-ID: <81017.c591512382@nixpkgs.nixlore.dev>
-In-Reply-To: <81017@nixpkgs.nixlore.dev>
-References: <81017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
+Date: Wed, 26 Feb 2020 16:24:12 +0000
+Message-ID: <81033.rc384607081@nixpkgs.nixlore.dev>
+In-Reply-To: <81033.rc384545003@nixpkgs.nixlore.dev>
+References: <81033@nixpkgs.nixlore.dev> <81033.rc384545003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81017#issuecomment-591512382
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#discussion_r384607081
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be merged as far as I can see. I've tested it locally on the same builds I have for 0.6.0 and everything works as expected.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel-1/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-1/default.nix
+> @@ -0,0 +1,551 @@
+> +{ stdenv, callPackage, lib, fetchurl, fetchFromGitHub
+> +, runCommand, runCommandCC, makeWrapper, recurseIntoAttrs
+> +# this package (through the fixpoint glass)
+> +, bazel
+
+Fixed, I was confused about this too, I kept that consistent with before
