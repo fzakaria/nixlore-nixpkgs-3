@@ -1,19 +1,17 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: "akirakyle" <akirakyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: Configurable download directory permissions
-Date: Mon, 24 Feb 2020 06:35:31 +0000
-Message-ID: <70542.c590184653@nixpkgs.nixlore.dev>
-In-Reply-To: <70542@nixpkgs.nixlore.dev>
-References: <70542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [WIP] sage: 8.9 -> 9.0, switch to python3
+Date: Wed, 26 Feb 2020 01:01:18 +0000
+Message-ID: <70474.c591178988@nixpkgs.nixlore.dev>
+In-Reply-To: <70474@nixpkgs.nixlore.dev>
+References: <70474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70542#issuecomment-590184653
-X-GitHub-Login: dsg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70474#issuecomment-591178988
+X-GitHub-Login: akirakyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are already two pull requests open to fix the issue caused by this PR:
-https://github.com/NixOS/nixpkgs/pull/76552
-https://github.com/NixOS/nixpkgs/pull/78113
+I was wondering what the status of this is? It appears that as of Jan 1, 2020, sage 9.0 has been released running entirely on python 3 and I was hoping to use it.
 
-I agree though that setting perms on every start is suboptimal.
+Thanks!
