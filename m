@@ -1,17 +1,15 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request: update certbot to 1.2.0
-Date: Wed, 26 Feb 2020 23:26:33 +0000
-Message-ID: <81148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.insect: init at 5.4.0
+Date: Wed, 26 Feb 2020 23:34:41 +0000
+Message-ID: <81070.merged.1582760081@nixpkgs.nixlore.dev>
+In-Reply-To: <81070@nixpkgs.nixlore.dev>
+References: <81070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81148
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81070
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update certbot
-Current packaged version is 0.39.0, upstream version is 1.2.0.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81148
+Merged into master as fb822c5d97835fc2560c52be3a341d66a0903047.
