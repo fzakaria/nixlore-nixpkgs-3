@@ -1,10 +1,12 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "Georges Dubus" <georges.dubus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cabal2nix: split into a lightweight version and a wrapper
-Date: Wed, 26 Feb 2020 15:18:48 +0000
-Message-ID: <81125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cabal2nix: split into a lightweight version and a wrapper
+Date: Wed, 26 Feb 2020 15:18:49 +0000
+Message-ID: <81125.patch.9f46e2b2ce9a@nixpkgs.nixlore.dev>
+In-Reply-To: <81125@nixpkgs.nixlore.dev>
+References: <81125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81125/commits/9f46e2b2ce9a9d1ce4769c6a751211b5454dadf0
 X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,23 +29,56 @@ utility (`cabal2nix`).
 
 This commit also switches to the default ghc, to reduce the likelyhood of
 building a different ghc when calling `callCabal2nix`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81125
-base-commit: c6c54c898b2e2754ed2c4ae529dfe6c29ca54ee6
+ .../haskell-modules/make-package-set.nix      |  2 +-
+ pkgs/top-level/all-packages.nix               | 24 +++++++++----------
+ 2 files changed, 12 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 17fb1ab8ae85..1418cfef0574 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -124,7 +124,7 @@ let
+       sha256Arg = if sha256 == null then "--sha256=" else ''--sha256="${sha256}"'';
+     in buildPackages.stdenv.mkDerivation {
+       name = "cabal2nix-${name}";
+-      nativeBuildInputs = [ buildPackages.cabal2nix ];
++      nativeBuildInputs = [ buildPackages.cabal2nix-unwrapped ];
+       preferLocalBuild = true;
+       allowSubstitutes = false;
+       phases = ["installPhase"];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 480b9d7b6d27..e6aef17b55fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1336,19 +1336,17 @@ in
+ 
+   cue2pops = callPackage ../tools/cd-dvd/cue2pops { };
+ 
+-  cabal2nix = haskell.lib.overrideCabal (haskell.lib.generateOptparseApplicativeCompletion "cabal2nix" haskell.packages.ghc881.cabal2nix) (drv: {
+-    isLibrary = false;
+-    enableSharedExecutables = false;
+-    executableToolDepends = (drv.executableToolDepends or []) ++ [ makeWrapper ];
+-    postInstall = ''
+-      exe=$out/libexec/${drv.pname}-${drv.version}/${drv.pname}
+-      install -D $out/bin/${drv.pname} $exe
+-      rm -rf $out/{bin,lib,share}
+-      makeWrapper $exe $out/bin/${drv.pname} \
+-        --prefix PATH ":" "${nix}/bin" \
+-        --prefix PATH ":" "${nix-prefetch-scripts}/bin"
+-    '' + (drv.postInstall or "");
+-  });
++  cabal2nix-unwrapped = haskell.lib.justStaticExecutables (haskell.lib.generateOptparseApplicativeCompletion "cabal2nix" haskellPackages.cabal2nix);
++
++  cabal2nix = symlinkJoin {
++    inherit (cabal2nix-unwrapped) name meta;
++    nativeBuildInputs = [ makeWrapper ];
++    paths = [ cabal2nix-unwrapped ];
++    postBuild = ''
++      wrapProgram $out/bin/cabal2nix \
++        --prefix PATH ":" "${lib.makeBinPath [ nix nix-prefetch-scripts ]}"
++    '';
++  };
+ 
+   stack2nix = with haskell.lib; overrideCabal (justStaticExecutables haskellPackages.stack2nix) (drv: {
+     executableToolDepends = [ makeWrapper ];
