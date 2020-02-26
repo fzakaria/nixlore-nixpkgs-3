@@ -1,31 +1,35 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update tensorflow (1.15.1) to work with glibc 2.3 and bazel_1
-Date: Wed, 26 Feb 2020 11:40:57 +0000
-Message-ID: <81035.rc384439867@nixpkgs.nixlore.dev>
-In-Reply-To: <81035.patch.1dc0db8481a3@nixpkgs.nixlore.dev>
-References: <81035@nixpkgs.nixlore.dev> <81035.patch.1dc0db8481a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
+Date: Wed, 26 Feb 2020 11:41:26 +0000
+Message-ID: <81033.rc384440114@nixpkgs.nixlore.dev>
+In-Reply-To: <81033.rc384407883@nixpkgs.nixlore.dev>
+References: <81033@nixpkgs.nixlore.dev> <81033.rc384407883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81035#discussion_r384439867
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#discussion_r384440114
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-> @@ -1,11 +1,12 @@
+> diff --git a/pkgs/development/tools/build-managers/bazel/common.nix b/pkgs/development/tools/build-managers/bazel/common.nix
+> @@ -0,0 +1,563 @@
 > [...]
->  , cacert
->  , lib
-> +, bazel
->  }:
->  
->  args@{
->    name
-> +, bazelVersion ? bazel
+> +      srcs.io_bazel_skydoc
+> +      srcs.bazel_skylib
+> +      srcs.io_bazel_rules_sass
+> +      srcs.platforms
+> +      (if stdenv.hostPlatform.isDarwin
+> +       then srcs."java_tools_javac11_darwin-${javac11}.zip"
+> +       else srcs."java_tools_javac11_linux-${javac11}.zip")
+> +      srcs."coverage_output_generator-v2.0.zip"
 
-I think `bazelVerson` gives the wrong hint (is it a string?). How about going with just `bazel`?
+https://github.com/NixOS/nixpkgs/commit/ba327a54b67732a715cc4237f5de20411b635319
 
-I've done the same change in https://github.com/NixOS/nixpkgs/pull/80953/commits/e5d8d31a3bb2c15e1e12a06db5e6911d0330221b
+https://github.com/NixOS/nixpkgs/commit/950da6263f7f861246ac284e45f51ff0073e9d8d
 
-I like sticking to just `bazel` as that is the package name and is more intuitive for users already knowing the standard `.override { }` mechanism.
+https://github.com/NixOS/nixpkgs/commit/67904dccbb0dfc01c9f8d242db6302cbdfcdb195
+
+https://github.com/NixOS/nixpkgs/commit/7e5b2e74b7ee31e26fb3ced45ef74758d682505a
+
+Looks mostly like android tools, javac, and the bazel toolchain
