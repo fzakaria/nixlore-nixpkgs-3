@@ -1,15 +1,17 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "sjfloat" <sjfloat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cadence doesn't see jack
-Date: Wed, 26 Feb 2020 19:44:32 +0000
-Message-ID: <55574.c591608484@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 19:52:14 +0000
+Message-ID: <55574.c591611788@nixpkgs.nixlore.dev>
 In-Reply-To: <55574@nixpkgs.nixlore.dev>
 References: <55574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55574#issuecomment-591608484
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55574#issuecomment-591611788
+X-GitHub-Login: sjfloat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it's works with pulseaudio bridge, renoise jack ... I think we have dirty bug in jack2/dbus yes, try to figure out what.
+Off-hand, I can say that ardour, hydrogen, bristol, patchage all work for me. Ingen and ecasound are examples of apps with similar issues to the above.
+
+I'm pretty new to NixOS, but I'd be happy to contribute in whatever way I can -- testing, etc.
