@@ -1,25 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arrow-cpp: 0.15.1 -> 0.16.0
-Date: Wed, 26 Feb 2020 09:24:33 +0000
-Message-ID: <79817.rc384366526@nixpkgs.nixlore.dev>
-In-Reply-To: <79817.rc384329908@nixpkgs.nixlore.dev>
-References: <79817@nixpkgs.nixlore.dev> <79817.rc384329908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nix-store-gcs-proxy service
+Date: Wed, 26 Feb 2020 14:15:53 +0000
+Message-ID: <79925.rc384517980@nixpkgs.nixlore.dev>
+In-Reply-To: <79925.rc382030675@nixpkgs.nixlore.dev>
+References: <79925@nixpkgs.nixlore.dev> <79925.rc382030675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79817#discussion_r384366526
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79925#discussion_r384517980
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -40,6 +40,15 @@ in stdenv.mkDerivation rec {
->      ./jemalloc-disable-shared.patch
->    ];
-> 
-> +  # Adjust CMake target names to make -DCMAKE_FIND_PACKAGE_PREFER_CONFIG=ON work.
-> +  # Remove this when updating to the next version.
-> +  postPatch = ''
-> +    patch -p2 < ${(fetchpatch {
+> diff --git a/nixos/tests/nix-store-gcs-proxy.nix b/nixos/tests/nix-store-gcs-proxy.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +        address = "localhost:5555";
+> +      };
+> +    };
+> +  };
+> +
+> +  testScript = ''
+> +    start_all()
+> +    # the nix-store-gcs-proxy executable needs valid credentials to be
 
-Nice, I didn't know about that.
+Yeah, I think we have been setting the bar of acceptance too high and it's unfair to @mrkkrp
