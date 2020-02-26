@@ -1,33 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pastel: 0.6.1 -> 0.7.0
-Date: Wed, 26 Feb 2020 01:25:16 +0000
-Message-ID: <81077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pastel: 0.6.1 -> 0.7.0
+Date: Wed, 26 Feb 2020 01:25:17 +0000
+Message-ID: <81077.patch.d032f5a8d22c@nixpkgs.nixlore.dev>
+In-Reply-To: <81077@nixpkgs.nixlore.dev>
+References: <81077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81077/commits/d032f5a8d22c57eca9a710ea3662586236437ed9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Changelog: https://github.com/sharkdp/pastel/releases/tag/v0.7.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81077
-base-commit: 705afab44d7f4341a567a12256ffe6097d156f04
+ pkgs/applications/misc/pastel/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/pastel/default.nix b/pkgs/applications/misc/pastel/default.nix
+index 7b070e32ca56..4847f06ebb82 100644
+--- a/pkgs/applications/misc/pastel/default.nix
++++ b/pkgs/applications/misc/pastel/default.nix
+@@ -2,22 +2,23 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pastel";
+-  version = "0.6.1";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1c47bph1qraq3g0g5bp23jqlz7qdn4f8vh264y937jz17avvacx5";
++    sha256 = "1fh0l64bvpbgm1725qmyq3042pglr8wz3w1azjv6lml9ivrm4b0k";
+   };
+ 
+-  cargoSha256 = "1hkqahsrhmgcpgp0pvfpc0wmwqivnqylsxzjrz63k1s9ssdv9syy";
++  cargoSha256 = "0q7p66r6hwqaalwm9fd2bshadlynhjf3pzd6rnamr07mknyfzh5s";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
+   meta = with stdenv.lib; {
+     description = "A command-line tool to generate, analyze, convert and manipulate colors";
+-    homepage = https://github.com/sharkdp/pastel;
++    homepage = "https://github.com/sharkdp/pastel";
++    changelog = "https://github.com/sharkdp/pastel/releases/tag/v${version}";
+     license = with licenses; [ asl20 /* or */ mit ];
+     maintainers = with maintainers; [ davidtwco ];
+     platforms = platforms.all;
