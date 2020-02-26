@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.msgpack: 0.6.2 -> 1.0.0
-Date: Wed, 26 Feb 2020 20:15:16 +0000
-Message-ID: <80934.c591621473@nixpkgs.nixlore.dev>
-In-Reply-To: <80934@nixpkgs.nixlore.dev>
-References: <80934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: provide fallback for kernels with missing prlimit64
+Date: Wed, 26 Feb 2020 20:24:58 +0000
+Message-ID: <80961.c591625408@nixpkgs.nixlore.dev>
+In-Reply-To: <80961@nixpkgs.nixlore.dev>
+References: <80961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80934#issuecomment-591621473
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80961#issuecomment-591625408
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my original comment, I meant to edit the vimPlugins.deoplete so that the `python3` interpreter it has would contain a package set specific to the vim plugin.
+> I'm not sure that people will realize that. The presence of that patch would suggest (not unreasonably) that we're committed to supporting RHEL6.
+
+If that is a concern, I could add a comment saying "This patch is maintained by @veprbl. If it gives you trouble to fill free to ping me, I'd be happy to help."
