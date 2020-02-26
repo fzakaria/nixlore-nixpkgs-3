@@ -1,15 +1,24 @@
-From: "cohei" <cohei@users.noreply.github.com>
+From: "nothingelsematters" <nothingelsematters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmigemo: init at 1.3e
-Date: Wed, 26 Feb 2020 17:26:25 +0000
-Message-ID: <81132.c591545086@nixpkgs.nixlore.dev>
-In-Reply-To: <81132@nixpkgs.nixlore.dev>
-References: <81132@nixpkgs.nixlore.dev>
+Subject: lightdm webkit greeter package request
+Date: Wed, 26 Feb 2020 18:02:31 +0000
+Message-ID: <81133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81132#issuecomment-591545086
-X-GitHub-Login: cohei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81133
+X-GitHub-Login: nothingelsematters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainers not yet set. Who should I assign?
+**Project description**
+brand fashionable greeter for lightdm display manager
+
+**Metadata**
+
+* homepage URL: https://github.com/Antergos/web-greeter
+* source URL: https://github.com/Antergos/web-greeter
+* license: GPL-3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81133
