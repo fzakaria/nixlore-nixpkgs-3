@@ -1,29 +1,24 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
-Date: Wed, 26 Feb 2020 03:26:42 +0000
-Message-ID: <80355.c591219722@nixpkgs.nixlore.dev>
-In-Reply-To: <80355@nixpkgs.nixlore.dev>
-References: <80355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] luaPackages.luv: cleanup build
+Date: Wed, 26 Feb 2020 09:08:25 +0000
+Message-ID: <80528.rc384357747@nixpkgs.nixlore.dev>
+In-Reply-To: <80528.rc384202200@nixpkgs.nixlore.dev>
+References: <80528@nixpkgs.nixlore.dev> <80528.rc384202200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-591219722
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528#discussion_r384357747
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think that `propagatedBuildInputs` is the right place to add `llvm`. I'd prefer if those builds that need LLVM (on certain) platforms express that dependency explicitly.
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -99,6 +99,51 @@ with self; {
+>  
+>    luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
+>  
+> +  luv = pkgs.stdenv.mkDerivation rec {
 
-It's my understanding that the builds that need LLVM are exactly "things built with ghc822Binary on arm". On current master, for example, trying to build a basic Haskell hello world without nix:
-```
-$ cat Test.hs
-main = putStrLn "Hello, World!"
+:+1: for catching that @teto (`neovim` builds fine because `doCheck = false` by default). After a while trying to debug this - I've finally realized that the `BUILD_MODULE` cmake flag is what's so problematic - they either install it as a module without headers (which is good only for native Lua packages) or they install everything (which is suitable for neovim). This very issue is what created the original motivation for the `libluv` and `luv` different derivations ! I've failed to understand that earlier..
 
-$ nix run -f . haskell.compiler.ghc822Binary -c ghc -c ./Test.hs
-# [ trimmed warnings ]
-<no location info>: error:
-    Warning: Couldn't figure out LLVM version!
-             Make sure you have installed LLVM 3.9
-ghc: could not execute: opt
-```
-It seems to be a runtime dependency of ghc resolved via `PATH`. `propagatedBuildInputs` doesn't exactly capture that. In general it's the kind of thing that would go in a wrapper, is that safe to to apply here?
+Let's wait for their response for my https://github.com/luvit/luv/pull/458#issuecomment-591316547 .
