@@ -1,27 +1,45 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tlp: 1.2.2 -> 1.3.1
-Date: Wed, 26 Feb 2020 18:22:54 +0000
-Message-ID: <81087.rc384677728@nixpkgs.nixlore.dev>
-In-Reply-To: <81087.rc384669919@nixpkgs.nixlore.dev>
-References: <81087@nixpkgs.nixlore.dev> <81087.rc384669919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/version: validate system.stateVersion
+Date: Wed, 26 Feb 2020 18:37:33 +0000
+Message-ID: <81135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81087#discussion_r384677728
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81135
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
-> @@ -45,77 +32,51 @@ in
-> [...]
-> +      sockets.systemd-rfkill.enable = false;
-> +      services.systemd-rfkill.enable = false;
-> +
-> +      services.tlp = {
-> +        # XXX: The service should reload whenever the configuration changes,
-> +        # otherwise newly set power options remain inactive until reboot (or
-> +        # manual unit restart.)
-> +        restartTriggers = [ cfg.extraConfig ];
+###### Motivation for this change
 
-You never know, there's some crazy stuff in perl.
+Stripped down #80907 to validate only.
+
+###### Things done
+
+Correctly invalid (on branch nixos-20.03):
+
+- "19", "19.3"
+- "unstable", "nixos-unstable", "nixos.unstable"
+- "19.04"
+
+Questionably invalid (on branch nixos-20.03):
+
+- "20.09": future value, not used yet, but there might still be reason for setting this
+
+Correctly valid:
+
+- "19.03"
+- "16.09"
+
+Incorrectly valid:
+
+- "xy.03"
+
+###### Open questions
+
+- Is this the right place to encode how NixOS versions look like?
+- Should future NixOS versions be valid?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81135
+base-commit: 2dff70f0f3016d675852dc05bfbfe572c2628d0c
