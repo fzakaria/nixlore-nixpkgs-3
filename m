@@ -1,21 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-suspend.service doesn't support lib/systemd/system-sleep dropins
-Date: Wed, 26 Feb 2020 18:47:34 +0000
-Message-ID: <81136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartmontools: 7.0 -> 7.1 and devicedb updated to latest
+Date: Wed, 26 Feb 2020 18:49:38 +0000
+Message-ID: <81099.c591582266@nixpkgs.nixlore.dev>
+In-Reply-To: <81099@nixpkgs.nixlore.dev>
+References: <81099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81136
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81099#issuecomment-591582266
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The docs say
-> Note that scripts or binaries dropped in /usr/lib/systemd/system-sleep/ are intended for local use only and should be considered hacks. If applications want to react to system suspend/hibernation and resume, they should rather use the Inhibitor interface[1].
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-and we don't link these at /etc/systemd/system-sleep if they exist in package in systemd.packages.
-I don't really think we should encourage this since it says **this is a hack**, but it's worth noting in the tracker at least, if anyone notices this, they will not work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81136
+https://discourse.nixos.org/t/nixos-20-03-feature-freeze/5655/37
