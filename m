@@ -1,23 +1,32 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calls: 0.1.1 -> 0.1.2
-Date: Wed, 26 Feb 2020 02:31:10 +0000
-Message-ID: <81058.rc384244446@nixpkgs.nixlore.dev>
-In-Reply-To: <81058.patch.fa7e3a20e198@nixpkgs.nixlore.dev>
-References: <81058@nixpkgs.nixlore.dev> <81058.patch.fa7e3a20e198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 6.5.1 -> 6.5.3
+Date: Wed, 26 Feb 2020 02:31:18 +0000
+Message-ID: <81083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81058#discussion_r384244446
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81083
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
-> @@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
->  
->    mesonFlags = [
->      # docs fail to build
-> -    # https://source.puri.sm/Librem5/calls/issues/99
-> +    # "https://source.puri.sm/Librem5/calls"/issues/99
+###### Motivation for this change
+https://support.gitkraken.com/release-notes/current/#version-653
 
-@ryantm found a bug in the URL quoting heuristic!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81083
+base-commit: a0f50fe24b639b3974183f02eb61d205791bcd3b
