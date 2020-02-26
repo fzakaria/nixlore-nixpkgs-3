@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_zsh-powerlevel10k:_1.0_=E2=86=92_1.2.0?=
-Date: Wed, 26 Feb 2020 22:49:36 +0000
-Message-ID: <81140.c591684739@nixpkgs.nixlore.dev>
-In-Reply-To: <81140@nixpkgs.nixlore.dev>
-References: <81140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial: add withPackages
+Date: Wed, 26 Feb 2020 23:07:08 +0000
+Message-ID: <81100.c591690661@nixpkgs.nixlore.dev>
+In-Reply-To: <81100@nixpkgs.nixlore.dev>
+References: <81100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81140#issuecomment-591684739
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81100#issuecomment-591690661
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested this on my system. Seems to be working just fine. Thanks!
+is it really required to put evolve into buildInputs? Can't we just use `hg --config extensions.evolve= evolve` inside virtual env or nix-shell?
