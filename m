@@ -1,33 +1,35 @@
-From: "cohei" <cohei@users.noreply.github.com>
+From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cmigemo: init at 1.3e
-Date: Wed, 26 Feb 2020 17:23:03 +0000
-Message-ID: <81132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cohei
+Date: Wed, 26 Feb 2020 17:23:04 +0000
+Message-ID: <81132.patch.8a6f8043d21a@nixpkgs.nixlore.dev>
+In-Reply-To: <81132@nixpkgs.nixlore.dev>
+References: <81132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81132/commits/8a6f8043d21a893d755e35f99e8720fb4f48354d
 X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cmigemo is a tool that supports Japanese incremental search with Romaji.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81132
-base-commit: 6cbcb7599c7d225625e6573fc6522102edd6fbbc
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3bc103427a58..584f7d174747 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1641,6 +1641,12 @@
+     githubId = 5561189;
+     name = "Cody Opel";
+   };
++  cohei = {
++    email = "a.d.xvii.kal.mai@gmail.com";
++    github = "cohei";
++    githubId = 3477497;
++    name = "TANIGUCHI Kohei";
++  };
+   cohencyril = {
+     email = "cyril.cohen@inria.fr";
+     github = "CohenCyril";
