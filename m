@@ -1,15 +1,36 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mercurial: add withPackages
-Date: Wed, 26 Feb 2020 23:07:08 +0000
-Message-ID: <81100.c591690661@nixpkgs.nixlore.dev>
-In-Reply-To: <81100@nixpkgs.nixlore.dev>
-References: <81100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rakudo: 2020.01.1 -> 2020.02
+Date: Wed, 26 Feb 2020 23:09:26 +0000
+Message-ID: <81146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81100#issuecomment-591690661
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81146
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it really required to put evolve into buildInputs? Can't we just use `hg --config extensions.evolve= evolve` inside virtual env or nix-shell?
+dependencies:
+moarvm: 2020.01.1 -> 2020.02
+nqp: 2020.01 -> 2020.01
+
+recommended:
+zef: 0.8.2 -> 0.8.3
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81146
+base-commit: 75135f3138a76d4e7c22054eb186f79e937e6859
