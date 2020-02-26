@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: use correct p11-kit output
-Date: Wed, 26 Feb 2020 01:09:26 +0000
-Message-ID: <80453.c591181667@nixpkgs.nixlore.dev>
-In-Reply-To: <80453@nixpkgs.nixlore.dev>
-References: <80453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Gambit and Gerbil, fix #78921
+Date: Wed, 26 Feb 2020 03:25:13 +0000
+Message-ID: <80224.rc384256604@nixpkgs.nixlore.dev>
+In-Reply-To: <80224.rc383620947@nixpkgs.nixlore.dev>
+References: <80224@nixpkgs.nixlore.dev> <80224.rc383620947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80453#issuecomment-591181667
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384256604
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+> @@ -38,6 +38,10 @@ stdenv.mkDerivation rec {
+>        #--enable-inline-jumps
+>        #--enable-char-size=1" ; default is 4
+>      )
+> +    export CC=${gcc}/bin/gcc CXX=${gcc}/bin/g++ \
 
-https://discourse.nixos.org/t/flatpak-error-the-name-org-freedesktop-accounts-was-not-provided-by-any-service-file/6000/12
+In my benchmarks, `-Os` clearly wins over both `-O1` and `-O2` most of the time (as far as the generated code goes), so that's what I'll use.
