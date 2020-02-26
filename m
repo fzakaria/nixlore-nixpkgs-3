@@ -1,27 +1,22 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Gambit and Gerbil, fix #78921
-Date: Tue, 25 Feb 2020 22:46:08 +0000
-Message-ID: <80224.rc384172994@nixpkgs.nixlore.dev>
-In-Reply-To: <80224.rc383914447@nixpkgs.nixlore.dev>
-References: <80224@nixpkgs.nixlore.dev> <80224.rc383914447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] luaPackages.luv: cleanup build
+Date: Wed, 26 Feb 2020 00:04:44 +0000
+Message-ID: <80528.rc384202200@nixpkgs.nixlore.dev>
+In-Reply-To: <80528.patch.29018e4b90b4@nixpkgs.nixlore.dev>
+References: <80528@nixpkgs.nixlore.dev> <80528.patch.29018e4b90b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384172994
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528#discussion_r384202200
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -7,38 +7,50 @@ stdenv.mkDerivation rec {
-> [...]
-> -      #--enable-thread-system=posix    ## default when --enable-multiple-vms is on.
-> -      #--enable-profile
-> -      #--enable-coverage
-> -      #--enable-inline-jumps
-> -      #--enable-char-size=1" ; default is 4
-> -    )
-> -    ./configure ''${options[@]}
-> +  postConfigure = ''
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -99,6 +99,51 @@ with self; {
+>  
+>    luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
+>  
+> +  luv = pkgs.stdenv.mkDerivation rec {
 
-Yes, what @7c6f434c said - the default code for `configurePhase` runs `postConfigure`.  Setting `configurePhase` prevents it from running. https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L1002
+this doesn't appear as a lua module anymore, thus installation of luaPackages.nvim-client fails. You can add toLuaModule() but it triggers another issue. Also it doesn't seem to install lua files anymore does it ?
