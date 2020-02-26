@@ -1,37 +1,53 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <KAction@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vale: install documentation and example styles
-Date: Wed, 26 Feb 2020 02:54:12 +0000
-Message-ID: <81085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vale: 2.0.0 -> 2.2.2
+Date: Wed, 26 Feb 2020 02:54:13 +0000
+Message-ID: <81085.patch.aeb3a34a9105@nixpkgs.nixlore.dev>
+In-Reply-To: <81085@nixpkgs.nixlore.dev>
+References: <81085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81085/commits/aeb3a34a9105e202fd5e32c71fd57f1f36fdd798
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"vale" is style checker for natural language. Currently, derivation only
-installs binary, without any documentation on how to use it.  To
-actually have "vale" to generate suggestions, config file with
-specification of location of style files must be written.
+Switch from buildGoPackage to buildGoModule
 
-This changeset adds "doc" output, which contains instructions on writing
-config file and "data" output which contains style files.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+According to documentation, buildGoPackage is designed for legacy Go
+packages which do not support go.mod, while "vale" do support it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81085
-base-commit: 798bba8fa0c1690976e461c2ae5a7abafe6d4ee9
+ pkgs/tools/text/vale/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index 6035c2950a96..0e4166a7bd55 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "vale";
+-  version = "2.0.0";
++  version = "2.2.2";
+ 
+   subPackages = [ "." ];
+ 
+@@ -10,9 +10,13 @@ buildGoPackage rec {
+     owner  = "errata-ai";
+     repo   = "vale";
+     rev    = "v${version}";
+-    sha256 = "068973ayd883kzkxl60lpammf3icjz090nw07kfccvhcf24x07bh";
++    sha256 = "11pgszm9cb65liczpnq04l1rx0v68jgmkzrw7ax5kln5hgnrh4kb";
+   };
+ 
++  deleteVendor = true;
++
++  vendorSha256 = "150pvy94vfjvn74d63az917szixw1nhl60y1adixg8xqpcjnv9hj";
++
+   goPackagePath = "github.com/errata-ai/vale";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
