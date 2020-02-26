@@ -1,27 +1,17 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] snipe-it: init at 4.8.0 + module
-Date: Wed, 26 Feb 2020 23:10:04 +0000
-Message-ID: <80037.rc384823435@nixpkgs.nixlore.dev>
-In-Reply-To: <80037.rc384782112@nixpkgs.nixlore.dev>
-References: <80037@nixpkgs.nixlore.dev> <80037.rc384782112@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 23:46:56 +0000
+Message-ID: <80037.c591702519@nixpkgs.nixlore.dev>
+In-Reply-To: <80037@nixpkgs.nixlore.dev>
+References: <80037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037#discussion_r384823435
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80037#issuecomment-591702519
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
-> @@ -0,0 +1,289 @@
-> [...]
-> +      description = "Extra configuration for the nginx virtual host of Snipe-IT.";
-> +    };
-> +
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.snipe-it;
-> +      description = ''
-> +        Snipe-IT package to use. `dataDirectory` argument to package much match
+> Is there anyone who feels nix has mature enough infrastructure to ship this application in a robust way?
 
-Oops, this comment is actually out of date. Will update next time I’m at a computer.
+I do not this Nix modules are suitable for this. Without https://github.com/NixOS/nixpkgs/issues/22067, the module is pretty much useless for anything but the most trivial use case. That is also a reason I am not maintaining selfoss module even though I am upstream developer.
