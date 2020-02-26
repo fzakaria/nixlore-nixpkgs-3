@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update build phpPackages
-Date: Wed, 26 Feb 2020 06:42:05 +0000
-Message-ID: <75033.c591266333@nixpkgs.nixlore.dev>
-In-Reply-To: <75033@nixpkgs.nixlore.dev>
-References: <75033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramp-workflow: init at v0.2.0+53.gf48b024
+Date: Wed, 26 Feb 2020 07:41:44 +0000
+Message-ID: <74782.rc384317111@nixpkgs.nixlore.dev>
+In-Reply-To: <74782.rc383022487@nixpkgs.nixlore.dev>
+References: <74782@nixpkgs.nixlore.dev> <74782.rc383022487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75033#issuecomment-591266333
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74782#discussion_r384317111
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin Since that commit only would add file as an additional dependency to the closure but not actually resolve any issue (that we know of)... I don't see the point of merging it.
+> diff --git a/pkgs/development/python-modules/ramp-workflow/default.nix b/pkgs/development/python-modules/ramp-workflow/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +, joblib
+> +, Keras
+> +, tensorflow
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ramp-workflow";
+> +  version = "v0.2.0+53.gf48b024";
+
+Yes, I should update.
