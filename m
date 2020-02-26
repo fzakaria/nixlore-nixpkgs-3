@@ -1,21 +1,35 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt is too old for qemu in unstable
-Date: Wed, 26 Feb 2020 10:53:48 +0000
-Message-ID: <81102.c591365249@nixpkgs.nixlore.dev>
-In-Reply-To: <81102@nixpkgs.nixlore.dev>
-References: <81102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lutris: Add metadata from lutris-unwrapped also to lutris
+Date: Wed, 26 Feb 2020 11:25:33 +0000
+Message-ID: <81107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81102#issuecomment-591365249
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81107
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out Nix was adding `--disable-dependency-tracking` flag which caused weird build failures.
+...and lutris-free, so that they can be found by repology.
 
-After adding `dontAddDisableDepTrack = true` and some other small tweaks, it builds.
+###### Motivation for this change
 
-I'll try to open a PR myself this week after I test it. I won't be able to test it on Darwin, though.
+Closes #72921
 
-([apparently](https://bugzilla.redhat.com/show_bug.cgi?id=1783626) autotools will be replaced with meson soon in libvirt)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81107
+base-commit: d617e54692507f31b1c546ad6221e7f96aa1b6dc
