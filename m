@@ -1,45 +1,27 @@
-From: "ngerstle" <ngerstle@users.noreply.github.com>
+From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keycloak: init 9.0.0
-Date: Wed, 26 Feb 2020 08:09:42 +0000
-Message-ID: <80897.c591294102@nixpkgs.nixlore.dev>
-In-Reply-To: <80897@nixpkgs.nixlore.dev>
-References: <80897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azuredatastudio: init at 1.17.1
+Date: Wed, 26 Feb 2020 08:14:37 +0000
+Message-ID: <80610.rc384329519@nixpkgs.nixlore.dev>
+In-Reply-To: <80610.rc383030466@nixpkgs.nixlore.dev>
+References: <80610@nixpkgs.nixlore.dev> <80610.rc383030466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80897#issuecomment-591294102
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80610#discussion_r384329519
+X-GitHub-Login: xavierzwirtz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was about to merge this but noticed that the `bin` directory contains a bunch of shell scripts and also a bunch of non-executables:
-> 
-> ```
-> $ ls result/bin/
-> add-user.bat           federation-sssd-setup.sh       migrate-standalone-ha.cli
-> add-user-keycloak.bat  jboss-cli.bat                  product.conf
-> add-user-keycloak.sh   jboss-cli-logging.properties   standalone.bat
-> add-user.properties    jboss-cli.ps1                  standalone.conf
-> add-user.ps1           jboss-cli.sh                   standalone.conf.bat
-> add-user.sh            jboss-cli.xml                  standalone.conf.ps1
-> appclient.sh           jconsole.bat                   standalone.ps1
-> client                 jconsole.ps1                   standalone.sh
-> common.bat             jconsole.sh                    vault.bat
-> common.ps1             jdr.bat                        vault.ps1
-> common.sh              jdr.ps1                        vault.sh
-> domain.bat             jdr.sh                         wildfly-elytron-tool.jar
-> domain.conf            kcadm.bat                      wsconsume.bat
-> domain.conf.bat        kcadm.sh                       wsconsume.ps1
-> domain.conf.ps1        kcreg.bat                      wsconsume.sh
-> domain.ps1             kcreg.sh                       wsprovide.bat
-> domain.sh              launcher.jar                   wsprovide.ps1
-> elytron-tool.bat       migrate-domain-clustered.cli   wsprovide.sh
-> elytron-tool.ps1       migrate-domain-standalone.cli
-> elytron-tool.sh        migrate-standalone.cli
-> ```
-> 
-> I think at the very least, the `ps1` and `bat` files should be removed. Also most of the `sh` files seem to require `java` so I guess those also should be wrapped?
+> diff --git a/pkgs/applications/misc/azuredatastudio/default.nix b/pkgs/applications/misc/azuredatastudio/default.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +      --set LD_LIBRARY_PATH ${rpath}
+> +  '';
+> +
+> +  meta = {
+> +    maintainers = with stdenv.lib.maintainers; [ xavierzwirtz ];
+> +    description = "A data management tool that enables working with SQL Server, Azure SQL DB and SQL DW";
+> +    homepage = https://docs.microsoft.com/en-us/sql/azure-data-studio/download-azure-data-studio;
+> +    license = lib.licenses.unfreeRedistributable;
 
-Good catch. I've removed `*.{bat,ps1}`, but need to do some more investigation regarding which `*.sh` files need a wrapped path- wrapping them all breaks `bin/standalone.sh` in some way.
-
-I presumed imitating the official keycloak docker image wouldn't lead me astray, but the docker doesn't seem all that optimal (not that it's building from source either).
+Did I miss something with the license here? I think this is technically an unfreeRedistributable, since Microsoft adds in icons and things.
