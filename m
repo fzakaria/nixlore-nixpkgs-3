@@ -1,35 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] zathura: 0.4.4 -> 0.4.5 and plugins update
-Date: Wed, 26 Feb 2020 14:48:26 +0000
-Message-ID: <81124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] zathura-djvu: 0.2.8 -> 0.2.9
+Date: Wed, 26 Feb 2020 14:48:27 +0000
+Message-ID: <81124.patch.f1e8d4d09afb@nixpkgs.nixlore.dev>
+In-Reply-To: <81124@nixpkgs.nixlore.dev>
+References: <81124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81124/commits/f1e8d4d09afbed662d59e38dc908616879d6e281
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update.
-
-###### Things done
-
-Switched to fetchFromGitLab in all plugin projects.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81124
-base-commit: 01914e619f466d93d91ab6e563b17b9357f4a63a
+ pkgs/applications/misc/zathura/djvu/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/zathura/djvu/default.nix b/pkgs/applications/misc/zathura/djvu/default.nix
+index 54f68969d4f7..8dfbd2347a1f 100644
+--- a/pkgs/applications/misc/zathura/djvu/default.nix
++++ b/pkgs/applications/misc/zathura/djvu/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, meson, ninja, pkgconfig, gtk, zathura_core, girara, djvulibre, gettext }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "zathura-djvu-0.2.8";
++  pname = "zathura-djvu";
++  version = "0.2.9";
+ 
+   src = fetchurl {
+     url = "https://pwmt.org/projects/zathura/plugins/download/${name}.tar.xz";
+-    sha256 = "0axkv1crdxn0z44whaqp2ibkdqcykhjnxk7qzms0dp1b67an9rnh";
++    sha256 = "0kl7k4lq97m80gninwm84l7cl2jpkpki59mhy2326xgshc9w0wqd";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkgconfig ];
