@@ -1,21 +1,23 @@
 From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
-Date: Wed, 26 Feb 2020 10:45:46 +0000
-Message-ID: <81033.rc384412910@nixpkgs.nixlore.dev>
-In-Reply-To: <81033.rc384404677@nixpkgs.nixlore.dev>
-References: <81033@nixpkgs.nixlore.dev> <81033.rc384404677@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 10:45:55 +0000
+Message-ID: <81033.rc384413032@nixpkgs.nixlore.dev>
+In-Reply-To: <81033.rc384405308@nixpkgs.nixlore.dev>
+References: <81033@nixpkgs.nixlore.dev> <81033.rc384405308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#discussion_r384412910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#discussion_r384413032
 X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/common.nix b/pkgs/development/tools/build-managers/bazel/common.nix
-> @@ -0,0 +1,563 @@
-> +{ version
-> +, sha256
-> +, src_deps
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9743,14 +9743,17 @@ in
+>  
+>    bam = callPackage ../development/tools/build-managers/bam {};
+>  
+> -  bazel = callPackage ../development/tools/build-managers/bazel {
+> +  bazel_base = recurseIntoAttrs (callPackages ../development/tools/build-managers/bazel {
 
 Resolved
