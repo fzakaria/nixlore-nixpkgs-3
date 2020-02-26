@@ -1,29 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2003: mention python driver
-Date: Wed, 26 Feb 2020 02:27:37 +0000
-Message-ID: <80848.c591205206@nixpkgs.nixlore.dev>
-In-Reply-To: <80848@nixpkgs.nixlore.dev>
-References: <80848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [ZHF] pythonPackages.reproject: fix tests
+Date: Wed, 26 Feb 2020 02:29:55 +0000
+Message-ID: <81037.r364586894@nixpkgs.nixlore.dev>
+In-Reply-To: <81037@nixpkgs.nixlore.dev>
+References: <81037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80848#issuecomment-591205206
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81037#pullrequestreview-364586894
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did this
+Approved.
+
+LGTM
+
 ```
-❯ git log --oneline -G'test(ing)?-python.nix' upstream/release-19.09..upstream/release-20.03 | wc -l                                                
-269
-
-# put the suggested subtractions https://github.com/NixOS/nixpkgs/pull/80848#issuecomment-590720704 in a text file
-
-❯ cat --plain extra.txt | wc -l    
-30
-
-269 - 30 = 239
+[6 built, 66 copied (573.9 MiB), 123.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/81037
+4 package built:
+python37Packages.aplpy python37Packages.reproject python38Packages.aplpy python38Packages.reproject
 ```
 
-Though looking back, I still see multiple commits on one certain test.
-So I'd either have to manually look through it some more, or perhaps I can just get away with saying how many commits?
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
