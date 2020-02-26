@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thinkpad-scripts: init at 4.12.0
-Date: Wed, 26 Feb 2020 08:02:43 +0000
-Message-ID: <81007.rc384324749@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 08:03:54 +0000
+Message-ID: <81007.rc384325238@nixpkgs.nixlore.dev>
 In-Reply-To: <81007.rc383720728@nixpkgs.nixlore.dev>
 References: <81007@nixpkgs.nixlore.dev> <81007.rc383720728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81007#discussion_r384324749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81007#discussion_r384325238
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "DESTDIR=$(out)"
 > +    "SPHINXBUILD=${python3Packages.sphinx}/bin/sphinx-build"
 
-You don't have to (though I would have suggested a patch upstream) - you can use split output, see https://nixos.org/nixpkgs/manual/#sec-multiple-outputs- .
+Or, if you don't mind, you can `rm -r` it in `postInstall`.
