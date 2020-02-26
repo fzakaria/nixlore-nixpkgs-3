@@ -1,36 +1,33 @@
-From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] houdini: formatting fix
-Date: Wed, 26 Feb 2020 12:11:12 +0000
-Message-ID: <81113.patch.8a21e6722a05@nixpkgs.nixlore.dev>
-In-Reply-To: <81113@nixpkgs.nixlore.dev>
-References: <81113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir_1_10: 1.10.1 -> 1.10.2
+Date: Wed, 26 Feb 2020 12:13:44 +0000
+Message-ID: <81114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81113/commits/8a21e6722a052967d5a8093cea04139f2cc7ef7b
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81114
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/misc/houdini/runtime.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
-index bc0a2bbff84a..8436b66719f7 100644
---- a/pkgs/applications/misc/houdini/runtime.nix
-+++ b/pkgs/applications/misc/houdini/runtime.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, libGLU, libGL, alsa-lib, dbus, xkeyboardconfig, nss, nspr, expat, pciutils, libxkbcommon, bc, addOpenGLRunpath }:
-+{ lib, stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, libGLU, libGL, alsa-lib
-+, dbus, xkeyboardconfig, nss, nspr, expat, pciutils, libxkbcommon, bc, addOpenGLRunpath
-+}:
- 
- let
-   # NOTE: Some dependencies only show in errors when run with QT_DEBUG_PLUGINS=1
-@@ -84,4 +86,3 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ canndrew kwohlfahrt ];
-   };
- }
--
+https://github.com/elixir-lang/elixir/releases/tag/v1.10.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81114
+base-commit: bee470ef9a8dc8af085e89135be94875552198f7
