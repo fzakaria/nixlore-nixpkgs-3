@@ -1,37 +1,38 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] zathura-pdf-poppler: 0.2.9 -> 0.3.0
-Date: Wed, 26 Feb 2020 14:48:28 +0000
-Message-ID: <81124.patch.20d71fa7313b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] zathura: 0.4.4 -> 0.4.5
+Date: Wed, 26 Feb 2020 14:48:29 +0000
+Message-ID: <81124.patch.55d6abc64fc7@nixpkgs.nixlore.dev>
 In-Reply-To: <81124@nixpkgs.nixlore.dev>
 References: <81124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81124/commits/20d71fa7313b1f1529a2215be2346f120fd5fb99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81124/commits/55d6abc64fc731fbf34b95752dc57dd5007c3703
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/zathura/pdf-poppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/zathura/core/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/pdf-poppler/default.nix b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-index 5b38555eda1a..4fe414834bdd 100644
---- a/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, lib, fetchurl, meson, ninja, pkgconfig, zathura_core, girara, poppler }:
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index 99729125b631..3bc43449984c 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -9,12 +9,12 @@
+ with stdenv.lib;
  
  stdenv.mkDerivation rec {
--  version = "0.2.9";
-   pname = "zathura-pdf-poppler";
-+  version = "0.3.0";
+-  pname = "zathura-core";
+-  version = "0.4.4";
++  pname = "zathura";
++  version = "0.4.5";
  
    src = fetchurl {
-     url = "https://git.pwmt.org/pwmt/zathura-pdf-poppler/-/archive/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0c15rnwh42m3ybrhax01bl36w0iynaq8xg6l08riml3cyljypi9l";
-+    sha256 = "133xxh82x37v0ihwk5g2hih1xlzm76kkayifdjn15xqf14gp6axs";
+     url = "https://git.pwmt.org/pwmt/zathura/-/archive/${version}/zathura-${version}.tar.gz";
+-    sha256 = "0v5klgr009rsxi41h73k0398jbgmgh37asvwz2w15i4fzmw89jgb";
++    sha256 = "1khs1snwjclgl12ykagvbdpv7sw1lf7mmws8902hf899za7wfrwl";
    };
  
-   nativeBuildInputs = [ meson ninja pkgconfig zathura_core ];
+   outputs = [ "bin" "man" "dev" "out" ];
