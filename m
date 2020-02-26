@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_zsh-powerlevel10k:_1.0_=E2=86=92_1.2.0?=
-Date: Wed, 26 Feb 2020 20:21:41 +0000
-Message-ID: <81140.rc384742816@nixpkgs.nixlore.dev>
-In-Reply-To: <81140.patch.e9834efebca3@nixpkgs.nixlore.dev>
-References: <81140@nixpkgs.nixlore.dev> <81140.patch.e9834efebca3@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 20:37:52 +0000
+Message-ID: <81140.rc384750827@nixpkgs.nixlore.dev>
+In-Reply-To: <81140.rc384742816@nixpkgs.nixlore.dev>
+References: <81140@nixpkgs.nixlore.dev> <81140.rc384742816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81140#discussion_r384742816
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81140#discussion_r384750827
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0jl4jamh7i8w7lp3qbbakh1wsyrrmslsrjwh9jgyvw50a83hp6fj";
 > +    rev = "cb3f58d21f643d26d71f520d61a592816cca3edf";
 
-Would it make sense to just substitute in the `version`? They both point to the same commit, but this way the `rev` shouldn't need to be updated every time.
-
-```suggestion
-    rev = "v${version}";
-```
+I assume this was mostly a leftover from the time when powerlevel10k didn't do releases - we should indeed do as suggested here.
