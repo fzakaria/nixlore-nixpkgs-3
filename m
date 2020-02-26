@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tlp: 1.2.2 -> 1.3.1
-Date: Wed, 26 Feb 2020 18:11:55 +0000
-Message-ID: <81087.rc384671758@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 18:22:54 +0000
+Message-ID: <81087.rc384677728@nixpkgs.nixlore.dev>
 In-Reply-To: <81087.rc384669919@nixpkgs.nixlore.dev>
 References: <81087@nixpkgs.nixlore.dev> <81087.rc384669919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81087#discussion_r384671758
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81087#discussion_r384677728
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # manual unit restart.)
 > +        restartTriggers = [ cfg.extraConfig ];
 
-Looking at the source, I don't think it does
+You never know, there's some crazy stuff in perl.
