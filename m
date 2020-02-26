@@ -1,19 +1,19 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: obfuscate stateVersion to discourage modification
-Date: Wed, 26 Feb 2020 17:45:32 +0000
-Message-ID: <80907.c591553763@nixpkgs.nixlore.dev>
-In-Reply-To: <80907@nixpkgs.nixlore.dev>
-References: <80907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: provide fallback for kernels with missing prlimit64
+Date: Wed, 26 Feb 2020 17:52:33 +0000
+Message-ID: <80961.c591556877@nixpkgs.nixlore.dev>
+In-Reply-To: <80961@nixpkgs.nixlore.dev>
+References: <80961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80907#issuecomment-591553763
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80961#issuecomment-591556877
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I agree that this makes it harder to understand what's happening. A nix repl session will quickly clear that up, but it's still weird and confusing.
+> I think what is likely to happen is they will, just like you, very rationally, realize that there is a possible solution of just nuking the patches.
 
-Changes to stateVersion are still possible, and don't need to use this encoding at all.
+I'm not sure that people will realize that. The presence of that patch would suggest (not unreasonably) that we're committed to supporting RHEL6.
 
-It felt very wrong to add NixOS-specific things to lib, but I was encouraged to do so anyway. There is also `utils`, where these functions might live.
+Having said that I don't think it's a big issue in this specific case.
