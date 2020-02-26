@@ -1,15 +1,19 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update tensorflow (1.15.1) to work with glibc 2.3 and bazel_1
-Date: Wed, 26 Feb 2020 01:50:08 +0000
-Message-ID: <81035.c591194008@nixpkgs.nixlore.dev>
-In-Reply-To: <81035@nixpkgs.nixlore.dev>
-References: <81035@nixpkgs.nixlore.dev>
+Subject: Re: AWS CLI version 2
+Date: Wed, 26 Feb 2020 01:50:09 +0000
+Message-ID: <80956.c591194016@nixpkgs.nixlore.dev>
+In-Reply-To: <80956@nixpkgs.nixlore.dev>
+References: <80956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81035#issuecomment-591194008
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80956#issuecomment-591194016
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried building this with a new machine and for some reason it looks like the patch isn't being applied. Update: Fixed
+the aws python ecosystem is a monumental pain. Each "patch" release usually has breaking changes and it's hard to gauge what version the majority of the ecosystem supports.
+
+That being said, the awscli package uses `buidlPythonApplication` which means that it can deviate from the normal python package set. 
+
+cc @muflax  (maintainer)
