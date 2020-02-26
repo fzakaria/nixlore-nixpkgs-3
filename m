@@ -1,15 +1,21 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: add -fpermissive to QMAKE_CXXFLAGS
-Date: Wed, 26 Feb 2020 04:52:09 +0000
-Message-ID: <80850.c591237662@nixpkgs.nixlore.dev>
-In-Reply-To: <80850@nixpkgs.nixlore.dev>
-References: <80850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipykernel: fix build on darwin
+Date: Wed, 26 Feb 2020 05:50:35 +0000
+Message-ID: <80940.c591252645@nixpkgs.nixlore.dev>
+In-Reply-To: <80940@nixpkgs.nixlore.dev>
+References: <80940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80850#issuecomment-591237662
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80940#issuecomment-591252645
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would also be good to update megasync to the latest release (4.3.0). In fact the compilation issue is fixed there: https://github.com/meganz/MEGAsync/commit/ed892e49be5118be46018096f861274797dc25b1
+> the 2 commits should probably be squashed
+
+Done!
+
+> nixpkgs doesn't have a python3.4 interpreter, so the disable change is largely a "noop"
+
+Yes, I thought of it like more of a declaration. I updated the commit to remove the condition instead of updating it.
