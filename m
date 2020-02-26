@@ -1,39 +1,51 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] houdini: 17.5.327 -> 18.0.391
-Date: Wed, 26 Feb 2020 12:11:06 +0000
-Message-ID: <81113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] houdini: 17.5.327 -> 17.5.460
+Date: Wed, 26 Feb 2020 12:11:07 +0000
+Message-ID: <81113.patch.21d0219ef9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <81113@nixpkgs.nixlore.dev>
+References: <81113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81113/commits/21d0219ef9cec693abc51d0673ec254b7e8d1eb1
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Upstream package is no longer available for download, also new version is released.
-
-Due to the first part (`17.5.327` no longer available for download) at least the first commit should be backported to stable I think?
-
-I'm happy to add myself as a maintainer if @canndrew has no objections?
-
-@emptyflask and @PlumpMath were working on the v18.0 update, so they might also be interested in this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The previous version is no longer available for download. Also, remove
+the custom message - while cute, a similar message caused some confusion
+on the quartus package between nix-prefetch-url and nix-store
+--add-fixed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81113
-base-commit: 1f6d9acafc8c5ad382585fea0b9d72095ea3976a
+ pkgs/applications/misc/houdini/runtime.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+index c9be607b3662..b9553f3d0cdf 100644
+--- a/pkgs/applications/misc/houdini/runtime.nix
++++ b/pkgs/applications/misc/houdini/runtime.nix
+@@ -30,21 +30,12 @@ let
+   license_dir = "~/.config/houdini";
+ in
+ stdenv.mkDerivation rec {
+-  version = "17.5.327";
++  version = "17.5.460";
+   pname = "houdini-runtime";
+   src = requireFile rec {
+     name = "houdini-${version}-linux_x86_64_gcc6.3.tar.gz";
+-    sha256 = "1byigmhmby8lgi2vmgxy9jlrrqk7jyr507zqkihq5bv8kfsanv1x";
+-    message = ''
+-      This nix expression requires that ${name} is already part of the store.
+-      Download it from https://www.sidefx.com and add it to the nix store with:
+-
+-          nix-prefetch-url <URL>
+-
+-      This can't be done automatically because you need to create an account on
+-      their website and agree to their license terms before you can download
+-      it. That's what you get for using proprietary software.
+-    '';
++    sha256 = "1w3i7pscxnqfp5ya6cwh5r357z2dqdg5pjadcy9pb6rs0mjc4vky";
++    url = meta.homepage;
+   };
+ 
+   buildInputs = [ bc ];
