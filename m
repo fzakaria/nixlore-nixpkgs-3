@@ -1,17 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
-Date: Wed, 26 Feb 2020 16:07:03 +0000
-Message-ID: <80952.c591505916@nixpkgs.nixlore.dev>
-In-Reply-To: <80952@nixpkgs.nixlore.dev>
-References: <80952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: provide fallback for kernels with missing prlimit64
+Date: Wed, 26 Feb 2020 16:12:32 +0000
+Message-ID: <80961.c591508841@nixpkgs.nixlore.dev>
+In-Reply-To: <80961@nixpkgs.nixlore.dev>
+References: <80961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952#issuecomment-591505916
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80961#issuecomment-591508841
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, this regression is **really** weird. It is not related to the OpenSSL version because the current ciphers won't work with nginx compiled with either libressl or OpenSSL 1.0.2. Also, I confirmed that this works on 19.09 but fails on 20.03 even though we have the same versions of nginx (1.16.1) and OpenSSL (1.1.1d) on both branches.
+I think I don't understand some of the context here when we talk about the maintenance of such support. To be specific, let's talk about the maintenance of the patch suggested in my PR. So what are the possible downsides that we anticipate in this case? The way I understand it, is that if there is some change that we need to add to glibc, say, it will be a bump to the shiny new 2.31, then the patch might break (which it didn't do in two years [1], but let's assume it will). And then do we imagine that the person in charge of the update will do the due diligence and spend their effort into updating this patch for the system they very likely don't use. I think what is likely to happen is they will, just like you, very rationally, realize that there is a possible solution of just nuking the patches. And if they would go that way, then, that would require very minimal effort for them and there isn't much burden involved after all. What am I missing here? Or, perhaps, I'm not considering some other situation?
 
-I'm not sure if it's worth bisecting because we should update the cipher suites anyway. I would propose to update the ciphers according to the Mozilla's Intermediate recommendations. Since we had some ciphers that are now considered weak, we should even backport this to 19.09.
+disclaimer: Please don't take it as if I'm building a straw man argument here. This is not my goal right now, I'm only seeking to improve my understanding of the issue.
+
+[1] the patch did not require updates since it was added https://git.savannah.gnu.org/cgit/guix.git/log/gnu/packages/patches/glibc-reinstate-prlimit64-fallback.patch
