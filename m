@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] arrow-cpp: 0.15.1 -> 0.16.0
-Date: Wed, 26 Feb 2020 03:43:42 +0000
-Message-ID: <79817.c591223568@nixpkgs.nixlore.dev>
-In-Reply-To: <79817@nixpkgs.nixlore.dev>
-References: <79817@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 05:58:32 +0000
+Message-ID: <79817.rc384288202@nixpkgs.nixlore.dev>
+In-Reply-To: <79817.patch.56c2b7cb9a97@nixpkgs.nixlore.dev>
+References: <79817@nixpkgs.nixlore.dev> <79817.patch.56c2b7cb9a97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79817#issuecomment-591223568
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79817#discussion_r384288202
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build arrow-cpp python27Packages.awkward python27Packages.pyarrow python27Packages.pytest-lazy-fixture python27Packages.uproot python27Packages.uproot-methods python37Packages.awkward python37Packages.pyarrow python37Packages.pytest-lazy-fixture python37Packages.uproot python37Packages.uproot-methods python38Packages.awkward python38Packages.pyarrow python38Packages.pytest-lazy-fixture python38Packages.uproot python38Packages.uproot-methods
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -35,6 +35,7 @@ in stdenv.mkDerivation rec {
+>    patches = [
+>      # patch to fix python-test
+>      ./darwin.patch
+> +    ./use-upstream-target-names.patch
+
+```suggestion
+    (fetchpatch {
+      url = "https://github.com/apache/arrow/commit/396861b38d2f4e805db7c2ecd2c96fff0ca2678b.patch";
+      sha256 = "19hdm9ampq8g2swnyfgq7im4pqa55yy4ni86fjrb9yv5jzwvx0b1";
+    })
+```
