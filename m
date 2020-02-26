@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rust Application Migration to fetchCargoTarball Implementation
-Date: Wed, 26 Feb 2020 03:01:01 +0000
-Message-ID: <79975.c591213305@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 03:32:53 +0000
+Message-ID: <79975.c591221214@nixpkgs.nixlore.dev>
 In-Reply-To: <79975@nixpkgs.nixlore.dev>
 References: <79975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-591213305
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-591221214
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @B4dM4n / @Ma27 `cargo-make` and `rink` are both fixed by #80262, along with anything else that has custom patches or fetcher mutations for the Cargo.lock files. It's been open for a week and a half, waiting for a merge. I think it's good to go though as I've addressed all the PR feedback.
+> It seems like if there were non-ASCII characters, it wouldn't have worked the second time I tried (?).
 
-mass rustc rebuilds are tough to review. Rustc seems to mistake my RAM for an all-you-can-eat buffet, and proceeds to consume all of my 32GBs. Linux in a memory-starved environment doesn't handle it very well. Xserver essentially grinds to a halt, and certain processes begin to perform seppuku.
+Indeed, that's true, I was mainly just bringing this up because it's one known deficiency of fixed-output derivations on Mac to watch out for.
+
+Did you see anything interesting in the build output, like Cargo failing or choking out on network access but somehow not killing the build?  What happens if you run `nix-store --delete` on the package and `cargoDeps` attribute and rebuild from scratch?  I've built these a few hundred times with Cargo on Linux and haven't noticed an issue yet, and we have some test cases and stripping logic to make Cargo deterministic, but if you have a way to reproduce this (your package worked first try on my machine) I'd be happy to dig into it.
