@@ -1,33 +1,30 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "btlvr" <btlvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grafana: switch to latest go
-Date: Wed, 26 Feb 2020 00:00:28 +0000
-Message-ID: <81071.patch.c29045c0908e@nixpkgs.nixlore.dev>
-In-Reply-To: <81071@nixpkgs.nixlore.dev>
-References: <81071@nixpkgs.nixlore.dev>
+Subject: Discord: package is out of date
+Date: Wed, 26 Feb 2020 00:16:09 +0000
+Message-ID: <81072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81071/commits/c29045c0908e4512d08a0510deb52a1df7ee0bbc
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81072
+X-GitHub-Login: btlvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## Issue description
+Discord is now forcing me to update the app, leaving me unable to use it
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b62e3a63647c..1bf92391ad97 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15340,9 +15340,7 @@ in
- 
-   gofish = callPackage ../servers/gopher/gofish { };
- 
--  grafana = callPackage ../servers/monitoring/grafana {
--    buildGoPackage = buildGo113Package;
--  };
-+  grafana = callPackage ../servers/monitoring/grafana { };
- 
-   grafana-loki = callPackage ../servers/monitoring/loki { };
- 
+
+### Steps to reproduce
+Run Discord
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.88, NixOS, 19.09.1548.3a1861fcabc (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81072
