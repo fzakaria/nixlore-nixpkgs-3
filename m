@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimix-gtk-themes: init at 2020-02-24
-Date: Wed, 26 Feb 2020 11:32:44 +0000
-Message-ID: <80962.merged.1582716764@nixpkgs.nixlore.dev>
-In-Reply-To: <80962@nixpkgs.nixlore.dev>
-References: <80962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
+Date: Wed, 26 Feb 2020 11:33:20 +0000
+Message-ID: <81033.rc384436522@nixpkgs.nixlore.dev>
+In-Reply-To: <81033.rc384407883@nixpkgs.nixlore.dev>
+References: <81033@nixpkgs.nixlore.dev> <81033.rc384407883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80962
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#discussion_r384436522
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee470ef9a8dc8af085e89135be94875552198f7.
+> diff --git a/pkgs/development/tools/build-managers/bazel/common.nix b/pkgs/development/tools/build-managers/bazel/common.nix
+> @@ -0,0 +1,563 @@
+> [...]
+> +      srcs.io_bazel_skydoc
+> +      srcs.bazel_skylib
+> +      srcs.io_bazel_rules_sass
+> +      srcs.platforms
+> +      (if stdenv.hostPlatform.isDarwin
+> +       then srcs."java_tools_javac11_darwin-${javac11}.zip"
+> +       else srcs."java_tools_javac11_linux-${javac11}.zip")
+> +      srcs."coverage_output_generator-v2.0.zip"
+
+What changes? If you give me an example I can try to guide you.
