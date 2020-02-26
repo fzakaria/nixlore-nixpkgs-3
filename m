@@ -1,23 +1,40 @@
-From: "puzzelpunk" <puzzelpunk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XFCE ignores choice of XMonad window manager on first attempt
-Date: Mon, 02 Dec 2019 06:18:07 +0000
-Message-ID: <18238.c560249755@nixpkgs.nixlore.dev>
-In-Reply-To: <18238@nixpkgs.nixlore.dev>
-References: <18238@nixpkgs.nixlore.dev>
+Subject: Re: How can I fix a corrupt manifest.nix?
+Date: Wed, 26 Feb 2020 23:55:56 +0000
+Message-ID: <18279.c591704927@nixpkgs.nixlore.dev>
+In-Reply-To: <18279@nixpkgs.nixlore.dev>
+References: <18279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18238#issuecomment-560249755
-X-GitHub-Login: puzzelpunk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18279#issuecomment-591704927
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having the same issue but instead using bspwm instead of xmonad.
+This was helpful in diagnosing my issue:
+```
+# any nix-env command, including the one ran by home-manager
+error: syntax error, unexpected $end, at /nix/store/ry2b0qwvhdvdlmrrkawj9c6xiy9d6krs-env-manifest.nix:1:1
+```
 
-On nixos-unstable channel
 
-**Edit**: I was able to make the issue disappear (not sure if this is technically a fix) by removing my user and recreating it. Fix also works on nixos 19.09 stable channel.
+For home-manager users, see what is populating your profile:
+```
+nix-store -q --references ~/.nix-profile
+```
+look for `home-manager-path`, mine was:
+```
+/nix/store/ghj6r1157710pdw113rmfg1nj46f0f7s-home-manager-path
+```
 
-The thing that lead me to removing the user and readding it was that I created a new test user and the problem disappeared.
+To remove the broken manifest:
+```
+$ sudo rm -r /nix/var/nix/profiles/per-user/user/profile-*-link
+```
+then I could run home-manager again (using the path from earlier):
+```
+/nix/store/ghj6r1157710pdw113rmfg1nj46f0f7s-home-manager-path/bin/home-manager switch
+```
 
-One other thing i tried that was somewhat useful to troubleshooting was that I removed all over window managers / DEs except BSPWM and then was able to login with BSPWM. However, after adding the other window managers and DEs back in, it continued to default to BSPWM. This leads me to believe there is some sort of behavior where the first "loaded" window manager is the one that gets selected by default.
+Everything works as intended now
