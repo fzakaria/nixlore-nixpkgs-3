@@ -1,41 +1,68 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "scalavision" <scalavison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] igv: 2.4.19 -> 2.8.0
-Date: Wed, 26 Feb 2020 16:51:11 +0000
-Message-ID: <81129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] igv: 2.4.19 -> 2.8.9
+Date: Wed, 26 Feb 2020 16:51:12 +0000
+Message-ID: <81129.patch.78e89143d43a@nixpkgs.nixlore.dev>
+In-Reply-To: <81129@nixpkgs.nixlore.dev>
+References: <81129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81129/commits/78e89143d43ae02aea1ff0359dbbd755e409c95f
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding igvtools, lot's of new features.
-
-The license has been changed to `mit`:
-
-https://software.broadinstitute.org/software/igv/download
-
-###### Things done
-
-- [x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x ] Ensured that relevant documentation is up to date
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I have tested it locally, both `igv` itself and `igvtools` for the `count` tool. Everything seems to work fine without any issues.
-
-I've used openjdk11 because I didn't find a `jre` for 11. Don't know what has changed on the jvm side with respect to this.
-
+Co-Authored-By: Silvan Mosberger <contact@infinisil.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81129
-base-commit: 54cb0ed5cf8988f2d71a3964e65c4b81450f7735
+ .../science/biology/igv/default.nix           | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
+index 04699a84b692..33f21b208d9d 100644
+--- a/pkgs/applications/science/biology/igv/default.nix
++++ b/pkgs/applications/science/biology/igv/default.nix
+@@ -1,32 +1,34 @@
+-{ stdenv, fetchurl, unzip, jre }:
++{ stdenv, fetchzip, jdk11 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "igv";
+-  version = "2.4.19";
+-
+-  src = fetchurl {
+-    url = "https://data.broadinstitute.org/igv/projects/downloads/2.4/IGV_${version}.zip";
+-    sha256 = "048dgrhxcb854d24kyjkqz12bw04bsv49i5jawb75yzkswwfkb0z";
++  version = "2.8.9";
++  src = fetchzip {
++    url = "https://data.broadinstitute.org/igv/projects/downloads/2.8/IGV_${version}.zip";
++    sha256 = "1874w1xprv91caz1ymfxilq6inhj36xzx8j9m0mcyp0qfvfvyjp7";
+   };
+ 
+-  buildInputs = [ unzip jre ];
+-
+   installPhase = ''
+     mkdir -pv $out/{share,bin}
+     cp -Rv * $out/share/
+ 
+     sed -i "s#prefix=.*#prefix=$out/share#g" $out/share/igv.sh
+-    sed -i 's#java#${jre}/bin/java#g' $out/share/igv.sh
++    sed -i 's#java#${jdk11}/bin/java#g' $out/share/igv.sh
++
++    sed -i "s#prefix=.*#prefix=$out/share#g" $out/share/igvtools
++    sed -i 's#java#${jdk11}/bin/java#g' $out/share/igvtools
+ 
+     ln -s $out/share/igv.sh $out/bin/igv
++    ln -s $out/share/igvtools $out/bin/igvtools
+ 
+     chmod +x $out/bin/igv
++    chmod +x $out/bin/igvtools
+   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = https://www.broadinstitute.org/igv/;
+     description = "A visualization tool for interactive exploration of genomic datasets";
+-    license = licenses.lgpl21;
++    license = licenses.mit;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.mimame ];
+   };
