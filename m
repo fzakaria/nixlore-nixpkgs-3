@@ -1,30 +1,15 @@
-From: "btlvr" <btlvr@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Discord: package is out of date
-Date: Wed, 26 Feb 2020 00:16:09 +0000
-Message-ID: <81072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_14: init at 1.14 and switch to it
+Date: Wed, 26 Feb 2020 00:19:33 +0000
+Message-ID: <81071.c591159703@nixpkgs.nixlore.dev>
+In-Reply-To: <81071@nixpkgs.nixlore.dev>
+References: <81071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81072
-X-GitHub-Login: btlvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81071#issuecomment-591159703
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Discord is now forcing me to update the app, leaving me unable to use it
-
-
-### Steps to reproduce
-Run Discord
-
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.88, NixOS, 19.09.1548.3a1861fcabc (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81072
+@GrahamcOfBorg build yq-go hugo restic terraform
