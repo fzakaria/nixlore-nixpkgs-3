@@ -1,50 +1,27 @@
-From: "tgunnoe" <tgunnoe@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
-Date: Tue, 25 Feb 2020 20:35:16 +0000
-Message-ID: <76420.c591055685@nixpkgs.nixlore.dev>
-In-Reply-To: <76420@nixpkgs.nixlore.dev>
-References: <76420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.bacpypes: init at 0.18.0
+Date: Wed, 26 Feb 2020 20:50:47 +0000
+Message-ID: <76191.rc384757296@nixpkgs.nixlore.dev>
+In-Reply-To: <76191.rc360746710@nixpkgs.nixlore.dev>
+References: <76191@nixpkgs.nixlore.dev> <76191.rc360746710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-591055685
-X-GitHub-Login: tgunnoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76191#discussion_r384757296
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's what I did in order to get everything working, based off of the hello-world repository above. I'm also using the beta version in on the `flutter-init` branch for web support. I had trouble selecting the beta until I cloned the repo and looked at the package calls and how they were used.
-`shell.nix`
-```
-{ pkgs ? import <nixpkgs> {} }:
+> diff --git a/pkgs/development/python-modules/bacpypes/default.nix b/pkgs/development/python-modules/bacpypes/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  checkInputs = [ pytest ];
+> +  nativeBuildInputs = [ pytestrunner ];
+> +  propagatedBuildInputs = [ wheel ];
+> +
+> +
+> +  # Time test fails
+> +  doCheck = false;
 
-let
-  flutter = (import (builtins.fetchTarball
-    "https://github.com/babariviere/nixpkgs/archive/flutter-init.tar.gz") {}).flutterPackages.beta;
-in pkgs.mkShell {
-  buildInputs = [ flutter ];
-
-  LD_LIBRARY_PATH = with pkgs; lib.makeLibraryPath [
-    alsaLib
-    expat
-    libpulseaudio
-    libGL
-    libuuid
-    libvirt
-    llvmPackages.bintools
-    nss
-    nspr
-    qt5.full
-    xorg.libX11
-    xorg.libxcb
-    xorg.libXcomposite
-    xorg.libXcursor
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXi
-    xorg.libXrender
-    xorg.libXtst
-  ];
-}
-```
-LD_LIBRARY_PATH needs to be manually set for the emulator until they can be included in the PR.
+@jonringer I was able to disable the failing time test by switching to the `pytestCheckHook` and using `disabledTests`
