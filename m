@@ -1,40 +1,32 @@
-From: "Jeff Labonte" <grimsleepless@protonmail.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] brave: 1.3.118 -> 1.4.95
-Date: Wed, 26 Feb 2020 01:28:33 +0000
-Message-ID: <81078.patch.a9b1721b2ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <81078@nixpkgs.nixlore.dev>
-References: <81078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
+Date: Wed, 26 Feb 2020 01:48:44 +0000
+Message-ID: <81079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81078/commits/a9b1721b2ce39fc8765c202e6757e622eec15d2a
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update brave from 0.69.128 to 1.4.95
+###### Motivation for this change
+Add gnome extension `text-translator`.
 
-(cherry picked from commit fa166b77d19ec78d4cd01b9696a47f1118ff74f4)
-Reason: Browser should be kept up-to-date for security reasons.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 4542a27d9c91..63d56a48038c 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -82,11 +82,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "0.69.128";
-+  version = "1.4.95";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "1w5p2hbn14k239fbqrbxkw9h3p8wm7cdyjcyvrsss57fj00j8s4r";
-+    sha256 = "1a7rk4r7phlf1y3ap3942z5sfvb6i4qglvq06qqhz49wq1wbgvq1";
-   };
- 
-   dontConfigure = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/81079
+base-commit: 793c1b5c72abbfed2f98add0811a022fc713dbf3
