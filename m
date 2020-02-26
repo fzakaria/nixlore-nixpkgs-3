@@ -1,17 +1,33 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/opensmtpd: bump test (&build) timeout to 30m from 30s
-Date: Wed, 26 Feb 2020 11:59:54 +0000
-Message-ID: <81060.c591390664@nixpkgs.nixlore.dev>
-In-Reply-To: <81060@nixpkgs.nixlore.dev>
-References: <81060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.paco: enable for Coq 8.10 and 8.11
+Date: Wed, 26 Feb 2020 12:01:38 +0000
+Message-ID: <81112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81060#issuecomment-591390664
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81112
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what you mean by “the timeout propagates,” but if memory serves me right, I had just grepped for another `meta.timeout` setting somewhere else, built that other thing, and then used proportionality to set the `meta.timeout` option for the opensmtpd test.
+###### Motivation for this change
 
-So I'm not setting an r+ because I'm not sure I get the issue, but don't have any reason to reject this change either :)
+Make this library available to recent versions of Coq.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81112
+base-commit: bee470ef9a8dc8af085e89135be94875552198f7
