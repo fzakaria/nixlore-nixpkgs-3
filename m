@@ -1,21 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: fix exiv2.pc file
-Date: Wed, 26 Feb 2020 04:36:34 +0000
-Message-ID: <81091.r364618351@nixpkgs.nixlore.dev>
-In-Reply-To: <81091@nixpkgs.nixlore.dev>
-References: <81091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-codeowners: upgrade cargo fetcher and cargoSha256
+Date: Wed, 26 Feb 2020 04:42:48 +0000
+Message-ID: <81092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81091#pullrequestreview-364618351
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81092
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Infra upgrade as part of #79975; no functional change expected.
 
-I ran into this while trying to package `qimgv`; the build would fail (due to `cmake` failing) because of the malformed `includedir` in `exiv2.pc`. Using this patch, `qimgv` now successfully builds!
-
-Thanks for the quick action!
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81092
+base-commit: 3a0da440a354c36f7bbca6d7399b0737cd675637
