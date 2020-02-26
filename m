@@ -1,23 +1,27 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: fix directory creation
-Date: Wed, 26 Feb 2020 18:10:05 +0000
-Message-ID: <81104.rc384670712@nixpkgs.nixlore.dev>
-In-Reply-To: <81104.rc384447015@nixpkgs.nixlore.dev>
-References: <81104@nixpkgs.nixlore.dev> <81104.rc384447015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tlp: 1.2.2 -> 1.3.1
+Date: Wed, 26 Feb 2020 18:11:55 +0000
+Message-ID: <81087.rc384671758@nixpkgs.nixlore.dev>
+In-Reply-To: <81087.rc384669919@nixpkgs.nixlore.dev>
+References: <81087@nixpkgs.nixlore.dev> <81087.rc384669919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81104#discussion_r384670712
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81087#discussion_r384671758
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -110,6 +104,13 @@ in
->    };
->  
->    config = mkIf cfg.enable {
-> +    systemd.tmpfiles.rules = [
-> +      "d '${homeDir}' 0775 transmission transmission - -"
+> diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
+> @@ -45,77 +32,51 @@ in
+> [...]
+> +      sockets.systemd-rfkill.enable = false;
+> +      services.systemd-rfkill.enable = false;
+> +
+> +      services.tlp = {
+> +        # XXX: The service should reload whenever the configuration changes,
+> +        # otherwise newly set power options remain inactive until reboot (or
+> +        # manual unit restart.)
+> +        restartTriggers = [ cfg.extraConfig ];
 
-(this has been fixed :+1:)
+Looking at the source, I don't think it does
