@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearchPlugins: add analysis-icu plugin
-Date: Wed, 26 Feb 2020 00:16:19 +0000
-Message-ID: <71235.merged.1582676179@nixpkgs.nixlore.dev>
-In-Reply-To: <71235@nixpkgs.nixlore.dev>
-References: <71235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
+Date: Wed, 26 Feb 2020 05:27:44 +0000
+Message-ID: <71378.c591246101@nixpkgs.nixlore.dev>
+In-Reply-To: <71378@nixpkgs.nixlore.dev>
+References: <71378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71235
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#issuecomment-591246101
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a89a919fb329b91125d45a0c6f2a3b841a56cd79.
+`darcs-to-git` doesn't have a maintainer & `hubUnstable` is currently `throw "use gitAndTools.hub instead"`.
+
+`fast-export` is @koral, `git-remote-gcrypt` is @ellis & @montag451, and `top-git` is @MarcWeber.
+
+If they're fine with the renames & aliasing, then this shouldn't need to split?
