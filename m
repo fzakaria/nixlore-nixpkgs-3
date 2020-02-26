@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2003: mention python driver
-Date: Wed, 26 Feb 2020 02:54:24 +0000
-Message-ID: <80848.rc384249800@nixpkgs.nixlore.dev>
-In-Reply-To: <80848.rc384248591@nixpkgs.nixlore.dev>
-References: <80848@nixpkgs.nixlore.dev> <80848.rc384248591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 80.0.3987.116 -> 80.0.3987.122
+Date: Wed, 26 Feb 2020 03:14:28 +0000
+Message-ID: <81016.c591216646@nixpkgs.nixlore.dev>
+In-Reply-To: <81016@nixpkgs.nixlore.dev>
+References: <81016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80848#discussion_r384249800
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81016#issuecomment-591216646
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -75,6 +75,24 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
-> [...]
-> +     a transitory period to rewrite their tests to use the Python implementation. Users of the Perl driver will see
-> +     this warning everytime they use it:
-> +<screen>
-> +<prompt>$ </prompt>warning: Perl VM tests are deprecated and will be removed for 20.09.
-> +Please update your tests to use the python test driver.
-> +See https://github.com/NixOS/nixpkgs/pull/71684 for details.
-> +</screen>
-> +     API compatibility is planned to be kept for at least the next release with the perl driver.
+LGTM on aarch64. Tested youtube, and general browsing.
 
-Feel free to change it :+1: I think it was a bit of a mistake on my part to claim that **I** should make this PR, when it turns out I'm becoming more over extended :rofl:
+While I've been focusing on keeping the stable branch working well, I've also been building the other branches. As of this update `chromiumDev` no longer builds on aarch64 (and possibly other platforms) with the error `clang++: error: unknown argument: '-fintegrated-cc1'`.
