@@ -1,23 +1,15 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Certbot missing Option - Update to version 1.2.0
-Date: Wed, 26 Feb 2020 22:46:25 +0000
-Message-ID: <81145@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zsh-powerlevel10k:_1.0_=E2=86=92_1.2.0?=
+Date: Wed, 26 Feb 2020 22:49:36 +0000
+Message-ID: <81140.c591684739@nixpkgs.nixlore.dev>
+In-Reply-To: <81140@nixpkgs.nixlore.dev>
+References: <81140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81145
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81140#issuecomment-591684739
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Missing --dns-rfc2136-credentials option**
-
-**To Reproduce**
-certbot certonly --dns-rfc2136 --dns-rfc2136-credentials ...
-**Expected behavior**
-A working option.
-
-Updating Certbot to version "1.2.0" should fix the problem. (Current version is 0.39.0)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81145
+I have tested this on my system. Seems to be working just fine. Thanks!
