@@ -1,15 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [ZHF] pythonPackages.reproject: fix tests
-Date: Wed, 26 Feb 2020 09:57:18 +0000
-Message-ID: <81037.c591340327@nixpkgs.nixlore.dev>
-In-Reply-To: <81037@nixpkgs.nixlore.dev>
-References: <81037@nixpkgs.nixlore.dev>
+Subject: Re: plasma5 activation scripts fails with unset/null XDG_CONFIG_HOME
+Date: Wed, 26 Feb 2020 09:58:18 +0000
+Message-ID: <80713.c591340735@nixpkgs.nixlore.dev>
+In-Reply-To: <80713@nixpkgs.nixlore.dev>
+References: <80713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81037#issuecomment-591340327
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80713#issuecomment-591340735
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone from @NixOS/nixos-release-managers backport this to the 20.3-release branch please?
+@Elyhaka As far as I understand this is actually a workaround and not a real solution. iirc the suggested workaround was for a now fixed problem where plasma wouldn't start due to a hardcoded limit on env vars
