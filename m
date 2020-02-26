@@ -1,13 +1,13 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] plex-mpv-shim: init at 1.7.12
-Date: Wed, 26 Feb 2020 23:16:52 +0000
-Message-ID: <77884.rc384825848@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 23:21:39 +0000
+Message-ID: <77884.rc384827407@nixpkgs.nixlore.dev>
 In-Reply-To: <77884.rc383984034@nixpkgs.nixlore.dev>
 References: <77884@nixpkgs.nixlore.dev> <77884.rc383984034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77884#discussion_r384825848
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77884#discussion_r384827407
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "mpv-jsonipc";
 > +  version = "unstable-2020-02-19";
 
-Okay, thanks. `nix-review pr 77884` passes now.
+I pulled it from their assertion: `Python: 2.7.17 not in '>=3.6'`
