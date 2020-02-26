@@ -1,31 +1,44 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vk-messenger: 4.5.2 -> 5.0.1
-Date: Wed, 26 Feb 2020 16:33:51 +0000
-Message-ID: <81127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vk-messenger: 4.5.2 -> 5.0.1
+Date: Wed, 26 Feb 2020 16:33:52 +0000
+Message-ID: <81127.patch.c694fcfb3e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <81127@nixpkgs.nixlore.dev>
+References: <81127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81127/commits/c694fcfb3e4eb668fa39e9f177d0934f96b4d01f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81127
-base-commit: f47755d59cb0755f460cd138db0da2ed4ed8ea78
+ .../networking/instant-messengers/vk-messenger/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
+index 165e3e959e0c..7f2ce9553e9b 100644
+--- a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
++++ b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
+@@ -3,18 +3,18 @@
+ , wrapGAppsHook }:
+ 
+ let
+-  version = "4.5.2";
++  version = "5.0.1";
+ in stdenv.mkDerivation {
+   pname = "vk-messenger";
+   inherit version;
+   src = {
+     i686-linux = fetchurl {
+       url = "https://desktop.userapi.com/rpm/master/vk-${version}.i686.rpm";
+-      sha256 = "11xsdmvd2diq3m61si87x2c08nap0vakcypm90wjmdjwayg3fdlw";
++      sha256 = "1ji23x13lzbkiqfrrwx1pj6gmms0p58cjmjc0y4g16kqhlxl60v6";
+     };
+     x86_64-linux = fetchurl {
+       url = "https://desktop.userapi.com/rpm/master/vk-${version}.x86_64.rpm";
+-      sha256 = "0j65d6mwj6rxczi0p9fsr6jh37jxw3a3h6w67xwgdvibb7lf3gbb";
++      sha256 = "01vvmia2qrxvrvavk9hkkyvfg4pg15m01grwb28884vy4nqw400y";
+     };
+   }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+ 
