@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anydesk 5.2.2 fails to start
-Date: Wed, 26 Feb 2020 03:17:12 +0000
-Message-ID: <81074.c591217353@nixpkgs.nixlore.dev>
-In-Reply-To: <81074@nixpkgs.nixlore.dev>
-References: <81074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boringtun: upgrade cargo fetcher and cargoSha256
+Date: Wed, 26 Feb 2020 03:18:54 +0000
+Message-ID: <81086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81074#issuecomment-591217353
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81086
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you run NixOS?
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81086
+base-commit: 3a0da440a354c36f7bbca6d7399b0737cd675637
