@@ -1,15 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_14: init at 1.14 and switch to it
-Date: Wed, 26 Feb 2020 15:53:44 +0000
-Message-ID: <81071.c591498486@nixpkgs.nixlore.dev>
-In-Reply-To: <81071@nixpkgs.nixlore.dev>
-References: <81071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabal2nix: split into a lightweight version and a wrapper
+Date: Wed, 26 Feb 2020 16:03:06 +0000
+Message-ID: <81125.c591503742@nixpkgs.nixlore.dev>
+In-Reply-To: <81125@nixpkgs.nixlore.dev>
+References: <81125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81071#issuecomment-591498486
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81125#issuecomment-591503742
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvolosatovs I think it's okay. The patch applies successfully anyway. There are whitespaces in the patch because of the way how it's formatted (it has two chars at the beginning of the line "booked" for +- chars and on the lines where only addition happens you'll have + and whitespace) in combination with tabs usage in Go.
+Note for reviewers: I'm not sure what are the best practices for writing such a wrapper, so suggestions are definitely welcome there.
