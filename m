@@ -1,40 +1,36 @@
 From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] houdini: allow overriding unwrapped base package
-Date: Wed, 26 Feb 2020 12:11:11 +0000
-Message-ID: <81113.patch.1417ce13be50@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] houdini: formatting fix
+Date: Wed, 26 Feb 2020 12:11:12 +0000
+Message-ID: <81113.patch.8a21e6722a05@nixpkgs.nixlore.dev>
 In-Reply-To: <81113@nixpkgs.nixlore.dev>
 References: <81113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81113/commits/1417ce13be502c11a45d7ff652dca9957986422b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81113/commits/8a21e6722a052967d5a8093cea04139f2cc7ef7b
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar changes as in #124906
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/misc/houdini/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/houdini/runtime.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
-index ce35e91d9278..db06efd6a2a2 100644
---- a/pkgs/applications/misc/houdini/default.nix
-+++ b/pkgs/applications/misc/houdini/default.nix
-@@ -1,4 +1,4 @@
--{ callPackage, buildFHSUserEnv, undaemonize }:
-+{ callPackage, buildFHSUserEnv, undaemonize, unwrapped ? callPackage ./runtime.nix {} }:
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+index bc0a2bbff84a..8436b66719f7 100644
+--- a/pkgs/applications/misc/houdini/runtime.nix
++++ b/pkgs/applications/misc/houdini/runtime.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, libGLU, libGL, alsa-lib, dbus, xkeyboardconfig, nss, nspr, expat, pciutils, libxkbcommon, bc, addOpenGLRunpath }:
++{ lib, stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, libGLU, libGL, alsa-lib
++, dbus, xkeyboardconfig, nss, nspr, expat, pciutils, libxkbcommon, bc, addOpenGLRunpath
++}:
  
  let
-   houdini-runtime = callPackage ./runtime.nix { };
-@@ -9,6 +9,10 @@ in buildFHSUserEnv {
-     mkdir -p $out/usr/lib/sesi
-   '';
- 
-+  passthru = {
-+    unwrapped = houdini-runtime;
-+  };
-+
-   runScript = "${undaemonize}/bin/undaemonize ${houdini-runtime}/bin/houdini";
+   # NOTE: Some dependencies only show in errors when run with QT_DEBUG_PLUGINS=1
+@@ -84,4 +86,3 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ canndrew kwohlfahrt ];
+   };
  }
- 
+-
