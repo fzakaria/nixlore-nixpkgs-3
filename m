@@ -1,29 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
-Date: Wed, 26 Feb 2020 06:58:12 +0000
-Message-ID: <71378.rc384303595@nixpkgs.nixlore.dev>
-In-Reply-To: <71378.patch.ddb272bf1d73@nixpkgs.nixlore.dev>
-References: <71378@nixpkgs.nixlore.dev> <71378.patch.ddb272bf1d73@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2020 07:10:36 +0000
+Message-ID: <71378.c591274423@nixpkgs.nixlore.dev>
+In-Reply-To: <71378@nixpkgs.nixlore.dev>
+References: <71378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#discussion_r384303595
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#issuecomment-591274423
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-> @@ -167,43 +169,46 @@ let
-> [...]
->  
->  } // lib.optionalAttrs (config.allowAliases or true) (with self; {
->    # aliases
-> +  darcsToGit = darcs-to-git;
->    gitAnnex = git-annex;
-> +  gitFastExport = git-fast-export;
-> +  gitRemoteGcrypt = git-remote-gcrypt;
-> +  hubUnstable = hub-unstable;
-
-oops, forgot to suggest this one
-```suggestion
-```
+(Huh, GitHub is ordering hub-unstable as the last commit in both the conversations & commits views, even though it's topologically before all the other commits, because of its (severely?) newer author date.)
