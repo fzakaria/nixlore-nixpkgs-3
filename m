@@ -1,29 +1,36 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.JSONValidator: 3.18 -> 3.23
-Date: Wed, 26 Feb 2020 23:20:35 +0000
-Message-ID: <81147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.JSONValidator: 3.18 -> 3.23
+Date: Wed, 26 Feb 2020 23:20:36 +0000
+Message-ID: <81147.patch.338da54af479@nixpkgs.nixlore.dev>
+In-Reply-To: <81147@nixpkgs.nixlore.dev>
+References: <81147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81147/commits/338da54af4790ffb4d0e5ae77ea06e96bd61da82
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81147
-base-commit: d7a03511b66dfb30249a596bd8732ed01d1e957c
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 57f24021739f..f82a6a22e250 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -9708,10 +9708,10 @@ let
+ 
+   JSONValidator = buildPerlPackage {
+     pname = "JSON-Validator";
+-    version = "3.18";
++    version = "3.23";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-3.18.tar.gz;
+-      sha256 = "a62474311b57c0a01ad06a5e340ec10d3723d74fd019304c769ffc7a61b5a47a";
++      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-3.23.tar.gz";
++      sha256 = "1fzy2z7mkg5vgcjvykh5ay8yg6q496wi14x9wp5hc9agplsq7f0s";
+     };
+     buildInputs = [ TestDeep ];
+     propagatedBuildInputs = [ DataValidateDomain DataValidateIP Mojolicious NetIDNEncode YAMLLibYAML ];
