@@ -1,31 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nvim-client: 0.2.0-1 -> 0.2.2-1
-Date: Wed, 26 Feb 2020 09:16:52 +0000
-Message-ID: <81101.rc384362364@nixpkgs.nixlore.dev>
-In-Reply-To: <81101.patch.fb17ef867d6a@nixpkgs.nixlore.dev>
-References: <81101@nixpkgs.nixlore.dev> <81101.patch.fb17ef867d6a@nixpkgs.nixlore.dev>
+Subject: libvirt is too old for qemu in unstable
+Date: Wed, 26 Feb 2020 09:19:27 +0000
+Message-ID: <81102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81101#discussion_r384362364
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81102
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -1432,17 +1432,17 @@ moonscript = buildLuarocksPackage {
-> [...]
-> -    url    = https://luarocks.org/nvim-client-0.2.0-1.src.rock;
-> -    sha256 = "1ah9mjvz28hrbwnyb5n60znz3m0m41rn7jpnxwfx773cys3skidx";
-> +    url    = https://luarocks.org/nvim-client-0.2.2-1.src.rock;
-> +    sha256 = "0bgx94ziiq0004zw9lz2zb349xaqs5pminqd8bwdrfdnfjnbp8x0";
->    };
->    disabled = (luaOlder "5.1");
-> -  propagatedBuildInputs = [ lua mpack luv coxpcall ];
-> +  propagatedBuildInputs = [ super.lua mpack luv coxpcall ];
+Currently, qemu version is 4.2.0 and libvirt is 5.4.0. As I've already mentioned [here](https://github.com/NixOS/nixpkgs/pull/76065#issuecomment-569632713) there are some incompatibilities between qemu >= 4.1 and libvirt < 5.6.0. In some cases it may significantly affect performace (e.g. typical windows vm with vfio).
 
-```suggestion
-  propagatedBuildInputs = [ lua mpack luv coxpcall ];
-```
+The latest libvirt version is [6.0.0](https://libvirt.org/news.html#v6.0.0). So, I think it's time to upgrade.
 
-That wasn't needed :)
+Unfortunately, it seems that something has changed in libvirt build process and just changing version/hash in existing derivation is not enough.
+
+/cc @fpletz @globin (libvirt maintainers)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81102
