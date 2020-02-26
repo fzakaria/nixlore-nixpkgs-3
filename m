@@ -1,15 +1,15 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5 activation scripts fails with unset/null XDG_CONFIG_HOME
-Date: Wed, 26 Feb 2020 09:58:18 +0000
-Message-ID: <80713.c591340735@nixpkgs.nixlore.dev>
-In-Reply-To: <80713@nixpkgs.nixlore.dev>
-References: <80713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niv: reduce the closure size when using the executable
+Date: Wed, 26 Feb 2020 10:27:11 +0000
+Message-ID: <80644.c591353668@nixpkgs.nixlore.dev>
+In-Reply-To: <80644@nixpkgs.nixlore.dev>
+References: <80644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80713#issuecomment-591340735
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80644#issuecomment-591353668
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Elyhaka As far as I understand this is actually a workaround and not a real solution. iirc the suggested workaround was for a now fixed problem where plasma wouldn't start due to a hardcoded limit on env vars
+@doronbehar - @nmattia's fix in nmattia/niv#205 indeed makes the downloaded size smaller. Closing this PR as it should have started as a Draft.
