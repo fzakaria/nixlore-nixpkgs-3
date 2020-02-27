@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "KristianBalaj" <KristianBalaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim install fails with missing libluv.so.1
-Date: Thu, 27 Feb 2020 21:49:15 +0000
-Message-ID: <81206.c592194048@nixpkgs.nixlore.dev>
-In-Reply-To: <81206@nixpkgs.nixlore.dev>
-References: <81206@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.Spock marked as broken
+Date: Thu, 27 Feb 2020 22:05:14 +0000
+Message-ID: <81205.c592200393@nixpkgs.nixlore.dev>
+In-Reply-To: <81205@nixpkgs.nixlore.dev>
+References: <81205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81206#issuecomment-592194048
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81205#issuecomment-592200393
+X-GitHub-Login: KristianBalaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so you could do `git revert -m 1  0566b5ce19fabe3c70ab1f56415dd8a019fa0aa8 ` until a proper fix.
+Yeah I've tried it to run with the allowBroken = true flag and got the same result - build failed because of missing dependencies.
+
+Any solution there?
