@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/home-assistant: 0.104.3 -> 0.106.0
-Date: Thu, 27 Feb 2020 08:10:09 +0000
-Message-ID: <79551.closed.1582791009@nixpkgs.nixlore.dev>
-In-Reply-To: <79551@nixpkgs.nixlore.dev>
-References: <79551@nixpkgs.nixlore.dev>
+Subject: Re: pysam build fails: cython uses wrong python version
+Date: Thu, 27 Feb 2020 11:58:17 +0000
+Message-ID: <79548.c591934228@nixpkgs.nixlore.dev>
+In-Reply-To: <79548@nixpkgs.nixlore.dev>
+References: <79548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79551
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79548#issuecomment-591934228
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've tested new versions of truvari and deeptools, both of them works so we can close this issue. Thanks everyone for their great work!
