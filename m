@@ -1,48 +1,36 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "KristianBalaj" <KristianBalaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] NixOS/auto-upgrade: Add optional randomized delay
-Date: Thu, 27 Feb 2020 20:46:58 +0000
-Message-ID: <81204.patch.12e4d2cc3858@nixpkgs.nixlore.dev>
-In-Reply-To: <81204@nixpkgs.nixlore.dev>
-References: <81204@nixpkgs.nixlore.dev>
+Subject: haskellPackages.Spock marked as broken
+Date: Thu, 27 Feb 2020 20:54:21 +0000
+Message-ID: <81205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81204/commits/12e4d2cc38582d00b13eb1b510e74ecef58cb66c
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81205
+X-GitHub-Login: KristianBalaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/auto-upgrade.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+**Describe the bug**
+Package Spock is marked as broken.
+What are the actual steps to solve this issue when I want to use the package in my project?
+And what is the reason of this?
+(I'm new to nix and haskell so I'm looking for answers.)
 
-diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-index 7fe066991918..2c7b3e8ef689 100644
---- a/nixos/modules/tasks/auto-upgrade.nix
-+++ b/nixos/modules/tasks/auto-upgrade.nix
-@@ -63,6 +63,15 @@ let cfg = config.system.autoUpgrade; in
-         '';
-       };
- 
-+      randomizedDelaySec = mkOption {
-+        default = 0;
-+        type = types.int;
-+        description = ''
-+          Add a randomized delay (in seconds) to wait before automatically
-+          upgrading. The delay will be chosen between zero and this value.
-+        '';
-+      };
-+
-     };
- 
-   };
-@@ -109,6 +118,9 @@ let cfg = config.system.autoUpgrade; in
-       startAt = cfg.dates;
-     };
- 
-+    systemd.timers.nixos-upgrade.timerConfig.RandomizedDelaySec =
-+        toString cfg.randomizedDelaySec;
-+
-   };
- 
- }
+**To Reproduce**
+Running this command:
+`nix-shell -p "haskellPackages.ghcWithPackages (pkgs: [pkgs.Spock])"`
+
+results in this output: 
+`error: Package ‘Spock-0.13.0.0’ in /nix/store/hl5404ba6gp3hn8z9a56g06zprzmdzdx-nixpkgs-20.09pre214374.1fe82110feb/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:18438 is marked as broken, refusing to evaluate.`
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.4.0-18362-Microsoft, Ubuntu, 18.04.2 LTS (Bionic Beaver)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(kristian): `"nixpkgs-20.09pre214374.1fe82110feb"`
+ - nixpkgs: `/home/kristian/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81205
