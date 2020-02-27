@@ -1,15 +1,15 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cadence doesn't see jack
-Date: Wed, 26 Feb 2020 20:23:34 +0000
-Message-ID: <55574.c591624769@nixpkgs.nixlore.dev>
-In-Reply-To: <55574@nixpkgs.nixlore.dev>
-References: <55574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: more options
+Date: Thu, 27 Feb 2020 12:51:12 +0000
+Message-ID: <55706.c591954410@nixpkgs.nixlore.dev>
+In-Reply-To: <55706@nixpkgs.nixlore.dev>
+References: <55706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55574#issuecomment-591624769
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55706#issuecomment-591954410
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this long-standing issue is related #11079
+Not really relevant now I think
