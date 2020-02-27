@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stlink: 1.5.1 -> 1.6.0
-Date: Thu, 27 Feb 2020 18:31:14 +0000
-Message-ID: <80999.r365898425@nixpkgs.nixlore.dev>
-In-Reply-To: <80999@nixpkgs.nixlore.dev>
-References: <80999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.1.11 -> 2.3.1
+Date: Thu, 27 Feb 2020 19:01:33 +0000
+Message-ID: <80777.c592123151@nixpkgs.nixlore.dev>
+In-Reply-To: <80777@nixpkgs.nixlore.dev>
+References: <80777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80999#pullrequestreview-365898425
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80777#issuecomment-592123151
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @killercup are you OK with disabling the tests?
 
-LGTM
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/80999
-1 package built:
-stlink
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Yeah, that's fine. As far as I can tell a lot of them depend on the fixtures that mess up the checksum thanks to weird unicode support in some filesystems.
