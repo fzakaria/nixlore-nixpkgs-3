@@ -1,15 +1,21 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 2.0.0 -> 2.1.0
-Date: Thu, 27 Feb 2020 23:38:12 +0000
-Message-ID: <80739.c592232856@nixpkgs.nixlore.dev>
-In-Reply-To: <80739@nixpkgs.nixlore.dev>
-References: <80739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] python37Packages.starlette: 0.13 -> 0.12.9
+Date: Thu, 27 Feb 2020 23:41:07 +0000
+Message-ID: <81055.c592233603@nixpkgs.nixlore.dev>
+In-Reply-To: <81055@nixpkgs.nixlore.dev>
+References: <81055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80739#issuecomment-592232856
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81055#issuecomment-592233603
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on current master (b1ec189c9faa017e7a8dc3aa3b8243da3d61b8c7) it works.
+> Related question. Do changes on release-20.03 eventually get merged back into master?
+
+unidirectional. Changes are applied to master, then cherry-picked to release
+
+When there's a enough divergence, it may be difficult to backport.
+
+Unless the issue doesn't manifest in master, then there's no reason to do a commit to master first. But this is not the case with this PR.
