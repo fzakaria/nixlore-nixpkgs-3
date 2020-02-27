@@ -1,36 +1,37 @@
-From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] josm: 15806 -> 15937
-Date: Thu, 27 Feb 2020 15:59:01 +0000
-Message-ID: <81190.patch.6b9adc759961@nixpkgs.nixlore.dev>
-In-Reply-To: <81190@nixpkgs.nixlore.dev>
-References: <81190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: Fix gcc multi line libc-cflags
+Date: Thu, 27 Feb 2020 16:05:02 +0000
+Message-ID: <81191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81190/commits/6b9adc7599614c6ba359448c181b8a38e71b5366
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81191
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/josm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index fd56830d17f6..4a47437b2497 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "josm";
--  version = "15806";
-+  version = "15937";
- 
-   src = fetchurl {
-     url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--    sha256 = "03a1hw566z6jd232hjkxjxqs1ggd0ir12ndkz9swxkif6aqbrnvs";
-+    sha256 = "1mwrmhs5k3b3pvl3cmq78h8gh8zna06l4sym1a4vvlcx6j26a01f";
-   };
- 
-   buildInputs = [ jdk11 makeWrapper ];
+Multiple lines in libc-cflags were introduced in 162a935
+
+Closes #79761
+
+###### Things done
+
+I tested only the cc-wrapper because of the large number of recompiles. But I have checked, that this realy fixes #79761 by applying the concatenation to the reading cat'ing of libc-cflags in there.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81191
+base-commit: 8d72e6bd5fa8fb40f7aafe955c2ec888231b846b
