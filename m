@@ -1,15 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] allow to run luarocks test
-Date: Thu, 27 Feb 2020 10:01:31 +0000
-Message-ID: <81067.merged.1582797691@nixpkgs.nixlore.dev>
-In-Reply-To: <81067@nixpkgs.nixlore.dev>
-References: <81067@nixpkgs.nixlore.dev>
+Subject: [Packaging request] Phabricator
+Date: Thu, 27 Feb 2020 10:04:12 +0000
+Message-ID: <81169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81067
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81169
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f821b3efc15072e91006416a1db6120555a5e24.
+**Project description**
+
+From https://www.phacility.com/ : "Phabricator is a set of tools for developing software. It includes applications for code review, repository hosting, bug tracking, project management, and more. Phabricator is powerful, fast, scalable, and completely open source."
+
+Installation instructions: https://secure.phabricator.com/book/phabricator/article/installation_guide/
+
+EDIT: As this is a web service, it would be nice to have a corresponding service definition in NixOS.
+
+**Metadata**
+
+* homepage URL: https://secure.phabricator.com/ and https://www.phacility.com/
+* source URL: https://github.com/phacility/phabricator.git
+* license: Apache 2
+* platforms: Linux at least
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81169
