@@ -1,16 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cursor incorrectly themed in Plasma 5.17.5
-Date: Thu, 27 Feb 2020 13:42:26 +0000
-Message-ID: <79667.c591976931@nixpkgs.nixlore.dev>
-In-Reply-To: <79667@nixpkgs.nixlore.dev>
-References: <79667@nixpkgs.nixlore.dev>
+Subject: Re: libstdc++ fails to build on master
+Date: Thu, 27 Feb 2020 15:33:02 +0000
+Message-ID: <79761.c592024691@nixpkgs.nixlore.dev>
+In-Reply-To: <79761@nixpkgs.nixlore.dev>
+References: <79761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79667#issuecomment-591976931
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79761#issuecomment-592024691
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps this did it https://github.com/NixOS/nixpkgs/commit/d5757a8880108ca267bdfe32e42a069fe0a8cf15.
-? @ttuegel
+I tracked this down to the fact, that in the mentioned commit, the libc-cflags file became multi line and somehow giving the resulting multi line flag to make breaks.
+
+There are two ways how this could be fixed, either directly here, by adding a tr after the cut`ing of the libc-cflags file or in the cc-wrapper by doing the same there. 
+
+I would prefer to do the second one and will prepare a PR for this to staging (because is leads to nearly everything being rebuild).
+
+cc @Ericson2314 @orivej
