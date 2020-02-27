@@ -1,27 +1,17 @@
 From: "pmyjavec" <pmyjavec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aws-mfa: init at v0.0.12
-Date: Thu, 27 Feb 2020 04:36:57 +0000
-Message-ID: <80686.rc384909557@nixpkgs.nixlore.dev>
-In-Reply-To: <80686.rc382958503@nixpkgs.nixlore.dev>
-References: <80686@nixpkgs.nixlore.dev> <80686.rc382958503@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2020 04:41:56 +0000
+Message-ID: <80686.c591777462@nixpkgs.nixlore.dev>
+In-Reply-To: <80686@nixpkgs.nixlore.dev>
+References: <80686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80686#discussion_r384909557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80686#issuecomment-591777462
 X-GitHub-Login: pmyjavec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/aws-mfa/default.nix b/pkgs/tools/security/aws-mfa/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3Packages; [ boto3 ];
-> +
-> +  meta = {
-> +    description = "Easily manage your AWS Security Credentials when using Multi-Factor Authentication";
-> +    homepage = "https://github.com/broamski/aws-mfa";
-> +    license = with lib.licenses; [ mit ];
-> +    maintainers = with lib.maintainers; [ pmyjavec ];
+> odd they don't do an sdist
 
-@jonringer right away good sir.
+@jonringer who is they? What's an `sdist` ?
