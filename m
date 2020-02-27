@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/73] poppler: 0.84.0 -> 0.85.0
-Date: Thu, 27 Feb 2020 09:44:41 +0000
-Message-ID: <81167.patch.d4a31f97e05e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/73] postgresql_9_5: 9.5.20 -> 9.5.21
+Date: Thu, 27 Feb 2020 09:44:42 +0000
+Message-ID: <81167.patch.4e7ea9b49a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/d4a31f97e05ec2837823f9c30160c42ecdcec4b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/4e7ea9b49a9ede2af7749312ddc466272c4e853f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes: https://www.postgresql.org/docs/9.5/release-9-5-21.html
 ---
- pkgs/development/libraries/poppler/default.nix | 4 ++--
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index d21b4705b978..bddb9a32e310 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -12,11 +12,11 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "poppler-${suffix}-${version}";
--  version = "0.84.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
-+  version = "0.85.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 890ac2d37779..af5b9e1d36d3 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -183,9 +183,9 @@ let
+ in self: {
  
-   src = fetchurl {
-     url = "${meta.homepage}/poppler-${version}.tar.xz";
--    sha256 = "0ccp2gx05cz5y04k5pgbyi4ikyq60nafa7x2yx4aaf1vfkd318f7";
-+    sha256 = "0jyr036scdly13hx5dxmsqp2p3jifc29h2by51msw0ih6bmpbj1b";
+   postgresql_9_5 = self.callPackage generic {
+-    version = "9.5.20";
++    version = "9.5.21";
+     psqlSchema = "9.5";
+-    sha256 = "03fygn3nn6l6ar66sldy5akdg1gynny3yxbrpvmmp5ygfnrm2mwj";
++    sha256 = "0b3kzc0431bvp55jns42q9h1119gy075mp4aywnkq93pm17nxdby";
+     this = self.postgresql_9_5;
+     inherit self;
    };
- 
-   outputs = [ "out" "dev" ];
