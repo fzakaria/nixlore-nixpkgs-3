@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildPythonApplication: added withPackages
-Date: Thu, 27 Feb 2020 09:50:22 +0000
-Message-ID: <81157.r365542319@nixpkgs.nixlore.dev>
-In-Reply-To: <81157@nixpkgs.nixlore.dev>
-References: <81157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_14: init at 1.14 and switch to it
+Date: Thu, 27 Feb 2020 09:53:48 +0000
+Message-ID: <81071.c591881781@nixpkgs.nixlore.dev>
+In-Reply-To: <81071@nixpkgs.nixlore.dev>
+References: <81071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81157#pullrequestreview-365542319
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81071#issuecomment-591881781
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-If I understand you correctly, you want to add additional packages. Why not override the derivation and extend `propagatedBuildInputs`? Or is the goal here to provide a generic way applications can handle plugins?
-
-In any case, any change in `mk-python-derivation` needs to include documentation.
+In general we should only keep go versions around that are also supported upstream with security updates.
