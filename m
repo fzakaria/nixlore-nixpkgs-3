@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libvirt: 5.4.0 -> 6.1.0
-Date: Thu, 27 Feb 2020 12:40:35 +0000
-Message-ID: <81161.c591950225@nixpkgs.nixlore.dev>
-In-Reply-To: <81161@nixpkgs.nixlore.dev>
-References: <81161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.gtts: init at 2.1.1
+Date: Thu, 27 Feb 2020 12:42:11 +0000
+Message-ID: <81149.r365648611@nixpkgs.nixlore.dev>
+In-Reply-To: <81149@nixpkgs.nixlore.dev>
+References: <81149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81161#issuecomment-591950225
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81149#pullrequestreview-365648611
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixops
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
