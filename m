@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_14: init at 1.14 and switch to it
-Date: Thu, 27 Feb 2020 09:53:48 +0000
-Message-ID: <81071.c591881781@nixpkgs.nixlore.dev>
-In-Reply-To: <81071@nixpkgs.nixlore.dev>
-References: <81071@nixpkgs.nixlore.dev>
+Subject: [Packaging request] Tuleap
+Date: Thu, 27 Feb 2020 09:57:38 +0000
+Message-ID: <81168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81071#issuecomment-591881781
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81168
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general we should only keep go versions around that are also supported upstream with security updates.
+**Project description**
+
+Tuleap: "Agile Management and DevOps in one single integrated tool". It's like GitHub, Gerrit, Trello, Jenkins etc in one service.
+
+It's a web service so it would also be nice to have a corresponding (web) service in NixOS available.
+
+**Metadata**
+
+* homepage URL: https://www.tuleap.org/
+* source URL: https://github.com/Enalean/tuleap or https://tuleap.net/plugins/git/tuleap/tuleap/stable
+* license: GPL2 (mostly): https://github.com/Enalean/tuleap/blob/master/LICENSE
+* platforms: Linux at least
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81168
