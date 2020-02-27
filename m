@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libinput:_1.15.1_=E2=86=92_1.15.2?=
-Date: Thu, 27 Feb 2020 09:10:57 +0000
-Message-ID: <80811.merged.1582794657@nixpkgs.nixlore.dev>
-In-Reply-To: <80811@nixpkgs.nixlore.dev>
-References: <80811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.52.1 -> 0.53.1
+Date: Thu, 27 Feb 2020 09:14:24 +0000
+Message-ID: <80797.c591864160@nixpkgs.nixlore.dev>
+In-Reply-To: <80797@nixpkgs.nixlore.dev>
+References: <80797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80811
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80797#issuecomment-591864160
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as df3849e5c7225ea9d11e454b2553ca87bffb7b60.
+There is now [0.53.2](https://github.com/mesonbuild/meson/releases/tag/0.53.2). I reviewed the changes from 0.53.1 to 0.53.2 but did not yet get the time to read up on 0.52 to 0.53.
