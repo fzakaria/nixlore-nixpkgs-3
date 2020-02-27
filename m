@@ -1,17 +1,26 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs: make autoScrub not prevent shutdown or suspend
-Date: Thu, 27 Feb 2020 17:58:44 +0000
-Message-ID: <80141.c592094528@nixpkgs.nixlore.dev>
-In-Reply-To: <80141@nixpkgs.nixlore.dev>
-References: <80141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
+Date: Thu, 27 Feb 2020 19:53:33 +0000
+Message-ID: <80402.c592147167@nixpkgs.nixlore.dev>
+In-Reply-To: <80402@nixpkgs.nixlore.dev>
+References: <80402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80141#issuecomment-592094528
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#issuecomment-592147167
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*bump* @symphorien:
+So this is the problem I see with
+```
+  fontsConf = makeFontsConf {
+    fontDirectories = [
+      twemoji-color-font
+    ];
+  };
+```
 
-Do you see a straight-forward way for resumption or do you prefer to merge this as-is for the time being?
+this makes an incongruity with the emoji font configured with the system.
+
+But I don't see a better way to fix it :frowning:
