@@ -1,22 +1,18 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ycmd: 2019-09-19 -> 2020-02-22
-Date: Thu, 27 Feb 2020 22:14:08 +0000
-Message-ID: <81034.rc385402455@nixpkgs.nixlore.dev>
-In-Reply-To: <81034.rc385369977@nixpkgs.nixlore.dev>
-References: <81034@nixpkgs.nixlore.dev> <81034.rc385369977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.msgpack: 0.6.2 -> 1.0.0
+Date: Thu, 27 Feb 2020 22:49:08 +0000
+Message-ID: <80934.c592217734@nixpkgs.nixlore.dev>
+In-Reply-To: <80934@nixpkgs.nixlore.dev>
+References: <80934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81034#discussion_r385402455
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80934#issuecomment-592217734
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -471,6 +471,7 @@ self: super: {
->    });
->  
->    youcompleteme = super.youcompleteme.overrideAttrs(old: {
-> +    disabled = !python.isPy3k;
+> you can override the python package set when calling into python. (e.g. for the vimplugin)
 
-Sounds good.  Didn't realize it was `buildPython` specific.
+
+How would you do that?
