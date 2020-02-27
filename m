@@ -1,27 +1,19 @@
-From: "vvs-" <vvs-@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sphinxsearch: Add support for MySQL & xmlpipe2
-Date: Thu, 27 Feb 2020 14:16:46 +0000
-Message-ID: <80727.rc385152997@nixpkgs.nixlore.dev>
-In-Reply-To: <80727.rc385138273@nixpkgs.nixlore.dev>
-References: <80727@nixpkgs.nixlore.dev> <80727.rc385138273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] nixos/parsoid: fix service by reinstating nodePackages.parsoid
+Date: Thu, 27 Feb 2020 14:22:14 +0000
+Message-ID: <81022.c591997079@nixpkgs.nixlore.dev>
+In-Reply-To: <81022@nixpkgs.nixlore.dev>
+References: <81022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80727#discussion_r385152997
-X-GitHub-Login: vvs-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81022#issuecomment-591997079
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/sphinxsearch/default.nix b/pkgs/servers/search/sphinxsearch/default.nix
-> @@ -1,31 +1,44 @@
-> [...]
-> +  enableParallelBuilding = true;
->  
->    configureFlags = [
->      "--program-prefix=sphinxsearch-"
-> -    "--without-mysql"
->      "--enable-id64"
-> +  ] ++ (if enableMysql then [
-> +    "--with-mysql=${libmysqlclient}/"
+Updated the PR to not update any packages in `nodePackages`, result is that packages are only added to the set. Parsoid seems to work and I believe this shouldn't cause any existing package to break? Please take a look!
 
-That's really weird, I'm absolutely positive that it didn't work previously and I've tested it many times before adding that variable. I can't explain this and I'd better retest your expression in my environment to avoid any surprises.
+If this is not the way to go I see two alternatives:
+* make the parsoid build independent of `nodePackages` ([like](https://github.com/otevrenamesta/otevrenamesta-cz-configuration/blob/fab32b5c95f631a4cb8aa174b61fd9cdbecb8b4a/modules/parsoid_.nix#L13), [here](https://github.com/otevrenamesta/otevrenamesta-cz-configuration/tree/fab32b5c95f631a4cb8aa174b61fd9cdbecb8b4a/packages/parsoid))
+* drop the NixOS module in 20.03 as no module is probably better than broken one.
