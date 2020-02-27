@@ -1,53 +1,54 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: Fix AArch64 build
-Date: Thu, 27 Feb 2020 21:36:48 +0000
-Message-ID: <81211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: Fix AArch64 build
+Date: Thu, 27 Feb 2020 21:36:49 +0000
+Message-ID: <81211.patch.d4446c563d5d@nixpkgs.nixlore.dev>
+In-Reply-To: <81211@nixpkgs.nixlore.dev>
+References: <81211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81211/commits/d4446c563d5d7f1709cb95ce3731b56ea4578447
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The removed patch doesn't apply anymore.
+ * The 'arm.patch' patch doesn't apply anymore.
+ * The 'build-arm-libopus.patch' patch isn't required anymore.
+ * See the mozilla phabricator link for the added patch.
 
-See the mozilla phabricator link for the added patch.
+Additionally, we are now *always* undconditionally applying all patches
+to all architectures. That is, unless they have undesirable
+side-effects, but those might not be fit for inclusion.
 
-###### Motivation for this change
-
-Make firefox build on aarch64.
-
-The upgrade seemingly wasn't looked at all for aarch64.
-
- * https://hydra.nixos.org/build/113412340
-
-On current unstable a patch simply doesn't apply.
-
-Though, on 19.09, that same patch seemingly applies????
-
- * https://hydra.nixos.org/build/113103918
-
-The added patch fixes the compilation issue in 19.09, which also happens on unstable once the patch is removed.
-
-This will need a backport to 19.09 and 20.03. (Which I can handle.) I do not know whether the removed patch needs to be kept for 19.09 or 20.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @andir
-
+By applying all patches all the time, they'll be removed or replaced
+when they stop applying.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81211
-base-commit: 63ed2bf3c3c39b90af4398a1f047de3bcc27e176
+ .../networking/browsers/firefox/common.nix         | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 4aa8105559b0..7c58072d5af4 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -93,16 +93,12 @@ stdenv.mkDerivation ({
+ 
+   patches = [
+     ./env_var_for_system_dir.patch
+-  ] ++ lib.optionals (stdenv.isAarch64) [
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/09c7fa0dc1d87922e3b464c0fa084df1227fca79/extra/firefox/arm.patch";
+-      sha256 = "1vbpih23imhv5r3g21m3m541z08n9n9j1nvmqax76bmyhn7mxp32";
+-    })
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/09c7fa0dc1d87922e3b464c0fa084df1227fca79/extra/firefox/build-arm-libopus.patch";
+-      sha256 = "1zg56v3lc346fkzcjjx21vjip2s9hb2xw4pvza1dsfdnhsnzppfp";
+-    })
+   ]
++  ++ lib.optional (lib.versionAtLeast ffversion "73") (fetchpatch {
++    # https://phabricator.services.mozilla.com/D60667
++    url = "https://hg.mozilla.org/mozilla-central/raw-rev/b3d8b08265b800165d684281d19ac845a8ff9a66";
++    sha256 = "0b4s75w7sl619rglcjmlyvyibpj2ar5cpy6pnywl1xpd9qzyb27p";
++  })
+   ++ patches;
+ 
+ 
