@@ -1,36 +1,15 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_60/73]_libinput:_1.15.1_=E2=86=92_1.15.2?=
-Date: Thu, 27 Feb 2020 09:45:39 +0000
-Message-ID: <81167.patch.df3849e5c722@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/73] Merge master into staging-next
+Date: Thu, 27 Feb 2020 09:45:40 +0000
+Message-ID: <81167.patch.7b716121de46@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/df3849e5c7225ea9d11e454b2553ca87bffb7b60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/7b716121de46ae40dba264c0d75589bcd1a8758f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 4c3fb6704843..2c84379aa8e5 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,11 +27,11 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.15.1";
-+  version = "1.15.2";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/libinput/${pname}-${version}.tar.xz";
--    sha256 = "05hcjlsrc38yn1g1n7kia9m93nc703hx66gf977kw5vgbi4mfbvb";
-+    sha256 = "0ivpb4sghl80cs7jg3xrs53kckif6wy81cny3a8mry94nszky74p";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+[nixlore: commit 7b716121de46ae40dba264c0d75589bcd1a8758f is a merge and has no patch of its own.]
