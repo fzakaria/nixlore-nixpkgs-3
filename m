@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ycmd: 2019-09-19 -> 2020-02-22
-Date: Thu, 27 Feb 2020 20:13:44 +0000
-Message-ID: <81034.c592155609@nixpkgs.nixlore.dev>
-In-Reply-To: <81034@nixpkgs.nixlore.dev>
-References: <81034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.52.1 -> 0.53.1
+Date: Thu, 27 Feb 2020 20:25:10 +0000
+Message-ID: <80797.c592160214@nixpkgs.nixlore.dev>
+In-Reply-To: <80797@nixpkgs.nixlore.dev>
+References: <80797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81034#issuecomment-592155609
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80797#issuecomment-592160214
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The diff looks good, but does last commit need to go with ycmd update? It looks like it touches quite some things beside ycmd
+Glanced over the commits, did not notice anything that potentially problematic.
