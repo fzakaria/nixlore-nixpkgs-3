@@ -1,63 +1,29 @@
-From: "pio2398" <pio2398@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fuse doesn't work in appimage runned via appimage-run
-Date: Thu, 27 Feb 2020 21:24:24 +0000
-Message-ID: <81208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qcad: init at v3.24.2.1
+Date: Thu, 27 Feb 2020 21:33:21 +0000
+Message-ID: <81209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81208
-X-GitHub-Login: pio2398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81209
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'd like to use pCloud on NixOS. There provide appimage client for Linux. Client need fuse library to mount virtual drive. So I add fuse to overlays of appimage-run:
+###### Motivation for this change
+Provide packaging for [qcad](https://qcad.org/)
 
-```
-appimage-run = super.appimage-run.override {
-        extraPkgs = p:
-          with p; [
-            at-spi2-core
-            gsettings-desktop-schemas
-            fuse3
-            fuse
-          ];
-      }; 
-```
-Unfortunately it's not working. App start but don't mount drive. I think this is bug or limitation of appimage-run.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add fuse to overlays of appimage-run.
-2. Run app using fuse via appimage-run
-
-**Expected behavior**
-Directory should be mounted via FUSE.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.5, NixOS, 20.03beta321.be346a1f4bd (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03beta321.be346a1f4bd"`
- - channels(piotrek): `"home-manager, nixos-20.03pre212208.8130f3c1c2b, nixpkgs-20.03pre212208.8130f3c1c2b"`
- - nixpkgs: `/home/piotrek/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/81208
+GitHub: https://github.com/NixOS/nixpkgs/pull/81209
+base-commit: 085622081003d818485a61ab4c498ca097301441
