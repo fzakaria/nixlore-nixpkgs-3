@@ -1,41 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/73] pcre: 8.43 -> 8.44
-Date: Thu, 27 Feb 2020 09:44:59 +0000
-Message-ID: <81167.patch.4f9781981256@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/73] nixpkgs-review: 2.1.1 -> 2.2.0
+Date: Thu, 27 Feb 2020 09:45:00 +0000
+Message-ID: <81167.patch.20dd176e5e37@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/4f97819812562c80549157054f797199e660deeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/20dd176e5e376c39cea0dea35626a2574d7b2ddc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.exim.org/lurker/message/20200212.174850.6edd8277.en.html
 ---
- pkgs/development/libraries/pcre/default.nix | 4 ++--
+ pkgs/tools/package-management/nixpkgs-review/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
-index cf08f9893697..dc14ab73dcfa 100644
---- a/pkgs/development/libraries/pcre/default.nix
-+++ b/pkgs/development/libraries/pcre/default.nix
-@@ -8,7 +8,7 @@ with stdenv.lib;
- assert elem variant [ null "cpp" "pcre16" "pcre32" ];
+diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
+index 928c946de2be..9f54d82d3cd2 100644
+--- a/pkgs/tools/package-management/nixpkgs-review/default.nix
++++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
+@@ -8,13 +8,13 @@
  
- let
--  version = "8.43";
-+  version = "8.44";
-   pname = if (variant == null) then "pcre"
-     else  if (variant == "cpp") then "pcre-cpp"
-     else  variant;
-@@ -18,7 +18,7 @@ in stdenv.mkDerivation {
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nixpkgs-review";
+-  version = "2.1.1";
++  version = "2.2.0";
  
-   src = fetchurl {
-     url = "https://ftp.pcre.org/pub/pcre/pcre-${version}.tar.bz2";
--    sha256 = "0sxg1wlknq05ryq63h21cchjmcjkin9lmnqsmhs3h08301965rwi";
-+    sha256 = "0v9nk51wh55pcbnf2jr36yarz8ayajn6d7ywiq2wagivn9c8c40r";
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "nixpkgs-review";
+     rev = version;
+-    sha256 = "0rx0ld2ihsvlr1yiap5cq7h227jr79zf3xhkninh2m00x384s6bd";
++    sha256 = "0qsvrcxl97nih1yprydzlqc6n1ppg726664d6harx5kjzp5776mr";
    };
  
-   outputs = [ "bin" "dev" "out" "doc" "man" ];
+   makeWrapperArgs = [
