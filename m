@@ -1,45 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/73] ed: 1.15 -> 1.16
-Date: Thu, 27 Feb 2020 09:45:37 +0000
-Message-ID: <81167.patch.250a5c996e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/73] libcap_ng: 0.7.9 -> 0.7.10
+Date: Thu, 27 Feb 2020 09:45:38 +0000
+Message-ID: <81167.patch.947c2d0cd566@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/250a5c996e295079042a083e773ecd8f3f69cb6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/947c2d0cd566d15045f194662c315aad6c0c4fd6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/ed/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/libcap-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
-index 90a7eeffb047..37d055e26852 100644
---- a/pkgs/applications/editors/ed/default.nix
-+++ b/pkgs/applications/editors/ed/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation (rec {
-   name = "ed-${version}";
--  version = "1.15";
-+  version = "1.16";
+diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
+index d0fc97d0dd35..476c5931d4d0 100644
+--- a/pkgs/os-specific/linux/libcap-ng/default.nix
++++ b/pkgs/os-specific/linux/libcap-ng/default.nix
+@@ -6,11 +6,11 @@ stdenv.mkDerivation rec {
+   pname = "libcap-ng";
+   # When updating make sure to test that the version with
+   # all of the python bindings still works
+-  version = "0.7.9";
++  version = "0.7.10";
  
    src = fetchurl {
-     url = "mirror://gnu/ed/${name}.tar.lz";
--    sha256 = "0x6ivy5k0d7dy5z9g8q8nipr89m4qbk2ink2898qq43smp08ji5d";
-+    sha256 = "0b4b1lwizvng9bvpcjnmpj2i80xz9xw2w8nfff27b2h4mca7mh6g";
+     url = "${meta.homepage}/${pname}-${version}.tar.gz";
+-    sha256 = "0a0k484kwv0zilry2mbl9k56cnpdhsjxdxin17jas6kkyfy345aa";
++    sha256 = "1gzzy12agfa9ddipdf72h9y68zqqnvsjjylv4vnq6hj4w2safk58";
    };
  
-   nativeBuildInputs = [ lzip ];
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (rec {
- 
-     license = stdenv.lib.licenses.gpl3Plus;
- 
--    homepage = https://www.gnu.org/software/ed/;
-+    homepage = "https://www.gnu.org/software/ed/";
- 
-     maintainers = [ ];
-     platforms = stdenv.lib.platforms.unix;
+   nativeBuildInputs = [ swig ];
