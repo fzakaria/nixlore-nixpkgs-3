@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: add `buildEnv` function for additional config on the CLI SAPI
-Date: Thu, 27 Feb 2020 16:27:18 +0000
-Message-ID: <79377.c592050090@nixpkgs.nixlore.dev>
-In-Reply-To: <79377@nixpkgs.nixlore.dev>
-References: <79377@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 20.03 highlights
+Date: Thu, 27 Feb 2020 16:45:07 +0000
+Message-ID: <79180.c592059275@nixpkgs.nixlore.dev>
+In-Reply-To: <79180@nixpkgs.nixlore.dev>
+References: <79180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79377#issuecomment-592050090
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79180#issuecomment-592059275
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved the latest merge-conflict with master btw :)
+#81368 OpenSSH 8.2p1 with FIDO support allowing usage of private keys backed by hardware tokens
