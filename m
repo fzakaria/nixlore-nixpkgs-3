@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5 activation scripts fails with unset/null XDG_CONFIG_HOME
-Date: Thu, 27 Feb 2020 17:08:00 +0000
-Message-ID: <80713.closed.1582823280@nixpkgs.nixlore.dev>
-In-Reply-To: <80713@nixpkgs.nixlore.dev>
-References: <80713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.52.1 -> 0.53.1
+Date: Thu, 27 Feb 2020 17:23:21 +0000
+Message-ID: <80797.c592078242@nixpkgs.nixlore.dev>
+In-Reply-To: <80797@nixpkgs.nixlore.dev>
+References: <80797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80713
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80797#issuecomment-592078242
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+[Release notes](https://mesonbuild.com/Release-notes-for-0-53-0.html) look okay, onto checking commits now.
