@@ -1,48 +1,56 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "ivantomac" <ivantomac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mutagen doesn't install mutagen agents
-Date: Thu, 27 Feb 2020 23:22:29 +0000
-Message-ID: <81219@nixpkgs.nixlore.dev>
+Subject: FreeCAD fails to build due to a missing file
+Date: Thu, 27 Feb 2020 23:29:28 +0000
+Message-ID: <81220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81219
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81220
+X-GitHub-Login: ivantomac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-Trying to run mutagen results in an error:
+FreeCAD won't install. The build fails when compiling Debugger.cpp file with the following error message:
+
 ```
-$ mutagen sync resume bedc2b69-b8ef-42c3-98bc-993059c84d7b
-Started Mutagen daemon in background (terminate with "mutagen daemon stop")     
-Extracting agent...                                                             
-Error: resume failed: unable to resume session: unable to connect to beta: unable to connect to endpoint: unable to dial agent endpoint: unable to install agent: unable to get agent for platform: unable to open agent bundle: open /nix/store/n5nx3n2wkxbpm7nfdl7w7rbllafxamqy-mutagen-0.11.0/bin/mutagen-agents.tar.gz: no such file or directory
+FAILED: src/Base/CMakeFiles/FreeCADBase.dir/Debugger.cpp.o 
+/nix/store/1kn7fi3hhi33jms3113riyzwyn2yqpqd-gcc-wrapper-9.2.0/bin/g++  -DFreeCADBase_EXPORTS -DHAVE_CONFIG_H -DHAVE_SWIG=1 -DOCC_CONVERT_SIGNALS -DQT_CORE_LIB -DQT_NO_DEBUG -D_OCC64 -I. -Isrc -I../src -Isrc/Base -I../src/Base -I/nix/store/ja04f3cmapzb3f2mvjrb883bfqclsirq-python3-3.7.6/include/python3.7m -isystem /nix/store/wjkic7izq98ylyvqcmmni9apcgw70hmx-qtbase-5.12.7-dev/include/QtCore -isystem /nix/store/wjkic7izq98ylyvqcmmni9apcgw70hmx-qtbase-5.12.7-dev/./mkspecs/linux-g++ -Wall -Wextra -Wno-write-strings  -std=c++11 -D_OCC64 -O3 -DNDEBUG -fPIC   -pthread -I/nix/store/a2b0msxlip367j4fc9dcsgpcl4xmdysh-openmpi-4.0.2/include -fPIC -MD -MT src/Base/CMakeFiles/FreeCADBase.dir/Debugger.cpp.o -MF src/Base/CMakeFiles/FreeCADBase.dir/Debugger.cpp.o.d -o src/Base/CMakeFiles/FreeCADBase.dir/Debugger.cpp.o -c ../src/Base/Debugger.cpp
+../src/Base/Debugger.cpp:80:10: fatal error: moc_Debugger.cpp: No such file or directory
+   80 | #include "moc_Debugger.cpp"
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
 ```
-The mutagen-agents.tar.gz which is supposed to have binaries for different platforms is missing.
+
+It was building just fine a month ago or so.
 
 **To Reproduce**
-1. Install mutagen
-2. Activate a mutagen session
+Steps to reproduce the behavior:
+1. Install FreeCAD.
+
+**Expected behavior**
+FreeCAD gets installed without any errors.
 
 **Metadata**
-
-- system: `"x86_64-linux"`
- - host os: `Linux 5.4.20, NixOS, 20.09pre213994.e2b4abe3c8f (Nightingale)`
+Result of `nix-shell -p nix-info --run "nix-info -m"`:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.6, NixOS, 20.09pre214772.55beed9922c (Nightingale)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.3.3`
- - channels(alex): `"home-manager"`
- - channels(root): `"nixos-20.09pre213994.e2b4abe3c8f, home-manager"`
+ - channels(root): `"nixos-20.09pre214772.55beed9922c"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
+```
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute:mutagen
+attribute:
+- freecad
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/81219
+GitHub: https://github.com/NixOS/nixpkgs/issues/81220
