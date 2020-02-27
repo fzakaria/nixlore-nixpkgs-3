@@ -1,42 +1,30 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/73] p11-kit: 0.23.19 -> 0.23.20
-Date: Thu, 27 Feb 2020 09:45:14 +0000
-Message-ID: <81167.patch.bbbb49c450bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/73] mariadb-connector-c: add mysqlclient.pc pkgconfig symlink
+Date: Thu, 27 Feb 2020 09:45:15 +0000
+Message-ID: <81167.patch.349a991bfbdf@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/bbbb49c450bcfee3cb8541e6e99049aaf94c894d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/349a991bfbdf85a7baa65a4e5bdfcc7320d78e43
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small bug fix release. Fixes a bunch of flatpak issues (eg. no playback
-on spotify).
-
-news: https://github.com/p11-glue/p11-kit/releases/tag/0.23.20
 ---
- pkgs/development/libraries/p11-kit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/mariadb/connector-c/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-index d127f9713503..d3faa04633e5 100644
---- a/pkgs/development/libraries/p11-kit/default.nix
-+++ b/pkgs/development/libraries/p11-kit/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
+index af344d637217..fb41890d4328 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/default.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation {
+     ln -sv mariadb $out/lib/mysql
+     ln -sv mariadb $out/include/mysql
+     ln -sv mariadb_version.h $out/include/mariadb/mysql_version.h
++    ln -sv libmariadb.pc $out/lib/pkgconfig/mysqlclient.pc
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "p11-kit";
--  version = "0.23.19";
-+  version = "0.23.20";
- 
-   src = fetchFromGitHub {
-     owner = "p11-glue";
-     repo = pname;
-     rev = version;
--    sha256 = "0hsg06mqsd90a0nxj5484b40cbfq7vna4w0sv6y5ihbj5l2hz06b";
-+    sha256 = "00xxhzgd7cpin9nzwrrzykvhjwqg5l45p0cq2gv68y3sxq2p9q6y";
-   };
- 
-   outputs = [ "out" "dev"];
+   meta = {
