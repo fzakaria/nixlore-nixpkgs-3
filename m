@@ -1,55 +1,52 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] lxd: use ebtables from iptables package
-Date: Thu, 27 Feb 2020 11:01:12 +0000
-Message-ID: <81172.patch.595b328a1772@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] shorewall: drop ipset for compatibility with iptables-nft
+Date: Thu, 27 Feb 2020 11:01:13 +0000
+Message-ID: <81172.patch.4ee79312c13a@nixpkgs.nixlore.dev>
 In-Reply-To: <81172@nixpkgs.nixlore.dev>
 References: <81172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172/commits/595b328a1772936bf701c642f09631ad0fcb1907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172/commits/4ee79312c13ab99fd6a893f66a79e4bfca09ae32
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/lxd/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/tools/networking/shorewall/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index 523f8165802e..ecdcefdd773f 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -1,22 +1,14 @@
- { lib, hwdata, pkg-config, lxc, buildGoPackage, fetchurl
- , makeWrapper, acl, rsync, gnutar, xz, btrfs-progs, gzip, dnsmasq, attr
--, squashfsTools, iproute2, iptables, ebtables, iptables-nftables-compat, libcap
-+, squashfsTools, iproute2, iptables, libcap
- , dqlite, raft-canonical, sqlite-replication, udev
- , writeShellScriptBin, apparmor-profiles, apparmor-parser
- , criu
- , bash
- , installShellFiles
--, nftablesSupport ? false
- , nixosTests
- }:
- 
--let
--  networkPkgs = if nftablesSupport then
--    [ iptables-nftables-compat ]
--  else
--    [ iptables ebtables ];
--
--in
- buildGoPackage rec {
-   pname = "lxd";
-   version = "4.18";
-@@ -45,7 +37,7 @@ buildGoPackage rec {
-     rm $out/bin/{deps,macaroon-identity,generate}
- 
-     wrapProgram $out/bin/lxd --prefix PATH : ${lib.makeBinPath (
--      networkPkgs
-+      [ iptables ]
-       ++ [ acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute2 bash criu attr ]
-       ++ [ (writeShellScriptBin "apparmor_parser" ''
-              exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
+diff --git a/pkgs/tools/networking/shorewall/default.nix b/pkgs/tools/networking/shorewall/default.nix
+index f95fc9d92b18..0c9e515ce094 100644
+--- a/pkgs/tools/networking/shorewall/default.nix
++++ b/pkgs/tools/networking/shorewall/default.nix
+@@ -1,10 +1,8 @@
+ { coreutils
+-, ebtables
+ , fetchurl
+ , gnugrep
+ , gnused
+ , iproute2
+-, ipset
+ , iptables
+ , perl
+ , perlPackages
+@@ -17,8 +15,6 @@ let
+            [ "${coreutils}/bin"
+              "${iproute2}/bin"
+              "${iptables}/bin"
+-             "${ipset}/bin"
+-             "${ebtables}/bin"
+              "${util-linux}/bin"
+              "${gnugrep}/bin"
+              "${gnused}/bin"
+@@ -47,9 +43,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     coreutils
+     iproute2
+-    ipset
+     iptables
+-    ebtables
+     util-linux
+     gnugrep
+     gnused
