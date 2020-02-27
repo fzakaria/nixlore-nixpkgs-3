@@ -1,32 +1,21 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zabbix: 4.4.5 -> 4.4.6
-Date: Thu, 27 Feb 2020 13:02:09 +0000
-Message-ID: <81179.patch.9059f31e6f6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zabbix: 3.0.29 -> 3.0.30, 4.0.17 -> 4.0.18, 4.4.5 -> 4.4.6
+Date: Thu, 27 Feb 2020 13:04:59 +0000
+Message-ID: <81179.c591960391@nixpkgs.nixlore.dev>
 In-Reply-To: <81179@nixpkgs.nixlore.dev>
 References: <81179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81179/commits/9059f31e6f6c95dd1799ce9cacf07960c7124151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81179#issuecomment-591960391
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index b3498ef9763e..2e7afe5266ea 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -1,7 +1,7 @@
- generic: {
-   v44 = generic {
--    version = "4.4.5";
--    sha256 = "1snhpqj5p16giplbxa6xfrsairnf0m1qdh378yrifbh6bf19ga4l";
-+    version = "4.4.6";
-+    sha256 = "03mf4sklnw1x0ixp41vnibkz0794yi9jhws7ixld8jj2czk2ifr2";
-   };
- 
-   v40 = generic {
+@GrahamcOfBorg build zabbix30.agent zabbix40.agent zabbix44.agent
+@GrahamcOfBorg build zabbix30.proxy-mysql zabbix40.proxy-mysql zabbix44.proxy-mysql
+@GrahamcOfBorg build zabbix30.proxy-pgsql zabbix40.proxy-pgsql zabbix44.proxy-pgsql
+@GrahamcOfBorg build zabbix30.proxy-sqlite zabbix40.proxy-sqlite zabbix44.proxy-sqlite
+@GrahamcOfBorg build zabbix30.server-mysql zabbix40.server-mysql zabbix44.server-mysql
+@GrahamcOfBorg build zabbix30.server-pgsql zabbix40.server-pgsql zabbix44.server-pgsql
+@GrahamcOfBorg build zabbix30.web zabbix40.web zabbix44.web
