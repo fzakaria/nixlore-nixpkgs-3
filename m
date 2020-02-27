@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
-Date: Thu, 27 Feb 2020 15:03:48 +0000
-Message-ID: <81033.c592010604@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2020 15:04:03 +0000
+Message-ID: <81033.c592010719@nixpkgs.nixlore.dev>
 In-Reply-To: <81033@nixpkgs.nixlore.dev>
 References: <81033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#issuecomment-592010604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#issuecomment-592010719
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
