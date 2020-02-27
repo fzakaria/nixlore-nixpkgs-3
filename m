@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: move from python-module to application
-Date: Thu, 27 Feb 2020 16:19:49 +0000
-Message-ID: <81192.rc385215888@nixpkgs.nixlore.dev>
-In-Reply-To: <81192.rc385209375@nixpkgs.nixlore.dev>
-References: <81192@nixpkgs.nixlore.dev> <81192.rc385209375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.owl: 0.7.2 -> 0.8.0
+Date: Thu, 27 Feb 2020 16:20:17 +0000
+Message-ID: <81160.c592046362@nixpkgs.nixlore.dev>
+In-Reply-To: <81160@nixpkgs.nixlore.dev>
+References: <81160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81192#discussion_r385215888
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81160#issuecomment-592046362
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/glances/default.nix b/pkgs/tools/system/glances/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "15yz8sbw3k3n0729g2zcwsxc5iyhkyrhqza6fnipxxpsskwgqbwp";
-> +  };
-> +
-> +  # fix unitest.py
-> +  patches = [
-> +    ( fetchpatch {
-
-correct, oddly enough, this patch was made the same day as the last version. So I'm not sure if he forgot to include it in the release. Either way, it should be dropped next release, I'll make a note of it
+Unfortunately, I am unable to reproduce the single test failure on my local x64 machines, so not quite sure how to get access to the build logs without setting up a Hetzner node.  Suggestions?
