@@ -1,35 +1,50 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "scalavision" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] truvari:1.3.2->1.3.4
-Date: Thu, 27 Feb 2020 12:04:39 +0000
-Message-ID: <81177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] truvari:1.3.2->1.3.4
+Date: Thu, 27 Feb 2020 12:04:40 +0000
+Message-ID: <81177.patch.ba14b5b9e176@nixpkgs.nixlore.dev>
+In-Reply-To: <81177@nixpkgs.nixlore.dev>
+References: <81177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81177/commits/ba14b5b9e17691d9f735030073eca1da1cde5386
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-upgrade because of a bug in 1.3.2.
-
-###### Things done
-
-- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ x] Ensured that relevant documentation is up to date
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I have tested this locally and everything works.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81177
-base-commit: 250daba4bec759451feaaa5eba778bb53e9c389e
+ pkgs/applications/science/biology/truvari/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
+index bee43da6719d..e64c9d3493e9 100644
+--- a/pkgs/applications/science/biology/truvari/default.nix
++++ b/pkgs/applications/science/biology/truvari/default.nix
+@@ -5,13 +5,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "truvari";
+-  version = "1.3.2";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "spiralgenetics";
+     repo = "truvari";
+     rev = "v${version}";
+-    sha256 = "0wmjz8nzibvj0ixky1m0qi7iyd204prk7glbvig1cvaab33k19f1";
++    sha256 = "1bph7v48s7pyfagz8a2fzl5fycjliqzn5lcbv3m2bp2ih1f1gd1v";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -25,8 +25,9 @@ python3Packages.buildPythonApplication rec {
+ 
+   prePatch = ''
+     substituteInPlace ./setup.py \
+-      --replace '"progressbar2==3.41.0",' "" \
+-      --replace '"pysam==0.15.2",' ""
++      --replace '"progressbar2==3.41.0",' '"progressbar2==3.47.0",' \
++      --replace '"pysam==0.15.2",' '"pysam==0.15.4",' \
++      --replace '"pyfaidx==0.5.5.2",' '"pyfaidx==0.5.8",'
+   '';
+ 
+   meta = with lib; {
