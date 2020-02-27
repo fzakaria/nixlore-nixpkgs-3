@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 2.0.0 -> 2.1.0
-Date: Thu, 27 Feb 2020 19:31:57 +0000
-Message-ID: <80739.c592137474@nixpkgs.nixlore.dev>
-In-Reply-To: <80739@nixpkgs.nixlore.dev>
-References: <80739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] pythonPackages.sfepy: 2019.2 -> 2019.4
+Date: Thu, 27 Feb 2020 19:36:45 +0000
+Message-ID: <81043.c592139802@nixpkgs.nixlore.dev>
+In-Reply-To: <81043@nixpkgs.nixlore.dev>
+References: <81043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80739#issuecomment-592137474
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81043#issuecomment-592139802
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit you seem to have fixed the protobuf test last time, could you take a look?
+@grahamcOfBorg build python27Packages.sfepy python37Packages.sfepy python38Packages.sfepy
