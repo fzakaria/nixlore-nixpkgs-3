@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tlp: 1.2.2 -> 1.3.1
-Date: Thu, 27 Feb 2020 19:43:14 +0000
-Message-ID: <81087.merged.1582832594@nixpkgs.nixlore.dev>
-In-Reply-To: <81087@nixpkgs.nixlore.dev>
-References: <81087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Fix gcc multi line libc-cflags
+Date: Thu, 27 Feb 2020 20:11:09 +0000
+Message-ID: <81191.c592154557@nixpkgs.nixlore.dev>
+In-Reply-To: <81191@nixpkgs.nixlore.dev>
+References: <81191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81087
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81191#issuecomment-592154557
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76f4f6b95db4c63206532f11833b480e10677747.
+Instead of processing the file with tr we could instead replace "echo" with "echo -n"
