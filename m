@@ -1,30 +1,15 @@
-From: "NicolasGuilloux" <NicolasGuilloux@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: ulauncher 5.6.x
-Date: Thu, 27 Feb 2020 12:30:52 +0000
-Message-ID: <81178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-interactive-rebase-tool: upgrade cargo fetcher and cargoSha256
+Date: Thu, 27 Feb 2020 12:32:19 +0000
+Message-ID: <81089.merged.1582806739@nixpkgs.nixlore.dev>
+In-Reply-To: <81089@nixpkgs.nixlore.dev>
+References: <81089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81178
-X-GitHub-Login: NicolasGuilloux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81089
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Upgrade the actual Ulauncher version to the 5.6.1.
-
-**Metadata**
-* homepage URL: https://ulauncher.io/
-* source URL: https://github.com/Ulauncher/Ulauncher/releases/tag/5.6.1
-* licence: GPL3
-* platform: Linux
-* actual package: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/ulauncher/default.nix
-* actual maintainers: @aaronjanse and @worldofpeace 
-
-
-The actual version is outdated and almost no extension work on it. I'm not skilled enough to mage the derivation (even if I'm currently trying :p).
-
-Thanks guys! I'm available for testing if you want.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81178
+Merged into master as afa6c6a7c1c974c39460cc7f4cc3d77f4f9ef709.
