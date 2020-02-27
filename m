@@ -1,60 +1,49 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] homeassistant/parse-requirements: run mypy check
-Date: Thu, 27 Feb 2020 08:11:02 +0000
-Message-ID: <81164.patch.9497ce5dd3b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3.pkgs.pyicloud: 0.9.1 -> 0.9.2
+Date: Thu, 27 Feb 2020 08:11:03 +0000
+Message-ID: <81164.patch.112cc9c05283@nixpkgs.nixlore.dev>
 In-Reply-To: <81164@nixpkgs.nixlore.dev>
 References: <81164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81164/commits/9497ce5dd3b718c5424cb1b64912fdf3bbbd24fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81164/commits/112cc9c0528396a5ab67820384543827a799cc1c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/parse-requirements.py | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyicloud/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
-index 3efdc01c9141..65c2bcfbfd45 100755
---- a/pkgs/servers/home-assistant/parse-requirements.py
-+++ b/pkgs/servers/home-assistant/parse-requirements.py
-@@ -1,5 +1,5 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ attrs ])
-+#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ mypy attrs ])
- #
- # This script downloads Home Assistant's source tarball.
- # Inside the homeassistant/components directory, each integration has an associated manifest.json,
-@@ -40,6 +40,12 @@ PKG_PREFERENCES = {
- }
+diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
+index 50dd1a09890f..1c6fe286db5a 100644
+--- a/pkgs/development/python-modules/pyicloud/default.nix
++++ b/pkgs/development/python-modules/pyicloud/default.nix
+@@ -10,15 +10,16 @@
+ , certifi
+ , bitstring
+ , unittest2
++, future
+ }:
  
+ buildPythonPackage rec {
+   pname = "pyicloud";
+-  version = "0.9.1";
++  version = "0.9.2";
  
-+def run_mypy() -> None:
-+    cmd = ["mypy", "--ignore-missing-imports", __file__]
-+    print(f"$ {' '.join(cmd)}")
-+    subprocess.run(cmd, check=True)
-+
-+
- def get_version():
-     with open(os.path.dirname(sys.argv[0]) + "/default.nix") as f:
-         # A version consists of digits, dots, and possibly a "b" (for beta)
-@@ -162,7 +168,7 @@ def main() -> None:
-         f.write("  components = {\n")
-         for component, deps in build_inputs.items():
-             available, missing = deps
--            f.write(f"    \"{component}\" = ps: with ps; [ ")
-+            f.write(f'    "{component}" = ps: with ps; [ ')
-             f.write(" ".join(available))
-             f.write("];")
-             if len(missing) > 0:
-@@ -171,5 +177,7 @@ def main() -> None:
-         f.write("  };\n")
-         f.write("}\n")
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "580b52e95f67a41ed86c56a514aa2b362f53fbaf23f16c69fb24e0d19fd373ee";
++    sha256 = "1jjkzf7vwms6pymnmdr893830vrymxnq455xnqp21wqhjjiy2amd";
+   };
  
--if __name__ == '__main__':
-+
-+if __name__ == "__main__":
-+    run_mypy()
-     main()
+   propagatedBuildInputs = [
+@@ -30,6 +31,7 @@ buildPythonPackage rec {
+     tzlocal
+     certifi
+     bitstring
++    future
+   ];
+ 
+   checkInputs = [ unittest2 ];
