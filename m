@@ -1,37 +1,43 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yubiaoth-desktop: 4.3.6 -> 5.0.2
-Date: Thu, 27 Feb 2020 06:13:31 +0000
-Message-ID: <81162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add risson
+Date: Thu, 27 Feb 2020 06:13:32 +0000
+Message-ID: <81162.patch.d1b61a9da1d2@nixpkgs.nixlore.dev>
+In-Reply-To: <81162@nixpkgs.nixlore.dev>
+References: <81162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81162/commits/d1b61a9da1d29103e42ae507452d33c12ce960f7
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Upgrading this packages to next major version adding a new UI and more features.
-
-I also added myself as a maintainer for this package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc. @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81162
-base-commit: 75135f3138a76d4e7c22054eb186f79e937e6859
+ maintainers/maintainer-list.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 436ccb4ef01f..87da8503255c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6087,6 +6087,20 @@
+     githubId = 807447;
+     name = "Robert Scott";
+   };
++  risson = {
++    name = "Marc Schmitt";
++    email = "marc.schmitt@risson.space";
++    github = "rissson";
++    githubId = 18313093;
++    keys = [
++      { longkeyid = "rsa4096/0xF6FD87B15C263EC9";
++        fingerprint = "8A0E 6A7C 08AB B9DE 67DE  2A13 F6FD 87B1 5C26 3EC9";
++      }
++      { longkeyid = "ed25519/0xBBB7A6801DF1E03F";
++        fingerprint = "C0A7 A9BB 115B C857 4D75  EA99 BBB7 A680 1DF1 E03F";
++      }
++    ];
++  };
+   rittelle = {
+     email = "rittelle@posteo.de";
+     github = "rittelle";
