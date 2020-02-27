@@ -1,45 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero: 5.0.82 -> 5.0.83
-Date: Thu, 27 Feb 2020 18:51:16 +0000
-Message-ID: <81199.patch.a4617a8a9521@nixpkgs.nixlore.dev>
-In-Reply-To: <81199@nixpkgs.nixlore.dev>
-References: <81199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edid-generator: init at unstable-2018-03-15
+Date: Thu, 27 Feb 2020 18:51:24 +0000
+Message-ID: <81200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81199/commits/a4617a8a9521d4e2606d276731cb172025119664
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81200
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/zotero/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+I'd like to generate custom edids to drive display with custom modes on wayland.
 
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index f24cc014cddb..54530cb8dce0 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -35,11 +35,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zotero";
--  version = "5.0.82";
-+  version = "5.0.83";
- 
-   src = fetchurl {
-     url = "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
--    sha256 = "02a9dlsdd7dh56dwvsjskr899bqi8ijcvzc71xcjwaik6rp8xw88";
-+    sha256 = "1abkwxdi154hnry8nsvxbklvbsnvd7cs2as0041h2kbiz824pv31";
-   };
- 
-   buildInputs= [ wrapGAppsHook gsettings-desktop-schemas gtk3 gnome3.adwaita-icon-theme dconf ];
-@@ -131,7 +131,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.zotero.org;
-+    homepage = "https://www.zotero.org";
-     description = "Collect, organize, cite, and share your research sources";
-     license = licenses.agpl3;
-     platforms = platforms.linux;
+This derivation exposes a `modelines` argument, which can be used to add arbitrary modelines.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81200
+base-commit: 24720dd250cb26025d6dd5dbaf089d48f2493cb5
