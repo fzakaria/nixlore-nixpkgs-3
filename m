@@ -1,32 +1,48 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] NixOS/auto-upgrade: Add optional randomized delay
-Date: Thu, 27 Feb 2020 20:46:57 +0000
-Message-ID: <81204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] NixOS/auto-upgrade: Add optional randomized delay
+Date: Thu, 27 Feb 2020 20:46:58 +0000
+Message-ID: <81204.patch.12e4d2cc3858@nixpkgs.nixlore.dev>
+In-Reply-To: <81204@nixpkgs.nixlore.dev>
+References: <81204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81204/commits/12e4d2cc38582d00b13eb1b510e74ecef58cb66c
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This setting allows users to spread automatic updates out over a period of time, avoiding a synchronized bandwidth/CPU load increase.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81204
-base-commit: b1ec189c9faa017e7a8dc3aa3b8243da3d61b8c7
+ nixos/modules/tasks/auto-upgrade.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+index 7fe066991918..2c7b3e8ef689 100644
+--- a/nixos/modules/tasks/auto-upgrade.nix
++++ b/nixos/modules/tasks/auto-upgrade.nix
+@@ -63,6 +63,15 @@ let cfg = config.system.autoUpgrade; in
+         '';
+       };
+ 
++      randomizedDelaySec = mkOption {
++        default = 0;
++        type = types.int;
++        description = ''
++          Add a randomized delay (in seconds) to wait before automatically
++          upgrading. The delay will be chosen between zero and this value.
++        '';
++      };
++
+     };
+ 
+   };
+@@ -109,6 +118,9 @@ let cfg = config.system.autoUpgrade; in
+       startAt = cfg.dates;
+     };
+ 
++    systemd.timers.nixos-upgrade.timerConfig.RandomizedDelaySec =
++        toString cfg.randomizedDelaySec;
++
+   };
+ 
+ }
