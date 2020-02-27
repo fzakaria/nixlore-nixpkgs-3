@@ -1,38 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: 3.5.1 -> 3.6.0
-Date: Thu, 27 Feb 2020 00:59:56 +0000
-Message-ID: <81154.patch.79f057e2ebaf@nixpkgs.nixlore.dev>
-In-Reply-To: <81154@nixpkgs.nixlore.dev>
-References: <81154@nixpkgs.nixlore.dev>
+Subject: Re: nix: cross-compilation adds native bash to the closure
+Date: Thu, 27 Feb 2020 01:05:34 +0000
+Message-ID: <81153.c591723954@nixpkgs.nixlore.dev>
+In-Reply-To: <81153@nixpkgs.nixlore.dev>
+References: <81153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81154/commits/79f057e2ebafc61e1172dd2961509b754d476098
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81153#issuecomment-591723954
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lean/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I wonder if the quick solution isn't a postUnpack hook that uses `substitute --substForVar` on `corepkgs/config.nix.in` to substitute in bash, coreutils, &c.
 
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index 726bac5c50e2..d718dd01ed42 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lean";
--  version = "3.5.1";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-     repo   = "lean";
-     rev    = "v${version}";
--    sha256 = "0m7knf1hfbn2v6p6kmqxlx8c40p5nzv8d975w2xwljaccc42j1yp";
-+    sha256 = "1filkhyqcjglbavbkjra0nk3y7hw8993wyl7r87ikydb2bjishsc";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Further out, config.nix in nix HEAD no longer has paths in it, so this issue should go away. (It won't cross-compile to armv7l right now because rust throws a linker error when trying to build a cross-compile, but that's a separate issue).
