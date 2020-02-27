@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghq: 0.12.6 -> 1.1.0
-Date: Thu, 27 Feb 2020 12:46:41 +0000
-Message-ID: <80887.merged.1582807601@nixpkgs.nixlore.dev>
-In-Reply-To: <80887@nixpkgs.nixlore.dev>
-References: <80887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sphinxsearch: Add support for MySQL & xmlpipe2
+Date: Thu, 27 Feb 2020 13:08:20 +0000
+Message-ID: <80727.c591961797@nixpkgs.nixlore.dev>
+In-Reply-To: <80727@nixpkgs.nixlore.dev>
+References: <80727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80887
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80727#issuecomment-591961797
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d25ac92fe52f37dff75cfe919b0b73ba22c3ee67.
+Can I get a review on this one? :) @jtojnar @vvs-
