@@ -1,28 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.dash-renderer: 1.2.3 -> 1.2.4
-Date: Thu, 27 Feb 2020 06:09:07 +0000
-Message-ID: <81152.r365433489@nixpkgs.nixlore.dev>
-In-Reply-To: <81152@nixpkgs.nixlore.dev>
-References: <81152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yubiaoth-desktop: 4.3.6 -> 5.0.2
+Date: Thu, 27 Feb 2020 06:13:31 +0000
+Message-ID: <81162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81152#pullrequestreview-365433489
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81162
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regression in dash packages
+##### Motivation for this change
 
-```
-  ERROR: No matching distribution found for dash-renderer==1.2.3 (from dash==1.8.0)
-cannot build derivation '/nix/store/wp76n24b2dggdpmlip81ashw7s016n5g-env.drv': 3 dependencies couldn't be built
-[4 built (3 failed), 10 copied (70.9 MiB), 10.1 MiB DL]
-error: build of '/nix/store/wp76n24b2dggdpmlip81ashw7s016n5g-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/81152
-3 package failed to build:
-python27Packages.dash python37Packages.dash python38Packages.dash
+Upgrading this packages to next major version adding a new UI and more features.
 
-3 package built:
-python27Packages.dash-renderer python37Packages.dash-renderer python38Packages.dash-renderer
-```
+I also added myself as a maintainer for this package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc. @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81162
+base-commit: 75135f3138a76d4e7c22054eb186f79e937e6859
