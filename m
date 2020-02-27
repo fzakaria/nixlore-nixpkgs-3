@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] luaPackages.luv: cleanup build
-Date: Thu, 27 Feb 2020 21:57:45 +0000
-Message-ID: <80528.rc385395226@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2020 22:04:08 +0000
+Message-ID: <80528.rc385398173@nixpkgs.nixlore.dev>
 In-Reply-To: <80528.rc384202200@nixpkgs.nixlore.dev>
 References: <80528@nixpkgs.nixlore.dev> <80528.rc384202200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528#discussion_r385395226
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80528#discussion_r385398173
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  luv = pkgs.stdenv.mkDerivation rec {
 
-luv should make sure that SHAREDLIBS_INSTALL_INC_DIR is not empty, it should be possible to define it with the existing variables.
+Agree. I'm working on a fix for luv's CMakeLists right now, feel free to open an issue first there and explain the issue.
