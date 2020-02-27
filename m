@@ -1,35 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/73] postgresql_12: 12.1 -> 12.2
-Date: Thu, 27 Feb 2020 09:44:46 +0000
-Message-ID: <81167.patch.bfdb8f99ce84@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/73] cppunit: 1.15.0 -> 1.15.1
+Date: Thu, 27 Feb 2020 09:44:47 +0000
+Message-ID: <81167.patch.e533111c110e@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/bfdb8f99ce848b331cb3297a149630c2b9c3f68b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/e533111c110e1033a3db7881a3c8ff456f5896ad
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.postgresql.org/docs/current/release-12-2.html
 ---
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ pkgs/development/libraries/cppunit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 50e4d3e5c9a1..b9cd50aa5fe0 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -215,9 +215,9 @@ in self: {
+diff --git a/pkgs/development/libraries/cppunit/default.nix b/pkgs/development/libraries/cppunit/default.nix
+index b006b0911f14..beaa5721a4d8 100644
+--- a/pkgs/development/libraries/cppunit/default.nix
++++ b/pkgs/development/libraries/cppunit/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cppunit";
+-  version = "1.15.0";
++  version = "1.15.1";
+ 
+   src = fetchurl {
+     url = "https://dev-www.libreoffice.org/src/${pname}-${version}.tar.gz";
+-    sha256 = "08j9hc11yl07ginsf282pshn6zpy96yhzf7426sfn10f8gdxyq8w";
++    sha256 = "19qpqzy66bq76wcyadmi3zahk5v1ll2kig1nvg96zx9padkcdic9";
    };
  
-   postgresql_12 = self.callPackage generic {
--    version = "12.1";
-+    version = "12.2";
-     psqlSchema = "12";
--    sha256 = "1vc3hjcbgkdfczc1ipkk02rahabn7fabpb7qs203jxpnpamz76x0";
-+    sha256 = "1pmmd59pvfs50gsi728bw9f1jl59xghsjdanfimph0659x6cq7dd";
-     this = self.postgresql_12;
-     inherit self;
-   };
+   meta = with stdenv.lib; {
