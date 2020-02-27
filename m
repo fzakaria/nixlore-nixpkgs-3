@@ -1,27 +1,15 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Gambit and Gerbil, fix #78921
-Date: Thu, 27 Feb 2020 01:44:43 +0000
-Message-ID: <80224.rc384869979@nixpkgs.nixlore.dev>
-In-Reply-To: <80224.rc384786709@nixpkgs.nixlore.dev>
-References: <80224@nixpkgs.nixlore.dev> <80224.rc384786709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll-contrib-hyphenation: jailbreak
+Date: Thu, 27 Feb 2020 01:57:14 +0000
+Message-ID: <80397.c591737957@nixpkgs.nixlore.dev>
+In-Reply-To: <80397@nixpkgs.nixlore.dev>
+References: <80397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80224#discussion_r384869979
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80397#issuecomment-591737957
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-> @@ -7,38 +19,48 @@ stdenv.mkDerivation rec {
-> [...]
-> -      #--enable-inline-jumps
-> -      #--enable-char-size=1" ; default is 4
-> -    )
-> -    ./configure ''${options[@]}
-> +    # OS-specific paths are hardcoded in ./configure
-> +    substituteInPlace config.status \
-> +      --replace /usr/local/opt/openssl/lib "${openssl}/lib" \
-> +      --replace /usr/local/opt/openssl@1.1/lib "${openssl}/lib"
-
-(Thanks!)
+@erictapen The new version of hakyll should be available now.
