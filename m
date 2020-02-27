@@ -1,36 +1,38 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/73] gjs: 1.58.4 -> 1.58.5
-Date: Thu, 27 Feb 2020 09:45:07 +0000
-Message-ID: <81167.patch.df2d5fbad749@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/73] gptfdisk: 1.0.4 -> 1.0.5
+Date: Thu, 27 Feb 2020 09:45:08 +0000
+Message-ID: <81167.patch.b4f0854fcfa8@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/df2d5fbad749ff46aa32a2d4670035aba65b80eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/b4f0854fcfa85039568d574b15863b6162245507
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gjs/default.nix | 4 ++--
+ pkgs/tools/system/gptfdisk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index dc2a7ed4859f..d63c06981273 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -19,11 +19,11 @@
+diff --git a/pkgs/tools/system/gptfdisk/default.nix b/pkgs/tools/system/gptfdisk/default.nix
+index 71f82bfc3864..72d9d70ed8bb 100644
+--- a/pkgs/tools/system/gptfdisk/default.nix
++++ b/pkgs/tools/system/gptfdisk/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gjs";
--  version = "1.58.4";
-+  version = "1.58.5";
+   pname = "gptfdisk";
+-  version = "1.0.4";
++  version = "1.0.5";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0pxxgsb9gvymgr7qsglfdbaa7hy29y01prszjr27f7bpdik3y6i6";
-+    sha256 = "0fm1szmhdawvgbf9fh6vvkv1fdvbn888fciyi2wkhx48kz09jvg7";
+     # https://www.rodsbooks.com/gdisk/${name}.tar.gz also works, but the home
+     # page clearly implies a preference for using SourceForge's bandwidth:
+     url = "mirror://sourceforge/gptfdisk/${pname}-${version}.tar.gz";
+-    sha256 = "13d7gff4prl1nsdknjigmb7bbqhn79165n01v4y9mwbnd0d3jqxn";
++    sha256 = "0bybgp30pqxb6x5krxazkq4drca0gz4inxj89fpyr204rn3kjz8f";
    };
  
-   outputs = [ "out" "dev" "installedTests" ];
+   postPatch = ''
