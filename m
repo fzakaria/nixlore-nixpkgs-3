@@ -1,35 +1,54 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teensyduino: add missing dependencies for teensy-loader
-Date: Thu, 27 Feb 2020 01:44:11 +0000
-Message-ID: <81156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teensyduino: add missing dependencies for teensy-loader
+Date: Thu, 27 Feb 2020 01:44:12 +0000
+Message-ID: <81156.patch.5e4c7d81dfe1@nixpkgs.nixlore.dev>
+In-Reply-To: <81156@nixpkgs.nixlore.dev>
+References: <81156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81156/commits/5e4c7d81dfe1e0943916b6ce03c1bfa4fc42de82
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-This is a fixed version of https://github.com/NixOS/nixpkgs/pull/75560 that adds the missing package arguments (`cairo` and `udev`) at the top of the file.
-
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81156
-base-commit: efcab647abf3fd16020f970f66b1b2f5c29299cf
+ pkgs/development/arduino/arduino-core/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/arduino/arduino-core/default.nix b/pkgs/development/arduino/arduino-core/default.nix
+index 840fbff60ebd..9849afb2c2df 100644
+--- a/pkgs/development/arduino/arduino-core/default.nix
++++ b/pkgs/development/arduino/arduino-core/default.nix
+@@ -3,7 +3,8 @@
+ , withGui ? false, gtk2 ? null, withTeensyduino ? false
+   /* Packages needed for Teensyduino */
+ , upx, fontconfig, xorg, gcc
+-, atk, glib, pango, gdk-pixbuf, libpng12, expat, freetype,
++, atk, glib, pango, gdk-pixbuf, libpng12, expat, freetype
++, cairo, udev
+ }:
+ 
+ assert withGui -> gtk2 != null;
+@@ -32,6 +33,7 @@ let
+ 
+   teensy_libpath = stdenv.lib.makeLibraryPath [
+     atk
++    cairo
+     expat
+     fontconfig
+     freetype
+@@ -42,11 +44,13 @@ let
+     libpng12
+     libusb
+     pango
++    udev
+     xorg.libSM
+     xorg.libX11
+     xorg.libXext
+     xorg.libXft
+     xorg.libXinerama
++    xorg.libXxf86vm
+     zlib
+   ];
+   teensy_architecture =
