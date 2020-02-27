@@ -1,15 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
-Date: Wed, 26 Feb 2020 23:42:50 +0000
-Message-ID: <81033.c591701371@nixpkgs.nixlore.dev>
-In-Reply-To: <81033@nixpkgs.nixlore.dev>
-References: <81033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.gssapi: 1.6.1 -> 1.6.2
+Date: Thu, 27 Feb 2020 00:51:51 +0000
+Message-ID: <80939.c591720230@nixpkgs.nixlore.dev>
+In-Reply-To: <80939@nixpkgs.nixlore.dev>
+References: <80939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#issuecomment-591701371
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80939#issuecomment-591720230
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the guidance :)
+@GrahamcOfBorg build python3Packages.asyncssh
