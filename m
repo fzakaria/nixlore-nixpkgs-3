@@ -1,40 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Simon Chatterjee" <code@chatts.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/73] libbytesize: 2.1 -> 2.2
-Date: Thu, 27 Feb 2020 09:44:49 +0000
-Message-ID: <81167.patch.17b46e81da21@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/73] haskell generic-builder: fix Darwin regression for lmdb
+Date: Thu, 27 Feb 2020 09:44:50 +0000
+Message-ID: <81167.patch.019e86fde9c0@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/17b46e81da2159f7d7f8c6861eb8476bc85bf4b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/019e86fde9c0a6db999bb15bf2f2ea703fce58fd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbytesize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Recent updates to the generic builder have caused haskellPackages.lmdb-simple to
+fail to build on Darwin, since it cannot see the lmdb C dynamic library included
+by its dependent haskellPackages.lmdb.
 
-diff --git a/pkgs/development/libraries/libbytesize/default.nix b/pkgs/development/libraries/libbytesize/default.nix
-index 4fea84723f99..5e293c163a9b 100644
---- a/pkgs/development/libraries/libbytesize/default.nix
-+++ b/pkgs/development/libraries/libbytesize/default.nix
-@@ -4,7 +4,7 @@
- }:
+The C dynamic library has suffix `.so` not `.dylib`, so this fix allows for
+that.
+
+Closes #80190, but that issue may identify a preferable solution.
+---
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 513987dae7b3..ac22f903c9b5 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -384,7 +384,7 @@ stdenv.mkDerivation ({
+     done
  
- let
--  version = "2.1";
-+  version = "2.2";
- in stdenv.mkDerivation rec {
-   pname = "libbytesize";
-   inherit version;
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
-     owner = "storaged-project";
-     repo = "libbytesize";
-     rev = version;
--    sha256 = "0qb6zx2fdghm21lishlcrhnwf4wwy5p69dsgp0504kn93ii7mw3m";
-+    sha256 = "0n4gmn68ypsk3gcw6akcghlgk3aj3wskwg3mlg93cw5y3a33nbhm";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+     for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
+-      for lib in "$d/"*.dylib; do
++      for lib in "$d/"*.{dylib,so}; do
+         ln -s "$lib" "$dynamicLinksDir"
+       done
+     done
