@@ -1,15 +1,17 @@
-From: "vvs-" <vvs-@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sphinxsearch: Add support for MySQL & xmlpipe2
-Date: Thu, 27 Feb 2020 15:05:56 +0000
-Message-ID: <80727.r365726426@nixpkgs.nixlore.dev>
-In-Reply-To: <80727@nixpkgs.nixlore.dev>
-References: <80727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
+Date: Thu, 27 Feb 2020 15:22:50 +0000
+Message-ID: <81033.c592018627@nixpkgs.nixlore.dev>
+In-Reply-To: <81033@nixpkgs.nixlore.dev>
+References: <81033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80727#pullrequestreview-365726426
-X-GitHub-Login: vvs-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#issuecomment-592018627
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess there is no policy to prefer some particular database? This looks specific to NixOS as some other distributions I know always link to MariaDB for some reason.
+It looks fine to me.
+
+Usually I’m all for deduplication, but for these old version the main use case is being able to delete them very easily in the future, without creating dead code paths (or complications) in the current version. So yeah, whenever we update a major version let’s just copy the old one to a subdirectory, reference it from outside and be done with it.
