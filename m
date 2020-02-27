@@ -1,44 +1,63 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.Spock marked as broken
-Date: Thu, 27 Feb 2020 21:09:29 +0000
-Message-ID: <81205.c592177872@nixpkgs.nixlore.dev>
-In-Reply-To: <81205@nixpkgs.nixlore.dev>
-References: <81205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ulauncher: 4.4.0.r1 -> 5.6.1
+Date: Thu, 27 Feb 2020 21:13:33 +0000
+Message-ID: <81207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81205#issuecomment-592177872
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81207
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can bypass the _evaluation_ check
-```bash
-env NIXPKGS_ALLOW_BROKEN=1 some-nix-command
+###### Motivation for this change
+Package update request https://github.com/NixOS/nixpkgs/issues/81178
+> The actual version is outdated and almost no extension work on it. I'm not skilled enough to mage the derivation (even if I'm currently trying :p).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+For some reason, I got the following non-fatal error upon first run (or `rm -rf ~/.cache/ulauncher_cache ~/.config/ulauncher`), which didn't seem to break anything:
 ```
-but the thing is there for you to avoid having to build and fail:
+2020-02-27 13:07:53,504 | ERROR | ulauncher: except_hook() | Uncaught exception
+Traceback (most recent call last):
+  File "/nix/store/xky23w5sd8mbm9rpgjl1b8iqz70kjc77-ulauncher-5.6.1/lib/python3.6/site-packages/ulauncher/ui/windows/UlauncherWindow.py", line 298, in bind_show_app_hotkey
+    self.notify_hotkey_change(accel_name)
+  File "/nix/store/xky23w5sd8mbm9rpgjl1b8iqz70kjc77-ulauncher-5.6.1/lib/python3.6/site-packages/ulauncher/ui/windows/UlauncherWindow.py", line 307, in notify_hotkey_change
+    show_notification("Ulauncher", "Hotkey is set to %s" % display_name)
+  File "/nix/store/xky23w5sd8mbm9rpgjl1b8iqz70kjc77-ulauncher-5.6.1/lib/python3.6/site-packages/ulauncher/utils/desktop/notification.py", line 13, in show_notification
+    Notify.Notification.new(summary, body, icon).show()
+gi.repository.GLib.GError: g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files (2)
 ```
-builder for '/nix/store/55x59089ncp5iyjcaagj374zhgv964wr-superbuffer-0.3.1.1.drv' failed with exit code 1; last 10 log lines:
-    die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:950:20 in Cabal-2.4.0.1:Distribution.Simple.Configure
-    configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:460:12 in Cabal-2.4.0.1:Distribution.Simple.Configure
-    configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:596:20 in Cabal-2.4.0.1:Distribution.Simple
-    confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.4.0.1:Distribution.Simple.UserHooks
-    configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:178:19 in Cabal-2.4.0.1:Distribution.Simple
-    defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:115:27 in Cabal-2.4.0.1:Distribution.Simple
-    defaultMain, called at Setup.hs:2:8 in main:Main
-  Setup: Encountered missing dependencies:
-  QuickCheck <2.13
-cannot build derivation '/nix/store/dpkyr1bkr4wb3rrpd0v98j0ahvjjc3bl-Spock-core-0.13.0.0.drv': 1 dependencies couldn't be built
-builder for '/nix/store/nl5nlj0213qppkh2gjifg8wc95dzskfb-stm-hamt-1.2.0.4.drv' failed with exit code 1; last 10 log lines:
-    die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:950:20 in Cabal-2.4.0.1:Distribution.Simple.Configure
-    configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:460:12 in Cabal-2.4.0.1:Distribution.Simple.Configure
-    configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:596:20 in Cabal-2.4.0.1:Distribution.Simple
-    confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.4.0.1:Distribution.Simple.UserHooks
-    configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:178:19 in Cabal-2.4.0.1:Distribution.Simple
-    defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:115:27 in Cabal-2.4.0.1:Distribution.Simple
-    defaultMain, called at Setup.hs:2:8 in main:Main
-  Setup: Encountered missing dependencies:
-  primitive ==0.7.*, primitive-extras ==0.8.*
-cannot build derivation '/nix/store/36xa374nnj5nq1c7lwas7jwddmfnlv2q-stm-containers-1.1.0.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/lk1sy9c6dm2g5akq4g2m26wm6whj704y-Spock-0.13.0.0.drv': 2 dependencies couldn't be built
+Also, when changing the theme, I get a permission error for a cache file. This is fixed by running with `sudo`, but, of course, running as root doesn't sound like a good idea.
 ```
+2020-02-27 13:11:26,641 | ERROR | ulauncher: except_hook() | Uncaught exception
+Traceback (most recent call last):
+  File "/nix/store/xky23w5sd8mbm9rpgjl1b8iqz70kjc77-ulauncher-5.6.1/lib/python3.6/site-packages/ulauncher/ui/windows/PreferencesUlauncherDialog.py", line 307, in prefs_set_theme_name
+    ulauncher_window.init_theme()
+  File "/nix/store/xky23w5sd8mbm9rpgjl1b8iqz70kjc77-ulauncher-5.6.1/lib/python3.6/site-packages/ulauncher/ui/windows/UlauncherWindow.py", line 227, in init_theme
+    self.init_styles(theme.compile_css())
+  File "/nix/store/xky23w5sd8mbm9rpgjl1b8iqz70kjc77-ulauncher-5.6.1/lib/python3.6/site-packages/ulauncher/utils/Theme.py", line 120, in compile_css
+    with open(generated_css, 'w') as new_css_file:
+PermissionError: [Errno 13] Permission denied: '/home/ajanse/.cache/ulauncher_cache/themes/ubuntu/generated.css'
+```
+Other than the issues listed above, Ulauncher seems to work fine.
+
+I don't know what to do about the test in the derivation and the `disabled` attribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81207
+base-commit: 99a2467722da3c72ef1eb20fe9992f8dc5c27527
