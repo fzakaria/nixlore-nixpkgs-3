@@ -1,40 +1,15 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/73] qt5.qtbase: backport cmake macro fix
-Date: Thu, 27 Feb 2020 09:45:02 +0000
-Message-ID: <81167.patch.80650ae4f0cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/73] Merge branch 'master' into staging-next
+Date: Thu, 27 Feb 2020 09:45:03 +0000
+Message-ID: <81167.patch.42351ffeb94f@nixpkgs.nixlore.dev>
 In-Reply-To: <81167@nixpkgs.nixlore.dev>
 References: <81167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/80650ae4f0cd38f7305fe0c1bed018350421474c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81167/commits/42351ffeb94fb6f0bba6affeed7d92bd47d98360
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport fix of QT5_MAKE_OUTPUT_FILE CMake macro which causes FreeCAD
-build failure when building with qt-5.12.7.
-
-https://bugreports.qt.io/browse/QTBUG-81715
----
- pkgs/development/libraries/qt-5/5.12/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index 8d27f3a0d4ba..c0bba5e5c010 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -67,6 +67,13 @@ let
-         ./qtbase.patch.d/0010-qtbase-qtpluginpath.patch
-         ./qtbase.patch.d/0011-qtbase-assert.patch
-         ./qtbase.patch.d/0012-fix-header_module.patch
-+        # https://bugreports.qt.io/browse/QTBUG-81715
-+        # remove after updating to qt > 5.12.7
-+        (fetchpatch {
-+          name = "fix-qt5_make_output_file-cmake-macro.patch";
-+          url = "https://code.qt.io/cgit/qt/qtbase.git/patch/?id=8a3fde00bf53d99e9e4853e8ab97b0e1bcf74915";
-+          sha256 = "1gpcbdpyazdxnmldvhsf3pfwr2gjvi08x3j6rxf543rq01bp6cpx";
-+        })
-       ];
-     qtdeclarative = [ ./qtdeclarative.patch ];
-     qtscript = [ ./qtscript.patch ];
+[nixlore: commit 42351ffeb94fb6f0bba6affeed7d92bd47d98360 is a merge and has no patch of its own.]
