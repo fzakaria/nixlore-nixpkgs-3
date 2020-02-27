@@ -1,44 +1,35 @@
-From: "Klaas van Schelven" <klaas@vanschelven.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.swagger-spec-validator 2.4.3 -> 2.5.0
-Date: Thu, 27 Feb 2020 11:54:09 +0000
-Message-ID: <81175.patch.e0a24540f000@nixpkgs.nixlore.dev>
-In-Reply-To: <81175@nixpkgs.nixlore.dev>
-References: <81175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update Aqbanking to 6.1.1
+Date: Thu, 27 Feb 2020 11:57:20 +0000
+Message-ID: <81176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81175/commits/e0a24540f000e3b84425620e25ed7985142e2520
-X-GitHub-Login: vanschelven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81176
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes various upstream fixes of the tests, see
+###### Motivation for this change
 
-* https://github.com/Yelp/swagger_spec_validator/pull/117
-* https://github.com/Yelp/swagger_spec_validator/pull/121
+This uses the newest available releases, so that connecting to german banks works than with PSD2. Also the download urls are updated to the current place.
 
-(cherry picked from commit efa25157e92af69d8871ecd1c3e7abeb4a2877c3)
+This PR is based on #71304, but uses more up to date versions of the packages. After merging this, #68880 can be closed, because gnucash is already at a recent enough version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../python-modules/swagger-spec-validator/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/swagger-spec-validator/default.nix b/pkgs/development/python-modules/swagger-spec-validator/default.nix
-index 3c83aa643f5d..bdb78096aef2 100644
---- a/pkgs/development/python-modules/swagger-spec-validator/default.nix
-+++ b/pkgs/development/python-modules/swagger-spec-validator/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "swagger-spec-validator";
--  version = "2.4.3";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yelp";
-     repo = "swagger_spec_validator";
-     rev = "v" + version;
--    sha256 = "02f8amc6iq2clxxmrz8hirbb57sizaxijp0higqy16shk63ibalw";
-+    sha256 = "0qlkiyncdh7cdyjvnwjpv9i7y75ghwnpyqkkpfaa8hg698na13pw";
-   };
- 
-   checkInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/81176
+base-commit: facf905fdd0473b70816bf244aa9dd0319756580
