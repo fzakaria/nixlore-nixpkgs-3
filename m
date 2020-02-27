@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "pepeiborra" <pepeiborra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystal: 0.32.1 -> 0.33.0
-Date: Thu, 27 Feb 2020 03:58:35 +0000
-Message-ID: <80390.c591767631@nixpkgs.nixlore.dev>
-In-Reply-To: <80390@nixpkgs.nixlore.dev>
-References: <80390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: really use ld.gold
+Date: Thu, 27 Feb 2020 05:07:08 +0000
+Message-ID: <80466.c591783754@nixpkgs.nixlore.dev>
+In-Reply-To: <80466@nixpkgs.nixlore.dev>
+References: <80466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80390#issuecomment-591767631
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80466#issuecomment-591783754
+X-GitHub-Login: pepeiborra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, looks like changes to `generic` break `crystal_0_32_0` build :(
+Looking forward to this
