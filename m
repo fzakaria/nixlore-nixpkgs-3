@@ -1,47 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenmonitor: 1.3 -> 1.4.0
-Date: Thu, 27 Feb 2020 19:04:30 +0000
-Message-ID: <81202.patch.8f98a2c38f57@nixpkgs.nixlore.dev>
-In-Reply-To: <81202@nixpkgs.nixlore.dev>
-References: <81202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: fix erroneous hard-coded source path
+Date: Thu, 27 Feb 2020 19:18:35 +0000
+Message-ID: <81203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81202/commits/8f98a2c38f57df6891a67d92e6362b0842900745
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81203
+X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zenmonitor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+When using the new cargo fetcher dependencies are validated against the
+lockfile in the source project. Unfortunately the code that does the
+validation assumes that the source of the package is in the `source`
+directory, which it doesn't have to be. This breaks any package that
+keeps its source in another directory.
 
-diff --git a/pkgs/os-specific/linux/zenmonitor/default.nix b/pkgs/os-specific/linux/zenmonitor/default.nix
-index c333b94f40e2..e9e0e82a0932 100644
---- a/pkgs/os-specific/linux/zenmonitor/default.nix
-+++ b/pkgs/os-specific/linux/zenmonitor/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zenmonitor";
--  version = "1.3";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ocerman";
-     repo = "zenmonitor";
-     rev = "v${version}";
--    sha256 = "16p2njrgik8zfkidm64v4qy53qlsqqxxgr9m3n84pr9l3pk25dwk";
-+    sha256 = "1mn496iqfmhqsac7a5r0bdfddzrfiz6l34qiga0pip925g7hsm52";
-   };
- 
-   buildInputs = [ gtk3 ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Monitoring software for AMD Zen-based CPUs";
--    homepage = https://github.com/ocerman/zenmonitor;
-+    homepage = "https://github.com/ocerman/zenmonitor";
-     license = licenses.mit;
-     platforms = [ "i686-linux" "x86_64-linux" ];
-     maintainers = with maintainers; [ alexbakker ];
+The fix is to use `$sourceRoot` instead of `source`.
+
+This affects #79975, since some crates won't be able to use `buildRustPackage` until this patch is merged.
+
+###### Motivation for this change
+
+Failure to build rust crates using the new cargo fetcher.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81203
+base-commit: 5341720ca7be5240957ae916c3f831b4326ef7dc
