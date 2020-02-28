@@ -1,46 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.appindicator: 30 -> 32
-Date: Fri, 28 Feb 2020 17:55:59 +0000
-Message-ID: <81309.patch.4a2d13297e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <81309@nixpkgs.nixlore.dev>
-References: <81309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: move from python-module to application
+Date: Fri, 28 Feb 2020 17:57:28 +0000
+Message-ID: <81192.rc385838799@nixpkgs.nixlore.dev>
+In-Reply-To: <81192.rc385574822@nixpkgs.nixlore.dev>
+References: <81192@nixpkgs.nixlore.dev> <81192.rc385574822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81309/commits/4a2d13297e4d77b31973dfb61284f4df205aee10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81192#discussion_r385838799
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/appindicator/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3706,8 +3706,6 @@ in {
+>  
+>    git-sweep = callPackage ../development/python-modules/git-sweep { };
+>  
+> -  glances = callPackage ../development/python-modules/glances { };
 
-diff --git a/pkgs/desktops/gnome-3/extensions/appindicator/default.nix b/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
-index 910007bc05b4..6ec7dee1722a 100644
---- a/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-appindicator";
--  version = "30";
-+  version = "32";
- 
-   src = fetchFromGitHub {
-     owner = "Ubuntu";
-     repo = "gnome-shell-extension-appindicator";
-     rev = "v${version}";
--    sha256 = "1fjhx23jqwv3d0smwhnjvc35gqhwk9p5f96ic22pfax653cn5vh8";
-+    sha256 = "1qv9ll4iwkinwk5mf2jppj4fbk8rfncix6q4hhrwnqmhmsbiz6n2";
-   };
- 
-   # This package has a Makefile, but it's used for building a zip for
-@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ jonafato ];
-     platforms = gnome3.gnome-shell.meta.platforms;
--    homepage = https://github.com/Ubuntu/gnome-shell-extension-appindicator;
-+    homepage = "https://github.com/Ubuntu/gnome-shell-extension-appindicator";
-   };
- }
+agreed
