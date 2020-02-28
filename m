@@ -1,65 +1,46 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 70-u2f.rules:Unknown group 'plugdev'
-Date: Fri, 28 Feb 2020 22:18:43 +0000
-Message-ID: <81326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cage: init
+Date: Fri, 28 Feb 2020 22:20:47 +0000
+Message-ID: <81327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81326
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81327
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I see the following in my logs: 
-```
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:20 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:23 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:26 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:29 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:32 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:35 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:38 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:41 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:44 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:47 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:50 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:53 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:56 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:59 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:62 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:63 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:66 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:69 Unknown group 'plugdev', ignoring
-Feb 28 14:15:19 foucault systemd-udevd[756]: /nix/store/pqiafng4b12n0i506ykkvn6rdj1qpnh5-udev-rules/70-u2f.rules:72 Unknown group 'plugdev', ignoring
-```
+Supersedes https://github.com/NixOS/nixpkgs/pull/80561
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. unplug and replug power on my laptop
+Add a cage module to nixos. This can be used to make kiosk-style
+systems that boot directly to a single application. The user (demo by
+default) is automatically logged in by this service and the
+program (xterm by default) is automatically started.
 
-**Expected behavior**
-No errors.
+This is useful for some embedded, single-user systems where we want
+automatic booting. To keep the system secure, the user should have
+limited privileges.
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.6, NixOS, 20.09.git.4456063a13f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre215024.e97dfe73bba"`
- - channels(bemeurer): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Based on the service provided in the Cage wiki here:
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: 
-# a list of nixos modules affected by the problem
-module: u2f
-```
+https://github.com/Hjdskes/cage/wiki/Starting-Cage-on-boot-with-systemd
+
+This also adds a test starting cage in a qemu VM and ensuring `alice@machine` is shown by `xterm`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/81326
+GitHub: https://github.com/NixOS/nixpkgs/pull/81327
+base-commit: 1080a07165e9382e0ce3553e5d488a193eb37387
