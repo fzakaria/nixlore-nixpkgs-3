@@ -1,18 +1,15 @@
-From: "happy-river" <happy-river@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Thu, 27 Feb 2020 22:42:50 +0000
-Message-ID: <78810.c592215515@nixpkgs.nixlore.dev>
-In-Reply-To: <78810@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev>
+Subject: Re: gambit should use the gcc it was compiled with
+Date: Fri, 28 Feb 2020 15:00:42 +0000
+Message-ID: <78921.closed.1582902042@nixpkgs.nixlore.dev>
+In-Reply-To: <78921@nixpkgs.nixlore.dev>
+References: <78921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-592215515
-X-GitHub-Login: happy-river
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78921
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to use the update.sh script to get a newer mastodon version, but I get this error when trying to build mastodon 3.1.2:
-> 
-
-I've observed the same error but haven't had time yet to investigate what is going wrong.
+Closed.
