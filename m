@@ -1,15 +1,17 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow fails to build
-Date: Fri, 28 Feb 2020 02:03:35 +0000
-Message-ID: <81221.c592273818@nixpkgs.nixlore.dev>
-In-Reply-To: <81221@nixpkgs.nixlore.dev>
-References: <81221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: upgrade cargo fetcher and cargoSha256
+Date: Fri, 28 Feb 2020 02:07:08 +0000
+Message-ID: <81228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81221#issuecomment-592273818
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81228
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #80970 and #81035, this is due to the bump to glibc 2.3
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81228
+base-commit: 544baad6220089453e9ad4ec90a3fda549a32fd9
