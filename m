@@ -1,42 +1,19 @@
-From: "Emily" <vcs@emily.moe>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy{,3}: use openssl_1_1
-Date: Fri, 28 Feb 2020 16:04:30 +0000
-Message-ID: <81300.patch.6d3fc3562069@nixpkgs.nixlore.dev>
-In-Reply-To: <81300@nixpkgs.nixlore.dev>
-References: <81300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabal2nix: split into a lightweight version and a wrapper
+Date: Fri, 28 Feb 2020 16:07:17 +0000
+Message-ID: <81125.c592580614@nixpkgs.nixlore.dev>
+In-Reply-To: <81125@nixpkgs.nixlore.dev>
+References: <81125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81300/commits/6d3fc3562069f42a4b28f792599b69f11b6119eb
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81125#issuecomment-592580614
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"We now support building PyPy with OpenSSL 1.1 in our built-in _ssl
-module, as well as maintaining support for previous versions."
--- https://pypy.readthedocs.io/en/latest/release-pypy2.7-v5.6.0.html
----
- pkgs/development/interpreters/python/pypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Not really: we want `make-package-set.nix` to use the `justStaticExecutables` version to avoid the gigantic closure of haskell libraries. From there, I thought that is would be nice to make sure the actual cabal2nix binaries are shared between `make-package-set.nix` and the top-level `cabal2nix`m which implies using both `justStaticExecutables` and `generateOptparseApplicativeCompletion`, and maybe having a way to share these.
 
-diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-index 0c4f3eda7b1e..54400ae3e0a4 100644
---- a/pkgs/development/interpreters/python/pypy/default.nix
-+++ b/pkgs/development/interpreters/python/pypy/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, substituteAll, fetchurl
- , zlib ? null, zlibSupport ? true, bzip2, pkgconfig, libffi, libunwind, Security
--, sqlite, openssl_1_0_2, ncurses, python, expat, tcl, tk, tix, xlibsWrapper, libX11
-+, sqlite, openssl, ncurses, python, expat, tcl, tk, tix, xlibsWrapper, libX11
- , self, gdbm, db, lzma
- , python-setup-hook
- # For the Python package set
-@@ -40,7 +40,7 @@ in with passthru; stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
--    bzip2 openssl_1_0_2 pythonForPypy libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 gdbm db
-+    bzip2 openssl pythonForPypy libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 gdbm db
-   ]  ++ optionals isPy3k [
-     lzma
-   ] ++ optionals (stdenv ? cc && stdenv.cc.libc != null) [
+On the other hand, we can decide we don't care about the (binary) duplication, and just use `justStaticExecutables buildHaskellPackages.cabal2nix` in `make-package-set.nix`. However, this would mean using a different cabal2nix for each version of ghc, which may not be what we want.
+
+In the end, if the duplication of binary is acceptable, then changing `make-package-set.nix` to use `justStaticExecutables buildPackages.haskellPackages.cabal2nix` and leaving the top-level unchanged might be a good solution. What do you think?
