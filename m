@@ -1,31 +1,31 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzip: Don't depend on gzip being in $PATH
-Date: Fri, 28 Feb 2020 18:34:29 +0000
-Message-ID: <81227.rc385855628@nixpkgs.nixlore.dev>
-In-Reply-To: <81227.rc385734315@nixpkgs.nixlore.dev>
-References: <81227@nixpkgs.nixlore.dev> <81227.rc385734315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mma: 19.08 -> 20.02
+Date: Fri, 28 Feb 2020 18:41:38 +0000
+Message-ID: <81311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81227#discussion_r385855628
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81311
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-> @@ -17,6 +17,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +          one_line
-> +          echo "PATH=\"$out/bin:\$PATH\""
-> +          remaining_lines
-> +        } < "$f" > "$f.new"
-> +        mv "$f.new" "$f"
-> +        chmod +x "$f"
-> +      fi
-> +    done
+###### Motivation for this change
 
-I was trying to minimise dependencies, since gzip seems like the sort of thing that other low-level stuff would want to depend upon.  Bash is already in use here, and this can be done in pure bash, so I did it in pure bash.
+###### Things done
 
-At your suggestion [I tried it with wrapProgram here](https://github.com/chkno/nixpkgs/commit/0bb80f3e4ae781ceb587143ebab51a25d90d387e), and it didn't immediately blow up, so maybe that's fine?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I don't know which is more valuable here: minimal dependencies or the simpler build script.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81311
+base-commit: 3a3ccb106e0b96c568e0cc41edb90095de767c80
