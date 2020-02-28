@@ -1,17 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipykernel: fix build on darwin
-Date: Fri, 28 Feb 2020 18:13:26 +0000
-Message-ID: <80940.c592657325@nixpkgs.nixlore.dev>
-In-Reply-To: <80940@nixpkgs.nixlore.dev>
-References: <80940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sentencepiece: split into multiple outputs, optional gperftools
+Date: Fri, 28 Feb 2020 18:16:07 +0000
+Message-ID: <81029.c592658344@nixpkgs.nixlore.dev>
+In-Reply-To: <81029@nixpkgs.nixlore.dev>
+References: <81029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80940#issuecomment-592657325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81029#issuecomment-592658344
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  python3Packages.ipykernel
-@GrahamcOfBorg build  pythonPackages.ipykernel
-@GrahamcOfBorg build  python38Packages.ipykernel
+> in the Python derivation? Don't they result in the same derivation?
+
+IIRC, no. different outputs will be exposed at different stages, so headers will be available during build, but not runtime.
