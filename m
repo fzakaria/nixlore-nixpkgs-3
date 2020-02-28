@@ -1,45 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-characters: 3.32.1 -> 3.34.0
-Date: Fri, 28 Feb 2020 14:59:43 +0000
-Message-ID: <81296.patch.c6feb8a98ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <81296@nixpkgs.nixlore.dev>
-References: <81296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tealdeer: 1.2.0 -> 1.3.0
+Date: Fri, 28 Feb 2020 15:16:25 +0000
+Message-ID: <81226.c592557925@nixpkgs.nixlore.dev>
+In-Reply-To: <81226@nixpkgs.nixlore.dev>
+References: <81226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81296/commits/c6feb8a98ae731573169fdd4cde4aaf864dc6a61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81226#issuecomment-592557925
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/apps/gnome-characters/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Unfortunately, though, tldr --update still doesn't seem to work for me. Am I alone here?
+> 
+> Could you build tealdeer with `--features logging` and then run with `RUST_LOG=debug`?
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
-index 9e44573d2e38..fa9a7b003c3c 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-characters";
--  version = "3.32.1";
-+  version = "3.34.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-characters/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1mpg125x9k879ryg8xgbm9w1amx6b3iq9sqv7xfii7kzaanjb4js";
-+    sha256 = "0mqaxsa7hcmvid3zbzvxpfkp7s01ghiq6kaibmd3169axrr8ahql";
-   };
- 
-   nativeBuildInputs = [
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = https://wiki.gnome.org/Design/Apps/CharacterMap;
-+    homepage = "https://wiki.gnome.org/Design/Apps/CharacterMap";
-     description = "Simple utility application to find and insert unusual characters";
-     maintainers = gnome3.maintainers;
-     license = licenses.gpl2;
+In trying to do so, I realized I must've mis-tested this :dizzy_face: 
+
+`nix-env -f nixpkgs -iA tealdeer` from inside the `nixpkgs-review` shell and `tldr --update` (from my normal system env) seems to work fine, now.
+
+On another note, any idea if there's a reason we don't ship crates with logging features by default?
+I'd imagine it might be partly due to common feature flag names differing between crates, but :man_shrugging:
