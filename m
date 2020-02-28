@@ -1,38 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fx_cast_bridge: 0.0.5 -> 0.0.6
-Date: Fri, 28 Feb 2020 06:02:06 +0000
-Message-ID: <81267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fx_cast_bridge: 0.0.5 -> 0.0.6
+Date: Fri, 28 Feb 2020 06:02:07 +0000
+Message-ID: <81267.patch.a88fa07daff6@nixpkgs.nixlore.dev>
+In-Reply-To: <81267@nixpkgs.nixlore.dev>
+References: <81267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81267/commits/a88fa07daff68b99f29b4d1818f8bfc32509b6c7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/hensm/fx_cast/releases/tag/v0.0.6
-
-Notably, fixes to work with youtube before "old site" is removed.
-(youtube started showing a banner indicating this would happen soon...)
-
-Other goodies too, see the notes :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81267
-base-commit: 9ed55b73dd8b9b36c6fb5cfdeb2f2d9faf056d4b
+ pkgs/tools/misc/fx_cast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fx_cast/default.nix b/pkgs/tools/misc/fx_cast/default.nix
+index 5fa57e830d22..5181610a0391 100644
+--- a/pkgs/tools/misc/fx_cast/default.nix
++++ b/pkgs/tools/misc/fx_cast/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fx_cast_bridge";
+-  version = "0.0.5";
++  version = "0.0.6";
+ 
+   src = fetchurl {
+      url = "https://github.com/hensm/fx_cast/releases/download/v${version}/${pname}-${version}-x64.deb";
+-     sha256 = "1qmp1d7miq7c2q8i4bhfp5ywxdngvyi7rjl6i82is2g5nhr7gbvv";
++     sha256 = "1mjpwd27b0cpigz4cc2mdl97d78rj5ikn2bqfdic50lqjciaqi1b";
+   };
+ 
+   nativeBuildInputs = [ dpkg ];
