@@ -1,27 +1,17 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OSMPythonTools: init at 0.2.6
-Date: Fri, 28 Feb 2020 08:50:18 +0000
-Message-ID: <80444.rc385572513@nixpkgs.nixlore.dev>
-In-Reply-To: <80444.rc381058197@nixpkgs.nixlore.dev>
-References: <80444@nixpkgs.nixlore.dev> <80444.rc381058197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heatseeker: 1.5.1 -> 1.7.1
+Date: Fri, 28 Feb 2020 10:15:50 +0000
+Message-ID: <80539.c592446183@nixpkgs.nixlore.dev>
+In-Reply-To: <80539@nixpkgs.nixlore.dev>
+References: <80539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80444#discussion_r385572513
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80539#issuecomment-592446183
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/osmpythontools/default.nix b/pkgs/development/python-modules/osmpythontools/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    numpy
-> +    pandas
-> +    ujson
-> +    xarray
-> +  ];
-> +
-> +  patches = [ ./remove-unused-dependency.patch ];
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-included `doCheck = false;` in [`5ccb2e15`](https://github.com/NixOS/nixpkgs/compare/e93faf67a877f2baa56dc1dfc532393d1002ad54..5ccb2e150d854791167e5a6e560017327821c1dc)
+https://discourse.nixos.org/t/prs-already-reviewed/2617/105
