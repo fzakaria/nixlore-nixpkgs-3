@@ -1,25 +1,17 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnnl: 1.2 -> 1.2.1
-Date: Fri, 28 Feb 2020 03:50:59 +0000
-Message-ID: <81213.r366147164@nixpkgs.nixlore.dev>
-In-Reply-To: <81213@nixpkgs.nixlore.dev>
-References: <81213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwarden_rs: upgrade cargo fetcher and cargoSha256
+Date: Fri, 28 Feb 2020 03:53:58 +0000
+Message-ID: <81243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81213#pullrequestreview-366147164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81243
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Infra upgrade as part of #79975; no functional change expected.
 
-```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/81213
-1 package built:
-dnnl
-```
-LGTM
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81243
+base-commit: 7e66ce29bfe1a91de153109c469d3b4dee05bbfa
