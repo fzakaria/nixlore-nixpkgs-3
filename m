@@ -1,35 +1,31 @@
-From: "Bram Hoendervangers" <bram.hoendervangers@gmail.com>
+From: "Bram" <bram.hoendervangers@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add bram209
-Date: Fri, 28 Feb 2020 17:12:05 +0000
-Message-ID: <81306.patch.3c8b4ee7a630@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fix version tag
+Date: Fri, 28 Feb 2020 17:12:06 +0000
+Message-ID: <81306.patch.a80f8d47dc2f@nixpkgs.nixlore.dev>
 In-Reply-To: <81306@nixpkgs.nixlore.dev>
 References: <81306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81306/commits/3c8b4ee7a630f00bfb1506f30a8acb9a532f3bae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81306/commits/a80f8d47dc2ff10755563a967583eb3789d2b5f8
 X-GitHub-Login: bram209
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/window-managers/sway/lock-effects.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index da84bffe116e..2980b5f153f7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1085,6 +1085,12 @@
-     githubId = 7716744;
-     name = "Berno Strik";
-   };
-+  bram209 = {
-+    email = "bram.hoendervangers@gmail.com";
-+    github = "bram209";
-+    githubId = 9047770;
-+    name = "Bram Hoendervangers";
-+  };
-   brettlyons = {
-     email = "blyons@fastmail.com";
-     github = "brettlyons";
+diff --git a/pkgs/applications/window-managers/sway/lock-effects.nix b/pkgs/applications/window-managers/sway/lock-effects.nix
+index a335406fb8c0..1cd0cd9b60e6 100644
+--- a/pkgs/applications/window-managers/sway/lock-effects.nix
++++ b/pkgs/applications/window-managers/sway/lock-effects.nix
+@@ -5,7 +5,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "swaylock-effects";
+-  version = "1.6.0";
++  version = "1.6-0";
+ 
+   src = fetchFromGitHub {
+     owner = "mortie";
