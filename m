@@ -1,57 +1,37 @@
-From: "Edward Amsden" <edward@blackriversoft.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix: Drive-by cleanup: replace ifthenelse with lib.optionalString
-Date: Fri, 28 Feb 2020 20:09:00 +0000
-Message-ID: <81317.patch.3b72c55fc5af@nixpkgs.nixlore.dev>
-In-Reply-To: <81317@nixpkgs.nixlore.dev>
-References: <81317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc-8.8.3: really use ld.gold (port #80466)
+Date: Fri, 28 Feb 2020 20:19:08 +0000
+Message-ID: <81318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81317/commits/3b72c55fc5aff74cc7bdef1f15c04c29e5671ab1
-X-GitHub-Login: eamsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81318
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index a17a621fbbef..29af4a90cb90 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -66,17 +66,15 @@ common =
-       preConfigure =
-         # Copy libboost_context so we don't get all of Boost in our closure.
-         # https://github.com/NixOS/nixpkgs/issues/45462
--        (if is20 then ''
--           mkdir -p $out/lib
--           cp -pd ${boost}/lib/{libboost_context*,libboost_thread*,libboost_system*} $out/lib
--           rm -f $out/lib/*.a
--           ${lib.optionalString stdenv.isLinux ''
--             chmod u+w $out/lib/*.so.*
--             patchelf --set-rpath $out/lib:${stdenv.cc.cc.lib}/lib $out/lib/libboost_thread.so.*
--           ''}
--         '' else ''
--           configureFlagsArray+=(BDW_GC_LIBS="-lgc -lgccpp")
--         '') +
-+        lib.optionalString is20 ''
-+          mkdir -p $out/lib
-+          cp -pd ${boost}/lib/{libboost_context*,libboost_thread*,libboost_system*} $out/lib
-+          rm -f $out/lib/*.a
-+          ${lib.optionalString stdenv.isLinux ''
-+            chmod u+w $out/lib/*.so.*
-+            patchelf --set-rpath $out/lib:${stdenv.cc.cc.lib}/lib $out/lib/libboost_thread.so.*
-+          ''}
-+        '' +
-         # For Nix-2.3, patch around an issue where the Nix configure step pulls in the
-         # build system's bash and other utilities when cross-compiling
-         lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform && isExactly23) ''
-@@ -103,6 +101,7 @@ common =
-           "--with-dbi=${perlPackages.DBI}/${perl.libPrefix}"
-           "--with-dbd-sqlite=${perlPackages.DBDSQLite}/${perl.libPrefix}"
-           "--with-www-curl=${perlPackages.WWWCurl}/${perl.libPrefix}"
-+          "BDW_GC_LIBS=\"-lgc -lgccpp\""
-         ] ++ lib.optionals (is20 && stdenv.isLinux) [
-           "--with-sandbox-shell=${sh}/bin/busybox"
-         ]
+Bring 8.8.3 up to date
+
+@peti
+
+###### Things done
+
+Ported 9a5ecf1212e42f03e26d41d7b6d53853f4016af3.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81318
+base-commit: ad0c620a089be000b5523e50b05bc982ff6dba49
