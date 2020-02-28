@@ -1,35 +1,37 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viu: upgrade cargo fetcher and cargoSha256
-Date: Fri, 28 Feb 2020 03:23:38 +0000
-Message-ID: <81240.patch.8b25b41e4ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <81240@nixpkgs.nixlore.dev>
-References: <81240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/activation: propagate system to nested configurations
+Date: Fri, 28 Feb 2020 03:28:27 +0000
+Message-ID: <81241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81240/commits/8b25b41e4ab985c525eaf5ad40e94d099cc05502
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81241
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Infra upgrade as part of #79975; no functional change expected.
----
- pkgs/tools/graphics/viu/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/viu/default.nix b/pkgs/tools/graphics/viu/default.nix
-index 2ad33b8eef92..dcb95ecc5530 100644
---- a/pkgs/tools/graphics/viu/default.nix
-+++ b/pkgs/tools/graphics/viu/default.nix
-@@ -11,10 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "0p4ibvv0qrflqdc2bi9rjn7yhn01ncxrpqpxmh8cbq67rbvm7jnx";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "1h9dm2hhld2079dnx4x5nzkn3ivk6g5ijhv49jxnc200mx4mr1s5";
-+  cargoSha256 = "1wvqln3xr192ml9gfzfv6qdv59g654xyaw15d790sysm82gd0inz";
- 
-   meta = with lib; {
-     description = "A command-line application to view images from the terminal written in Rust";
+Fix the nesting tests for non-x86_64 on hydra, and the other tests that depend on nesting like nginx.
+
+I'm not confident that this composes correctly with `nixpkgs.localSystem` and `nixpkgs.crossSystem`, so reviews and tests appreciated.
+
+Fixes #80806
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81241
+base-commit: 05e6cc4944331e0e54ba05f5261d95102a4188d7
