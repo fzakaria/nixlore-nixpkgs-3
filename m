@@ -1,27 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin: 1.14.0 -> 2.1.0
-Date: Fri, 28 Feb 2020 12:42:06 +0000
-Message-ID: <81278.rc385674582@nixpkgs.nixlore.dev>
-In-Reply-To: <81278.rc385594022@nixpkgs.nixlore.dev>
-References: <81278@nixpkgs.nixlore.dev> <81278.rc385594022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Fix gcc multi line libc-cflags
+Date: Fri, 28 Feb 2020 12:44:01 +0000
+Message-ID: <81191.rc385675386@nixpkgs.nixlore.dev>
+In-Reply-To: <81191.patch.80729b6787df@nixpkgs.nixlore.dev>
+References: <81191@nixpkgs.nixlore.dev> <81191.patch.80729b6787df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81278#discussion_r385674582
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81191#discussion_r385675386
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4876,7 +4876,7 @@ in {
->    protobuf = callPackage ../development/python-modules/protobuf {
->      disabled = isPyPy;
->      doCheck = !isPy3k;
-> -    protobuf = pkgs.protobuf;
-> +    protobuf = pkgs.protobuf3_8;
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -362,6 +362,11 @@ stdenv.mkDerivation {
+>      ''
+> 
+>      + ''
+> +      # There are a few tools (to name one libstdcxx5) which do not work
+> +      # well with multi line flags, so make the flags single line again
+> +      tr '\n' ' ' < $out/nix-support/libc-cflags > $out/nix-support/libc-cflags-one
+> +      mv $out/nix-support/libc-cflags-one $out/nix-support/libc-cflags
 
-> I thought tensorflow-bin was given another protobuf.
-
-This _is_ a possibility.  I could give `tensorflow-bin` a different version of `pythonPackages.protobuf` (as well as all transitive dependencies of `tensorflow-bin` that require protobuf).
-
-However, I imagine this might cause soundness issues?  For instance, if you try to pull in both `tensorflow-bin` and `pytorch` into the same environment, and they rely on different versions of `pythonPackages.protobuf`.
+OK. This can also be done without mv: `substituteInPlace $out/nix-support/libc-cflags --replace $'\n' ' '`.
