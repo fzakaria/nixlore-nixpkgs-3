@@ -1,22 +1,33 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: fix erroneous hard-coded source path
-Date: Fri, 28 Feb 2020 01:14:29 +0000
-Message-ID: <81203.r366106850@nixpkgs.nixlore.dev>
-In-Reply-To: <81203@nixpkgs.nixlore.dev>
-References: <81203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tealdeer: 1.2.0 -> 1.3.0
+Date: Fri, 28 Feb 2020 01:39:13 +0000
+Message-ID: <81226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81203#pullrequestreview-366106850
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81226
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/dbrgn/tealdeer/blob/master/CHANGELOG.md#v130-2020-02-28
 
-Unfortunately, you are the fourth person to hit this, when there's an open PR already fixing it :( 
+###### Motivation for this change
 
-See here for details:
-https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-591145896
+###### Things done
 
-I'll try to ask around and find someone with commit rights who can merge https://github.com/NixOS/nixpkgs/pull/80262, which I think supersedes your fix here.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81226
+base-commit: 544baad6220089453e9ad4ec90a3fda549a32fd9
