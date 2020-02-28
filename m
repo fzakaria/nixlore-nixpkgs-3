@@ -1,67 +1,71 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.pyppeteer: init at 0.0.25
-Date: Fri, 28 Feb 2020 21:22:42 +0000
-Message-ID: <81324.patch.e2bfb070ab06@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.pyee: init at 7.0.1
+Date: Fri, 28 Feb 2020 21:22:43 +0000
+Message-ID: <81324.patch.7789fdfbb7fc@nixpkgs.nixlore.dev>
 In-Reply-To: <81324@nixpkgs.nixlore.dev>
 References: <81324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81324/commits/e2bfb070ab06d9eb55b552d124563e5975b1797e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81324/commits/7789fdfbb7fc46b2a16405dedb36c52619f43405
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyppeteer/default.nix      | 28 +++++++++++++++++++
+ .../python-modules/pyee/default.nix           | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyppeteer/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyee/default.nix
 
-diff --git a/pkgs/development/python-modules/pyppeteer/default.nix b/pkgs/development/python-modules/pyppeteer/default.nix
+diff --git a/pkgs/development/python-modules/pyee/default.nix b/pkgs/development/python-modules/pyee/default.nix
 new file mode 100644
-index 000000000000..fd20710fe22f
+index 000000000000..2f95d51dbef4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyppeteer/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/pyee/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, urllib3
-+, pyee
++, vcversioner
++, pytest-asyncio
++, pytestrunner
++, pytest-trio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyppeteer";
-+  version = "0.0.25";
++  pname = "pyee";
++  version = "7.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "51fe769b722a1718043b74d12c20420f29e0dd9eeea2b66652b7f93a9ad465dd";
++    sha256 = "b0e5b89b17c8bd52a3c6517a545187907a8c69ce90169d29ebd8d2d5d7e4bc7d";
 +  };
 +
-+  propagatedBuildInputs = [
-+    urllib3
-+    pyee
++  buildInputs = [
++    vcversioner
++    pytest-asyncio
++    pytestrunner
++    pytest-trio
 +  ];
 +
 +  meta = with lib; {
-+    description = "Headless chrome/chromium automation library (unofficial port of puppeteer";
-+    homepage = https://github.com/miyakogi/pyppeteer;
++    description = "A port of node.js's EventEmitter to python";
++    homepage = https://github.com/jfhbrook/pyee;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08cd601c596c..78fda3cd9ac9 100644
+index 78fda3cd9ac9..4d60e2904db5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3112,6 +3112,8 @@ in {
+@@ -1953,6 +1953,8 @@ in {
  
-   pyphen = callPackage ../development/python-modules/pyphen {};
+   pyechonest = callPackage ../development/python-modules/pyechonest { };
  
-+  pyppeteer = callPackage ../development/python-modules/pyppeteer {};
++  pyee = callPackage ../development/python-modules/pyee { };
 +
-   pypoppler = callPackage ../development/python-modules/pypoppler { };
+   pyepsg = callPackage ../development/python-modules/pyepsg { };
  
-   pypillowfight = callPackage ../development/python-modules/pypillowfight { };
+   billiard = callPackage ../development/python-modules/billiard { };
