@@ -1,15 +1,26 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx_cast_bridge: 0.0.5 -> 0.0.6
-Date: Fri, 28 Feb 2020 07:47:27 +0000
-Message-ID: <81267.merged.1582876047@nixpkgs.nixlore.dev>
-In-Reply-To: <81267@nixpkgs.nixlore.dev>
-References: <81267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loop: upgrade cargo fetcher and cargoSha256
+Date: Fri, 28 Feb 2020 08:09:00 +0000
+Message-ID: <81269.r366218302@nixpkgs.nixlore.dev>
+In-Reply-To: <81269@nixpkgs.nixlore.dev>
+References: <81269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81267
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81269#pullrequestreview-366218302
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7049c0475d34cecf8a076404d47232a9f5bb4c3a.
+Approved.
+
+LGTM
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/81269
+1 package built:
+loop
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
