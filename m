@@ -1,35 +1,15 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svgcleaner: upgrade cargo fetcher and cargoSha256
-Date: Fri, 28 Feb 2020 02:59:02 +0000
-Message-ID: <81236.patch.a49d7187aea1@nixpkgs.nixlore.dev>
-In-Reply-To: <81236@nixpkgs.nixlore.dev>
-References: <81236@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging request] Phabricator
+Date: Fri, 28 Feb 2020 03:03:46 +0000
+Message-ID: <81169.c592288094@nixpkgs.nixlore.dev>
+In-Reply-To: <81169@nixpkgs.nixlore.dev>
+References: <81169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81236/commits/a49d7187aea1383e525fd244bce4a4a6133378d2
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81169#issuecomment-592288094
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Infra upgrade as part of #79975; no functional change expected.
----
- pkgs/tools/graphics/svgcleaner/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/graphics/svgcleaner/default.nix b/pkgs/tools/graphics/svgcleaner/default.nix
-index e3cb3334b583..350fdefba5c3 100644
---- a/pkgs/tools/graphics/svgcleaner/default.nix
-+++ b/pkgs/tools/graphics/svgcleaner/default.nix
-@@ -11,10 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1jpnqsln37kkxz98vj7gly3c2170v6zamd876nc9nfl9vns41s0f";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "0kzrklw5nrzgvrfzq1mlnri06s19p4f3w38v39247baz2xd6j1n2";
-+  cargoSha256 = "1xhwlsq9b6cnafbapm5jf48zqdx5k2vxlr701lh5f8nqvd7nxi6g";
- 
-   meta = with stdenv.lib; {
-     description = "A tool for tidying and optimizing SVGs";
+We used to have a `httpd` submodule I'm pretty sure. `phabricator` is difficult to package in a clean and reproducible way for NixOS, if I recall correctly. Maybe @danbst remembers more than I do, he might even have a gist with an impure NixOS module that could be useful for you.
