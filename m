@@ -1,16 +1,15 @@
-From: "gotcha" <gotcha@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.09] vimPlugins.vimelette: init at 2019-05-02
-Date: Fri, 28 Feb 2020 13:46:43 +0000
-Message-ID: <73273.c592519659@nixpkgs.nixlore.dev>
-In-Reply-To: <73273@nixpkgs.nixlore.dev>
-References: <73273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: include systemd power management
+Date: Fri, 28 Feb 2020 22:40:37 +0000
+Message-ID: <73530.c592762384@nixpkgs.nixlore.dev>
+In-Reply-To: <73530@nixpkgs.nixlore.dev>
+References: <73530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73273#issuecomment-592519659
-X-GitHub-Login: gotcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73530#issuecomment-592762384
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thanks for closing
-@Enteee You are right, I should have closed.
+What's the status on this @eadwu @flokli?
