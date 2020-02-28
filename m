@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssl 1.0.2 is not supported anymore
-Date: Thu, 27 Feb 2020 20:12:13 +0000
-Message-ID: <77503.closed.1582834333@nixpkgs.nixlore.dev>
-In-Reply-To: <77503@nixpkgs.nixlore.dev>
-References: <77503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.livelossplot: init at v0.5.0
+Date: Fri, 28 Feb 2020 18:11:08 +0000
+Message-ID: <77281.r366587680@nixpkgs.nixlore.dev>
+In-Reply-To: <77281@nixpkgs.nixlore.dev>
+References: <77281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77503
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77281#pullrequestreview-366587680
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+can you update commit message to match PR title, still have it at `unstable-...`
+
+```
+git commit --amend
+```
+
+otherwise LGTM
+```
+[5 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/77281
+3 package built:
+python27Packages.livelossplot python37Packages.livelossplot python38Packages.livelossplot
+```
