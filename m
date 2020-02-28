@@ -1,15 +1,30 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.starlette: 0.13.0 -> 0.13.2
-Date: Fri, 28 Feb 2020 22:24:25 +0000
-Message-ID: <81304.closed.1582928665@nixpkgs.nixlore.dev>
-In-Reply-To: <81304@nixpkgs.nixlore.dev>
-References: <81304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swaylock-effects: init at 1.6.0
+Date: Fri, 28 Feb 2020 22:25:09 +0000
+Message-ID: <81306.rc385950676@nixpkgs.nixlore.dev>
+In-Reply-To: <81306.patch.a80f8d47dc2f@nixpkgs.nixlore.dev>
+References: <81306@nixpkgs.nixlore.dev> <81306.patch.a80f8d47dc2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81304
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81306#discussion_r385950676
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/window-managers/sway/lock-effects.nix b/pkgs/applications/window-managers/sway/lock-effects.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Screen locker with effects for Wayland";
+> +    longDescription = ''
+> +      swaylock-effects is a screen locking utility with built-in screenshots and image manipulation effects for Wayland compositors.
+> +    '';
+> +    inherit (src.meta) homepage;
+
+I don't know if this is frowned upon in general or not, but I would still prefer to see:
+```suggestion
+    homepage = "https://github.com/mortie/swaylock-effects";
+```
