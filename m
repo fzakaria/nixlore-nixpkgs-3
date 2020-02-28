@@ -1,62 +1,59 @@
 From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] json: remove obsolete patches that break the build
-Date: Fri, 28 Feb 2020 14:10:43 +0000
-Message-ID: <81294.patch.c510b876e49e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] MissingH: use a version appropriate to our compiler
+Date: Fri, 28 Feb 2020 14:10:44 +0000
+Message-ID: <81294.patch.9083cffb94bc@nixpkgs.nixlore.dev>
 In-Reply-To: <81294@nixpkgs.nixlore.dev>
 References: <81294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81294/commits/c510b876e49eb595cf425682a8f6bea494f702a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81294/commits/9083cffb94bc0f5db5f3a8a8832174cc5c7346b0
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patchs in question fail to apply against the current versoin, and
-thus the package fails to build; `hasktags` is then collateral damage.
+If you actually look at the changelog for 1.4.2.1, you'll see that it
+mentions that it was only intended for ghc-7.0.4, which is why it has
+a dependency on an inconveniently old version of `unix`, which
+is *also* hidden behind a flag, so that we can't jailbreak it (per
+https://github.com/peti/jailbreak-cabal/issues/15).
 
-Remove reference to the patch and make sure neither package will be
-marked broken going forward.
+So the right thing to do would appear to me to be to override our
+default version to 1.4.2.0, until such time as the maintainer makes a
+newer release.
+
+`ConfigFile` was collateral damage, so unmark it broken, as well as
+`MissingH` itself.
 ---
- .../haskell-modules/configuration-ghc-8.8.x.nix            | 7 -------
- .../haskell-modules/configuration-hackage2nix.yaml         | 2 --
- 2 files changed, 9 deletions(-)
+ .../haskell-modules/configuration-hackage2nix.yaml            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 3160dfdd2d6e..d42c2c5f6cfd 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -83,13 +83,6 @@ self: super: {
- 
-   # https://github.com/snapframework/snap-core/issues/288
-   snap-core = overrideCabal super.snap-core (drv: { prePatch = "substituteInPlace src/Snap/Internal/Core.hs --replace 'fail   = Fail.fail' ''"; });
--  # needs a release
--  json = overrideCabal super.json (drv: { prePatch = "substituteInPlace json.cabal --replace '4.13' '4.14'"; patches = [(
--    pkgs.fetchpatch {
--      url = "https://github.com/GaloisInc/json/commit/9d36ca5d865be7e4b2126b68a444b901941d2492.patch";
--      sha256 = "0vyi5nbivkqg6zngq7rb3wwcj9043m4hmyk155nrcddl8j2smfzv";
--    }
--  )]; });
- 
-   # Upstream ships a broken Setup.hs file.
-   csv = overrideCabal super.csv (drv: { prePatch = "rm Setup.hs"; });
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index b60ea6c62e23..7da27b917563 100644
+index 7da27b917563..5e0befb5aeaf 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5623,7 +5623,6 @@ broken-packages:
-   - haskore-supercollider
-   - haskore-synthesizer
-   - HaskRel
--  - hasktags
-   - hasktorch
-   - hasktorch-codegen
-   - hasktorch-ffi-th
-@@ -6670,7 +6669,6 @@ broken-packages:
-   - jsaddle-wkwebview
-   - JsContracts
-   - jsmw
--  - json
-   - json-assertions
-   - json-ast-json-encoder
-   - json-ast-quickcheck
+@@ -67,6 +67,8 @@ core-packages:
+ # comment saying "# LTS Haskell x.y". Any changes after that commend will be
+ # lost the next time `update-stackage.sh` runs.
+ default-package-overrides:
++  # This was only intended for ghc-7.0.4, and has very old deps, one hidden behind a flag
++  - MissingH ==1.4.2.0
+   # for cabal-install-3.0.0.0
+   - hackage-security >=0.5.2.2 && <0.6
+   # pandoc-2.9 does not accept the 0.3 version yet
+@@ -3752,7 +3754,6 @@ broken-packages:
+   - confide
+   - config-parser
+   - config-select
+-  - ConfigFile
+   - ConfigFileTH
+   - Configger
+   - configifier
+@@ -7419,7 +7420,6 @@ broken-packages:
+   - miss
+   - miss-porcelain
+   - missing-py2
+-  - MissingH
+   - MissingPy
+   - mix-arrows
+   - mixed-strategies
