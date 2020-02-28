@@ -1,32 +1,40 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus-nginx-exporter: 0.5.0 -> 0.6.0
-Date: Fri, 28 Feb 2020 12:01:40 +0000
-Message-ID: <81285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-nginx-exporter: 0.5.0 -> 0.6.0
+Date: Fri, 28 Feb 2020 12:01:41 +0000
+Message-ID: <81285.patch.99a1630a24bf@nixpkgs.nixlore.dev>
+In-Reply-To: <81285@nixpkgs.nixlore.dev>
+References: <81285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81285/commits/99a1630a24bf1f8c29160087f2c6de02e8a52be7
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/nginxinc/nginx-prometheus-exporter/releases/tag/v0.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81285
-base-commit: ddc2f887f5f4b31128e8d4a56cb524c1d36d6fd4
+ pkgs/servers/monitoring/prometheus/nginx-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+index ce3ed9ab9d66..70f39418198e 100644
+--- a/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/nginx-exporter.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "nginx_exporter";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   goPackagePath = "github.com/nginxinc/nginx-prometheus-exporter";
+ 
+@@ -14,7 +14,7 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "nginxinc";
+     repo = "nginx-prometheus-exporter";
+-    sha256 = "1fyn2bjq80dx4jv1rakrm0vg6i657a5rs7kkg0f9mbv1alir8kkx";
++    sha256 = "1rwafmm9x0sxj4z7x4axhrjgdy15z70a1y00hw6smq30fcpkazhq";
+   };
+ 
+   doCheck = true;
