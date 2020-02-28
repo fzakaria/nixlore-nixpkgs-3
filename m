@@ -1,45 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.libsoup: 2.68.3 -> 2.68.4
-Date: Fri, 28 Feb 2020 23:53:28 +0000
-Message-ID: <81336.patch.330fab179866@nixpkgs.nixlore.dev>
-In-Reply-To: <81336@nixpkgs.nixlore.dev>
-References: <81336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix OfBorg CI
+Date: Fri, 28 Feb 2020 23:53:45 +0000
+Message-ID: <81334.rc385973409@nixpkgs.nixlore.dev>
+In-Reply-To: <81334.rc385971512@nixpkgs.nixlore.dev>
+References: <81334@nixpkgs.nixlore.dev> <81334.rc385971512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81336/commits/330fab179866806ca2460917c9012d35217950f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81334#discussion_r385973409
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsoup/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -48,6 +48,17 @@ self: super: {
+> [...]
+>  
+> +  ShellCheck = overrideCabal super.ShellCheck (drv: {
+> +    patches = [
+> +      # cabal 3.0 support
+> +      ( pkgs.fetchpatch {
+> +        url = "https://github.com/koalaman/shellcheck/commit/2c026f1ec7c205c731ff2a0ccd85365f37245.patch";
+> +        sha256 = "0z6yf350ngr6rwfkvdy670c476fgzj8a0n4ppdm1xr8r1lij7sfz";
+> +        excludes = [ "Dockerfile" ];
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 2d2f2da6a399..6925bd2de4b8 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsoup";
--  version = "2.68.3";
-+  version = "2.68.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1yxs0ax4rq3g0lgkbv7mz497rqj16iyyizddyc13gzxh6n7b0jsk";
-+    sha256 = "151j5dc84gbl6a917pxvd0b372lw5za48n63lyv6llfc48lv2l1d";
-   };
- 
-   postPatch = ''
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "HTTP client/server library for GNOME";
--    homepage = https://wiki.gnome.org/Projects/libsoup;
-+    homepage = "https://wiki.gnome.org/Projects/libsoup";
-     license = stdenv.lib.licenses.gpl2;
-     inherit (glib.meta) maintainers platforms;
-   };
+otherwise you're actually picking up the old "cached" one
