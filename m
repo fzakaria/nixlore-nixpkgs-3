@@ -1,20 +1,26 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ulauncher: 4.4.0.r1 -> 5.6.1
-Date: Fri, 28 Feb 2020 06:57:12 +0000
-Message-ID: <81207.c592363675@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2020 07:00:28 +0000
+Message-ID: <81207.c592368049@nixpkgs.nixlore.dev>
 In-Reply-To: <81207@nixpkgs.nixlore.dev>
 References: <81207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81207#issuecomment-592363675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81207#issuecomment-592368049
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's weird these weren't in `buildInputs` already, but here:
-* `glib`
-* `gtk3`
-* `gdk-pixbuf`
-
-just reading the docs and inspecting `from gi.repository` imports.
+It seems we have a file in the incorrect directory again
+```
+├── lib
+│   └── python3.6
+│       └── site-packages
+│           ├── nix
+│           │   └── store
+│           │       └── fxpc54y7r5jdjgrgb98inybkn22fm0vz-python3-3.6.10
+│           │           └── share
+│           │               └── applications
+│           │                   └── extras-ulauncher.desktop
+```
