@@ -1,27 +1,27 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: move from python-module to application
-Date: Fri, 28 Feb 2020 20:54:57 +0000
-Message-ID: <81192.rc385917650@nixpkgs.nixlore.dev>
-In-Reply-To: <81192.rc385573896@nixpkgs.nixlore.dev>
-References: <81192@nixpkgs.nixlore.dev> <81192.rc385573896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: Patch config.nix.in to reference host platform binaries
+Date: Fri, 28 Feb 2020 21:00:12 +0000
+Message-ID: <81317.rc385919669@nixpkgs.nixlore.dev>
+In-Reply-To: <81317.rc385906978@nixpkgs.nixlore.dev>
+References: <81317@nixpkgs.nixlore.dev> <81317.rc385906978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81192#discussion_r385917650
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81317#discussion_r385919669
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
-> @@ -44,24 +43,28 @@ buildPythonPackage rec {
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -74,7 +75,18 @@ common =
 > [...]
->    meta = with lib; {
-> -    homepage = https://nicolargo.github.io/glances/;
-> +    homepage = "https://nicolargo.github.io/glances/";
->      description = "Cross-platform curses-based monitoring tool";
->      license = licenses.lgpl3;
-> -    maintainers = with maintainers; [ primeos koral ];
-> -    platforms = platforms.linux ++ platforms.darwin;
-> +    maintainers = with maintainers; [ jonringer primeos koral ];
+> +	    --subst-var-by bash ${bash}/bin/bash \
+> +	    --subst-var-by coreutils ${coreutils} \
+> +	    --subst-var-by bzip2 ${bzip2}/bin/bzip2 \
+> +	    --subst-var-by gzip ${gzip}/bin/gzip \
+> +	    --subst-var-by xz ${xz}/bin/xz \
+> +	    --subst-var-by tar ${gnutar}/bin/tar \
+> +	    --subst-var-by tr ${coreutils}/bin/tr
+> +	  mv tmp/config.nix.in corepkgs/config.nix.in
 
-I would be glad to be kept in the maintainers list, as far as I'm concerned :) .
+Dammit my editor snuck tabs in
