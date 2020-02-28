@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torchPackages, torch-repl: remove
-Date: Fri, 28 Feb 2020 19:56:43 +0000
-Message-ID: <81173.merged.1582919803@nixpkgs.nixlore.dev>
-In-Reply-To: <81173@nixpkgs.nixlore.dev>
-References: <81173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.14.0 -> 1.14.1
+Date: Fri, 28 Feb 2020 20:07:04 +0000
+Message-ID: <81315.c592705801@nixpkgs.nixlore.dev>
+In-Reply-To: <81315@nixpkgs.nixlore.dev>
+References: <81315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81173
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81315#issuecomment-592705801
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05b6836816aef6aea9e0bac2d4f9ba5d711bc274.
+@GrahamcOfBorg build buildah
