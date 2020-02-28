@@ -1,56 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.Spock marked as broken
-Date: Fri, 28 Feb 2020 01:03:18 +0000
-Message-ID: <81205.c592256986@nixpkgs.nixlore.dev>
-In-Reply-To: <81205@nixpkgs.nixlore.dev>
-References: <81205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libu2f-host: Fix license
+Date: Fri, 28 Feb 2020 01:13:12 +0000
+Message-ID: <81225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81205#issuecomment-592256986
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81225
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spock is unmaintained and has been broken for at least two stackage LTS releases, there's not much NixOS can do about this. See this issue: https://github.com/agrafix/Spock/issues/149.
+###### Motivation for this change
+License info should be accurate.
 
-If you *really* need it you can override the package to use the (never released) 0.13.0.2 version.
-I recovered from a backup the override I used until last year and converted it to a (modern) overlay. I haven't tested it but it should still work:
-```nix
-super: self: {
 
-haskellPackages = super.haskellPackages.override {
-  overrides = hself: hsuper: with self.haskell.lib; {
-    # Remove unecessary constraint
-    superbuffer = overrideCabal hsuper.superbuffer (drv: {
-      postPatch = "sed -i 's#QuickCheck < 2.10#QuickCheck < 2.13#' superbuffer.cabal";
-      broken = false;
-    });
+###### Things done
 
-    # Force update on LTS 13.2
-    Spock = overrideCabal hsuper.Spock (drv: {
-      version = "0.13.0.2";
-      src = "${self.fetchFromGitHub {
-        owner  = "agrafix";
-        repo   = "Spock";
-        rev    = "1ba2ac810321eacdf11fc99eed1c0a83e14e79d0";
-        sha256 = "0b4yacnz25392bb6mlp5binj4kzrxn4gqa5vwg9l937ijp4g4kk8";
-      }}/Spock";
-      broken = false;
-    });
-    Spock-core = overrideCabal hsuper.Spock-core (drv: {
-      version = "0.13.0.2";
-      src = "${self.fetchFromGitHub {
-        owner  = "agrafix";
-        repo   = "Spock";
-        rev    = "1ba2ac810321eacdf11fc99eed1c0a83e14e79d0";
-        sha256 = "0b4yacnz25392bb6mlp5binj4kzrxn4gqa5vwg9l937ijp4g4kk8";
-      }}/Spock-core";
-      broken = false;
-    });
-  };
-};
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-}
-```
-Btw, if you're starting a new project give servant a try.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81225
+base-commit: 544baad6220089453e9ad4ec90a3fda549a32fd9
