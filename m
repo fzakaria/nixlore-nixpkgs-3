@@ -1,25 +1,17 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffsend: upgrade cargo fetcher and cargoSha256
-Date: Fri, 28 Feb 2020 06:28:20 +0000
-Message-ID: <81234.r366182478@nixpkgs.nixlore.dev>
-In-Reply-To: <81234@nixpkgs.nixlore.dev>
-References: <81234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kak-lsp: upgrade cargo fetcher and cargoSha256
+Date: Fri, 28 Feb 2020 06:32:33 +0000
+Message-ID: <81270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81234#pullrequestreview-366182478
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81270
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Infra upgrade as part of #79975; no functional change expected.
 
-LGTM and it passes nix-review on darwin
-
-```
-https://github.com/NixOS/nixpkgs/pull/81234
-1 package built:
-ffsend
-```
-
-Reviewed-by: lilyball <lilyball@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81270
+base-commit: 9ed55b73dd8b9b36c6fb5cfdeb2f2d9faf056d4b
