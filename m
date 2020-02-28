@@ -1,79 +1,67 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.pytest-trio: init at 0.5.2
-Date: Fri, 28 Feb 2020 21:22:41 +0000
-Message-ID: <81324.patch.faa2cec4023a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.pyppeteer: init at 0.0.25
+Date: Fri, 28 Feb 2020 21:22:42 +0000
+Message-ID: <81324.patch.e2bfb070ab06@nixpkgs.nixlore.dev>
 In-Reply-To: <81324@nixpkgs.nixlore.dev>
 References: <81324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81324/commits/faa2cec4023aa19cc4640df69b208bf79e529ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81324/commits/e2bfb070ab06d9eb55b552d124563e5975b1797e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-trio/default.nix    | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-trio/default.nix
+ .../python-modules/pyppeteer/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyppeteer/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-trio/default.nix b/pkgs/development/python-modules/pytest-trio/default.nix
+diff --git a/pkgs/development/python-modules/pyppeteer/default.nix b/pkgs/development/python-modules/pyppeteer/default.nix
 new file mode 100644
-index 000000000000..db9d5e53a527
+index 000000000000..fd20710fe22f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-trio/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/pyppeteer/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, trio
-+, async_generator
-+, pytest
-+, isPy27
++, urllib3
++, pyee
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-trio";
-+  version = "0.5.2";
-+  disabled = isPy27;
++  pname = "pyppeteer";
++  version = "0.0.25";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "6a50e9585ebbb0ce9ae83d33bde7865952d76c4d4b8759a0345a551f113d468c";
++    sha256 = "51fe769b722a1718043b74d12c20420f29e0dd9eeea2b66652b7f93a9ad465dd";
 +  };
 +
 +  propagatedBuildInputs = [
-+    trio
-+    async_generator
-+    pytest
++    urllib3
++    pyee
 +  ];
-+
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  checkPhase = ''
-+    pytest
-+  '';
 +
 +  meta = with lib; {
-+    description = "Pytest plugin for trio";
-+    homepage = https://github.com/python-trio/pytest-trio;
++    description = "Headless chrome/chromium automation library (unofficial port of puppeteer";
++    homepage = https://github.com/miyakogi/pyppeteer;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fb4682001915..08cd601c596c 100644
+index 08cd601c596c..78fda3cd9ac9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2378,6 +2378,8 @@ in {
+@@ -3112,6 +3112,8 @@ in {
  
-   pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
+   pyphen = callPackage ../development/python-modules/pyphen {};
  
-+  pytest-trio = callPackage ../development/python-modules/pytest-trio { };
++  pyppeteer = callPackage ../development/python-modules/pyppeteer {};
 +
-   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
+   pypoppler = callPackage ../development/python-modules/pypoppler { };
  
-   pytest-watch = callPackage ../development/python-modules/pytest-watch { };
+   pypillowfight = callPackage ../development/python-modules/pypillowfight { };
