@@ -1,15 +1,19 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.astroquery 0.3.10 -> 0.4
-Date: Fri, 28 Feb 2020 19:45:38 +0000
-Message-ID: <80552.c592695336@nixpkgs.nixlore.dev>
-In-Reply-To: <80552@nixpkgs.nixlore.dev>
-References: <80552@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.03
+Date: Fri, 28 Feb 2020 20:22:32 +0000
+Message-ID: <80379.c592711696@nixpkgs.nixlore.dev>
+In-Reply-To: <80379@nixpkgs.nixlore.dev>
+References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80552#issuecomment-592695336
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-592711696
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Can you please merge this?
+> @tomberek and I kicked off a bunch of builds on 20.03 compiled against CUDA and MKL. Generally looks good! Pytorch builds for example.
+
+That is one of the best news I've heard for a while, amazing job !
+
+Edit: oh wait I think I misunderstood, do you mean that Pytorch with CUDA on Hydra is not a thing? :/
