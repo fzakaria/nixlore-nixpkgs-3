@@ -1,25 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin: 1.14.0 -> 2.1.0
-Date: Fri, 28 Feb 2020 12:23:31 +0000
-Message-ID: <81278.rc385666876@nixpkgs.nixlore.dev>
-In-Reply-To: <81278.rc385594022@nixpkgs.nixlore.dev>
-References: <81278@nixpkgs.nixlore.dev> <81278.rc385594022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Fix AArch64 build
+Date: Fri, 28 Feb 2020 12:25:38 +0000
+Message-ID: <81211.c592491223@nixpkgs.nixlore.dev>
+In-Reply-To: <81211@nixpkgs.nixlore.dev>
+References: <81211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81278#discussion_r385666876
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81211#issuecomment-592491223
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4876,7 +4876,7 @@ in {
->    protobuf = callPackage ../development/python-modules/protobuf {
->      disabled = isPyPy;
->      doCheck = !isPy3k;
-> -    protobuf = pkgs.protobuf;
-> +    protobuf = pkgs.protobuf3_8;
-
-I'm hoping that this doesn't cause some other important python package to fail to build.
-
-For instance, some Python package that requires `protobuf < 3.8`
+While looking at this I noticed that `fetchpatch` can't actually fetch this patch file due to the SRI hash having a `/` in it. `fetchpatch` uses `tmpfile="$TMPDIR/${args.sha256}"` in `postFetch`, which expands to `/build/sha256-94jlP07t9kC5t9f4y0pWQt4V/fa0SkZfTsFQfXg5miw=`, which cannot be opened since the directory `/build/sha256-94jlP07t9kC5t9f4y0pWQt4V` doesn't exist.
