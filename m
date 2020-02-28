@@ -1,45 +1,31 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.tensorflow-estimator: 1.15.1 -> 2.1.0
-Date: Fri, 28 Feb 2020 09:30:17 +0000
-Message-ID: <81278.patch.4957b561dccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.protobuf: bump protobuf dep to from 3.7 to 3.8 for tensorflow-2.1.0
+Date: Fri, 28 Feb 2020 09:30:18 +0000
+Message-ID: <81278.patch.948155c16e37@nixpkgs.nixlore.dev>
 In-Reply-To: <81278@nixpkgs.nixlore.dev>
 References: <81278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81278/commits/4957b561dcccf59e1db4a1667dd5e5d61bf9ef9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81278/commits/948155c16e37c3e45bc525ee7f04350b604bfa32
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow-estimator/default.nix        | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-estimator/default.nix b/pkgs/development/python-modules/tensorflow-estimator/default.nix
-index 9f6be4d1ddac..47ce0f83b02d 100644
---- a/pkgs/development/python-modules/tensorflow-estimator/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-estimator/default.nix
-@@ -1,19 +1,18 @@
- { stdenv, fetchPypi, buildPythonPackage
- , numpy
--, absl-py 
-+, absl-py
- , mock
- }:
- 
- buildPythonPackage rec {
-   pname = "tensorflow-estimator";
--  # This is effectively 1.15.0. Upstream tagged 1.15.0 by mistake before actually updating the version in setup.py, which is why this tag is called 1.15.1.
--  version = "1.15.1";
-+  version = "2.1.0";
-   format = "wheel";
- 
-   src = fetchPypi {
-     pname = "tensorflow_estimator";
-     inherit version format;
--    sha256 = "1fc61wmc0w22frs79j2x4g6wnv5g21xc6rix1g4bsvy9qfvvylw8";
-+    sha256 = "0wk9viil54ms1s2ir7zxygqa425i69hx8zngwhdqvw9nlr4gdig5";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3eb48b58c506..85b8e9c0aece 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4876,7 +4876,7 @@ in {
+   protobuf = callPackage ../development/python-modules/protobuf {
+     disabled = isPyPy;
+     doCheck = !isPy3k;
+-    protobuf = pkgs.protobuf;
++    protobuf = pkgs.protobuf3_8;
    };
  
-   propagatedBuildInputs = [ mock numpy absl-py ];
+   psd-tools = callPackage ../development/python-modules/psd-tools { };
