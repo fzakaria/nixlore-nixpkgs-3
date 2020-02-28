@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libvirt: 5.4.0 -> 6.1.0
-Date: Fri, 28 Feb 2020 05:52:34 +0000
-Message-ID: <81161.c592326525@nixpkgs.nixlore.dev>
-In-Reply-To: <81161@nixpkgs.nixlore.dev>
-References: <81161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexyl: upgrade cargo fetcher and cargoSha256
+Date: Fri, 28 Feb 2020 06:02:00 +0000
+Message-ID: <81246.merged.1582869720@nixpkgs.nixlore.dev>
+In-Reply-To: <81246@nixpkgs.nixlore.dev>
+References: <81246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81161#issuecomment-592326525
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81246
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the python2 was not the goal of this PR, you could also just do a freeze at 5.4.0, instead of bumping to 5.9.0
+Merged into master as 9ed55b73dd8b9b36c6fb5cfdeb2f2d9faf056d4b.
