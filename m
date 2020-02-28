@@ -1,15 +1,26 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metastore: init at 1.1.2
-Date: Fri, 28 Feb 2020 07:58:16 +0000
-Message-ID: <80914.merged.1582876696@nixpkgs.nixlore.dev>
-In-Reply-To: <80914@nixpkgs.nixlore.dev>
-References: <80914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] breezy: init at 3.0.2
+Date: Fri, 28 Feb 2020 08:04:59 +0000
+Message-ID: <80808.r366216576@nixpkgs.nixlore.dev>
+In-Reply-To: <80808@nixpkgs.nixlore.dev>
+References: <80808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80914
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80808#pullrequestreview-366216576
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec7bcb262573dc0a0440c8eadecc9eb6563435a6.
+Approved.
+
+LGTM
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80808
+10 package built:
+breezy python37Packages.launchpadlib python37Packages.lazr-restfulclient python37Packages.lazr-uri python37Packages.wadllib python38Packages.breezy python38Packages.launchpadlib python38Packages.lazr-restfulclient python38Packages.lazr-uri python38Packages.wadllib
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
