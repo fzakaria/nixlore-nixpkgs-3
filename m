@@ -1,27 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python.pkgs.slackclient: 1.2.1 -> 2.5.0
-Date: Fri, 28 Feb 2020 20:03:25 +0000
-Message-ID: <80755.rc385897159@nixpkgs.nixlore.dev>
-In-Reply-To: <80755.rc385889287@nixpkgs.nixlore.dev>
-References: <80755@nixpkgs.nixlore.dev> <80755.rc385889287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipmitool: migrate to openssl 1.1
+Date: Fri, 28 Feb 2020 20:12:14 +0000
+Message-ID: <80987.c592707755@nixpkgs.nixlore.dev>
+In-Reply-To: <80987@nixpkgs.nixlore.dev>
+References: <80987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80755#discussion_r385897159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80987#issuecomment-592707755
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/errbot/default.nix b/pkgs/applications/networking/errbot/default.nix
-> @@ -12,6 +12,28 @@ let
-> [...]
-> +          sha256 = "073fwf6fm2sqdp5ms3vm1v3ljh0pldi69k048404rp6iy3cfwkp0";
-> +        };
-> +
-> +        propagatedBuildInputs = with self; [ websocket_client requests six ];
-> +
-> +        checkInputs = with self; [ pytest codecov coverage mock pytestcov pytest-mock responses flake8 ];
-> +        # test_server.py fails because it needs connection (I think);
-> +        checkPhase = ''
-
-Of course, you're right. Updated.
+@vcunat, @andir I adressed the suggested changes, PTAL.
