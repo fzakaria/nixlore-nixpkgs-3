@@ -1,27 +1,23 @@
-From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hg-evolve: init at 9.2.2
-Date: Fri, 28 Feb 2020 20:34:47 +0000
-Message-ID: <81158.rc385909808@nixpkgs.nixlore.dev>
-In-Reply-To: <81158.rc385425152@nixpkgs.nixlore.dev>
-References: <81158@nixpkgs.nixlore.dev> <81158.rc385425152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [20.03] Remove trv
+Date: Fri, 28 Feb 2020 20:37:14 +0000
+Message-ID: <81321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81158#discussion_r385909808
-X-GitHub-Login: xavierzwirtz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81321
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hg-evolve/default.nix b/pkgs/development/python-modules/hg-evolve/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  version = "9.2.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "08bjrgxv8zrrz5xxydzkjl4a8cw3g62nmzfnvdzxxcrf1c96qw76";
-> +  };
-> +
-> +  doCheck = false;
+Backport of #80654 to 20.03
 
-I thought there would be an issue passing in mercurial since its packaged with `buildPythonApplication`, turns out no issue though.
+This removes a few legacy packages that are broken on linux with glibc ≥ 2.28.
+
+ZHF: #80379 
+
+Ping @NixOS/nixos-release-managers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81321
+base-commit: 60855a7c19d6eadfb5e7dc76c37a8506a1510f76
