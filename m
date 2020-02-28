@@ -1,27 +1,17 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.digital-ocean: 1.13.2 -> 1.15.0
-Date: Fri, 28 Feb 2020 23:45:55 +0000
-Message-ID: <81217.rc385971791@nixpkgs.nixlore.dev>
-In-Reply-To: <81217.rc385541132@nixpkgs.nixlore.dev>
-References: <81217@nixpkgs.nixlore.dev> <81217.rc385541132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix OfBorg CI
+Date: Fri, 28 Feb 2020 23:46:45 +0000
+Message-ID: <81334.r366747138@nixpkgs.nixlore.dev>
+In-Reply-To: <81334@nixpkgs.nixlore.dev>
+References: <81334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81217#discussion_r385971791
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81334#pullrequestreview-366747138
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
-> @@ -1,23 +1,51 @@
-> [...]
-> -  # Package doesn't distribute tests.
-> -  doCheck = false;
-> +  checkInputs = [
-> +    pytest
-> +    responses
-> +  ] ++ stdenv.lib.optionals (!isPy3k) [
-> +    mock
-> +  ];
+Approved.
 
-i tried this and it didn't work
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
