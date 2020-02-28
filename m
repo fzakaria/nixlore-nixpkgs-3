@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
-Date: Fri, 28 Feb 2020 01:43:14 +0000
-Message-ID: <80262.c592269059@nixpkgs.nixlore.dev>
-In-Reply-To: <80262@nixpkgs.nixlore.dev>
-References: <80262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OSMPythonTools: init at 0.2.6
+Date: Fri, 28 Feb 2020 07:26:41 +0000
+Message-ID: <80444.rc385543011@nixpkgs.nixlore.dev>
+In-Reply-To: <80444.rc381677258@nixpkgs.nixlore.dev>
+References: <80444@nixpkgs.nixlore.dev> <80444.rc381677258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#issuecomment-592269059
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80444#discussion_r385543011
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to see this merged, are there any open concerns?
+> diff --git a/pkgs/development/python-modules/osmpythontools/default.nix b/pkgs/development/python-modules/osmpythontools/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    matplotlib
+> +    numpy
+> +    pandas
+> +    ujson
+> +    xarray
+> +  ];
+> +
+> +  patches = [ ./remove-unused-dependency.patch ];
+
+it's in staging-next, for now I'm fine with `docheck = false;`
