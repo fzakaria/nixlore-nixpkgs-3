@@ -1,58 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-greeter: 5.0.1 -> 5.0.2
-Date: Fri, 28 Feb 2020 13:15:35 +0000
-Message-ID: <81289.patch.960956f06c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <81289@nixpkgs.nixlore.dev>
-References: <81289@nixpkgs.nixlore.dev>
+Subject: Issue with vulkan and related packages
+Date: Fri, 28 Feb 2020 13:18:21 +0000
+Message-ID: <81290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81289/commits/960956f06c5a93fc71fef0c5d9d3cc25f7ab2b16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81290
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/desktop/elementary-greeter/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is the content of `/nix/store/s1wrbh5lprvifmdj1l0qmjgzg8pxc85h-vulkan-loader-1.1.114.0-dev/lib/pkgconfig/vulkan.pc` on my system:
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-index dc0b764d3197..7fc3ff4815a5 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-@@ -28,7 +28,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-greeter";
--  version = "5.0.1";
-+  version = "5.0.2";
- 
-   repoName = "greeter";
- 
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "0qy6iw71p8hv6fpcr7p3hqbzlcpxrz18qdm1inannq68d0pxfx76";
-+    sha256 = "0557lr8czqwjrm39ykfacqw5x7nng7fmf1gxkif70xg7dk3lc7gd";
-   };
- 
-   passthru = {
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./sysconfdir-install.patch
--    # Needed until https://github.com/elementary/greeter/issues/360 is fixed
-+    # Needed until "https://github.com/elementary/greeter"/issues/360 is fixed
-     (substituteAll {
-       src = ./hardcode-fallback-background.patch;
-       default_wallpaper = "${nixos-artwork.wallpapers.simple-dark-gray}/share/artwork/gnome/nix-wallpaper-simple-dark-gray.png";
-@@ -118,7 +118,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "LightDM Greeter for Pantheon";
--    homepage = https://github.com/elementary/greeter;
-+    homepage = "https://github.com/elementary/greeter";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = pantheon.maintainers;
+```
+prefix=/nix/store/gj752368s9jdplvszcq3p37jfk6h4w88-vulkan-loader-1.1.114.0
+exec_prefix=/nix/store/gj752368s9jdplvszcq3p37jfk6h4w88-vulkan-loader-1.1.114.0
+libdir=${exec_prefix}//nix/store/gj752368s9jdplvszcq3p37jfk6h4w88-vulkan-loader-1.1.114.0/lib
+includedir=/nix/store/s1wrbh5lprvifmdj1l0qmjgzg8pxc85h-vulkan-loader-1.1.114.0-dev/include
+
+Name: Vulkan-Loader
+Description: Vulkan Loader
+Version: 1.1.114
+Libs: -L${libdir} -lvulkan
+Libs.private:  -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc
+Cflags: -I${includedir}
+```
+
+It has `includedir` set to `/nix/store/s1wrbh5lprvifmdj1l0qmjgzg8pxc85h-vulkan-loader-1.1.114.0-dev/include`, which does not exist. This path should point to the include directory of vulkan-headers package.
+
+Also, the `glfw3` package contain headers that include headers from vulkan-headers package. Should the pc file for glfw3 add vulkan-headers to the include path?
+
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.80, NixOS, 19.09.976.c75de8bc12c (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(saga): `"nixos-19.09-19.09.2070.b9cb3b2fb2f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81290
