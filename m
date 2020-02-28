@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snmp_exporter: 0.15.0 -> 0.17.0
-Date: Fri, 28 Feb 2020 10:54:45 +0000
-Message-ID: <80649.merged.1582887285@nixpkgs.nixlore.dev>
-In-Reply-To: <80649@nixpkgs.nixlore.dev>
-References: <80649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLayeredImage: Allow empty store, no paths to add
+Date: Fri, 28 Feb 2020 11:09:42 +0000
+Message-ID: <80921.c592466679@nixpkgs.nixlore.dev>
+In-Reply-To: <80921@nixpkgs.nixlore.dev>
+References: <80921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80649
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80921#issuecomment-592466679
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e97dfe73bba2a43ee7ca41273e1fe76a21cb723f.
+@nlewo I've added a test case.
