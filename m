@@ -1,15 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libvirt: 5.4.0 -> 6.1.0
-Date: Fri, 28 Feb 2020 07:05:12 +0000
-Message-ID: <81161.c592374465@nixpkgs.nixlore.dev>
-In-Reply-To: <81161@nixpkgs.nixlore.dev>
-References: <81161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.digital-ocean: 1.13.2 -> 1.15.0
+Date: Fri, 28 Feb 2020 07:19:38 +0000
+Message-ID: <81217.rc385541020@nixpkgs.nixlore.dev>
+In-Reply-To: <81217.patch.8653b7ab87e2@nixpkgs.nixlore.dev>
+References: <81217@nixpkgs.nixlore.dev> <81217.patch.8653b7ab87e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81161#issuecomment-592374465
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81217#discussion_r385541020
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggesting that, instead of freezing the python2 version at 5.9.0, you keep it at 5.4.0. python3 will be at latest
+> diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
+> @@ -1,23 +1,51 @@
+> [...]
+> +  ] ++ stdenv.lib.optionals (!isPy3k) [
+> +    mock
+> +  ];
+> +
+> +  checkPhase = ''
+> +    cd digitalocean
+> +    pytest
+> +  '';
+
+```suggestion
+  preCheck = ''
+    cd digitalocean
+  '';
+```
