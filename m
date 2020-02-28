@@ -1,17 +1,20 @@
-From: "KristianBalaj" <KristianBalaj@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.Spock marked as broken
-Date: Fri, 28 Feb 2020 12:46:08 +0000
-Message-ID: <81205.c592497737@nixpkgs.nixlore.dev>
-In-Reply-To: <81205@nixpkgs.nixlore.dev>
-References: <81205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tealdeer: 1.2.0 -> 1.3.0
+Date: Fri, 28 Feb 2020 12:50:27 +0000
+Message-ID: <81226.c592499019@nixpkgs.nixlore.dev>
+In-Reply-To: <81226@nixpkgs.nixlore.dev>
+References: <81226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81205#issuecomment-592497737
-X-GitHub-Login: KristianBalaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81226#issuecomment-592499019
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great @rnhmjoj!
-Thank you for the explanation.
-Currently, as a noob user of the nix tooling I'm gonna use a package that is maintained. :)
+Seems to compile fine here, thanks!
+
+Unfortunately, though, `tldr --update` still doesn't seem to work for me. Am I alone here?
+Works fine in the test environment, but not on my actual system.
+
+Note that this was happening _before_ this PR.
