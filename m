@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin: 1.14.0 -> 2.1.0
-Date: Fri, 28 Feb 2020 09:55:16 +0000
-Message-ID: <81278.c592438104@nixpkgs.nixlore.dev>
-In-Reply-To: <81278@nixpkgs.nixlore.dev>
-References: <81278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsd: upgrade cargo fetcher and cargoSha256
+Date: Fri, 28 Feb 2020 10:04:49 +0000
+Message-ID: <81239.merged.1582884289@nixpkgs.nixlore.dev>
+In-Reply-To: <81239@nixpkgs.nixlore.dev>
+References: <81239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81278#issuecomment-592438104
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81239
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.tensorflow-bin python36Packages.tensorflow-bin python35Packages.tensorflow-bin python27Packages.tensorflow-bin
+Merged into master as 58eab946f7d0bacaca755448826993d7889cbef4.
