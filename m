@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bram209" <bram209@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tealdeer: 1.2.0 -> 1.3.0
-Date: Fri, 28 Feb 2020 12:26:16 +0000
-Message-ID: <81286.c592491395@nixpkgs.nixlore.dev>
-In-Reply-To: <81286@nixpkgs.nixlore.dev>
-References: <81286@nixpkgs.nixlore.dev>
+Subject: swaylock-effects
+Date: Fri, 28 Feb 2020 12:27:31 +0000
+Message-ID: <81287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81286#issuecomment-592491395
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81287
+X-GitHub-Login: bram209
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #81226
+**Project description**
+_fork of swaylock which adds built-in screenshots and image manipulation effects like blurring_
+
+**Metadata**
+
+* homepage URL: https://github.com/mortie/swaylock-effects
+* source URL: https://github.com/mortie/swaylock-effects
+* license: mit (https://github.com/mortie/swaylock-effects/blob/master/LICENSE)
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81287
