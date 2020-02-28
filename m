@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: helpful 'fetchFromGithub' typo message
-Date: Fri, 28 Feb 2020 14:38:17 +0000
-Message-ID: <79854.merged.1582900697@nixpkgs.nixlore.dev>
-In-Reply-To: <79854@nixpkgs.nixlore.dev>
-References: <79854@nixpkgs.nixlore.dev>
+Subject: Re: Rust Application Migration to fetchCargoTarball Implementation
+Date: Fri, 28 Feb 2020 17:49:51 +0000
+Message-ID: <79975.c592648056@nixpkgs.nixlore.dev>
+In-Reply-To: <79975@nixpkgs.nixlore.dev>
+References: <79975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79854
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-592648056
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dddcfaccbb90df6da336421aef109bb573e466ab.
+It would be great if you could add a similar poison mechanism to what we are doing in https://github.com/NixOS/nixpkgs/pull/80953, so that cargo updates force the `cargoSha256` hashes to be changed.
