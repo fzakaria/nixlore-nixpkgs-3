@@ -1,33 +1,68 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update getdns, stubby
-Date: Fri, 28 Feb 2020 18:44:55 +0000
-Message-ID: <81312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] getdns: 1.5.2 -> 1.6.0
+Date: Fri, 28 Feb 2020 18:44:56 +0000
+Message-ID: <81312.patch.170fafb5c363@nixpkgs.nixlore.dev>
+In-Reply-To: <81312@nixpkgs.nixlore.dev>
+References: <81312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81312/commits/170fafb5c36360cec748d9aa55dfd1fa3c919ef1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://getdnsapi.net/releases/getdns-1-6-0/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81312
-base-commit: 3a3ccb106e0b96c568e0cc41edb90095de767c80
+ pkgs/development/libraries/getdns/default.nix | 26 ++++++++-----------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/getdns/default.nix b/pkgs/development/libraries/getdns/default.nix
+index 721245ceb6d7..c0268c161aeb 100644
+--- a/pkgs/development/libraries/getdns/default.nix
++++ b/pkgs/development/libraries/getdns/default.nix
+@@ -1,24 +1,20 @@
+-{ stdenv, fetchurl, libtool, unbound, libidn, m4, file
+-, openssl, doxygen, autoreconfHook, automake }:
++{ stdenv, fetchurl, unbound, libidn2, openssl, doxygen, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "getdns";
+-  version = "1.5.2";
++  version = "1.6.0";
+   versionRewrite = builtins.splitVersion version;
+ 
+   src = fetchurl {
+-    url = "https://getdnsapi.net/releases/${pname}-${builtins.concatStringsSep "-" versionRewrite}/${pname}-${version}.tar.gz";
+-    sha256 = "1h4l0sbkpiahpx2pd5lby10yi22mdxgx5xf1y80r77pa46iac9hq";
++    url = "https://getdnsapi.net/releases/${pname}-${
++        builtins.concatStringsSep "-" versionRewrite
++      }/${pname}-${version}.tar.gz";
++    sha256 = "0jhg7258wz287kjymimvdvv04n69lwxdc3sb62l2p453f5s77ra0";
+   };
+ 
+-  nativeBuildInputs = [ libtool m4 autoreconfHook automake file ];
++  nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ unbound libidn openssl doxygen ];
+-
+-  patchPhase = ''
+-    substituteInPlace m4/acx_openssl.m4 \
+-      --replace /usr/local/ssl ${openssl.dev}
+-    '';
++  buildInputs = [ unbound libidn2 openssl doxygen ];
+ 
+   meta = with stdenv.lib; {
+     description = "A modern asynchronous DNS API";
+@@ -32,9 +28,9 @@ stdenv.mkDerivation rec {
+       interface that enables end-to-end trust in the DNS architecture, and which will
+       inspire application developers to implement innovative security solutions in
+       their applications.
+-'';
+-    homepage = https://getdnsapi.net;
+-    maintainers = with maintainers; [ leenaars ];
++    '';
++    homepage = "https://getdnsapi.net";
++    maintainers = with maintainers; [ leenaars ehmry ];
+     license = licenses.bsd3;
+     platforms = platforms.all;
+   };
