@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc-8.8.3: really use ld.gold (port #80466)
-Date: Fri, 28 Feb 2020 20:23:21 +0000
-Message-ID: <81318.merged.1582921401@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2020 20:25:43 +0000
+Message-ID: <81318.c592712859@nixpkgs.nixlore.dev>
 In-Reply-To: <81318@nixpkgs.nixlore.dev>
 References: <81318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81318
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81318#issuecomment-592712859
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00bd95722590ec718ca53b95a6ad544189e42d42.
+@GrahamcOfBorg build haskell.packages.ghc883.lens
