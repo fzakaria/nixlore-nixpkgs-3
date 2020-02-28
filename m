@@ -1,74 +1,19 @@
-From: "Daniel Wheeler" <daniel.wheeler2@gmail.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python37Packages.fastapi: 0.45.0 -> 0.49.0
-Date: Fri, 28 Feb 2020 17:00:54 +0000
-Message-ID: <81305.patch.cc2c47ee915b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.fastapi: 0.45.0 -> 0.49.0
+Date: Fri, 28 Feb 2020 17:04:50 +0000
+Message-ID: <81305.c592607895@nixpkgs.nixlore.dev>
 In-Reply-To: <81305@nixpkgs.nixlore.dev>
 References: <81305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81305/commits/cc2c47ee915bb8c18f522b9840c040c69c434a5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81305#issuecomment-592607895
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - Add peewee to test environment as now required.
+Result of `nix-review pr 81305` [1](https://github.com/Mic92/nix-review)
 
- - Remove pyproject.toml patching as no longer required.
----
- .../python-modules/fastapi/default.nix            | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index 75edf5dc424c..daec9218a1de 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchurl
- , uvicorn
- , starlette
- , pydantic
-@@ -10,11 +11,12 @@
- , pyjwt
- , passlib
- , aiosqlite
-+, peewee
- }:
- 
- buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.45.0";
-+  version = "0.49.0";
-   format = "flit";
-   disabled = !isPy3k;
- 
-@@ -22,7 +24,7 @@ buildPythonPackage rec {
-     owner = "tiangolo";
-     repo = "fastapi";
-     rev = version;
--    sha256 = "1qwh382ny6qa3zi64micdq4j7dc64zv4rfd8g91j0digd4rhs6i1";
-+    sha256 = "1dw5f2xvn0fqqsy29ypba8v3444cy7dvc7gkpmnhshky0rmfni3n";
-   };
- 
-   propagatedBuildInputs = [
-@@ -37,16 +39,9 @@ buildPythonPackage rec {
-     pyjwt
-     passlib
-     aiosqlite
-+    peewee
-   ];
- 
--  # starlette pinning kept in place due to 0.12.9 being a hard
--  # dependency luckily fastapi is currently the only dependent on
--  # starlette. Please remove pinning when possible
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "pydantic >=0.32.2,<=0.32.2" "pydantic"
--  '';
--
-   checkPhase = ''
-     pytest --ignore=tests/test_default_response_class.py
-   '';
+  2 package were build:
+- python37Packages.fastapi
+  - python37Packages.starlette
