@@ -1,16 +1,17 @@
-From: "bram209" <bram209@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swaylock-effects
-Date: Fri, 28 Feb 2020 14:03:56 +0000
-Message-ID: <81287.c592526495@nixpkgs.nixlore.dev>
-In-Reply-To: <81287@nixpkgs.nixlore.dev>
-References: <81287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tealdeer: 1.2.0 -> 1.3.0
+Date: Fri, 28 Feb 2020 14:06:57 +0000
+Message-ID: <81286.c592527756@nixpkgs.nixlore.dev>
+In-Reply-To: <81286@nixpkgs.nixlore.dev>
+References: <81286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81287#issuecomment-592526495
-X-GitHub-Login: bram209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81286#issuecomment-592527756
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example:
-![Screenshot](https://raw.githubusercontent.com/mortie/swaylock-effects/master/screenshot.png)
+> Duplicate of #81226
+
+Indeed. Closing.
