@@ -1,27 +1,32 @@
-From: "Alex Branham" <alex.branham@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: Update CRAN and bioconductor packages
-Date: Fri, 28 Feb 2020 17:32:24 +0000
-Message-ID: <81307.patch.f5afc20d0649@nixpkgs.nixlore.dev>
-In-Reply-To: <81307@nixpkgs.nixlore.dev>
-References: <81307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.fastapi: 0.45.0 -> 0.49.0
+Date: Fri, 28 Feb 2020 17:46:50 +0000
+Message-ID: <81305.rc385833985@nixpkgs.nixlore.dev>
+In-Reply-To: <81305.patch.cc2c47ee915b@nixpkgs.nixlore.dev>
+References: <81305@nixpkgs.nixlore.dev> <81305.patch.cc2c47ee915b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81307/commits/f5afc20d0649428bb99ed4a4048d38e71e380dc4
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81305#discussion_r385833985
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/bioc-packages.nix |   28 +-
- pkgs/development/r-modules/cran-packages.nix | 5544 +++++++++---------
- pkgs/development/r-modules/default.nix       |   16 -
- 3 files changed, 2870 insertions(+), 2718 deletions(-)
+> diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+> @@ -10,24 +11,34 @@
+> [...]
+> -    starlette
+> +    (starlette.overridePythonAttrs (old: rec {
+> +      version = "0.12.9";
+> +      src = fetchurl {
+> +        url = "https://github.com/encode/starlette/archive/${version}.tar.gz";
+> +        sha256 = "0d3g44hajqmjlr46mf527algqf6a5zh7k7dssl6hwzqm71qr09jp";
+> +      };
+> +    }))
 
-[nixlore: this patch is 2457463 bytes, so its hunks are left out. The file headers below are complete.]
+not okay. this will cause issues if another package brings in starlette at latest. You should patch instead you want to patch the version.
 
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+You should be able to be within a major version, and not be broken (on packages that adhere to semver)
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f5afc20d0649428bb99ed4a4048d38e71e380dc4.patch
+example:
+https://github.com/NixOS/nixpkgs/blob/24720dd250cb26025d6dd5dbaf089d48f2493cb5/pkgs/development/python-modules/celery/default.nix#L14
