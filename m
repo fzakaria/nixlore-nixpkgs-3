@@ -1,19 +1,25 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chatterino2: unstable-2019-05-11 -> 2.1.7
-Date: Fri, 28 Feb 2020 20:03:54 +0000
-Message-ID: <79073.r366649050@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2020 20:12:09 +0000
+Message-ID: <79073.c592707721@nixpkgs.nixlore.dev>
 In-Reply-To: <79073@nixpkgs.nixlore.dev>
 References: <79073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79073#pullrequestreview-366649050
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79073#issuecomment-592707721
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+To clarify: the following commits have **already been merged** and shouldn't be part of this PR:
 
-I'd like to ask that you format the file (insert newlines, etc) so that it is easier to look at. It doesn't really matter, but comparing the two PRs, I myself would merge the other one solely because it's easier on the eyes.
+* cdd1c21 chatterino2: fix install on macOS
+* 1221a6b chatterino2: fix: Could not find the Qt platform plugin "cocoa" in ""
 
-Do note that I don't have the power to enforce this; it's just personal preference. Feel free to ignore the suggestion.
+This PR only introduces the following commits:
+
+* 369381e chatterino2: fix formatting of Nix code
+* c914ffc chatterino2: unstable-2019-05-11 -> 2.1.7
+
+GitHub's UI is misleading about what commits are part of this PR. I tried to fix this PR, but GitHub gave me server errors...
