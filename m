@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy{,3}: use openssl_1_1
-Date: Fri, 28 Feb 2020 18:25:16 +0000
-Message-ID: <81300.c592661967@nixpkgs.nixlore.dev>
-In-Reply-To: <81300@nixpkgs.nixlore.dev>
-References: <81300@nixpkgs.nixlore.dev>
+Subject: Re: neovim install fails with missing libluv.so.1
+Date: Fri, 28 Feb 2020 18:26:31 +0000
+Message-ID: <81206.c592662465@nixpkgs.nixlore.dev>
+In-Reply-To: <81206@nixpkgs.nixlore.dev>
+References: <81206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81300#issuecomment-592661967
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81206#issuecomment-592662465
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They build for me locally.  I can try something else as well, if it's easy to do.
+I updated from a channel where the luarocks bump had already happened, and neovim worked on that channel. In fact, I reverted to the previous hydra evaluation to make my system evaluate again.
