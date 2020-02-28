@@ -1,15 +1,17 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: busybox 1.31.1
-Date: Wed, 26 Feb 2020 11:44:04 +0000
-Message-ID: <72137.c591384965@nixpkgs.nixlore.dev>
-In-Reply-To: <72137@nixpkgs.nixlore.dev>
-References: <72137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jabref: 3.8.1 -> 4.3.1
+Date: Fri, 28 Feb 2020 02:24:51 +0000
+Message-ID: <72423.c592279054@nixpkgs.nixlore.dev>
+In-Reply-To: <72423@nixpkgs.nixlore.dev>
+References: <72423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72137#issuecomment-591384965
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72423#issuecomment-592279054
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was updated in 7b599dc25ec455ec4bab26ec2c5e099868201d73, so please close.
+v5 beta is available, FWIW: https://github.com/JabRef/jabref/releases/tag/v5.0-beta
+
+Java is bundled now, maybe customized, so seems more of a FHSenv or autopatchelf sort of thing-- not sure.  Anyone poked at this yet?
