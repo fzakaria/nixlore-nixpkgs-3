@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "dR3b" <dR3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Variant Ant themes: init at 1.3.0
-Date: Sun, 23 Feb 2020 18:33:27 +0000
-Message-ID: <67608.c590101020@nixpkgs.nixlore.dev>
-In-Reply-To: <67608@nixpkgs.nixlore.dev>
-References: <67608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minio: allow multiple data directories for erasure coding
+Date: Fri, 28 Feb 2020 15:11:12 +0000
+Message-ID: <67684.c592555657@nixpkgs.nixlore.dev>
+In-Reply-To: <67684@nixpkgs.nixlore.dev>
+References: <67684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67608#issuecomment-590101020
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67684#issuecomment-592555657
+X-GitHub-Login: dR3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd forgot about this, will need to fix the merge conflict
+What's the status here? Thanks!
