@@ -1,27 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cage: init
-Date: Fri, 28 Feb 2020 22:22:10 +0000
-Message-ID: <80561.rc385949665@nixpkgs.nixlore.dev>
-In-Reply-To: <80561.rc383605808@nixpkgs.nixlore.dev>
-References: <80561@nixpkgs.nixlore.dev> <80561.rc383605808@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2020 22:22:39 +0000
+Message-ID: <80561.c592756259@nixpkgs.nixlore.dev>
+In-Reply-To: <80561@nixpkgs.nixlore.dev>
+References: <80561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80561#discussion_r385949665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80561#issuecomment-592756259
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +      before = [ "graphical.target" ];
-> +      wants = [ "dbus.socket" "systemd-logind.service" "plymouth-deactivate.service" ];
-> +      wantedBy = [ "graphical.target" ];
-> +      conflicts = [ "getty@%i.service" "plymouth-quit.service" "plymouth-quit-wait.service" ];
-> +
-> +      restartIfChanged = false;
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.cage}/bin/cage -d -- ${cfg.program}";
-
-Adressed in  #81327.
+I opened https://github.com/NixOS/nixpkgs/pull/81327, which addressed all my comments and also adds a test. PTAL.
