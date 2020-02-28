@@ -1,64 +1,37 @@
-From: "Robert Djubek" <envy1988@gmail.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hookup: fix build
-Date: Fri, 28 Feb 2020 21:05:30 +0000
-Message-ID: <81322.patch.a7cb7899df2c@nixpkgs.nixlore.dev>
-In-Reply-To: <81322@nixpkgs.nixlore.dev>
-References: <81322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sfepy: 2019.2 -> 2019.4
+Date: Fri, 28 Feb 2020 21:17:56 +0000
+Message-ID: <81323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81322/commits/a7cb7899df2c2991986a5c4227e5bd7ad1e77641
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81323
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes build of glirc
----
- pkgs/development/haskell-modules/configuration-common.nix    | 3 +++
- .../haskell-modules/configuration-hackage2nix.yaml           | 5 ++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d0af64c59860..7f5a8d07fb9c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1273,6 +1273,9 @@ self: super: {
-   # Support recent versions of fast-logger.
-   spacecookie = doJailbreak super.spacecookie;
- 
-+  # 2020-02-28 this was broken and is needed by glirc -- Kiwi
-+  hookup = doJailbreak super.hookup;
-+
-   # apply patches from https://github.com/snapframework/snap-server/pull/126
-   # manually until they are accepted upstream
-   snap-server = overrideCabal super.snap-server (drv: {
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 2b95625ad5e1..d9a53f7bb738 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2446,7 +2446,8 @@ package-maintainers:
-     # - pipes-mongodb
-     - streaming-wai
-   kiwi:
--    # - glirc
-+    - glirc
-+    - hookup
-     - matterhorn
-     - Unique
-   psibi:
-@@ -5123,7 +5124,6 @@ broken-packages:
-   - gli
-   - glicko
-   - glider-nlp
--  - glirc
-   - GLMatrix
-   - glob-posix
-   - global
-@@ -6023,7 +6023,6 @@ broken-packages:
-   - hoodle-types
-   - hoogle-index
-   - hooks-dir
--  - hookup
-   - hoopl
-   - hoovie
-   - hopencc
+###### Motivation for this change
+
+ - Bump the version number to fix incompatibility with Numpy 1.18.1
+ - Remove broken test to fix incompatibility with Numpy 1.18.1
+
+This change was mistakenly merged into release-20.03 first with https://github.com/NixOS/nixpkgs/pull/81043. The changes should have gone to master first and then been cherry picked to release-20.03.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81323
+base-commit: 4dfb636e25f77ae8b5a16acfd1c87f0b72d1f27e
