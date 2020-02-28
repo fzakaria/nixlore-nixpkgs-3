@@ -1,68 +1,63 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] getdns: 1.5.2 -> 1.6.0
-Date: Fri, 28 Feb 2020 18:44:56 +0000
-Message-ID: <81312.patch.170fafb5c363@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stubby: 0.2.6 -> 0.3.0
+Date: Fri, 28 Feb 2020 18:44:57 +0000
+Message-ID: <81312.patch.2b9119f172af@nixpkgs.nixlore.dev>
 In-Reply-To: <81312@nixpkgs.nixlore.dev>
 References: <81312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81312/commits/170fafb5c36360cec748d9aa55dfd1fa3c919ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81312/commits/2b9119f172af6918410996654c0fff219b6158aa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/getdns/default.nix | 26 ++++++++-----------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+ pkgs/tools/networking/stubby/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/getdns/default.nix b/pkgs/development/libraries/getdns/default.nix
-index 721245ceb6d7..c0268c161aeb 100644
---- a/pkgs/development/libraries/getdns/default.nix
-+++ b/pkgs/development/libraries/getdns/default.nix
-@@ -1,24 +1,20 @@
--{ stdenv, fetchurl, libtool, unbound, libidn, m4, file
--, openssl, doxygen, autoreconfHook, automake }:
-+{ stdenv, fetchurl, unbound, libidn2, openssl, doxygen, cmake }:
+diff --git a/pkgs/tools/networking/stubby/default.nix b/pkgs/tools/networking/stubby/default.nix
+index 9b1ee7a9f799..b560f2768ad7 100644
+--- a/pkgs/tools/networking/stubby/default.nix
++++ b/pkgs/tools/networking/stubby/default.nix
+@@ -1,20 +1,19 @@
+-{ stdenv, fetchFromGitHub, getdns, libtool, m4, file , doxygen
+-, autoreconfHook, automake, check, libbsd, libyaml, darwin }:
++{ stdenv, fetchFromGitHub, getdns, doxygen, libyaml, darwin, cmake }:
  
  stdenv.mkDerivation rec {
-   pname = "getdns";
--  version = "1.5.2";
-+  version = "1.6.0";
-   versionRewrite = builtins.splitVersion version;
+   pname = "stubby";
+-  version = "0.2.6";
++  version = "0.3.0";
  
-   src = fetchurl {
--    url = "https://getdnsapi.net/releases/${pname}-${builtins.concatStringsSep "-" versionRewrite}/${pname}-${version}.tar.gz";
--    sha256 = "1h4l0sbkpiahpx2pd5lby10yi22mdxgx5xf1y80r77pa46iac9hq";
-+    url = "https://getdnsapi.net/releases/${pname}-${
-+        builtins.concatStringsSep "-" versionRewrite
-+      }/${pname}-${version}.tar.gz";
-+    sha256 = "0jhg7258wz287kjymimvdvv04n69lwxdc3sb62l2p453f5s77ra0";
+   src = fetchFromGitHub {
+     owner = "getdnsapi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "164gm5cbnq785s78bqmbsgxrxkq8hw930xwkxxzi1f6jgz928dnf";
++    sha256 = "04izd1v4fv9l7r75aafkrp6svczbx4cvv1vnfyx5n9105pin11mx";
    };
  
--  nativeBuildInputs = [ libtool m4 autoreconfHook automake file ];
-+  nativeBuildInputs = [ cmake ];
+-  nativeBuildInputs = [ libtool m4 libbsd libyaml autoreconfHook ];
++  nativeBuildInputs = [ cmake libyaml ];
  
--  buildInputs = [ unbound libidn openssl doxygen ];
--
--  patchPhase = ''
--    substituteInPlace m4/acx_openssl.m4 \
--      --replace /usr/local/ssl ${openssl.dev}
--    '';
-+  buildInputs = [ unbound libidn2 openssl doxygen ];
+-  buildInputs = [ doxygen getdns automake file check ]
++  buildInputs = [ doxygen getdns ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.Security ];
  
    meta = with stdenv.lib; {
-     description = "A modern asynchronous DNS API";
-@@ -32,9 +28,9 @@ stdenv.mkDerivation rec {
-       interface that enables end-to-end trust in the DNS architecture, and which will
-       inspire application developers to implement innovative security solutions in
-       their applications.
+@@ -25,10 +24,10 @@ stdenv.mkDerivation rec {
+       queries sent from a client machine (desktop or laptop) to a DNS
+       Privacy resolver increasing end user privacy. Stubby is developed by
+       the getdns team.
 -'';
--    homepage = https://getdnsapi.net;
--    maintainers = with maintainers; [ leenaars ];
+-    homepage = https://dnsprivacy.org/wiki/x/JYAT;
 +    '';
-+    homepage = "https://getdnsapi.net";
++    homepage = "https://dnsprivacy.org/wiki/x/JYAT";
+     downloadPage = "https://github.com/getdnsapi/stubby";
+-    maintainers = with maintainers; [ leenaars ];
 +    maintainers = with maintainers; [ leenaars ehmry ];
-     license = licenses.bsd3;
-     platforms = platforms.all;
-   };
+     license = licenses.bsd3; platforms = platforms.all;
+-    };
++  };
+ }
