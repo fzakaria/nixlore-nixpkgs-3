@@ -1,28 +1,29 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "denibertovic" <denibertovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Source for NDI SDK as packaged not available anymore
-Date: Fri, 28 Feb 2020 22:38:27 +0000
-Message-ID: <81329@nixpkgs.nixlore.dev>
+Subject: Request to package bluepy
+Date: Fri, 28 Feb 2020 22:40:59 +0000
+Message-ID: <81330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81329
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81330
+X-GitHub-Login: denibertovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source for NDI SDK as packaged is not available anymore. Newtek does not make available old versions of their SDK and the version now served at http://new.tk/NDISDKLINUX does not match the version that is packaged.
+**Project description**
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -iA ndi`
-2. `wget -O InstallNDISDK_v4_Linux.tar.gz http://new.tk/NDISDKLINUX`
-3. `nix-prefetch-url file://$PWD/InstallNDISDK_v4_Linux.tar.gz`
-4. `nix-env -iA ndi`
+Python interface to Bluetooth LE on Linux 
 
-**Expected behavior**
-NDI gets installed.
+_describe the project a little_
 
-cc @peti
+This package seems to be required by mitemp_bt component of home-assistant service. 
+
+**Metadata**
+
+* homepage URL: https://github.com/IanHarvey/bluepy
+* source URL: https://github.com/IanHarvey/bluepy
+* license: gpl2+ 
+* platforms: linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/81329
+GitHub: https://github.com/NixOS/nixpkgs/issues/81330
