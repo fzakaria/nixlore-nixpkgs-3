@@ -1,33 +1,45 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sslh: don't run as nogroup
-Date: Fri, 28 Feb 2020 15:33:17 +0000
-Message-ID: <81297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sslh: don't run as nogroup
+Date: Fri, 28 Feb 2020 15:33:18 +0000
+Message-ID: <81297.patch.9218a58964c6@nixpkgs.nixlore.dev>
+In-Reply-To: <81297@nixpkgs.nixlore.dev>
+References: <81297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81297/commits/9218a58964c6a68f895d81d43573ff1e44a4484f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See #55370
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81297
-base-commit: 3ee1e3b2c05d6e93ad1697b3ca4f3fdbd97daf4c
+ nixos/modules/services/networking/sslh.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/networking/sslh.nix b/nixos/modules/services/networking/sslh.nix
+index 0222e8ce8b58..c4fa370a5fef 100644
+--- a/nixos/modules/services/networking/sslh.nix
++++ b/nixos/modules/services/networking/sslh.nix
+@@ -77,19 +77,14 @@ in
+ 
+   config = mkMerge [
+     (mkIf cfg.enable {
+-      users.users.${user} = {
+-        description = "sslh daemon user";
+-        isSystemUser = true;
+-      };
+-
+       systemd.services.sslh = {
+         description = "Applicative Protocol Multiplexer (e.g. share SSH and HTTPS on the same port)";
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+ 
+         serviceConfig = {
+-          User                 = user;
+-          Group                = "nogroup";
++          DynamicUser          = true;
++          User                 = "sslh";
+           PermissionsStartOnly = true;
+           Restart              = "always";
+           RestartSec           = "1s";
