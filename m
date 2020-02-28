@@ -1,44 +1,15 @@
-From: "denibertovic" <denibertovic@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to package bluepy
-Date: Fri, 28 Feb 2020 22:42:47 +0000
-Message-ID: <81330.c592762999@nixpkgs.nixlore.dev>
-In-Reply-To: <81330@nixpkgs.nixlore.dev>
-References: <81330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix node updater
+Date: Fri, 28 Feb 2020 22:45:15 +0000
+Message-ID: <81275.c592763755@nixpkgs.nixlore.dev>
+In-Reply-To: <81275@nixpkgs.nixlore.dev>
+References: <81275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81330#issuecomment-592762999
-X-GitHub-Login: denibertovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81275#issuecomment-592763755
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far this is what I got:
-
-```
-{ stdenv, fetchPypi, buildPythonPackage, glib, pkgconfig }:
-
-buildPythonPackage rec {
-  pname = "bluepy";
-  version = "1.3.0";
-
-  src = fetchPypi {
-    inherit pname version;
-    sha256 = "1v0wjy1rz0rbwghr1z3xhdm06lqn9iig6vr5j2wmymh3w6pysw9a";
-  };
-
-  buildInputs = [ glib.dev pkgconfig ];
-  nativeBuildInputs = [ glib.dev pkgconfig ];
-  propagatedBuildInputs = [ pkgconfig ];
-
-  # run tests?
-  doCheck = false;
-
-  meta = with stdenv.lib; {
-    description = "Python module for interfacing with BLE devices through Bluez";
-    homepage = https://github.com/IanHarvey/bluepy;
-    license = licenses.gplv2;
-  };
-}
-```
-
-But it doesn't build because it can't find pkg-config or glib.h .
++1, I had to revert my generate.sh to an older commit in order to rebase my node-packages PR to master since the new version kept breaking things. In my opinion the previous version should be restored until this new idea can be fully tested.
