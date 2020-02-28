@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amdgpu-fan: init at 0.0.6
-Date: Thu, 27 Feb 2020 20:30:07 +0000
-Message-ID: <78474.rc385354430@nixpkgs.nixlore.dev>
-In-Reply-To: <78474.patch.464f70750480@nixpkgs.nixlore.dev>
-References: <78474@nixpkgs.nixlore.dev> <78474.patch.464f70750480@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2020 08:13:20 +0000
+Message-ID: <78474.rc385558215@nixpkgs.nixlore.dev>
+In-Reply-To: <78474.rc385354430@nixpkgs.nixlore.dev>
+References: <78474@nixpkgs.nixlore.dev> <78474.rc385354430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78474#discussion_r385354430
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78474#discussion_r385558215
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Python controller for amdgpu fan";
 > +    homepage = https://github.com/chestm007/amdgpu-fan;
 
-```suggestion
-    homepage = "https://github.com/chestm007/amdgpu-fan";
-```
+👍
