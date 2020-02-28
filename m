@@ -1,27 +1,33 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hg-evolve: init at 9.2.2
-Date: Fri, 28 Feb 2020 09:11:18 +0000
-Message-ID: <81158.rc385581653@nixpkgs.nixlore.dev>
-In-Reply-To: <81158.rc385425152@nixpkgs.nixlore.dev>
-References: <81158@nixpkgs.nixlore.dev> <81158.rc385425152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coqPackages_8_10.QuickChick: init at 1.2.0
+Date: Fri, 28 Feb 2020 09:11:28 +0000
+Message-ID: <81276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81158#discussion_r385581653
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81276
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hg-evolve/default.nix b/pkgs/development/python-modules/hg-evolve/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  version = "9.2.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "08bjrgxv8zrrz5xxydzkjl4a8cw3g62nmzfnvdzxxcrf1c96qw76";
-> +  };
-> +
-> +  doCheck = false;
+###### Motivation for this change
 
-actually, agree. @xavierzwirtz I guess this requires mercurial library to perform tests, right?
+Enable QuickChick for recent versions of Coq
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81276
+base-commit: 24714485eb7fc363be296b26ad8884f4885c51bb
