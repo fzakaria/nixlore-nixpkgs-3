@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLayeredImage: Allow empty store, no paths to add
-Date: Fri, 28 Feb 2020 11:09:42 +0000
-Message-ID: <80921.c592466679@nixpkgs.nixlore.dev>
-In-Reply-To: <80921@nixpkgs.nixlore.dev>
-References: <80921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 2.0.0 -> 2.1.0
+Date: Fri, 28 Feb 2020 11:21:15 +0000
+Message-ID: <80739.c592470705@nixpkgs.nixlore.dev>
+In-Reply-To: <80739@nixpkgs.nixlore.dev>
+References: <80739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80921#issuecomment-592466679
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80739#issuecomment-592470705
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo I've added a test case.
+cool
