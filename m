@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging request] Phabricator
-Date: Fri, 28 Feb 2020 03:03:46 +0000
-Message-ID: <81169.c592288094@nixpkgs.nixlore.dev>
-In-Reply-To: <81169@nixpkgs.nixlore.dev>
-References: <81169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxipng: upgrade cargo fetcher and cargoSha256
+Date: Fri, 28 Feb 2020 03:07:29 +0000
+Message-ID: <81237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81169#issuecomment-592288094
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81237
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We used to have a `httpd` submodule I'm pretty sure. `phabricator` is difficult to package in a clean and reproducible way for NixOS, if I recall correctly. Maybe @danbst remembers more than I do, he might even have a gist with an impure NixOS module that could be useful for you.
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81237
+base-commit: 146f3e3d495fe7f21e34f23023f24b1c4339dda8
