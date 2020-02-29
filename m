@@ -1,17 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-web: upgrade cargo fetcher and cargoSha256
-Date: Sat, 29 Feb 2020 17:27:42 +0000
-Message-ID: <81379.r366809460@nixpkgs.nixlore.dev>
-In-Reply-To: <81379@nixpkgs.nixlore.dev>
-References: <81379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-fuzz: upgrade cargo fetcher and cargoSha256
+Date: Sat, 29 Feb 2020 17:29:13 +0000
+Message-ID: <81393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81379#pullrequestreview-366809460
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81393
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Infra upgrade as part of #79975; no functional change expected.
 
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81393
+base-commit: 18ff53d7656636aa440b2f73d2da788b785e6a9c
