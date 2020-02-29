@@ -1,15 +1,17 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Sat, 29 Feb 2020 09:40:34 +0000
-Message-ID: <80931.c592926440@nixpkgs.nixlore.dev>
-In-Reply-To: <80931@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Must-Staple and extra flags
+Date: Sat, 29 Feb 2020 12:14:24 +0000
+Message-ID: <80900.r366795061@nixpkgs.nixlore.dev>
+In-Reply-To: <80900@nixpkgs.nixlore.dev>
+References: <80900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#issuecomment-592926440
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80900#pullrequestreview-366795061
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I have updated the commits with the newest commits in smartdns.
+Approved.
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
