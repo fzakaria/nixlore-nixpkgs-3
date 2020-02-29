@@ -1,21 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cage: init
-Date: Sat, 29 Feb 2020 04:08:11 +0000
-Message-ID: <81327.c592857137@nixpkgs.nixlore.dev>
-In-Reply-To: <81327@nixpkgs.nixlore.dev>
-References: <81327@nixpkgs.nixlore.dev>
+Date: Sat, 29 Feb 2020 04:11:31 +0000
+Message-ID: <81327.rc385999166@nixpkgs.nixlore.dev>
+In-Reply-To: <81327.rc385998536@nixpkgs.nixlore.dev>
+References: <81327@nixpkgs.nixlore.dev> <81327.rc385998536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81327#issuecomment-592857137
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81327#discussion_r385999166
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see you've removed plymouth conflicts +1 I don't think conflicts work correctly in NixOS because there's bugs in our activation scripts.
-> 
-> It caused us serious headaches #71065 #71061
+> diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    # https://github.com/Hjdskes/cage/wiki/Starting-Cage-on-boot-with-systemd.
+> +    systemd.services."cage-tty1" = {
+> +      enable = true;
+> +      after = [
+> +        "systemd-user-sessions.service"
+> +        "plymouth-start.service"
+> +        "plymouth-quit.service"
+> +        "dbus.socket"
 
-I don't really understand what was going on there TBH.
-
-Would you like to see something changed here regarding plymouth units, or does it look fine?
+Oh, I was thinking of services.dbus.socketActivated
